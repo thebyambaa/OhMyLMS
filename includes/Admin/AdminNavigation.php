@@ -134,9 +134,13 @@ final class AdminNavigation {
 							'overview' => __( 'Overview', 'ohmylms' ),
 						),
 					),
-					'lessons'       => array( 'label' => __( 'Lessons', 'ohmylms' ) ),
+					'lessons'       => array(
+						'label' => __( 'Lessons', 'ohmylms' ),
+						'nav'   => false,
+					),
 					'quizzes'       => array(
 						'label'      => __( 'Quizzes', 'ohmylms' ),
+						'nav'        => false,
 						'capability' => 'edit_posts',
 						'sections'   => array(
 							''        => __( 'All quizzes', 'ohmylms' ),
@@ -145,14 +149,17 @@ final class AdminNavigation {
 					),
 					'exams'         => array(
 						'label'      => __( 'Exams', 'ohmylms' ),
+						'nav'        => false,
 						'capability' => 'edit_posts',
 					),
 					'assignments'   => array(
 						'label'      => __( 'Assignments', 'ohmylms' ),
+						'nav'        => false,
 						'capability' => 'edit_posts',
 					),
 					'question-bank' => array(
 						'label'      => __( 'Question bank', 'ohmylms' ),
+						'nav'        => false,
 						'capability' => 'edit_posts',
 						'sections'   => array(
 							''              => __( 'Questions', 'ohmylms' ),
@@ -362,6 +369,7 @@ final class AdminNavigation {
 					'label'           => (string) ( $tab['label'] ?? $tab_id ),
 					'capability'      => (string) ( $tab['capability'] ?? self::CAPABILITY ),
 					'flag'            => (string) ( $tab['flag'] ?? '' ),
+					'nav'             => false !== ( $tab['nav'] ?? true ),
 					'sections'        => $sections,
 					'default_section' => is_array( $default ) || $default instanceof \Closure ? $default : (string) $default,
 				);
@@ -1439,6 +1447,15 @@ final class AdminNavigation {
 	private static function render_tabs( array $current, array $tabs ) {
 		$group  = self::groups()[ $current['group'] ];
 		$layout = 'engagement' === $current['group'] ? ' oml-engagement-tabs' : '';
+		// Tabs marked `nav => false` (lessons, quizzes, exams, assignments, question bank) are opened from the
+		// course builder and stay reachable by URL; they show in the row only while one of them is open.
+		$tabs = array_filter(
+			$tabs,
+			static function ( $tab, $id ) use ( $current ) {
+				return $tab['nav'] || $id === $current['tab'];
+			},
+			ARRAY_FILTER_USE_BOTH
+		);
 		?>
 		<nav class="nav-tab-wrapper wp-clearfix<?php echo esc_attr( $layout ); ?>" id="<?php echo esc_attr( self::TABS_ID ); ?>" aria-label="<?php echo esc_attr( $group['label'] ); ?>">
 			<?php foreach ( $tabs as $id => $tab ) : ?>

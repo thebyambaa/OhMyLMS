@@ -609,7 +609,7 @@ try {
 	);
 	ok( false !== strpos( $content_html, '<h1 class="wp-heading-inline">Teaching</h1>' ) && false !== strpos( $content_html, '<hr class="wp-header-end">' ), 'page: heading' );
 	ok( false !== strpos( $content_html, 'class="nav-tab-wrapper wp-clearfix" id="' . AdminNavigation::TABS_ID . '"' ), 'page: tab row' );
-	ok( 8 === preg_match_all( '/class="nav-tab(?: nav-tab-active)?"/', $content_html ), 'page: Teaching has one link per tab, Bank tabs and post type tabs included' );
+	ok( 3 === preg_match_all( '/class="nav-tab(?: nav-tab-active)?"/', $content_html ), 'page: Teaching shows Courses, Math references and Downloads; content tabs open from the course builder' );
 	ok( false !== strpos( $content_html, 'href="' . esc_url( address_url( 'page=ohmylms-content&tab=courses' ) ) . '" class="nav-tab nav-tab-active" aria-current="page">Courses</a>' ), 'page: Courses is the active tab' );
 	ok( false !== strpos( $content_html, 'href="' . esc_url( address_url( 'page=ohmylms-content&tab=courses&section=overview' ) ) . '" data-section="overview"' ), 'page: Overview is a section link with its existing URL' );
 	ok( false === strpos( $content_html, '<a data-tab="gradebook" href="' ), 'page: Gradebook has moved out of Courses' );
@@ -632,7 +632,7 @@ try {
 		)
 	);
 	ok( false !== strpos( $bank_html, '<h1 class="wp-heading-inline">Teaching</h1>' ), 'bank page: heading' );
-	ok( 8 === preg_match_all( '/class="nav-tab(?: nav-tab-active)?"/', $bank_html ), 'bank page: the same tab row as every Teaching tab' );
+	ok( 4 === preg_match_all( '/class="nav-tab(?: nav-tab-active)?"/', $bank_html ), 'bank page: the tab row plus the open content tab' );
 	ok( false !== strpos( $bank_html, 'href="' . esc_url( address_url( 'page=ohmylms-content&tab=lessons' ) ) . '" class="nav-tab nav-tab-active" aria-current="page">Lessons</a>' ), 'bank page: the current tab is a real, marked link' );
 	ok( false !== strpos( $bank_html, 'id="' . AdminNavigation::MOUNT_ID . '" class="ohmylms-app" data-page="ohmylms-content" data-tab="lessons" data-section=""' ), 'bank page: the mount point carries the place' );
 	ok( 1 === preg_match( '#</h1>\s*<span id="' . AdminNavigation::TITLE_ACTIONS_ID . '" class="ohmylms-title-actions"></span>\s*<hr class="wp-header-end">#', $content_html ), 'page: the screen actions slot follows the heading' );

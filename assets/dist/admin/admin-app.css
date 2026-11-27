@@ -463,6 +463,19 @@ p.ohmylms-title-actions .page-title-action:first-child {
 	color: var(--oml-text);
 }
 
+.ohmylms-app .oml-content-library {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--oml-space-2) var(--oml-space-4);
+	margin-bottom: var(--oml-space-3);
+	font-size: var(--oml-font-size-sm);
+}
+
+.ohmylms-app .oml-content-library-label {
+	color: var(--oml-muted);
+}
+
 .ohmylms-app .oml-field-error {
 	margin: calc(var(--oml-space-1) * -1) 0 var(--oml-space-3);
 	font-size: var(--oml-font-size-sm);

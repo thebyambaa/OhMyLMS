@@ -1,7 +1,7 @@
 import { Button, Modal, Notice, VisuallyHidden } from '@wordpress/components';
 import { useCallback, useEffect, useRef, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useBuilderSave } from '../../hooks/useBuilderSave';
 import { useUnsavedChangesGuard } from '../../hooks/useUnsavedChangesGuard';
 import { isCourseEditorStep } from '../../routing/links';
@@ -26,6 +26,20 @@ import { useDragMove } from './useDragMove';
 import { useRequest } from '../../hooks/useRequest';
 import { newId } from '../../lib/uuid';
 
+/** Content lists reached from the course builder (no longer permanent Teaching tabs). */
+function contentLibrary(): readonly { path: string; label: string }[] {
+	return [
+		{ path: '/content-hub/lessons', label: __( 'Lessons', 'ohmylms' ) },
+		{ path: '/quizzes', label: __( 'Quizzes', 'ohmylms' ) },
+		{ path: '/exams', label: __( 'Exams', 'ohmylms' ) },
+		{ path: '/assignments', label: __( 'Assignments', 'ohmylms' ) },
+		{
+			path: '/content-hub/question-bank',
+			label: __( 'Question bank', 'ohmylms' ),
+		},
+	];
+}
+
 /**
  * Outline tab of the course editor: loads the saved draft outline of one course. `?focus=<type>:<id>`
  * (for example from the assignment editor) opens it on that resource's placement.
@@ -45,6 +59,19 @@ export function CourseOutline( { id }: { id: number } ) {
 			<h2 className="screen-reader-text">
 				{ __( 'Outline', 'ohmylms' ) }
 			</h2>
+			<nav
+				className="oml-content-library"
+				aria-label={ __( 'Content library', 'ohmylms' ) }
+			>
+				<span className="oml-content-library-label">
+					{ __( 'Manage content:', 'ohmylms' ) }
+				</span>
+				{ contentLibrary().map( ( item ) => (
+					<Link key={ item.path } to={ item.path }>
+						{ item.label }
+					</Link>
+				) ) }
+			</nav>
 			{ request.loading && (
 				<p role="status">
 					{ __( 'Loading course structure…', 'ohmylms' ) }
