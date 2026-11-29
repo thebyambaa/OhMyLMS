@@ -54,6 +54,17 @@ $hub_icons   = array(
 	'account'          => 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l2-1-2-4-2 1-2-1-1-2h-4l-1 2-2 1-2-1-2 4 2 1v2l-2 1 2 4 2-1 2 1 1 2h4l1-2 2-1 2 1 2-4-2-1z',
 	'member'           => 'M4 7h16v12H4zM4 7l3-4h10l3 4M9 13h6',
 	'membership'       => 'M4 7h16v12H4zM4 7l3-4h10l3 4M9 13h6',
+	'studio-home'      => 'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+	'studio-courses'   => 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM8 7h8M8 11h6',
+	'studio-quizzes'   => 'M9 11l3 3 8-8M4 5h10M4 12h3M4 19h13',
+	'studio-skills'    => 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+	'studio-content'   => 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM8 7h7',
+	'studio-classes'   => 'M3 5h18v12H3zM8 21h8M12 17v4',
+	'studio-people'    => 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M17 4a4 4 0 0 1 0 7M22 21v-2a4 4 0 0 0-3-4',
+	'studio-gradebook' => 'M4 20V10M10 20V4M16 20v-8M22 20H2',
+	'studio-schools'   => 'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+	'studio-settings'  => 'M4 7h16M4 17h16M8 4v6M16 14v6',
+	'studio-design'    => 'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3',
 );
 $hub_icon    = static function ( $key ) use ( $hub_icons ) {
 	return '<svg class="oml-hub-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="' . esc_attr( $hub_icons[ $key ] ?? $hub_icons['home'] ) . '"/></svg>';
@@ -88,6 +99,9 @@ if ( $hub_profile && in_array( 'home', $config['tabs'], true ) ) {
 				<?php foreach ( $hub_main as $hub_tab ) : ?>
 					<a href="<?php echo esc_url( $teacher_mode && absint( get_query_var( 'hub_class', 0 ) ) ? add_query_arg( 'hub_class', absint( get_query_var( 'hub_class' ) ), $hub_url( $hub_tab ) ) : $hub_url( $hub_tab ) ); ?>" <?php echo $hub_tab === $section ? 'aria-current="page"' : ''; ?>><?php echo $hub_icon( $hub_tab ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG built from an allowlist. ?><span><?php echo esc_html( $config['labels'][ $hub_tab ] ); ?></span></a>
 				<?php endforeach; ?>
+				<?php if ( ( $teacher_mode || $school_mode ) && StudioWorkspace::available() ) : ?>
+					<a href="<?php echo esc_url( StudioWorkspace::url( 'studio-courses' ) ); ?>"><?php echo $hub_icon( 'studio-courses' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG built from an allowlist. ?><span><?php esc_html_e( 'Courses', 'ohmylms' ); ?></span></a>
+				<?php endif; ?>
 			</nav>
 			<div class="oml-hub-rail-foot">
 				<a href="<?php echo esc_url( $hub_url( 'account', 'account' ) ); ?>" <?php echo 'account' === $section ? 'aria-current="page"' : ''; ?>><?php echo $hub_icon( 'account' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG built from an allowlist. ?><span><?php esc_html_e( 'Settings', 'ohmylms' ); ?></span></a>

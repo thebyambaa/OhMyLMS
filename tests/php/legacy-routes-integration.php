@@ -388,7 +388,8 @@ try {
 	ok(
 		array(
 			array( 'Dashboard', OHMYLMS_SLUG ),
-			array( 'Teaching', 'ohmylms-content' ),
+			array( 'Studio', 'ohmylms-studio' ),
+			array( 'Courses', 'ohmylms-content' ),
 			array( 'Gradebook', 'ohmylms-gradebook' ),
 			array( 'Curriculum', 'ohmylms-curriculum' ),
 			array( 'People', 'ohmylms-accounts' ),
@@ -397,7 +398,7 @@ try {
 			array( 'Add-ons', 'ohmylms-addons' ),
 			array( 'Settings', 'ohmylms-settings' ),
 		) === $entries,
-		'menu: exactly the nine pages, Dashboard first: ' . wp_json_encode( $entries )
+		'menu: Studio, then Courses, and the other pages, Dashboard first: ' . wp_json_encode( $entries )
 	);
 	foreach ( array( 'toplevel_page_ohmylms', 'ohmylms_page_ohmylms-content', 'ohmylms_page_ohmylms-gradebook', 'ohmylms_page_ohmylms-curriculum', 'ohmylms_page_ohmylms-accounts', 'ohmylms_page_ohmylms-commerce', 'ohmylms_page_ohmylms-engagement', 'ohmylms_page_ohmylms-settings' ) as $hook ) {
 		ok( isset( $GLOBALS['_registered_pages'][ $hook ] ) && false !== has_action( $hook, array( AdminNavigation::class, 'render' ) ), 'menu: ' . $hook . ' renders the page' );
@@ -607,9 +608,9 @@ try {
 			'id'   => '12',
 		)
 	);
-	ok( false !== strpos( $content_html, '<h1 class="wp-heading-inline">Teaching</h1>' ) && false !== strpos( $content_html, '<hr class="wp-header-end">' ), 'page: heading' );
+	ok( false !== strpos( $content_html, '<h1 class="wp-heading-inline">Courses</h1>' ) && false !== strpos( $content_html, '<hr class="wp-header-end">' ), 'page: heading' );
 	ok( false !== strpos( $content_html, 'class="nav-tab-wrapper wp-clearfix" id="' . AdminNavigation::TABS_ID . '"' ), 'page: tab row' );
-	ok( 3 === preg_match_all( '/class="nav-tab(?: nav-tab-active)?"/', $content_html ), 'page: Teaching shows Courses, Math references and Downloads; content tabs open from the course builder' );
+	ok( 3 === preg_match_all( '/class="nav-tab(?: nav-tab-active)?"/', $content_html ), 'page: Courses shows Courses, Math references and Downloads; content tabs open from the course builder' );
 	ok( false !== strpos( $content_html, 'href="' . esc_url( address_url( 'page=ohmylms-content&tab=courses' ) ) . '" class="nav-tab nav-tab-active" aria-current="page">Courses</a>' ), 'page: Courses is the active tab' );
 	ok( false !== strpos( $content_html, 'href="' . esc_url( address_url( 'page=ohmylms-content&tab=courses&section=overview' ) ) . '" data-section="overview"' ), 'page: Overview is a section link with its existing URL' );
 	ok( false === strpos( $content_html, '<a data-tab="gradebook" href="' ), 'page: Gradebook has moved out of Courses' );
@@ -631,7 +632,7 @@ try {
 			'tab'  => 'lessons',
 		)
 	);
-	ok( false !== strpos( $bank_html, '<h1 class="wp-heading-inline">Teaching</h1>' ), 'bank page: heading' );
+	ok( false !== strpos( $bank_html, '<h1 class="wp-heading-inline">Courses</h1>' ), 'bank page: heading' );
 	ok( 4 === preg_match_all( '/class="nav-tab(?: nav-tab-active)?"/', $bank_html ), 'bank page: the tab row plus the open content tab' );
 	ok( false !== strpos( $bank_html, 'href="' . esc_url( address_url( 'page=ohmylms-content&tab=lessons' ) ) . '" class="nav-tab nav-tab-active" aria-current="page">Lessons</a>' ), 'bank page: the current tab is a real, marked link' );
 	ok( false !== strpos( $bank_html, 'id="' . AdminNavigation::MOUNT_ID . '" class="ohmylms-app" data-page="ohmylms-content" data-tab="lessons" data-section=""' ), 'bank page: the mount point carries the place' );

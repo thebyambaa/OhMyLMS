@@ -124,7 +124,7 @@ final class AdminNavigation {
 			),
 			'content'    => array(
 				'page'  => 'ohmylms-content',
-				'label' => __( 'Teaching', 'ohmylms' ),
+				'label' => __( 'Courses', 'ohmylms' ),
 				'tabs'  => array(
 					'courses' => array(
 						'label'      => __( 'Courses', 'ohmylms' ),
@@ -1088,7 +1088,8 @@ final class AdminNavigation {
 	 */
 	public static function redirect_teaching() {
 		$target = self::teaching_redirect( wp_unslash( $_GET ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Navigation only.
-		if ( null !== $target && 'GET' === ( $_SERVER['REQUEST_METHOD'] ?? '' ) && ! wp_doing_ajax() ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Compared, not used.
+		$method = isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '';
+		if ( null !== $target && 'GET' === $method && ! wp_doing_ajax() ) {
 			wp_safe_redirect( $target );
 			exit;
 		}
@@ -1288,6 +1289,30 @@ final class AdminNavigation {
 			$group = $groups[ $id ];
 			add_submenu_page( OHMYLMS_SLUG, $group['label'], $group['label'], self::page_capability( $id ), $group['page'], $render );
 		}
+		// After Dashboard, so WordPress does not insert a second parent link ahead of it.
+		if ( class_exists( \OhMyLMS\Student\StudioWorkspace::class ) && \OhMyLMS\Student\StudioWorkspace::available() ) {
+			$studio = add_submenu_page( OHMYLMS_SLUG, __( 'Studio', 'ohmylms' ), __( 'Studio', 'ohmylms' ), self::page_capability( 'dashboard' ), 'ohmylms-studio', '__return_null' );
+			if ( $studio ) {
+				add_action( 'load-' . $studio, array( __CLASS__, 'open_studio' ) );
+				$items = $submenu[ OHMYLMS_SLUG ];
+				$last  = array_key_last( $items );
+				$entry = $items[ $last ];
+				unset( $items[ $last ] );
+				$rebuilt = array();
+				$placed  = false;
+				foreach ( $items as $item ) {
+					$rebuilt[] = $item;
+					if ( ! $placed && OHMYLMS_SLUG === ( $item[2] ?? '' ) ) {
+						$rebuilt[] = $entry;
+						$placed    = true;
+					}
+				}
+				if ( ! $placed ) {
+					array_unshift( $rebuilt, $entry );
+				}
+				$submenu[ OHMYLMS_SLUG ] = $rebuilt; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Places Studio under Dashboard.
+			}
+		}
 		if ( '' === $badge ) {
 			return;
 		}
@@ -1343,7 +1368,18 @@ final class AdminNavigation {
 	}
 
 	/**
-	 * Remove the Dashboard submenu so WordPress links the main menu directly to Teaching. Retain the public callback
+	 * Leave wp-admin for the front studio. The menu item is only registered when the person may open it.
+	 */
+	public static function open_studio() {
+		if ( ! class_exists( \OhMyLMS\Student\StudioWorkspace::class ) || ! \OhMyLMS\Student\StudioWorkspace::available() ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to access this page.', 'ohmylms' ), '', array( 'response' => 403 ) );
+		}
+		wp_safe_redirect( \OhMyLMS\Student\StudioWorkspace::url() );
+		exit;
+	}
+
+	/**
+	 * Remove the Dashboard submenu so WordPress links the main menu directly to Courses. Retain the public callback
 	 * name and registered dashboard route for existing integrations.
 	 */
 	public static function hide_dashboard_entry() {

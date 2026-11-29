@@ -6,6 +6,7 @@ import { Checkbox } from '../../ui/Checkbox';
 import { Input } from '../../ui/Input';
 import { Select } from '../../ui/Select';
 import { api } from './api';
+import { openDestination, remember } from './command-palette';
 import { ConfirmRemove } from './confirm-remove';
 import { Disclosure } from './field';
 import {
@@ -40,7 +41,11 @@ export function QuizBuilder() {
 	const [ checked, setChecked ] = useState( false );
 	const [ settingsOpen, setSettingsOpen ] = useState( false );
 	const [ current, setCurrent ] = useState( 0 );
-	const [ creating, setCreating ] = useState( false );
+	const [ creating, setCreating ] = useState(
+		() =>
+			new URLSearchParams( window.location.search ).get( 'create' ) ===
+			'quiz'
+	);
 	const [ newTitle, setNewTitle ] = useState( '' );
 	const [ quizName, setQuizName ] = useState( '' );
 	const [ busy, setBusy ] = useState( '' );
@@ -57,6 +62,21 @@ export function QuizBuilder() {
 
 	useEffect( loadQuizzes, [] );
 	useEffect( () => {
+		const onNav = ( event: Event ) => {
+			const detail = (
+				event as CustomEvent< { create?: string; quiz?: string } >
+			 ).detail;
+			if ( detail?.create === 'quiz' ) {
+				setCreating( true );
+			}
+			if ( detail?.quiz ) {
+				setQuizId( Number( detail.quiz ) );
+			}
+		};
+		window.addEventListener( 'ohmylms-nav', onNav );
+		return () => window.removeEventListener( 'ohmylms-nav', onNav );
+	}, [] );
+	useEffect( () => {
 		if ( ! quizId ) {
 			setQuiz( null );
 			return;
@@ -65,6 +85,11 @@ export function QuizBuilder() {
 			( body ) => {
 				setQuiz( body );
 				setQuizName( body.title );
+				remember( {
+					kind: 'quiz',
+					id: body.id,
+					title: body.title,
+				} );
 			}
 		);
 	}, [ quizId, message ] );
@@ -195,8 +220,12 @@ export function QuizBuilder() {
 	return (
 		<section>
 			<header className="oml-page-bar">
+				<p className="oml-crumb">
+					<span>{ __( 'Quizzes', 'ohmylms' ) }</span>
+					{ quiz ? <span>{ quiz.title }</span> : null }
+				</p>
 				<h1 className="oml-dash-title">
-					{ __( 'Quizzes & exams', 'ohmylms' ) }
+					{ quiz ? quiz.title : __( 'Quizzes', 'ohmylms' ) }
 				</h1>
 				<Select
 					label={ __( 'Quiz', 'ohmylms' ) }
@@ -231,6 +260,32 @@ export function QuizBuilder() {
 					{ __( 'New quiz', 'ohmylms' ) }
 				</Button>
 			</header>
+			{ quiz?.canEdit && (
+				<p className="oml-dash-note">
+					{ quiz.questions.length
+						? __(
+								'Next: attach this quiz to a unit in a course.',
+								'ohmylms'
+							)
+						: __(
+								'Next: add a question, then attach this quiz to a course.',
+								'ohmylms'
+							) }{ ' ' }
+					{ quiz.questions.length > 0 && (
+						<button
+							type="button"
+							className="oml-dash-btn is-primary"
+							onClick={ () =>
+								openDestination( 'courses', {
+									attach: String( quiz.id ),
+								} )
+							}
+						>
+							{ __( 'Attach to a course', 'ohmylms' ) }
+						</button>
+					) }
+				</p>
+			) }
 			{ creating && (
 				<form
 					className="oml-dash-card"
@@ -247,7 +302,10 @@ export function QuizBuilder() {
 								setCurrent( 0 );
 								setFailed( false );
 								setMessage(
-									__( 'Quiz created as a draft.', 'ohmylms' )
+									__(
+										'Quiz created as a draft. Next: add a question, then attach it to a course.',
+										'ohmylms'
+									)
 								);
 							} )
 							.catch( ( failure: Error ) => {

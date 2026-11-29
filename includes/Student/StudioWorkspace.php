@@ -20,16 +20,17 @@ final class StudioWorkspace {
 	 */
 	private static function sections() {
 		return array(
-			'studio-home'     => array( 'home', __( 'Overview', 'ohmylms' ), 'home' ),
-			'studio-schools'  => array( 'schools', __( 'Schools', 'ohmylms' ), 'schools' ),
-			'studio-classes'  => array( 'classes', __( 'Classes', 'ohmylms' ), 'classes' ),
-			'studio-people'   => array( 'people', __( 'People', 'ohmylms' ), 'people' ),
-			'studio-courses'  => array( 'courses', __( 'Courses', 'ohmylms' ), 'content' ),
-			'studio-quizzes'  => array( 'quizzes', __( 'Quizzes & exams', 'ohmylms' ), 'content' ),
-			'studio-skills'   => array( 'skills', __( 'Skills', 'ohmylms' ), 'content' ),
-			'studio-content'  => array( 'content', __( 'Lessons & content', 'ohmylms' ), 'content' ),
-			'studio-settings' => array( 'settings', __( 'Branding & settings', 'ohmylms' ), 'settings' ),
-			'studio-design'   => array( 'showcase', __( 'Design system', 'ohmylms' ), 'owner' ),
+			'studio-home'      => array( 'home', __( 'Home', 'ohmylms' ), 'home' ),
+			'studio-courses'   => array( 'courses', __( 'Courses', 'ohmylms' ), 'content' ),
+			'studio-quizzes'   => array( 'quizzes', __( 'Quizzes', 'ohmylms' ), 'content' ),
+			'studio-skills'    => array( 'skills', __( 'Skills', 'ohmylms' ), 'content' ),
+			'studio-content'   => array( 'content', __( 'Lessons', 'ohmylms' ), 'content' ),
+			'studio-classes'   => array( 'classes', __( 'Classes', 'ohmylms' ), 'classes' ),
+			'studio-people'    => array( 'people', __( 'People', 'ohmylms' ), 'people' ),
+			'studio-gradebook' => array( 'gradebook', __( 'Gradebook', 'ohmylms' ), 'gradebook' ),
+			'studio-schools'   => array( 'schools', __( 'Schools', 'ohmylms' ), 'schools' ),
+			'studio-settings'  => array( 'settings', __( 'Settings', 'ohmylms' ), 'settings' ),
+			'studio-design'    => array( 'showcase', __( 'Design system', 'ohmylms' ), 'owner' ),
 		);
 	}
 

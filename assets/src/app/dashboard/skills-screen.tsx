@@ -104,6 +104,9 @@ export function SkillsScreen() {
 	return (
 		<section>
 			<header className="oml-page-bar">
+				<p className="oml-crumb">
+					<span>{ __( 'Skills', 'ohmylms' ) }</span>
+				</p>
 				<h1 className="oml-dash-title">
 					{ __( 'Skills', 'ohmylms' ) }
 				</h1>
@@ -117,6 +120,12 @@ export function SkillsScreen() {
 					</Button>
 				) }
 			</header>
+			<p className="oml-dash-note">
+				{ __(
+					'Next: pick a skill in the tree, or add one.',
+					'ohmylms'
+				) }
+			</p>
 			<ul className="oml-tree">
 				{ skills.map( ( skill ) => (
 					<li

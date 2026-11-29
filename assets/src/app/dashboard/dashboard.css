@@ -1040,3 +1040,77 @@ body.oml-dashboard-page {
 	color: var(--oml-muted);
 	font-size: var(--oml-font-size-sm, 13px);
 }
+
+.oml-dash-tools {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.oml-tasks {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 0 0 1rem;
+}
+
+.oml-crumb {
+	display: flex;
+	flex: 1 1 100%;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.35rem;
+	margin: 0;
+	color: var(--oml-muted);
+	font-size: var(--oml-font-size-sm, 13px);
+}
+
+.oml-crumb > * + *::before {
+	content: "/";
+	margin-right: 0.35rem;
+}
+
+.oml-command {
+	position: fixed;
+	z-index: 40;
+	top: 12vh;
+	left: 50%;
+	width: min(36rem, calc(100vw - 2rem));
+	margin: 0;
+	transform: translateX(-50%);
+}
+
+.oml-command-list {
+	max-height: 18rem;
+	margin: 0 0 0.75rem;
+	padding: 0;
+	overflow: auto;
+	list-style: none;
+}
+
+.oml-command-list button {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	width: 100%;
+	min-height: var(--oml-button-height-lg, 2.5rem);
+	padding: 0.4rem 0.65rem;
+	border: 0;
+	border-radius: var(--oml-radius-control, 8px);
+	background: transparent;
+	color: var(--oml-heading);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.oml-command-list button.is-active,
+.oml-command-list button:hover {
+	background: var(--oml-subtle, var(--oml-background));
+}
+
+.oml-command-hint {
+	color: var(--oml-muted);
+	font-size: var(--oml-font-size-sm, 13px);
+}
