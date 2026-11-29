@@ -1281,12 +1281,6 @@ final class AdminNavigation {
 		global $menu, $submenu;
 		$render = array( __CLASS__, 'render' );
 		add_menu_page( __( 'OhMyLMS', 'ohmylms' ), __( 'OhMyLMS', 'ohmylms' ), self::page_capability( 'dashboard' ), OHMYLMS_SLUG, $render, $icon, 6 );
-		if ( class_exists( \OhMyLMS\Student\StudioWorkspace::class ) && \OhMyLMS\Student\StudioWorkspace::available() ) {
-			$studio = add_submenu_page( OHMYLMS_SLUG, __( 'Studio', 'ohmylms' ), __( 'Studio', 'ohmylms' ), self::page_capability( 'dashboard' ), 'ohmylms-studio', '__return_null' );
-			if ( $studio ) {
-				add_action( 'load-' . $studio, array( __CLASS__, 'open_studio' ) );
-			}
-		}
 		$groups = self::groups();
 		foreach ( self::menu_order( array_keys( $groups ) ) as $id ) {
 			if ( ! self::can_open( $id ) ) {
@@ -1294,6 +1288,30 @@ final class AdminNavigation {
 			}
 			$group = $groups[ $id ];
 			add_submenu_page( OHMYLMS_SLUG, $group['label'], $group['label'], self::page_capability( $id ), $group['page'], $render );
+		}
+		// After Dashboard, so WordPress does not insert a second parent link ahead of it.
+		if ( class_exists( \OhMyLMS\Student\StudioWorkspace::class ) && \OhMyLMS\Student\StudioWorkspace::available() ) {
+			$studio = add_submenu_page( OHMYLMS_SLUG, __( 'Studio', 'ohmylms' ), __( 'Studio', 'ohmylms' ), self::page_capability( 'dashboard' ), 'ohmylms-studio', '__return_null' );
+			if ( $studio ) {
+				add_action( 'load-' . $studio, array( __CLASS__, 'open_studio' ) );
+				$items = $submenu[ OHMYLMS_SLUG ];
+				$last  = array_key_last( $items );
+				$entry = $items[ $last ];
+				unset( $items[ $last ] );
+				$rebuilt = array();
+				$placed  = false;
+				foreach ( $items as $item ) {
+					$rebuilt[] = $item;
+					if ( ! $placed && OHMYLMS_SLUG === ( $item[2] ?? '' ) ) {
+						$rebuilt[] = $entry;
+						$placed    = true;
+					}
+				}
+				if ( ! $placed ) {
+					array_unshift( $rebuilt, $entry );
+				}
+				$submenu[ OHMYLMS_SLUG ] = $rebuilt; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Places Studio under Dashboard.
+			}
 		}
 		if ( '' === $badge ) {
 			return;
