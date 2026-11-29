@@ -12,7 +12,13 @@ import type { Person } from './types';
  * @param props.view   student, teacher, parent or invitations.
  */
 export function People( { school, view }: { school: number; view: string } ) {
-	const [ role, setRole ] = useState( 'student' );
+	const [ role, setRole ] = useState( () => {
+		const asked = new URLSearchParams( window.location.search ).get(
+			'role'
+		);
+		return asked === 'teacher' || asked === 'parent' ? asked : 'student';
+	} );
+	const [ localView, setLocalView ] = useState( view );
 	const [ rows, setRows ] = useState< Person[] >( [] );
 	const [ pending, setPending ] = useState<
 		Array< { id: number; email: string; role: string } >
@@ -23,10 +29,21 @@ export function People( { school, view }: { school: number; view: string } ) {
 	const canManage = boot().canManage;
 
 	useEffect( () => {
+		setLocalView( view );
 		if ( view === 'student' || view === 'teacher' || view === 'parent' ) {
 			setRole( view );
 		}
 	}, [ view ] );
+
+	useEffect( () => {
+		if (
+			new URLSearchParams( window.location.search ).get( 'create' ) !==
+			'invite'
+		) {
+			return;
+		}
+		document.getElementById( 'oml-invite-email' )?.focus();
+	}, [] );
 
 	useEffect( () => {
 		const requested = role === 'parent' ? 'guardian' : role;
@@ -41,9 +58,51 @@ export function People( { school, view }: { school: number; view: string } ) {
 		} );
 	}, [ role, school, search, message ] );
 
+	const showing = localView === 'invitations' ? 'invitations' : role;
+
 	return (
 		<section>
-			{ view !== 'invitations' && (
+			<div
+				className="oml-dash-actions"
+				role="tablist"
+				aria-label={ __( 'People', 'ohmylms' ) }
+			>
+				{ (
+					[
+						[ 'student', __( 'Students', 'ohmylms' ) ],
+						[ 'teacher', __( 'Teachers', 'ohmylms' ) ],
+						[ 'parent', __( 'Parents', 'ohmylms' ) ],
+						[ 'invitations', __( 'Invitations', 'ohmylms' ) ],
+					] as const
+				 ).map( ( [ id, label ] ) => (
+					<button
+						key={ id }
+						type="button"
+						role="tab"
+						aria-selected={ showing === id }
+						className={
+							showing === id
+								? 'oml-dash-btn is-primary'
+								: 'oml-dash-btn'
+						}
+						onClick={ () => {
+							setLocalView( id );
+							if ( id !== 'invitations' ) {
+								setRole( id );
+							}
+						} }
+					>
+						{ label }
+					</button>
+				) ) }
+			</div>
+			<p className="oml-dash-note">
+				{ __(
+					'Next: choose Students, Teachers or Parents, then send an invitation.',
+					'ohmylms'
+				) }
+			</p>
+			{ showing !== 'invitations' && (
 				<Field label={ __( 'Search', 'ohmylms' ) }>
 					<input
 						value={ search }
@@ -78,6 +137,7 @@ export function People( { school, view }: { school: number; view: string } ) {
 					<h2>{ __( 'Add', 'ohmylms' ) }</h2>
 					<Field label={ __( 'Email', 'ohmylms' ) }>
 						<input
+							id="oml-invite-email"
 							type="email"
 							required
 							value={ email }
@@ -152,7 +212,7 @@ export function People( { school, view }: { school: number; view: string } ) {
 					{ __( 'No pending invitations.', 'ohmylms' ) }
 				</p>
 			) }
-			{ view !== 'invitations' && (
+			{ showing !== 'invitations' && (
 				<table className="oml-dash-table">
 					<tbody>
 						{ rows.map( ( row ) => (

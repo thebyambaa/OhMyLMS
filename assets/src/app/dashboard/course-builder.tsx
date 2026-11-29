@@ -7,6 +7,7 @@ import { IconButton } from '../../ui/IconButton';
 import { Input } from '../../ui/Input';
 import { Select } from '../../ui/Select';
 import { api } from './api';
+import { remember } from './command-palette';
 import { ConfirmRemove } from './confirm-remove';
 import { canOpenGradebook, GradebookPanel } from './gradebook-panel';
 import {
@@ -94,6 +95,9 @@ export function CourseBuilder() {
 	const [ pending, setPending ] = useState< Pending | null >( null );
 	const [ pendingError, setPendingError ] = useState( '' );
 	const [ showGrades, setShowGrades ] = useState( false );
+	const attachId = Number(
+		new URLSearchParams( window.location.search ).get( 'attach' ) || 0
+	);
 
 	function loadCourses() {
 		void api< { courses: Array< { id: number; title: string } > } >(
@@ -104,6 +108,28 @@ export function CourseBuilder() {
 	useEffect( loadCourses, [] );
 
 	useEffect( () => {
+		if (
+			new URLSearchParams( window.location.search ).get( 'create' ) ===
+			'course'
+		) {
+			setCreating( true );
+		}
+		const onNav = ( event: Event ) => {
+			const detail = (
+				event as CustomEvent< { create?: string; course?: string } >
+			 ).detail;
+			if ( detail?.create === 'course' ) {
+				setCreating( true );
+			}
+			if ( detail?.course ) {
+				setCourseId( Number( detail.course ) );
+			}
+		};
+		window.addEventListener( 'ohmylms-nav', onNav );
+		return () => window.removeEventListener( 'ohmylms-nav', onNav );
+	}, [] );
+
+	useEffect( () => {
 		if ( ! courseId ) {
 			setTree( null );
 			return;
@@ -112,6 +138,14 @@ export function CourseBuilder() {
 			( body ) => {
 				setTree( body );
 				setCourseName( body.title );
+				remember( {
+					kind: 'course',
+					id: body.id,
+					title: body.title,
+				} );
+				if ( body.canEdit && body.units.length === 0 ) {
+					setAddingUnit( true );
+				}
 			}
 		);
 	}, [ courseId, message ] );
@@ -240,8 +274,20 @@ export function CourseBuilder() {
 	return (
 		<section className="oml-builder">
 			<header className="oml-page-bar">
+				<p className="oml-crumb">
+					<button
+						type="button"
+						className="oml-dash-btn"
+						onClick={ () => setCourseId( 0 ) }
+					>
+						{ __( 'Courses', 'ohmylms' ) }
+					</button>
+					<span>
+						{ tree ? tree.title : __( 'Choose one', 'ohmylms' ) }
+					</span>
+				</p>
 				<h1 className="oml-dash-title">
-					{ __( 'Courses', 'ohmylms' ) }
+					{ tree ? tree.title : __( 'Courses', 'ohmylms' ) }
 				</h1>
 				<Select
 					label={ __( 'Course', 'ohmylms' ) }
@@ -284,6 +330,7 @@ export function CourseBuilder() {
 								setCreating( false );
 								loadCourses();
 								setCourseId( created.id );
+								setAddingUnit( true );
 								done(
 									__(
 										'Course created as a draft.',
@@ -310,6 +357,19 @@ export function CourseBuilder() {
 						{ __( 'Create course', 'ohmylms' ) }
 					</Button>
 				</form>
+			) }
+			{ attachId > 0 && (
+				<p className="oml-dash-note">
+					{ __(
+						'Next: choose the course, then attach this quiz to a unit.',
+						'ohmylms'
+					) }
+				</p>
+			) }
+			{ tree && tree.canEdit && tree.units.length === 0 && (
+				<p className="oml-dash-note">
+					{ __( 'Next: name the first unit.', 'ohmylms' ) }
+				</p>
 			) }
 			{ tree && (
 				<div className="oml-builder-grid">
@@ -494,6 +554,59 @@ export function CourseBuilder() {
 														'ohmylms'
 													) }
 												</Button>
+												{ attachId > 0 && (
+													<Button
+														variant="primary"
+														size="sm"
+														loading={
+															busy ===
+															`attach-${ unit.id }`
+														}
+														onClick={ () => {
+															setBusy(
+																`attach-${ unit.id }`
+															);
+															void api(
+																`/studio/units/${ unit.id }/items`,
+																{
+																	method: 'POST',
+																	body: JSON.stringify(
+																		{
+																			kind: 'quiz',
+																			quiz_id:
+																				attachId,
+																			title: __(
+																				'Quiz',
+																				'ohmylms'
+																			),
+																		}
+																	),
+																}
+															)
+																.then( () =>
+																	done(
+																		__(
+																			'Quiz attached to this unit.',
+																			'ohmylms'
+																		)
+																	)
+																)
+																.catch(
+																	(
+																		failure: Error
+																	) =>
+																		fail(
+																			failure
+																		)
+																);
+														} }
+													>
+														{ __(
+															'Attach quiz',
+															'ohmylms'
+														) }
+													</Button>
+												) }
 												<Button
 													variant="tertiary"
 													size="sm"
