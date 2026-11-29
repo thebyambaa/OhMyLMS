@@ -2,6 +2,7 @@ import { useEffect, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import { api, boot } from './api';
 import { Field } from './field';
+import { canOpenGradebook, GradebookPanel } from './gradebook-panel';
 
 /**
  * Three-step class wizard. The school’s current year is used when none is chosen.
@@ -19,6 +20,9 @@ export function Classes( { school }: { school: number } ) {
 	const [ rows, setRows ] = useState<
 		Array< { id: number; name: string; cells: string[] } >
 	>( [] );
+	const [ book, setBook ] = useState< { id: number; name: string } | null >(
+		null
+	);
 	const canManage = boot().canManage;
 	useEffect( () => {
 		void api< {
@@ -27,6 +31,16 @@ export function Classes( { school }: { school: number } ) {
 			setRows( body.classes )
 		);
 	}, [ school, message ] );
+	if ( book ) {
+		return (
+			<GradebookPanel
+				level="class"
+				id={ book.id }
+				title={ book.name }
+				onClose={ () => setBook( null ) }
+			/>
+		);
+	}
 	return (
 		<section>
 			{ canManage && school > 0 && (
@@ -147,6 +161,23 @@ export function Classes( { school }: { school: number } ) {
 					{ rows.map( ( row ) => (
 						<li key={ row.id }>
 							{ row.name } — { row.cells.join( ', ' ) }
+							{ canOpenGradebook() && (
+								<>
+									{ ' ' }
+									<button
+										type="button"
+										className="oml-dash-btn"
+										onClick={ () =>
+											setBook( {
+												id: row.id,
+												name: row.name,
+											} )
+										}
+									>
+										{ __( 'Gradebook', 'ohmylms' ) }
+									</button>
+								</>
+							) }
 						</li>
 					) ) }
 				</ul>

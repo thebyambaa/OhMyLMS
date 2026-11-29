@@ -6,7 +6,9 @@ import { Badge } from '../../../ui/Badge';
 import { ListTableSelect } from '../../../ui/ListTable';
 import { normalizeApiError } from '../../lib/api';
 import { createView, deleteView, getContext, listViews } from './api';
+import { useGradebookLock } from './lock';
 import {
+	applyLock,
 	cellTone,
 	groupScopes,
 	LEGEND_SOURCES,
@@ -43,10 +45,11 @@ export const SECTION_PATHS: Record< Section, string > = {
  */
 export function useGradebookQuery() {
 	const [ params, setParams ] = useSearchParams();
+	const lock = useGradebookLock();
 	const key = params.toString();
 	const query = useMemo(
-		() => queryFromParams( new URLSearchParams( key ) ),
-		[ key ]
+		() => applyLock( queryFromParams( new URLSearchParams( key ) ), lock ),
+		[ key, lock ]
 	);
 	const update = useCallback(
 		( change: Partial< GradebookQuery >, replace = false ) => {
@@ -98,7 +101,8 @@ export function ScopeSelect( {
 	context: GradebookContext;
 	onChange: ( scope: string ) => void;
 } ) {
-	if ( context.scopes.length < 2 ) {
+	const lock = useGradebookLock();
+	if ( undefined !== lock.scope || context.scopes.length < 2 ) {
 		return null;
 	}
 	const { top, groups } = groupScopes( context.scopes );
@@ -152,8 +156,10 @@ export function ViewActions( {
 	onExport: ( () => Promise< void > | void ) | null;
 } ) {
 	const navigate = useNavigate();
-	const views = useLoad< SavedView[] >( 'views', ( signal ) =>
-		listViews( signal )
+	const lock = useGradebookLock();
+	const views = useLoad< SavedView[] >(
+		lock.embedded ? null : 'views',
+		( signal ) => listViews( signal )
 	);
 	const [ picked, setPicked ] = useState( '' );
 	const [ message, setMessage ] = useState< {
@@ -249,6 +255,46 @@ export function ViewActions( {
 				),
 			} );
 		}
+	}
+
+	const exportButton = onExport && (
+		<Button
+			variant="primary"
+			size="compact"
+			disabled={ busy }
+			onClick={ async () => {
+				setBusy( true );
+				try {
+					await onExport();
+				} catch ( error ) {
+					setMessage( {
+						status: 'error',
+						text: normalizeApiError( error ).message,
+					} );
+				} finally {
+					setBusy( false );
+				}
+			} }
+		>
+			{ __( 'Export CSV', 'ohmylms' ) }
+		</Button>
+	);
+	// Inside another screen the address and the saved views are not this page's: only the export stays.
+	if ( lock.embedded ) {
+		return (
+			<div className="ohmylms-gradebook-actions">
+				{ exportButton }
+				{ message && (
+					<Notice
+						status={ message.status }
+						onRemove={ () => setMessage( null ) }
+						className="ohmylms-gradebook-actions__notice"
+					>
+						{ message.text }
+					</Notice>
+				) }
+			</div>
+		);
 	}
 
 	return (
@@ -350,28 +396,7 @@ export function ViewActions( {
 			<Button variant="secondary" size="compact" onClick={ share }>
 				{ __( 'Share', 'ohmylms' ) }
 			</Button>
-			{ onExport && (
-				<Button
-					variant="primary"
-					size="compact"
-					disabled={ busy }
-					onClick={ async () => {
-						setBusy( true );
-						try {
-							await onExport();
-						} catch ( error ) {
-							setMessage( {
-								status: 'error',
-								text: normalizeApiError( error ).message,
-							} );
-						} finally {
-							setBusy( false );
-						}
-					} }
-				>
-					{ __( 'Export CSV', 'ohmylms' ) }
-				</Button>
-			) }
+			{ exportButton }
 			{ message && (
 				<Notice
 					status={ message.status }
@@ -549,6 +574,10 @@ export function CourseSelect( {
 	onChange: ( course: number ) => void;
 	optional?: boolean;
 } ) {
+	const lock = useGradebookLock();
+	if ( lock.course ) {
+		return null;
+	}
 	return (
 		<ListTableSelect
 			label={ __( 'Course', 'ohmylms' ) }

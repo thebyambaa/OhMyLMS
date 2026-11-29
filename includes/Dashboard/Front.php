@@ -34,6 +34,10 @@ final class Front {
 			return;
 		}
 		\OhMyLMS\Design\Ui::enqueue();
+		// The gradebook inside the Studio uses the WordPress dialogs and notices.
+		if ( current_user_can( \OhMyLMS\Gradebook\Access::CAPABILITY ) ) {
+			wp_enqueue_style( 'wp-components' );
+		}
 		$directory = defined( 'OHMYLMS_SOURCE_ASSETS' ) && OHMYLMS_SOURCE_ASSETS ? 'build/sdk' : 'assets/dist/admin';
 		$asset     = OHMYLMS_DIR . '/' . $directory . '/admin-app-dashboard.asset.php';
 		$script    = OHMYLMS_DIR . '/' . $directory . '/admin-app-dashboard.js';

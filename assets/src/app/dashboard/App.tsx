@@ -271,7 +271,7 @@ export function App() {
 			{ section === 'courses' && <CourseBuilder /> }
 			{ section === 'quizzes' && <QuizBuilder /> }
 			{ section === 'skills' && <SkillsScreen /> }
-			{ section === 'gradebook' && <Gradebook /> }
+			{ section === 'gradebook' && <Gradebook onOpen={ go } /> }
 			{ section === 'reports' && <Reports /> }
 			{ section === 'commerce' && <Commerce /> }
 			{ section === 'settings' && (

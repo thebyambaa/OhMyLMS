@@ -8,6 +8,7 @@ import { getRoster } from './api';
 import { CellDialog } from './CellDialog';
 import { rosterCsv } from './exports';
 import { GradeGrid, type GridColumn, type GridRow } from './GradeGrid';
+import { useGradebookLock } from './lock';
 import {
 	cellDescription,
 	cellText,
@@ -32,6 +33,7 @@ import { useLoad } from './useLoad';
  */
 export default function RosterPage() {
 	const { query, update, linkTo, search } = useGradebookQuery();
+	const lock = useGradebookLock();
 	const context = useGradebookContext( query.scope );
 	const classes = context.data?.classes ?? [];
 	useEffect( () => {
@@ -170,32 +172,34 @@ export default function RosterPage() {
 									update( { scope, classId: 0 } )
 								}
 							/>
-							<ListTableSelect
-								label={ __( 'Roster', 'ohmylms' ) }
-								value={ String( query.classId ) }
-								options={ [
-									...( query.classId
-										? []
-										: [
-												{
-													value: '0',
-													label: __(
-														'Choose a class',
-														'ohmylms'
-													),
-												},
-											] ),
-									...classes.map( ( item ) => ( {
-										value: String( item.id ),
-										label: item.school_name
-											? `${ item.name } (${ item.school_name })`
-											: item.name,
-									} ) ),
-								] }
-								onChange={ ( value ) =>
-									update( { classId: Number( value ) } )
-								}
-							/>
+							{ ! lock.classId && (
+								<ListTableSelect
+									label={ __( 'Roster', 'ohmylms' ) }
+									value={ String( query.classId ) }
+									options={ [
+										...( query.classId
+											? []
+											: [
+													{
+														value: '0',
+														label: __(
+															'Choose a class',
+															'ohmylms'
+														),
+													},
+												] ),
+										...classes.map( ( item ) => ( {
+											value: String( item.id ),
+											label: item.school_name
+												? `${ item.name } (${ item.school_name })`
+												: item.name,
+										} ) ),
+									] }
+									onChange={ ( value ) =>
+										update( { classId: Number( value ) } )
+									}
+								/>
+							) }
 						</div>
 						<br className="clear" />
 					</div>

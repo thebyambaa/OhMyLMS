@@ -8,6 +8,7 @@ import { Input } from '../../ui/Input';
 import { Select } from '../../ui/Select';
 import { api } from './api';
 import { ConfirmRemove } from './confirm-remove';
+import { canOpenGradebook, GradebookPanel } from './gradebook-panel';
 import {
 	createCourse,
 	deleteUnit,
@@ -92,6 +93,7 @@ export function CourseBuilder() {
 	const [ itemName, setItemName ] = useState( '' );
 	const [ pending, setPending ] = useState< Pending | null >( null );
 	const [ pendingError, setPendingError ] = useState( '' );
+	const [ showGrades, setShowGrades ] = useState( false );
 
 	function loadCourses() {
 		void api< { courses: Array< { id: number; title: string } > } >(
@@ -219,6 +221,22 @@ export function CourseBuilder() {
 		);
 	}
 
+	if ( showGrades && courseId ) {
+		return (
+			<GradebookPanel
+				level="course"
+				id={ courseId }
+				title={
+					courseName ||
+					courses.find( ( course ) => course.id === courseId )
+						?.title ||
+					__( 'Course', 'ohmylms' )
+				}
+				onClose={ () => setShowGrades( false ) }
+			/>
+		);
+	}
+
 	return (
 		<section className="oml-builder">
 			<header className="oml-page-bar">
@@ -248,6 +266,11 @@ export function CourseBuilder() {
 				>
 					{ __( 'New course', 'ohmylms' ) }
 				</Button>
+				{ courseId > 0 && canOpenGradebook() && (
+					<Button onClick={ () => setShowGrades( true ) }>
+						{ __( 'Gradebook', 'ohmylms' ) }
+					</Button>
+				) }
 			</header>
 			{ creating && (
 				<form

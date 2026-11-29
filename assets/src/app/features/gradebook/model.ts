@@ -1,4 +1,5 @@
 import { __, sprintf } from '@wordpress/i18n';
+import type { GradebookLockValue } from './lock';
 import type {
 	Cell,
 	CellState,
@@ -74,6 +75,25 @@ export function queryFromParams( params: URLSearchParams ): GradebookQuery {
 		page: Math.max( 1, positive( params.get( 'page' ) ) ),
 		classId: positive( params.get( 'class' ) ),
 		learner: positive( params.get( 'learner' ) ),
+	};
+}
+
+/**
+ * Force the values an embedding screen has fixed onto a query.
+ *
+ * @param query Query read from the address.
+ * @param lock  What the embedding screen fixed.
+ * @return Query with the locked scope, course and class.
+ */
+export function applyLock(
+	query: GradebookQuery,
+	lock: GradebookLockValue
+): GradebookQuery {
+	return {
+		...query,
+		...( undefined !== lock.scope ? { scope: lock.scope } : {} ),
+		...( lock.course ? { course: lock.course } : {} ),
+		...( lock.classId ? { classId: lock.classId } : {} ),
 	};
 }
 

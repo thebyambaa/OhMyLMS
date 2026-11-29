@@ -7,6 +7,7 @@ import {
 } from './exports';
 import { grid, mastery, rollup, roster, transcript, SCALE } from './fixtures';
 import {
+	applyLock,
 	cellDescription,
 	cellText,
 	cellTone,
@@ -64,6 +65,28 @@ describe( 'gradebook query', () => {
 		const params = paramsFromQuery( query );
 		expect( params.toString() ).toBe( 'course=12&audience=individuals' );
 		expect( queryFromParams( params ) ).toEqual( query );
+	} );
+} );
+
+describe( 'locked query', () => {
+	const open = queryFromParams(
+		new URLSearchParams( 'scope=all&course=3&class=9&learner=4' )
+	);
+	it( 'leaves the query alone without a lock', () => {
+		expect( applyLock( open, {} ) ).toEqual( open );
+	} );
+	it( 'forces the locked scope, course and class over the address', () => {
+		expect(
+			applyLock( open, { scope: 'class:7', course: 12, classId: 7 } )
+		).toMatchObject( {
+			scope: 'class:7',
+			course: 12,
+			classId: 7,
+			learner: 4,
+		} );
+	} );
+	it( 'lets an empty scope lock to the user own scope', () => {
+		expect( applyLock( open, { scope: '' } ).scope ).toBe( '' );
 	} );
 } );
 

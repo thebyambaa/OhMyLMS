@@ -10,6 +10,7 @@ import {
 	roster,
 	transcript,
 } from './fixtures';
+import { GradebookLock, type GradebookLockValue } from './lock';
 import MasteryPage from './MasteryPage';
 import RollupPage from './RollupPage';
 import RosterPage from './RosterPage';
@@ -215,5 +216,61 @@ describe( 'Org roll-up', () => {
 		expect( screen.getByLabelText( 'address' ) ).toHaveTextContent(
 			'/content-hub/gradebook/roster?class=7'
 		);
+	} );
+} );
+
+describe( 'embedded in another screen', () => {
+	function embed(
+		lock: GradebookLockValue,
+		element: JSX.Element,
+		route: string
+	) {
+		return render(
+			<GradebookLock.Provider value={ lock }>
+				<MemoryRouter initialEntries={ [ route ] }>
+					{ element }
+					<Search />
+				</MemoryRouter>
+			</GradebookLock.Provider>
+		);
+	}
+
+	it( 'opens one class with no scope or roster picker and no saved views', async () => {
+		embed(
+			{ scope: 'class:7', classId: 7, embedded: true },
+			<RosterPage />,
+			'/content-hub/gradebook/roster?scope=all&class=9'
+		);
+		await screen.findByRole( 'grid', {
+			name: 'Grades of Grade 8A across its courses',
+		} );
+		expect( mocked.getContext ).toHaveBeenCalledWith(
+			'class:7',
+			expect.anything()
+		);
+		expect( mocked.getRoster ).toHaveBeenCalledWith(
+			'class:7',
+			7,
+			expect.anything()
+		);
+		expect( screen.queryByLabelText( 'School or class' ) ).toBeNull();
+		expect( screen.queryByLabelText( 'Roster' ) ).toBeNull();
+		expect( screen.queryByRole( 'button', { name: 'Share' } ) ).toBeNull();
+		expect( screen.queryByLabelText( 'Saved views' ) ).toBeNull();
+		expect( mocked.listViews ).not.toHaveBeenCalled();
+		expect(
+			screen.getByRole( 'button', { name: 'Export CSV' } )
+		).toBeInTheDocument();
+	} );
+
+	it( 'keeps the pickers outside an embed', async () => {
+		show( <RosterPage />, '/content-hub/gradebook/roster?class=7' );
+		await screen.findByRole( 'grid' );
+		expect(
+			screen.getByLabelText( 'School or class' )
+		).toBeInTheDocument();
+		expect(
+			screen.getByRole( 'button', { name: 'Share' } )
+		).toBeInTheDocument();
 	} );
 } );
