@@ -16,8 +16,6 @@ export const QUESTION_TYPE_GROUPS = [
 			'long-text',
 			'fill-in-the-blank',
 			'statement',
-			'poll',
-			'word-cloud',
 		],
 	],
 	[
@@ -41,16 +39,23 @@ export const QUESTION_TYPE_GROUPS = [
 	[
 		'Activities and games',
 		[
-			'spin-wheel',
 			'gameshow',
 			'hangman',
+			'timed-true-false',
+			'whack-a-mole',
+			'flying-fruit',
+		],
+	],
+	[
+		'Engage, not scored',
+		[
+			'poll',
+			'word-cloud',
+			'spin-wheel',
 			'open-box',
 			'speaking-cards',
 			'flip-tiles',
 			'flashcards',
-			'timed-true-false',
-			'whack-a-mole',
-			'flying-fruit',
 		],
 	],
 	[ 'Mathematics', [ 'numerical', 'structured', 'expression', 'graphing' ] ],

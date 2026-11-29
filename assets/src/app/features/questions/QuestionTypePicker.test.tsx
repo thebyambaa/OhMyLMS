@@ -42,6 +42,31 @@ describe( 'groupQuestionTypes', () => {
 		] );
 	} );
 
+	it( 'lists every unscored type in the Engage group, not under Games', () => {
+		const ids = [
+			'slide',
+			'poll',
+			'word-cloud',
+			'flashcards',
+			'flip-tiles',
+			'open-box',
+			'spin-wheel',
+			'speaking-cards',
+			'hangman',
+		];
+		const sections = groupQuestionTypes(
+			ids.map( ( id ) => type( id, id ) )
+		);
+		expect( sections.map( ( section ) => section.id ) ).toEqual( [
+			'games',
+			'engage',
+		] );
+		expect( sections[ 0 ]?.types.map( ( item ) => item.id ) ).toEqual( [
+			'hangman',
+		] );
+		expect( sections[ 1 ]?.types ).toHaveLength( 8 );
+	} );
+
 	it( 'filters by label and drops empty sections', () => {
 		const sections = groupQuestionTypes( types, ' CHOICE ' );
 		expect( sections ).toHaveLength( 1 );
