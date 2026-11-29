@@ -124,7 +124,7 @@ final class AdminNavigation {
 			),
 			'content'    => array(
 				'page'  => 'ohmylms-content',
-				'label' => __( 'Teaching', 'ohmylms' ),
+				'label' => __( 'Courses', 'ohmylms' ),
 				'tabs'  => array(
 					'courses' => array(
 						'label'      => __( 'Courses', 'ohmylms' ),
@@ -1281,6 +1281,12 @@ final class AdminNavigation {
 		global $menu, $submenu;
 		$render = array( __CLASS__, 'render' );
 		add_menu_page( __( 'OhMyLMS', 'ohmylms' ), __( 'OhMyLMS', 'ohmylms' ), self::page_capability( 'dashboard' ), OHMYLMS_SLUG, $render, $icon, 6 );
+		if ( class_exists( \OhMyLMS\Student\StudioWorkspace::class ) && \OhMyLMS\Student\StudioWorkspace::available() ) {
+			$studio = add_submenu_page( OHMYLMS_SLUG, __( 'Studio', 'ohmylms' ), __( 'Studio', 'ohmylms' ), self::page_capability( 'dashboard' ), 'ohmylms-studio', '__return_null' );
+			if ( $studio ) {
+				add_action( 'load-' . $studio, array( __CLASS__, 'open_studio' ) );
+			}
+		}
 		$groups = self::groups();
 		foreach ( self::menu_order( array_keys( $groups ) ) as $id ) {
 			if ( ! self::can_open( $id ) ) {
@@ -1344,7 +1350,18 @@ final class AdminNavigation {
 	}
 
 	/**
-	 * Remove the Dashboard submenu so WordPress links the main menu directly to Teaching. Retain the public callback
+	 * Leave wp-admin for the front studio. The menu item is only registered when the person may open it.
+	 */
+	public static function open_studio() {
+		if ( ! class_exists( \OhMyLMS\Student\StudioWorkspace::class ) || ! \OhMyLMS\Student\StudioWorkspace::available() ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to access this page.', 'ohmylms' ), '', array( 'response' => 403 ) );
+		}
+		wp_safe_redirect( \OhMyLMS\Student\StudioWorkspace::url() );
+		exit;
+	}
+
+	/**
+	 * Remove the Dashboard submenu so WordPress links the main menu directly to Courses. Retain the public callback
 	 * name and registered dashboard route for existing integrations.
 	 */
 	public static function hide_dashboard_entry() {
