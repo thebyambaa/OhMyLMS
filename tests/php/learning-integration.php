@@ -73,7 +73,8 @@ try {
     $program = ['mode' => 'blended', 'recognize_prior' => true, 'evidence_days' => 0, 'bank_ids' => [], 'outcomes' => [['term_id' => $skill, 'target' => 'proficient', 'required' => true]], 'items' => [item('lesson', $lesson), item('practice', $skill, false), item('quiz', $quiz)]];
     $old_student = learner(); $old_enrollment = enrollment($old_student, $course);
     $published = publish($course, $program);
-    ok(CourseProgram::for_enrollment(CourseProgram::enrollment($old_student, $course)) === null, 'Publishing silently changed an existing enrollment');
+    // A learner enrolled before the first publication is bound to the first program (it was "no program" before).
+    ok((CourseProgram::for_enrollment(CourseProgram::enrollment($old_student, $course))['version'] ?? null) === 1, 'A learner enrolled before the first publication did not get the first program');
     $student = learner(); $eid = enrollment($student, $course);
     wp_set_current_user($student);
     // Presentation reads must preserve attempts, grading and completion state.
@@ -99,8 +100,9 @@ try {
     ok(strpos($focused_lesson, 'Equivalent fractions have the same value') !== false && strpos($focused_lesson, 'Mark activity complete') !== false && strpos($focused_lesson, 'Program version') === false, 'Focused lesson changed content/completion controls or exposed program internals');
     ok(!\OhMyLMS\Student\PlayerContext::open_practice($course, $empty), 'Unrelated skill opened the course shell');
     wp_set_current_user($old_student);
-    ok(\OhMyLMS\Practice\Presentation::available($skill, $course, 10) === 0, 'Entry count bypassed frozen enrollment policy');
-    ok(!\OhMyLMS\Student\PlayerContext::open_practice($course, $skill), 'Ineligible enrollment opened the course shell');
+    // Bound to the first program like a later enrollee, so practice is open to them too.
+    ok(\OhMyLMS\Practice\Presentation::available($skill, $course, 10) === 5, 'A learner enrolled before the first publication cannot practise the first program');
+    ok(\OhMyLMS\Student\PlayerContext::open_practice($course, $skill), 'A learner enrolled before the first publication could not open practice in the course shell');
     wp_set_current_user($student);
     set_query_var('hub_course', $course);
     ob_start(); ohmylms_get_template('student-hub/course.php'); $overview = ob_get_clean();

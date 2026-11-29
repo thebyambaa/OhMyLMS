@@ -160,9 +160,24 @@ try {
 				10,
 				3
 			);
-			if ( '' === (string) ( \OhMyLMS\AI\Settings::get()['model'] ?? '' ) || '' === \OhMyLMS\AI\Settings::api_key() ) {
-				matcher_check( false, 'The AI client needs a provider, model and key configured on this site to run this test.' );
+			// The stand-in provider answers every call, so a model and key only pass the "configured" gate here
+			// and are never sent anywhere. Set them for this process when the site has none (a fresh install).
+			if ( ! \OhMyLMS\AI\Settings::connection_configured() ) {
+				$stand_in = static function ( $value ) {
+					return array_merge(
+						is_array( $value ) ? $value : array(),
+						array(
+							'provider' => 'anthropic',
+							'model'    => 'stand-in-model',
+						)
+					);
+				};
+				// A missing option only passes through the default_option filter.
+				add_filter( 'option_' . \OhMyLMS\AI\Settings::OPTION, $stand_in );
+				add_filter( 'default_option_' . \OhMyLMS\AI\Settings::OPTION, $stand_in );
+				putenv( 'OHMYLMS_AI_API_KEY=stand-in-key-never-sent' );
 			}
+			matcher_check( \OhMyLMS\AI\Settings::connection_configured(), 'The AI client is not configured for this test.' );
 
 			// A small curriculum: a syllabus with two skills, and one skill outside it.
 			$syllabus = Items::create(

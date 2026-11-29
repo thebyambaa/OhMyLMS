@@ -395,8 +395,8 @@
 			"gzip": 5600
 		},
 		"chunks/admin-app-dashboard-gradebook-embed.css": {
-			"raw": 9900,
-			"gzip": 2300
+			"raw": 13500,
+			"gzip": 2980
 		},
 		"chunks/admin-app-dashboard-gradebook-embed.js": {
 			"raw": 23000,

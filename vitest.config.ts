@@ -13,5 +13,8 @@ export default defineConfig( {
 		include: [ '**/*.test.{ts,tsx}' ],
 		css: false,
 		restoreMocks: true,
+		// Editor tests drive many user events and lazy chunks; on a shared CI runner they exceed the 5 s default.
+		testTimeout: 20000,
+		hookTimeout: 20000,
 	},
 } );

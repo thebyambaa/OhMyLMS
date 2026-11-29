@@ -74,4 +74,7 @@ wp language core install mn
 wp eval '\OhMyLMS\Cohorts\CohortSchema::ensure(); \OhMyLMS\Gradebook\Schema::ensure(); \OhMyLMS\Automation\RuleStore::ensure(); \OhMyLMS\Integrations\Webhooks\Includes\WebhooksMigration::ensure_schema(); \OhMyLMS\Certificates\IssuedSchema::install(); \OhMyLMS\Student\EnrolmentSchema::install();'
 # integrations-rest-integration expects the MCP integration switched on, as on the Local site.
 wp eval '$s = (array) get_option( "ohmylms_integrations", array() ); $s["mcp"] = array_merge( (array) ( $s["mcp"] ?? array() ), array( "is_enable" => 1 ) ); update_option( "ohmylms_integrations", $s );'
+# course-links-integration needs the published learner hub page (it is only created for a logged-in administrator,
+# which `wp plugin activate` is not), as on the Local site.
+wp eval 'wp_set_current_user( 1 ); \OhMyLMS\Student\Hub::install_page();'
 wp plugin list --status=active --field=name

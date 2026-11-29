@@ -15,6 +15,7 @@ import {
 import { SECTION_PATHS } from '../features/gradebook/shared';
 import type { Section } from '../features/gradebook/types';
 import { boot } from './api';
+import './gradebook-embed.css';
 
 const CourseStudentsPage = lazy(
 	() => import( '../features/gradebook/CourseStudentsPage' )
