@@ -1,7 +1,21 @@
 import { useEffect, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import { api, boot } from './api';
+import { openDestination, recentItems } from './command-palette';
 import type { Summary } from './types';
+
+function recentTarget( kind: string, id: number ) {
+	if ( kind === 'course' ) {
+		return {
+			section: 'courses',
+			extra: { course: String( id ) },
+		};
+	}
+	if ( kind === 'quiz' ) {
+		return { section: 'quizzes', extra: { quiz: String( id ) } };
+	}
+	return { section: 'skills', extra: {} };
+}
 
 function drillTitle( level: string ) {
 	if ( level === 'students' ) {
@@ -97,6 +111,58 @@ export function Home( {
 				const lead = card.value.match( /[\d.]+/ );
 				return lead ? Number( lead[ 0 ] ) > 0 : false;
 			} );
+	const nav = boot().nav;
+	const tasks: Array< {
+		label: string;
+		section: string;
+		extra: Record< string, string >;
+	} > = [];
+	if ( nav.includes( 'content' ) ) {
+		tasks.push( {
+			label: __( 'New course', 'ohmylms' ),
+			section: 'courses',
+			extra: { create: 'course' },
+		} );
+		tasks.push( {
+			label: __( 'New quiz', 'ohmylms' ),
+			section: 'quizzes',
+			extra: { create: 'quiz' },
+		} );
+		tasks.push( {
+			label: __( 'Skills', 'ohmylms' ),
+			section: 'skills',
+			extra: {},
+		} );
+	}
+	if ( nav.includes( 'people' ) ) {
+		tasks.push( {
+			label: __( 'Add a teacher', 'ohmylms' ),
+			section: 'people',
+			extra: { role: 'teacher', create: 'invite' },
+		} );
+	}
+	if ( nav.includes( 'classes' ) ) {
+		tasks.push( {
+			label: __( 'Add a class', 'ohmylms' ),
+			section: 'classes',
+			extra: { create: 'class' },
+		} );
+	}
+	if ( nav.includes( 'gradebook' ) ) {
+		tasks.push( {
+			label: __( 'Student progress', 'ohmylms' ),
+			section: 'gradebook',
+			extra: {},
+		} );
+	}
+	if ( nav.includes( 'settings' ) ) {
+		tasks.push( {
+			label: __( 'Branding', 'ohmylms' ),
+			section: 'settings',
+			extra: { pane: 'branding' },
+		} );
+	}
+	const recent = recentItems();
 	return (
 		<>
 			<header className="oml-page-bar">
@@ -112,6 +178,52 @@ export function Home( {
 					</button>
 				</details>
 			</header>
+			<p className="oml-dash-note">
+				{ __(
+					'You are on Home. Start a task below, or use Create and Search.',
+					'ohmylms'
+				) }
+			</p>
+			<div className="oml-tasks">
+				{ tasks.map( ( task ) => (
+					<button
+						key={ task.label }
+						type="button"
+						className="oml-dash-btn is-primary"
+						onClick={ () =>
+							openDestination( task.section, task.extra )
+						}
+					>
+						{ task.label }
+					</button>
+				) ) }
+			</div>
+			{ recent.length > 0 && (
+				<section className="oml-dash-card">
+					<h2>{ __( 'Recent', 'ohmylms' ) }</h2>
+					<div className="oml-tasks">
+						{ recent.map( ( item ) => (
+							<button
+								key={ `${ item.kind }-${ item.id }` }
+								type="button"
+								className="oml-dash-btn"
+								onClick={ () => {
+									const target = recentTarget(
+										item.kind,
+										item.id
+									);
+									openDestination(
+										target.section,
+										target.extra
+									);
+								} }
+							>
+								{ item.title }
+							</button>
+						) ) }
+					</div>
+				</section>
+			) }
 			{ quiet ? (
 				<p className="oml-dash-note">
 					{ __(

@@ -1088,7 +1088,8 @@ final class AdminNavigation {
 	 */
 	public static function redirect_teaching() {
 		$target = self::teaching_redirect( wp_unslash( $_GET ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Navigation only.
-		if ( null !== $target && 'GET' === ( $_SERVER['REQUEST_METHOD'] ?? '' ) && ! wp_doing_ajax() ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Compared, not used.
+		$method = isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '';
+		if ( null !== $target && 'GET' === $method && ! wp_doing_ajax() ) {
 			wp_safe_redirect( $target );
 			exit;
 		}

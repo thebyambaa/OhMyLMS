@@ -1,7 +1,8 @@
-import { Suspense, lazy, useId, useState } from '@wordpress/element';
+import { Suspense, lazy, useEffect, useId, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { Select } from '../../ui/Select';
 import { boot } from './api';
+import { CommandPalette } from './command-palette';
 
 const Home = lazy( () =>
 	import( /* webpackChunkName: "admin-app-dashboard-home" */ './Home' ).then(
@@ -155,26 +156,29 @@ function NavIcon( { name }: { name: string } ) {
 	);
 }
 
-function sectionGroup( value: string ) {
-	if (
-		value === 'content' ||
-		value === 'courses' ||
-		value === 'quizzes' ||
-		value === 'skills'
-	) {
-		return 'content';
-	}
-	return value;
-}
+const PAGES: Array< [ string, string ] > = [
+	[ 'home', 'home' ],
+	[ 'courses', 'content' ],
+	[ 'quizzes', 'content' ],
+	[ 'skills', 'content' ],
+	[ 'content', 'content' ],
+	[ 'classes', 'classes' ],
+	[ 'people', 'people' ],
+	[ 'gradebook', 'gradebook' ],
+	[ 'reports', 'reports' ],
+	[ 'schools', 'schools' ],
+	[ 'commerce', 'commerce' ],
+	[ 'settings', 'settings' ],
+];
 
 const LABELS: Record< string, string > = {
 	home: __( 'Home', 'ohmylms' ),
 	schools: __( 'Schools', 'ohmylms' ),
 	classes: __( 'Classes', 'ohmylms' ),
 	people: __( 'People', 'ohmylms' ),
-	content: __( 'Content', 'ohmylms' ),
+	content: __( 'Lessons', 'ohmylms' ),
 	courses: __( 'Courses', 'ohmylms' ),
-	quizzes: __( 'Quizzes & exams', 'ohmylms' ),
+	quizzes: __( 'Quizzes', 'ohmylms' ),
 	skills: __( 'Skills', 'ohmylms' ),
 	gradebook: __( 'Gradebook', 'ohmylms' ),
 	reports: __( 'Reports', 'ohmylms' ),
@@ -201,18 +205,20 @@ export function App() {
 	const [ section, setSection ] = useState(
 		() => data.section || sectionFromUrl()
 	);
-	const [ expanded, setExpanded ] = useState( () => {
-		const group = sectionGroup( sectionFromUrl() );
-		return group === 'people' || group === 'content' || group === 'settings'
-			? group
-			: '';
-	} );
 	const [ school, setSchool ] = useState( data.schools[ 0 ]?.id || 0 );
 	const [ range, setRange ] = useState( '7' );
 	const [ open, setOpen ] = useState( false );
-	const [ peopleView, setPeopleView ] = useState( 'student' );
+	const [ peopleView, setPeopleView ] = useState(
+		() =>
+			new URLSearchParams( window.location.search ).get( 'role' ) ||
+			'student'
+	);
 	const [ contentFilter, setContentFilter ] = useState( 'course' );
-	const [ settingsPane, setSettingsPane ] = useState( 'branding' );
+	const [ settingsPane, setSettingsPane ] = useState(
+		() =>
+			new URLSearchParams( window.location.search ).get( 'pane' ) ||
+			'branding'
+	);
 	const schoolId = useId();
 	const rangeId = useId();
 
@@ -221,33 +227,34 @@ export function App() {
 		url.searchParams.set( 'section', next );
 		window.history.pushState( {}, '', url );
 		setSection( next );
-		const group = sectionGroup( next );
-		if (
-			group === 'people' ||
-			group === 'content' ||
-			group === 'settings'
-		) {
-			setExpanded( group );
+		if ( 'content' === next ) {
+			setContentFilter( 'lesson' );
 		}
 		setOpen( false );
 	}
 
-	function onNav( item: string ) {
-		const grouped =
-			item === 'people' || item === 'content' || item === 'settings';
-		if ( ! grouped ) {
-			go( item );
-			return;
-		}
-		if ( expanded === item ) {
-			setExpanded( '' );
-			return;
-		}
-		setExpanded( item );
-		if ( sectionGroup( section ) !== item ) {
-			go( item === 'content' ? 'courses' : item );
-		}
-	}
+	useEffect( () => {
+		const onNav = ( event: Event ) => {
+			const detail = (
+				event as CustomEvent< {
+					section?: string;
+					role?: string;
+					pane?: string;
+				} >
+			 ).detail;
+			if ( detail?.role ) {
+				setPeopleView( detail.role );
+			}
+			if ( detail?.pane ) {
+				setSettingsPane( detail.pane );
+			}
+			if ( detail?.section ) {
+				go( detail.section );
+			}
+		};
+		window.addEventListener( 'ohmylms-nav', onNav );
+		return () => window.removeEventListener( 'ohmylms-nav', onNav );
+	}, [] );
 
 	const content = (
 		<Suspense fallback={ <p>{ __( 'Loading…', 'ohmylms' ) }</p> }>
@@ -289,49 +296,60 @@ export function App() {
 		// Inside the hub: it draws the navigation, this draws one section.
 		return (
 			<div className="oml-dash-embedded">
-				{ ( showSchool || section === 'home' ) && (
-					<div className="oml-dash-toolbar">
-						{ showSchool && (
-							<Select
-								label={ __( 'School', 'ohmylms' ) }
-								value={ school }
-								onChange={ ( event ) =>
-									setSchool( Number( event.target.value ) )
-								}
-							>
-								{ data.owner && (
-									<option value={ 0 }>
-										{ __( 'All schools', 'ohmylms' ) }
+				<div className="oml-dash-toolbar">
+					<p className="oml-crumb">
+						{ LABELS[ section ] || section }
+					</p>
+					<CommandPalette />
+					{ ( showSchool || section === 'home' ) && (
+						<>
+							{ showSchool && (
+								<Select
+									label={ __( 'School', 'ohmylms' ) }
+									value={ school }
+									onChange={ ( event ) =>
+										setSchool(
+											Number( event.target.value )
+										)
+									}
+								>
+									{ data.owner && (
+										<option value={ 0 }>
+											{ __( 'All schools', 'ohmylms' ) }
+										</option>
+									) }
+									{ data.schools.map( ( item ) => (
+										<option
+											key={ item.id }
+											value={ item.id }
+										>
+											{ item.name }
+										</option>
+									) ) }
+								</Select>
+							) }
+							{ section === 'home' && (
+								<Select
+									label={ __( 'Period', 'ohmylms' ) }
+									value={ range }
+									onChange={ ( event ) =>
+										setRange( event.target.value )
+									}
+								>
+									<option value="7">
+										{ __( 'Last 7 days', 'ohmylms' ) }
 									</option>
-								) }
-								{ data.schools.map( ( item ) => (
-									<option key={ item.id } value={ item.id }>
-										{ item.name }
+									<option value="30">
+										{ __( 'Last 30 days', 'ohmylms' ) }
 									</option>
-								) ) }
-							</Select>
-						) }
-						{ section === 'home' && (
-							<Select
-								label={ __( 'Period', 'ohmylms' ) }
-								value={ range }
-								onChange={ ( event ) =>
-									setRange( event.target.value )
-								}
-							>
-								<option value="7">
-									{ __( 'Last 7 days', 'ohmylms' ) }
-								</option>
-								<option value="30">
-									{ __( 'Last 30 days', 'ohmylms' ) }
-								</option>
-								<option value="term">
-									{ __( 'This term', 'ohmylms' ) }
-								</option>
-							</Select>
-						) }
-					</div>
-				) }
+									<option value="term">
+										{ __( 'This term', 'ohmylms' ) }
+									</option>
+								</Select>
+							) }
+						</>
+					) }
+				</div>
 				<main className="oml-dash-main">{ content }</main>
 			</div>
 		);
@@ -396,6 +414,7 @@ export function App() {
 						</option>
 					</select>
 				</label>
+				<CommandPalette />
 				<span className="oml-dash-user">{ data.user.name }</span>
 				{ data.adminUrl && (
 					<details className="oml-more">
@@ -413,204 +432,20 @@ export function App() {
 					}
 					aria-label={ __( 'Dashboard', 'ohmylms' ) }
 				>
-					{ data.nav.map( ( item ) => (
-						<div key={ item } className="oml-dash-group">
-							<button
-								type="button"
-								aria-current={
-									sectionGroup( section ) === item
-										? 'page'
-										: undefined
-								}
-								onClick={ () => onNav( item ) }
-							>
-								<NavIcon name={ item } />
-								{ LABELS[ item ] || item }
-							</button>
-							{ item === 'people' && expanded === 'people' && (
-								<div className="oml-dash-sub">
-									<button
-										type="button"
-										aria-current={
-											section === 'people' &&
-											peopleView === 'student'
-												? 'page'
-												: undefined
-										}
-										onClick={ () => {
-											setPeopleView( 'student' );
-											go( 'people' );
-										} }
-									>
-										{ __( 'Students', 'ohmylms' ) }
-									</button>
-									<button
-										type="button"
-										aria-current={
-											section === 'people' &&
-											peopleView === 'teacher'
-												? 'page'
-												: undefined
-										}
-										onClick={ () => {
-											setPeopleView( 'teacher' );
-											go( 'people' );
-										} }
-									>
-										{ __( 'Teachers', 'ohmylms' ) }
-									</button>
-									<button
-										type="button"
-										aria-current={
-											section === 'people' &&
-											peopleView === 'parent'
-												? 'page'
-												: undefined
-										}
-										onClick={ () => {
-											setPeopleView( 'parent' );
-											go( 'people' );
-										} }
-									>
-										{ __( 'Parents', 'ohmylms' ) }
-									</button>
-									<button
-										type="button"
-										aria-current={
-											section === 'people' &&
-											peopleView === 'invitations'
-												? 'page'
-												: undefined
-										}
-										onClick={ () => {
-											setPeopleView( 'invitations' );
-											go( 'people' );
-										} }
-									>
-										{ __( 'Invitations', 'ohmylms' ) }
-									</button>
-								</div>
-							) }
-							{ item === 'content' && expanded === 'content' && (
-								<div className="oml-dash-sub">
-									<button
-										type="button"
-										aria-current={
-											section === 'courses'
-												? 'page'
-												: undefined
-										}
-										onClick={ () => go( 'courses' ) }
-									>
-										{ __( 'Courses', 'ohmylms' ) }
-									</button>
-									<button
-										type="button"
-										aria-current={
-											section === 'content'
-												? 'page'
-												: undefined
-										}
-										onClick={ () => {
-											setContentFilter( 'lesson' );
-											go( 'content' );
-										} }
-									>
-										{ __( 'Lessons', 'ohmylms' ) }
-									</button>
-									<button
-										type="button"
-										aria-current={
-											section === 'quizzes'
-												? 'page'
-												: undefined
-										}
-										onClick={ () => go( 'quizzes' ) }
-									>
-										{ __( 'Quizzes & exams', 'ohmylms' ) }
-									</button>
-									<button
-										type="button"
-										aria-current={
-											section === 'skills'
-												? 'page'
-												: undefined
-										}
-										onClick={ () => go( 'skills' ) }
-									>
-										{ __( 'Skills', 'ohmylms' ) }
-									</button>
-								</div>
-							) }
-							{ item === 'settings' &&
-								expanded === 'settings' && (
-									<div className="oml-dash-sub">
-										<button
-											type="button"
-											aria-current={
-												section === 'settings' &&
-												settingsPane === 'general'
-													? 'page'
-													: undefined
-											}
-											onClick={ () => {
-												setSettingsPane( 'general' );
-												go( 'settings' );
-											} }
-										>
-											{ __( 'General', 'ohmylms' ) }
-										</button>
-										<button
-											type="button"
-											aria-current={
-												section === 'settings' &&
-												settingsPane === 'branding'
-													? 'page'
-													: undefined
-											}
-											onClick={ () => {
-												setSettingsPane( 'branding' );
-												go( 'settings' );
-											} }
-										>
-											{ __( 'Branding', 'ohmylms' ) }
-										</button>
-										<button
-											type="button"
-											aria-current={
-												section === 'settings' &&
-												settingsPane === 'mascot'
-													? 'page'
-													: undefined
-											}
-											onClick={ () => {
-												setSettingsPane( 'mascot' );
-												go( 'settings' );
-											} }
-										>
-											{ __( 'Mascot', 'ohmylms' ) }
-										</button>
-										<button
-											type="button"
-											aria-current={
-												section === 'settings' &&
-												settingsPane === 'roles'
-													? 'page'
-													: undefined
-											}
-											onClick={ () => {
-												setSettingsPane( 'roles' );
-												go( 'settings' );
-											} }
-										>
-											{ __(
-												'Roles & permissions',
-												'ohmylms'
-											) }
-										</button>
-									</div>
-								) }
-						</div>
+					{ PAGES.filter( ( [ , gate ] ) =>
+						data.nav.includes( gate )
+					).map( ( [ item ] ) => (
+						<button
+							key={ item }
+							type="button"
+							aria-current={
+								section === item ? 'page' : undefined
+							}
+							onClick={ () => go( item ) }
+						>
+							<NavIcon name={ item } />
+							{ LABELS[ item ] || item }
+						</button>
 					) ) }
 				</nav>
 				<main className="oml-dash-main">

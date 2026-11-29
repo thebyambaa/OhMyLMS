@@ -25,6 +25,14 @@ export function Classes( { school }: { school: number } ) {
 	);
 	const canManage = boot().canManage;
 	useEffect( () => {
+		if (
+			new URLSearchParams( window.location.search ).get( 'create' ) ===
+			'class'
+		) {
+			document.getElementById( 'oml-class-name' )?.focus();
+		}
+	}, [] );
+	useEffect( () => {
 		void api< {
 			classes: Array< { id: number; name: string; cells: string[] } >;
 		} >( `/classes?school=${ school }` ).then( ( body ) =>
@@ -46,6 +54,12 @@ export function Classes( { school }: { school: number } ) {
 			{ canManage && school > 0 && (
 				<>
 					<h2>{ __( 'Create class', 'ohmylms' ) }</h2>
+					<p className="oml-dash-note">
+						{ __(
+							'Next: name the class, then add a teacher and students.',
+							'ohmylms'
+						) }
+					</p>
 					<div className="oml-dash-steps" aria-hidden="true">
 						<span className={ step >= 1 ? 'is-on' : '' } />
 						<span className={ step >= 2 ? 'is-on' : '' } />
@@ -55,6 +69,7 @@ export function Classes( { school }: { school: number } ) {
 						<>
 							<Field label={ __( 'Class name', 'ohmylms' ) }>
 								<input
+									id="oml-class-name"
 									value={ name }
 									onChange={ ( event ) =>
 										setName( event.target.value )

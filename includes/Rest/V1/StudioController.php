@@ -247,9 +247,20 @@ class StudioController extends RestController {
 		if ( OHMYLMS_CHAPTER_CPT !== get_post_type( $chapter ) || ! current_user_can( 'edit_posts' ) ) {
 			return new \WP_Error( 'ohmylms_studio_forbidden', __( 'You cannot add to this unit.', 'ohmylms' ), array( 'status' => 403 ) );
 		}
-		$body  = $request->get_json_params();
-		$kind  = sanitize_key( isset( $body['kind'] ) ? (string) $body['kind'] : 'lesson' );
-		$title = sanitize_text_field( isset( $body['title'] ) ? (string) $body['title'] : '' );
+		$body     = $request->get_json_params();
+		$kind     = sanitize_key( isset( $body['kind'] ) ? (string) $body['kind'] : 'lesson' );
+		$title    = sanitize_text_field( isset( $body['title'] ) ? (string) $body['title'] : '' );
+		$existing = isset( $body['quiz_id'] ) ? absint( $body['quiz_id'] ) : 0;
+		if ( $existing ) {
+			$found = get_post( $existing );
+			$quiz  = $found instanceof \WP_Post && OHMYLMS_QUIZ_CPT === $found->post_type && current_user_can( 'edit_post', $existing );
+			if ( ! $quiz ) {
+				return new \WP_Error( 'ohmylms_studio_quiz', __( 'That quiz cannot be attached.', 'ohmylms' ), array( 'status' => 403 ) );
+			}
+			CourseLayout::append_content( $chapter, $existing, 'quiz' );
+			$request->set_param( 'id', CourseLayout::course_of( $chapter ) );
+			return $this->course( $request );
+		}
 		if ( '' === $title ) {
 			return new \WP_Error( 'ohmylms_studio_title', __( 'An item needs a name.', 'ohmylms' ), array( 'status' => 400 ) );
 		}
