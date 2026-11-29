@@ -18,9 +18,10 @@ defined( 'ABSPATH' ) || exit;
  * `body.oml-ds`, a class added only on this plugin's admin screens, so other wp-admin pages keep their
  * own look. The shared stylesheet assets/css/admin-design-system.css reads these variables.
  *
- * The WordPress preset (the default) leaves admin screens to the user's WordPress admin colour scheme:
- * the admin tokens are derived from that scheme and the branded restyle (`body.oml-ds-branded`) is off.
- * Its palette, the Khan Academy colors, still brands learner pages.
+ * Every OhMyLMS admin screen wears the shared skin (`body.oml-ds-branded`). The WordPress preset
+ * (the default) still takes its colours from the user's admin colour scheme and does not override
+ * WordPress's own theme variables. Any other preset uses the saved palette, the same tokens as the
+ * front dashboard. Core WordPress and other plugins never get the body class.
  */
 final class DesignSystem {
 	const OPTION         = 'ohmylms_design_system';
@@ -777,7 +778,37 @@ final class DesignSystem {
 		if ( ! self::is_plugin_screen() ) {
 			return $classes;
 		}
-		return trim( $classes . ' ' . self::BODY_CLASS . ( self::is_branded() ? ' ' . self::BRANDED_CLASS : '' ) );
+		// The skin is on for every plugin screen. Colour tokens still follow the preset.
+		return trim( $classes . ' ' . self::BODY_CLASS . ' ' . self::BRANDED_CLASS );
+	}
+
+	/**
+	 * Paint the lesson and question editor canvas with the same tokens. The canvas is a separate
+	 * document, so the admin body class does not reach it.
+	 */
+	public static function editor_styles() {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || 'post' !== $screen->base || ! self::is_plugin_screen() ) {
+			return;
+		}
+		add_filter( 'block_editor_settings_all', array( __CLASS__, 'editor_settings' ), 10, 1 );
+	}
+
+	/**
+	 * Add the shared tokens and a quiet canvas to the block editor.
+	 *
+	 * @param array $settings Editor settings.
+	 * @return array
+	 */
+	public static function editor_settings( $settings ) {
+		if ( ! is_array( $settings ) ) {
+			return $settings;
+		}
+		$settings['styles']   = isset( $settings['styles'] ) && is_array( $settings['styles'] ) ? $settings['styles'] : array();
+		$settings['styles'][] = array(
+			'css' => str_replace( 'body.' . self::BODY_CLASS . '{', 'body{', self::css() ) . 'a{color:var(--oml-link);}a:focus-visible{outline:2px solid var(--oml-focus);outline-offset:2px;}',
+		);
+		return $settings;
 	}
 
 	/** Enqueue the shared stylesheet and its variables on the plugin's admin screens. */
@@ -806,6 +837,7 @@ final class DesignSystem {
 		}
 		wp_enqueue_style( 'ohmylms-admin-design-system', plugins_url( 'assets/css/admin-design-system.css', OHMYLMS_FILE ), $deps, OHMYLMS_VERSION . '.' . substr( (string) hash_file( 'sha256', $path ), 0, 12 ) );
 		wp_add_inline_style( 'ohmylms-admin-design-system', self::css() );
+		self::editor_styles();
 		$font_url = Tokens::font_url( Tokens::font( 'ohmylms_admin_font_family' ) );
 		if ( '' !== $font_url ) {
 			wp_enqueue_style( 'ohmylms-admin-font', $font_url, array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- A version query would change the Google Fonts URL.

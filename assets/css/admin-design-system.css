@@ -4,9 +4,8 @@
  * One look for every plugin admin screen: the React app, the Content Hub, the editors and the PHP pages
  * (Skill assessments, Import questions, Schools...). Every value is a --oml-* variable written by
  * includes/Design/DesignSystem.php from Settings > Design system. The restyle is scoped to
- * body.oml-ds-branded, added only on this plugin's screens and only for a branded preset (Khan Academy,
- * Classic, custom). Under the default WordPress preset these rules are off and the screens keep
- * WordPress's own styles and the user's admin colour scheme.
+ * body.oml-ds-branded, added only on this plugin's screens. Core WordPress and other plugins are
+ * unchanged. The WordPress preset still takes its colours from the admin colour scheme.
  */
 
 body.oml-ds-branded {
@@ -729,7 +728,7 @@ html body.block-editor-page.is-fullscreen-mode #wpadminbar {
  * The plugin's own pages (.ohmylms-admin-page) read as one application: a header row with the
  * page title on the left and its actions on the right, underlined tabs, section and status
  * filters as pills, and lists inside a card. The markup stays WordPress's (h1, .nav-tab-wrapper,
- * .subsubsub, .wp-list-table), so the WordPress preset keeps WordPress's look.
+ * .subsubsub, .wp-list-table).
  */
 body.oml-ds-branded .ohmylms-admin-page {
 	align-items: center;
@@ -1182,4 +1181,29 @@ body.oml-ds-branded .ohmylms-app .ohmylms-dashboard-widget .postbox-header .hndl
 #ohmylms-settings-panel-payment-gateways .oml-payment-panel .oml-gateway-order li {
 	padding: 4px 8px;
 	border-bottom: 1px solid var(--oml-border);
+}
+
+/* Fields, empty lists and the block editor chrome. Scoped to plugin screens. */
+body.oml-ds-branded :is(input, select, textarea):focus-visible {
+	outline: 2px solid var(--oml-focus);
+	outline-offset: 1px;
+}
+
+body.oml-ds-branded .wp-list-table td.colspanchange,
+body.oml-ds-branded .wp-list-table .no-items {
+	color: var(--oml-muted);
+	padding-block: var(--oml-space-5);
+	text-align: center;
+}
+
+body.oml-ds-branded.block-editor-page .editor-header,
+body.oml-ds-branded.block-editor-page .edit-post-header {
+	background: var(--oml-surface);
+	border-bottom: 1px solid var(--oml-border);
+}
+
+/* The admin menu itself stays WordPress. Only the OhMyLMS entries pick up the link colour. */
+body.oml-ds-branded #adminmenu a[href*="page=ohmylms"]:focus-visible {
+	outline: 2px solid var(--oml-focus);
+	outline-offset: -2px;
 }
