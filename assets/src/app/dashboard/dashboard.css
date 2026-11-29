@@ -943,3 +943,100 @@ body.oml-dashboard-page {
 .oml-dash-gradebook .tablenav .clear {
 	display: none;
 }
+
+/* Tables, buttons and fields of the embedded gradebook: the same look as the admin's branded tables. */
+.oml-dash-gradebook {
+	--wp-admin-theme-color: var(--oml-primary);
+}
+
+.oml-dash-gradebook .widefat {
+	width: 100%;
+	background: var(--oml-surface);
+	border: 1px solid var(--oml-border);
+	border-radius: var(--oml-radius-card);
+	border-collapse: separate;
+	border-spacing: 0;
+	overflow: hidden;
+}
+
+.oml-dash-gradebook .ohmylms-gradebook-grid {
+	width: auto;
+}
+
+.oml-dash-gradebook .widefat th,
+.oml-dash-gradebook .widefat td {
+	padding: var(--oml-space-2) var(--oml-space-3);
+	border-bottom: 1px solid var(--oml-border);
+	color: var(--oml-text);
+	text-align: start;
+	vertical-align: middle;
+}
+
+.oml-dash-gradebook .widefat thead th {
+	background: var(--oml-subtle);
+	color: var(--oml-heading);
+	font-weight: var(--oml-weight-strong, 600);
+}
+
+.oml-dash-gradebook .widefat.striped > tbody > :nth-child(odd) {
+	background-color: var(--oml-subtle);
+}
+
+.oml-dash-gradebook .widefat tr:last-child td {
+	border-bottom: 0;
+}
+
+.oml-dash-gradebook .widefat .num {
+	text-align: end;
+	font-variant-numeric: tabular-nums;
+}
+
+.oml-dash-gradebook .button {
+	display: inline-flex;
+	align-items: center;
+	min-height: 32px;
+	padding: 0 0.75rem;
+	border: 1px solid var(--oml-border);
+	border-radius: var(--oml-radius-button, 8px);
+	background: var(--oml-surface);
+	color: var(--oml-heading);
+	font: inherit;
+	font-size: var(--oml-font-size-sm, 13px);
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.oml-dash-gradebook .button:hover {
+	border-color: var(--oml-primary);
+	color: var(--oml-primary);
+}
+
+.oml-dash-gradebook :is(select, input[type="search"], input[type="text"]) {
+	min-height: 36px;
+	padding: 0 0.6rem;
+	border: 1px solid var(--oml-border);
+	border-radius: var(--oml-radius-control);
+	background: var(--oml-surface);
+	color: var(--oml-text);
+	font: inherit;
+}
+
+/* The search field sits in a row with its button, not stretched across the page. */
+.oml-dash-gradebook .search-box {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.oml-dash-gradebook .search-box input[type="search"] {
+	flex: 0 1 18rem;
+}
+
+.oml-dash-gradebook .search-box .button {
+	width: auto;
+}
+
+.oml-dash-gradebook .description {
+	color: var(--oml-muted);
+	font-size: var(--oml-font-size-sm, 13px);
+}
