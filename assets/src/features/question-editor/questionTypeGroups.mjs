@@ -1,81 +1,90 @@
 /**
- * Question formats grouped by what the learner does. Shared by the type chooser
- * dialog and the in-block type menu so both list formats the same way.
+ * Question formats grouped by what the learner does. Shared by the in-block type menu;
+ * the group names, order and members match the question bank picker
+ * (assets/src/app/features/questions/QuestionTypePicker.tsx), which a test keeps in step.
  *
  * @type {Array<[string, string[]]>}
  */
 export const QUESTION_TYPE_GROUPS = [
 	[
-		'Basic',
+		'Most used',
 		[
 			'single-choice',
 			'multiple-choice',
 			'true-false',
-			'short-text',
 			'text-entry',
-			'long-text',
 			'fill-in-the-blank',
-			'statement',
+			'numerical',
 		],
 	],
 	[
-		'Interactive and responses',
+		'Written and spoken, marked by a teacher',
 		[
-			'reorder',
-			'build-expression',
-			'crossword',
-			'wordsearch',
-			'matching',
-			'dropdown-blanks',
-			'categorize',
-			'multi-blank',
-			'hot-text',
-			'match-table-grid',
+			'short-text',
+			'long-text',
 			'audio-response',
 			'video-response',
+			'draw',
 			'discussion-board',
 		],
 	],
 	[
-		'Activities and games',
+		'Match, sort and label',
 		[
-			'gameshow',
+			'matching',
+			'match-table-grid',
+			'categorize',
+			'reorder',
+			'dropdown-blanks',
+			'multi-blank',
+			'hot-text',
+			'hotspot',
+			'labeling',
+		],
+	],
+	[
+		'Maths and graphs',
+		[
+			'expression',
+			'graphing',
+			'number-line',
+			'build-chart',
+			'build-expression',
+			'grid-build',
+			'count-blocks',
+			'fill-level',
+			'make-amount',
+			'set-clock',
+			'shade-model',
+			'structured',
+		],
+	],
+	[
+		'Games',
+		[
+			'crossword',
+			'wordsearch',
 			'hangman',
+			'gameshow',
 			'timed-true-false',
-			'whack-a-mole',
 			'flying-fruit',
+			'whack-a-mole',
 		],
 	],
 	[
 		'Engage, not scored',
 		[
+			'slide',
 			'poll',
 			'word-cloud',
-			'spin-wheel',
-			'open-box',
-			'speaking-cards',
-			'flip-tiles',
 			'flashcards',
+			'flip-tiles',
+			'open-box',
+			'spin-wheel',
+			'speaking-cards',
 		],
 	],
-	[ 'Mathematics', [ 'numerical', 'structured', 'expression', 'graphing' ] ],
-	[
-		'Visual learning',
-		[
-			'number-line',
-			'shade-model',
-			'count-blocks',
-			'set-clock',
-			'make-amount',
-			'fill-level',
-			'build-chart',
-			'grid-build',
-			'labeling',
-			'hotspot',
-			'draw',
-		],
-	],
-	[ 'Content and multimedia', [ 'passage', 'interactive-video' ] ],
+	[ 'Reading and video', [ 'passage', 'interactive-video' ] ],
 ];
 
 /**
@@ -102,7 +111,7 @@ export function groupQuestionTypes( options ) {
 			),
 	] );
 	groups.push( [
-		'More',
+		'More types',
 		options.filter( ( option ) => ! known.has( option.value ) ),
 	] );
 	return groups.filter( ( [ , items ] ) => items.length );

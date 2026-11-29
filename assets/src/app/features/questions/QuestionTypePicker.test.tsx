@@ -1,6 +1,10 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import {
+	groupQuestionTypes as menuGroups,
+	QUESTION_TYPE_GROUPS,
+} from '../../../features/question-editor/questionTypeGroups.mjs';
 import { groupQuestionTypes, QuestionTypePicker } from './QuestionTypePicker';
 import type { QuestionType } from './types';
 
@@ -65,6 +69,27 @@ describe( 'groupQuestionTypes', () => {
 			'hangman',
 		] );
 		expect( sections[ 1 ]?.types ).toHaveLength( 8 );
+	} );
+
+	it( 'uses the same group names, order and members as the block editor menu', () => {
+		const ids = QUESTION_TYPE_GROUPS.flatMap(
+			( [ , members ] ) => members
+		);
+		const bank = groupQuestionTypes( ids.map( ( id ) => type( id, id ) ) );
+		const menu = menuGroups(
+			ids.map( ( id ) => ( { value: id, label: id } ) )
+		);
+		expect(
+			bank.map( ( section ) => [
+				section.label,
+				section.types.map( ( item ) => item.id ),
+			] )
+		).toEqual(
+			menu.map( ( [ heading, items ] ) => [
+				heading,
+				items.map( ( item ) => item.value ),
+			] )
+		);
 	} );
 
 	it( 'filters by label and drops empty sections', () => {

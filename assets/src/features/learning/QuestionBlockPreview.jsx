@@ -169,6 +169,11 @@ export function QuestionBlockPreview( { question, clientId } ) {
 		slot.current?.();
 		observer.current?.disconnect();
 		const frame = event.currentTarget;
+		// The frame is inert and sized to the question; screen-reader regions that other plugins add
+		// to the page must not make it show a scrollbar.
+		if ( frame.contentDocument?.documentElement ) {
+			frame.contentDocument.documentElement.style.overflow = 'hidden';
+		}
 		const content = frame.contentDocument?.querySelector(
 			'.ohmylms-question-preview-content'
 		);

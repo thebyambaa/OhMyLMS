@@ -36,9 +36,7 @@
 	border-radius: 8px;
 	box-shadow: var(--oml-shadow-md);
 	width: min(32rem, 90vw);
-	max-height: 60vh;
 	padding: 12px;
-	overflow-y: auto;
 }
 
 .ohmylms-type-menu-grid {
