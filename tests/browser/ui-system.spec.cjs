@@ -231,7 +231,7 @@ test( 'React shared panels, table, empty state and controlled dialog work togeth
 		},
 		modules( [
 			'navigation.mjs',
-			'button.mjs',
+			'button-class.mjs',
 			'Button.jsx',
 			'Tabs.jsx',
 			'Modal.jsx',

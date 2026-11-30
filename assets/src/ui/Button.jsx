@@ -1,5 +1,5 @@
 import { createElement } from '@wordpress/element';
-import { buttonClass } from './button.mjs';
+import { buttonClass } from './button-class.mjs';
 
 /**
  * @typedef {Object} ButtonProps

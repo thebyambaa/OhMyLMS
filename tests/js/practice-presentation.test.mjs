@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import fs from 'node:fs';
-import { buttonClass } from '../../assets/src/ui/button.mjs';
+import { buttonClass } from '../../assets/src/ui/button-class.mjs';
 
 // A small DOM double runs the authored runner; no grading or selection logic is duplicated.
 function fixture(

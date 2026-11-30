@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { buttonClass } from '../../assets/src/ui/button.mjs';
+import { buttonClass } from '../../assets/src/ui/button-class.mjs';
 
 const cases = [
 	{},

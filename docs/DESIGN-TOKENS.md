@@ -66,7 +66,7 @@ still exist for current stylesheets; new code uses `--oml-*` only.
 
 ## Rules for shared components
 
-- React components live in `assets/src/ui/` (`Button.jsx` + `button.mjs`); styles are one section each in
+- React components live in `assets/src/ui/` (`Button.jsx` + `button-class.mjs`); styles are one section each in
   `assets/css/oml-ui.css`; PHP markup uses `OhMyLMS\Design\Ui` (`Ui::button()`), which emits identical
   class names. Styles take every color from `var(--oml-*)`; stylelint rejects hex,
   named colors and `rgb()/hsl()` in that directory (`npm run lint:css`).

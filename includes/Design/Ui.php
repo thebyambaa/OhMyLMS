@@ -162,7 +162,7 @@ final class Ui {
 	}
 
 	/**
-	 * Class names for a button; the same strings as assets/src/ui/button.mjs.
+	 * Class names for a button; the same strings as assets/src/ui/button-class.mjs.
 	 *
 	 * @param array $args variant, size, block, class.
 	 * @return string
