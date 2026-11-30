@@ -31,6 +31,7 @@ final class StartupOptions {
 		'ohmylms_learning_schema',
 		'ohmylms_curriculum_schema',
 		'ohmylms_family_schema',
+		'ohmylms_journal_schema',
 		'ohmylms_assessment_migration',
 		'ohmylms_skill_provenance_backfill',
 		// Settings.

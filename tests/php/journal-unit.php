@@ -1,0 +1,57 @@
+<?php
+/** Pure checks for the learning journal rules: statuses, captions, drawings, image signatures and byte ranges. */
+define('ABSPATH', __DIR__ . '/');
+function __($text) { return $text; }
+require dirname(__DIR__, 2) . '/vendor/autoload.php';
+use OhMyLMS\Journal\Rules;
+$checks = 0;
+function check($condition, $message) { global $checks; if (!$condition) { throw new RuntimeException($message); } $checks++; }
+
+// ---- Status machine: draft -> submitted -> approved | sent_back -> submitted ----
+check(Rules::STATUSES === ['draft', 'submitted', 'approved', 'sent_back'], 'four statuses only');
+foreach (['draft', 'sent_back'] as $status) {
+	check(Rules::allows($status, 'edit') && Rules::allows($status, 'submit'), "$status can be edited and sent");
+	check(!Rules::allows($status, 'approve') && !Rules::allows($status, 'send_back'), "$status cannot be reviewed");
+}
+check(Rules::allows('submitted', 'approve') && Rules::allows('submitted', 'send_back'), 'submitted work is reviewable');
+check(!Rules::allows('submitted', 'edit') && !Rules::allows('submitted', 'submit'), 'submitted work is locked for the learner');
+foreach (['edit', 'submit', 'approve', 'send_back', 'delete'] as $action) { check(!Rules::allows('approved', $action), "approved work refuses $action"); }
+check(Rules::allows('draft', 'delete') && !Rules::allows('sent_back', 'delete') && !Rules::allows('submitted', 'delete'), 'only drafts can be deleted');
+check(!Rules::allows('draft', 'publish') && !Rules::allows('bogus', 'submit'), 'unknown actions and statuses are refused');
+check('submitted' === Rules::next('sent_back', 'submit') && 'approved' === Rules::next('submitted', 'approve') && 'sent_back' === Rules::next('submitted', 'send_back'), 'transitions land on the right status');
+check('draft' === Rules::next('draft', 'edit'), 'edit keeps the status');
+
+// ---- Only approved work reaches the family ----
+check('student_and_family' === Rules::visibility('approved'), 'approved is family-visible');
+foreach (['draft', 'submitted', 'sent_back'] as $status) { check('teacher_only' === Rules::visibility($status), "$status stays teacher-only"); }
+
+// ---- Captions are required, one line, at most 500 characters ----
+check('' === Rules::caption('') && '' === Rules::caption("  \n\t ") && '' === Rules::caption(null) && '' === Rules::caption(['x']), 'empty captions are refused');
+check('My leaf drawing' === Rules::caption("  My\n leaf\tdrawing "), 'whitespace collapses to one line');
+check('' === Rules::caption(str_repeat('a', 501)) && 500 === strlen(Rules::caption(str_repeat('a', 500))), '500 characters is the limit');
+check(str_repeat('ө', 500) === Rules::caption(str_repeat('ө', 500)), 'Mongolian Cyrillic counts characters, not bytes');
+
+// ---- Drawings: numbers only, clamped, bounded ----
+$points = Rules::points('[{"x":-5,"y":50},{"x":150,"y":"20.555"},{"x":3,"y":4,"start":true}]');
+check(is_array($points) && 3 === count($points), 'valid points are kept');
+check(0.0 === $points[0]['x'] && 100.0 === $points[1]['x'] && 20.56 === $points[1]['y'], 'points are clamped to 0..100 and rounded');
+check(true === $points[0]['start'] && false === $points[1]['start'] && true === $points[2]['start'], 'the first point always starts a stroke');
+check('M0 50 L100 20.56 M3 4' === Rules::svg_path($points), 'SVG path is built from numbers');
+check(null === Rules::points('[]') && null === Rules::points('nope') && null === Rules::points('[{"x":"1<script>","y":2}]') && null === Rules::points('[{"x":1}]'), 'empty or non-numeric drawings are refused');
+check(null === Rules::points(json_encode(array_fill(0, 5001, ['x' => 1, 'y' => 1]))), 'more than 5000 points is refused');
+check(1 === preg_match('/^[MLM0-9. ]+$/', Rules::svg_path(Rules::points('[{"x":"1e1","y":"2"}]'))), 'path data never carries markup');
+
+// ---- Photo signatures decide the type, not the file name or the browser ----
+check('jpg' === Rules::image_type("\xFF\xD8\xFF\xE0" . str_repeat("\0", 8)), 'JPEG');
+check('png' === Rules::image_type("\x89PNG\r\n\x1A\n\0\0\0\0"), 'PNG');
+check('webp' === Rules::image_type('RIFF' . "\0\0\0\0" . 'WEBPVP8 '), 'WebP');
+check('' === Rules::image_type('GIF89a' . str_repeat("\0", 6)) && '' === Rules::image_type('<?php echo 1;') && '' === Rules::image_type('<svg xmlns="http://www.w3.org/2000/svg">'), 'GIF, PHP and SVG are not photos');
+
+// ---- Byte ranges for audio and video seeking ----
+check([0, 99] === Rules::range('bytes=0-99', 1000), 'explicit range');
+check([500, 999] === Rules::range('bytes=500-', 1000), 'open-ended range');
+check([900, 999] === Rules::range('bytes=-100', 1000), 'suffix range');
+check([0, 999] === Rules::range('bytes=0-5000', 1000), 'end is clamped to the file');
+check(null === Rules::range('bytes=1000-', 1000) && null === Rules::range('bytes=5-1', 1000) && null === Rules::range('bytes=0-1,5-6', 1000) && null === Rules::range('items=0-1', 1000) && null === Rules::range('bytes=-', 1000) && null === Rules::range('', 1000), 'bad or multi ranges send the whole file');
+
+echo "Journal rule checks passed: $checks\n";

@@ -37,16 +37,29 @@ final class PrivateFiles {
 	 * @return string|null Absolute directory, if available safely.
 	 */
 	public static function directory( bool $create = false ): ?string {
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- Only used for a filesystem boundary check with realpath().
-		$web_root = ! empty( $_SERVER['DOCUMENT_ROOT'] ) ? realpath( wp_unslash( $_SERVER['DOCUMENT_ROOT'] ) ) : false;
-		$wp_root  = realpath( ABSPATH );
-		if ( ! $web_root || ! $wp_root ) {
+		$roots = self::served_roots();
+		if ( ! $roots ) {
 			return null;
 		}
-
-		$roots = array( $web_root, $wp_root );
 		if ( defined( 'OHMYLMS_PRIVATE_DOWNLOAD_DIR' ) ) {
 			return self::resolve_directory( OHMYLMS_PRIVATE_DOWNLOAD_DIR, $roots );
+		}
+		return self::folder( 'protected-downloads', $create );
+	}
+
+	/**
+	 * A named folder under the private import storage, outside every served root.
+	 *
+	 * Other features (journal media) keep their files here with the same boundary checks as downloads.
+	 *
+	 * @param string $name   Folder name: lower-case letters, digits and dashes.
+	 * @param bool   $create Whether to create the folder when it is missing.
+	 * @return string|null Canonical directory with a trailing slash, if available safely.
+	 */
+	public static function folder( string $name, bool $create = false ): ?string {
+		$roots = self::served_roots();
+		if ( ! $roots || ! preg_match( '/^[a-z0-9-]{1,40}$/D', $name ) ) {
+			return null;
 		}
 
 		$parent = defined( 'OHMYLMS_IMPORT_PRIVATE_DIR' ) ? self::resolve_directory( OHMYLMS_IMPORT_PRIVATE_DIR, $roots ) : null;
@@ -54,13 +67,25 @@ final class PrivateFiles {
 			return null;
 		}
 
-		$folder = $parent . 'protected-downloads';
+		$folder = $parent . $name;
 		if ( $create && ! is_link( $folder ) && ! is_dir( $folder ) ) {
 			wp_mkdir_p( $folder );
 		}
 
 		$directory = self::resolve_directory( $folder, $roots );
 		return trailingslashit( $folder ) === $directory ? $directory : null;
+	}
+
+	/**
+	 * Canonical WordPress and web server roots, or an empty list when either is unknown.
+	 *
+	 * @return string[]
+	 */
+	private static function served_roots(): array {
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- Only used for a filesystem boundary check with realpath().
+		$web_root = ! empty( $_SERVER['DOCUMENT_ROOT'] ) ? realpath( wp_unslash( $_SERVER['DOCUMENT_ROOT'] ) ) : false;
+		$wp_root  = realpath( ABSPATH );
+		return $web_root && $wp_root ? array( $web_root, $wp_root ) : array();
 	}
 
 	/**

@@ -1,0 +1,65 @@
+<?php // phpcs:ignore WordPress.Files.FileName -- Preserve the Composer PSR-4 class/file mapping.
+/**
+ * Additive, independently versioned schema for the learner journal.
+ *
+ * @package OhMyLMS
+ */
+
+namespace OhMyLMS\Journal;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Journal posts, their media and an audit row for every status change.
+ *
+ * Separate from quiz drafts, skill evidence and question-bank workflow: nothing here counts toward
+ * grades, mastery, practice or assigned coursework.
+ */
+final class Schema {
+
+	const VERSION = '1';
+	const OPTION  = 'ohmylms_journal_schema';
+
+	/**
+	 * Prefixed table name.
+	 *
+	 * @param string $name Table key: posts, assets or events.
+	 * @return string
+	 */
+	public static function table( $name ) {
+		global $wpdb;
+		return $wpdb->prefix . 'ohmylms_journal_' . $name;
+	}
+
+	/**
+	 * Whether the feature is on and its tables are installed.
+	 *
+	 * @return bool
+	 */
+	public static function enabled() {
+		return ( ! defined( 'OHMYLMS_JOURNAL_ENABLED' ) || OHMYLMS_JOURNAL_ENABLED ) && get_option( self::OPTION ) === self::VERSION;
+	}
+
+	/** Create or upgrade tables; repeatable and additive. */
+	public static function install() {
+		if ( get_option( self::OPTION ) === self::VERSION ) {
+			return;
+		}
+		global $wpdb;
+		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+		$definitions = array(
+			'posts'  => "student_id bigint unsigned NOT NULL, class_id bigint unsigned NOT NULL DEFAULT 0, school_id bigint unsigned NOT NULL DEFAULT 0, author_id bigint unsigned NOT NULL, source varchar(20) NOT NULL DEFAULT 'spontaneous', status varchar(20) NOT NULL DEFAULT 'draft', visibility varchar(30) NOT NULL DEFAULT 'teacher_only', caption varchar(500) NOT NULL DEFAULT '', skill_id bigint unsigned NOT NULL DEFAULT 0, review_comment text NULL, created_at datetime NOT NULL, updated_at datetime NOT NULL, submitted_at datetime NULL, reviewed_by bigint unsigned NOT NULL DEFAULT 0, reviewed_at datetime NULL, KEY student_status (student_id,status), KEY class_status (class_id,status,submitted_at), KEY school_student (school_id,student_id,status)",
+			'assets' => "post_id bigint unsigned NOT NULL DEFAULT 0, owner_id bigint unsigned NOT NULL, kind varchar(20) NOT NULL, file_key varchar(64) NOT NULL DEFAULT '', mime varchar(100) NOT NULL DEFAULT '', bytes bigint unsigned NOT NULL DEFAULT 0, duration int unsigned NOT NULL DEFAULT 0, draw_json longtext NULL, body text NULL, alt_text varchar(300) NOT NULL DEFAULT '', position smallint unsigned NOT NULL DEFAULT 0, created_at datetime NOT NULL, KEY post (post_id,position), KEY owner (owner_id,post_id)",
+			'events' => 'post_id bigint unsigned NOT NULL, actor_id bigint unsigned NOT NULL, action varchar(30) NOT NULL, note text NULL, created_at datetime NOT NULL, KEY post_time (post_id,created_at)',
+		);
+		foreach ( $definitions as $name => $definition ) {
+			$table   = self::table( $name );
+			$columns = str_replace( ', ', ",\n", $definition );
+			dbDelta( "CREATE TABLE $table (\n id bigint unsigned NOT NULL AUTO_INCREMENT,\n $columns,\n PRIMARY KEY  (id)\n) ENGINE=InnoDB " . $wpdb->get_charset_collate() . ';' );
+			if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) ) !== $table ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Install-time table check.
+				return;
+			}
+		}
+		update_option( self::OPTION, self::VERSION, false );
+	}
+}
