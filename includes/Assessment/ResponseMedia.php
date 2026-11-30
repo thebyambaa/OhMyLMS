@@ -10,11 +10,11 @@ namespace OhMyLMS\Assessment;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * An audio or video response is uploaded to the uploads folder and only its URL is kept in the answer.
+ * An audio or video response is uploaded as a file and only its link is kept in the answer.
  *
- * Files get an unguessable name inside uploads/ohmylms-responses/, so a recording is not
- * listed in the media library and cannot be found without its link. The upload route is
- * {@see Rest\ResponseMediaController}.
+ * Files go to private storage behind a permission-checked link ({@see ResponseMediaFiles}). Only
+ * when a site has no private storage configured do they fall back to an unguessable name inside
+ * uploads/ohmylms-responses/, as before. The upload route is {@see Rest\ResponseMediaController}.
  */
 final class ResponseMedia {
 	const MAX_AUDIO  = 8388608;
@@ -108,6 +108,19 @@ final class ResponseMedia {
 		}
 		set_transient( $key, $count + 1, HOUR_IN_SECONDS );
 
+		if ( ResponseMediaFiles::directory( true ) ) {
+			$stored = ResponseMediaFiles::store_upload( $file['tmp_name'], $extension, get_current_user_id() );
+			if ( ! $stored ) {
+				return new \WP_Error( 'ohmylms_media_store', __( 'The recording could not be saved.', 'ohmylms' ), array( 'status' => 500 ) );
+			}
+			return rest_ensure_response(
+				array(
+					'url'     => ResponseMediaFiles::url( $stored ),
+					'private' => true,
+				)
+			);
+		}
+
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 		$to_folder = static function ( $dirs ) {
 			$dirs['subdir'] = '/' . self::SUBFOLDER . $dirs['subdir'];
@@ -133,6 +146,11 @@ final class ResponseMedia {
 		if ( ! empty( $stored['error'] ) || empty( $stored['url'] ) ) {
 			return new \WP_Error( 'ohmylms_media_store', __( 'The recording could not be saved.', 'ohmylms' ), array( 'status' => 500 ) );
 		}
-		return rest_ensure_response( array( 'url' => $stored['url'] ) );
+		return rest_ensure_response(
+			array(
+				'url'     => $stored['url'],
+				'private' => false,
+			)
+		);
 	}
 }

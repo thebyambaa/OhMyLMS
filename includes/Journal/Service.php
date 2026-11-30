@@ -41,7 +41,7 @@ final class Service {
 		$user = get_current_user_id();
 		$key  = 'ohmylms_journal_media_' . $user;
 		$used = (int) get_transient( $key );
-		self::need( $used < Media::PER_HOUR && Store::pending_uploads( $user ) < Media::PER_HOUR, __( 'Too many uploads. Please try again later.', 'ohmylms' ), 429 );
+		self::need( $used < Media::PER_HOUR && Store::pending_uploads( $user, Retention::cutoff() ) < Media::PER_HOUR, __( 'Too many uploads. Please try again later.', 'ohmylms' ), 429 );
 		set_transient( $key, $used + 1, HOUR_IN_SECONDS );
 		$stored = Media::store( $file, $kind );
 		$id     = Store::insert_asset(
