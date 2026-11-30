@@ -74,7 +74,7 @@ try {
 		false
 	);
 	Hub::upgrade();
-	ohmylms_hub_check( array( 'home', 'learn', 'skills', 'library', 'achievements', 'history', 'account' ) === Hub::settings()['tabs'], 'Version 3 navigation was not upgraded.' );
+	ohmylms_hub_check( array( 'home', 'learn', 'skills', 'journal', 'library', 'achievements', 'history', 'account' ) === Hub::settings()['tabs'], 'Version 3 navigation was not upgraded.' );
 	// Saved version 4 navigation gains My skills after My learning, keeping the rest of its order.
 	update_option(
 		Hub::OPTION,
@@ -87,7 +87,32 @@ try {
 		false
 	);
 	Hub::upgrade();
-	ohmylms_hub_check( array( 'home', 'classes', 'learn', 'skills', 'library', 'account' ) === Hub::settings()['tabs'], 'Version 4 navigation did not gain My skills.' );
+	ohmylms_hub_check( array( 'home', 'classes', 'learn', 'skills', 'journal', 'library', 'account' ) === Hub::settings()['tabs'], 'Version 4 navigation did not gain My skills.' );
+	// Saved version 5 navigation gains Journal after My skills; a learner who removed My skills gets it after My learning.
+	update_option(
+		Hub::OPTION,
+		array(
+			'version' => 5,
+			'page_id' => $hub_config['page_id'],
+			'enabled' => true,
+			'tabs'    => array( 'home', 'learn', 'library', 'account' ),
+		),
+		false
+	);
+	Hub::upgrade();
+	ohmylms_hub_check( array( 'home', 'learn', 'journal', 'library', 'account' ) === Hub::settings()['tabs'], 'Version 5 navigation did not gain Journal.' );
+	update_option(
+		Hub::OPTION,
+		array(
+			'version' => 6,
+			'page_id' => $hub_config['page_id'],
+			'enabled' => true,
+			'tabs'    => array( 'home', 'learn', 'account' ),
+		),
+		false
+	);
+	Hub::upgrade();
+	ohmylms_hub_check( array( 'home', 'learn', 'account' ) === Hub::settings()['tabs'], 'Version 6 navigation must keep a removed Journal off.' );
 	ohmylms_hub_check( ! in_array( 'work', Hub::sanitize( array() )['tabs'], true ) && isset( Hub::sections()['work'] ), 'Legacy sections must be valid but off by default.' );
 	update_option( Hub::OPTION, $hub_config, false );
 	Hub::install_page();

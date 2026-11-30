@@ -103,6 +103,7 @@ final class Hub {
 			'classes'      => __( 'My classes', 'ohmylms' ),
 			'learn'        => __( 'My learning', 'ohmylms' ),
 			'skills'       => __( 'My skills', 'ohmylms' ),
+			'journal'      => __( 'Journal', 'ohmylms' ),
 			'library'      => __( 'Browse subjects', 'ohmylms' ),
 			'achievements' => __( 'Achievements', 'ohmylms' ),
 			'history'      => __( 'History', 'ohmylms' ),
@@ -138,7 +139,7 @@ final class Hub {
 		$own_accent   = is_string( $input['accent'] ?? null ) ? sanitize_hex_color( $input['accent'] ) : '';
 		$follow_brand = ! empty( $input['accent_brand'] ) || ! $own_accent;
 		$result       = array(
-			'version'       => 5,
+			'version'       => 6,
 			'page_id'       => absint( $input['page_id'] ?? 0 ),
 			'title'         => sanitize_text_field( is_string( $input['title'] ?? null ) ? $input['title'] : __( 'Student Home', 'ohmylms' ) ),
 			// The resolved color: the brand color while following it, so callers always get a hex value.
@@ -258,7 +259,7 @@ final class Hub {
 	/** Add sections introduced after the initial workspace once, keeping saved choices. Safe for any visitor: it only rewrites our own option. */
 	public static function upgrade() {
 		$stored = get_option( self::OPTION );
-		if ( ! is_array( $stored ) || 5 <= ( $stored['version'] ?? 0 ) ) {
+		if ( ! is_array( $stored ) || 6 <= ( $stored['version'] ?? 0 ) ) {
 			return;
 		}
 		$config = self::sanitize( $stored );
@@ -280,6 +281,12 @@ final class Hub {
 			// My skills: every skill the learner has worked on, after My learning.
 			$after = array_search( 'learn', $config['tabs'], true );
 			array_splice( $config['tabs'], false === $after ? count( $config['tabs'] ) : $after + 1, 0, array( 'skills' ) );
+		}
+		if ( 6 > ( $stored['version'] ?? 0 ) && ! in_array( 'journal', $config['tabs'], true ) ) {
+			// Journal: the learner's own work for teacher review, after My skills (or My learning).
+			$after = array_search( 'skills', $config['tabs'], true );
+			$after = false === $after ? array_search( 'learn', $config['tabs'], true ) : $after;
+			array_splice( $config['tabs'], false === $after ? count( $config['tabs'] ) : $after + 1, 0, array( 'journal' ) );
 		}
 		update_option( self::OPTION, self::sanitize( $config ), false );
 	}
@@ -723,6 +730,9 @@ final class Hub {
 		$state = self::state();
 		if ( ! empty( $state['studio_mode'] ) && isset( StudioWorkspace::tabs()[ $state['section'] ] ) ) {
 			\OhMyLMS\Dashboard\Front::enqueue( StudioWorkspace::tabs()[ $state['section'] ][0] );
+		}
+		if ( 'journal' === ( $state['section'] ?? '' ) && empty( $state['studio_mode'] ) && empty( $state['teacher_mode'] ) && empty( $state['parent_mode'] ) && empty( $state['school_mode'] ) ) {
+			\OhMyLMS\Journal\Assets::learner();
 		}
 		if ( 'classes' === get_query_var( 'hub_section' ) ) {
 			\OhMyLMS\Schools\Views::assets();

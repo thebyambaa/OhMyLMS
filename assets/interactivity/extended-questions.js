@@ -34,6 +34,7 @@
 	 * @property {string}                                                              [mode]        Graph `line` mode.
 	 * @property {number|string}                                                       [max_seconds] Recording limit.
 	 * @property {string[]}                                                            [sources]     Video recording sources.
+	 * @property {string}                                                              [upload_url]  Same-site journal upload route.
 	 * @property {ChoiceOption[]}                                                      [tokens]      Hot-text tokens.
 	 * @property {number|string}                                                       [max_misses]  Hangman.
 	 * @property {string}                                                              [shape]       Hangman word shape.
@@ -839,6 +840,28 @@
 		} );
 	}
 	/**
+	 * An upload route on this site under the plugin's journal media path, or ''.
+	 *
+	 * @param {unknown} value Configured URL.
+	 * @return {string} The URL when it is safe to post a recording to.
+	 */
+	function sameSiteRoute( value ) {
+		if ( typeof value !== 'string' || ! value ) {
+			return '';
+		}
+		try {
+			const url = new URL( value, window.location.href );
+			const route =
+				url.pathname + ( url.searchParams.get( 'rest_route' ) || '' );
+			return url.origin === window.location.origin &&
+				/\/ohmylms\/v1\/journal\/media$/.test( route )
+				? url.toString()
+				: '';
+		} catch {
+			return '';
+		}
+	}
+	/**
 	 * @param {HTMLElement}    root   Question root.
 	 * @param {string}         type   `audio-response` or `video-response`.
 	 * @param {ExtendedConfig} config Settings.
@@ -854,18 +877,23 @@
 		root.appendChild( player );
 		const status = el( 'p', { role: 'status' } );
 		root.appendChild( status );
-		const link = field(
-			root,
-			'media',
-			__( 'Media link (optional)', 'ohmylms' )
-		);
-		link.addEventListener( 'change', () => {
-			if ( /^https?:\/\//i.test( link.value ) ) {
-				player.src = link.value;
-				player.hidden = false;
-			}
-		} );
 		const settings = window.ohmylmsResponseMedia || {};
+		// A same-site upload route of the host screen (the learner journal keeps files private).
+		const ownRoute = sameSiteRoute( config.upload_url );
+		const uploadUrl = ownRoute || settings.url;
+		if ( ! ownRoute ) {
+			const link = field(
+				root,
+				'media',
+				__( 'Media link (optional)', 'ohmylms' )
+			);
+			link.addEventListener( 'change', () => {
+				if ( /^https?:\/\//i.test( link.value ) ) {
+					player.src = link.value;
+					player.hidden = false;
+				}
+			} );
+		}
 		const limit = Number(
 			( video ? settings.videoBytes : settings.audioBytes ) ||
 				4 * 1024 * 1024
@@ -887,7 +915,7 @@
 				);
 				return;
 			}
-			if ( ! settings.url ) {
+			if ( ! uploadUrl ) {
 				status.textContent = __(
 					'Sign in to submit a recording.',
 					'ohmylms'
@@ -911,7 +939,7 @@
 			status.textContent = __( 'Saving recording…', 'ohmylms' );
 			// The file is stored in the uploads folder; only its link is kept in the answer.
 			window
-				.fetch( settings.url, {
+				.fetch( uploadUrl, {
 					method: 'POST',
 					headers: { 'X-WP-Nonce': settings.nonce },
 					credentials: 'same-origin',

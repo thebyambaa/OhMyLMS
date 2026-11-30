@@ -51,6 +51,7 @@ $hub_icons   = array(
 	'family'           => 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M17 4a4 4 0 0 1 0 7M22 21v-2a4 4 0 0 0-3-4',
 	'progress'         => 'M4 20V10M10 20V4M16 20v-8M22 20H2',
 	'skills'           => 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+	'journal'          => 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6',
 	'account'          => 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l2-1-2-4-2 1-2-1-1-2h-4l-1 2-2 1-2-1-2 4 2 1v2l-2 1 2 4 2-1 2 1 1 2h4l1-2 2-1 2 1 2-4-2-1z',
 	'member'           => 'M4 7h16v12H4zM4 7l3-4h10l3 4M9 13h6',
 	'membership'       => 'M4 7h16v12H4zM4 7l3-4h10l3 4M9 13h6',
@@ -62,6 +63,7 @@ $hub_icons   = array(
 	'studio-classes'   => 'M3 5h18v12H3zM8 21h8M12 17v4',
 	'studio-people'    => 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M17 4a4 4 0 0 1 0 7M22 21v-2a4 4 0 0 0-3-4',
 	'studio-gradebook' => 'M4 20V10M10 20V4M16 20v-8M22 20H2',
+	'studio-review'    => 'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9',
 	'studio-schools'   => 'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
 	'studio-settings'  => 'M4 7h16M4 17h16M8 4v6M16 14v6',
 	'studio-design'    => 'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3',
@@ -179,6 +181,8 @@ if ( $hub_profile && in_array( 'home', $config['tabs'], true ) ) {
 					$dashboard = Dashboard::data( $user->ID );
 					ohmylms_get_template( 'student-hub/home.php', compact( 'config', 'student', 'dashboard', 'user' ) );
 					do_action( 'ohmylms_lms_student_dashboard_sections' );
+				} elseif ( 'journal' === $section ) {
+					ohmylms_get_template( 'student-hub/journal.php' );
 				} elseif ( 'history' === $section ) {
 					ohmylms_get_template( 'student-hub/history.php' );
 				} elseif ( 'achievements' === $section ) {
