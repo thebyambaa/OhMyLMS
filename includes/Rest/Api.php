@@ -184,6 +184,7 @@ class Api {
 			\OhMyLMS\Rest\V1\CohortsController::class,
 			\OhMyLMS\Rest\V1\AutomationsController::class,
 			\OhMyLMS\Assessment\Rest\ResponseMediaController::class,
+			\OhMyLMS\Journal\Rest\JournalController::class,
 			\OhMyLMS\ExamImport\Rest\JobsController::class,
 			\OhMyLMS\ExamImport\Rest\WorkflowController::class,
 			\OhMyLMS\ExamImport\Rest\FiguresController::class,
