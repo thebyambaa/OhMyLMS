@@ -2529,6 +2529,22 @@
 }
 
 /* Journal: the learner's composer and list, and the family feed. */
+.ohmylms-student-hub .oml-journal-layout {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+	gap: var(--oml-space-5, 24px);
+	align-items: start;
+	max-width: 1400px;
+}
+
+.ohmylms-student-hub .oml-journal-layout > * {
+	margin: 0;
+}
+
+.ohmylms-student-hub .oml-journal-list > h2 {
+	margin-top: 0;
+}
+
 .ohmylms-student-hub .oml-journal-kinds {
 	display: flex;
 	flex-wrap: wrap;
@@ -2649,7 +2665,7 @@
 
 .ohmylms-student-hub .oml-journal-post {
 	display: grid;
-	grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+	grid-template-columns: minmax(0, 180px) minmax(0, 1fr);
 	gap: 16px;
 	align-items: start;
 }

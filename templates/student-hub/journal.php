@@ -41,6 +41,7 @@ $journal_widgets = array(
 		<h1><?php esc_html_e( 'Journal', 'ohmylms' ); ?></h1>
 		<p><?php esc_html_e( 'Share something you made. Your teacher looks at it first. Your family sees it only after your teacher approves it.', 'ohmylms' ); ?></p>
 	</section>
+	<div class="oml-journal-layout">
 	<?php if ( ! JournalSchema::enabled() ) : ?>
 		<div class="oml-hub-empty"><h2><?php esc_html_e( 'The journal is not available', 'ohmylms' ); ?></h2></div>
 	<?php elseif ( ! $journal_classes ) : ?>
@@ -50,7 +51,7 @@ $journal_widgets = array(
 			<p><a class="oml-hub-pill" href="<?php echo esc_url( Hub::url( 'classes', 'join' ) ); ?>"><?php esc_html_e( 'Join a class', 'ohmylms' ); ?></a></p>
 		</div>
 	<?php else : ?>
-		<section class="oml-hub-card oml-hub-settings-card oml-journal-composer" aria-labelledby="oml-journal-compose-title">
+		<section class="oml-hub-card oml-journal-composer" aria-labelledby="oml-journal-compose-title">
 			<h2 id="oml-journal-compose-title" data-journal-title data-edit-title="<?php esc_attr_e( 'Edit and send again', 'ohmylms' ); ?>"><?php esc_html_e( 'Add to my journal', 'ohmylms' ); ?></h2>
 			<form class="oml-journal-form" data-journal-form novalidate>
 				<input type="hidden" name="post_id" value="">
@@ -171,4 +172,5 @@ $journal_widgets = array(
 			<?php endif; ?>
 		</section>
 	<?php endif; ?>
+	</div>
 </div>
