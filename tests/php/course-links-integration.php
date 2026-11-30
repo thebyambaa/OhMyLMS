@@ -2,8 +2,8 @@
 /**
  * Learner course link integration test.
  *
- * Runs against a WordPress install (the Local site by default). Read-only: it uses an existing
- * published course and the first administrator.
+ * Runs against a WordPress install (the Local site by default). It uses an existing
+ * published course (or a throwaway one it removes) and the first administrator.
  *
  * Usage (set OHMYLMS_COURSE_LINKS_TEST=1; PHP needs mysqli, mbstring, openssl, curl):
  *   php -n -d extension_dir=<php>/ext -d extension=mysqli -d extension=mbstring -d extension=openssl \
@@ -43,7 +43,8 @@ function ok( $value, $message ) {
 	++$checks;
 }
 
-$exit_code = 0;
+$exit_code      = 0;
+$created_course = 0;
 try {
 	if ( ! Hub::base_url() || ! in_array( 'library', Hub::settings()['tabs'], true ) ) {
 		exit( "Usage: the site needs a published learner hub with the library tab for these checks.\n" );
@@ -59,6 +60,17 @@ try {
 		)
 	);
 	$course_id = (int) ( $courses[0] ?? 0 );
+	if ( $course_id < 1 ) {
+		// A fresh site (CI) has no course yet: publish a throwaway one and remove it afterwards.
+		$created_course = (int) wp_insert_post(
+			array(
+				'post_type'   => OHMYLMS_COURSE_CPT,
+				'post_status' => 'publish',
+				'post_title'  => 'Course link test',
+			)
+		);
+		$course_id      = $created_course;
+	}
 	ok( $course_id > 0, 'the site has a published course outside the roadmaps' );
 	$permalink = get_permalink( $course_id );
 	$overview  = Hub::course_url( $course_id );
@@ -113,4 +125,7 @@ try {
 	$exit_code = 1;
 }
 
+if ( $created_course > 0 ) {
+	wp_delete_post( $created_course, true );
+}
 exit( $exit_code );
