@@ -7,6 +7,8 @@
 
 namespace OhMyLMS\Journal;
 
+use OhMyLMS\Downloads\MediaStream;
+
 defined( 'ABSPATH' ) || exit;
 
 /** No WordPress or database calls, so the rules are unit-testable on their own. */
@@ -227,19 +229,6 @@ final class Rules {
 	 * @return array|null [start, end] inclusive, or null to send the whole file.
 	 */
 	public static function range( $header, $size ) {
-		if ( ! is_string( $header ) || ! preg_match( '/^bytes=(\d*)-(\d*)$/D', trim( $header ), $match ) || $size < 1 ) {
-			return null;
-		}
-		if ( '' === $match[1] && '' === $match[2] ) {
-			return null;
-		}
-		if ( '' === $match[1] ) {
-			$start = max( 0, $size - (int) $match[2] );
-			$end   = $size - 1;
-		} else {
-			$start = (int) $match[1];
-			$end   = '' === $match[2] ? $size - 1 : min( $size - 1, (int) $match[2] );
-		}
-		return $start <= $end && $start < $size ? array( $start, $end ) : null;
+		return MediaStream::range( $header, $size );
 	}
 }

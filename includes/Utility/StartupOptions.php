@@ -34,6 +34,7 @@ final class StartupOptions {
 		'ohmylms_journal_schema',
 		'ohmylms_assessment_migration',
 		'ohmylms_skill_provenance_backfill',
+		'ohmylms_response_media_migration',
 		// Settings.
 		'ohmylms_terminology',
 		'ohmylms_student_hub',

@@ -229,12 +229,28 @@ final class Store {
 	/**
 	 * Uploaded files not yet attached to a post, for one owner.
 	 *
-	 * @param int $owner_id User ID.
+	 * @param int    $owner_id User ID.
+	 * @param string $since    Only count uploads created at or after this UTC datetime; '' counts all.
 	 * @return int
 	 */
-	public static function pending_uploads( $owner_id ) {
+	public static function pending_uploads( $owner_id, $since = '' ) {
 		global $wpdb;
+		if ( '' !== $since ) {
+			return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE owner_id=%d AND post_id=0 AND created_at>=%s', Schema::table( 'assets' ), (int) $owner_id, $since ) );
+		}
 		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE owner_id=%d AND post_id=0', Schema::table( 'assets' ), (int) $owner_id ) );
+	}
+
+	/**
+	 * Uploads never attached to a post and created before a cutoff, oldest first.
+	 *
+	 * @param string $before UTC datetime.
+	 * @param int    $limit  Batch size.
+	 * @return array<int, array{id: string, file_key: string}>
+	 */
+	public static function orphan_assets( $before, $limit ) {
+		global $wpdb;
+		return (array) $wpdb->get_results( $wpdb->prepare( 'SELECT id,file_key FROM %i WHERE post_id=0 AND created_at<%s ORDER BY id LIMIT %d', Schema::table( 'assets' ), (string) $before, max( 1, (int) $limit ) ), ARRAY_A );
 	}
 
 	/**

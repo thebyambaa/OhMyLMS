@@ -8,6 +8,7 @@
 namespace OhMyLMS\Journal;
 
 use OhMyLMS\Assessment\ResponseMedia;
+use OhMyLMS\Downloads\MediaStream;
 use OhMyLMS\Downloads\PrivateFiles;
 
 defined( 'ABSPATH' ) || exit;
@@ -148,37 +149,6 @@ final class Media {
 	 * @return void
 	 */
 	public static function stream( $path, $mime ) {
-		$size  = (int) filesize( $path );
-		$range = Rules::range( isset( $_SERVER['HTTP_RANGE'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_RANGE'] ) ) : '', $size );
-		nocache_headers();
-		header( 'Content-Type: ' . ( in_array( $mime, self::MIME, true ) || in_array( $mime, array( 'audio/webm', 'video/ogg', 'video/mp4' ), true ) ? $mime : 'application/octet-stream' ) );
-		header( 'X-Content-Type-Options: nosniff' );
-		header( 'Content-Disposition: inline' );
-		header( 'Cache-Control: private, no-store' );
-		header( 'Accept-Ranges: bytes' );
-		header( "Content-Security-Policy: default-src 'none'; sandbox" );
-		list( $start, $end ) = $range ? $range : array( 0, max( 0, $size - 1 ) );
-		if ( $range ) {
-			status_header( 206 );
-			header( sprintf( 'Content-Range: bytes %d-%d/%d', $start, $end, $size ) );
-		}
-		header( 'Content-Length: ' . ( $size ? $end - $start + 1 : 0 ) );
-		$handle = fopen( $path, 'rb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Streams a private file to an authorized viewer.
-		if ( $handle && $size ) {
-			fseek( $handle, $start );
-			$left = $end - $start + 1;
-			while ( $left > 0 && ! feof( $handle ) ) {
-				$chunk = (string) fread( $handle, (int) min( 65536, $left ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread
-				$left -= strlen( $chunk );
-				echo $chunk; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Binary file body with a fixed content type and nosniff.
-				if ( '' === $chunk ) {
-					break;
-				}
-			}
-		}
-		if ( $handle ) {
-			fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
-		}
-		exit;
+		MediaStream::send( $path, $mime );
 	}
 }

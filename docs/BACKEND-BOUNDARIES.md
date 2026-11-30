@@ -311,7 +311,7 @@ arguments, permission rules, status and error codes and bodies are unchanged.
 | --- | --- | --- | --- |
 | `ai` (GET, POST), `ai/models`, `ai/test` | `AI\AdminPage::routes()` | `AI\Rest\SettingsController` | `AdminPage::can()`, `read()`, `save()`, `test()`; `Models::listing()` |
 | `question-preview` | `Assessment\QuestionPreview::routes()` | `Assessment\Rest\QuestionPreviewController` | `QuestionPreview::permission()`, `create()`, `view()`, `document()` |
-| `response-media` | `Assessment\ResponseMedia::routes()` (permission closure) | `Assessment\Rest\ResponseMediaController` | `ResponseMedia::upload()`, `limit()`, `looks_like()` |
+| `response-media` | `Assessment\ResponseMedia::routes()` (permission closure) | `Assessment\Rest\ResponseMediaController` | `ResponseMedia::upload()`, `limit()`, `looks_like()`; private storage and playback in `ResponseMediaFiles` (see docs/PRIVATE-MEDIA.md) |
 | `question-player/choices`, `question-player/<post_id>/<key>` | `Blocks\QuestionPlayerBlock::routes()` | `Blocks\Rest\QuestionPlayerController` | `QuestionPlayerBlock::choices()`, `operate()`, `placement()` |
 | `quiz-player/quizzes`, `quiz-player/quizzes/<id>/attempt` | `Blocks\QuizPlayerBlock::register_routes()` | `Blocks\Rest\QuizPlayerController` | `QuizPlayerBlock::choices()`, `mutate()` |
 | `exam-imports` (GET, POST), `exam-imports/<id>` (GET, POST, DELETE) | `ExamImport\Jobs::routes()` | `ExamImport\Rest\JobsController` | `Jobs::permission()`, `create()`, `listing()`, `status()`, `retry()`, `delete()` |
