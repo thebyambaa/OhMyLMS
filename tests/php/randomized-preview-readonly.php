@@ -49,7 +49,7 @@ foreach ( $cases as $case ) {
 		throw new RuntimeException( 'Learner delivery has unresolved variables or teacher keys: ' . $case['settings']['type'] );
 	}
 	if ( $learner !== $snapshot->instantiate( $case['seed'] )->student_view() || ! $snapshot->is_template() ) {
-		throw new RuntimeException( 'Restoration changed numbers or mutated the frozen template.' );
+		throw new RuntimeException( 'Restoration changed numbers or mutated the frozen template: ' . $case['settings']['type'] );
 	}
 	++$checks;
 }
