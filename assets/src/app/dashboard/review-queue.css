@@ -1,0 +1,80 @@
+/* Journal review: the learner's work beside the decision. */
+.oml-review-list {
+	display: grid;
+	gap: var(--oml-space-3, 0.75rem);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.oml-review-item {
+	display: grid;
+	grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+	gap: var(--oml-space-4, 1rem);
+	align-items: start;
+	margin: 0;
+}
+
+.oml-review-body h2:focus {
+	outline: none;
+}
+
+.oml-review-body h2:focus-visible {
+	outline: 2px solid var(--oml-primary);
+	outline-offset: 2px;
+}
+
+.oml-review-caption {
+	margin: 0 0 var(--oml-space-3, 0.75rem);
+	color: var(--oml-heading);
+	font-weight: var(--oml-weight-medium, 500);
+	overflow-wrap: anywhere;
+}
+
+.oml-review-live:empty {
+	display: none;
+}
+
+.oml-review .oml-journal-media img,
+.oml-review .oml-journal-media video,
+.oml-review .oml-journal-media audio,
+.oml-review .oml-journal-drawing {
+	display: block;
+	width: 100%;
+	border-radius: var(--oml-radius-control, 8px);
+}
+
+.oml-review .oml-journal-media img,
+.oml-review .oml-journal-media video {
+	max-height: 16rem;
+	object-fit: contain;
+	background: var(--oml-subtle, var(--oml-background));
+}
+
+.oml-review .oml-journal-drawing {
+	aspect-ratio: 16 / 10;
+	border: 1px solid var(--oml-border);
+	background: var(--oml-surface);
+	color: var(--oml-heading);
+}
+
+.oml-review .oml-journal-note {
+	margin: 0;
+	padding: var(--oml-space-3, 0.75rem);
+	border-left: 4px solid var(--oml-primary);
+	border-radius: var(--oml-radius-control, 8px);
+	background: var(--oml-primary-soft);
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+	.oml-review-item {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.oml-review .oml-journal-pieces {
+	display: grid;
+	gap: var(--oml-space-2, 0.5rem);
+}

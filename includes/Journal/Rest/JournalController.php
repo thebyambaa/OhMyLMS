@@ -9,6 +9,7 @@ namespace OhMyLMS\Journal\Rest;
 
 use OhMyLMS\Abstracts\RestController;
 use OhMyLMS\Journal\Media;
+use OhMyLMS\Journal\Rules;
 use OhMyLMS\Journal\Schema;
 use OhMyLMS\Journal\Service;
 use WP_REST_Request;
@@ -140,6 +141,54 @@ class JournalController extends RestController {
 		);
 		register_rest_route(
 			$this->namespace,
+			$base . '/prompts',
+			array(
+				array(
+					'methods'             => WP_REST_Server::READABLE,
+					'callback'            => array( $this, 'learner_prompts' ),
+					'permission_callback' => array( $this, 'signed_in' ),
+				),
+				array(
+					'methods'             => WP_REST_Server::CREATABLE,
+					'callback'            => array( $this, 'create_prompt' ),
+					'permission_callback' => array( $this, 'signed_in' ),
+					'args'                => $this->prompt_args( true ),
+				),
+			)
+		);
+		register_rest_route(
+			$this->namespace,
+			$base . '/prompts/manage',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'manage_prompts' ),
+				'permission_callback' => array( $this, 'signed_in' ),
+				'args'                => array(
+					'class'  => array(
+						'type'    => 'integer',
+						'default' => 0,
+						'minimum' => 0,
+					),
+					'status' => array(
+						'type'    => 'string',
+						'enum'    => array( 'active', 'archived', 'all' ),
+						'default' => 'active',
+					),
+				),
+			)
+		);
+		register_rest_route(
+			$this->namespace,
+			$base . '/prompts/(?P<id>\d+)',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'update_prompt' ),
+				'permission_callback' => array( $this, 'signed_in' ),
+				'args'                => $this->prompt_args( false ),
+			)
+		);
+		register_rest_route(
+			$this->namespace,
 			$base . '/media',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
@@ -172,24 +221,85 @@ class JournalController extends RestController {
 	 */
 	private function post_args() {
 		return array(
-			'kind'     => array(
+			'kind'      => array(
 				'type' => 'string',
 				'enum' => array( 'photo', 'draw', 'audio', 'video', 'note' ),
 			),
-			'class_id' => array(
+			'class_id'  => array(
 				'type'    => 'integer',
 				'minimum' => 0,
 			),
-			'caption'  => array( 'type' => 'string' ),
-			'alt_text' => array( 'type' => 'string' ),
-			'asset_id' => array(
+			'caption'   => array( 'type' => 'string' ),
+			'alt_text'  => array( 'type' => 'string' ),
+			'asset_id'  => array(
 				'type'    => 'integer',
 				'minimum' => 0,
 			),
-			'points'   => array( 'type' => 'string' ),
-			'note'     => array( 'type' => 'string' ),
-			'submit'   => array( 'type' => 'boolean' ),
+			'points'    => array( 'type' => 'string' ),
+			'note'      => array( 'type' => 'string' ),
+			'submit'    => array( 'type' => 'boolean' ),
+			'prompt_id' => array(
+				'type'    => 'integer',
+				'minimum' => 0,
+			),
+			'items'     => array(
+				'type'     => 'array',
+				'maxItems' => Rules::MAX_ITEMS,
+				'items'    => array(
+					'type'       => 'object',
+					'properties' => array(
+						'kind'     => array(
+							'type' => 'string',
+							'enum' => Rules::KINDS,
+						),
+						'asset_id' => array(
+							'type'    => 'integer',
+							'minimum' => 0,
+						),
+						'points'   => array( 'type' => array( 'string', 'array' ) ),
+						'note'     => array( 'type' => 'string' ),
+						'alt_text' => array( 'type' => 'string' ),
+					),
+				),
+			),
 		);
+	}
+
+	/**
+	 * Fields of a prompt write.
+	 *
+	 * @param bool $create Whether the prompt is new (class and title required).
+	 * @return array
+	 */
+	private function prompt_args( $create ) {
+		$args = array(
+			'title'        => array(
+				'type'     => 'string',
+				'required' => $create,
+			),
+			'instructions' => array( 'type' => 'string' ),
+			'kinds'        => array(
+				'type'     => 'array',
+				'required' => $create,
+				'items'    => array(
+					'type' => 'string',
+					'enum' => Rules::KINDS,
+				),
+			),
+		);
+		if ( $create ) {
+			$args['class_id'] = array(
+				'type'     => 'integer',
+				'required' => true,
+				'minimum'  => 1,
+			);
+		} else {
+			$args['status'] = array(
+				'type' => 'string',
+				'enum' => array( 'active', 'archived' ),
+			);
+		}
+		return $args;
 	}
 
 	/**
@@ -371,6 +481,83 @@ class JournalController extends RestController {
 				return array( 'posts' => Service::feed( $child, $school ) );
 			}
 		);
+	}
+
+	/**
+	 * Prompts for the signed-in learner.
+	 *
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function learner_prompts() {
+		return $this->run(
+			static function () {
+				return array( 'prompts' => Service::learner_prompts() );
+			}
+		);
+	}
+
+	/**
+	 * Prompts the signed-in reviewer manages.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function manage_prompts( $request ) {
+		$class  = (int) $request->get_param( 'class' );
+		$status = (string) $request->get_param( 'status' );
+		return $this->run(
+			static function () use ( $class, $status ) {
+				return Service::manage_prompts( $class, 'all' === $status ? '' : $status );
+			}
+		);
+	}
+
+	/**
+	 * Create a prompt.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function create_prompt( $request ) {
+		$input = $this->prompt_input( $request, true );
+		return $this->run(
+			static function () use ( $input ) {
+				return Service::create_prompt( $input );
+			}
+		);
+	}
+
+	/**
+	 * Edit or archive a prompt.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function update_prompt( $request ) {
+		$input = $this->prompt_input( $request, false );
+		$id    = (int) $request['id'];
+		return $this->run(
+			static function () use ( $id, $input ) {
+				return Service::update_prompt( $id, $input );
+			}
+		);
+	}
+
+	/**
+	 * Values of a prompt write that were sent.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @param bool            $create  Whether the prompt is new.
+	 * @return array
+	 */
+	private function prompt_input( $request, $create ) {
+		$out = array();
+		foreach ( array_keys( $this->prompt_args( $create ) ) as $key ) {
+			if ( null !== $request->get_param( $key ) ) {
+				$out[ $key ] = $request->get_param( $key );
+			}
+		}
+		return $out;
 	}
 
 	/**

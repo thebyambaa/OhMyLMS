@@ -284,6 +284,133 @@ try {
 			wp_set_current_user( 0 );
 			journal_check( 403 === journal_refused( static fn() => Service::viewable( $asset ) ), 'A signed-out visitor opened a file.' );
 
+			// Phase 2: teacher prompts with Student Choice, and posts that combine several pieces.
+			$private = static function ( $kind, $mime, $bytes ) use ( $dir, $learner ) {
+				$key = wp_generate_uuid4() . ( 'photo' === $kind ? '.png' : '.webm' );
+				file_put_contents( $dir . $key, $bytes ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Test file in private storage.
+				$GLOBALS['journal_files'][] = $dir . $key;
+				return array(
+					Store::insert_asset(
+						array(
+							'post_id'  => 0,
+							'owner_id' => $learner,
+							'kind'     => $kind,
+							'file_key' => $key,
+							'mime'     => $mime,
+							'bytes'    => strlen( $bytes ),
+						)
+					),
+					$dir . $key,
+				);
+			};
+			wp_set_current_user( $learner );
+			journal_check( 403 === journal_refused( static fn() => Service::create_prompt( array( 'class_id' => $class, 'title' => 'x', 'kinds' => array( 'note' ) ) ) ), 'A learner created a prompt.' );
+			wp_set_current_user( $other );
+			journal_check( 403 === journal_refused( static fn() => Service::create_prompt( array( 'class_id' => $class, 'title' => 'x', 'kinds' => array( 'note' ) ) ) ), 'Another class’s teacher created a prompt.' );
+			wp_set_current_user( $teacher );
+			journal_check( 400 === journal_refused( static fn() => Service::create_prompt( array( 'class_id' => $class, 'title' => 'x', 'kinds' => array( 'gif' ) ) ) ), 'A prompt without a known tool was accepted.' );
+			journal_check( 400 === journal_refused( static fn() => Service::create_prompt( array( 'class_id' => $class, 'title' => ' ', 'kinds' => array( 'note' ) ) ) ), 'A prompt without a title was accepted.' );
+			$prompt = Service::create_prompt(
+				array(
+					'class_id'     => $class,
+					'title'        => 'Show <i>how</i> it grew',
+					'instructions' => "Take a photo or draw it,\nthen tell us in your voice.",
+					'kinds'        => array( 'audio', 'photo', 'draw', 'photo' ),
+				)
+			);
+			journal_check( array( 'photo', 'draw', 'audio' ) === $prompt['kinds'] && true === $prompt['choice'] && 'Show how it grew' === $prompt['title'] && 'active' === $prompt['status'], 'The Student Choice prompt was not stored as given.' );
+			$single = Service::create_prompt(
+				array(
+					'class_id' => $class,
+					'title'    => 'Draw the roots',
+					'kinds'    => array( 'draw' ),
+				)
+			);
+			journal_check( false === $single['choice'], 'A one-tool prompt is not Student Choice.' );
+			wp_set_current_user( $peer );
+			journal_check( array() === Service::learner_prompts(), 'A learner in another class saw the prompts.' );
+			journal_check( 400 === journal_refused( static fn() => Service::create( array( 'prompt_id' => $prompt['id'], 'caption' => 'x', 'items' => array( array( 'kind' => 'note', 'note' => 'x' ) ) ) ) ), 'A learner answered another class’s prompt.' );
+			wp_set_current_user( $learner );
+			$listed = array_column( Service::learner_prompts(), null, 'id' );
+			journal_check( isset( $listed[ $prompt['id'] ], $listed[ $single['id'] ] ) && null === $listed[ $prompt['id'] ]['response'], 'The learner did not see the class prompts.' );
+			journal_check( 400 === journal_refused( static fn() => Service::create( array( 'prompt_id' => $prompt['id'], 'caption' => 'x', 'items' => array( array( 'kind' => 'note', 'note' => 'x' ) ) ) ) ), 'A tool the teacher did not choose was accepted.' );
+			journal_check( 400 === journal_refused( static fn() => Service::create( array( 'prompt_id' => $single['id'], 'caption' => 'x', 'items' => array( array( 'kind' => 'note', 'note' => 'x' ) ) ) ) ), 'A one-tool prompt accepted another tool.' );
+			list( $picture, $picture_path ) = $private( 'photo', 'image/png', "\x89PNG\r\n\x1A\n" . str_repeat( "\0", 32 ) );
+			list( $voice, $voice_path )     = $private( 'audio', 'audio/webm', "\x1A\x45\xDF\xA3" . str_repeat( "\0", 32 ) );
+			journal_check( 400 === journal_refused( static fn() => Service::create( array( 'class_id' => $class, 'caption' => 'x', 'items' => array_fill( 0, 7, array( 'kind' => 'note', 'note' => 'x' ) ) ) ) ), 'A seventh piece was accepted.' );
+			journal_check( 400 === journal_refused( static fn() => Service::create( array( 'class_id' => $class, 'caption' => 'x', 'items' => array( array( 'kind' => 'photo', 'asset_id' => $picture ), array( 'kind' => 'photo', 'asset_id' => $picture ) ) ) ) ), 'One file was used twice in a post.' );
+			$combined = Service::create(
+				array(
+					'prompt_id' => $prompt['id'],
+					'class_id'  => $class_b,
+					'caption'   => 'My bean on day 7',
+					'items'     => array(
+						array(
+							'kind'     => 'photo',
+							'asset_id' => $picture,
+							'alt_text' => 'A bean plant',
+						),
+						array(
+							'kind'   => 'draw',
+							'points' => '[{"x":10,"y":80},{"x":50,"y":20}]',
+						),
+						array(
+							'kind'     => 'audio',
+							'asset_id' => $voice,
+						),
+					),
+					'submit'    => true,
+				)
+			);
+			journal_check( $class === $combined['class_id'] && 'assigned' === Store::post( $combined['id'] )['source'], 'A prompted post must go to the prompt’s class.' );
+			journal_check( array( 'photo', 'draw', 'audio' ) === $combined['kinds'] && array( 'photo', 'draw', 'audio' ) === array_column( $combined['items'], 'kind' ), 'The pieces lost their order.' );
+			journal_check( 'A bean plant' === $combined['items'][0]['alt'] && 'M10 80 L50 20' === $combined['items'][1]['drawing'] && false !== strpos( $combined['items'][2]['url'], '/journal/media/' . $voice ), 'A piece was not stored as given.' );
+			journal_check( 'photo' === $combined['media']['kind'] && 'Show how it grew' === $combined['prompt']['title'], 'The first piece and the prompt should describe the post.' );
+			journal_check( 'submitted' === array_column( Service::learner_prompts(), null, 'id' )[ $prompt['id'] ]['response']['status'], 'The prompt does not show the learner’s answer.' );
+			wp_set_current_user( $teacher );
+			$queued = array_column( Service::queue()['posts'], null, 'id' );
+			journal_check( isset( $queued[ $combined['id'] ] ) && 3 === count( $queued[ $combined['id'] ]['items'] ) && null === $queued[ $combined['id'] ]['items'][1]['points'], 'Review should show every piece without the learner’s raw drawing data.' );
+			$managed = array_column( Service::manage_prompts( $class )['prompts'], null, 'id' );
+			journal_check( 1 === $managed[ $prompt['id'] ]['responses'] && 0 === $managed[ $single['id'] ]['responses'], 'Prompt response counts are wrong.' );
+			Service::review( $combined['id'], 'send_back', 'Say what changed.' );
+			wp_set_current_user( $learner );
+			journal_check( 400 === journal_refused( static fn() => Service::update( $combined['id'], array( 'items' => array( array( 'kind' => 'note', 'note' => 'x' ) ) ) ) ), 'Editing escaped the prompt’s tools.' );
+			$edited = Service::update(
+				$combined['id'],
+				array(
+					'caption' => 'My bean grew 3 cm',
+					'class_id' => $class_b,
+					'items'   => array(
+						array(
+							'kind'   => 'draw',
+							'points' => '[{"x":1,"y":1},{"x":9,"y":9}]',
+						),
+						array(
+							'kind'     => 'photo',
+							'asset_id' => $picture,
+							'alt_text' => 'A taller bean plant',
+						),
+					),
+				)
+			);
+			journal_check( array( 'draw', 'photo' ) === $edited['kinds'] && $class === $edited['class_id'] && $prompt['id'] === $edited['prompt']['id'], 'Editing should replace the pieces and keep the prompt and class.' );
+			journal_check( 'A taller bean plant' === $edited['items'][1]['alt'] && file_exists( $picture_path ) && ! file_exists( $voice_path ), 'A kept file was lost or a removed recording stayed on disk.' );
+			journal_check( 'submitted' === Service::submit( $combined['id'] )['status'], 'The edited answer could not be sent again.' );
+			wp_set_current_user( $teacher );
+			Service::review( $combined['id'], 'approve' );
+			wp_set_current_user( $guardian );
+			$family = array_column( Service::feed( $learner, $school ), null, 'id' );
+			journal_check( isset( $family[ $combined['id'] ] ) && 2 === count( $family[ $combined['id'] ]['items'] ) && 'image/png' === Service::viewable( $picture )['mime'], 'The family should see every approved piece.' );
+			journal_check( in_array( journal_refused( static fn() => Service::viewable( $voice ) ), array( 403, 404 ), true ), 'A removed recording stayed playable.' );
+			wp_set_current_user( $other );
+			journal_check( 403 === journal_refused( static fn() => Service::update_prompt( $prompt['id'], array( 'status' => 'archived' ) ) ), 'Another class’s teacher archived a prompt.' );
+			journal_check( array() === Service::manage_prompts()['prompts'], 'Another class’s teacher saw the prompts.' );
+			wp_set_current_user( $teacher );
+			journal_check( 'archived' === Service::update_prompt( $prompt['id'], array( 'status' => 'archived' ) )['status'], 'Archiving failed.' );
+			wp_set_current_user( $learner );
+			journal_check( ! isset( array_column( Service::learner_prompts(), null, 'id' )[ $prompt['id'] ] ), 'An archived prompt stayed visible.' );
+			journal_check( 400 === journal_refused( static fn() => Service::create( array( 'prompt_id' => $prompt['id'], 'caption' => 'x', 'items' => array( array( 'kind' => 'photo', 'asset_id' => $picture ) ) ) ) ), 'An archived prompt took a new answer.' );
+
 			// Leaving the class ends the teacher's access at once.
 			global $wpdb;
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Fixture change inside the transaction.
@@ -293,7 +420,7 @@ try {
 
 			// The REST routes are registered with their checks.
 			$routes = rest_get_server()->get_routes();
-			foreach ( array( '/ohmylms/v1/journal/posts', '/ohmylms/v1/journal/review', '/ohmylms/v1/journal/feed', '/ohmylms/v1/journal/media', '/ohmylms/v1/journal/media/(?P<id>\d+)' ) as $route ) {
+			foreach ( array( '/ohmylms/v1/journal/posts', '/ohmylms/v1/journal/review', '/ohmylms/v1/journal/feed', '/ohmylms/v1/journal/media', '/ohmylms/v1/journal/media/(?P<id>\d+)', '/ohmylms/v1/journal/prompts', '/ohmylms/v1/journal/prompts/manage', '/ohmylms/v1/journal/prompts/(?P<id>\d+)' ) as $route ) {
 				journal_check( isset( $routes[ $route ] ), 'Missing route ' . $route );
 			}
 			wp_set_current_user( 0 );

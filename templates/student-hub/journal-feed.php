@@ -16,8 +16,7 @@ defined( 'ABSPATH' ) || exit;
 if ( ! JournalSchema::enabled() ) {
 	return;
 }
-$journal_feed  = Journal::feed( (int) ( $journal_child ?? 0 ), (int) ( $journal_school ?? 0 ) );
-$journal_kinds = Journal::kind_labels();
+$journal_feed = Journal::feed( (int) ( $journal_child ?? 0 ), (int) ( $journal_school ?? 0 ) );
 ?>
 <section class="oml-hub-card oml-hub-settings-card oml-hub-class-panel oml-journal-feed" aria-labelledby="oml-journal-feed-title">
 	<h2 id="oml-journal-feed-title"><?php esc_html_e( 'Journal', 'ohmylms' ); ?></h2>
@@ -28,17 +27,9 @@ $journal_kinds = Journal::kind_labels();
 		<ul class="oml-journal-posts">
 			<?php foreach ( $journal_feed as $journal_post ) : ?>
 				<li class="oml-hub-card oml-journal-post">
-					<?php
-					ohmylms_get_template(
-						'student-hub/journal-media.php',
-						array(
-							'journal_media'   => $journal_post['media'],
-							'journal_caption' => $journal_post['caption'],
-						)
-					);
-					?>
+					<?php ohmylms_get_template( 'student-hub/journal-items.php', array( 'journal_post' => $journal_post ) ); ?>
 					<div class="oml-journal-post-body">
-						<p class="oml-journal-meta"><?php echo esc_html( $journal_kinds[ $journal_post['kind'] ] ?? '' ); ?> · <?php echo esc_html( $journal_post['class_name'] ); ?><?php echo $journal_post['reviewed'] ? ' · ' . esc_html( wp_date( get_option( 'date_format' ), (int) strtotime( $journal_post['reviewed'] ) ) ) : ''; ?></p>
+						<p class="oml-journal-meta"><?php echo esc_html( Journal::kinds_text( $journal_post['kinds'] ) ); ?> · <?php echo esc_html( $journal_post['class_name'] ); ?><?php echo $journal_post['reviewed'] ? ' · ' . esc_html( wp_date( get_option( 'date_format' ), (int) strtotime( $journal_post['reviewed'] ) ) ) : ''; ?></p>
 						<p class="oml-journal-caption"><?php echo esc_html( $journal_post['caption'] ); ?></p>
 					</div>
 				</li>

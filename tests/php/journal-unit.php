@@ -1,5 +1,5 @@
 <?php
-/** Pure checks for the learning journal rules: statuses, captions, drawings, image signatures and byte ranges. */
+/** Pure checks for the learning journal rules: statuses, captions, drawings, image signatures, byte ranges, combined posts and prompts. */
 define('ABSPATH', __DIR__ . '/');
 function __($text) { return $text; }
 require dirname(__DIR__, 2) . '/vendor/autoload.php';
@@ -53,5 +53,24 @@ check([500, 999] === Rules::range('bytes=500-', 1000), 'open-ended range');
 check([900, 999] === Rules::range('bytes=-100', 1000), 'suffix range');
 check([0, 999] === Rules::range('bytes=0-5000', 1000), 'end is clamped to the file');
 check(null === Rules::range('bytes=1000-', 1000) && null === Rules::range('bytes=5-1', 1000) && null === Rules::range('bytes=0-1,5-6', 1000) && null === Rules::range('items=0-1', 1000) && null === Rules::range('bytes=-', 1000) && null === Rules::range('', 1000), 'bad or multi ranges send the whole file');
+
+// ---- Combined posts: one to six pieces, each of an allowed kind ----
+check(6 === Rules::MAX_ITEMS, 'six pieces per post');
+check(Rules::items_allowed(['photo']) && Rules::items_allowed(['photo', 'draw', 'audio']) && Rules::items_allowed(array_fill(0, 6, 'note')), 'one to six known pieces are allowed');
+check(!Rules::items_allowed([]) && !Rules::items_allowed(array_fill(0, 7, 'note')), 'empty posts and a seventh piece are refused');
+check(!Rules::items_allowed(['photo', 'gif']), 'unknown kinds are refused');
+
+// ---- Student Choice: a prompt's tools limit the pieces ----
+check(['photo', 'draw', 'audio'] === Rules::kinds(['audio', 'photo', 'draw', 'photo']), 'tools keep page order without duplicates');
+check(['draw', 'note'] === Rules::kinds('note, draw,bogus'), 'stored lists parse and unknown tools drop');
+check([] === Rules::kinds('') && [] === Rules::kinds(['<b>']), 'no known tools is an empty list');
+check(Rules::items_allowed(['photo', 'audio'], ['photo', 'draw', 'audio']), 'any mix of the chosen tools is allowed');
+check(!Rules::items_allowed(['photo', 'note'], ['photo', 'draw', 'audio']), 'a tool the teacher did not choose is refused');
+check(!Rules::items_allowed(['video'], ['draw']), 'a single-tool prompt allows only that tool');
+
+// ---- Prompt titles: one line within the limit ----
+check('Show your plant' === Rules::line("  Show\n your  plant ", Rules::TITLE_MAX), 'titles collapse to one line');
+check('' === Rules::line(str_repeat('a', Rules::TITLE_MAX + 1), Rules::TITLE_MAX) && '' === Rules::line('', Rules::TITLE_MAX) && '' === Rules::line(['x'], Rules::TITLE_MAX), 'long, empty or non-text titles are refused');
+check(str_repeat('ө', Rules::TITLE_MAX) === Rules::line(str_repeat('ө', Rules::TITLE_MAX), Rules::TITLE_MAX), 'title length counts characters');
 
 echo "Journal rule checks passed: $checks\n";

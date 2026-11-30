@@ -30,6 +30,8 @@ final class Assets {
 				'rest'       => esc_url_raw( rest_url( 'ohmylms/v1/journal' ) ),
 				'nonce'      => wp_create_nonce( 'wp_rest' ),
 				'photoBytes' => Media::limit( 'photo' ),
+				'kinds'      => Service::kind_labels(),
+				'maxItems'   => Rules::MAX_ITEMS,
 			)
 		);
 	}

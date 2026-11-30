@@ -41,6 +41,9 @@ final class Rules {
 	const NOTE_MAX    = 5000;
 	const ALT_MAX     = 300;
 	const MAX_POINTS  = 5000;
+	const MAX_ITEMS   = 6;
+	const TITLE_MAX   = 120;
+	const PROMPT_MAX  = 2000;
 
 	/** Image signatures for photos; nothing else is accepted as a photo. */
 	const IMAGE_MIME = array(
@@ -90,6 +93,51 @@ final class Rules {
 	public static function caption( $value ) {
 		$value = is_string( $value ) ? trim( preg_replace( '/\s+/u', ' ', $value ) ) : '';
 		return '' !== $value && self::length( $value ) <= self::CAPTION_MAX ? $value : '';
+	}
+
+	/**
+	 * A one-line title as stored, or '' when missing or longer than the limit.
+	 *
+	 * @param mixed $value Raw text, already stripped of tags.
+	 * @param int   $max   Character limit.
+	 * @return string
+	 */
+	public static function line( $value, $max ) {
+		$value = is_string( $value ) ? trim( preg_replace( '/\s+/u', ' ', $value ) ) : '';
+		return '' !== $value && self::length( $value ) <= (int) $max ? $value : '';
+	}
+
+	/**
+	 * Allowed response tools of a prompt: known kinds only, in a fixed order, without duplicates.
+	 * More than one kind is Student Choice: the learner picks how to respond.
+	 *
+	 * @param mixed $kinds Array or comma-separated list.
+	 * @return string[]
+	 */
+	public static function kinds( $kinds ) {
+		$list = is_array( $kinds ) ? $kinds : explode( ',', (string) $kinds );
+		$list = array_map( 'strval', $list );
+		return array_values( array_intersect( self::KINDS, array_map( 'trim', $list ) ) );
+	}
+
+	/**
+	 * Whether every item kind of a post is allowed, and the post has between one and MAX_ITEMS items.
+	 *
+	 * @param string[] $item_kinds Kinds of the post's items, in order.
+	 * @param string[] $allowed    Allowed kinds; empty allows every kind.
+	 * @return bool
+	 */
+	public static function items_allowed( array $item_kinds, array $allowed = array() ) {
+		if ( ! $item_kinds || count( $item_kinds ) > self::MAX_ITEMS ) {
+			return false;
+		}
+		$allowed = $allowed ? $allowed : self::KINDS;
+		foreach ( $item_kinds as $kind ) {
+			if ( ! in_array( $kind, $allowed, true ) ) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	/**

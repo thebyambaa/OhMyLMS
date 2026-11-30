@@ -1,4 +1,10 @@
-import { useEffect, useRef, useState } from '@wordpress/element';
+import {
+	Suspense,
+	lazy,
+	useEffect,
+	useRef,
+	useState,
+} from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import { Alert } from '../../ui/Alert';
 import { Badge } from '../../ui/Badge';
@@ -7,6 +13,14 @@ import { EmptyState } from '../../ui/EmptyState';
 import { Select } from '../../ui/Select';
 import { Textarea } from '../../ui/Textarea';
 import { coreApi } from './api';
+import { kindsText } from './journal-kinds';
+import './review-queue.css';
+
+const JournalPrompts = lazy( () =>
+	import(
+		/* webpackChunkName: "admin-app-dashboard-review-prompts" */ './journal-prompts'
+	).then( ( mod ) => ( { default: mod.JournalPrompts } ) )
+);
 
 export interface JournalMedia {
 	id: number;
@@ -30,6 +44,9 @@ export interface JournalPost {
 	reviewed: string;
 	review_comment?: string;
 	media: JournalMedia | null;
+	items?: JournalMedia[];
+	kinds?: string[];
+	prompt?: { id: number; title: string; instructions: string } | null;
 	student?: { id: number; name: string };
 }
 
@@ -38,14 +55,6 @@ interface Queue {
 	classes: Array< { id: number; name: string } >;
 	waiting: number;
 }
-
-const KINDS: Record< string, string > = {
-	photo: __( 'Photo', 'ohmylms' ),
-	draw: __( 'Drawing', 'ohmylms' ),
-	audio: __( 'Audio', 'ohmylms' ),
-	video: __( 'Video', 'ohmylms' ),
-	note: __( 'Note', 'ohmylms' ),
-};
 
 const TONES: Record< string, string > = {
 	submitted: 'info',
@@ -115,6 +124,29 @@ export function JournalArtifact( {
 			{ media.kind === 'note' && (
 				<p className="oml-journal-note">{ media.note }</p>
 			) }
+		</div>
+	);
+}
+
+/**
+ * Every piece of a post, in the learner's order.
+ *
+ * @param props      Props.
+ * @param props.post Post.
+ */
+export function JournalArtifacts( { post }: { post: JournalPost } ) {
+	const items = post.items?.length
+		? post.items
+		: [ post.media ].filter( ( media ): media is JournalMedia => !! media );
+	return (
+		<div className="oml-journal-pieces">
+			{ items.map( ( media ) => (
+				<JournalArtifact
+					key={ media.id }
+					media={ media }
+					caption={ post.caption }
+				/>
+			) ) }
 		</div>
 	);
 }
@@ -315,10 +347,7 @@ export function ReviewQueue() {
 							key={ post.id }
 							className="oml-dash-card oml-review-item"
 						>
-							<JournalArtifact
-								media={ post.media }
-								caption={ post.caption }
-							/>
+							<JournalArtifacts post={ post } />
 							<div className="oml-review-body">
 								<h2 tabIndex={ -1 } data-review-heading>
 									{ post.student?.name }
@@ -327,13 +356,26 @@ export function ReviewQueue() {
 									<Badge tone={ TONES[ post.status ] }>
 										{ post.status_label }
 									</Badge>{ ' ' }
-									{ KINDS[ post.kind ] || post.kind } ·{ ' ' }
-									{ post.class_name }
+									{ kindsText(
+										post.kinds?.length
+											? post.kinds
+											: [ post.kind ]
+									) }{ ' ' }
+									· { post.class_name }
 									{ post.submitted &&
 										` · ${ new Date(
 											post.submitted
 										).toLocaleDateString() }` }
 								</p>
+								{ post.prompt && (
+									<p className="oml-dash-note">
+										{ sprintf(
+											/* translators: %s: prompt title. */
+											__( 'Answering: %s', 'ohmylms' ),
+											post.prompt.title
+										) }
+									</p>
+								) }
 								<p className="oml-review-caption">
 									{ post.caption }
 								</p>
@@ -422,6 +464,9 @@ export function ReviewQueue() {
 					) ) }
 				</ol>
 			) }
+			<Suspense fallback={ null }>
+				<JournalPrompts />
+			</Suspense>
 		</section>
 	);
 }

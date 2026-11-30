@@ -1,0 +1,79 @@
+/* Journal prompts: what the class is asked to post, and which tools they may use. */
+.oml-prompts {
+	margin-top: var(--oml-space-5, 1.5rem);
+}
+
+.oml-prompts-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--oml-space-3, 0.75rem);
+}
+
+.oml-prompts-head h2 {
+	margin: 0;
+	color: var(--oml-heading);
+	font-size: var(--oml-font-size-lg, 1.125rem);
+	font-weight: var(--oml-weight-strong, 600);
+}
+
+.oml-prompts-form {
+	display: grid;
+	gap: var(--oml-space-3, 0.75rem);
+	max-width: 40rem;
+	margin: var(--oml-space-3, 0.75rem) 0;
+}
+
+.oml-prompts-kinds {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--oml-space-2, 0.5rem) var(--oml-space-4, 1rem);
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.oml-prompts-kinds legend {
+	margin-bottom: var(--oml-space-2, 0.5rem);
+	color: var(--oml-heading);
+	font-weight: var(--oml-weight-medium, 500);
+}
+
+.oml-prompts-kinds .oml-dash-note {
+	flex-basis: 100%;
+	margin: 0;
+}
+
+.oml-prompts-list {
+	display: grid;
+	gap: var(--oml-space-2, 0.5rem);
+	margin: var(--oml-space-3, 0.75rem) 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.oml-prompts-item {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--oml-space-3, 0.75rem);
+	padding: var(--oml-space-3, 0.75rem) 0;
+	border-top: 1px solid var(--oml-border);
+}
+
+.oml-prompts-item h3 {
+	margin: 0 0 var(--oml-space-1, 0.25rem);
+	color: var(--oml-heading);
+	font-size: var(--oml-font-size-md, 1rem);
+	font-weight: var(--oml-weight-medium, 500);
+	overflow-wrap: anywhere;
+}
+
+.oml-prompts-item .oml-dash-note {
+	margin: 0;
+}
+
+
+/*# sourceMappingURL=admin-app-dashboard-review-prompts.cea30a3fd82b.css.map*/
