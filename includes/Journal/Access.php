@@ -49,6 +49,27 @@ final class Access {
 	}
 
 	/**
+	 * An active prompt in one of the signed-in learner's classes, or null.
+	 *
+	 * @param int $prompt_id Prompt ID.
+	 * @return array|null
+	 */
+	public static function learner_prompt( $prompt_id ) {
+		$prompt = $prompt_id ? Store::prompt( (int) $prompt_id ) : null;
+		return $prompt && 'active' === $prompt['status'] && self::learner_class( (int) $prompt['class_id'] ) ? $prompt : null;
+	}
+
+	/**
+	 * Whether the signed-in user may set prompts for a class: the same rule as reviewing it.
+	 *
+	 * @param int $class_id Class ID.
+	 * @return array|false Class row when allowed.
+	 */
+	public static function may_manage_class( $class_id ) {
+		return Schema::enabled() && $class_id > 0 ? SchoolAccess::classroom( (int) $class_id, true ) : false;
+	}
+
+	/**
 	 * Whether the signed-in user may post at all.
 	 *
 	 * @return bool

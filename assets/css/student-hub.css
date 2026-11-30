@@ -2545,49 +2545,152 @@
 	margin-top: 0;
 }
 
-.ohmylms-student-hub .oml-journal-kinds {
+.ohmylms-student-hub .oml-journal-prompts {
+	grid-column: 1 / -1;
+}
+
+.ohmylms-student-hub .oml-journal-prompts > h2 {
+	margin-top: 0;
+}
+
+.ohmylms-student-hub .oml-journal-prompt-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ohmylms-student-hub .oml-journal-prompt {
+	border-top: 4px solid var(--hub-accent);
+}
+
+.ohmylms-student-hub .oml-journal-prompt h3 {
+	margin: 0 0 8px;
+	color: var(--hub-text);
+	font-size: 18px;
+	font-weight: 700;
+	line-height: 1.35;
+	overflow-wrap: anywhere;
+}
+
+.ohmylms-student-hub .oml-journal-prompt-list .oml-journal-prompt > p,
+.ohmylms-student-hub .oml-journal-prompt .oml-journal-prompt-text p {
+	margin: 0 0 8px;
+}
+
+.ohmylms-student-hub .oml-journal-prompt-text {
+	color: var(--hub-text);
+	font-size: 15px;
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+
+.ohmylms-student-hub .oml-journal-tools,
+.ohmylms-student-hub .oml-journal-prompt-ref {
+	color: var(--hub-muted);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.ohmylms-student-hub .oml-journal-answering {
+	margin: 0 0 16px;
+	padding: 12px 16px;
+	border-left: 4px solid var(--hub-accent);
+	border-radius: 8px;
+	background: var(--hub-card-tint);
+}
+
+.ohmylms-student-hub .oml-journal-form .oml-journal-answering p {
+	margin: 0 0 8px;
+}
+
+.ohmylms-student-hub .oml-journal-answering-title {
+	font-weight: 700;
+	overflow-wrap: anywhere;
+}
+
+.ohmylms-student-hub .oml-journal-add {
+	margin: 0 0 16px;
+}
+
+.ohmylms-student-hub .oml-journal-add-buttons {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 8px;
-	margin: 0 0 16px;
-	padding: 0;
-	border: 0;
+	margin: 0 0 8px;
 }
 
-.ohmylms-student-hub .oml-journal-kinds legend {
-	margin-bottom: 8px;
-	color: var(--hub-text);
-	font-weight: 700;
-}
-
-.ohmylms-student-hub .oml-journal-kind input {
-	position: absolute;
-	opacity: 0;
-}
-
-.ohmylms-student-hub .oml-journal-kind span {
-	display: inline-block;
-	padding: 8px 16px;
-	border: 1px solid var(--hub-border);
-	border-radius: 999px;
-	color: var(--hub-muted);
-	font-weight: 600;
+.ohmylms-student-hub .oml-journal-add .oml-journal-add-button {
+	background: transparent;
 	cursor: pointer;
 }
 
-.ohmylms-student-hub .oml-journal-kind input:checked + span {
-	border-color: var(--hub-accent);
-	background: var(--hub-selected-bg);
-	color: var(--hub-selected-text);
+.ohmylms-student-hub .oml-journal-add .oml-journal-add-button:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
 }
 
-.ohmylms-student-hub .oml-journal-kind input:focus-visible + span {
-	outline: 2px solid var(--hub-accent);
-	outline-offset: 2px;
+.ohmylms-student-hub .oml-journal-add small {
+	color: var(--hub-muted);
 }
 
-.ohmylms-student-hub .oml-journal-panel {
-	margin-bottom: 16px;
+.ohmylms-student-hub .oml-journal-items {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 12px;
+	margin: 0 0 16px;
+	padding: 0;
+	list-style: none;
+}
+
+.ohmylms-student-hub .oml-journal-items:empty {
+	display: none;
+}
+
+.ohmylms-student-hub .oml-journal-item {
+	min-width: 0;
+	padding: 12px;
+	border: 1px solid var(--hub-border);
+	border-radius: 8px;
+}
+
+.ohmylms-student-hub .oml-journal-item-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin: 0 0 8px;
+}
+
+.ohmylms-student-hub .oml-journal-item .oml-journal-item-head button {
+	background: transparent;
+	cursor: pointer;
+}
+
+.ohmylms-student-hub .oml-journal-item-body > * + * {
+	margin-top: 8px;
+}
+
+.ohmylms-student-hub .oml-journal-item-body label input[type="file"],
+.ohmylms-student-hub .oml-journal-item-body label input[type="text"],
+.ohmylms-student-hub .oml-journal-item-body label textarea {
+	display: block;
+	width: 100%;
+	margin-top: 4px;
+}
+
+.ohmylms-student-hub .oml-journal-item-body audio {
+	width: 100%;
+	max-width: 480px;
+}
+
+.ohmylms-student-hub .oml-journal-pieces {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 8px;
+	min-width: 0;
 }
 
 .ohmylms-student-hub .oml-journal-panel-label {
@@ -2605,8 +2708,12 @@
 	touch-action: none;
 }
 
-.ohmylms-student-hub .oml-journal-panel .oml-journal-widget button {
-	margin: 8px 8px 0 0;
+.ohmylms-student-hub .oml-journal-item .oml-journal-widget {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.ohmylms-student-hub .oml-journal-item .oml-journal-widget input[type="file"] {
+	max-width: 100%;
 }
 
 .ohmylms-student-hub .oml-journal-preview,

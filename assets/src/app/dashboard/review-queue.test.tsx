@@ -131,4 +131,74 @@ describe( 'ReviewQueue', () => {
 			await screen.findByText( 'You do not review any classes.' )
 		).toBeInTheDocument();
 	} );
+
+	it( 'shows every piece of a combined post and the prompt it answers', async () => {
+		mocked.coreApi.mockImplementation( ( path: string ) => {
+			if ( path.startsWith( '/journal/review' ) ) {
+				const combined = post( 7, 'My plant on day 7' );
+				combined.kind = 'photo';
+				combined.kinds = [ 'photo', 'draw', 'audio' ];
+				combined.prompt = {
+					id: 1,
+					title: 'Show how your plant changed',
+					instructions: '',
+				};
+				combined.items = [
+					{
+						id: 70,
+						kind: 'photo',
+						mime: 'image/png',
+						url: '/m/70',
+						alt: 'Bean plant',
+						note: '',
+						drawing: '',
+					},
+					{
+						id: 71,
+						kind: 'draw',
+						mime: '',
+						url: '',
+						alt: '',
+						note: '',
+						drawing: 'M10 80 L50 20',
+					},
+					{
+						id: 72,
+						kind: 'audio',
+						mime: 'audio/webm',
+						url: '/m/72',
+						alt: '',
+						note: '',
+						drawing: '',
+					},
+				];
+				return Promise.resolve( {
+					posts: [ combined ],
+					classes: [ { id: 3, name: 'Grade 3 Science' } ],
+					waiting: 1,
+				} );
+			}
+			return Promise.resolve( {} );
+		} );
+		const { container } = render( <ReviewQueue /> );
+		expect(
+			await screen.findByText( 'My plant on day 7' )
+		).toBeInTheDocument();
+		expect(
+			screen.getByRole( 'img', { name: 'Bean plant' } )
+		).toHaveAttribute( 'src', '/m/70' );
+		expect(
+			screen.getByRole( 'img', { name: 'My plant on day 7' } )
+		).toBeInTheDocument();
+		expect( container.querySelector( 'audio' ) ).toHaveAttribute(
+			'src',
+			'/m/72'
+		);
+		expect(
+			screen.getByText( /Photo, Drawing, Audio/ )
+		).toBeInTheDocument();
+		expect(
+			screen.getByText( 'Answering: Show how your plant changed' )
+		).toBeInTheDocument();
+	} );
 } );

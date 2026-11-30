@@ -226,6 +226,14 @@
 			"raw": 800,
 			"gzip": 500
 		},
+		"chunks/admin-app-dashboard-review-prompts.css": {
+			"raw": 1800,
+			"gzip": 700
+		},
+		"chunks/admin-app-dashboard-review-prompts.js": {
+			"raw": 5600,
+			"gzip": 2300
+		},
 		"chunks/admin-app-dashboard-review-sets.css": {
 			"raw": 5900,
 			"gzip": 1500
@@ -233,6 +241,10 @@
 		"chunks/admin-app-dashboard-review-sets.js": {
 			"raw": 11800,
 			"gzip": 4100
+		},
+		"chunks/admin-app-dashboard-review.css": {
+			"raw": 2200,
+			"gzip": 800
 		},
 		"chunks/admin-app-dashboard-review.js": {
 			"raw": 6400,

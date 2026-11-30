@@ -1,5 +1,6 @@
 /**
- * Learner journal composer on the hub: one photo, drawing, audio, video or note per post.
+ * Learner journal composer on the hub: a post mixes up to six photos, drawings, recordings and notes,
+ * freely or as the answer to a teacher's prompt that limits the tools (Student Choice).
  *
  * Drawing, audio and video use the quiz player's own widgets (assets/interactivity/extended-questions.js);
  * audio and video upload to the journal's private media route given in the widget settings.
@@ -14,8 +15,11 @@
 	const { __, sprintf } = window.wp.i18n;
 	const form = root.querySelector( '[data-journal-form]' );
 	const status = root.querySelector( '[data-journal-status]' );
-	/** @type {Record<string, number>} Uploaded photo per form use. */
-	const uploaded = { photo: 0 };
+	const list = root.querySelector( '[data-journal-items]' );
+	const labels = settings.kinds || {};
+	const maxItems = Number( settings.maxItems ) || 6;
+	/** @type {{ allowed: string[]|null, editing: boolean }} */
+	const state = { allowed: null, editing: false };
 
 	/**
 	 * @param {string} text Message for the live region.
@@ -75,41 +79,6 @@
 			);
 	}
 
-	/** @return {string} Selected kind. */
-	function kind() {
-		const checked = form && form.querySelector( 'input[name="kind"]:checked' );
-		return checked ? checked.value : 'photo';
-	}
-
-	/** Show the panel of the selected kind; alt text is for pictures only. */
-	function showPanel() {
-		const current = kind();
-		root.querySelectorAll( '[data-journal-panel]' ).forEach( ( panel ) => {
-			panel.hidden = panel.getAttribute( 'data-journal-panel' ) !== current;
-		} );
-		const alt = root.querySelector( '[data-journal-alt]' );
-		if ( alt ) {
-			alt.hidden = ! [ 'photo', 'draw' ].includes( current );
-		}
-	}
-
-	/**
-	 * Hidden answer a widget wrote, e.g. `points` (drawing) or `media` (recording URL).
-	 *
-	 * @param {string} which Kind.
-	 * @param {string} key   Answer key.
-	 * @return {string} Value or ''.
-	 */
-	function answer( which, key ) {
-		const widget = root.querySelector(
-			'[data-journal-widget="' + which + '"]'
-		);
-		const input =
-			widget &&
-			widget.querySelector( 'input[data-answer-key="' + key + '"]' );
-		return input ? input.value : '';
-	}
-
 	/**
 	 * Asset ID from a journal playback URL the upload route returned.
 	 *
@@ -121,67 +90,269 @@
 		return match ? Number( match[ 1 ] ) : 0;
 	}
 
+
 	/**
-	 * Replace a widget with a fresh one (clears a drawing or a recording).
+	 * Clone a `<template data-journal-template>` from the form.
 	 *
-	 * @param {string} which Kind.
+	 * @param {string} name Template name.
+	 * @return {DocumentFragment|null} Copy of its content.
 	 */
-	function resetWidget( which ) {
-		const widget = root.querySelector(
-			'[data-journal-widget="' + which + '"]'
+	function piece( name ) {
+		const template = root.querySelector(
+			'template[data-journal-template="' + name + '"]'
 		);
-		if ( ! widget ) {
+		return template ? template.content.cloneNode( true ) : null;
+	}
+
+	/** @return {HTMLElement[]} Items in the composer. */
+	function items() {
+		return list ? Array.from( list.children ) : [];
+	}
+
+	/** Show the add buttons the prompt allows, while there is room. */
+	function refreshAdd() {
+		const full = items().length >= maxItems;
+		root.querySelectorAll( '[data-journal-add]' ).forEach( ( button ) => {
+			const which = button.getAttribute( 'data-journal-add' );
+			button.hidden = !! state.allowed && ! state.allowed.includes( which );
+			button.disabled = full;
+		} );
+		items().forEach( ( item, index ) => {
+			const label = item.querySelector( '[data-journal-item-label]' );
+			label.textContent = sprintf(
+				/* translators: 1: position, 2: tool such as "Photo". */
+				__( '%1$d. %2$s', 'ohmylms' ),
+				index + 1,
+				labels[ item.dataset.kind ] || item.dataset.kind
+			);
+		} );
+	}
+
+	/**
+	 * Add an alt-text field to a picture item.
+	 *
+	 * @param {HTMLElement} body  Item body.
+	 * @param {string}      value Current text.
+	 */
+	function addAlt( body, value ) {
+		const alt = piece( 'alt' );
+		if ( alt ) {
+			alt.querySelector( '[data-journal-alt]' ).value = value || '';
+			body.appendChild( alt );
+		}
+	}
+
+	/**
+	 * Read-only preview of saved work that stays unless removed.
+	 *
+	 * @param {Object} saved Item from the learner view.
+	 * @return {HTMLElement} Preview.
+	 */
+	function preview( saved ) {
+		const doc = root.ownerDocument;
+		if ( saved.kind === 'photo' ) {
+			const img = doc.createElement( 'img' );
+			img.className = 'oml-journal-preview';
+			img.src = saved.url;
+			img.alt = '';
+			return img;
+		}
+		if ( saved.kind === 'audio' || saved.kind === 'video' ) {
+			const player = doc.createElement( saved.kind );
+			player.controls = true;
+			player.preload = 'metadata';
+			player.src = saved.url;
+			return player;
+		}
+		const svgNs = 'http://www.w3.org/2000/svg';
+		const svg = doc.createElementNS( svgNs, 'svg' );
+		svg.setAttribute( 'class', 'oml-journal-drawing' );
+		svg.setAttribute( 'viewBox', '0 0 100 100' );
+		svg.setAttribute( 'preserveAspectRatio', 'none' );
+		svg.setAttribute( 'aria-hidden', 'true' );
+		const path = doc.createElementNS( svgNs, 'path' );
+		path.setAttribute( 'd', saved.drawing || '' );
+		path.setAttribute( 'fill', 'none' );
+		path.setAttribute( 'stroke', 'currentColor' );
+		path.setAttribute( 'stroke-width', '2' );
+		path.setAttribute( 'vector-effect', 'non-scaling-stroke' );
+		svg.appendChild( path );
+		return svg;
+	}
+
+	/**
+	 * Add one piece to the post: a fresh tool, or saved work when editing.
+	 *
+	 * @param {string} which   Kind.
+	 * @param {Object} [saved] Item from the learner view.
+	 * @return {HTMLElement|null} The new item.
+	 */
+	function addItem( which, saved ) {
+		const shell = piece( 'item' );
+		if ( ! shell || ! list || items().length >= maxItems ) {
+			return null;
+		}
+		const item = /** @type {HTMLElement} */ (
+			shell.querySelector( '.oml-journal-item' )
+		);
+		const body = item.querySelector( '[data-journal-item-body]' );
+		item.dataset.kind = which;
+		if ( saved && which !== 'note' ) {
+			item.dataset.keep = JSON.stringify( saved );
+			body.appendChild( preview( saved ) );
+			if ( which === 'photo' ) {
+				addAlt( body, saved.alt );
+			}
+		} else {
+			const tool = piece( which );
+			if ( tool ) {
+				body.appendChild( tool );
+			}
+			if ( which === 'photo' ) {
+				addAlt( body, '' );
+			}
+			if ( which === 'note' && saved ) {
+				body.querySelector( '[data-journal-note]' ).value =
+					saved.note || '';
+			}
+		}
+		list.appendChild( item );
+		if ( window.OhMyLMSInteractive ) {
+			window.OhMyLMSInteractive.enhance( item );
+		}
+		refreshAdd();
+		return item;
+	}
+
+	/**
+	 * Upload a photo chosen in an item.
+	 *
+	 * @param {HTMLInputElement} input File input.
+	 */
+	function uploadPhoto( input ) {
+		const item = /** @type {HTMLElement} */ (
+			input.closest( '.oml-journal-item' )
+		);
+		const file = input.files && input.files[ 0 ];
+		delete item.dataset.asset;
+		if ( ! file ) {
 			return;
 		}
-		const fresh = widget.cloneNode( false );
-		fresh.removeAttribute( 'data-enhanced' );
-		fresh.removeAttribute( 'data-touched' );
-		widget.replaceWith( fresh );
-		if ( window.OhMyLMSInteractive ) {
-			window.OhMyLMSInteractive.enhance( fresh );
+		if ( file.size > Number( settings.photoBytes ) ) {
+			say(
+				sprintf(
+					/* translators: %d: megabytes. */
+					__( 'Use a photo smaller than %d MB.', 'ohmylms' ),
+					Math.max( 1, Math.floor( settings.photoBytes / 1048576 ) )
+				)
+			);
+			return;
 		}
+		const body = new window.FormData();
+		body.append( 'file', file );
+		body.append( 'kind', 'photo' );
+		say( __( 'Uploading photo…', 'ohmylms' ) );
+		call( '/media', 'POST', body )
+			.then( ( data ) => {
+				item.dataset.asset = String( data.id );
+				let img = item.querySelector( '.oml-journal-preview' );
+				if ( ! img ) {
+					img = root.ownerDocument.createElement( 'img' );
+					img.className = 'oml-journal-preview';
+					img.alt = '';
+					input.closest( '.oml-hub-field' ).after( img );
+				}
+				img.src = data.url;
+				say( __( 'Photo ready.', 'ohmylms' ) );
+			} )
+			.catch( ( error ) => say( error.message ) );
+	}
+
+	/**
+	 * Fields of one item, or null while it is still empty.
+	 *
+	 * @param {HTMLElement} item Composer item.
+	 * @return {Object|null} Item to send.
+	 */
+	function itemFields( item ) {
+		const which = item.dataset.kind;
+		const altInput = item.querySelector( '[data-journal-alt]' );
+		const alt = altInput ? altInput.value.trim() : '';
+		if ( which === 'note' ) {
+			const note = item.querySelector( '[data-journal-note]' ).value.trim();
+			return note ? { kind: which, note } : null;
+		}
+		if ( item.dataset.keep ) {
+			const saved = JSON.parse( item.dataset.keep );
+			return which === 'draw'
+				? { kind: which, points: JSON.stringify( saved.points || [] ) }
+				: { kind: which, asset_id: saved.id, alt_text: alt };
+		}
+		if ( which === 'photo' ) {
+			return item.dataset.asset
+				? { kind: which, asset_id: Number( item.dataset.asset ), alt_text: alt }
+				: null;
+		}
+		const key = which === 'draw' ? 'points' : 'media';
+		const input = item.querySelector( 'input[data-answer-key="' + key + '"]' );
+		const value = input ? input.value : '';
+		if ( which === 'draw' ) {
+			return value ? { kind: which, points: value } : null;
+		}
+		const id = assetFrom( value );
+		return id ? { kind: which, asset_id: id } : null;
+	}
+
+	/**
+	 * Answer a prompt: remember it, lock its class and offer only its tools.
+	 *
+	 * @param {Object|null} prompt Prompt, or null to post freely.
+	 */
+	function usePrompt( prompt ) {
+		const banner = root.querySelector( '[data-journal-answering]' );
+		const select =
+			form.elements.class_id.tagName === 'SELECT'
+				? form.elements.class_id
+				: null;
+		form.elements.prompt_id.value = prompt ? String( prompt.id ) : '';
+		state.allowed = prompt ? prompt.kinds : null;
+		banner.hidden = ! prompt;
+		root.querySelector( '[data-journal-unprompt]' ).hidden = state.editing;
+		root.querySelector( '[data-journal-answering-title]' ).textContent =
+			prompt ? prompt.title : '';
+		if ( select ) {
+			if ( prompt && prompt.class_id ) {
+				select.value = String( prompt.class_id );
+			}
+			select.disabled = !! prompt;
+		}
+		if ( prompt ) {
+			items()
+				.filter( ( item ) => ! prompt.kinds.includes( item.dataset.kind ) )
+				.forEach( ( item ) => item.remove() );
+		}
+		refreshAdd();
 	}
 
 	/** Reset the form to "Add to my journal". */
 	function resetForm() {
 		form.reset();
 		form.elements.post_id.value = '';
-		uploaded.photo = 0;
-		const preview = root.querySelector( '[data-journal-photo-preview]' );
-		if ( preview ) {
-			preview.hidden = true;
-			preview.removeAttribute( 'src' );
-		}
-		[ 'draw', 'audio', 'video' ].forEach( resetWidget );
+		state.editing = false;
+		items().forEach( ( item ) => item.remove() );
+		usePrompt( null );
 		const title = root.querySelector( '[data-journal-title]' );
 		if ( title && title.dataset.addTitle ) {
 			title.textContent = title.dataset.addTitle;
 		}
-		root.querySelector( '[data-journal-keep]' ).hidden = true;
 		root.querySelector( '[data-journal-cancel]' ).hidden = true;
-		showPanel();
 	}
 
-	/**
-	 * Media fields for the selected kind, or null when nothing new was added.
-	 *
-	 * @return {Object|null} Fields to send.
-	 */
-	function media() {
-		const current = kind();
-		if ( current === 'photo' ) {
-			return uploaded.photo ? { asset_id: uploaded.photo } : null;
-		}
-		if ( current === 'draw' ) {
-			const points = answer( 'draw', 'points' );
-			return points ? { points } : null;
-		}
-		if ( current === 'note' ) {
-			const note = form.elements.note.value.trim();
-			return note ? { note } : null;
-		}
-		const id = assetFrom( answer( current, 'media' ) );
-		return id ? { asset_id: id } : null;
+	/** Bring the composer into view and focus its first step. */
+	function focusComposer() {
+		form.scrollIntoView( { block: 'start' } );
+		const first = root.querySelector( '[data-journal-add]:not([hidden])' );
+		( first || form.elements.caption ).focus();
 	}
 
 	if ( form ) {
@@ -189,46 +360,47 @@
 		if ( title ) {
 			title.dataset.addTitle = title.textContent;
 		}
-		form.addEventListener( 'change', ( event ) => {
-			if ( event.target.name === 'kind' ) {
-				showPanel();
-			}
-		} );
-		showPanel();
+		resetForm();
 
-		const photo = root.querySelector( '[data-journal-photo]' );
-		photo.addEventListener( 'change', () => {
-			const file = photo.files && photo.files[ 0 ];
-			uploaded.photo = 0;
-			if ( ! file ) {
-				return;
+		form.addEventListener( 'change', ( event ) => {
+			const target = /** @type {HTMLInputElement} */ ( event.target );
+			if ( target.matches( '[data-journal-photo]' ) ) {
+				uploadPhoto( target );
 			}
-			if ( file.size > Number( settings.photoBytes ) ) {
-				say(
-					sprintf(
-						/* translators: %d: megabytes. */
-						__( 'Use a photo smaller than %d MB.', 'ohmylms' ),
-						Math.max( 1, Math.floor( settings.photoBytes / 1048576 ) )
-					)
-				);
-				return;
-			}
-			const body = new window.FormData();
-			body.append( 'file', file );
-			body.append( 'kind', 'photo' );
-			say( __( 'Uploading photo…', 'ohmylms' ) );
-			call( '/media', 'POST', body )
-				.then( ( data ) => {
-					uploaded.photo = data.id;
-					const preview = root.querySelector(
-						'[data-journal-photo-preview]'
-					);
-					preview.src = data.url;
-					preview.hidden = false;
-					say( __( 'Photo ready.', 'ohmylms' ) );
-				} )
-				.catch( ( error ) => say( error.message ) );
 		} );
+
+		form.addEventListener( 'click', ( event ) => {
+			const target = /** @type {HTMLElement} */ ( event.target );
+			const add = target.closest( '[data-journal-add]' );
+			const drop = target.closest( '[data-journal-remove]' );
+			if ( add ) {
+				const item = addItem( add.getAttribute( 'data-journal-add' ) );
+				const focusable =
+					item &&
+					item.querySelector( 'input, textarea, button:not([data-journal-remove])' );
+				if ( focusable ) {
+					focusable.focus();
+				}
+				return;
+			}
+			if ( drop ) {
+				drop.closest( '.oml-journal-item' ).remove();
+				refreshAdd();
+				const next = root.querySelector( '[data-journal-add]:not([hidden])' );
+				if ( next ) {
+					next.focus();
+				}
+				say( __( 'Removed.', 'ohmylms' ) );
+			}
+		} );
+
+		root.querySelector( '[data-journal-unprompt]' ).addEventListener(
+			'click',
+			() => {
+				usePrompt( null );
+				focusComposer();
+			}
+		);
 
 		root.querySelector( '[data-journal-cancel]' ).addEventListener(
 			'click',
@@ -246,26 +418,38 @@
 			const send = ! submitter || submitter.value !== 'draft';
 			const id = Number( form.elements.post_id.value || 0 );
 			const caption = form.elements.caption.value.trim();
+			const fields = items().map( itemFields );
+			if ( ! fields.length ) {
+				say( __( 'Add your work first.', 'ohmylms' ) );
+				focusComposer();
+				return;
+			}
+			const empty = fields.indexOf( null );
+			if ( empty !== -1 ) {
+				say(
+					sprintf(
+						/* translators: %d: position of the piece. */
+						__( 'Piece %d is empty. Finish it or remove it.', 'ohmylms' ),
+						empty + 1
+					)
+				);
+				return;
+			}
 			if ( ! caption ) {
 				say( __( 'Add a caption first.', 'ohmylms' ) );
 				form.elements.caption.focus();
 				return;
 			}
-			const fields = media();
-			if ( ! fields && ! id ) {
-				say( __( 'Add your work first.', 'ohmylms' ) );
-				return;
+			const body = {
+				caption,
+				class_id: Number( form.elements.class_id.value ),
+				items: fields,
+				submit: send,
+			};
+			const prompt = Number( form.elements.prompt_id.value || 0 );
+			if ( prompt && ! id ) {
+				body.prompt_id = prompt;
 			}
-			const body = Object.assign(
-				{
-					kind: kind(),
-					caption,
-					class_id: Number( form.elements.class_id.value ),
-					alt_text: form.elements.alt_text.value.trim(),
-					submit: send,
-				},
-				fields || {}
-			);
 			say( __( 'Saving…', 'ohmylms' ) );
 			form.querySelectorAll( 'button' ).forEach(
 				( node ) => ( node.disabled = true )
@@ -284,36 +468,58 @@
 					form.querySelectorAll( 'button' ).forEach(
 						( node ) => ( node.disabled = false )
 					);
+					refreshAdd();
 				} );
 		} );
 	}
 
 	root.addEventListener( 'click', ( event ) => {
 		const target = /** @type {HTMLElement} */ ( event.target );
+		const respond = target.closest( '[data-journal-respond]' );
+		const open = target.closest( '[data-journal-open]' );
 		const edit = target.closest( '[data-journal-edit]' );
 		const sendButton = target.closest( '[data-journal-send]' );
 		const remove = target.closest( '[data-journal-delete]' );
+		if ( respond && form ) {
+			const prompt = JSON.parse(
+				respond.getAttribute( 'data-journal-respond' )
+			);
+			resetForm();
+			usePrompt( prompt );
+			if ( prompt.kinds.length === 1 ) {
+				addItem( prompt.kinds[ 0 ] );
+			}
+			focusComposer();
+			say( '' );
+			return;
+		}
+		if ( open ) {
+			const button = root.querySelector(
+				'[data-journal-edit-id="' + open.getAttribute( 'data-journal-open' ) + '"]'
+			);
+			if ( button ) {
+				button.click();
+			}
+			return;
+		}
 		if ( edit && form ) {
 			const post = JSON.parse( edit.getAttribute( 'data-journal-edit' ) );
 			resetForm();
+			state.editing = true;
 			form.elements.post_id.value = String( post.id );
-			const radio = form.querySelector(
-				'input[name="kind"][value="' + post.kind + '"]'
-			);
-			if ( radio ) {
-				radio.checked = true;
-			}
 			if ( form.elements.class_id.tagName === 'SELECT' ) {
 				form.elements.class_id.value = String( post.class_id );
 			}
+			usePrompt(
+				post.prompt
+					? Object.assign( { class_id: post.class_id }, post.prompt )
+					: null
+			);
+			( post.items || [] ).forEach( ( saved ) => addItem( saved.kind, saved ) );
 			form.elements.caption.value = post.caption;
-			form.elements.alt_text.value = post.alt || '';
-			form.elements.note.value = post.note || '';
-			const title = root.querySelector( '[data-journal-title]' );
-			title.textContent = title.dataset.editTitle;
-			root.querySelector( '[data-journal-keep]' ).hidden = false;
+			const heading = root.querySelector( '[data-journal-title]' );
+			heading.textContent = heading.dataset.editTitle;
 			root.querySelector( '[data-journal-cancel]' ).hidden = false;
-			showPanel();
 			form.scrollIntoView( { block: 'start' } );
 			form.elements.caption.focus();
 			say( '' );

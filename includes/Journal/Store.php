@@ -125,12 +125,12 @@ final class Store {
 	}
 
 	/**
-	 * The first asset of each post.
+	 * Every asset of each post, in page order.
 	 *
 	 * @param int[] $post_ids Post IDs.
-	 * @return array<int,array> Post ID => asset row.
+	 * @return array<int,array[]> Post ID => asset rows.
 	 */
-	public static function assets_for( array $post_ids ) {
+	public static function assets_list( array $post_ids ) {
 		global $wpdb;
 		$post_ids = array_values( array_filter( array_map( 'intval', $post_ids ) ) );
 		if ( ! $post_ids ) {
@@ -139,11 +139,91 @@ final class Store {
 		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE post_id IN (' . implode( ',', array_fill( 0, count( $post_ids ), '%d' ) ) . ') ORDER BY position,id', array_merge( array( Schema::table( 'assets' ) ), $post_ids ) ), ARRAY_A );
 		$out  = array();
 		foreach ( (array) $rows as $row ) {
-			if ( ! isset( $out[ (int) $row['post_id'] ] ) ) {
-				$out[ (int) $row['post_id'] ] = $row;
-			}
+			$out[ (int) $row['post_id'] ][] = $row;
 		}
 		return $out;
+	}
+
+	/**
+	 * Insert a prompt.
+	 *
+	 * @param array $data Column values.
+	 * @return int New ID.
+	 * @throws \RuntimeException When the row cannot be written.
+	 */
+	public static function insert_prompt( array $data ) {
+		global $wpdb;
+		if ( ! $wpdb->insert( Schema::table( 'prompts' ), $data ) ) {
+			throw new \RuntimeException( esc_html__( 'The prompt could not be saved.', 'ohmylms' ), 500 );
+		}
+		return (int) $wpdb->insert_id;
+	}
+
+	/**
+	 * Update a prompt.
+	 *
+	 * @param int   $id   Prompt ID.
+	 * @param array $data Column values.
+	 */
+	public static function update_prompt( $id, array $data ) {
+		global $wpdb;
+		$wpdb->update( Schema::table( 'prompts' ), $data, array( 'id' => (int) $id ) );
+	}
+
+	/**
+	 * One prompt.
+	 *
+	 * @param int $id Prompt ID.
+	 * @return array|null
+	 */
+	public static function prompt( $id ) {
+		global $wpdb;
+		$row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id=%d', Schema::table( 'prompts' ), (int) $id ), ARRAY_A );
+		return $row ? $row : null;
+	}
+
+	/**
+	 * Prompts of some classes, newest first.
+	 *
+	 * @param int[]|null $class_ids Class IDs; null for every class (site owner).
+	 * @param string     $status    active, archived or '' for both.
+	 * @return array
+	 */
+	public static function prompts( $class_ids, $status = 'active' ) {
+		global $wpdb;
+		$table = Schema::table( 'prompts' );
+		$where = array();
+		$args  = array( $table );
+		if ( null !== $class_ids ) {
+			$class_ids = array_values( array_filter( array_map( 'intval', (array) $class_ids ) ) );
+			if ( ! $class_ids ) {
+				return array();
+			}
+			$where[] = 'class_id IN (' . implode( ',', array_fill( 0, count( $class_ids ), '%d' ) ) . ')';
+			$args    = array_merge( $args, $class_ids );
+		}
+		if ( '' !== $status ) {
+			$where[] = 'status=%s';
+			$args[]  = $status;
+		}
+		$sql = 'SELECT * FROM %i' . ( $where ? ' WHERE ' . implode( ' AND ', $where ) : '' ) . ' ORDER BY id DESC LIMIT ' . (int) self::PAGE;
+		return (array) $wpdb->get_results( $wpdb->prepare( $sql, $args ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Placeholders are built from counts only.
+	}
+
+	/**
+	 * How many posts answer each prompt.
+	 *
+	 * @param int[] $prompt_ids Prompt IDs.
+	 * @return array<int,int>
+	 */
+	public static function prompt_counts( array $prompt_ids ) {
+		global $wpdb;
+		$prompt_ids = array_values( array_filter( array_map( 'intval', $prompt_ids ) ) );
+		if ( ! $prompt_ids ) {
+			return array();
+		}
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT prompt_id, COUNT(*) AS total FROM %i WHERE prompt_id IN (' . implode( ',', array_fill( 0, count( $prompt_ids ), '%d' ) ) . ") AND status<>'draft' GROUP BY prompt_id", array_merge( array( Schema::table( 'posts' ) ), $prompt_ids ) ), ARRAY_A );
+		return array_map( 'intval', array_column( (array) $rows, 'total', 'prompt_id' ) );
 	}
 
 	/**

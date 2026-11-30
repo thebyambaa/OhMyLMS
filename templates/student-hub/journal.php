@@ -1,12 +1,13 @@
 <?php
 /**
- * Learner journal: add one piece of work at a time and follow its review. Override in yourtheme/ohmylms/student-hub/journal.php.
+ * Learner journal: answer teacher prompts or post freely, mixing up to six pieces of work, and follow each review. Override in yourtheme/ohmylms/student-hub/journal.php.
  *
  * @package OhMyLMS
  */
 
 use OhMyLMS\Journal\Access as JournalAccess;
 use OhMyLMS\Journal\Media as JournalMedia;
+use OhMyLMS\Journal\Rules;
 use OhMyLMS\Journal\Schema as JournalSchema;
 use OhMyLMS\Journal\Service as Journal;
 use OhMyLMS\Student\Hub;
@@ -16,6 +17,16 @@ defined( 'ABSPATH' ) || exit;
 $journal_classes = JournalAccess::learner_classes();
 $journal_posts   = Journal::mine();
 $journal_kinds   = Journal::kind_labels();
+$journal_status  = Journal::status_labels();
+// Prompts stay listed until the teacher approves the learner's answer; the answer then lives in the journal below.
+$journal_prompts = array_values(
+	array_filter(
+		JournalSchema::enabled() && $journal_classes ? Journal::learner_prompts() : array(),
+		static function ( $prompt ) {
+			return ! $prompt['response'] || 'approved' !== $prompt['response']['status'];
+		}
+	)
+);
 $journal_upload  = rest_url( 'ohmylms/v1/journal/media' );
 $journal_widgets = array(
 	'draw'  => array( 'draw', array() ),
@@ -51,21 +62,86 @@ $journal_widgets = array(
 			<p><a class="oml-hub-pill" href="<?php echo esc_url( Hub::url( 'classes', 'join' ) ); ?>"><?php esc_html_e( 'Join a class', 'ohmylms' ); ?></a></p>
 		</div>
 	<?php else : ?>
+		<?php if ( $journal_prompts ) : ?>
+			<section class="oml-journal-prompts" aria-labelledby="oml-journal-prompts-title">
+				<h2 id="oml-journal-prompts-title"><?php esc_html_e( 'From your teacher', 'ohmylms' ); ?></h2>
+				<ul class="oml-journal-prompt-list">
+					<?php foreach ( $journal_prompts as $journal_prompt ) : ?>
+						<?php
+						$journal_response = $journal_prompt['response'];
+						$journal_open     = $journal_response && in_array( $journal_response['status'], array( 'draft', 'sent_back' ), true );
+						$journal_done     = $journal_response && ! $journal_open;
+						$journal_tools    = array_map(
+							static function ( $kind ) use ( $journal_kinds ) {
+								return $journal_kinds[ $kind ] ?? $kind;
+							},
+							$journal_prompt['kinds']
+						);
+						?>
+						<li class="oml-hub-card oml-journal-prompt">
+							<p class="oml-journal-meta"><?php echo esc_html( $journal_prompt['class_name'] ); ?>
+								<?php if ( $journal_response ) : ?>
+									<span class="oml-hub-chip oml-journal-status-chip" data-status="<?php echo esc_attr( $journal_response['status'] ); ?>"><?php echo esc_html( $journal_status[ $journal_response['status'] ] ?? '' ); ?></span>
+								<?php endif; ?>
+							</p>
+							<h3><?php echo esc_html( $journal_prompt['title'] ); ?></h3>
+							<?php if ( '' !== $journal_prompt['instructions'] ) : ?>
+								<div class="oml-journal-prompt-text"><?php echo wp_kses_post( wpautop( esc_html( $journal_prompt['instructions'] ) ) ); ?></div>
+							<?php endif; ?>
+							<p class="oml-journal-tools">
+								<?php
+								echo esc_html(
+									$journal_prompt['choice']
+										/* translators: %s: list of tools such as "Photo, Drawing, Voice". */
+										? sprintf( __( 'Your choice: %s', 'ohmylms' ), implode( ', ', $journal_tools ) )
+										/* translators: %s: one tool such as "Photo". */
+										: sprintf( __( 'Use: %s', 'ohmylms' ), implode( ', ', $journal_tools ) )
+								);
+								?>
+							</p>
+							<?php if ( $journal_open ) : ?>
+								<p><button type="button" class="oml-hub-pill" data-journal-open="<?php echo esc_attr( $journal_response['id'] ); ?>"><?php echo esc_html( 'sent_back' === $journal_response['status'] ? __( 'Edit and send again', 'ohmylms' ) : __( 'Keep working', 'ohmylms' ) ); ?></button></p>
+							<?php elseif ( ! $journal_done ) : ?>
+								<p><button type="button" class="oml-hub-button" data-journal-respond="<?php echo esc_attr( wp_json_encode( array_intersect_key( $journal_prompt, array_flip( array( 'id', 'class_id', 'class_name', 'title', 'instructions', 'kinds' ) ) ) ) ); ?>"><?php esc_html_e( 'Respond', 'ohmylms' ); ?></button></p>
+							<?php endif; ?>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+			</section>
+		<?php endif; ?>
 		<section class="oml-hub-card oml-journal-composer" aria-labelledby="oml-journal-compose-title">
 			<h2 id="oml-journal-compose-title" data-journal-title data-edit-title="<?php esc_attr_e( 'Edit and send again', 'ohmylms' ); ?>"><?php esc_html_e( 'Add to my journal', 'ohmylms' ); ?></h2>
 			<form class="oml-journal-form" data-journal-form novalidate>
 				<input type="hidden" name="post_id" value="">
-				<fieldset class="oml-journal-kinds">
-					<legend><?php esc_html_e( 'What are you adding?', 'ohmylms' ); ?></legend>
-					<?php foreach ( $journal_kinds as $journal_kind => $journal_kind_label ) : ?>
-						<label class="oml-journal-kind"><input type="radio" name="kind" value="<?php echo esc_attr( $journal_kind ); ?>" <?php checked( 'photo', $journal_kind ); ?>><span><?php echo esc_html( $journal_kind_label ); ?></span></label>
-					<?php endforeach; ?>
-				</fieldset>
-				<p class="oml-journal-keep" data-journal-keep hidden><?php esc_html_e( 'Your current work stays unless you add something new below.', 'ohmylms' ); ?></p>
-				<div class="oml-journal-panel" data-journal-panel="photo">
+				<input type="hidden" name="prompt_id" value="">
+				<div class="oml-journal-answering" data-journal-answering hidden>
+					<p class="oml-journal-meta"><?php esc_html_e( 'Answering your teacher', 'ohmylms' ); ?></p>
+					<p class="oml-journal-answering-title" data-journal-answering-title></p>
+					<button type="button" class="oml-hub-pill" data-journal-unprompt><?php esc_html_e( 'Post something else instead', 'ohmylms' ); ?></button>
+				</div>
+				<div class="oml-journal-add" role="group" aria-labelledby="oml-journal-add-label">
+					<p id="oml-journal-add-label" class="oml-journal-panel-label"><?php esc_html_e( 'Add your work', 'ohmylms' ); ?></p>
+					<p class="oml-journal-add-buttons">
+						<?php foreach ( $journal_kinds as $journal_kind => $journal_kind_label ) : ?>
+							<button type="button" class="oml-hub-pill oml-journal-add-button" data-journal-add="<?php echo esc_attr( $journal_kind ); ?>">
+								<?php
+								/* translators: %s: tool such as "Photo". */
+								echo esc_html( sprintf( __( '+ %s', 'ohmylms' ), $journal_kind_label ) );
+								?>
+							</button>
+						<?php endforeach; ?>
+					</p>
+					<small data-journal-add-help>
+						<?php
+						/* translators: %d: number of pieces. */
+						echo esc_html( sprintf( __( 'Mix up to %d pieces in one post, like a photo, a drawing and your voice.', 'ohmylms' ), Rules::MAX_ITEMS ) );
+						?>
+					</small>
+				</div>
+				<ol class="oml-journal-items" data-journal-items aria-label="<?php esc_attr_e( 'Pieces in this post', 'ohmylms' ); ?>"></ol>
+				<template data-journal-template="photo">
 					<div class="oml-hub-field">
-						<label for="oml-journal-photo"><?php esc_html_e( 'Photo', 'ohmylms' ); ?></label>
-						<input id="oml-journal-photo" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" data-journal-photo>
+						<label><?php esc_html_e( 'Choose a photo', 'ohmylms' ); ?> <input type="file" accept="image/jpeg,image/png,image/webp" capture="environment" data-journal-photo></label>
 						<small>
 							<?php
 							/* translators: %d: megabytes. */
@@ -73,23 +149,32 @@ $journal_widgets = array(
 							?>
 						</small>
 					</div>
-					<img class="oml-journal-preview" data-journal-photo-preview alt="" hidden>
-				</div>
+				</template>
 				<?php foreach ( $journal_widgets as $journal_kind => $journal_widget ) : ?>
-					<div class="oml-journal-panel" data-journal-panel="<?php echo esc_attr( $journal_kind ); ?>" hidden>
-						<p class="oml-journal-panel-label"><?php echo esc_html( $journal_kinds[ $journal_kind ] ); ?></p>
-						<div class="oml-journal-widget" data-journal-widget="<?php echo esc_attr( $journal_kind ); ?>" data-ohmylms-interactive="<?php echo esc_attr( $journal_widget[0] ); ?>" data-config="<?php echo esc_attr( wp_json_encode( (object) $journal_widget[1] ) ); ?>"></div>
-					</div>
+					<template data-journal-template="<?php echo esc_attr( $journal_kind ); ?>">
+						<div class="oml-journal-widget" data-journal-widget data-ohmylms-interactive="<?php echo esc_attr( $journal_widget[0] ); ?>" data-config="<?php echo esc_attr( wp_json_encode( (object) $journal_widget[1] ) ); ?>"></div>
+					</template>
 				<?php endforeach; ?>
-				<div class="oml-journal-panel" data-journal-panel="note" hidden>
+				<template data-journal-template="note">
 					<div class="oml-hub-field">
-						<label for="oml-journal-note"><?php esc_html_e( 'Note', 'ohmylms' ); ?></label>
-						<textarea id="oml-journal-note" name="note" rows="5" maxlength="5000"></textarea>
+						<label><?php esc_html_e( 'Note', 'ohmylms' ); ?> <textarea rows="4" maxlength="5000" data-journal-note></textarea></label>
 					</div>
-				</div>
+				</template>
+				<template data-journal-template="alt">
+					<div class="oml-hub-field">
+						<label><?php esc_html_e( 'Describe the picture (optional)', 'ohmylms' ); ?> <input type="text" maxlength="300" data-journal-alt></label>
+						<small><?php esc_html_e( 'Helps people who use a screen reader. Your caption is used when this is empty.', 'ohmylms' ); ?></small>
+					</div>
+				</template>
+				<template data-journal-template="item">
+					<li class="oml-journal-item">
+						<p class="oml-journal-item-head"><strong data-journal-item-label></strong> <button type="button" class="oml-hub-pill" data-journal-remove><?php esc_html_e( 'Remove', 'ohmylms' ); ?></button></p>
+						<div class="oml-journal-item-body" data-journal-item-body></div>
+					</li>
+				</template>
 				<?php if ( 1 === count( $journal_classes ) ) : ?>
 					<input type="hidden" name="class_id" value="<?php echo esc_attr( $journal_classes[0]['id'] ); ?>">
-					<p class="oml-journal-class"><?php esc_html_e( 'Class', 'ohmylms' ); ?>: <strong><?php echo esc_html( $journal_classes[0]['name'] ); ?></strong></p>
+					<p class="oml-journal-class"><?php esc_html_e( 'Class', 'ohmylms' ); ?>: <strong data-journal-class-name><?php echo esc_html( $journal_classes[0]['name'] ); ?></strong></p>
 				<?php else : ?>
 					<div class="oml-hub-field">
 						<label for="oml-journal-class"><?php esc_html_e( 'Class', 'ohmylms' ); ?></label>
@@ -104,11 +189,6 @@ $journal_widgets = array(
 					<label for="oml-journal-caption"><?php esc_html_e( 'Caption (required)', 'ohmylms' ); ?></label>
 					<textarea id="oml-journal-caption" name="caption" rows="2" maxlength="500" required aria-describedby="oml-journal-caption-help"></textarea>
 					<small id="oml-journal-caption-help"><?php esc_html_e( 'Tell your teacher what you made and what you learned.', 'ohmylms' ); ?></small>
-				</div>
-				<div class="oml-hub-field" data-journal-alt>
-					<label for="oml-journal-alt"><?php esc_html_e( 'Describe the picture (optional)', 'ohmylms' ); ?></label>
-					<input id="oml-journal-alt" name="alt_text" type="text" maxlength="300" aria-describedby="oml-journal-alt-help">
-					<small id="oml-journal-alt-help"><?php esc_html_e( 'Helps people who use a screen reader. Your caption is used when this is empty.', 'ohmylms' ); ?></small>
 				</div>
 				<p class="oml-journal-status" role="status" aria-live="polite" data-journal-status></p>
 				<p class="oml-hub-actions oml-journal-actions">
@@ -128,17 +208,17 @@ $journal_widgets = array(
 				<ul class="oml-journal-posts">
 					<?php foreach ( $journal_posts as $journal_post ) : ?>
 						<li class="oml-hub-card oml-journal-post" data-status="<?php echo esc_attr( $journal_post['status'] ); ?>" id="<?php echo esc_attr( 'journal-post-' . $journal_post['id'] ); ?>">
-							<?php
-							ohmylms_get_template(
-								'student-hub/journal-media.php',
-								array(
-									'journal_media'   => $journal_post['media'],
-									'journal_caption' => $journal_post['caption'],
-								)
-							);
-							?>
+							<?php ohmylms_get_template( 'student-hub/journal-items.php', array( 'journal_post' => $journal_post ) ); ?>
 							<div class="oml-journal-post-body">
-								<p class="oml-journal-meta"><span class="oml-hub-chip oml-journal-status-chip" data-status="<?php echo esc_attr( $journal_post['status'] ); ?>"><?php echo esc_html( $journal_post['status_label'] ); ?></span> <?php echo esc_html( $journal_kinds[ $journal_post['kind'] ] ?? '' ); ?> · <?php echo esc_html( $journal_post['class_name'] ); ?></p>
+								<p class="oml-journal-meta"><span class="oml-hub-chip oml-journal-status-chip" data-status="<?php echo esc_attr( $journal_post['status'] ); ?>"><?php echo esc_html( $journal_post['status_label'] ); ?></span> <?php echo esc_html( Journal::kinds_text( $journal_post['kinds'] ) ); ?> · <?php echo esc_html( $journal_post['class_name'] ); ?></p>
+								<?php if ( $journal_post['prompt'] ) : ?>
+									<p class="oml-journal-prompt-ref">
+										<?php
+										/* translators: %s: prompt title. */
+										echo esc_html( sprintf( __( 'Answering: %s', 'ohmylms' ), $journal_post['prompt']['title'] ) );
+										?>
+									</p>
+								<?php endif; ?>
 								<p class="oml-journal-caption"><?php echo esc_html( $journal_post['caption'] ); ?></p>
 								<?php if ( 'sent_back' === $journal_post['status'] && '' !== $journal_post['review_comment'] ) : ?>
 									<div class="oml-journal-comment">
@@ -150,15 +230,14 @@ $journal_widgets = array(
 									<?php
 									$journal_edit = array(
 										'id'       => $journal_post['id'],
-										'kind'     => $journal_post['kind'],
 										'class_id' => $journal_post['class_id'],
 										'caption'  => $journal_post['caption'],
-										'alt'      => $journal_post['media']['alt'] ?? '',
-										'note'     => $journal_post['media']['note'] ?? '',
+										'prompt'   => $journal_post['prompt'],
+										'items'    => $journal_post['items'],
 									);
 									?>
 									<p class="oml-journal-post-actions">
-										<button type="button" class="oml-hub-pill" data-journal-edit="<?php echo esc_attr( wp_json_encode( $journal_edit ) ); ?>"><?php echo esc_html( 'sent_back' === $journal_post['status'] ? __( 'Edit and send again', 'ohmylms' ) : __( 'Edit', 'ohmylms' ) ); ?></button>
+										<button type="button" class="oml-hub-pill" data-journal-edit="<?php echo esc_attr( wp_json_encode( $journal_edit ) ); ?>" data-journal-edit-id="<?php echo esc_attr( $journal_post['id'] ); ?>"><?php echo esc_html( 'sent_back' === $journal_post['status'] ? __( 'Edit and send again', 'ohmylms' ) : __( 'Edit', 'ohmylms' ) ); ?></button>
 										<button type="button" class="oml-hub-pill" data-journal-send="<?php echo esc_attr( $journal_post['id'] ); ?>"><?php esc_html_e( 'Send to my teacher', 'ohmylms' ); ?></button>
 										<?php if ( 'draft' === $journal_post['status'] ) : ?>
 											<button type="button" class="oml-hub-pill" data-journal-delete="<?php echo esc_attr( $journal_post['id'] ); ?>"><?php esc_html_e( 'Delete draft', 'ohmylms' ); ?></button>

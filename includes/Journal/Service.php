@@ -63,27 +63,37 @@ final class Service {
 	/**
 	 * Create a post for the signed-in learner, as a draft or straight to review.
 	 *
-	 * @param array $input kind, class_id, caption, alt_text, asset_id, points, note, submit.
+	 * A post is a page of one to six items (photo, drawing, audio, video or note). `items` is a list of
+	 * {kind, asset_id|points|note, alt_text}; the phase 1 single-item fields (kind, asset_id, points, note,
+	 * alt_text) are still accepted. With `prompt_id` the post answers a teacher prompt: its class is the
+	 * prompt's class and only the prompt's tools may be used (Student Choice when there are several).
+	 *
+	 * @param array $input items or single-item fields, class_id, caption, prompt_id, submit.
 	 * @return array Presented post.
 	 */
 	public static function create( array $input ) {
 		self::need( Access::may_post(), __( 'Only learners in a class can add journal work.', 'ohmylms' ) );
-		$class = Access::learner_class( absint( $input['class_id'] ?? 0 ) );
+		$prompt = null;
+		if ( ! empty( $input['prompt_id'] ) ) {
+			$prompt = Access::learner_prompt( absint( $input['prompt_id'] ) );
+			self::need( $prompt, __( 'This prompt is not available.', 'ohmylms' ), 400 );
+		}
+		$class = Access::learner_class( $prompt ? (int) $prompt['class_id'] : absint( $input['class_id'] ?? 0 ) );
 		self::need( $class, __( 'Choose one of your classes.', 'ohmylms' ), 400 );
-		$kind = sanitize_key( (string) ( $input['kind'] ?? '' ) );
-		self::need( in_array( $kind, Rules::KINDS, true ), __( 'Choose photo, drawing, audio, video or note.', 'ohmylms' ), 400 );
 		$caption = Rules::caption( sanitize_text_field( (string) ( $input['caption'] ?? '' ) ) );
 		self::need( '' !== $caption, __( 'Add a caption of up to 500 characters.', 'ohmylms' ), 400 );
 		$user  = get_current_user_id();
 		$now   = Store::now();
-		$asset = self::asset_input( $kind, $input, $user, 0 );
-		$post  = Store::insert_post(
+		$items = self::items_input( $input, $user, 0, $prompt ? Rules::kinds( $prompt['kinds'] ) : array() );
+		self::need( $items, __( 'Add your work first.', 'ohmylms' ), 400 );
+		$post = Store::insert_post(
 			array(
 				'student_id' => $user,
 				'class_id'   => (int) $class['id'],
 				'school_id'  => (int) $class['school_id'],
 				'author_id'  => $user,
-				'source'     => 'spontaneous',
+				'source'     => $prompt ? 'assigned' : 'spontaneous',
+				'prompt_id'  => $prompt ? (int) $prompt['id'] : 0,
 				'status'     => 'draft',
 				'visibility' => 'teacher_only',
 				'caption'    => $caption,
@@ -91,7 +101,7 @@ final class Service {
 				'updated_at' => $now,
 			)
 		);
-		self::attach( $post, $kind, $asset, $user );
+		self::attach( $post, $items, $user );
 		Store::event( $post, $user, 'create' );
 		if ( ! empty( $input['submit'] ) ) {
 			return self::submit( $post );
@@ -100,10 +110,10 @@ final class Service {
 	}
 
 	/**
-	 * Edit a draft or sent-back post of the signed-in learner. Media is replaced only when new media is given.
+	 * Edit a draft or sent-back post of the signed-in learner. Items are replaced only when new ones are given.
 	 *
 	 * @param int   $id    Post ID.
-	 * @param array $input Same keys as create().
+	 * @param array $input Same keys as create(); a post keeps its prompt.
 	 * @return array Presented post.
 	 */
 	public static function update( $id, array $input ) {
@@ -115,18 +125,18 @@ final class Service {
 			self::need( '' !== $caption, __( 'Add a caption of up to 500 characters.', 'ohmylms' ), 400 );
 			$data['caption'] = $caption;
 		}
-		if ( ! empty( $input['class_id'] ) ) {
+		$prompt = (int) $post['prompt_id'] ? Store::prompt( (int) $post['prompt_id'] ) : null;
+		if ( ! empty( $input['class_id'] ) && ! $prompt ) {
 			$class = Access::learner_class( absint( $input['class_id'] ) );
 			self::need( $class, __( 'Choose one of your classes.', 'ohmylms' ), 400 );
 			$data['class_id']  = (int) $class['id'];
 			$data['school_id'] = (int) $class['school_id'];
 		}
-		$kind = sanitize_key( (string) ( $input['kind'] ?? '' ) );
-		if ( in_array( $kind, Rules::KINDS, true ) && self::has_media( $kind, $input ) ) {
-			$asset = self::asset_input( $kind, $input, (int) $post['student_id'], (int) $post['id'] );
-			self::attach( (int) $post['id'], $kind, $asset, (int) $post['student_id'] );
+		$items = self::items_input( $input, (int) $post['student_id'], (int) $post['id'], $prompt ? Rules::kinds( $prompt['kinds'] ) : array() );
+		if ( $items ) {
+			self::attach( (int) $post['id'], $items, (int) $post['student_id'] );
 		} elseif ( isset( $input['alt_text'] ) ) {
-			$current = Store::assets_for( array( (int) $post['id'] ) )[ (int) $post['id'] ] ?? null;
+			$current = Store::assets_list( array( (int) $post['id'] ) )[ (int) $post['id'] ][0] ?? null;
 			if ( $current ) {
 				Store::update_asset( (int) $current['id'], array( 'alt_text' => self::alt( $input['alt_text'] ) ) );
 			}
@@ -149,7 +159,7 @@ final class Service {
 		$post = self::own( $id );
 		self::need( Rules::allows( $post['status'], 'submit' ), __( 'This post was already sent for review.', 'ohmylms' ), 409 );
 		self::need( Access::learner_class( (int) $post['class_id'] ), __( 'You are no longer in this class. Choose another class first.', 'ohmylms' ), 409 );
-		self::need( Store::assets_for( array( (int) $post['id'] ) ), __( 'Add your work before sending it.', 'ohmylms' ), 400 );
+		self::need( Store::assets_list( array( (int) $post['id'] ) ), __( 'Add your work before sending it.', 'ohmylms' ), 400 );
 		$now = Store::now();
 		Store::update_post(
 			(int) $post['id'],
@@ -172,9 +182,10 @@ final class Service {
 	public static function delete( $id ) {
 		$post = self::own( $id );
 		self::need( Rules::allows( $post['status'], 'delete' ), __( 'Only drafts can be deleted.', 'ohmylms' ), 409 );
-		$asset = Store::assets_for( array( (int) $post['id'] ) )[ (int) $post['id'] ] ?? null;
-		if ( $asset && '' !== $asset['file_key'] ) {
-			Media::delete( $asset['file_key'] );
+		foreach ( Store::assets_list( array( (int) $post['id'] ) )[ (int) $post['id'] ] ?? array() as $asset ) {
+			if ( '' !== $asset['file_key'] ) {
+				Media::delete( $asset['file_key'] );
+			}
 		}
 		Store::delete_post( (int) $post['id'] );
 		Store::event( (int) $post['id'], get_current_user_id(), 'delete' );
@@ -265,6 +276,166 @@ final class Service {
 	}
 
 	/**
+	 * Active prompts in the signed-in learner's classes, each with the learner's latest response.
+	 *
+	 * @return array Presented prompts.
+	 */
+	public static function learner_prompts() {
+		if ( ! Access::may_post() ) {
+			return array();
+		}
+		$classes = Access::learner_classes();
+		$names   = array_column( $classes, 'name', 'id' );
+		$answers = array();
+		foreach ( Store::student_posts( get_current_user_id() ) as $row ) {
+			$prompt = (int) ( $row['prompt_id'] ?? 0 );
+			if ( $prompt && ! isset( $answers[ $prompt ] ) ) {
+				$answers[ $prompt ] = array(
+					'id'     => (int) $row['id'],
+					'status' => (string) $row['status'],
+				);
+			}
+		}
+		$out = array();
+		foreach ( Store::prompts( array_map( 'intval', array_keys( $names ) ), 'active' ) as $row ) {
+			$out[] = self::present_prompt( $row, $names[ (int) $row['class_id'] ] ?? '' ) + array( 'response' => $answers[ (int) $row['id'] ] ?? null );
+		}
+		return $out;
+	}
+
+	/**
+	 * Prompts of the classes the signed-in reviewer manages.
+	 *
+	 * @param int    $class_id Optional class filter.
+	 * @param string $status   active, archived or '' for both.
+	 * @return array{prompts: array, classes: array}
+	 */
+	public static function manage_prompts( $class_id = 0, $status = 'active' ) {
+		self::need( Access::may_review_any(), __( 'You do not review any classes.', 'ohmylms' ) );
+		$allowed = Access::review_classes();
+		$filter  = $allowed;
+		if ( $class_id ) {
+			self::need( Access::may_manage_class( (int) $class_id ), __( 'You do not manage this class.', 'ohmylms' ) );
+			$filter = array( (int) $class_id );
+		}
+		$rows   = Store::prompts( $filter, in_array( $status, array( 'active', 'archived', '' ), true ) ? $status : 'active' );
+		$names  = Store::class_names( null === $allowed ? array_column( $rows, 'class_id' ) : $allowed );
+		$counts = Store::prompt_counts( array_column( $rows, 'id' ) );
+		$list   = array();
+		foreach ( $rows as $row ) {
+			$list[] = self::present_prompt( $row, $names[ (int) $row['class_id'] ] ?? '' ) + array( 'responses' => $counts[ (int) $row['id'] ] ?? 0 );
+		}
+		$classes = array();
+		foreach ( $names as $id => $name ) {
+			$classes[] = array(
+				'id'   => (int) $id,
+				'name' => $name,
+			);
+		}
+		return array(
+			'prompts' => $list,
+			'classes' => $classes,
+		);
+	}
+
+	/**
+	 * Create a prompt for a class the signed-in user teaches or administers.
+	 *
+	 * @param array $input class_id, title, instructions, kinds.
+	 * @return array Presented prompt.
+	 */
+	public static function create_prompt( array $input ) {
+		$class = Access::may_manage_class( absint( $input['class_id'] ?? 0 ) );
+		self::need( $class, __( 'Choose one of your classes.', 'ohmylms' ), 403 );
+		$data = self::prompt_input( $input, true );
+		$now  = Store::now();
+		$id   = Store::insert_prompt(
+			$data + array(
+				'class_id'   => (int) $class['id'],
+				'school_id'  => (int) $class['school_id'],
+				'author_id'  => get_current_user_id(),
+				'status'     => 'active',
+				'created_at' => $now,
+				'updated_at' => $now,
+			)
+		);
+		return self::present_prompt( Store::prompt( $id ), (string) $class['name'] );
+	}
+
+	/**
+	 * Edit or archive a prompt. Posts that already answer it keep their link.
+	 *
+	 * @param int   $id    Prompt ID.
+	 * @param array $input title, instructions, kinds, status.
+	 * @return array Presented prompt.
+	 */
+	public static function update_prompt( $id, array $input ) {
+		$prompt = Store::prompt( absint( $id ) );
+		self::need( $prompt, __( 'This prompt is not available.', 'ohmylms' ), 404 );
+		$class = Access::may_manage_class( (int) $prompt['class_id'] );
+		self::need( $class, __( 'You do not manage this class.', 'ohmylms' ) );
+		$data = self::prompt_input( $input, false );
+		if ( isset( $input['status'] ) ) {
+			self::need( in_array( $input['status'], array( 'active', 'archived' ), true ), __( 'Unknown prompt status.', 'ohmylms' ), 400 );
+			$data['status'] = $input['status'];
+		}
+		Store::update_prompt( (int) $prompt['id'], $data + array( 'updated_at' => Store::now() ) );
+		return self::present_prompt( Store::prompt( (int) $prompt['id'] ), (string) $class['name'] );
+	}
+
+	/**
+	 * Validated prompt columns.
+	 *
+	 * @param array $input    Request input.
+	 * @param bool  $required Whether title and kinds must be present (create).
+	 * @return array
+	 */
+	private static function prompt_input( array $input, $required ) {
+		$data = array();
+		if ( $required || isset( $input['title'] ) ) {
+			$title = Rules::line( sanitize_text_field( (string) ( $input['title'] ?? '' ) ), Rules::TITLE_MAX );
+			self::need( '' !== $title, __( 'Give the prompt a title of up to 120 characters.', 'ohmylms' ), 400 );
+			$data['title'] = $title;
+		}
+		if ( $required || isset( $input['instructions'] ) ) {
+			$text = trim( sanitize_textarea_field( (string) ( $input['instructions'] ?? '' ) ) );
+			self::need( Rules::length( $text ) <= Rules::PROMPT_MAX, __( 'Keep the instructions under 2000 characters.', 'ohmylms' ), 400 );
+			$data['instructions'] = $text;
+		}
+		if ( $required || isset( $input['kinds'] ) ) {
+			$kinds = Rules::kinds( $input['kinds'] ?? array() );
+			self::need( $kinds, __( 'Choose at least one way to respond.', 'ohmylms' ), 400 );
+			$data['kinds'] = implode( ',', $kinds );
+		}
+		return $data;
+	}
+
+	/**
+	 * One prompt for output.
+	 *
+	 * @param array|null $row        Prompt row.
+	 * @param string     $class_name Class name.
+	 * @return array
+	 */
+	private static function present_prompt( $row, $class_name ) {
+		if ( ! $row ) {
+			return array();
+		}
+		$kinds = Rules::kinds( $row['kinds'] );
+		return array(
+			'id'           => (int) $row['id'],
+			'class_id'     => (int) $row['class_id'],
+			'class_name'   => (string) $class_name,
+			'title'        => (string) $row['title'],
+			'instructions' => (string) $row['instructions'],
+			'kinds'        => $kinds,
+			'choice'       => count( $kinds ) > 1,
+			'status'       => (string) $row['status'],
+			'created'      => self::time( $row['created_at'] ),
+		);
+	}
+
+	/**
 	 * Approved posts a family member may see for one child and scope.
 	 *
 	 * @param int $student_id Learner ID.
@@ -331,17 +502,58 @@ final class Service {
 	}
 
 	/**
-	 * Whether the input carries new media for a kind.
+	 * The items a request carries: `items`, or the phase 1 single-item fields. Empty when it carries none.
 	 *
-	 * @param string $kind  Kind.
-	 * @param array  $input Input.
-	 * @return bool
+	 * @param array    $input   Request input.
+	 * @param int      $owner   Learner ID.
+	 * @param int      $post_id Post being edited, or 0.
+	 * @param string[] $allowed Allowed kinds (a prompt's tools); empty allows every kind.
+	 * @return array[] Validated items in page order, each with `kind` and asset columns.
 	 */
-	private static function has_media( $kind, array $input ) {
-		if ( in_array( $kind, Rules::FILE_KINDS, true ) ) {
-			return ! empty( $input['asset_id'] );
+	private static function items_input( array $input, $owner, $post_id, array $allowed ) {
+		$raw = $input['items'] ?? null;
+		if ( is_string( $raw ) ) {
+			$raw = json_decode( $raw, true );
 		}
-		return 'draw' === $kind ? ! empty( $input['points'] ) : isset( $input['note'] );
+		if ( null === $raw ) {
+			$kind = sanitize_key( (string) ( $input['kind'] ?? '' ) );
+			if ( ! in_array( $kind, Rules::KINDS, true ) ) {
+				self::need( ! isset( $input['kind'] ) || $post_id, __( 'Choose photo, drawing, audio, video or note.', 'ohmylms' ), 400 );
+				return array();
+			}
+			$has = in_array( $kind, Rules::FILE_KINDS, true ) ? ! empty( $input['asset_id'] ) : ( 'draw' === $kind ? ! empty( $input['points'] ) : isset( $input['note'] ) );
+			if ( ! $has && $post_id ) {
+				return array();
+			}
+			$raw = array(
+				array(
+					'kind'     => $kind,
+					'asset_id' => $input['asset_id'] ?? 0,
+					'points'   => $input['points'] ?? '',
+					'note'     => $input['note'] ?? '',
+					'alt_text' => $input['alt_text'] ?? '',
+				),
+			);
+		}
+		self::need( is_array( $raw ), __( 'Add your work first.', 'ohmylms' ), 400 );
+		$raw   = array_values( $raw );
+		$kinds = array();
+		foreach ( $raw as $item ) {
+			$kinds[] = is_array( $item ) ? sanitize_key( (string) ( $item['kind'] ?? '' ) ) : '';
+		}
+		self::need( count( $kinds ) <= Rules::MAX_ITEMS, __( 'A page can hold up to six pieces of work.', 'ohmylms' ), 400 );
+		self::need( ! $kinds || Rules::items_allowed( $kinds, $allowed ), $allowed ? __( 'Use the tools your teacher chose for this prompt.', 'ohmylms' ) : __( 'Choose photo, drawing, audio, video or note.', 'ohmylms' ), 400 );
+		$items = array();
+		$files = array();
+		foreach ( $raw as $index => $item ) {
+			$asset = self::asset_input( $kinds[ $index ], $item, $owner, $post_id );
+			if ( ! empty( $asset['id'] ) ) {
+				self::need( ! in_array( $asset['id'], $files, true ), __( 'Each file can be used once.', 'ohmylms' ), 400 );
+				$files[] = $asset['id'];
+			}
+			$items[] = array( 'kind' => $kinds[ $index ] ) + $asset;
+		}
+		return $items;
 	}
 
 	/**
@@ -388,38 +600,46 @@ final class Service {
 	}
 
 	/**
-	 * Attach validated media to a post, replacing what it had.
+	 * Make a post's items exactly the given ones: unused files are deleted, kept files are re-ordered.
 	 *
-	 * @param int    $post_id Post ID.
-	 * @param string $kind    Kind.
-	 * @param array  $asset   From asset_input().
-	 * @param int    $owner   Learner ID.
+	 * @param int     $post_id Post ID.
+	 * @param array[] $items   From items_input().
+	 * @param int     $owner   Learner ID.
 	 */
-	private static function attach( $post_id, $kind, array $asset, $owner ) {
-		$current = Store::assets_for( array( $post_id ) )[ $post_id ] ?? null;
-		if ( $current && ( empty( $asset['id'] ) || (int) $current['id'] !== (int) $asset['id'] ) ) {
+	private static function attach( $post_id, array $items, $owner ) {
+		$keep = array_filter( array_map( 'intval', array_column( $items, 'id' ) ) );
+		foreach ( Store::assets_list( array( $post_id ) )[ $post_id ] ?? array() as $current ) {
+			if ( in_array( (int) $current['id'], $keep, true ) ) {
+				continue;
+			}
 			if ( '' !== $current['file_key'] ) {
 				Media::delete( $current['file_key'] );
 			}
 			Store::delete_asset( (int) $current['id'] );
 		}
-		if ( ! empty( $asset['id'] ) ) {
-			Store::update_asset(
-				(int) $asset['id'],
-				array(
+		foreach ( array_values( $items ) as $position => $item ) {
+			$kind = $item['kind'];
+			unset( $item['kind'] );
+			if ( ! empty( $item['id'] ) ) {
+				Store::update_asset(
+					(int) $item['id'],
+					array(
+						'post_id'  => $post_id,
+						'alt_text' => $item['alt_text'],
+						'position' => $position,
+					)
+				);
+				continue;
+			}
+			Store::insert_asset(
+				$item + array(
 					'post_id'  => $post_id,
-					'alt_text' => $asset['alt_text'],
+					'owner_id' => $owner,
+					'kind'     => $kind,
+					'position' => $position,
 				)
 			);
-			return;
 		}
-		Store::insert_asset(
-			$asset + array(
-				'post_id'  => $post_id,
-				'owner_id' => $owner,
-				'kind'     => $kind,
-			)
-		);
 	}
 
 	/**
@@ -430,11 +650,12 @@ final class Service {
 	 * @return array
 	 */
 	private static function present_many( array $rows, $view ) {
-		$assets = Store::assets_for( array_column( $rows, 'id' ) );
-		$names  = Store::class_names( array_column( $rows, 'class_id' ) );
-		$out    = array();
+		$assets  = Store::assets_list( array_column( $rows, 'id' ) );
+		$names   = Store::class_names( array_column( $rows, 'class_id' ) );
+		$prompts = self::prompt_titles( array_column( $rows, 'prompt_id' ) );
+		$out     = array();
 		foreach ( $rows as $row ) {
-			$out[] = self::present( $row, $view, $assets[ (int) $row['id'] ] ?? null, $names[ (int) $row['class_id'] ] ?? '' );
+			$out[] = self::present( $row, $view, $assets[ (int) $row['id'] ] ?? array(), $names[ (int) $row['class_id'] ] ?? '', $prompts );
 		}
 		return $out;
 	}
@@ -479,39 +700,97 @@ final class Service {
 	}
 
 	/**
+	 * Kinds of a post as readable text, e.g. "Photo, Drawing, Audio".
+	 *
+	 * @param string[] $kinds Kinds in page order.
+	 * @return string
+	 */
+	public static function kinds_text( $kinds ) {
+		$labels = self::kind_labels();
+		return implode(
+			', ',
+			array_map(
+				static function ( $kind ) use ( $labels ) {
+					return $labels[ $kind ] ?? $kind;
+				},
+				(array) $kinds
+			)
+		);
+	}
+
+	/**
+	 * One item for output.
+	 *
+	 * @param array  $asset Asset row.
+	 * @param string $view  learner, staff or family.
+	 * @return array
+	 */
+	private static function present_item( array $asset, $view ) {
+		$points = 'draw' === $asset['kind'] ? Rules::points( (string) $asset['draw_json'] ) : null;
+		return array(
+			'id'      => (int) $asset['id'],
+			'kind'    => (string) $asset['kind'],
+			'mime'    => (string) $asset['mime'],
+			'url'     => '' !== $asset['file_key'] ? self::media_url( (int) $asset['id'] ) : '',
+			'alt'     => (string) $asset['alt_text'],
+			'note'    => 'note' === $asset['kind'] ? (string) $asset['body'] : '',
+			'drawing' => $points ? Rules::svg_path( $points ) : '',
+			'points'  => 'learner' === $view && $points ? $points : null,
+		);
+	}
+
+	/**
+	 * Titles and instructions of prompts, by ID.
+	 *
+	 * @param int[] $ids Prompt IDs.
+	 * @return array<int,array{id:int,title:string,instructions:string}>
+	 */
+	private static function prompt_titles( array $ids ) {
+		$out = array();
+		foreach ( array_unique( array_filter( array_map( 'intval', $ids ) ) ) as $id ) {
+			$prompt = Store::prompt( $id );
+			if ( $prompt ) {
+				$out[ $id ] = array(
+					'id'           => $id,
+					'title'        => (string) $prompt['title'],
+					'instructions' => (string) $prompt['instructions'],
+					'kinds'        => Rules::kinds( (string) $prompt['kinds'] ),
+				);
+			}
+		}
+		return $out;
+	}
+
+	/**
 	 * One post for output. Families never get the review comment or internal IDs beyond the post.
 	 *
 	 * @param array|null  $row        Post row.
 	 * @param string      $view       learner, staff or family.
-	 * @param array|null  $asset      Its asset, looked up when not given.
+	 * @param array|null  $assets     Its asset rows in page order, looked up when null.
 	 * @param string|null $class_name Class name, looked up when not given.
+	 * @param array|null  $prompts    Prompt titles by ID, looked up when null.
 	 * @return array
 	 */
-	public static function present( $row, $view, $asset = null, $class_name = null ) {
+	public static function present( $row, $view, $assets = null, $class_name = null, $prompts = null ) {
 		if ( ! $row ) {
 			return array();
 		}
-		$id    = (int) $row['id'];
-		$asset = $asset ? $asset : ( Store::assets_for( array( $id ) )[ $id ] ?? null );
+		$id     = (int) $row['id'];
+		$assets = null !== $assets ? $assets : ( Store::assets_list( array( $id ) )[ $id ] ?? array() );
 		if ( null === $class_name ) {
 			$class_name = Store::class_names( array( (int) $row['class_id'] ) )[ (int) $row['class_id'] ] ?? '';
 		}
-		$labels = self::status_labels();
-		$media  = null;
-		if ( $asset ) {
-			$points = 'draw' === $asset['kind'] ? Rules::points( (string) $asset['draw_json'] ) : null;
-			$media  = array(
-				'id'      => (int) $asset['id'],
-				'kind'    => (string) $asset['kind'],
-				'mime'    => (string) $asset['mime'],
-				'url'     => '' !== $asset['file_key'] ? self::media_url( (int) $asset['id'] ) : '',
-				'alt'     => (string) $asset['alt_text'],
-				'note'    => 'note' === $asset['kind'] ? (string) $asset['body'] : '',
-				'drawing' => $points ? Rules::svg_path( $points ) : '',
-				'points'  => 'learner' === $view && $points ? $points : null,
-			);
+		$prompt_id = (int) ( $row['prompt_id'] ?? 0 );
+		if ( null === $prompts ) {
+			$prompts = self::prompt_titles( array( $prompt_id ) );
 		}
-		$out = array(
+		$labels = self::status_labels();
+		$items  = array();
+		foreach ( $assets as $asset ) {
+			$items[] = self::present_item( $asset, $view );
+		}
+		$media = $items[0] ?? null;
+		$out   = array(
 			'id'           => $id,
 			'status'       => (string) $row['status'],
 			'status_label' => $labels[ $row['status'] ] ?? (string) $row['status'],
@@ -523,6 +802,9 @@ final class Service {
 			'submitted'    => self::time( $row['submitted_at'] ),
 			'reviewed'     => self::time( $row['reviewed_at'] ),
 			'media'        => $media,
+			'items'        => $items,
+			'kinds'        => array_values( array_unique( array_column( $items, 'kind' ) ) ),
+			'prompt'       => $prompts[ $prompt_id ] ?? null,
 		);
 		if ( 'family' !== $view ) {
 			$out['review_comment'] = (string) $row['review_comment'];
