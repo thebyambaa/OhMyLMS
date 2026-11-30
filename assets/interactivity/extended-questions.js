@@ -11,7 +11,9 @@
 	);
 	const diagramModule = new URL( './diagram-labels.mjs', moduleScript.src );
 	const hangmanModule = new URL( './live-hangman.mjs', moduleScript.src );
+	const durationModule = new URL( './webm-duration.mjs', moduleScript.src );
 	hangmanModule.search = new URL( moduleScript.src ).search;
+	durationModule.search = new URL( moduleScript.src ).search;
 	diagramModule.search = new URL( moduleScript.src ).search;
 	const { __, sprintf } = window.wp.i18n;
 	let instanceId = 0;
@@ -960,10 +962,17 @@
 					player.src = url;
 					player.hidden = false;
 					setAnswer( root, 'media', url );
-					status.textContent = __(
-						'Media response ready.',
-						'ohmylms'
-					);
+					status.textContent = sizeStopped
+						? sprintf(
+								/* translators: %d: megabytes. */
+								__(
+									'Recording stopped at the %d MB limit. Media response ready.',
+									'ohmylms'
+								),
+								megabytes
+							)
+						: __( 'Media response ready.', 'ohmylms' );
+					sizeStopped = false;
 				} )
 				.catch( ( error ) => {
 					status.textContent =
@@ -1004,6 +1013,8 @@
 		let ticker;
 		/** @type {AudioContext|null|undefined} */
 		let audioContext;
+		/** Whether the last recording stopped at the upload size limit. */
+		let sizeStopped = false;
 		const finish = () => {
 			stream?.getTracks().forEach( ( track ) => track.stop() );
 			audioContext?.close();
@@ -1127,18 +1138,43 @@
 				} );
 				/** @type {Blob[]} */
 				const chunks = [];
+				let recorded = 0;
+				let biggest = 0;
 				recorder.addEventListener( 'dataavailable', ( event ) => {
 					if ( event.data.size ) {
 						chunks.push( event.data );
+						recorded += event.data.size;
+						biggest = Math.max( biggest, event.data.size );
 					}
+					// Stop before the file outgrows what the server accepts, instead of refusing it afterwards.
+					// Stopping flushes one more chunk, so leave room for one as large as the largest so far.
+					if (
+						recorded + biggest >= limit * 0.95 &&
+						recorder?.state === 'recording'
+					) {
+						sizeStopped = true;
+						stop();
+					}
+				} );
+				let startedAt = 0;
+				recorder.addEventListener( 'start', () => {
+					startedAt = Date.now();
 				} );
 				recorder.addEventListener( 'stop', () => {
 					const blobType = /** @type {MediaRecorder} */ (
 						recorder
 					).mimeType.split( ';' )[ 0 ];
+					const recording = new Blob( chunks, { type: blobType } );
+					const elapsed = startedAt ? Date.now() - startedAt : 0;
 					finish();
 					player.srcObject = null;
-					accept( new Blob( chunks, { type: blobType } ) );
+					// Recorded WebM has no length in its header; write it so players can show and seek it.
+					import( durationModule.href )
+						.then( ( module ) =>
+							module.withDuration( recording, elapsed )
+						)
+						.catch( () => recording )
+						.then( ( blob ) => accept( blob ) );
 				} );
 				if ( video ) {
 					player.controls = false;
