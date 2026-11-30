@@ -44,6 +44,11 @@ const Gradebook = lazy( () =>
 		/* webpackChunkName: "admin-app-dashboard-gradebook" */ './gradebook'
 	).then( ( mod ) => ( { default: mod.Gradebook } ) )
 );
+const ReviewQueue = lazy( () =>
+	import(
+		/* webpackChunkName: "admin-app-dashboard-review" */ './review-queue'
+	).then( ( mod ) => ( { default: mod.ReviewQueue } ) )
+);
 const Reports = lazy( () =>
 	import(
 		/* webpackChunkName: "admin-app-dashboard-reports" */ './reports'
@@ -133,6 +138,14 @@ function NavIcon( { name }: { name: string } ) {
 			</svg>
 		);
 	}
+	if ( name === 'review' ) {
+		return (
+			<svg { ...common }>
+				<path d="M9 11l3 3 8-8" />
+				<path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9" />
+			</svg>
+		);
+	}
 	if ( name === 'reports' ) {
 		return (
 			<svg { ...common }>
@@ -165,6 +178,7 @@ const PAGES: Array< [ string, string ] > = [
 	[ 'classes', 'classes' ],
 	[ 'people', 'people' ],
 	[ 'gradebook', 'gradebook' ],
+	[ 'review', 'review' ],
 	[ 'reports', 'reports' ],
 	[ 'schools', 'schools' ],
 	[ 'commerce', 'commerce' ],
@@ -181,6 +195,7 @@ const LABELS: Record< string, string > = {
 	quizzes: __( 'Quizzes', 'ohmylms' ),
 	skills: __( 'Skills', 'ohmylms' ),
 	gradebook: __( 'Gradebook', 'ohmylms' ),
+	review: __( 'Review', 'ohmylms' ),
 	reports: __( 'Reports', 'ohmylms' ),
 	commerce: __( 'Commerce', 'ohmylms' ),
 	settings: __( 'Settings', 'ohmylms' ),
@@ -279,6 +294,7 @@ export function App() {
 			{ section === 'quizzes' && <QuizBuilder /> }
 			{ section === 'skills' && <SkillsScreen /> }
 			{ section === 'gradebook' && <Gradebook onOpen={ go } /> }
+			{ section === 'review' && <ReviewQueue /> }
 			{ section === 'reports' && <Reports /> }
 			{ section === 'commerce' && <Commerce /> }
 			{ section === 'settings' && (
@@ -449,9 +465,13 @@ export function App() {
 					) ) }
 				</nav>
 				<main className="oml-dash-main">
-					{ ! [ 'home', 'courses', 'quizzes', 'skills' ].includes(
-						section
-					) && (
+					{ ! [
+						'home',
+						'courses',
+						'quizzes',
+						'skills',
+						'review',
+					].includes( section ) && (
 						<h1 className="oml-dash-title">
 							{ LABELS[ section ] || section }
 						</h1>

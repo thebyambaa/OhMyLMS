@@ -28,6 +28,7 @@ final class StudioWorkspace {
 			'studio-classes'   => array( 'classes', __( 'Classes', 'ohmylms' ), 'classes' ),
 			'studio-people'    => array( 'people', __( 'People', 'ohmylms' ), 'people' ),
 			'studio-gradebook' => array( 'gradebook', __( 'Gradebook', 'ohmylms' ), 'gradebook' ),
+			'studio-review'    => array( 'review', __( 'Review', 'ohmylms' ), 'review' ),
 			'studio-schools'   => array( 'schools', __( 'Schools', 'ohmylms' ), 'schools' ),
 			'studio-settings'  => array( 'settings', __( 'Settings', 'ohmylms' ), 'settings' ),
 			'studio-design'    => array( 'showcase', __( 'Design system', 'ohmylms' ), 'owner' ),
