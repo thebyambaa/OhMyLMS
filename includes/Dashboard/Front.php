@@ -136,6 +136,10 @@ final class Front {
 		if ( $grade ) {
 			$nav[] = 'gradebook';
 		}
+		// Journal review: class teachers, school administrators and the site owner.
+		if ( ( $owner || $admin || $classes ) && \OhMyLMS\Journal\Schema::enabled() ) {
+			$nav[] = 'review';
+		}
 		if ( $owner || $admin ) {
 			$nav[] = 'reports';
 		}
@@ -192,6 +196,7 @@ final class Front {
 			'schools'   => $scope['schools'],
 			'nav'       => $scope['nav'],
 			'section'   => sanitize_key( $section ),
+			'waiting'   => in_array( 'review', $scope['nav'], true ) ? \OhMyLMS\Journal\Service::waiting() : 0,
 			'links'     => array(
 				'gradebook' => AdminNavigation::url( '/content-hub/gradebook' ),
 				'courses'   => admin_url( 'admin.php?page=ohmylms-content&tab=courses' ),

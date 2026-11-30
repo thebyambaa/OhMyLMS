@@ -157,3 +157,12 @@ $home_labels = array(
 		<?php endif; ?>
 	</nav>
 </section>
+<?php
+// Approved journal work from classes outside any school; the feed rechecks the home-learning link.
+ohmylms_get_template(
+	'student-hub/journal-feed.php',
+	array(
+		'journal_child'  => (int) $home_child,
+		'journal_school' => 0,
+	)
+);

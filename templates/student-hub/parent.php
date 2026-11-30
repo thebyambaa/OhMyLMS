@@ -70,6 +70,16 @@ $family_selected = $family_child_id ? ParentWorkspace::child( $family_child_id, 
 			<?php endif; ?>
 		</nav>
 	</section>
+	<?php
+	// Approved journal work for this school only; the feed rechecks the guardian link.
+	ohmylms_get_template(
+		'student-hub/journal-feed.php',
+		array(
+			'journal_child'  => (int) $family_selected['student_user_id'],
+			'journal_school' => (int) $family_selected['school_id'],
+		)
+	);
+	?>
 	<?php if ( \OhMyLMS\Assessment\Schema::ready() && \OhMyLMS\Practice\Frontend::enabled() ) : ?>
 		<section class="oml-hub-card oml-hub-settings-card oml-hub-class-panel">
 			<h2><?php esc_html_e( 'Skills', 'ohmylms' ); ?></h2>

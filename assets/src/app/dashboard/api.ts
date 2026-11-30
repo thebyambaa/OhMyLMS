@@ -8,6 +8,8 @@ export interface DashboardBoot {
 	schools: Array< { id: number; name: string; role: string } >;
 	nav: string[];
 	section?: string;
+	/** Journal posts waiting for this reviewer. */
+	waiting?: number;
 	links: Record< string, string >;
 }
 

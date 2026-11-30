@@ -234,6 +234,10 @@
 			"raw": 11800,
 			"gzip": 4100
 		},
+		"chunks/admin-app-dashboard-review.js": {
+			"raw": 6400,
+			"gzip": 2600
+		},
 		"chunks/admin-app-dashboard-schools.js": {
 			"raw": 1500,
 			"gzip": 800

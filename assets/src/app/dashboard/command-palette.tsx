@@ -5,7 +5,7 @@ import {
 	useRef,
 	useState,
 } from '@wordpress/element';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { api, boot } from './api';
 
 const HUB: Record< string, string > = {
@@ -18,6 +18,7 @@ const HUB: Record< string, string > = {
 	skills: 'studio-skills',
 	content: 'studio-content',
 	gradebook: 'studio-gradebook',
+	review: 'studio-review',
 	settings: 'studio-settings',
 	showcase: 'studio-design',
 	reports: 'studio-home',
@@ -241,6 +242,22 @@ function destinations(): Hit[] {
 			extra: {},
 		},
 		'gradebook'
+	);
+	add(
+		{
+			id: 'review',
+			label: boot().waiting
+				? sprintf(
+						/* translators: %d: journal posts waiting for review. */
+						__( 'Review student work (%d waiting)', 'ohmylms' ),
+						boot().waiting || 0
+					)
+				: __( 'Review student work', 'ohmylms' ),
+			hint: __( 'Go', 'ohmylms' ),
+			section: 'review',
+			extra: {},
+		},
+		'review'
 	);
 	add(
 		{

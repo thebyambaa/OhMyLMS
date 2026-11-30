@@ -1,0 +1,409 @@
+<?php // phpcs:ignore WordPress.Files.FileName -- PSR-4 class/file mapping; see docs/CODING-STANDARDS.md.
+/**
+ * Journal REST controller.
+ *
+ * @package OhMyLMS
+ */
+
+namespace OhMyLMS\Journal\Rest;
+
+use OhMyLMS\Abstracts\RestController;
+use OhMyLMS\Journal\Media;
+use OhMyLMS\Journal\Schema;
+use OhMyLMS\Journal\Service;
+use WP_REST_Request;
+use WP_REST_Server;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * `ohmylms/v1/journal/*`. Cookie requests need the `wp_rest` nonce, so a request without it is signed out
+ * and fails the permission check. {@see Service} rechecks the actor's class or family link on every call.
+ *
+ * - GET  posts                     the learner's own posts
+ * - POST posts                     create (draft, or submit=1)
+ * - POST posts/{id}                edit a draft or sent-back post
+ * - DELETE posts/{id}              delete a draft
+ * - POST posts/{id}/submit         send for review
+ * - POST posts/{id}/approve        teacher approves
+ * - POST posts/{id}/send-back      teacher sends back with a comment
+ * - GET  review                    teacher queue (status, class)
+ * - GET  feed                      approved posts for a linked child (child, school)
+ * - POST media                     upload a photo, audio or video (multipart: file, kind)
+ * - GET  media/{id}                permission-checked playback
+ */
+class JournalController extends RestController {
+
+	/**
+	 * Register the routes.
+	 *
+	 * @return void
+	 */
+	public function register_routes() {
+		$base = '/journal';
+		register_rest_route(
+			$this->namespace,
+			$base . '/posts',
+			array(
+				array(
+					'methods'             => WP_REST_Server::READABLE,
+					'callback'            => array( $this, 'list_posts' ),
+					'permission_callback' => array( $this, 'signed_in' ),
+				),
+				array(
+					'methods'             => WP_REST_Server::CREATABLE,
+					'callback'            => array( $this, 'create_post' ),
+					'permission_callback' => array( $this, 'signed_in' ),
+					'args'                => $this->post_args(),
+				),
+			)
+		);
+		register_rest_route(
+			$this->namespace,
+			$base . '/posts/(?P<id>\d+)',
+			array(
+				array(
+					'methods'             => WP_REST_Server::CREATABLE,
+					'callback'            => array( $this, 'update_post' ),
+					'permission_callback' => array( $this, 'signed_in' ),
+					'args'                => $this->post_args(),
+				),
+				array(
+					'methods'             => WP_REST_Server::DELETABLE,
+					'callback'            => array( $this, 'delete_post' ),
+					'permission_callback' => array( $this, 'signed_in' ),
+				),
+			)
+		);
+		foreach ( array(
+			'submit'    => 'submit_post',
+			'approve'   => 'approve_post',
+			'send-back' => 'send_back_post',
+		) as $action => $callback ) {
+			register_rest_route(
+				$this->namespace,
+				$base . '/posts/(?P<id>\d+)/' . $action,
+				array(
+					'methods'             => WP_REST_Server::CREATABLE,
+					'callback'            => array( $this, $callback ),
+					'permission_callback' => array( $this, 'signed_in' ),
+					'args'                => 'send-back' === $action ? array(
+						'comment' => array(
+							'type'     => 'string',
+							'required' => true,
+						),
+					) : array(),
+				)
+			);
+		}
+		register_rest_route(
+			$this->namespace,
+			$base . '/review',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'review_queue' ),
+				'permission_callback' => array( $this, 'signed_in' ),
+				'args'                => array(
+					'status' => array(
+						'type'    => 'string',
+						'enum'    => array( 'submitted', 'sent_back', 'approved' ),
+						'default' => 'submitted',
+					),
+					'class'  => array(
+						'type'    => 'integer',
+						'default' => 0,
+						'minimum' => 0,
+					),
+				),
+			)
+		);
+		register_rest_route(
+			$this->namespace,
+			$base . '/feed',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'family_feed' ),
+				'permission_callback' => array( $this, 'signed_in' ),
+				'args'                => array(
+					'child'  => array(
+						'type'     => 'integer',
+						'required' => true,
+						'minimum'  => 1,
+					),
+					'school' => array(
+						'type'    => 'integer',
+						'default' => 0,
+						'minimum' => 0,
+					),
+				),
+			)
+		);
+		register_rest_route(
+			$this->namespace,
+			$base . '/media',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'upload_media' ),
+				'permission_callback' => array( $this, 'signed_in' ),
+				'args'                => array(
+					'kind' => array(
+						'type'     => 'string',
+						'enum'     => array( 'photo', 'audio', 'video' ),
+						'required' => true,
+					),
+				),
+			)
+		);
+		register_rest_route(
+			$this->namespace,
+			$base . '/media/(?P<id>\d+)',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'play_media' ),
+				'permission_callback' => array( $this, 'signed_in' ),
+			)
+		);
+	}
+
+	/**
+	 * Fields of a post write.
+	 *
+	 * @return array
+	 */
+	private function post_args() {
+		return array(
+			'kind'     => array(
+				'type' => 'string',
+				'enum' => array( 'photo', 'draw', 'audio', 'video', 'note' ),
+			),
+			'class_id' => array(
+				'type'    => 'integer',
+				'minimum' => 0,
+			),
+			'caption'  => array( 'type' => 'string' ),
+			'alt_text' => array( 'type' => 'string' ),
+			'asset_id' => array(
+				'type'    => 'integer',
+				'minimum' => 0,
+			),
+			'points'   => array( 'type' => 'string' ),
+			'note'     => array( 'type' => 'string' ),
+			'submit'   => array( 'type' => 'boolean' ),
+		);
+	}
+
+	/**
+	 * Signed in (with the REST nonce for cookie requests) and the journal is installed.
+	 *
+	 * @return bool|\WP_Error
+	 */
+	public function signed_in() {
+		if ( ! is_user_logged_in() ) {
+			return new \WP_Error( 'rest_forbidden', __( 'Sign in to use the journal.', 'ohmylms' ), array( 'status' => 401 ) );
+		}
+		return Schema::enabled() ? true : new \WP_Error( 'ohmylms_journal_off', __( 'The journal is not available.', 'ohmylms' ), array( 'status' => 404 ) );
+	}
+
+	/**
+	 * Run a service call and map its exception code to an HTTP error.
+	 *
+	 * @param callable $operation Operation returning response data.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	private function run( callable $operation ) {
+		try {
+			return rest_ensure_response( $operation() );
+		} catch ( \RuntimeException $error ) {
+			$code = (int) $error->getCode();
+			return new \WP_Error( 'ohmylms_journal', $error->getMessage(), array( 'status' => $code >= 400 && $code < 600 ? $code : 400 ) );
+		}
+	}
+
+	/**
+	 * Values of a post write that were sent.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return array
+	 */
+	private function input( $request ) {
+		$out = array();
+		foreach ( array_keys( $this->post_args() ) as $key ) {
+			if ( null !== $request->get_param( $key ) ) {
+				$out[ $key ] = $request->get_param( $key );
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * The learner's posts.
+	 *
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function list_posts() {
+		return $this->run(
+			static function () {
+				return array( 'posts' => Service::mine() );
+			}
+		);
+	}
+
+	/**
+	 * Create a post.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function create_post( $request ) {
+		$input = $this->input( $request );
+		return $this->run(
+			static function () use ( $input ) {
+				return Service::create( $input );
+			}
+		);
+	}
+
+	/**
+	 * Edit a post.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function update_post( $request ) {
+		$input = $this->input( $request );
+		$id    = (int) $request['id'];
+		return $this->run(
+			static function () use ( $id, $input ) {
+				return Service::update( $id, $input );
+			}
+		);
+	}
+
+	/**
+	 * Delete a draft.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function delete_post( $request ) {
+		$id = (int) $request['id'];
+		return $this->run(
+			static function () use ( $id ) {
+				Service::delete( $id );
+				return array( 'deleted' => true );
+			}
+		);
+	}
+
+	/**
+	 * Submit a post.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function submit_post( $request ) {
+		$id = (int) $request['id'];
+		return $this->run(
+			static function () use ( $id ) {
+				return Service::submit( $id );
+			}
+		);
+	}
+
+	/**
+	 * Approve a post.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function approve_post( $request ) {
+		$id = (int) $request['id'];
+		return $this->run(
+			static function () use ( $id ) {
+				return Service::review( $id, 'approve' );
+			}
+		);
+	}
+
+	/**
+	 * Send a post back.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function send_back_post( $request ) {
+		$id      = (int) $request['id'];
+		$comment = (string) $request->get_param( 'comment' );
+		return $this->run(
+			static function () use ( $id, $comment ) {
+				return Service::review( $id, 'send_back', $comment );
+			}
+		);
+	}
+
+	/**
+	 * Review queue.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function review_queue( $request ) {
+		$status = (string) $request->get_param( 'status' );
+		$class  = (int) $request->get_param( 'class' );
+		return $this->run(
+			static function () use ( $status, $class ) {
+				return Service::queue( $status, $class );
+			}
+		);
+	}
+
+	/**
+	 * Family feed for one child.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function family_feed( $request ) {
+		$child  = (int) $request->get_param( 'child' );
+		$school = (int) $request->get_param( 'school' );
+		return $this->run(
+			static function () use ( $child, $school ) {
+				return array( 'posts' => Service::feed( $child, $school ) );
+			}
+		);
+	}
+
+	/**
+	 * Upload media.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function upload_media( $request ) {
+		$file = $request->get_file_params()['file'] ?? null;
+		$kind = (string) $request->get_param( 'kind' );
+		return $this->run(
+			static function () use ( $file, $kind ) {
+				if ( ! is_array( $file ) ) {
+					throw new \RuntimeException( esc_html__( 'No file was received.', 'ohmylms' ), 400 );
+				}
+				return Service::upload( $file, $kind );
+			}
+		);
+	}
+
+	/**
+	 * Stream a file to an authorized viewer.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return \WP_Error|void
+	 */
+	public function play_media( $request ) {
+		try {
+			$file = Service::viewable( (int) $request['id'] );
+		} catch ( \RuntimeException $error ) {
+			return new \WP_Error( 'ohmylms_journal', $error->getMessage(), array( 'status' => (int) $error->getCode() ) );
+		}
+		Media::stream( $file['path'], $file['mime'] );
+	}
+}
