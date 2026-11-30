@@ -470,6 +470,12 @@ try {
 			// Clearing the rubric from a prompt leaves it a plain prompt.
 			journal_check( array() === Service::update_prompt( $graded['id'], array( 'rubric' => array() ) )['rubric'], 'The rubric could not be removed.' );
 
+			// A site owner can pick any class for a first prompt, before any prompt exists.
+			$owner = $user( 'siteowner', 'administrator' );
+			wp_set_current_user( $owner );
+			journal_check( isset( array_column( Service::manage_prompts()['classes'], 'name', 'id' )[ $class_b ] ), 'A site owner could not list a class that has no prompt yet.' );
+			journal_check( $class_b === Service::create_prompt( array( 'class_id' => $class_b, 'title' => 'Owner prompt', 'kinds' => array( 'note' ) ) )['class_id'], 'A site owner could not create a prompt.' );
+
 			// Leaving the class ends the teacher's access at once.
 			global $wpdb;
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Fixture change inside the transaction.

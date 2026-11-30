@@ -341,7 +341,7 @@ final class Service {
 			$filter = array( (int) $class_id );
 		}
 		$rows   = Store::prompts( $filter, in_array( $status, array( 'active', 'archived', '' ), true ) ? $status : 'active' );
-		$names  = Store::class_names( null === $allowed ? array_column( $rows, 'class_id' ) : $allowed );
+		$names  = null === $allowed ? Store::all_class_names() : Store::class_names( $allowed );
 		$counts = Store::prompt_counts( array_column( $rows, 'id' ) );
 		$list   = array();
 		foreach ( $rows as $row ) {

@@ -406,4 +406,20 @@ final class Store {
 		}
 		return $out;
 	}
+
+	/**
+	 * Every class of the site by name, for a site owner who may manage them all.
+	 *
+	 * @param int $limit Most classes to return.
+	 * @return array<int,string> Class ID => name.
+	 */
+	public static function all_class_names( $limit = 200 ) {
+		global $wpdb;
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT id,name FROM %i ORDER BY name LIMIT %d', Schools::table( 'classes' ), (int) $limit ), ARRAY_A );
+		$out  = array();
+		foreach ( (array) $rows as $row ) {
+			$out[ (int) $row['id'] ] = (string) $row['name'];
+		}
+		return $out;
+	}
 }
