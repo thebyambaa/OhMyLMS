@@ -48,7 +48,10 @@ foreach ( $cases as $case ) {
 	if ( strpos( wp_json_encode( $learner ), '{{' ) !== false || isset( $learner['settings']['template'] ) || isset( $learner['questions'][0]['is_correct'] ) ) {
 		throw new RuntimeException( 'Learner delivery has unresolved variables or teacher keys: ' . $case['settings']['type'] );
 	}
-	if ( $learner !== $snapshot->instantiate( $case['seed'] )->student_view() || ! $snapshot->is_template() ) {
+	// A live-play session token is minted per view on purpose; every other value must repeat for the same seed.
+	$again = $snapshot->instantiate( $case['seed'] )->student_view();
+	unset( $learner['settings']['play_token'], $again['settings']['play_token'] );
+	if ( $learner !== $again || ! $snapshot->is_template() ) {
 		throw new RuntimeException( 'Restoration changed numbers or mutated the frozen template: ' . $case['settings']['type'] );
 	}
 	++$checks;
