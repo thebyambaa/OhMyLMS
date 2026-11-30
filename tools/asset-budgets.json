@@ -231,8 +231,8 @@
 			"gzip": 700
 		},
 		"chunks/admin-app-dashboard-review-prompts.js": {
-			"raw": 5600,
-			"gzip": 2300
+			"raw": 12600,
+			"gzip": 4250
 		},
 		"chunks/admin-app-dashboard-review-sets.css": {
 			"raw": 5900,
@@ -247,8 +247,8 @@
 			"gzip": 800
 		},
 		"chunks/admin-app-dashboard-review.js": {
-			"raw": 6400,
-			"gzip": 2600
+			"raw": 9700,
+			"gzip": 3700
 		},
 		"chunks/admin-app-dashboard-schools.js": {
 			"raw": 1500,

@@ -1,5 +1,5 @@
-import { RadioControl, TextControl } from '@wordpress/components';
 import { __, sprintf } from '@wordpress/i18n';
+import { CriterionScores } from './CriterionScores';
 import { formatMarks, parseMarks, rubricMarks, scoresLabel } from './model';
 import type { AttemptQuestion, RubricCriterion, RubricScores } from './types';
 
@@ -80,47 +80,11 @@ export function RubricGrading( {
 					question.title || question.type
 				) }
 			</legend>
-			{ rubric.map( ( criterion ) => {
-				const label = sprintf(
-					/* translators: 1: criterion title, 2: its points. */
-					__( '%1$s (out of %2$s)', 'ohmylms' ),
-					criterion.title,
-					formatMarks( criterion.points )
-				);
-				return (
-					<div key={ criterion.id }>
-						{ criterion.levels.length ? (
-							<RadioControl
-								label={ label }
-								help={ criterion.description || undefined }
-								selected={ scores[ criterion.id ] ?? '' }
-								options={ criterion.levels.map( ( level ) => ( {
-									value: formatMarks( level.points ),
-									label: sprintf(
-										/* translators: 1: points, 2: level description. */
-										__( '%1$s — %2$s', 'ohmylms' ),
-										formatMarks( level.points ),
-										level.description
-									),
-								} ) ) }
-								onChange={ ( value ) =>
-									set( criterion.id, value )
-								}
-							/>
-						) : (
-							<TextControl
-								label={ label }
-								help={ criterion.description || undefined }
-								value={ scores[ criterion.id ] ?? '' }
-								inputMode="decimal"
-								onChange={ ( value ) =>
-									set( criterion.id, value )
-								}
-							/>
-						) }
-					</div>
-				);
-			} ) }
+			<CriterionScores
+				rubric={ rubric }
+				scores={ scores }
+				onChange={ set }
+			/>
 			<p role="status">
 				{ summary }
 				{ overridden &&

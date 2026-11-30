@@ -411,6 +411,65 @@ try {
 			journal_check( ! isset( array_column( Service::learner_prompts(), null, 'id' )[ $prompt['id'] ] ), 'An archived prompt stayed visible.' );
 			journal_check( 400 === journal_refused( static fn() => Service::create( array( 'prompt_id' => $prompt['id'], 'caption' => 'x', 'items' => array( array( 'kind' => 'photo', 'asset_id' => $picture ) ) ) ) ), 'An archived prompt took a new answer.' );
 
+			// Rubric review: a prompt carries a rubric, a post freezes it, and approval needs every criterion scored.
+			wp_set_current_user( $teacher );
+			$rubric = array(
+				array(
+					'id'          => 'idea',
+					'title'       => '<b>Idea</b>',
+					'description' => 'A clear idea',
+					'points'      => 2,
+					'levels'      => array(
+						array( 'points' => 2, 'description' => 'Clear' ),
+						array( 'points' => 0, 'description' => 'Missing' ),
+					),
+				),
+				array(
+					'id'          => 'care',
+					'title'       => 'Care',
+					'description' => '',
+					'points'      => 3,
+					'levels'      => array(),
+				),
+			);
+			journal_check( 422 === journal_refused( static fn() => Service::create_prompt( array( 'class_id' => $class, 'title' => 'Bad', 'kinds' => array( 'note' ), 'rubric' => array( array( 'id' => 'Bad ID', 'title' => 'x', 'points' => 1, 'levels' => array() ) ) ) ) ), 'A malformed rubric was accepted.' );
+			$graded = Service::create_prompt( array( 'class_id' => $class, 'title' => 'Graded note', 'kinds' => array( 'note' ), 'rubric' => $rubric ) );
+			journal_check( 2 === count( $graded['rubric'] ) && 'Idea' === $graded['rubric'][0]['title'] && 3.0 === $graded['rubric'][1]['points'], 'The rubric was not stored sanitized.' );
+			journal_check( array() === $single['rubric'], 'A prompt without a rubric must report none.' );
+			wp_set_current_user( $learner );
+			journal_check( 2 === count( array_column( Service::learner_prompts(), null, 'id' )[ $graded['id'] ]['rubric'] ), 'The learner cannot see how the work is marked.' );
+			$scored = Service::create( array( 'prompt_id' => $graded['id'], 'caption' => 'Scored work', 'items' => array( array( 'kind' => 'note', 'note' => 'My idea' ) ), 'submit' => true ) );
+			journal_check( 'submitted' === $scored['status'] && 2 === count( $scored['rubric'] ) && ! isset( $scored['scores'] ), 'A submitted post did not freeze the rubric.' );
+			wp_set_current_user( $teacher );
+			// The prompt may change now: the post keeps the rubric it was sent against.
+			$changed = $rubric;
+			$changed[1]['points'] = 5;
+			Service::update_prompt( $graded['id'], array( 'rubric' => $changed ) );
+			journal_check( 3.0 === array_column( Service::queue( 'submitted' )['posts'], null, 'id' )[ $scored['id'] ]['rubric'][1]['points'], 'Editing the prompt changed a post waiting for review.' );
+			journal_check( 422 === journal_refused( static fn() => Service::review( $scored['id'], 'approve' ) ), 'A rubric post was approved without scores.' );
+			journal_check( 422 === journal_refused( static fn() => Service::review( $scored['id'], 'approve', '', array( 'idea' => 2 ) ) ), 'A rubric post was approved with a criterion unscored.' );
+			journal_check( 422 === journal_refused( static fn() => Service::review( $scored['id'], 'approve', '', array( 'idea' => 1, 'care' => 2 ) ) ), 'A score outside the criterion levels was accepted.' );
+			journal_check( 422 === journal_refused( static fn() => Service::review( $scored['id'], 'approve', '', array( 'idea' => 2, 'care' => 4 ) ) ), 'A score above the criterion points was accepted.' );
+			journal_check( 422 === journal_refused( static fn() => Service::review( $scored['id'], 'approve', '', array( 'idea' => 2, 'care' => 2, 'other' => 1 ) ) ), 'A criterion outside the rubric was accepted.' );
+			journal_check( 'submitted' === Store::post( $scored['id'] )['status'], 'A refused review changed the post.' );
+			$approved = Service::review( $scored['id'], 'approve', 'Well done', array( 'idea' => 2, 'care' => 2.5 ) );
+			journal_check( 'approved' === $approved['status'] && 4.5 === $approved['score'] && 5.0 === $approved['score_max'] && 2.5 === (float) $approved['scores']->care, 'The rubric score was not stored.' );
+			wp_set_current_user( $learner );
+			$mine = array_column( Service::mine(), null, 'id' )[ $scored['id'] ];
+			journal_check( 4.5 === $mine['score'] && 2.0 === (float) $mine['scores']->idea, 'The learner does not see the score.' );
+			wp_set_current_user( $guardian );
+			$seen = array_column( Service::feed( $learner, $school ), null, 'id' )[ $scored['id'] ];
+			journal_check( 4.5 === $seen['score'] && 5.0 === $seen['score_max'] && 2 === count( $seen['rubric'] ), 'The family does not see the approved score.' );
+			// Sending back needs only a comment and stores no score.
+			wp_set_current_user( $learner );
+			$second = Service::create( array( 'prompt_id' => $graded['id'], 'caption' => 'Second try', 'items' => array( array( 'kind' => 'note', 'note' => 'Again' ) ), 'submit' => true ) );
+			journal_check( 5.0 === $second['rubric'][1]['points'], 'A new post should freeze the current rubric.' );
+			wp_set_current_user( $teacher );
+			$back = Service::review( $second['id'], 'send_back', 'Add more detail', array( 'idea' => 2, 'care' => 3 ) );
+			journal_check( 'sent_back' === $back['status'] && ! isset( $back['scores'] ) && null === Store::post( $second['id'] )['score'], 'Sending back stored a score.' );
+			// Clearing the rubric from a prompt leaves it a plain prompt.
+			journal_check( array() === Service::update_prompt( $graded['id'], array( 'rubric' => array() ) )['rubric'], 'The rubric could not be removed.' );
+
 			// Leaving the class ends the teacher's access at once.
 			global $wpdb;
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Fixture change inside the transaction.

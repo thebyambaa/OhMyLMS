@@ -88,6 +88,7 @@ $journal_widgets = array(
 							<?php if ( '' !== $journal_prompt['instructions'] ) : ?>
 								<div class="oml-journal-prompt-text"><?php echo wp_kses_post( wpautop( esc_html( $journal_prompt['instructions'] ) ) ); ?></div>
 							<?php endif; ?>
+							<?php ohmylms_get_template( 'student-hub/journal-rubric.php', array( 'journal_rubric' => $journal_prompt['rubric'] ) ); ?>
 							<p class="oml-journal-tools">
 								<?php
 								echo esc_html(
@@ -220,6 +221,17 @@ $journal_widgets = array(
 									</p>
 								<?php endif; ?>
 								<p class="oml-journal-caption"><?php echo esc_html( $journal_post['caption'] ); ?></p>
+								<?php if ( 'approved' === $journal_post['status'] && isset( $journal_post['score_max'] ) ) : ?>
+									<?php
+									ohmylms_get_template(
+										'student-hub/journal-rubric.php',
+										array(
+											'journal_rubric' => $journal_post['rubric'],
+											'journal_score'  => $journal_post,
+										)
+									);
+									?>
+								<?php endif; ?>
 								<?php if ( 'sent_back' === $journal_post['status'] && '' !== $journal_post['review_comment'] ) : ?>
 									<div class="oml-journal-comment">
 										<p><strong><?php esc_html_e( 'Your teacher says', 'ohmylms' ); ?></strong></p>

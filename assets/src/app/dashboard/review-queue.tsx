@@ -12,6 +12,9 @@ import { Button } from '../../ui/Button';
 import { EmptyState } from '../../ui/EmptyState';
 import { Select } from '../../ui/Select';
 import { Textarea } from '../../ui/Textarea';
+import { CriterionScores } from '../features/quizzes/CriterionScores';
+import { formatMarks, rubricMarks } from '../features/quizzes/marks';
+import type { RubricCriterion, RubricScores } from '../features/quizzes/types';
 import { coreApi } from './api';
 import { kindsText } from './journal-kinds';
 import './review-queue.css';
@@ -47,6 +50,12 @@ export interface JournalPost {
 	items?: JournalMedia[];
 	kinds?: string[];
 	prompt?: { id: number; title: string; instructions: string } | null;
+	/** Criteria the post is marked against; empty or missing without a rubric. */
+	rubric?: RubricCriterion[];
+	/** Points by criterion, once the post is approved. */
+	scores?: Record< string, number >;
+	score?: number;
+	score_max?: number;
 	student?: { id: number; name: string };
 }
 
@@ -152,6 +161,47 @@ export function JournalArtifacts( { post }: { post: JournalPost } ) {
 }
 
 /**
+ * Points typed per criterion as numbers, for the API.
+ *
+ * @param scores Points as text by criterion id.
+ * @return Points by criterion id.
+ */
+function pointsOf( scores: RubricScores | undefined ) {
+	return Object.fromEntries(
+		Object.entries( scores || {} ).map( ( [ id, value ] ) => [
+			id,
+			Number( value ),
+		] )
+	);
+}
+
+/**
+ * What to tell the reviewer about the scores so far.
+ *
+ * @param marks        Criteria, their total and the result of {@link rubricMarks}.
+ * @param marks.total  Rubric total.
+ * @param marks.result Result of scoring so far.
+ * @return The message.
+ */
+function scoreSummary( marks: {
+	total: number;
+	result: ReturnType< typeof rubricMarks >;
+} ) {
+	if ( marks.result && 'error' in marks.result ) {
+		return marks.result.error;
+	}
+	if ( marks.result ) {
+		return sprintf(
+			/* translators: 1: rubric score, 2: rubric total. */
+			__( 'Rubric score: %1$s of %2$s.', 'ohmylms' ),
+			formatMarks( marks.result.score ),
+			formatMarks( marks.total )
+		);
+	}
+	return __( 'Score every criterion to approve this work.', 'ohmylms' );
+}
+
+/**
  * Journal review: approve learners' work for their families, or send it back with a comment.
  * The server lists only classes the reviewer currently teaches or administers.
  */
@@ -164,6 +214,9 @@ export function ReviewQueue() {
 	const [ busy, setBusy ] = useState( 0 );
 	const [ replying, setReplying ] = useState( 0 );
 	const [ comment, setComment ] = useState( '' );
+	const [ scoring, setScoring ] = useState< Record< number, RubricScores > >(
+		{}
+	);
 	const listRef = useRef< HTMLOListElement >( null );
 
 	useEffect( () => {
@@ -225,13 +278,17 @@ export function ReviewQueue() {
 	function act( post: JournalPost, action: 'approve' | 'send-back' ) {
 		setBusy( post.id );
 		setError( '' );
+		let payload: Record< string, unknown > = {};
+		if ( action === 'send-back' ) {
+			payload = { comment: comment.trim() };
+		} else if ( post.rubric?.length ) {
+			payload = { scores: pointsOf( scoring[ post.id ] ) };
+		}
 		void coreApi< JournalPost >(
 			`/journal/posts/${ post.id }/${ action }`,
 			{
 				method: 'POST',
-				body: JSON.stringify(
-					action === 'send-back' ? { comment: comment.trim() } : {}
-				),
+				body: JSON.stringify( payload ),
 			}
 		)
 			.then( () =>
@@ -263,6 +320,34 @@ export function ReviewQueue() {
 	}
 
 	const posts = queue?.posts || [];
+
+	/**
+	 * Where a post's rubric scoring stands: its criteria, the total, and the points once all are scored.
+	 *
+	 * @param post Post under review.
+	 */
+	function marksOf( post: JournalPost ) {
+		const rubric = post.rubric || [];
+		const total = rubric.reduce( ( sum, row ) => sum + row.points, 0 );
+		return {
+			rubric,
+			total,
+			result: rubricMarks( rubric, scoring[ post.id ] || {}, total ),
+		};
+	}
+
+	/**
+	 * Whether a post may be approved: without a rubric always, with one once every criterion is scored.
+	 *
+	 * @param post Post under review.
+	 */
+	function ready( post: JournalPost ) {
+		if ( ! post.rubric?.length ) {
+			return true;
+		}
+		const { result } = marksOf( post );
+		return !! result && 'score' in result;
+	}
 
 	return (
 		<section className="oml-review">
@@ -388,13 +473,69 @@ export function ReviewQueue() {
 										) }
 									</p>
 								) }
+								{ post.score_max !== undefined && (
+									<p className="oml-dash-note">
+										{ sprintf(
+											/* translators: 1: points earned, 2: points possible. */
+											__(
+												'Rubric score: %1$s of %2$s',
+												'ohmylms'
+											),
+											formatMarks( post.score ?? 0 ),
+											formatMarks( post.score_max )
+										) }
+									</p>
+								) }
+								{ post.status === 'submitted' &&
+									replying !== post.id &&
+									( post.rubric?.length ?? 0 ) > 0 && (
+										<fieldset
+											className="oml-review-rubric"
+											disabled={ busy > 0 }
+										>
+											<legend>
+												{ __(
+													'Score this work',
+													'ohmylms'
+												) }
+											</legend>
+											<CriterionScores
+												rubric={
+													marksOf( post ).rubric
+												}
+												scores={
+													scoring[ post.id ] || {}
+												}
+												onChange={ ( id, value ) =>
+													setScoring(
+														( current ) => ( {
+															...current,
+															[ post.id ]: {
+																...( current[
+																	post.id
+																] || {} ),
+																[ id ]: value,
+															},
+														} )
+													)
+												}
+											/>
+											<p role="status">
+												{ scoreSummary(
+													marksOf( post )
+												) }
+											</p>
+										</fieldset>
+									) }
 								{ post.status === 'submitted' &&
 									replying !== post.id && (
 										<div className="oml-dash-actions">
 											<Button
 												variant="primary"
 												loading={ busy === post.id }
-												disabled={ busy > 0 }
+												disabled={
+													busy > 0 || ! ready( post )
+												}
 												onClick={ () =>
 													act( post, 'approve' )
 												}

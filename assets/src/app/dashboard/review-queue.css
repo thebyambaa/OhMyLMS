@@ -78,3 +78,15 @@
 	display: grid;
 	gap: var(--oml-space-2, 0.5rem);
 }
+
+.oml-review-rubric {
+	margin: 0 0 var(--oml-space-3, 0.75rem);
+	padding: var(--oml-space-3, 0.75rem);
+	border: 1px solid var(--oml-border);
+	border-radius: var(--oml-radius, 8px);
+}
+
+.oml-review-rubric legend {
+	padding: 0 var(--oml-space-2, 0.5rem);
+	font-weight: var(--oml-weight-medium, 500);
+}

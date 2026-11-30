@@ -88,12 +88,7 @@ class JournalController extends RestController {
 					'methods'             => WP_REST_Server::CREATABLE,
 					'callback'            => array( $this, $callback ),
 					'permission_callback' => array( $this, 'signed_in' ),
-					'args'                => 'send-back' === $action ? array(
-						'comment' => array(
-							'type'     => 'string',
-							'required' => true,
-						),
-					) : array(),
+					'args'                => $this->review_args( $action ),
 				)
 			);
 		}
@@ -266,6 +261,28 @@ class JournalController extends RestController {
 	}
 
 	/**
+	 * Fields of a review action.
+	 *
+	 * @param string $action approve, send-back or submit.
+	 * @return array
+	 */
+	private function review_args( $action ) {
+		if ( 'send-back' === $action ) {
+			return array(
+				'comment' => array(
+					'type'     => 'string',
+					'required' => true,
+				),
+			);
+		}
+		if ( 'approve' === $action ) {
+			// Points by rubric criterion ID; the service checks them against the post's rubric.
+			return array( 'scores' => array( 'type' => 'object' ) );
+		}
+		return array();
+	}
+
+	/**
 	 * Fields of a prompt write.
 	 *
 	 * @param bool $create Whether the prompt is new (class and title required).
@@ -278,6 +295,10 @@ class JournalController extends RestController {
 				'required' => $create,
 			),
 			'instructions' => array( 'type' => 'string' ),
+			'rubric'       => array(
+				'type'  => 'array',
+				'items' => array( 'type' => 'object' ),
+			),
 			'kinds'        => array(
 				'type'     => 'array',
 				'required' => $create,
@@ -427,10 +448,11 @@ class JournalController extends RestController {
 	 * @return \WP_REST_Response|\WP_Error
 	 */
 	public function approve_post( $request ) {
-		$id = (int) $request['id'];
+		$id     = (int) $request['id'];
+		$scores = $request->get_param( 'scores' );
 		return $this->run(
-			static function () use ( $id ) {
-				return Service::review( $id, 'approve' );
+			static function () use ( $id, $scores ) {
+				return Service::review( $id, 'approve', '', $scores );
 			}
 		);
 	}

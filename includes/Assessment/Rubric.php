@@ -52,6 +52,31 @@ final class Rubric {
 	 * @return true|WP_Error 422 `ohmylms_question_invalid_settings` with `data.field`.
 	 */
 	public static function check( $rubric, $score ) {
+		$total = self::check_structure( $rubric );
+		if ( is_wp_error( $total ) ) {
+			return $total;
+		}
+		if ( ! $rubric ) {
+			return true;
+		}
+		$value = is_array( $score ) ? ( $score['value'] ?? null ) : null;
+		if ( ! is_numeric( $value ) || abs( (float) $value - $total ) > self::POINTS_TOLERANCE ) {
+			/* translators: %s: total points of the rubric. */
+			return self::invalid( sprintf( __( 'The question\'s points must be the rubric total, %s.', 'ohmylms' ), (string) round( $total, 4 ) ), 'settings.score' );
+		}
+
+		return true;
+	}
+
+	/**
+	 * Check the shape of a submitted rubric: its criteria and levels, without tying the total to a question's points.
+	 * Used by questions and by other places that mark with a rubric, such as journal prompts.
+	 *
+	 * @param mixed $rubric Submitted rubric: a list of criteria.
+	 * @return float|WP_Error The criteria's total points (0 for an empty rubric); 422 `ohmylms_question_invalid_settings`
+	 *                        with `data.field` otherwise.
+	 */
+	public static function check_structure( $rubric ) {
 		if ( ! is_array( $rubric ) || ! array_is_list( $rubric ) ) {
 			return self::invalid( __( 'The rubric must be a list of criteria.', 'ohmylms' ), 'settings.rubric' );
 		}
@@ -92,16 +117,8 @@ final class Rubric {
 				return $valid;
 			}
 		}
-		if ( ! $rubric ) {
-			return true;
-		}
-		$value = is_array( $score ) ? ( $score['value'] ?? null ) : null;
-		if ( ! is_numeric( $value ) || abs( (float) $value - $total ) > self::POINTS_TOLERANCE ) {
-			/* translators: %s: total points of the rubric. */
-			return self::invalid( sprintf( __( 'The question\'s points must be the rubric total, %s.', 'ohmylms' ), (string) round( $total, 4 ) ), 'settings.score' );
-		}
 
-		return true;
+		return $total;
 	}
 
 	/**
@@ -114,8 +131,18 @@ final class Rubric {
 		if ( ! self::applies( (string) ( $settings['type'] ?? '' ) ) || ! is_array( $settings['rubric'] ?? null ) ) {
 			return array();
 		}
+		return self::normalize( $settings['rubric'] );
+	}
+
+	/**
+	 * A stored rubric, normalized for graders, whatever it belongs to. Malformed entries are skipped.
+	 *
+	 * @param array $rubric Stored list of criteria.
+	 * @return array[] Criteria `{id, title, description, points, levels[]}`.
+	 */
+	public static function normalize( array $rubric ) {
 		$criteria = array();
-		foreach ( array_slice( $settings['rubric'], 0, self::MAX_CRITERIA ) as $index => $criterion ) {
+		foreach ( array_slice( $rubric, 0, self::MAX_CRITERIA ) as $index => $criterion ) {
 			if ( ! is_array( $criterion ) || ! self::is_points( $criterion['points'] ?? null ) || (float) $criterion['points'] <= 0 ) {
 				continue;
 			}

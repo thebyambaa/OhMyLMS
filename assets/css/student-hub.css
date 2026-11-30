@@ -2800,6 +2800,27 @@
 	border-color: var(--oml-danger);
 }
 
+.ohmylms-student-hub .oml-journal-rubric {
+	margin: 0 0 8px;
+	padding: 10px 12px;
+	border: 1px solid var(--hub-border);
+	border-radius: 8px;
+	font-size: 14px;
+}
+
+.ohmylms-student-hub .oml-journal-rubric-title {
+	margin: 0 0 6px;
+}
+
+.ohmylms-student-hub .oml-journal-rubric-list {
+	margin: 0;
+	padding-left: 18px;
+}
+
+.ohmylms-student-hub .oml-journal-score {
+	border-color: var(--oml-success);
+}
+
 .ohmylms-student-hub .oml-journal-comment {
 	margin: 8px 0;
 	padding: 12px 16px;

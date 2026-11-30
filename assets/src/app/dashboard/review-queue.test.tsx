@@ -201,4 +201,154 @@ describe( 'ReviewQueue', () => {
 			screen.getByText( 'Answering: Show how your plant changed' )
 		).toBeInTheDocument();
 	} );
+
+	describe( 'with a rubric', () => {
+		const rubric = [
+			{
+				id: 'idea',
+				title: 'Idea',
+				description: 'A clear idea',
+				points: 2,
+				levels: [
+					{ points: 2, description: 'Clear' },
+					{ points: 0, description: 'Missing' },
+				],
+			},
+			{
+				id: 'care',
+				title: 'Care',
+				description: '',
+				points: 3,
+				levels: [],
+			},
+		];
+
+		beforeEach( () => {
+			mocked.coreApi.mockImplementation( ( path: string ) => {
+				if ( path.startsWith( '/journal/review' ) ) {
+					return Promise.resolve( {
+						posts: [ { ...post( 7, 'Graded work' ), rubric } ],
+						classes: [ { id: 3, name: 'Grade 3 Science' } ],
+						waiting: 1,
+					} );
+				}
+				return Promise.resolve( {} );
+			} );
+		} );
+
+		it( 'keeps Approve off until every criterion is scored, then sends the points', async () => {
+			const user = userEvent.setup();
+			render( <ReviewQueue /> );
+			const item = ( await screen.findByText( 'Graded work' ) ).closest(
+				'li'
+			) as HTMLElement;
+			const approve = within( item ).getByRole( 'button', {
+				name: 'Approve',
+			} );
+			expect( approve ).toBeDisabled();
+			expect(
+				within( item ).getByText(
+					'Score every criterion to approve this work.'
+				)
+			).toBeInTheDocument();
+			await user.click( within( item ).getByLabelText( /2 — Clear/ ) );
+			expect( approve ).toBeDisabled();
+			await user.type(
+				within( item ).getByLabelText( /Care \(out of 3\)/ ),
+				'2.5'
+			);
+			expect( approve ).toBeEnabled();
+			expect(
+				within( item ).getByText( 'Rubric score: 4.5 of 5.' )
+			).toBeInTheDocument();
+			await user.click( approve );
+			expect( mocked.coreApi ).toHaveBeenCalledWith(
+				'/journal/posts/7/approve',
+				expect.objectContaining( {
+					method: 'POST',
+					body: JSON.stringify( {
+						scores: { idea: 2, care: 2.5 },
+					} ),
+				} )
+			);
+		} );
+
+		it( 'explains a score above the criterion points and keeps Approve off', async () => {
+			const user = userEvent.setup();
+			render( <ReviewQueue /> );
+			const item = ( await screen.findByText( 'Graded work' ) ).closest(
+				'li'
+			) as HTMLElement;
+			await user.click( within( item ).getByLabelText( /0 — Missing/ ) );
+			await user.type(
+				within( item ).getByLabelText( /Care \(out of 3\)/ ),
+				'4'
+			);
+			expect(
+				within( item ).getByRole( 'button', { name: 'Approve' } )
+			).toBeDisabled();
+			expect( within( item ).getByRole( 'status' ) ).toHaveTextContent(
+				/Care/
+			);
+		} );
+
+		it( 'sends work back with a comment and no scores', async () => {
+			const user = userEvent.setup();
+			render( <ReviewQueue /> );
+			const item = ( await screen.findByText( 'Graded work' ) ).closest(
+				'li'
+			) as HTMLElement;
+			await user.click(
+				within( item ).getByRole( 'button', { name: 'Send back' } )
+			);
+			await user.type(
+				within( item ).getByLabelText(
+					/What should the learner change/
+				),
+				'Add detail'
+			);
+			await user.click(
+				within( item ).getByRole( 'button', {
+					name: 'Send back with comment',
+				} )
+			);
+			expect( mocked.coreApi ).toHaveBeenCalledWith(
+				'/journal/posts/7/send-back',
+				expect.objectContaining( {
+					body: JSON.stringify( { comment: 'Add detail' } ),
+				} )
+			);
+		} );
+
+		it( 'shows the saved score on approved work', async () => {
+			mocked.coreApi.mockImplementation( ( path: string ) =>
+				Promise.resolve(
+					path.startsWith( '/journal/review' )
+						? {
+								posts: [
+									{
+										...post( 8, 'Done' ),
+										status: 'approved',
+										status_label: 'Approved',
+										rubric,
+										scores: { idea: 2, care: 2.5 },
+										score: 4.5,
+										score_max: 5,
+									},
+								],
+								classes: [ { id: 3, name: 'Grade 3 Science' } ],
+								waiting: 0,
+							}
+						: {}
+				)
+			);
+			render( <ReviewQueue /> );
+			expect(
+				await screen.findByText( 'Rubric score: 4.5 of 5' )
+			).toBeInTheDocument();
+			expect(
+				screen.queryByRole( 'button', { name: 'Approve' } )
+			).not.toBeInTheDocument();
+		} );
+	} );
 } );

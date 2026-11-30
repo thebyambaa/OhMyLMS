@@ -1,6 +1,6 @@
 import { Button, TextControl, TextareaControl } from '@wordpress/components';
 import { __, sprintf } from '@wordpress/i18n';
-import { errorId, FieldError } from './OptionsEditor';
+import { errorId, FieldError } from './FieldError';
 import { newCriterion, newLevel, RUBRIC_LIMITS, rubricTotal } from './rubric';
 import type { FormErrors, RubricCriterionForm, RubricLevelForm } from './types';
 
@@ -25,17 +25,20 @@ function move< T >( rows: readonly T[], index: number, offset: number ): T[] {
  * @param props.rows     Criteria in order.
  * @param props.errors   Field errors (`rubric`, `rubric.<i>.<field>`, `rubric.<i>.levels.<j>.<field>`).
  * @param props.disabled Whether editing is off.
+ * @param props.intro    Text under the heading, when the default does not fit where the rubric is used.
  * @param props.onChange Receives the new criteria.
  */
 export function RubricEditor( {
 	rows,
 	errors,
 	disabled,
+	intro,
 	onChange,
 }: {
 	rows: RubricCriterionForm[];
 	errors: FormErrors;
 	disabled: boolean;
+	intro?: string;
 	onChange: ( next: RubricCriterionForm[] ) => void;
 } ) {
 	const total = rubricTotal( rows );
@@ -67,10 +70,11 @@ export function RubricEditor( {
 		>
 			<legend>{ __( 'Marking rubric', 'ohmylms' ) }</legend>
 			<p>
-				{ __(
-					'Optional. Graders see the rubric when they mark answers and can score each criterion; learners never see it. With a rubric, the question’s points are the total of its criteria.',
-					'ohmylms'
-				) }
+				{ intro ??
+					__(
+						'Optional. Graders see the rubric when they mark answers and can score each criterion; learners never see it. With a rubric, the question’s points are the total of its criteria.',
+						'ohmylms'
+					) }
 			</p>
 			<FieldError field="rubric" message={ errors.rubric } />
 			{ rows.length > 0 && (

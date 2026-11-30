@@ -7,6 +7,8 @@
 
 namespace OhMyLMS\Journal;
 
+use OhMyLMS\Assessment\Rubric;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -160,7 +162,10 @@ final class Service {
 		self::need( Rules::allows( $post['status'], 'submit' ), __( 'This post was already sent for review.', 'ohmylms' ), 409 );
 		self::need( Access::learner_class( (int) $post['class_id'] ), __( 'You are no longer in this class. Choose another class first.', 'ohmylms' ), 409 );
 		self::need( Store::assets_list( array( (int) $post['id'] ) ), __( 'Add your work before sending it.', 'ohmylms' ), 400 );
-		$now = Store::now();
+		$now    = Store::now();
+		$prompt = (int) $post['prompt_id'] ? Store::prompt( (int) $post['prompt_id'] ) : null;
+		// The rubric the learner submitted against stays with the post, even if the prompt is edited later.
+		$frozen = ! empty( $post['rubric'] ) ? $post['rubric'] : ( $prompt && ! empty( $prompt['rubric'] ) ? $prompt['rubric'] : null );
 		Store::update_post(
 			(int) $post['id'],
 			array(
@@ -168,6 +173,7 @@ final class Service {
 				'visibility'   => Rules::visibility( 'submitted' ),
 				'submitted_at' => $now,
 				'updated_at'   => $now,
+				'rubric'       => $frozen,
 			)
 		);
 		Store::event( (int) $post['id'], get_current_user_id(), 'submit' );
@@ -197,9 +203,10 @@ final class Service {
 	 * @param int    $id      Post ID.
 	 * @param string $action  approve or send_back.
 	 * @param string $comment Required plain-text comment when sending back.
+	 * @param mixed  $scores  Points by criterion ID; required to approve a post that has a rubric.
 	 * @return array Presented post.
 	 */
-	public static function review( $id, $action, $comment = '' ) {
+	public static function review( $id, $action, $comment = '', $scores = null ) {
 		self::need( in_array( $action, array( 'approve', 'send_back' ), true ), __( 'Unknown review action.', 'ohmylms' ), 400 );
 		$post = Store::post( absint( $id ) );
 		self::need( $post && Access::may_review( $post, true ), __( 'You cannot review this post.', 'ohmylms' ), $post ? 403 : 404 );
@@ -207,8 +214,20 @@ final class Service {
 		$comment = trim( sanitize_textarea_field( (string) $comment ) );
 		self::need( Rules::length( $comment ) <= Rules::COMMENT_MAX, __( 'Keep the comment under 1000 characters.', 'ohmylms' ), 400 );
 		self::need( 'approve' === $action || '' !== $comment, __( 'Tell the learner what to change.', 'ohmylms' ), 400 );
-		$status = Rules::next( $post['status'], $action );
-		$now    = Store::now();
+		$status  = Rules::next( $post['status'], $action );
+		$now     = Store::now();
+		$marks   = array();
+		$rubric  = self::rubric_of( $post['rubric'] ?? null );
+		$summary = '';
+		if ( 'approve' === $action && $rubric ) {
+			$marks   = self::rubric_marks( $rubric, $scores, (int) $post['id'] );
+			$summary = sprintf(
+				/* translators: 1: points earned, 2: points possible. */
+				__( 'Rubric score: %1$s of %2$s.', 'ohmylms' ),
+				(string) $marks['score'],
+				(string) $marks['score_max']
+			);
+		}
 		Store::update_post(
 			(int) $post['id'],
 			array(
@@ -218,9 +237,12 @@ final class Service {
 				'reviewed_by'    => get_current_user_id(),
 				'reviewed_at'    => $now,
 				'updated_at'     => $now,
+				'rubric_scores'  => $marks ? wp_json_encode( $marks['scores'] ) : null,
+				'score'          => $marks ? $marks['score'] : null,
+				'score_max'      => $marks ? $marks['score_max'] : null,
 			)
 		);
-		Store::event( (int) $post['id'], get_current_user_id(), $action, $comment );
+		Store::event( (int) $post['id'], get_current_user_id(), $action, trim( $comment . ' ' . $summary ) );
 		return self::present( Store::post( (int) $post['id'] ), 'staff' );
 	}
 
@@ -407,7 +429,75 @@ final class Service {
 			self::need( $kinds, __( 'Choose at least one way to respond.', 'ohmylms' ), 400 );
 			$data['kinds'] = implode( ',', $kinds );
 		}
+		if ( $required || array_key_exists( 'rubric', $input ) ) {
+			$data['rubric'] = self::rubric_input( $input['rubric'] ?? array() );
+		}
 		return $data;
+	}
+
+	/**
+	 * Points for display: no trailing zeros ("2.5", "3").
+	 *
+	 * @param mixed $points Points.
+	 * @return string
+	 */
+	public static function format_points( $points ) {
+		return (string) round( (float) $points, 4 );
+	}
+
+	/**
+	 * A teacher's rubric as stored JSON: validated like a question rubric, text sanitized, or null for none.
+	 *
+	 * @param mixed $raw Submitted list of criteria.
+	 * @return string|null
+	 */
+	private static function rubric_input( $raw ) {
+		if ( empty( $raw ) ) {
+			return null;
+		}
+		$checked = Rubric::check_structure( $raw );
+		self::need( ! is_wp_error( $checked ), is_wp_error( $checked ) ? $checked->get_error_message() : '', 422 );
+		$clean = array();
+		foreach ( Rubric::normalize( $raw ) as $criterion ) {
+			$criterion['title']       = sanitize_text_field( $criterion['title'] );
+			$criterion['description'] = sanitize_textarea_field( $criterion['description'] );
+			foreach ( $criterion['levels'] as $index => $level ) {
+				$criterion['levels'][ $index ]['description'] = sanitize_text_field( $level['description'] );
+			}
+			$clean[] = $criterion;
+		}
+		return $clean ? wp_json_encode( $clean ) : null;
+	}
+
+	/**
+	 * Criteria of a stored rubric.
+	 *
+	 * @param mixed $json Stored JSON, or null.
+	 * @return array[] Criteria; empty without a rubric.
+	 */
+	private static function rubric_of( $json ) {
+		$list = is_string( $json ) && '' !== $json ? json_decode( $json, true ) : null;
+		return is_array( $list ) ? Rubric::normalize( $list ) : array();
+	}
+
+	/**
+	 * Check a reviewer's points against a post's frozen rubric.
+	 *
+	 * @param array[] $rubric  Criteria.
+	 * @param mixed   $scores  Points by criterion ID.
+	 * @param int     $post_id Post ID, for the error data.
+	 * @return array{scores: array<string,float>, score: float, score_max: float}
+	 */
+	private static function rubric_marks( array $rubric, $scores, $post_id ) {
+		$max = (float) array_sum( array_column( $rubric, 'points' ) );
+		$sum = is_array( $scores ) ? array_sum( array_filter( $scores, 'is_numeric' ) ) : null;
+		$ok  = Rubric::check_scores( $rubric, $scores, $sum, $max, $post_id );
+		self::need( ! is_wp_error( $ok ), is_wp_error( $ok ) ? $ok->get_error_message() : '', 422 );
+		return array(
+			'scores'    => $ok,
+			'score'     => round( (float) array_sum( $ok ), 4 ),
+			'score_max' => round( $max, 4 ),
+		);
 	}
 
 	/**
@@ -430,6 +520,7 @@ final class Service {
 			'instructions' => (string) $row['instructions'],
 			'kinds'        => $kinds,
 			'choice'       => count( $kinds ) > 1,
+			'rubric'       => self::rubric_of( $row['rubric'] ?? null ),
 			'status'       => (string) $row['status'],
 			'created'      => self::time( $row['created_at'] ),
 		);
@@ -805,7 +896,15 @@ final class Service {
 			'items'        => $items,
 			'kinds'        => array_values( array_unique( array_column( $items, 'kind' ) ) ),
 			'prompt'       => $prompts[ $prompt_id ] ?? null,
+			'rubric'       => self::rubric_of( $row['rubric'] ?? null ),
 		);
+		// Scores exist only on approved posts: sending a post back stores none.
+		if ( null !== ( $row['score_max'] ?? null ) ) {
+			$earned           = json_decode( (string) ( $row['rubric_scores'] ?? '' ), true );
+			$out['scores']    = (object) ( is_array( $earned ) ? $earned : array() );
+			$out['score']     = (float) $row['score'];
+			$out['score_max'] = (float) $row['score_max'];
+		}
 		if ( 'family' !== $view ) {
 			$out['review_comment'] = (string) $row['review_comment'];
 		}

@@ -6,6 +6,17 @@ import { Checkbox } from '../../ui/Checkbox';
 import { Input } from '../../ui/Input';
 import { Select } from '../../ui/Select';
 import { Textarea } from '../../ui/Textarea';
+import { RubricEditor } from '../features/questions/RubricEditor';
+import {
+	newCriterion,
+	rubricSettings,
+	validateRubric,
+} from '../features/questions/rubric';
+import type {
+	FormErrors,
+	RubricCriterion,
+	RubricCriterionForm,
+} from '../features/questions/types';
 import { coreApi } from './api';
 import { JOURNAL_KINDS, kindsText } from './journal-kinds';
 import './journal-prompts.css';
@@ -18,6 +29,8 @@ export interface JournalPrompt {
 	instructions: string;
 	kinds: string[];
 	choice: boolean;
+	/** Marking rubric; empty when the prompt has none. */
+	rubric: RubricCriterion[];
 	status: string;
 	created: string;
 	responses?: number;
@@ -43,6 +56,8 @@ export function JournalPrompts() {
 	const [ title, setTitle ] = useState( '' );
 	const [ instructions, setInstructions ] = useState( '' );
 	const [ kinds, setKinds ] = useState< string[] >( DEFAULT_KINDS );
+	const [ rubric, setRubric ] = useState< RubricCriterionForm[] >( [] );
+	const [ rubricErrors, setRubricErrors ] = useState< FormErrors >( {} );
 	const [ busy, setBusy ] = useState( 0 );
 	const formRef = useRef< HTMLFormElement >( null );
 	const newRef = useRef< HTMLDivElement >( null );
@@ -86,6 +101,8 @@ export function JournalPrompts() {
 		setTitle( '' );
 		setInstructions( '' );
 		setKinds( DEFAULT_KINDS );
+		setRubric( [] );
+		setRubricErrors( {} );
 		window.requestAnimationFrame( () =>
 			newRef.current
 				?.querySelector< HTMLButtonElement >( 'button' )
@@ -102,6 +119,12 @@ export function JournalPrompts() {
 	}
 
 	function create() {
+		const problems: FormErrors = {};
+		validateRubric( rubric, problems );
+		setRubricErrors( problems );
+		if ( Object.keys( problems ).length ) {
+			return;
+		}
 		setBusy( -1 );
 		setError( '' );
 		void coreApi< JournalPrompt >( '/journal/prompts', {
@@ -111,6 +134,7 @@ export function JournalPrompts() {
 				title: title.trim(),
 				instructions: instructions.trim(),
 				kinds,
+				rubric: rubricSettings( rubric ),
 			} ),
 		} )
 			.then( ( prompt ) => {
@@ -280,6 +304,29 @@ export function JournalPrompts() {
 									) }
 						</p>
 					</fieldset>
+					{ rubric.length > 0 ? (
+						<RubricEditor
+							rows={ rubric }
+							errors={ rubricErrors }
+							disabled={ busy !== 0 }
+							intro={ __(
+								'Optional. Learners see the criteria before they start. When you review a post you score each criterion, and the learner and family see the score once you approve it.',
+								'ohmylms'
+							) }
+							onChange={ setRubric }
+						/>
+					) : (
+						<div>
+							<Button
+								variant="secondary"
+								onClick={ () =>
+									setRubric( [ newCriterion( [] ) ] )
+								}
+							>
+								{ __( 'Add a marking rubric', 'ohmylms' ) }
+							</Button>
+						</div>
+					) }
 					<div className="oml-dash-actions">
 						<Button
 							type="submit"

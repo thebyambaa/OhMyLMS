@@ -15,6 +15,7 @@ const existing: JournalPrompt = {
 	instructions: '',
 	kinds: [ 'photo', 'note' ],
 	choice: true,
+	rubric: [],
 	status: 'active',
 	created: '2026-11-30T06:00:00+00:00',
 	responses: 2,
@@ -92,6 +93,7 @@ describe( 'JournalPrompts', () => {
 					title: 'Draw your bean plant',
 					instructions: '',
 					kinds: [ 'draw' ],
+					rubric: [],
 				} ),
 			} )
 		);
@@ -101,6 +103,61 @@ describe( 'JournalPrompts', () => {
 		expect(
 			screen.getByText( 'Draw your bean plant' )
 		).toBeInTheDocument();
+	} );
+
+	it( 'sends a marking rubric with the prompt', async () => {
+		const user = userEvent.setup();
+		render( <JournalPrompts /> );
+		await user.click(
+			await screen.findByRole( 'button', { name: 'New prompt' } )
+		);
+		await user.type( screen.getByLabelText( /Title/ ), 'Explain it' );
+		await user.click(
+			screen.getByRole( 'button', { name: 'Add a marking rubric' } )
+		);
+		expect(
+			screen.getByText( /Learners see the criteria before they start/ )
+		).toBeInTheDocument();
+		await user.type( screen.getByLabelText( 'Criterion 1' ), 'Clear idea' );
+		const points = screen.getByLabelText( /^Points/ );
+		await user.clear( points );
+		await user.type( points, '4' );
+		await user.click(
+			screen.getByRole( 'button', { name: 'Send prompt' } )
+		);
+		const sent = JSON.parse(
+			String( mocked.coreApi.mock.calls.at( -1 )?.[ 1 ]?.body )
+		);
+		expect( sent.rubric ).toHaveLength( 1 );
+		expect( sent.rubric[ 0 ] ).toMatchObject( {
+			title: 'Clear idea',
+			points: 4,
+			levels: [],
+		} );
+	} );
+
+	it( 'does not send a rubric that is incomplete', async () => {
+		const user = userEvent.setup();
+		render( <JournalPrompts /> );
+		await user.click(
+			await screen.findByRole( 'button', { name: 'New prompt' } )
+		);
+		await user.type( screen.getByLabelText( /Title/ ), 'Explain it' );
+		await user.click(
+			screen.getByRole( 'button', { name: 'Add a marking rubric' } )
+		);
+		// The criterion title is only spaces: the browser accepts it, the rubric rules do not.
+		await user.type( screen.getByLabelText( 'Criterion 1' ), ' ' );
+		await user.click(
+			screen.getByRole( 'button', { name: 'Send prompt' } )
+		);
+		expect( mocked.coreApi ).not.toHaveBeenCalledWith(
+			'/journal/prompts',
+			expect.anything()
+		);
+		expect( await screen.findByRole( 'alert' ) ).toHaveTextContent(
+			/Enter a title/
+		);
 	} );
 
 	it( 'needs a title and at least one tool', async () => {

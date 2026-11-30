@@ -79,5 +79,17 @@
 	gap: var(--oml-space-2, 0.5rem);
 }
 
+.oml-review-rubric {
+	margin: 0 0 var(--oml-space-3, 0.75rem);
+	padding: var(--oml-space-3, 0.75rem);
+	border: 1px solid var(--oml-border);
+	border-radius: var(--oml-radius, 8px);
+}
 
-/*# sourceMappingURL=admin-app-dashboard-review.123038fac27e.css.map*/
+.oml-review-rubric legend {
+	padding: 0 var(--oml-space-2, 0.5rem);
+	font-weight: var(--oml-weight-medium, 500);
+}
+
+
+/*# sourceMappingURL=admin-app-dashboard-review.f8ed3858655c.css.map*/

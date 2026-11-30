@@ -31,6 +31,17 @@ $journal_feed = Journal::feed( (int) ( $journal_child ?? 0 ), (int) ( $journal_s
 					<div class="oml-journal-post-body">
 						<p class="oml-journal-meta"><?php echo esc_html( Journal::kinds_text( $journal_post['kinds'] ) ); ?> · <?php echo esc_html( $journal_post['class_name'] ); ?><?php echo $journal_post['reviewed'] ? ' · ' . esc_html( wp_date( get_option( 'date_format' ), (int) strtotime( $journal_post['reviewed'] ) ) ) : ''; ?></p>
 						<p class="oml-journal-caption"><?php echo esc_html( $journal_post['caption'] ); ?></p>
+						<?php
+						if ( isset( $journal_post['score_max'] ) ) {
+							ohmylms_get_template(
+								'student-hub/journal-rubric.php',
+								array(
+									'journal_rubric' => $journal_post['rubric'],
+									'journal_score'  => $journal_post,
+								)
+							);
+						}
+						?>
 					</div>
 				</li>
 			<?php endforeach; ?>
