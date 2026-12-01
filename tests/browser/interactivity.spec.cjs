@@ -212,9 +212,18 @@ test.describe('touch dragging', () => {
     expect(before.length).toBeGreaterThan(1);
     const grip = await centre(rows.first().locator('.option-drag-icon'));
     const last = await centre(rows.last());
+    // Kept in the failure message: what the browser actually did with the touch.
+    await page.evaluate(() => {
+      window.__events = [];
+      for (const type of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'touchstart', 'touchmove', 'touchend', 'dragstart', 'dragover', 'drop', 'dragend']) {
+        document.addEventListener(type, event => window.__events.push(`${type}${event.isTrusted ? '' : '*'}@${event.target.tagName}.${String(event.target.className?.baseVal ?? event.target.className).slice(0, 24)}${event.defaultPrevented ? '!' : ''}`), true);
+      }
+    });
     await touchDrag(page, grip, { x: last.x, y: last.box.y + last.box.height * 0.8 });
     const after = await page.locator('.quiz-reorder-options input[type=hidden]').evaluateAll(list => list.map(input => input.value));
-    expect(after).toEqual([...before.slice(1), before[0]]);
+    const seen = await page.evaluate(() => window.__events.filter((value, index, all) => value !== all[index - 1]).join(' '));
+    const where = await page.evaluate(() => { const g = document.querySelector('.option-drag-icon'); const r = g.getBoundingClientRect(); const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return `grip ${Math.round(r.x)},${Math.round(r.y)} ${Math.round(r.width)}x${Math.round(r.height)} display=${getComputedStyle(g).display} touchAction=${getComputedStyle(g).touchAction} hit=${hit?.tagName}.${hit?.className?.baseVal ?? hit?.className} scrolled=${window.scrollY} drag=${document.querySelector('.quiz-reorder-options').getAttribute('data-oml-drag')}`; });
+    expect(after, `events: ${seen} | ${where} | UA ${await page.evaluate(() => navigator.userAgent)}`).toEqual([...before.slice(1), before[0]]);
     // The drag left nothing behind.
     await expect(page.locator('.oml-drag-ghost')).toHaveCount(0);
     await expect(page.locator('.oml-dragging')).toHaveCount(0);
