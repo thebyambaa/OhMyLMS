@@ -1,0 +1,31 @@
+.oml-instruction,
+.ohmylms-instruction {
+	margin: 0 0 1em;
+}
+
+.oml-instruction-title,
+.ohmylms-instruction-title {
+	margin: 0 0 0.4em;
+	font-weight: 600;
+}
+
+.oml-instruction audio,
+.oml-instruction video,
+.ohmylms-instruction audio,
+.ohmylms-instruction video {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	border-radius: 8px;
+}
+
+.oml-instruction-transcript,
+.ohmylms-instruction-transcript {
+	margin-top: 0.5em;
+	font-size: 0.9em;
+}
+
+.oml-instruction-transcript-title,
+.ohmylms-instruction-transcript > summary {
+	cursor: pointer;
+}
