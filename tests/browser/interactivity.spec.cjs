@@ -196,6 +196,8 @@ test.describe('touch dragging', () => {
   // the matching lines (without them the overlay sits in the page flow and grows by itself).
   const quizStyles = fs.readFileSync(path.join(__dirname, '../../assets/css/quiz-player-templates.css'), 'utf8');
   const open = async (page, url) => { await page.goto(url); await page.addStyleTag({ content: quizStyles }); };
+  // The quiz module attaches finger dragging after it loads; a real touch comes later, a test must wait for it.
+  const ready = (page, selector) => expect(page.locator(selector).first()).toHaveAttribute('data-oml-drag', /oml-drag-/);
   const centre = async locator => {
     const box = await locator.boundingBox();
     return { x: box.x + box.width / 2, y: box.y + box.height / 2, box };
@@ -204,6 +206,7 @@ test.describe('touch dragging', () => {
   test('a finger on the grip drags a reorder row past the others', async ({ page }) => {
     const errors = []; page.on('pageerror', error => errors.push(error.message));
     await open(page, '/fixture?types=reorder');
+    await ready(page, '.quiz-reorder-options');
     const rows = page.locator('.quiz-reorder-options .reorder-option');
     const before = await page.locator('.quiz-reorder-options input[type=hidden]').evaluateAll(list => list.map(input => input.value));
     expect(before.length).toBeGreaterThan(1);
@@ -220,6 +223,7 @@ test.describe('touch dragging', () => {
 
   test('a finger anywhere else on a row still scrolls the page and moves nothing', async ({ page }) => {
     await open(page, '/fixture?types=reorder');
+    await ready(page, '.quiz-reorder-options');
     await page.evaluate(() => document.body.append(Object.assign(document.createElement('div'), { style: 'height:3000px' })));
     const before = await page.locator('.quiz-reorder-options input[type=hidden]').evaluateAll(list => list.map(input => input.value));
     const label = await centre(page.locator('.quiz-reorder-options .reorder-option .option-label').first());
@@ -232,6 +236,7 @@ test.describe('touch dragging', () => {
   test('a finger drags a matching term onto its box', async ({ page }) => {
     const errors = []; page.on('pageerror', error => errors.push(error.message));
     await open(page, '/fixture?types=matching');
+    await ready(page, '.quiz-matching-options');
     const matching = page.locator('.quiz-matching-options').first();
     const option = matching.locator('.matching-option').first();
     const id = await option.getAttribute('data-option-id');
