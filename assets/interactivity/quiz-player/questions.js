@@ -13,6 +13,7 @@ import {
 import { createQuestionControls } from './questionControls.js';
 import { gridRowsAnswered } from './gridAnswers.js';
 import { attachMatchingLines } from './matchingLines.js';
+import { bridgeTouchDrag } from '../pointer-drag.mjs';
 /**
  * Controls by action name; each receives the DOM event of its name (drag events, keydown, click).
  *
@@ -55,6 +56,36 @@ store( 'ohmylms/questions', {
 		] )
 	),
 } );
+
+/** @type {WeakSet<Element>} */
+const touchBridged = new WeakSet();
+/**
+ * Let a finger drag the pieces of a reorder or matching question. The browser's own drag events are
+ * what the question already handles, so the handlers below do the rest.
+ *
+ * @param {HTMLElement} root `.quiz-reorder-options` or `.quiz-matching-options`.
+ * @return {() => void} Stops the touch drag.
+ */
+function attachTouchDrag( root ) {
+	if ( touchBridged.has( root ) ) {
+		return () => {};
+	}
+	touchBridged.add( root );
+	return bridgeTouchDrag(
+		root,
+		root.classList.contains( 'quiz-matching-options' )
+			? {
+					itemSelector: '.matching-option',
+					targetSelector: '.option-drop-box',
+				}
+			: {
+					itemSelector: '.reorder-option',
+					// The grip, so a finger anywhere else on a row still scrolls the page.
+					handleSelector: '.option-drag-icon',
+					targetSelector: '.reorder-option, .quiz-reorder-options',
+				}
+	);
+}
 
 /**
  * Fetched HTML is inside data-wp-ignore; initialize only this isolated renderer region.
@@ -107,21 +138,29 @@ function mountDynamic( container ) {
 	const detachLines = root.classList.contains( 'quiz-matching-options' )
 		? attachMatchingLines( root )
 		: () => {};
+	const detachTouch = attachTouchDrag( root );
 	return () => {
 		detachLines();
+		detachTouch();
 		registered.forEach( ( [ event, listener ] ) =>
 			root.removeEventListener( event, listener )
 		);
 	};
 }
-const attachStaticMatching = () =>
+const attachStatic = () => {
 	/** @type {HTMLElement[]} */ ( [
 		...document.querySelectorAll( '.quiz-matching-options' ),
 	] ).forEach( attachMatchingLines );
+	/** @type {HTMLElement[]} */ ( [
+		...document.querySelectorAll(
+			'.quiz-matching-options,.quiz-reorder-options'
+		),
+	] ).forEach( attachTouchDrag );
+};
 if ( document.readyState === 'loading' ) {
-	document.addEventListener( 'DOMContentLoaded', attachStaticMatching );
+	document.addEventListener( 'DOMContentLoaded', attachStatic );
 } else {
-	attachStaticMatching();
+	attachStatic();
 }
 registerQuestionMount( 'matching', mountDynamic );
 registerQuestionMount( 'reorder', mountDynamic );

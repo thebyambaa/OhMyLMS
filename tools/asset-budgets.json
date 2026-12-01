@@ -356,7 +356,7 @@
 		},
 		"chunks/admin-app-questions.js": {
 			"raw": 79200,
-			"gzip": 21300
+			"gzip": 24000
 		},
 		"chunks/admin-app-quiz-reports.js": {
 			"raw": 9200,

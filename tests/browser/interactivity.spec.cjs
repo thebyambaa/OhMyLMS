@@ -174,3 +174,121 @@ test('SmartScore blocks duplicate requests and presents a mastery milestone', as
   await expect(page.getByRole('button', { name: 'Keep practising' })).toBeVisible();
   expect(answers).toBe(1);
 });
+
+// Finger dragging: real touch input through the DevTools protocol, which the browser turns into touch pointer events.
+test.describe('touch dragging', () => {
+  test.use({ hasTouch: true, viewport: { width: 420, height: 800 } });
+
+  async function touchDrag(page, from, to, steps = 10) {
+    const cdp = await page.context().newCDPSession(page);
+    const at = (x, y) => [{ x: Math.round(x), y: Math.round(y), id: 1 }];
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: at(from.x, from.y) });
+    for (let step = 1; step <= steps; step++) {
+      const x = from.x + ((to.x - from.x) * step) / steps;
+      const y = from.y + ((to.y - from.y) * step) / steps;
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: at(x, y) });
+      await page.waitForTimeout(20);
+    }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await page.waitForTimeout(60);
+  }
+  // The fixture loads only the Interactivity stylesheet; the pages load the quiz player styles too, which position
+  // the matching lines (without them the overlay sits in the page flow and grows by itself).
+  const quizStyles = fs.readFileSync(path.join(__dirname, '../../assets/css/quiz-player-templates.css'), 'utf8');
+  const open = async (page, url) => { await page.goto(url); await page.addStyleTag({ content: quizStyles }); };
+  const centre = async locator => {
+    const box = await locator.boundingBox();
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2, box };
+  };
+
+  test('a finger on the grip drags a reorder row past the others', async ({ page }) => {
+    const errors = []; page.on('pageerror', error => errors.push(error.message));
+    await open(page, '/fixture?types=reorder');
+    const rows = page.locator('.quiz-reorder-options .reorder-option');
+    const before = await page.locator('.quiz-reorder-options input[type=hidden]').evaluateAll(list => list.map(input => input.value));
+    expect(before.length).toBeGreaterThan(1);
+    const grip = await centre(rows.first().locator('.option-drag-icon'));
+    const last = await centre(rows.last());
+    await touchDrag(page, grip, { x: last.x, y: last.box.y + last.box.height * 0.8 });
+    const after = await page.locator('.quiz-reorder-options input[type=hidden]').evaluateAll(list => list.map(input => input.value));
+    expect(after).toEqual([...before.slice(1), before[0]]);
+    // The drag left nothing behind.
+    await expect(page.locator('.oml-drag-ghost')).toHaveCount(0);
+    await expect(page.locator('.oml-dragging')).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+
+  test('a finger anywhere else on a row still scrolls the page and moves nothing', async ({ page }) => {
+    await open(page, '/fixture?types=reorder');
+    await page.evaluate(() => document.body.append(Object.assign(document.createElement('div'), { style: 'height:3000px' })));
+    const before = await page.locator('.quiz-reorder-options input[type=hidden]').evaluateAll(list => list.map(input => input.value));
+    const label = await centre(page.locator('.quiz-reorder-options .reorder-option .option-label').first());
+    await touchDrag(page, { x: label.x, y: Math.min(label.y + 300, 780) }, { x: label.x, y: 40 });
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(50);
+    const after = await page.locator('.quiz-reorder-options input[type=hidden]').evaluateAll(list => list.map(input => input.value));
+    expect(after).toEqual(before);
+  });
+
+  test('a finger drags a matching term onto its box', async ({ page }) => {
+    const errors = []; page.on('pageerror', error => errors.push(error.message));
+    await open(page, '/fixture?types=matching');
+    const matching = page.locator('.quiz-matching-options').first();
+    const option = matching.locator('.matching-option').first();
+    const id = await option.getAttribute('data-option-id');
+    const box = matching.locator('.option-drop-box').first();
+    await touchDrag(page, await centre(option), await centre(box));
+    await expect(matching.locator('.matching-answer-input').first()).toHaveValue(id);
+    await expect(box.locator('.dropped')).toHaveCount(1);
+    expect(errors).toEqual([]);
+  });
+
+  test('a finger sorts pictures into picture groups, and the choices keep their names', async ({ page }) => {
+    const errors = []; page.on('pageerror', error => errors.push(error.message));
+    await open(page, '/fixture?types=reorder');
+    const shape = name => `/wp-content/plugins/ohmylms/assets/shapes/${name}.svg`;
+    // The markup templates/single-lesson/quiz-loop/categorize.php prints: a picture item, a typed item,
+    // a picture-only group and a labelled group, each with a menu that works without JavaScript.
+    await page.evaluate(({ star, circle, heart }) => {
+      const select = (key, options) => `<select class="ohmylms-cat-select" data-answer-key="${key}" data-question-id="1" name="a[${key}]"><option value="">Choose a group…</option>${options}</select>`;
+      const options = '<option value="b1">Blue circle</option><option value="b2">Animals</option>';
+      document.body.insertAdjacentHTML('beforeend', `
+        <div class="ohmylms-interactive ohmylms-categorize" id="cat" data-ohmylms-interactive="categorize">
+          <ul class="ohmylms-cat-items">
+            <li class="ohmylms-cat-item" data-item="i1"><img src="${star}" alt=""><label><span class="ohmylms-cat-label">Blue star</span>${select('i1', options)}</label></li>
+            <li class="ohmylms-cat-item" data-item="i2"><label><span class="ohmylms-cat-label">Cat</span>${select('i2', options)}</label></li>
+          </ul>
+          <script type="application/json" class="ohmylms-cat-buckets">${JSON.stringify([{ id: 'b1', label: '', image_url: circle, alt: 'Blue circle' }, { id: 'b2', label: 'Animals', image_url: heart, alt: '' }])}</script>
+        </div>`);
+    }, { star: shape('star-blue'), circle: shape('circle-blue'), heart: shape('heart-red') });
+    await page.addScriptTag({ url: '/wp-content/plugins/ohmylms/assets/js/interactive-controls.js' });
+    const root = page.locator('#cat');
+    // The touch module loads on demand; its bridge marks the root when it is ready.
+    await expect(root).toHaveAttribute('data-oml-drag', /oml-drag-/);
+    // A group that is only a picture is named by its description; a picture item by its words.
+    await expect(root.locator('.ohmylms-cat-bucket').first()).toHaveAttribute('aria-label', 'Blue circle');
+    await expect(root.locator('.ohmylms-cat-bucket').first().locator('img')).toHaveCount(1);
+    await expect(root.locator('.ohmylms-cat-bank .ohmylms-tile').first()).toContainText('Blue star');
+    // Put the question at the top of the screen so every piece and group is under a finger.
+    await root.evaluate(element => element.scrollIntoView({ block: 'start' }));
+    const star = root.locator('.ohmylms-cat-bank .ohmylms-tile', { hasText: 'Blue star' });
+    const cat = root.locator('.ohmylms-cat-bank .ohmylms-tile', { hasText: 'Cat' });
+    await touchDrag(page, await centre(star), await centre(root.locator('.ohmylms-cat-bucket').first()));
+    await expect(root.locator('select[data-answer-key="i1"]')).toHaveValue('b1');
+    await root.evaluate(element => element.scrollIntoView({ block: 'start' }));
+    await touchDrag(page, await centre(cat), await centre(root.locator('.ohmylms-cat-bucket').nth(1)));
+    await expect(root.locator('select[data-answer-key="i2"]')).toHaveValue('b2');
+    // The same pieces can be tapped into place, so a finger and a tap agree.
+    await root.locator('.ohmylms-cat-bank .ohmylms-tile').first().tap();
+    expect(errors).toEqual([]);
+  });
+
+  test('a tap still places a matching term as before', async ({ page }) => {
+    await open(page, '/fixture?types=matching');
+    const matching = page.locator('.quiz-matching-options').first();
+    const option = matching.locator('.matching-option').first();
+    const id = await option.getAttribute('data-option-id');
+    await option.tap();
+    await matching.locator('.option-drop-box').first().tap();
+    await expect(matching.locator('.matching-answer-input').first()).toHaveValue(id);
+  });
+});
