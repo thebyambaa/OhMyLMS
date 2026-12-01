@@ -266,10 +266,11 @@ final class Service {
 	/**
 	 * Approve or send back a submitted post.
 	 *
-	 * @param int    $id      Post ID.
-	 * @param string $action  approve or send_back.
-	 * @param string $comment Required plain-text comment when sending back.
-	 * @param mixed  $scores  Points by criterion ID; required to approve a post that has a rubric.
+	 * @param int    $id          Post ID.
+	 * @param string $action      approve or send_back.
+	 * @param string $comment     Plain-text comment; sending back needs this or a voice note.
+	 * @param mixed  $scores      Points by criterion ID; required to approve a post that has a rubric.
+	 * @param int    $feedback_id Asset ID of the teacher's uploaded voice note, or 0 for none.
 	 * @return array Presented post.
 	 */
 	public static function review( $id, $action, $comment = '', $scores = null, $feedback_id = 0 ) {
