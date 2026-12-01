@@ -17,6 +17,9 @@ require $journal_site . '/wp-load.php';
 use OhMyLMS\Downloads\PrivateFiles;
 use OhMyLMS\Journal\Access;
 use OhMyLMS\Journal\Media;
+use OhMyLMS\Journal\Notices;
+use OhMyLMS\Journal\Privacy;
+use OhMyLMS\Journal\Responses;
 use OhMyLMS\Journal\Schema;
 use OhMyLMS\Journal\Service;
 use OhMyLMS\Journal\Store;
@@ -283,6 +286,122 @@ try {
 			journal_check( Service::viewable( $asset )['mime'] === 'image/png', 'A linked parent could not open approved work.' );
 			wp_set_current_user( 0 );
 			journal_check( 403 === journal_refused( static fn() => Service::viewable( $asset ) ), 'A signed-out visitor opened a file.' );
+
+			// Family reactions and comments: approved work only, for linked family; comments wait for the teacher.
+			global $wpdb;
+			$post_id = (int) $drawing['id'];
+			wp_set_current_user( $guardian );
+			$summary = Responses::react( $post_id, 'heart' );
+			journal_check( 1 === $summary['counts']['heart'] && 'heart' === $summary['mine'], 'A family reaction was not counted.' );
+			$summary = Responses::react( $post_id, 'star' );
+			journal_check( 0 === $summary['counts']['heart'] && 1 === $summary['counts']['star'], 'Changing a reaction kept the old one.' );
+			journal_check( 400 === journal_refused( static fn() => Responses::react( $post_id, 'angry' ) ), 'An unknown reaction was accepted.' );
+			wp_set_current_user( $stranger );
+			journal_check( 403 === journal_refused( static fn() => Responses::react( $post_id, 'heart' ) ), 'An unlinked parent reacted.' );
+			journal_check( 403 === journal_refused( static fn() => Responses::comment( $post_id, 'Lovely' ) ), 'An unlinked parent commented.' );
+			wp_set_current_user( $learner );
+			journal_check( 403 === journal_refused( static fn() => Responses::react( $post_id, 'heart' ) ), 'The learner reacted to their own work.' );
+			wp_set_current_user( $guardian );
+			$posted = Responses::comment( $post_id, "  Well done <b>you</b>!\n" );
+			journal_check( 'pending' === $posted['status'] && 'Well done you!' === $posted['text'] && $posted['mine'], 'The family comment was not held for the teacher.' );
+			journal_check( 429 === journal_refused( static fn() => Responses::comment( $post_id, 'Again' ) ), 'The comment pace limit did not apply.' );
+			delete_transient( 'ohmylms_journal_comment_' . $guardian );
+			journal_check( 400 === journal_refused( static fn() => Responses::comment( $post_id, str_repeat( 'a', 501 ) ) ) && 400 === journal_refused( static fn() => Responses::comment( $post_id, '   ' ) ), 'An empty or long comment was accepted.' );
+			$own = array_column( Service::feed( $learner, $school ), null, 'id' )[ $post_id ];
+			journal_check( 1 === count( $own['comments'] ) && 'pending' === $own['comments'][0]['status'], 'The author could not see their waiting comment.' );
+			wp_set_current_user( $learner );
+			$mine = array_column( Service::mine(), null, 'id' )[ $post_id ];
+			journal_check( array() === $mine['comments'] && 1 === $mine['reactions']['counts']['star'], 'The learner saw a comment before the teacher approved it.' );
+			wp_set_current_user( $stranger );
+			journal_check( array() === Service::feed( $learner, $school ), 'An unlinked parent saw the feed with comments.' );
+			wp_set_current_user( $other );
+			journal_check( 403 === journal_refused( static fn() => Responses::moderate( (int) $posted['id'], 'approve' ) ), 'A teacher outside the class moderated a comment.' );
+			journal_check( array() === Responses::pending()['comments'], 'A teacher outside the class saw the pending comment.' );
+			wp_set_current_user( $guardian );
+			journal_check( 403 === journal_refused( static fn() => Responses::moderate( (int) $posted['id'], 'approve' ) ), 'A parent approved their own comment.' );
+			wp_set_current_user( $teacher );
+			$waiting = Responses::pending();
+			journal_check( 1 === $waiting['waiting'] && (int) $posted['id'] === $waiting['comments'][0]['id'], 'The teacher queue missed the comment.' );
+			journal_check( 400 === journal_refused( static fn() => Responses::moderate( (int) $posted['id'], 'burn' ) ), 'An unknown moderation action was accepted.' );
+			journal_check( 'approved' === Responses::moderate( (int) $posted['id'], 'approve' )['status'], 'The teacher could not approve a comment.' );
+			journal_check( 409 === journal_refused( static fn() => Responses::moderate( (int) $posted['id'], 'approve' ) ), 'A comment was approved twice.' );
+			wp_set_current_user( $learner );
+			$mine = array_column( Service::mine(), null, 'id' )[ $post_id ];
+			journal_check( 1 === count( $mine['comments'] ) && 'Well done you!' === $mine['comments'][0]['text'], 'The learner could not see the approved comment.' );
+			// The pages show what each person may do: family react and comment, the child only reads approved comments.
+			$render = static function ( $role ) use ( $post_id, $learner, $school ) {
+				$view = 'family' === $role ? Service::feed( $learner, $school ) : Service::mine();
+				$post = array_column( $view, null, 'id' )[ $post_id ];
+				ob_start();
+				ohmylms_get_template( 'student-hub/journal-responses.php', array( 'journal_post' => $post, 'journal_role' => $role ) );
+				return (string) ob_get_clean();
+			};
+			wp_set_current_user( $guardian );
+			$family_html = $render( 'family' );
+			journal_check( false !== strpos( $family_html, 'data-journal-comment-form' ) && false !== strpos( $family_html, 'data-journal-reactions' ) && false !== strpos( $family_html, 'Well done you!' ), 'The family page lacks the reaction buttons, comment form or comment.' );
+			journal_check( false === strpos( $family_html, '<script' ) && false !== strpos( $family_html, 'ohmylms_journal_respond' ), 'The family forms are unsafe or missing their handler.' );
+			wp_set_current_user( $learner );
+			$learner_html = $render( 'learner' );
+			journal_check( false !== strpos( $learner_html, 'Well done you!' ) && false === strpos( $learner_html, 'data-journal-comment-form' ) && false === strpos( $learner_html, 'ohmylms_journal_respond' ), 'The learner page shows controls or lacks the approved comment.' );
+			wp_set_current_user( $peer );
+			journal_check( array() === Service::feed( $learner, $school ), 'Another child saw the family feed.' );
+
+			// A voice comment: its private file follows the same rules; approved, the child and family may play it.
+			$key = wp_generate_uuid4() . '.webm';
+			file_put_contents( $dir . $key, "\x1A\x45\xDF\xA3" . str_repeat( "\0", 32 ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Test file in private storage.
+			$GLOBALS['journal_files'][] = $dir . $key;
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Fixture row inside the rolled-back transaction.
+			$wpdb->insert( Schema::table( 'comments' ), array( 'post_id' => $post_id, 'author_id' => $guardian, 'kind' => 'voice', 'file_key' => $key, 'mime' => 'audio/webm', 'bytes' => 36, 'status' => 'pending', 'created_at' => $now ) );
+			$voice = (int) $wpdb->insert_id;
+			wp_set_current_user( $guardian );
+			journal_check( 'audio/webm' === Responses::viewable( $voice )['mime'], 'The author could not play their voice comment.' );
+			wp_set_current_user( $learner );
+			journal_check( 403 === journal_refused( static fn() => Responses::viewable( $voice ) ), 'The learner played a voice comment before approval.' );
+			wp_set_current_user( $teacher );
+			journal_check( $dir . $key === Responses::viewable( $voice )['path'], 'The teacher could not play a pending voice comment.' );
+			Responses::moderate( $voice, 'approve' );
+			wp_set_current_user( $learner );
+			journal_check( 'audio/webm' === Responses::viewable( $voice )['mime'], 'The learner could not play an approved voice comment.' );
+			wp_set_current_user( $stranger );
+			journal_check( 403 === journal_refused( static fn() => Responses::viewable( $voice ) ), 'An unlinked parent played a voice comment.' );
+			wp_set_current_user( 0 );
+			journal_check( 403 === journal_refused( static fn() => Responses::viewable( $voice ) ), 'A signed-out visitor played a voice comment.' );
+			wp_set_current_user( $teacher );
+			journal_check( 'hidden' === Responses::moderate( $voice, 'hide' )['status'], 'The teacher could not hide a comment.' );
+			wp_set_current_user( $learner );
+			journal_check( 1 === count( array_column( Service::mine(), null, 'id' )[ $post_id ]['comments'] ), 'A hidden comment still showed to the child.' );
+			wp_set_current_user( $guardian );
+			foreach ( array( 'teacher' => $teacher, 'guardian' => $guardian, 'stranger' => $stranger ) as $who => $who_id ) {
+				wp_update_user( array( 'ID' => $who_id, 'user_email' => 'journal-' . $who . '-' . $who_id . '@example.test' ) );
+			}
+			// Notices: the class's teacher hears of a waiting comment, the author hears it was approved.
+			$mails = array();
+			add_filter(
+				'pre_wp_mail',
+				static function ( $short, $atts ) use ( &$mails ) {
+					$mails[] = (array) $atts['to'];
+					return true;
+				},
+				10,
+				2
+			);
+			Notices::submitted( $voice, $post_id );
+			journal_check( 1 === count( $mails ) && in_array( get_userdata( $teacher )->user_email, $mails[0], true ), 'The teacher was not told about the waiting comment.' );
+			Notices::approved( $voice, $post_id );
+			journal_check( 2 === count( $mails ) && in_array( get_userdata( $guardian )->user_email, $mails[1], true ), 'The author was not told their comment was approved.' );
+			remove_all_filters( 'pre_wp_mail' );
+
+			// Privacy: a person's comments and reactions export, and erase with their account.
+			$exported = Privacy::export( get_userdata( $guardian )->user_email );
+			$groups   = array_unique( array_column( $exported['data'], 'group_id' ) );
+			journal_check( in_array( 'ohmylms-journal-comments', $groups, true ) && in_array( 'ohmylms-journal-reactions', $groups, true ), 'The privacy export missed comments or reactions.' );
+			journal_check( array() === Privacy::export( get_userdata( $stranger )->user_email )['data'], 'The privacy export leaked another person.' );
+
+			journal_check( 'comment' === $wpdb->get_var( $wpdb->prepare( "SELECT action FROM %i WHERE post_id=%d AND action='comment' LIMIT 1", Schema::table( 'events' ), $post_id ) ), 'The comment was not recorded in the audit trail.' );
+			journal_check( array( 'deleted' => true ) === Responses::remove( (int) $posted['id'] ) && null === Responses::comment_row( (int) $posted['id'] ), 'The author could not delete their comment.' );
+			Responses::erase_user( $guardian );
+			journal_check( null === Responses::comment_row( $voice ) && ! is_file( $dir . $key ) && 0 === (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE user_id=%d', Schema::table( 'reactions' ), $guardian ) ), 'Erasing a user kept their comments, files or reactions.' );
+			wp_set_current_user( 0 );
 
 			// Phase 2: teacher prompts with Student Choice, and posts that combine several pieces.
 			$private = static function ( $kind, $mime, $bytes ) use ( $dir, $learner ) {
@@ -571,7 +690,7 @@ try {
 
 			// The REST routes are registered with their checks.
 			$routes = rest_get_server()->get_routes();
-			foreach ( array( '/ohmylms/v1/journal/posts', '/ohmylms/v1/journal/review', '/ohmylms/v1/journal/feed', '/ohmylms/v1/journal/media', '/ohmylms/v1/journal/media/(?P<id>\d+)', '/ohmylms/v1/journal/prompts', '/ohmylms/v1/journal/prompts/manage', '/ohmylms/v1/journal/prompts/(?P<id>\d+)' ) as $route ) {
+			foreach ( array( '/ohmylms/v1/journal/posts', '/ohmylms/v1/journal/review', '/ohmylms/v1/journal/feed', '/ohmylms/v1/journal/media', '/ohmylms/v1/journal/media/(?P<id>\d+)', '/ohmylms/v1/journal/prompts', '/ohmylms/v1/journal/prompts/manage', '/ohmylms/v1/journal/prompts/(?P<id>\d+)', '/ohmylms/v1/journal/posts/(?P<id>\d+)/reaction', '/ohmylms/v1/journal/posts/(?P<id>\d+)/comments', '/ohmylms/v1/journal/comments/pending', '/ohmylms/v1/journal/comments/(?P<id>\d+)/approve', '/ohmylms/v1/journal/comments/(?P<id>\d+)/hide', '/ohmylms/v1/journal/comments/(?P<id>\d+)', '/ohmylms/v1/journal/comments/(?P<id>\d+)/media' ) as $route ) {
 				journal_check( isset( $routes[ $route ] ), 'Missing route ' . $route );
 			}
 			wp_set_current_user( 0 );

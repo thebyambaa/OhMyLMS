@@ -734,6 +734,9 @@ final class Hub {
 		if ( 'journal' === ( $state['section'] ?? '' ) && empty( $state['studio_mode'] ) && empty( $state['teacher_mode'] ) && empty( $state['parent_mode'] ) && empty( $state['school_mode'] ) ) {
 			\OhMyLMS\Journal\Assets::learner();
 		}
+		if ( ! empty( $state['parent_mode'] ) ) {
+			\OhMyLMS\Journal\Assets::family();
+		}
 		if ( 'classes' === get_query_var( 'hub_section' ) ) {
 			\OhMyLMS\Schools\Views::assets();
 			wp_enqueue_style( 'ohmylms-schools' );

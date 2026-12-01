@@ -16,6 +16,7 @@ import { CriterionScores } from '../features/quizzes/CriterionScores';
 import { formatMarks, rubricMarks } from '../features/quizzes/marks';
 import type { RubricCriterion, RubricScores } from '../features/quizzes/types';
 import { coreApi } from './api';
+import { FamilyComments } from './family-comments';
 import { kindsText } from './journal-kinds';
 import './review-queue.css';
 
@@ -605,6 +606,7 @@ export function ReviewQueue() {
 					) ) }
 				</ol>
 			) }
+			<FamilyComments />
 			<Suspense fallback={ null }>
 				<JournalPrompts />
 			</Suspense>

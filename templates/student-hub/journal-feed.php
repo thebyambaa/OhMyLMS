@@ -8,6 +8,7 @@
  * @package OhMyLMS
  */
 
+use OhMyLMS\Journal\Actions as JournalActions;
 use OhMyLMS\Journal\Schema as JournalSchema;
 use OhMyLMS\Journal\Service as Journal;
 
@@ -16,11 +17,15 @@ defined( 'ABSPATH' ) || exit;
 if ( ! JournalSchema::enabled() ) {
 	return;
 }
-$journal_feed = Journal::feed( (int) ( $journal_child ?? 0 ), (int) ( $journal_school ?? 0 ) );
+$journal_feed  = Journal::feed( (int) ( $journal_child ?? 0 ), (int) ( $journal_school ?? 0 ) );
+$journal_flash = JournalActions::flash();
 ?>
 <section class="oml-hub-card oml-hub-settings-card oml-hub-class-panel oml-journal-feed" aria-labelledby="oml-journal-feed-title">
 	<h2 id="oml-journal-feed-title"><?php esc_html_e( 'Journal', 'ohmylms' ); ?></h2>
 	<p class="oml-hub-family-meta"><?php esc_html_e( 'Work your child made, shown after their teacher approved it.', 'ohmylms' ); ?></p>
+	<?php if ( $journal_flash ) : ?>
+		<p class="oml-journal-flash" role="status"><?php echo esc_html( $journal_flash['error'] ?? $journal_flash['message'] ?? '' ); ?></p>
+	<?php endif; ?>
 	<?php if ( ! $journal_feed ) : ?>
 		<div class="oml-hub-empty"><p><?php esc_html_e( 'No approved journal work yet.', 'ohmylms' ); ?></p></div>
 	<?php else : ?>
@@ -41,6 +46,15 @@ $journal_feed = Journal::feed( (int) ( $journal_child ?? 0 ), (int) ( $journal_s
 								)
 							);
 						}
+						?>
+						<?php
+						ohmylms_get_template(
+							'student-hub/journal-responses.php',
+							array(
+								'journal_post' => $journal_post,
+								'journal_role' => 'family',
+							)
+						);
 						?>
 					</div>
 				</li>

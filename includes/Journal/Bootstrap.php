@@ -19,5 +19,8 @@ final class Bootstrap {
 		}
 		add_action( 'init', array( Schema::class, 'install' ), 7 );
 		Retention::init();
+		Actions::init();
+		Notices::init();
+		Privacy::init();
 	}
 }

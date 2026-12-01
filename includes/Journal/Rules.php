@@ -38,6 +38,26 @@ final class Rules {
 		'send_back' => 'sent_back',
 	);
 
+	/** Reactions a family member can leave on approved work. */
+	const REACTIONS = array( 'heart', 'star', 'clap' );
+
+	/** Family comment states: held for the teacher, shown, or taken down. */
+	const COMMENT_STATUSES = array( 'pending', 'approved', 'hidden' );
+
+	/** Status each moderation action may start from. */
+	const COMMENT_FROM = array(
+		'approve' => array( 'pending', 'hidden' ),
+		'hide'    => array( 'pending', 'approved' ),
+	);
+
+	/** Status each moderation action leaves. */
+	const COMMENT_TO = array(
+		'approve' => 'approved',
+		'hide'    => 'hidden',
+	);
+
+	const FAMILY_COMMENT_MAX = 500;
+
 	const CAPTION_MAX = 500;
 	const COMMENT_MAX = 1000;
 	const NOTE_MAX    = 5000;
@@ -74,6 +94,39 @@ final class Rules {
 	 */
 	public static function next( $status, $action ) {
 		return self::TO[ $action ] ?? $status;
+	}
+
+	/**
+	 * A reaction kind as stored, or '' when it is not one of the allowed kinds.
+	 *
+	 * @param mixed $value Raw value.
+	 * @return string
+	 */
+	public static function reaction( $value ) {
+		return is_string( $value ) && in_array( $value, self::REACTIONS, true ) ? $value : '';
+	}
+
+	/**
+	 * Whether a moderation action may be applied to a comment in a status.
+	 *
+	 * @param string $status Current comment status.
+	 * @param string $action approve or hide.
+	 * @return bool
+	 */
+	public static function comment_allows( $status, $action ) {
+		return isset( self::COMMENT_FROM[ $action ] ) && in_array( $status, self::COMMENT_FROM[ $action ], true );
+	}
+
+	/**
+	 * A family comment as stored: trimmed plain text with line breaks kept, or '' when empty or too long.
+	 *
+	 * @param mixed $value Raw text, already stripped of tags.
+	 * @return string
+	 */
+	public static function family_comment( $value ) {
+		$value = is_string( $value ) ? str_replace( array( "\r\n", "\r" ), "\n", $value ) : '';
+		$value = trim( (string) preg_replace( '/[ \t]+/u', ' ', $value ) );
+		return '' !== $value && self::length( $value ) <= self::FAMILY_COMMENT_MAX ? $value : '';
 	}
 
 	/**

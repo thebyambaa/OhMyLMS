@@ -17,13 +17,13 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Schema {
 
-	const VERSION = '4';
+	const VERSION = '5';
 	const OPTION  = 'ohmylms_journal_schema';
 
 	/**
 	 * Prefixed table name.
 	 *
-	 * @param string $name Table key: posts, assets, prompts or events.
+	 * @param string $name Table key: posts, assets, prompts, events, reactions or comments.
 	 * @return string
 	 */
 	public static function table( $name ) {
@@ -52,6 +52,8 @@ final class Schema {
 			'assets'  => "post_id bigint unsigned NOT NULL DEFAULT 0, owner_id bigint unsigned NOT NULL, kind varchar(20) NOT NULL, file_key varchar(64) NOT NULL DEFAULT '', mime varchar(100) NOT NULL DEFAULT '', bytes bigint unsigned NOT NULL DEFAULT 0, duration int unsigned NOT NULL DEFAULT 0, draw_json longtext NULL, body text NULL, alt_text varchar(300) NOT NULL DEFAULT '', position smallint unsigned NOT NULL DEFAULT 0, prompt_id bigint unsigned NOT NULL DEFAULT 0, created_at datetime NOT NULL, KEY post (post_id,position), KEY owner (owner_id,post_id)",
 			'prompts' => "class_id bigint unsigned NOT NULL, school_id bigint unsigned NOT NULL DEFAULT 0, author_id bigint unsigned NOT NULL, title varchar(190) NOT NULL, instructions text NULL, kinds varchar(100) NOT NULL DEFAULT '', status varchar(20) NOT NULL DEFAULT 'active', created_at datetime NOT NULL, updated_at datetime NOT NULL, rubric longtext NULL, instruction_kind varchar(10) NOT NULL DEFAULT '', instruction_asset_id bigint unsigned NOT NULL DEFAULT 0, instruction_captions_id bigint unsigned NOT NULL DEFAULT 0, instruction_transcript text NULL, KEY class_status (class_id,status)",
 			'events'  => 'post_id bigint unsigned NOT NULL, actor_id bigint unsigned NOT NULL, action varchar(30) NOT NULL, note text NULL, created_at datetime NOT NULL, KEY post_time (post_id,created_at)',
+			'reactions' => 'post_id bigint unsigned NOT NULL, user_id bigint unsigned NOT NULL, kind varchar(20) NOT NULL, created_at datetime NOT NULL, UNIQUE KEY post_user (post_id,user_id)',
+			'comments'  => "post_id bigint unsigned NOT NULL, author_id bigint unsigned NOT NULL, kind varchar(10) NOT NULL DEFAULT 'text', body text NULL, file_key varchar(64) NOT NULL DEFAULT '', mime varchar(100) NOT NULL DEFAULT '', bytes bigint unsigned NOT NULL DEFAULT 0, status varchar(20) NOT NULL DEFAULT 'pending', reviewed_by bigint unsigned NOT NULL DEFAULT 0, reviewed_at datetime NULL, created_at datetime NOT NULL, KEY post_status (post_id,status,created_at), KEY status_time (status,created_at), KEY author (author_id,status)",
 		);
 		foreach ( $definitions as $name => $definition ) {
 			$table   = self::table( $name );

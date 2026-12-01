@@ -234,6 +234,17 @@ $journal_widgets = array(
 									);
 									?>
 								<?php endif; ?>
+								<?php
+								if ( 'approved' === $journal_post['status'] ) {
+									ohmylms_get_template(
+										'student-hub/journal-responses.php',
+										array(
+											'journal_post' => $journal_post,
+											'journal_role' => 'learner',
+										)
+									);
+								}
+								?>
 								<?php if ( 'sent_back' === $journal_post['status'] && '' !== $journal_post['review_comment'] ) : ?>
 									<div class="oml-journal-comment">
 										<p><strong><?php esc_html_e( 'Your teacher says', 'ohmylms' ); ?></strong></p>

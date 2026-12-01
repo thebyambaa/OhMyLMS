@@ -2872,3 +2872,89 @@
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
+
+.ohmylms-student-hub .oml-journal-responses {
+	margin-block-start: 12px;
+	display: grid;
+	gap: 8px;
+}
+
+.ohmylms-student-hub .oml-journal-reactions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+}
+
+.ohmylms-student-hub .oml-journal-reaction {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35em;
+	min-height: 44px;
+	min-width: 44px;
+	padding: 0 0.75em;
+	border: 1px solid currentcolor;
+	border-radius: 999px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+.ohmylms-student-hub .oml-journal-reaction.is-on {
+	background: var(--hub-selected-bg);
+	border-width: 2px;
+	font-weight: 600;
+}
+
+.ohmylms-student-hub .oml-journal-comments {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ohmylms-student-hub .oml-journal-responses .oml-journal-comment {
+	padding: 0.5rem 0.75rem;
+	border-inline-start: 3px solid var(--hub-accent);
+	background: var(--hub-surface);
+}
+
+.ohmylms-student-hub .oml-journal-comment-author,
+.ohmylms-student-hub .oml-journal-comment-text {
+	margin: 0;
+}
+
+.ohmylms-student-hub .oml-journal-comment-state {
+	margin-inline-start: 0.5em;
+	font-size: 0.85em;
+	font-style: italic;
+}
+
+.ohmylms-student-hub .oml-journal-comment-input {
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.ohmylms-student-hub .oml-journal-comment-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.ohmylms-student-hub .oml-journal-flash {
+	padding: 0.5rem 0.75rem;
+	border-inline-start: 3px solid var(--hub-accent);
+	background: var(--hub-surface);
+}
+
+.ohmylms-student-hub .oml-journal-link {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-decoration: underline;
+	cursor: pointer;
+}

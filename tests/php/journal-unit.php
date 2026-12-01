@@ -73,4 +73,14 @@ check('Show your plant' === Rules::line("  Show\n your  plant ", Rules::TITLE_MA
 check('' === Rules::line(str_repeat('a', Rules::TITLE_MAX + 1), Rules::TITLE_MAX) && '' === Rules::line('', Rules::TITLE_MAX) && '' === Rules::line(['x'], Rules::TITLE_MAX), 'long, empty or non-text titles are refused');
 check(str_repeat('ө', Rules::TITLE_MAX) === Rules::line(str_repeat('ө', Rules::TITLE_MAX), Rules::TITLE_MAX), 'title length counts characters');
 
+
+// ---- Family reactions and comments ----
+check(['heart', 'star', 'clap'] === Rules::REACTIONS && 'heart' === Rules::reaction('heart') && '' === Rules::reaction('angry') && '' === Rules::reaction(['heart']) && '' === Rules::reaction(null), 'only heart, star and clap are reactions');
+check(Rules::comment_allows('pending', 'approve') && Rules::comment_allows('hidden', 'approve') && !Rules::comment_allows('approved', 'approve'), 'a comment can be approved once from pending or hidden');
+check(Rules::comment_allows('pending', 'hide') && Rules::comment_allows('approved', 'hide') && !Rules::comment_allows('hidden', 'hide') && !Rules::comment_allows('pending', 'burn'), 'a comment can be hidden from pending or approved only');
+check('approved' === Rules::COMMENT_TO['approve'] && 'hidden' === Rules::COMMENT_TO['hide'], 'moderation lands on the right status');
+check('Well done!' === Rules::family_comment("  Well   done!\n") && "Line one\nLine two" === Rules::family_comment("Line one\r\nLine two"), 'family comments trim and keep line breaks');
+check('' === Rules::family_comment('') && '' === Rules::family_comment(" \n ") && '' === Rules::family_comment(null) && '' === Rules::family_comment(['x']), 'empty family comments are refused');
+check(500 === Rules::length(Rules::family_comment(str_repeat('a', 500))) && '' === Rules::family_comment(str_repeat('a', 501)) && '' !== Rules::family_comment(str_repeat('ө', 500)), 'a family comment is at most 500 characters, counted as characters');
+
 echo "Journal rule checks passed: $checks\n";

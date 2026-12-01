@@ -9,6 +9,7 @@ namespace OhMyLMS\Journal\Rest;
 
 use OhMyLMS\Abstracts\RestController;
 use OhMyLMS\Journal\Media;
+use OhMyLMS\Journal\Responses;
 use OhMyLMS\Journal\Rules;
 use OhMyLMS\Journal\Schema;
 use OhMyLMS\Journal\Service;
@@ -32,6 +33,13 @@ defined( 'ABSPATH' ) || exit;
  * - GET  feed                      approved posts for a linked child (child, school)
  * - POST media                     upload a photo, audio or video (multipart: file, kind)
  * - GET  media/{id}                permission-checked playback
+ * - POST posts/{id}/reaction       a linked family member's heart, star or clap ('' clears it)
+ * - POST posts/{id}/comments       a family comment, text or a voice file; held for the teacher
+ * - GET  comments/pending          family comments waiting for the signed-in teacher
+ * - POST comments/{id}/approve     teacher shows a comment to the child
+ * - POST comments/{id}/hide        teacher takes a comment down
+ * - DELETE comments/{id}           its author or a teacher
+ * - GET  comments/{id}/media       permission-checked playback of a voice comment
  */
 class JournalController extends RestController {
 
@@ -212,6 +220,76 @@ class JournalController extends RestController {
 						'required' => true,
 					),
 				),
+			)
+		);
+		register_rest_route(
+			$this->namespace,
+			$base . '/posts/(?P<id>\d+)/reaction',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'react' ),
+				'permission_callback' => array( $this, 'signed_in' ),
+				'args'                => array(
+					'kind' => array(
+						'type'    => 'string',
+						'default' => '',
+					),
+				),
+			)
+		);
+		register_rest_route(
+			$this->namespace,
+			$base . '/posts/(?P<id>\d+)/comments',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'add_comment' ),
+				'permission_callback' => array( $this, 'signed_in' ),
+				'args'                => array(
+					'text' => array(
+						'type'    => 'string',
+						'default' => '',
+					),
+				),
+			)
+		);
+		register_rest_route(
+			$this->namespace,
+			$base . '/comments/pending',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'pending_comments' ),
+				'permission_callback' => array( $this, 'signed_in' ),
+			)
+		);
+		foreach ( array( 'approve', 'hide' ) as $action ) {
+			register_rest_route(
+				$this->namespace,
+				$base . '/comments/(?P<id>\d+)/' . $action,
+				array(
+					'methods'             => WP_REST_Server::CREATABLE,
+					'callback'            => function ( $request ) use ( $action ) {
+						return $this->moderate_comment( $request, $action );
+					},
+					'permission_callback' => array( $this, 'signed_in' ),
+				)
+			);
+		}
+		register_rest_route(
+			$this->namespace,
+			$base . '/comments/(?P<id>\d+)',
+			array(
+				'methods'             => WP_REST_Server::DELETABLE,
+				'callback'            => array( $this, 'delete_comment' ),
+				'permission_callback' => array( $this, 'signed_in' ),
+			)
+		);
+		register_rest_route(
+			$this->namespace,
+			$base . '/comments/(?P<id>\d+)/media',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'play_comment' ),
+				'permission_callback' => array( $this, 'signed_in' ),
 			)
 		);
 		register_rest_route(
@@ -636,6 +714,98 @@ class JournalController extends RestController {
 				return Service::upload_instruction( $file, $kind );
 			}
 		);
+	}
+
+	/**
+	 * Set or clear a family reaction.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function react( $request ) {
+		$id   = (int) $request['id'];
+		$kind = (string) $request->get_param( 'kind' );
+		return $this->run(
+			static function () use ( $id, $kind ) {
+				return array( 'reactions' => Responses::react( $id, $kind ) );
+			}
+		);
+	}
+
+	/**
+	 * Add a family comment, text or voice.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function add_comment( $request ) {
+		$id   = (int) $request['id'];
+		$text = (string) $request->get_param( 'text' );
+		$file = $request->get_file_params()['file'] ?? null;
+		return $this->run(
+			static function () use ( $id, $text, $file ) {
+				return array( 'comment' => Responses::comment( $id, $text, is_array( $file ) ? $file : null ) );
+			}
+		);
+	}
+
+	/**
+	 * Family comments waiting for the signed-in teacher.
+	 *
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function pending_comments() {
+		return $this->run(
+			static function () {
+				return Responses::pending();
+			}
+		);
+	}
+
+	/**
+	 * Approve or hide a family comment.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @param string          $action  approve or hide.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	private function moderate_comment( $request, $action ) {
+		$id = (int) $request['id'];
+		return $this->run(
+			static function () use ( $id, $action ) {
+				return array( 'comment' => Responses::moderate( $id, $action ) );
+			}
+		);
+	}
+
+	/**
+	 * Delete a family comment.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function delete_comment( $request ) {
+		$id = (int) $request['id'];
+		return $this->run(
+			static function () use ( $id ) {
+				return Responses::remove( $id );
+			}
+		);
+	}
+
+	/**
+	 * Stream a voice comment to an authorized viewer.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return \WP_Error|void
+	 */
+	public function play_comment( $request ) {
+		try {
+			$file = Responses::viewable( (int) $request['id'] );
+		} catch ( \RuntimeException $error ) {
+			return new \WP_Error( 'ohmylms_journal', $error->getMessage(), array( 'status' => (int) $error->getCode() ) );
+		}
+		Media::stream( $file['path'], $file['mime'] );
 	}
 
 	/**

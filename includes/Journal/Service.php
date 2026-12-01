@@ -891,9 +891,10 @@ final class Service {
 		$assets  = Store::assets_list( array_column( $rows, 'id' ) );
 		$names   = Store::class_names( array_column( $rows, 'class_id' ) );
 		$prompts = self::prompt_titles( array_column( $rows, 'prompt_id' ) );
+		$replies = Responses::summaries( array_column( $rows, 'id' ), $view );
 		$out     = array();
 		foreach ( $rows as $row ) {
-			$out[] = self::present( $row, $view, $assets[ (int) $row['id'] ] ?? array(), $names[ (int) $row['class_id'] ] ?? '', $prompts );
+			$out[] = self::present( $row, $view, $assets[ (int) $row['id'] ] ?? array(), $names[ (int) $row['class_id'] ] ?? '', $prompts ) + ( $replies[ (int) $row['id'] ] ?? array() );
 		}
 		return $out;
 	}
