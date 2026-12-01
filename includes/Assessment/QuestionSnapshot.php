@@ -40,6 +40,21 @@ class QuestionSnapshot {
 				$this->version['settings'][ $setting ] = $this->frozen_url( 'settings:' . $setting, (string) $this->version['settings'][ $setting ] );
 			}
 		}
+		// Pictures inside lists (labels, sorting items and groups) resolve to the copies frozen with this version.
+		foreach ( array(
+			'labels'  => 'label',
+			'items'   => 'item',
+			'buckets' => 'bucket',
+		) as $list => $name ) {
+			if ( empty( $this->version['settings'][ $list ] ) || ! is_array( $this->version['settings'][ $list ] ) ) {
+				continue;
+			}
+			foreach ( $this->version['settings'][ $list ] as $index => $entry ) {
+				if ( is_array( $entry ) && is_string( $entry['id'] ?? null ) && ! empty( $entry['image_url'] ) ) {
+					$this->version['settings'][ $list ][ $index ]['image_url'] = $this->frozen_url( 'settings:' . $name . ':' . $entry['id'], (string) $entry['image_url'] );
+				}
+			}
+		}
 		// A voice or video instruction plays from the copies frozen with this version.
 		if ( ! empty( $this->version['settings']['instruction'] ) && is_array( $this->version['settings']['instruction'] ) ) {
 			$instruction = $this->version['settings']['instruction'];

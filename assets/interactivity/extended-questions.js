@@ -18,7 +18,7 @@
 	const { __, sprintf } = window.wp.i18n;
 	let instanceId = 0;
 
-	/** @typedef {{id: string, text: string}} ChoiceOption */
+	/** @typedef {{id: string, text: string, image_url?: string, alt?: string}} ChoiceOption */
 	/** @typedef {{id: string, text: string, back?: string}} DeckCard */
 	/** @typedef {{id: string, x: number|string, y: number|string}} DiagramTarget */
 	/** @typedef {{id: string, at: number|string, prompt: string}} VideoCheckpoint */
@@ -2040,11 +2040,20 @@
 							text: __( 'Choose label', 'ohmylms' ),
 						} )
 					);
-					( config.choices || [] ).forEach( ( choice ) =>
+					( config.choices || [] ).forEach( ( choice ) => {
+						// Older questions list label text; picture labels list objects with an id.
+						const picture = 'object' === typeof choice;
 						select.appendChild(
-							el( 'option', { value: choice, text: choice } )
-						)
-					);
+							el( 'option', {
+								value: picture ? choice.id : choice,
+								text: picture
+									? ( choice.text || '' ).trim() ||
+										choice.alt ||
+										choice.id
+									: choice,
+							} )
+						);
+					} );
 					select.value = input.value;
 					select.addEventListener( 'change', () => {
 						input.value = select.value;

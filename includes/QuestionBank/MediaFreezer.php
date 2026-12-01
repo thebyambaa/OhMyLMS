@@ -39,6 +39,18 @@ final class MediaFreezer {
 		foreach ( array( 'image_url', 'video_url' ) as $setting ) {
 			self::add( $sources, 'settings:' . $setting, (string) ( $content['settings'][ $setting ] ?? '' ), 0 );
 		}
+		// Pictures inside lists: labels of a labeling question, items and groups of a sorting question.
+		foreach ( array(
+			'labels'  => 'label',
+			'items'   => 'item',
+			'buckets' => 'bucket',
+		) as $list => $name ) {
+			foreach ( (array) ( $content['settings'][ $list ] ?? array() ) as $entry ) {
+				if ( is_array( $entry ) && is_string( $entry['id'] ?? null ) ) {
+					self::add( $sources, 'settings:' . $name . ':' . $entry['id'], (string) ( $entry['image_url'] ?? '' ), 0 );
+				}
+			}
+		}
 		$instruction = (array) ( $content['settings']['instruction'] ?? array() );
 		self::add( $sources, 'instruction', (string) ( $instruction['url'] ?? '' ), (int) ( $instruction['id'] ?? 0 ) );
 		self::add( $sources, 'instruction-captions', (string) ( $instruction['captions_url'] ?? '' ), (int) ( $instruction['captions_id'] ?? 0 ) );

@@ -17,6 +17,40 @@
 	user-select: none;
 }
 
+.ohmylms-extended-question .ohmylms-label-bank button.has-picture {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 48px;
+}
+
+.ohmylms-extended-question .ohmylms-label-bank button img {
+	width: 40px;
+	height: 40px;
+	object-fit: contain;
+	pointer-events: none;
+}
+
+.ohmylms-extended-question .ohmylms-diagram-stage .ohmylms-pin-picture {
+	position: absolute;
+	top: 50%;
+	left: calc(100% + 4px);
+	width: 40px;
+	height: 40px;
+	object-fit: contain;
+	transform: translateY(-50%);
+	background: #fff;
+	border-radius: 4px;
+}
+
+.ohmylms-extended-question
+	.ohmylms-diagram-stage
+	.label-to-left
+	.ohmylms-pin-picture {
+	left: auto;
+	right: calc(100% + 4px);
+}
+
 .ohmylms-extended-question .ohmylms-label-bank .is-dragging {
 	opacity: 0.6;
 	cursor: grabbing;

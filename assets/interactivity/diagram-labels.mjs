@@ -12,9 +12,53 @@ const documents = new WeakSet();
  */
 
 /**
+ * @typedef {Object} DiagramChoice
+ * @property {string} id        What the learner's answer holds: the label text of older questions, or a label id.
+ * @property {string} text      Words on the label; may be empty for a picture.
+ * @property {string} image_url Picture, or ''.
+ * @property {string} alt       Description of the picture.
+ */
+
+/**
+ * Choices of a question: older questions list plain strings; picture labels list objects.
+ *
+ * @param {Array<string|Partial<DiagramChoice>>} list Public choices.
+ * @return {DiagramChoice[]} Choices without repeats, in the given order.
+ */
+export function normalizeChoices( list ) {
+	/** @type {Map<string, DiagramChoice>} */
+	const byId = new Map();
+	for ( const entry of list || [] ) {
+		const choice =
+			typeof entry === 'string'
+				? { id: entry, text: entry, image_url: '', alt: '' }
+				: {
+						id: String( entry?.id ?? '' ),
+						text: String( entry?.text ?? '' ),
+						image_url: String( entry?.image_url ?? '' ),
+						alt: String( entry?.alt ?? '' ),
+					};
+		if ( choice.id !== '' && ! byId.has( choice.id ) ) {
+			byId.set( choice.id, choice );
+		}
+	}
+	return [ ...byId.values() ];
+}
+
+/**
+ * The words said for a choice: its text, or the description of its picture.
+ *
+ * @param {DiagramChoice} choice Choice.
+ * @return {string} Name.
+ */
+export function choiceName( choice ) {
+	return choice.text.trim() || choice.alt || choice.id;
+}
+
+/**
  * @typedef {Object} DragState
  * @property {HTMLButtonElement} node    Dragged label.
- * @property {string}            choice  Its text.
+ * @property {string}            choice  Its id.
  * @property {number}            x       Start X.
  * @property {number}            y       Start Y.
  * @property {boolean}           moved   Past the drag threshold.
@@ -26,7 +70,7 @@ const documents = new WeakSet();
  *
  * @param {HTMLElement} root Native question root, including precreated answer fields.
  * @param {HTMLElement} stage Image-sized coordinate surface.
- * @param {{targets?: DiagramTarget[], choices?: string[]}} config Public coordinates and an unordered label bank, without keys.
+ * @param {{targets?: DiagramTarget[], choices?: Array<string|Partial<DiagramChoice>>}} config Public coordinates and an unordered label bank, without keys.
  */
 export function buildDiagramLabels( root, stage, config ) {
 	if ( views.has( root ) ) return;
@@ -54,7 +98,18 @@ export function buildDiagramLabels( root, stage, config ) {
 		return node;
 	};
 	const targets = config.targets || [];
-	const choices = [ ...new Set( config.choices || [] ) ];
+	const entries = normalizeChoices( config.choices || [] );
+	const choices = entries.map( ( entry ) => entry.id );
+	/** @type {Map<string, DiagramChoice>} */
+	const byId = new Map( entries.map( ( entry ) => [ entry.id, entry ] ) );
+	/**
+	 * @param {string} id Choice id.
+	 * @return {string} What to say for it.
+	 */
+	const nameOf = ( id ) => {
+		const entry = byId.get( id );
+		return entry ? choiceName( entry ) : id;
+	};
 	/** @type {Map<string, HTMLInputElement>} */
 	const fields = new Map(
 		Array.from(
@@ -144,14 +199,24 @@ export function buildDiagramLabels( root, stage, config ) {
 				pins.get( target.id )
 			);
 			pin.classList.toggle( 'is-filled', Boolean( value ) );
-			pin.dataset.label = value;
+			const chosen = byId.get( value );
+			// The pin shows the words beside it, and the picture when the label has one.
+			pin.dataset.label = chosen ? chosen.text : value;
+			pin.querySelector( '.ohmylms-pin-picture' )?.remove();
+			if ( chosen && chosen.image_url ) {
+				const picture = make( 'img' );
+				picture.className = 'ohmylms-pin-picture';
+				picture.src = chosen.image_url;
+				picture.alt = '';
+				pin.append( picture );
+			}
 			pin.setAttribute(
 				'aria-label',
 				sprintf(
 					/* translators: 1: pin number, 2: currently assigned label. */
 					__( 'Pin %1$d: %2$s', 'ohmylms' ),
 					index + 1,
-					value || __( 'Unassigned', 'ohmylms' )
+					value ? nameOf( value ) : __( 'Unassigned', 'ohmylms' )
 				)
 			);
 			/** @type {HTMLSelectElement} */ (
@@ -173,7 +238,7 @@ export function buildDiagramLabels( root, stage, config ) {
 							'Selected: %s. Choose a pin. Escape cancels.',
 							'ohmylms'
 						),
-						selected
+						nameOf( selected )
 					);
 	};
 	/**
@@ -230,12 +295,23 @@ export function buildDiagramLabels( root, stage, config ) {
 		dragging = null;
 	};
 	choices.forEach( ( choice ) => {
-		const node = button( choice, ( event ) => {
+		const entry = /** @type {DiagramChoice} */ ( byId.get( choice ) );
+		const node = button( entry.text, ( event ) => {
 			if ( event.detail > 0 && Date.now() < suppressUntil ) return;
 			selected = selected === choice ? null : choice;
 			sync();
 		} );
 		node.draggable = false;
+		if ( entry.image_url ) {
+			// The picture is decoration: the button's own name says what it is.
+			const picture = make( 'img' );
+			picture.src = entry.image_url;
+			picture.alt = '';
+			picture.draggable = false;
+			node.prepend( picture );
+			node.classList.add( 'has-picture' );
+			node.setAttribute( 'aria-label', choiceName( entry ) );
+		}
 		node.addEventListener( 'pointerdown', ( event ) => {
 			if ( ! event.isPrimary || event.button !== 0 ) return;
 			dragging = {
@@ -324,7 +400,7 @@ export function buildDiagramLabels( root, stage, config ) {
 		empty.value = '';
 		select.append( empty );
 		choices.forEach( ( choice ) => {
-			const option = make( 'option', choice );
+			const option = make( 'option', nameOf( choice ) );
 			option.value = choice;
 			select.append( option );
 		} );

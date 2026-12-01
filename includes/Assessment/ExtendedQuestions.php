@@ -136,8 +136,30 @@ final class ExtendedQuestions {
 				},
 				$settings['targets'] ?? array()
 			);
-			$view['choices'] = array_merge( array_column( $settings['targets'] ?? array(), 'answer' ), $settings['distractors'] ?? array() );
-			sort( $view['choices'], SORT_STRING );
+			if ( ! empty( $settings['labels'] ) && is_array( $settings['labels'] ) ) {
+				// Picture labels: each choice is an object with a stable id, shown in an order that does not follow the key.
+				$labels = array_map(
+					static function ( $label ) {
+						return array(
+							'id'        => (string) $label['id'],
+							'text'      => (string) ( $label['text'] ?? '' ),
+							'image_url' => (string) ( $label['image_url'] ?? '' ),
+							'alt'       => (string) ( $label['alt'] ?? '' ),
+						);
+					},
+					array_values( $settings['labels'] )
+				);
+				usort(
+					$labels,
+					static function ( $a, $b ) {
+						return strcmp( md5( $a['id'] ), md5( $b['id'] ) );
+					}
+				);
+				$view['choices'] = $labels;
+			} else {
+				$view['choices'] = array_merge( array_column( $settings['targets'] ?? array(), 'answer' ), $settings['distractors'] ?? array() );
+				sort( $view['choices'], SORT_STRING );
+			}
 		}
 		if ( 'interactive-video' === $type ) {
 			$view['video_url']   = $settings['video_url'] ?? '';
@@ -225,6 +247,10 @@ final class ExtendedQuestions {
 				foreach ( $distractors as $label ) {
 					$valid = $valid && is_string( $label ) && '' !== trim( $label ) && 20000 >= strlen( $label );
 				}
+			}
+			if ( $valid && isset( $settings['labels'] ) ) {
+				// Picture labels: ids, pictures with descriptions, and every target pointing at a real label.
+				$valid = self::valid_picture_labels( $settings );
 			}
 		}
 		if ( 'hotspot' === $type ) {
@@ -372,6 +398,46 @@ final class ExtendedQuestions {
 	}
 
 	/**
+	 * Whether the labels of a labeling question are sound: unique ids, a name or picture each, pictures described,
+	 * and every target naming one of them. Distractors live in the labels, so the plain list stays empty.
+	 *
+	 * @param array $settings Authored settings.
+	 * @return bool
+	 */
+	private static function valid_picture_labels( array $settings ) {
+		$labels = $settings['labels'];
+		if ( ! is_array( $labels ) || 0 === count( $labels ) || 100 < count( $labels ) || ! empty( $settings['distractors'] ) ) {
+			return false;
+		}
+		$ids = array();
+		foreach ( $labels as $label ) {
+			if ( ! is_array( $label ) || ! is_string( $label['id'] ?? null ) || ! preg_match( '/^[a-z0-9_-]{1,40}$/i', $label['id'] ) ) {
+				return false;
+			}
+			$text = $label['text'] ?? '';
+			$url  = $label['image_url'] ?? '';
+			if ( ! is_string( $text ) || ! is_string( $url ) || 2000 < strlen( $text ) || ( '' === trim( $text ) && '' === trim( $url ) ) ) {
+				return false;
+			}
+			$has_words = 0 < strlen( trim( $text ) );
+			$problem   = Interactive::picture_problem( $label, $has_words );
+			if ( is_string( $problem ) ) {
+				return false;
+			}
+			$ids[] = $label['id'];
+		}
+		if ( count( $ids ) !== count( array_unique( $ids ) ) ) {
+			return false;
+		}
+		foreach ( $settings['targets'] ?? array() as $target ) {
+			if ( ! in_array( $target['label_id'] ?? null, $ids, true ) ) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/**
 	 * Reject nonnumeric or out-of-range coordinates.
 	 *
 	 * @param mixed $points Coordinates.
@@ -511,7 +577,9 @@ final class ExtendedQuestions {
 		if ( 'labeling' === $type ) {
 			$correct = count( $answer ) === count( $settings['targets'] ?? array() );
 			foreach ( $settings['targets'] ?? array() as $target ) {
-				$correct = $correct && ( $answer[ $target['id'] ] ?? '' ) === $target['answer'];
+				// Picture labels are answered by id; older questions compare the label text.
+				$expected = ! empty( $settings['labels'] ) && isset( $target['label_id'] ) ? $target['label_id'] : $target['answer'];
+				$correct  = $correct && ( $answer[ $target['id'] ] ?? '' ) === $expected;
 			}
 		}
 		if ( 'hotspot' === $type && is_numeric( $answer['x'] ?? null ) && is_numeric( $answer['y'] ?? null ) ) {

@@ -39,3 +39,41 @@ export declare function extendedIssues(
 	type: string,
 	settings?: Record< string, any >
 ): string[];
+
+type LabelingSettings = Record< string, any >;
+/** The words a learner hears for a label: its text, or the description of its picture. */
+export declare function labelName(
+	label: Record< string, any > | undefined
+): string;
+/** Whether a labeling question keeps its labels as a list with ids (needed for picture labels). */
+export declare function hasLabelList( settings: LabelingSettings ): boolean;
+/** Move a labeling question to the label list; unchanged when it already is one. */
+export declare function toLabelList(
+	settings: LabelingSettings
+): LabelingSettings;
+/** Change the words or picture of one label; its pin's readable answer follows. */
+export declare function updateLabel(
+	settings: LabelingSettings,
+	labelId: string,
+	patch: Record< string, any >
+): LabelingSettings;
+/** Add a wrong label (one no pin uses). */
+export declare function addWrongLabel(
+	settings: LabelingSettings,
+	id: string
+): LabelingSettings;
+/** Remove a label. */
+export declare function removeLabel(
+	settings: LabelingSettings,
+	labelId: string
+): LabelingSettings;
+/** Remove a pin and the label only it used. */
+export declare function removeTarget(
+	settings: LabelingSettings,
+	targetId: string
+): LabelingSettings;
+/** Add a pin; in the label list it gets its own empty label. */
+export declare function addTarget(
+	settings: LabelingSettings,
+	id: string
+): LabelingSettings;

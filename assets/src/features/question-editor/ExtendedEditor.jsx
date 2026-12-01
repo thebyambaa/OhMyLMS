@@ -14,7 +14,17 @@ import { StructuredEditor } from './MathEditors';
 import { questionTypePatch } from './questionBlocks.mjs';
 import { QuestionMediaUpload } from './QuestionMediaUpload';
 import { DiagramPopup } from './DiagramPopup';
-import { CHOICE_GAME_TYPES, videoSource } from './extendedModel.mjs';
+import { PictureField } from './PictureField.jsx';
+import {
+	CHOICE_GAME_TYPES,
+	addTarget,
+	addWrongLabel,
+	hasLabelList,
+	removeLabel,
+	removeTarget,
+	updateLabel,
+	videoSource,
+} from './extendedModel.mjs';
 
 /** @typedef {import('./editorTypes').Data} Data */
 /** @typedef {import('./editorTypes').OnPatch} OnPatch */
@@ -85,6 +95,19 @@ export function ExtendedEditor( {
 	 * @return {Data[]} Rows.
 	 */
 	const rows = ( key ) => value[ key ] || [];
+	/**
+	 * Apply a changed labeling question (pins, labels and plain wrong labels).
+	 *
+	 * @param {Data} next The whole labeling settings.
+	 */
+	const applyLabels = ( next ) =>
+		set(
+			Object.fromEntries(
+				[ 'targets', 'labels', 'distractors' ]
+					.filter( ( key ) => key in next )
+					.map( ( key ) => [ key, next[ key ] ] )
+			)
+		);
 	const update = (
 		/** @type {string} */ key,
 		/** @type {number} */ index,
@@ -563,71 +586,195 @@ export function ExtendedEditor( {
 							'ohmylms'
 						) }
 					</p>
-					<FormTokenField
-						label={ __( 'Distractor labels', 'ohmylms' ) }
-						value={ value.distractors || [] }
-						onChange={ ( distractors ) => set( { distractors } ) }
-						__experimentalShowHowTo={ true }
-					/>
-					{ rows( 'targets' ).map( ( target, index ) => (
-						<fieldset
-							key={ target.id }
-							className="ohmylms-interactive-row"
-						>
-							<legend>
-								{ __( 'Label', 'ohmylms' ) } { index + 1 }
-							</legend>
-							{ [ 'x', 'y' ].map( ( axis ) => (
+					{ ! hasLabelList( value ) && (
+						<FormTokenField
+							label={ __( 'Distractor labels', 'ohmylms' ) }
+							value={ value.distractors || [] }
+							onChange={ ( distractors ) =>
+								set( { distractors } )
+							}
+							__experimentalShowHowTo={ true }
+						/>
+					) }
+					{ rows( 'targets' ).map( ( target, index ) => {
+						const label = hasLabelList( value )
+							? value.labels.find(
+									( /** @type {Data} */ entry ) =>
+										entry.id === target.label_id
+								)
+							: null;
+						return (
+							<fieldset
+								key={ target.id }
+								className="ohmylms-interactive-row"
+							>
+								<legend>
+									{ __( 'Label', 'ohmylms' ) } { index + 1 }
+								</legend>
+								{ [ 'x', 'y' ].map( ( axis ) => (
+									<TextControl
+										key={ axis }
+										label={ axis.toUpperCase() + ' (%)' }
+										type="number"
+										min={ 0 }
+										max={ 100 }
+										value={ target[ axis ] }
+										onChange={ ( next ) =>
+											update( 'targets', index, {
+												[ axis ]: Number( next ),
+											} )
+										}
+									/>
+								) ) }
 								<TextControl
-									key={ axis }
-									label={ axis.toUpperCase() + ' (%)' }
-									type="number"
-									min={ 0 }
-									max={ 100 }
-									value={ target[ axis ] }
-									onChange={ ( next ) =>
-										update( 'targets', index, {
-											[ axis ]: Number( next ),
-										} )
+									label={ __( 'Correct label', 'ohmylms' ) }
+									value={
+										label ? label.text || '' : target.answer
+									}
+									onChange={ ( text ) =>
+										label
+											? applyLabels(
+													updateLabel(
+														value,
+														label.id,
+														{
+															text,
+														}
+													)
+												)
+											: update( 'targets', index, {
+													answer: text,
+												} )
 									}
 								/>
-							) ) }
-							<TextControl
-								label={ __( 'Correct label', 'ohmylms' ) }
-								value={ target.answer }
-								onChange={ ( answer ) =>
-									update( 'targets', index, { answer } )
-								}
-							/>
-							<Button
-								onClick={ () =>
-									set( {
-										targets: rows( 'targets' ).filter(
-											( _, i ) => i !== index
-										),
-									} )
-								}
-							>
-								{ __( 'Remove label', 'ohmylms' ) }
-							</Button>
-						</fieldset>
-					) ) }
+								<PictureField
+									label={ __(
+										'Picture for this label (optional)',
+										'ohmylms'
+									) }
+									value={ label || {} }
+									needsAlt={
+										! String( label?.text || '' ).trim()
+									}
+									onChange={ ( picture ) =>
+										applyLabels(
+											updateLabel(
+												value,
+												label
+													? label.id
+													: 'lt-' + target.id,
+												picture
+													? picture
+													: { image_url: '' }
+											)
+										)
+									}
+								/>
+								<Button
+									onClick={ () =>
+										applyLabels(
+											removeTarget( value, target.id )
+										)
+									}
+								>
+									{ __( 'Remove label', 'ohmylms' ) }
+								</Button>
+							</fieldset>
+						);
+					} ) }
 					<Button
 						onClick={ () =>
-							set( {
-								targets: [
-									...rows( 'targets' ),
-									{
-										id: 'l' + Date.now(),
-										x: 50,
-										y: 50,
-										answer: '',
-									},
-								],
-							} )
+							applyLabels( addTarget( value, 'l' + Date.now() ) )
 						}
 					>
 						{ __( 'Add label', 'ohmylms' ) }
+					</Button>
+					{ hasLabelList( value ) &&
+						value.labels
+							.filter(
+								( /** @type {Data} */ label ) =>
+									! rows( 'targets' ).some(
+										( target ) =>
+											target.label_id === label.id
+									)
+							)
+							.map(
+								(
+									/** @type {Data} */ label,
+									/** @type {number} */ index
+								) => (
+									<fieldset
+										key={ label.id }
+										className="ohmylms-interactive-row"
+									>
+										<legend>
+											{ __( 'Wrong label', 'ohmylms' ) }{ ' ' }
+											{ index + 1 }
+										</legend>
+										<TextControl
+											label={ __( 'Words', 'ohmylms' ) }
+											value={ label.text || '' }
+											onChange={ ( text ) =>
+												applyLabels(
+													updateLabel(
+														value,
+														label.id,
+														{
+															text,
+														}
+													)
+												)
+											}
+										/>
+										<PictureField
+											label={ __(
+												'Picture for this label (optional)',
+												'ohmylms'
+											) }
+											value={ label }
+											needsAlt={
+												! String(
+													label.text || ''
+												).trim()
+											}
+											onChange={ ( picture ) =>
+												applyLabels(
+													updateLabel(
+														value,
+														label.id,
+														picture
+															? picture
+															: { image_url: '' }
+													)
+												)
+											}
+										/>
+										<Button
+											onClick={ () =>
+												applyLabels(
+													removeLabel(
+														value,
+														label.id
+													)
+												)
+											}
+										>
+											{ __(
+												'Remove wrong label',
+												'ohmylms'
+											) }
+										</Button>
+									</fieldset>
+								)
+							) }
+					<Button
+						onClick={ () =>
+							applyLabels(
+								addWrongLabel( value, 'w' + Date.now() )
+							)
+						}
+					>
+						{ __( 'Add a wrong label', 'ohmylms' ) }
 					</Button>
 				</>
 			) }

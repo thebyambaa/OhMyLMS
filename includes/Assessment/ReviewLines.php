@@ -71,7 +71,7 @@ final class ReviewLines {
 					$value = $given[ $target['id'] ?? '' ] ?? '';
 					if ( is_scalar( $value ) && '' !== (string) $value ) {
 						/* translators: %d: label number. */
-						$lines[] = sprintf( __( 'Label %d', 'ohmylms' ), $index + 1 ) . ': ' . $value;
+						$lines[] = sprintf( __( 'Label %d', 'ohmylms' ), $index + 1 ) . ': ' . self::label_name( $settings, (string) $value );
 					}
 				}
 				return $lines;
@@ -396,6 +396,22 @@ final class ReviewLines {
 			}
 		}
 		return $map;
+	}
+
+	/**
+	 * Words for a learner's label answer: a picture label's text or description, or the stored text of an older answer.
+	 *
+	 * @param array  $settings Question settings.
+	 * @param string $value    The submitted label id, or the label text in older questions.
+	 * @return string
+	 */
+	private static function label_name( array $settings, $value ) {
+		foreach ( (array) ( $settings['labels'] ?? array() ) as $label ) {
+			if ( is_array( $label ) && (string) ( $label['id'] ?? '' ) === $value ) {
+				return '' !== trim( (string) ( $label['text'] ?? '' ) ) ? (string) $label['text'] : (string) ( $label['alt'] ?? $value );
+			}
+		}
+		return $value;
 	}
 
 	/**

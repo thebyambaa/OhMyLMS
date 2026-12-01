@@ -335,7 +335,20 @@ export function extendedPublicView( type, settings ) {
 				.map( ( key ) => [ key, settings[ key ] ] )
 		)
 	);
-	if ( type === 'labeling' ) {
+	if ( type === 'labeling' && Array.isArray( settings.labels ) ) {
+		// Picture labels: each choice carries its id, words and picture; the key stays out of the view.
+		view.choices = settings.labels.map( ( label ) => ( {
+			id: label.id,
+			text: label.text || '',
+			image_url: label.image_url || '',
+			alt: label.alt || '',
+		} ) );
+		view.targets = ( settings.targets || [] ).map( ( { id, x, y } ) => ( {
+			id,
+			x,
+			y,
+		} ) );
+	} else if ( type === 'labeling' ) {
 		view.choices = [
 			...( settings.targets || [] ).map( ( target ) => target.answer ),
 			...( settings.distractors || [] ),
@@ -428,6 +441,176 @@ export function graphIsValid( settings = {} ) {
 }
 
 /**
+ * The words a learner hears for a label: its text, or the description of its picture.
+ * @param label
+ */
+export function labelName( label ) {
+	return String( label?.text || '' ).trim() || String( label?.alt || '' );
+}
+
+/**
+ * Whether a labeling question keeps its labels as a list with ids (needed for picture labels).
+ * @param settings
+ */
+export function hasLabelList( settings ) {
+	return Array.isArray( settings?.labels );
+}
+
+/**
+ * Move a labeling question to the label list: every pin's correct label and every wrong label becomes a label with
+ * an id, and each pin points at its own. Text-only questions work the same afterwards. Nothing changes if it is
+ * already a list.
+ * @param settings
+ */
+export function toLabelList( settings ) {
+	if ( hasLabelList( settings ) ) {
+		return settings;
+	}
+	const targets = settings.targets || [];
+	const labels = [
+		...targets.map( ( target ) => ( {
+			id: 'lt-' + target.id,
+			text: String( target.answer || '' ),
+		} ) ),
+		...( settings.distractors || [] ).map( ( text, index ) => ( {
+			id: 'ld-' + index,
+			text: String( text ),
+		} ) ),
+	];
+	return {
+		...settings,
+		targets: targets.map( ( target ) => ( {
+			...target,
+			label_id: 'lt-' + target.id,
+		} ) ),
+		labels,
+		distractors: [],
+	};
+}
+
+/**
+ * Change one label (its words or picture). A pin's `answer` follows its label so older readers still see words.
+ * @param settings
+ * @param labelId
+ * @param patch
+ */
+export function updateLabel( settings, labelId, patch ) {
+	const base = toLabelList( settings );
+	const labels = base.labels.map( ( label ) => {
+		if ( label.id !== labelId ) {
+			return label;
+		}
+		const next = { ...label, ...patch };
+		// A label with no picture keeps no description.
+		if ( ! next.image_url ) {
+			delete next.image_url;
+			delete next.alt;
+		}
+		return next;
+	} );
+	return {
+		...base,
+		labels,
+		targets: base.targets.map( ( target ) =>
+			target.label_id === labelId
+				? {
+						...target,
+						answer: labelName(
+							labels.find( ( l ) => l.id === labelId )
+						),
+					}
+				: target
+		),
+	};
+}
+
+/**
+ * Add a wrong label (one no pin uses).
+ * @param settings
+ * @param id
+ */
+export function addWrongLabel( settings, id ) {
+	const base = toLabelList( settings );
+	return { ...base, labels: [ ...base.labels, { id, text: '' } ] };
+}
+
+/**
+ * Remove a wrong label.
+ * @param settings
+ * @param labelId
+ */
+export function removeLabel( settings, labelId ) {
+	const base = toLabelList( settings );
+	return {
+		...base,
+		labels: base.labels.filter( ( label ) => label.id !== labelId ),
+	};
+}
+
+/**
+ * Remove a pin and the label only it used.
+ * @param settings
+ * @param targetId
+ */
+export function removeTarget( settings, targetId ) {
+	if ( ! hasLabelList( settings ) ) {
+		return {
+			...settings,
+			targets: ( settings.targets || [] ).filter(
+				( target ) => target.id !== targetId
+			),
+		};
+	}
+	const gone = settings.targets.find( ( target ) => target.id === targetId );
+	return {
+		...settings,
+		targets: settings.targets.filter(
+			( target ) => target.id !== targetId
+		),
+		labels: settings.labels.filter(
+			( label ) => ! gone || label.id !== gone.label_id
+		),
+	};
+}
+
+/**
+ * Add a pin. In the label list it gets its own empty label.
+ * @param settings
+ * @param id
+ */
+export function addTarget( settings, id ) {
+	const target = { id, x: 50, y: 50, answer: '' };
+	if ( ! hasLabelList( settings ) ) {
+		return {
+			...settings,
+			targets: [ ...( settings.targets || [] ), target ],
+		};
+	}
+	return {
+		...settings,
+		targets: [
+			...( settings.targets || [] ),
+			{ ...target, label_id: 'lt-' + id },
+		],
+		labels: [ ...settings.labels, { id: 'lt-' + id, text: '' } ],
+	};
+}
+
+/**
+ * Whether any picture label is missing its words and description.
+ * @param settings
+ */
+function pictureLabelProblem( settings ) {
+	return ( settings.labels || [] ).some(
+		( label ) =>
+			( ! String( label.text || '' ).trim() && ! label.image_url ) ||
+			( label.image_url &&
+				! String( label.text || '' ).trim() &&
+				! String( label.alt || '' ).trim() )
+	);
+}
+
+/**
  * Blocking authoring problems for new extended questions.
  * @param type
  * @param settings
@@ -438,6 +621,9 @@ export function extendedIssues( type, settings = {} ) {
 		! /^https?:\/\//.test( settings.image_url || '' )
 	) {
 		return [ 'image' ];
+	}
+	if ( type === 'labeling' && pictureLabelProblem( settings ) ) {
+		return [ 'labels' ];
 	}
 	if (
 		type === 'interactive-video' &&

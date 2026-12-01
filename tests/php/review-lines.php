@@ -61,6 +61,17 @@ $label = array( 'targets' => array( array( 'id' => 'a', 'answer' => 'Heart' ), a
 $check( 'labeling given', ReviewLines::given( 'labeling', array( 'a' => 'Heart', 'b' => 'Liver' ), $label ), array( 'Label 1: Heart', 'Label 2: Liver' ) );
 $check( 'labeling expected', ReviewLines::expected( 'labeling', $label ), array( 'Label 1: Heart', 'Label 2: Lung' ) );
 
+$pictures = array(
+	'targets' => array( array( 'id' => 'a', 'answer' => 'Blue star', 'label_id' => 'l1' ), array( 'id' => 'b', 'answer' => 'Square', 'label_id' => 'l2' ) ),
+	'labels'  => array(
+		array( 'id' => 'l1', 'text' => '', 'image_url' => 'https://site.test/star.svg', 'alt' => 'Blue star' ),
+		array( 'id' => 'l2', 'text' => 'Square' ),
+		array( 'id' => 'l3', 'text' => '', 'image_url' => 'https://site.test/moon.svg', 'alt' => 'Moon' ),
+	),
+);
+$check( 'picture labeling given', ReviewLines::given( 'labeling', array( 'a' => 'l3', 'b' => 'l2' ), $pictures ), array( 'Label 1: Moon', 'Label 2: Square' ) );
+$check( 'picture labeling expected', ReviewLines::expected( 'labeling', $pictures ), array( 'Label 1: Blue star', 'Label 2: Square' ) );
+
 $check( 'hotspot given', ReviewLines::given( 'hotspot', array( 'x' => '10.5', 'y' => '20' ), array() ), array( '(10.5%, 20%)' ) );
 $check( 'hotspot expected', ReviewLines::expected( 'hotspot', array( 'zones' => array( array( 'x' => 50, 'y' => 50, 'radius' => 12 ) ) ) ), array( 'Area 1: around (50%, 50%)' ) );
 
