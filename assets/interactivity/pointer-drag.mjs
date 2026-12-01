@@ -100,9 +100,10 @@ let bridges = 0;
  *
  * @param {HTMLElement} root  The bridged root.
  * @param {string}      touch Selector of what the finger grabs.
+ * @param {boolean}     handle Whether that is a grip on a piece, rather than the whole piece.
  * @return {() => void} Removes the rule this bridge added.
  */
-function addStyles( root, touch ) {
+function addStyles( root, touch, handle ) {
 	const doc = root.ownerDocument;
 	if ( ! doc.getElementById( 'oml-pointer-drag-base' ) ) {
 		const base = doc.createElement( 'style' );
@@ -114,13 +115,17 @@ function addStyles( root, touch ) {
 	const scope = `oml-drag-${ bridges }`;
 	root.setAttribute( 'data-oml-drag', scope );
 	const rule = doc.createElement( 'style' );
-	// `touch-action` does not apply to an inline element, so the grip's children (such as its icon) get it too.
 	const grips = touch
 		.split( ',' )
 		.map( ( part ) => part.trim() )
-		.flatMap( ( part ) => [ part, `${ part } *` ] )
 		.map( ( part ) => `[data-oml-drag="${ scope }"] ${ part }` );
-	rule.textContent = `${ grips.join( ', ' ) } { touch-action: none; }`;
+	rule.textContent = handle
+		? // `touch-action` does not apply to an inline element, so a grip becomes a box; its children (an icon) stop
+			// taking touches, so a finger always lands on the grip itself, whatever the browser does with SVG.
+			`${ grips.join( ', ' ) } { display: inline-block; touch-action: none; }
+${ grips.map( ( part ) => `${ part } *` ).join( ', ' ) } { pointer-events: none; }`
+		: // A whole piece: it and its parts stop the page from scrolling.
+			`${ grips.join( ', ' ) }, ${ grips.map( ( part ) => `${ part } *` ).join( ', ' ) } { touch-action: none; }`;
 	doc.head.appendChild( rule );
 	return () => {
 		rule.remove();
@@ -141,7 +146,11 @@ function addStyles( root, touch ) {
  */
 export function bridgeTouchDrag( root, options ) {
 	const { itemSelector, targetSelector, handleSelector, announce } = options;
-	const removeStyles = addStyles( root, handleSelector || itemSelector );
+	const removeStyles = addStyles(
+		root,
+		handleSelector || itemSelector,
+		Boolean( handleSelector )
+	);
 	/** @type {null | {id: number, item: HTMLElement, from: {x: number, y: number}, started: boolean, nativeDrag: boolean, transfer: ReturnType<typeof createTransfer>, ghost: HTMLElement|null, over: Element|null, grab: {x: number, y: number}}} */
 	let drag = null;
 
@@ -208,6 +217,13 @@ export function bridgeTouchDrag( root, options ) {
 			current.item.releasePointerCapture?.( current.id );
 		} catch {
 			// The pointer is already released.
+		}
+	};
+
+	/** @param {TouchEvent} event Touch move: once dragging, the page must not also scroll. */
+	const hold = ( event ) => {
+		if ( drag?.started && event.cancelable ) {
+			event.preventDefault();
 		}
 	};
 
@@ -311,7 +327,9 @@ export function bridgeTouchDrag( root, options ) {
 	root.addEventListener( 'pointermove', move );
 	root.addEventListener( 'pointerup', up );
 	root.addEventListener( 'pointercancel', cancel );
+	root.addEventListener( 'touchmove', hold, { passive: false } );
 	return () => {
+		root.removeEventListener( 'touchmove', hold );
 		root.removeEventListener( 'pointerdown', down );
 		root.removeEventListener( 'pointermove', move );
 		root.removeEventListener( 'pointerup', up );
