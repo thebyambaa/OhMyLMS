@@ -1,3 +1,66 @@
+/* Voice and video instruction editor: used in the Studio and in the admin app, so it carries its own spacing. */
+.oml-instruction-editor {
+	display: grid;
+	gap: var(--oml-space-3, 0.75rem);
+	min-inline-size: 0;
+	margin: 0;
+	padding: var(--oml-space-3, 0.75rem);
+	border: 1px solid var(--oml-border);
+	border-radius: var(--oml-radius, 8px);
+}
+
+.oml-instruction-editor legend {
+	padding: 0 var(--oml-space-2, 0.5rem);
+	font-weight: 600;
+}
+
+.oml-instruction-note {
+	margin: 0;
+	color: var(--oml-muted);
+}
+
+.oml-instruction-live:empty {
+	display: none;
+}
+
+.oml-instruction-kinds {
+	display: flex;
+	gap: var(--oml-space-4, 1rem);
+}
+
+.oml-instruction-kinds label {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+}
+
+.oml-instruction-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--oml-space-2, 0.5rem);
+	align-items: center;
+}
+
+.oml-instruction-current,
+.oml-instruction-preview,
+.oml-instruction-recording,
+.oml-instruction-captions {
+	display: grid;
+	gap: var(--oml-space-2, 0.5rem);
+	justify-items: start;
+}
+
+.oml-instruction-editor audio,
+.oml-instruction-editor video {
+	display: block;
+	width: 100%;
+	max-width: 28rem;
+}
+
+.oml-instruction-recording video {
+	max-width: 20rem;
+}
+
 /* Journal prompts: what the class is asked to post, and which tools they may use. */
 .oml-prompts {
 	margin-top: var(--oml-space-5, 1.5rem);
@@ -76,4 +139,4 @@
 }
 
 
-/*# sourceMappingURL=admin-app-dashboard-review-prompts.cea30a3fd82b.css.map*/
+/*# sourceMappingURL=admin-app-dashboard-review-prompts.49ebae4b64d4.css.map*/

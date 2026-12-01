@@ -39,6 +39,9 @@ final class MediaFreezer {
 		foreach ( array( 'image_url', 'video_url' ) as $setting ) {
 			self::add( $sources, 'settings:' . $setting, (string) ( $content['settings'][ $setting ] ?? '' ), 0 );
 		}
+		$instruction = (array) ( $content['settings']['instruction'] ?? array() );
+		self::add( $sources, 'instruction', (string) ( $instruction['url'] ?? '' ), (int) ( $instruction['id'] ?? 0 ) );
+		self::add( $sources, 'instruction-captions', (string) ( $instruction['captions_url'] ?? '' ), (int) ( $instruction['captions_id'] ?? 0 ) );
 		foreach ( (array) ( $content['options'] ?? array() ) as $option ) {
 			$id = (int) ( $option['id'] ?? 0 );
 			self::add( $sources, 'option:' . $id, (string) ( $option['image_url'] ?? '' ), (int) ( $option['thumbnail_id'] ?? 0 ) );

@@ -588,6 +588,7 @@ final class Frontend {
 			wp_localize_script( 'ohmylms-inline-check', 'ohmylmsInlineCheck', Inline::client_config() );
 		}
 		\OhMyLMS\Assessment\Interactive::enqueue();
+		wp_enqueue_style( 'ohmylms-instruction', plugins_url( 'assets/css/instruction.css', OHMYLMS_FILE ), array(), OHMYLMS_VERSION );
 		wp_enqueue_script( 'ohmylms-practice', plugins_url( 'assets/js/practice.js', OHMYLMS_FILE ), array( 'ohmylms-inline-check', 'ohmylms-interactive-visual' ), (string) filemtime( OHMYLMS_DIR . '/assets/js/practice.js' ), true );
 		wp_enqueue_style( 'ohmylms-quiz-a11y', plugins_url( 'assets/css/quiz-a11y.css', OHMYLMS_FILE ), array(), OHMYLMS_VERSION );
 		wp_enqueue_style( 'ohmylms-practice', plugins_url( 'assets/css/practice.css', OHMYLMS_FILE ), array(), (string) filemtime( OHMYLMS_DIR . '/assets/css/practice.css' ) );
@@ -609,6 +610,10 @@ final class Frontend {
 				'practiceI18n'  => array_merge(
 					array(
 						'start'             => __( 'Start practice', 'ohmylms' ),
+						'listenLabel'       => __( 'Listen to the instructions', 'ohmylms' ),
+						'watchLabel'        => __( 'Watch the instructions', 'ohmylms' ),
+						'captions'          => __( 'Captions', 'ohmylms' ),
+						'transcript'        => __( 'Transcript', 'ohmylms' ),
 						'resume'            => __( 'Resume practice', 'ohmylms' ),
 						'check'             => __( 'Check answer', 'ohmylms' ),
 						'next'              => __( 'Next question', 'ohmylms' ),

@@ -449,6 +449,7 @@ if ( $attempt_context ) {
 								<?php if ( ! empty( $question_image ) ) { ?>
 									<img src="<?php echo esc_url( $question_image ); ?>" alt="question image" class="question-image">
 								<?php } ?>
+								<?php \OhMyLMS\Instructions\Player::render( $question['settings']['instruction'] ?? null ); ?>
 
 								<?php
 								$video = $question_video;

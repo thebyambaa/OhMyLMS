@@ -40,6 +40,17 @@ class QuestionSnapshot {
 				$this->version['settings'][ $setting ] = $this->frozen_url( 'settings:' . $setting, (string) $this->version['settings'][ $setting ] );
 			}
 		}
+		// A voice or video instruction plays from the copies frozen with this version.
+		if ( ! empty( $this->version['settings']['instruction'] ) && is_array( $this->version['settings']['instruction'] ) ) {
+			$instruction = $this->version['settings']['instruction'];
+			if ( ! empty( $instruction['url'] ) ) {
+				$instruction['url'] = $this->frozen_url( 'instruction', (string) $instruction['url'] );
+			}
+			if ( ! empty( $instruction['captions_url'] ) ) {
+				$instruction['captions_url'] = $this->frozen_url( 'instruction-captions', (string) $instruction['captions_url'] );
+			}
+			$this->version['settings']['instruction'] = $instruction;
+		}
 		// Option images resolve to the copies frozen with this version.
 		foreach ( (array) ( $version['options'] ?? array() ) as $index => $option ) {
 			$id = (int) ( $option['id'] ?? 0 );
@@ -276,7 +287,7 @@ class QuestionSnapshot {
 		}
 		// Only settings a renderer needs are public; a type may name more via 'public_settings'.
 		$definition = \OhMyLMS\Extensions\Registry::get( 'question', $type );
-		$public     = array_merge( array( 'type', 'required', 'score', 'randomize' ), (array) ( $definition['public_settings'] ?? array() ) );
+		$public     = array_merge( array( 'type', 'required', 'score', 'randomize', 'instruction' ), (array) ( $definition['public_settings'] ?? array() ) );
 		$settings   = array_intersect_key( $this->get_settings(), array_flip( $public ) );
 		if ( 'structured' === $type ) {
 			$settings['parts'] = Structured::public_parts( $this->get_settings(), $this->get_id() . '|' . $this->get_version_id(), $scope ); }

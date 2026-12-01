@@ -227,12 +227,12 @@
 			"gzip": 500
 		},
 		"chunks/admin-app-dashboard-review-prompts.css": {
-			"raw": 1800,
-			"gzip": 700
+			"raw": 3200,
+			"gzip": 1100
 		},
 		"chunks/admin-app-dashboard-review-prompts.js": {
-			"raw": 12600,
-			"gzip": 4250
+			"raw": 25300,
+			"gzip": 8200
 		},
 		"chunks/admin-app-dashboard-review-sets.css": {
 			"raw": 5900,
@@ -351,8 +351,8 @@
 			"gzip": 29000
 		},
 		"chunks/admin-app-questions.css": {
-			"raw": 2200,
-			"gzip": 750
+			"raw": 3700,
+			"gzip": 1100
 		},
 		"chunks/admin-app-questions.js": {
 			"raw": 79200,
@@ -363,8 +363,8 @@
 			"gzip": 3300
 		},
 		"chunks/admin-app-quizzes.css": {
-			"raw": 1900,
-			"gzip": 700
+			"raw": 3200,
+			"gzip": 1100
 		},
 		"chunks/admin-app-quizzes.js": {
 			"raw": 77300,

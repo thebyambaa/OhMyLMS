@@ -39,13 +39,13 @@ export function mediaLibraryAvailable(): boolean {
 /**
  * Open the WordPress media library, where the user can upload or pick one file of a type.
  *
- * @param type   MIME type group: `image` or `video`.
+ * @param type   MIME type group: `image`, `video` or `audio`.
  * @param title  Modal title.
  * @param button Select button label.
  * @return The chosen file, or `null` when the modal closes without a choice.
  */
 export function chooseMedia(
-	type: 'image' | 'video',
+	type: 'image' | 'video' | 'audio',
 	title: string,
 	button: string
 ): Promise< FormMedia | null > {

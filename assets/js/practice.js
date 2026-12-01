@@ -52,6 +52,62 @@
 			} );
 		} );
 	}
+	/**
+	 * A teacher's voice or video instruction with its captions and transcript, or null.
+	 *
+	 * @param {Object|undefined} instruction `kind`, `url`, `captions_url` and `transcript`.
+	 */
+	function instructionNode( instruction ) {
+		if (
+			! instruction ||
+			! instruction.url ||
+			[ 'audio', 'video' ].indexOf( instruction.kind ) === -1
+		) {
+			return null;
+		}
+		var audio = instruction.kind === 'audio';
+		var label = audio
+			? i18n.listenLabel || 'Listen to the instructions'
+			: i18n.watchLabel || 'Watch the instructions';
+		var box = el( 'div', {
+			class: 'ohmylms-instruction',
+			'data-kind': instruction.kind,
+		} );
+		box.appendChild( el( 'p', { class: 'ohmylms-instruction-title', text: label } ) );
+		var player = el( audio ? 'audio' : 'video', {
+			controls: '',
+			preload: audio ? 'none' : 'metadata',
+			src: instruction.url,
+			'aria-label': label,
+		} );
+		if ( ! audio ) {
+			player.setAttribute( 'playsinline', '' );
+			if ( instruction.captions_url ) {
+				player.appendChild(
+					el( 'track', {
+						kind: 'captions',
+						src: instruction.captions_url,
+						srclang: ( document.documentElement.lang || 'en' )
+							.slice( 0, 2 )
+							.toLowerCase(),
+						label: i18n.captions || 'Captions',
+						default: '',
+					} )
+				);
+			}
+		}
+		box.appendChild( player );
+		if ( instruction.transcript ) {
+			var details = el( 'details', { class: 'ohmylms-instruction-transcript' } );
+			details.appendChild(
+				el( 'summary', { text: i18n.transcript || 'Transcript' } )
+			);
+			details.appendChild( el( 'p', { text: instruction.transcript } ) );
+			box.appendChild( details );
+		}
+		return box;
+	}
+
 	function el( tag, attributes, children ) {
 		var node = document.createElement( tag );
 		Object.keys( attributes || {} ).forEach( function ( key ) {
@@ -537,6 +593,8 @@
 			form.appendChild( el( 'div', { html: view.description } ) );
 		if ( view.image_src )
 			form.appendChild( el( 'img', { src: view.image_src, alt: '' } ) );
+		var spoken = instructionNode( view.settings && view.settings.instruction );
+		if ( spoken ) form.appendChild( spoken );
 		var inputs = el( 'div', { class: 'ohmylms-practice-inputs' } );
 		form.appendChild( inputs );
 		var collect = renderInputs( inputs, view );

@@ -148,6 +148,7 @@ final class Inline {
 			if ( $view['image_src'] ) {
 				?>
 				<img class="question-image" src="<?php echo esc_url( $view['image_src'] ); ?>" alt=""><?php } ?>
+			<?php \OhMyLMS\Instructions\Player::render( $view['settings']['instruction'] ?? null ); ?>
 			<?php QuestionTypes::render( $view, array( 'id' => 0 ) ); ?>
 			<button type="submit" class="ohmylms-button ohmylms-inline-check-submit"><?php esc_html_e( 'Check answer', 'ohmylms' ); ?></button>
 			<div class="ohmylms-inline-check-feedback" aria-live="polite"></div>

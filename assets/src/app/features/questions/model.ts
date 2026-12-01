@@ -1,3 +1,9 @@
+import {
+	instructionErrorPath,
+	instructionFromSettings,
+	instructionSettings,
+	validateInstruction,
+} from '../instructions/public';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { UNSCORED_TYPES } from '../../../features/question-editor/extendedModel.mjs';
 import { questionTypePatch } from '../../../features/question-editor/questionBlocks.mjs';
@@ -1298,6 +1304,7 @@ export function formFromQuestion( question: QuestionDetail ): FormState {
 		)
 			? rubricFromSettings( question.settings )
 			: [],
+		instruction: instructionFromSettings( question.settings ),
 		extension: extensionValues( question.extension_settings ),
 	};
 }
@@ -1669,6 +1676,7 @@ export function validateForm(
 	} else if ( 'manual' === area ) {
 		validateRubric( form.rubric, errors );
 	}
+	validateInstruction( form.instruction, errors );
 	return errors;
 }
 
@@ -1820,6 +1828,11 @@ export function settingsFor( form: FormState, type: string ): QuestionSettings {
 			`Q-${ Math.random().toString( 36 ).slice( 2, 10 ).toUpperCase() }`,
 	};
 	const mode = scoreMode( type );
+	delete settings.instruction;
+	const spoken = instructionSettings( form.instruction );
+	if ( spoken ) {
+		settings.instruction = spoken;
+	}
 	const score = form.settings.score;
 	const base =
 		score && 'object' === typeof score && ! Array.isArray( score )
@@ -1881,7 +1894,9 @@ export function toInput(
 		migrating ||
 		form.points.trim() !== saved.points.trim() ||
 		JSON.stringify( form.settings ) !== JSON.stringify( saved.settings ) ||
-		JSON.stringify( form.rubric ) !== JSON.stringify( saved.rubric )
+		JSON.stringify( form.rubric ) !== JSON.stringify( saved.rubric ) ||
+		JSON.stringify( form.instruction ) !==
+			JSON.stringify( saved.instruction )
 	) {
 		input.settings = settingsFor( form, type );
 	}
@@ -2011,6 +2026,7 @@ export function serverFieldError(
 				path:
 					SETTING_FIELDS[ field ] ??
 					rubricErrorPath( field ) ??
+					instructionErrorPath( field ) ??
 					'settings',
 				message,
 			};

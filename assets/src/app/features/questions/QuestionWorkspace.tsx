@@ -69,6 +69,8 @@ import {
 	SharedSettingsFields,
 	SkillsFields,
 } from './QuestionFields';
+import { InstructionEditor, instructionSettings } from '../instructions/public';
+import { libraryFiles } from './instructionFiles';
 import { rubricTotal } from './rubric';
 import { RubricEditor } from './RubricEditor';
 import type { QuestionHandoff } from './useQuestionEditor';
@@ -448,7 +450,20 @@ export function QuestionWorkspace( {
 			id: question.id,
 			name: derivedName( form, type ),
 			description: form.description,
-			settings: settingsFor( form, type ),
+			// The preview plays the recording, so it needs the addresses the saved settings leave out.
+			settings: {
+				...settingsFor( form, type ),
+				...( form.instruction.recording
+					? {
+							instruction: {
+								...instructionSettings( form.instruction ),
+								url: form.instruction.recording.url,
+								captions_url:
+									form.instruction.captions?.url ?? '',
+							},
+						}
+					: {} ),
+			},
 			questions: form.options.map( ( item, index ) => ( {
 				id: item.id > 0 ? item.id : 900000 + index,
 				answer: item.answer,
@@ -827,6 +842,15 @@ export function QuestionWorkspace( {
 							disabled={ busy || readOnly }
 							onImage={ ( next ) => update( 'image', next ) }
 							onVideo={ ( next ) => update( 'video', next ) }
+						/>
+						<InstructionEditor
+							value={ form.instruction }
+							errors={ errors }
+							disabled={ busy || readOnly }
+							adapter={ libraryFiles }
+							onChange={ ( next ) =>
+								update( 'instruction', next )
+							}
 						/>
 						<BankFields
 							bankId={ form.bankId }

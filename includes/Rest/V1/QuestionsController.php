@@ -11,6 +11,8 @@ use OhMyLMS\Abstracts\RestController;
 use OhMyLMS\Assessment\ErrorException;
 use OhMyLMS\Assessment\InlineBlanks;
 use OhMyLMS\Assessment\Rubric;
+use OhMyLMS\Instructions\Instruction;
+use OhMyLMS\Instructions\Vtt;
 use OhMyLMS\Assessment\Schema;
 use OhMyLMS\Extensions\Registry;
 use OhMyLMS\Extensions\Settings as ExtensionSettings;
@@ -1177,6 +1179,9 @@ class QuestionsController extends RestController {
 			if ( true === $valid && Rubric::applies( $type ) && array_key_exists( 'rubric', $settings ) ) {
 				$valid = Rubric::check( $settings['rubric'], $settings['score'] ?? null );
 			}
+			if ( true === $valid && array_key_exists( 'instruction', $settings ) ) {
+				$valid = $this->prepare_instruction( $settings );
+			}
 			if ( is_wp_error( $valid ) ) {
 				return $valid;
 			}
@@ -1467,6 +1472,58 @@ class QuestionsController extends RestController {
 			}
 		}
 
+		return true;
+	}
+
+	/**
+	 * Check a voice or video instruction and replace it with the clean stored form.
+	 *
+	 * The recording and its captions are media library attachments; their addresses come from the attachments, never
+	 * from the request. An empty instruction removes it.
+	 *
+	 * @param array $settings Question settings, changed in place.
+	 * @return true|WP_Error 422 `ohmylms_question_invalid_settings` with `data.field`.
+	 */
+	private function prepare_instruction( array &$settings ) {
+		$raw = $settings['instruction'];
+		if ( empty( $raw ) ) {
+			unset( $settings['instruction'] );
+			return true;
+		}
+		$checked = Instruction::check( $raw );
+		if ( is_wp_error( $checked ) ) {
+			$field = (string) ( $checked->get_error_data()['field'] ?? 'instruction' );
+			return $this->invalid( 'ohmylms_question_invalid_settings', $checked->get_error_message(), 'settings.' . $field );
+		}
+		$id = (int) ( $raw['id'] ?? 0 );
+		if ( $id < 1 || 'attachment' !== get_post_type( $id ) || ! Instruction::mime_fits( $checked['kind'], (string) get_post_mime_type( $id ) ) ) {
+			$message = 'audio' === $checked['kind'] ? __( 'Choose an audio file from the media library.', 'ohmylms' ) : __( 'Choose a video file from the media library.', 'ohmylms' );
+			return $this->invalid( 'ohmylms_question_invalid_settings', $message, 'settings.instruction.id' );
+		}
+		$captions_id  = (int) ( $raw['captions_id'] ?? 0 );
+		$captions_url = '';
+		if ( $captions_id ) {
+			if ( 'video' !== $checked['kind'] ) {
+				return $this->invalid( 'ohmylms_question_invalid_settings', __( 'Captions are only for video.', 'ohmylms' ), 'settings.instruction.captions' );
+			}
+			$path = (string) get_attached_file( $captions_id );
+			if ( 'attachment' !== get_post_type( $captions_id ) || Vtt::MIME !== get_post_mime_type( $captions_id ) || '' === $path || ! is_readable( $path ) ) {
+				return $this->invalid( 'ohmylms_question_invalid_settings', __( 'Choose a WebVTT caption file (.vtt).', 'ohmylms' ), 'settings.instruction.captions' );
+			}
+			$valid = Vtt::check( (string) file_get_contents( $path ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reads a media library file of at most 256 KB, checked below.
+			if ( is_wp_error( $valid ) ) {
+				return $this->invalid( 'ohmylms_question_invalid_settings', $valid->get_error_message(), 'settings.instruction.captions' );
+			}
+			$captions_url = (string) wp_get_attachment_url( $captions_id );
+		}
+		$settings['instruction'] = array(
+			'kind'         => $checked['kind'],
+			'id'           => $id,
+			'url'          => (string) wp_get_attachment_url( $id ),
+			'transcript'   => $checked['transcript'],
+			'captions_id'  => $captions_id,
+			'captions_url' => $captions_url,
+		);
 		return true;
 	}
 

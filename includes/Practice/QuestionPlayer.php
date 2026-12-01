@@ -473,6 +473,7 @@ final class QuestionPlayer {
 			if ( ! empty( $view['image_src'] ) ) {
 				echo '<img class="question-image" src="' . esc_url( $view['image_src'] ) . '" alt="">';
 			}
+			\OhMyLMS\Instructions\Player::render( $view['settings']['instruction'] ?? null );
 			\OhMyLMS\Extensions\QuestionTypes::render( $view, array( 'id' => (int) $session['id'] ) );
 			$result['questions'][] = array(
 				'id'       => (int) $item['id'],

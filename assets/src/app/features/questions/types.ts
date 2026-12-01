@@ -1,3 +1,5 @@
+import type { InstructionValue } from '../instructions/public';
+
 /** Lifecycle state of a question: archived wins over approved, otherwise draft. */
 export type QuestionStatus = 'draft' | 'approved' | 'archived';
 
@@ -343,6 +345,8 @@ export interface FormState {
 	skills: SkillMap;
 	/** Marking rubric of short and long text questions; empty for other types. */
 	rubric: RubricCriterionForm[];
+	/** Voice or video instruction shown above the question. */
+	instruction: InstructionValue;
 	/** Extension settings by namespace. */
 	extension: ExtensionValues;
 }
