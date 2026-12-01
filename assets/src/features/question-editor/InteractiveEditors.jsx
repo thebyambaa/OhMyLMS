@@ -12,6 +12,7 @@ import {
 	TextareaControl,
 } from '@wordpress/components';
 import { VisualPreview } from './VisualEditors';
+import { PictureField } from './PictureField.jsx';
 import {
 	dropdownAnswers,
 	dropdownSettings,
@@ -487,6 +488,9 @@ function TagItemsRow( { bucket, index, value, onChange } ) {
 	const mine = items.filter(
 		( item ) => ( key[ item.id ] || '' ) === bucket.id
 	);
+	// Typed items are tags; an item with a picture is edited in its own row below.
+	const plain = mine.filter( ( item ) => ! item.image_url );
+	const pictured = mine.filter( ( item ) => item.image_url );
 	const label = bucket.id
 		? bucket.label ||
 			sprintf(
@@ -507,7 +511,7 @@ function TagItemsRow( { bucket, index, value, onChange } ) {
 			.map( ( part ) => part.trim() )
 			.filter( Boolean );
 		const kept = [];
-		const pool = [ ...mine ];
+		const pool = [ ...plain ];
 		/** @type {{id: string, text: string}[]} */
 		const added = [];
 		texts.forEach( ( text ) => {
@@ -535,16 +539,79 @@ function TagItemsRow( { bucket, index, value, onChange } ) {
 			key: nextKey,
 		} );
 	};
+	const setItem = ( /** @type {string} */ id, /** @type {Data} */ patch ) =>
+		onChange( {
+			items: items.map( ( item ) =>
+				item.id === id ? { ...item, ...patch } : item
+			),
+		} );
+	const removeItem = ( /** @type {string} */ id ) => {
+		const nextKey = { ...key };
+		delete nextKey[ id ];
+		onChange( {
+			items: items.filter( ( item ) => item.id !== id ),
+			key: nextKey,
+		} );
+	};
+	const addPicture = (
+		/** @type {{image_url: string, alt: string}} */ picture
+	) => {
+		const id = nextId( items, 'i' );
+		onChange( {
+			items: [ ...items, { id, text: '', ...picture } ],
+			key: bucket.id ? { ...key, [ id ]: bucket.id } : key,
+		} );
+	};
 	return (
 		<div className="ohmylms-interactive-row ohmylms-tag-row">
 			<FormTokenField
 				__next40pxDefaultSize
 				label={ label }
-				value={ mine.map( ( item ) => item.text ) }
+				value={ plain.map( ( item ) => item.text ) }
 				onChange={ setTags }
 				tokenizeOnSpace={ false }
 				tokenizeOnBlur
 				placeholder={ __( 'Type here …', 'ohmylms' ) }
+			/>
+			{ pictured.map( ( item, position ) => (
+				<div key={ item.id } className="ohmylms-picture-item">
+					<PictureField
+						label={ sprintf(
+							/* translators: %d: picture number. */ __(
+								'Picture %d',
+								'ohmylms'
+							),
+							position + 1
+						) }
+						value={ item }
+						needsAlt={ ! String( item.text || '' ).trim() }
+						onChange={ ( picture ) =>
+							picture
+								? setItem( item.id, picture )
+								: removeItem( item.id )
+						}
+					/>
+					<TextControl
+						__next40pxDefaultSize
+						label={ __(
+							'Words beside the picture (optional)',
+							'ohmylms'
+						) }
+						value={ item.text || '' }
+						onChange={ ( text ) => setItem( item.id, { text } ) }
+					/>
+				</div>
+			) ) }
+			<PictureField
+				label={ sprintf(
+					/* translators: %s: group name. */ __(
+						'Add a picture item to %s',
+						'ohmylms'
+					),
+					label
+				) }
+				value={ {} }
+				onChange={ ( picture ) => picture && addPicture( picture ) }
 			/>
 		</div>
 	);
@@ -593,6 +660,26 @@ export function CategorizeEditor( { value, onChange } ) {
 							setBucket( bucket.id, {
 								label,
 							} )
+						}
+					/>
+					<PictureField
+						label={ sprintf(
+							/* translators: %d: group number. */ __(
+								'Picture for group %d',
+								'ohmylms'
+							),
+							index + 1
+						) }
+						value={ bucket }
+						needsAlt={ ! String( bucket.label || '' ).trim() }
+						onChange={ ( picture ) =>
+							setBucket(
+								bucket.id,
+								picture || {
+									image_url: undefined,
+									alt: undefined,
+								}
+							)
 						}
 					/>
 					<Button

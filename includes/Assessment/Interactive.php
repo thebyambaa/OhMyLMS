@@ -129,8 +129,10 @@ final class Interactive {
 				$view['buckets'] = array_map(
 					static function ( $bucket ) {
 						return array(
-							'id'    => (string) ( $bucket['id'] ?? '' ),
-							'label' => (string) ( $bucket['label'] ?? '' ),
+							'id'        => (string) ( $bucket['id'] ?? '' ),
+							'label'     => (string) ( $bucket['label'] ?? '' ),
+							'image_url' => (string) ( $bucket['image_url'] ?? '' ),
+							'alt'       => (string) ( $bucket['alt'] ?? '' ),
 						);
 					},
 					array_values( (array) ( $settings['buckets'] ?? array() ) )
@@ -142,6 +144,7 @@ final class Interactive {
 								'id'        => (string) ( $item['id'] ?? '' ),
 								'text'      => (string) ( $item['text'] ?? '' ),
 								'image_url' => (string) ( $item['image_url'] ?? '' ),
+								'alt'       => (string) ( $item['alt'] ?? '' ),
 							);
 						},
 						array_values( (array) ( $settings['items'] ?? array() ) )
@@ -266,6 +269,38 @@ final class Interactive {
 				return isset( $settings['answer'] );
 		}
 		return false;
+	}
+
+	/** Longest picture description kept with an item or group. */
+	const ALT_MAX = 200;
+
+	/**
+	 * What is wrong with the picture of a category item or group, if anything.
+	 *
+	 * A picture must be a web address and have a description unless words sit beside it, so every picture has a
+	 * name a screen reader can announce.
+	 *
+	 * @param mixed $entry     Item or group settings.
+	 * @param bool  $has_words Whether the entry also has its own text.
+	 * @return string|null A message, or null when the picture is fine or absent.
+	 */
+	public static function picture_problem( $entry, $has_words ) {
+		$url = trim( (string) ( ( (array) $entry )['image_url'] ?? '' ) );
+		$alt = trim( (string) ( ( (array) $entry )['alt'] ?? '' ) );
+		if ( '' === $url ) {
+			return null;
+		}
+		if ( ! preg_match( '#^https?://#i', $url ) ) {
+			return __( 'A picture must be a web address starting with http:// or https://.', 'ohmylms' );
+		}
+		if ( mb_strlen( $alt ) > self::ALT_MAX ) {
+			/* translators: %d: maximum length. */
+			return sprintf( __( 'Keep a picture description to %d characters or fewer.', 'ohmylms' ), self::ALT_MAX );
+		}
+		if ( '' === $alt && ! $has_words ) {
+			return __( 'Describe each picture that has no words beside it.', 'ohmylms' );
+		}
+		return null;
 	}
 
 	/**
@@ -733,14 +768,30 @@ final class Interactive {
 				$buckets = array_column( (array) ( $settings['buckets'] ?? array() ), 'id' );
 				$items   = (array) ( $settings['items'] ?? array() );
 				$key     = (array) ( $settings['key'] ?? array() );
-				if ( count( $buckets ) < 2 || count( array_unique( $buckets ) ) !== count( $buckets ) || count( array_filter( array_column( (array) $settings['buckets'], 'label' ), 'strlen' ) ) !== count( $buckets ) ) {
-					return __( 'Add at least two labelled groups with unique IDs.', 'ohmylms' ); }
+				$named   = array_filter(
+					(array) $settings['buckets'],
+					static function ( $bucket ) {
+						return '' !== trim( (string) ( $bucket['label'] ?? '' ) ) || '' !== trim( (string) ( $bucket['image_url'] ?? '' ) );
+					}
+				);
+				if ( count( $buckets ) < 2 || count( array_unique( $buckets ) ) !== count( $buckets ) || count( $named ) !== count( $buckets ) ) {
+					return __( 'Add at least two groups with unique IDs, each with a label or a picture.', 'ohmylms' ); }
+				foreach ( (array) $settings['buckets'] as $bucket ) {
+					$has_label = '' !== trim( (string) ( $bucket['label'] ?? '' ) );
+					$problem   = self::picture_problem( $bucket, $has_label );
+					if ( null !== $problem ) {
+						return $problem; }
+				}
 				if ( ! $items || count( array_unique( array_column( $items, 'id' ) ) ) !== count( $items ) ) {
 					return __( 'Add items with unique IDs.', 'ohmylms' ); }
 				foreach ( $items as $item ) {
 					$id = (string) ( $item['id'] ?? '' );
 					if ( trim( (string) ( $item['text'] ?? '' ) ) === '' && empty( $item['image_url'] ) ) {
 						return __( 'Every item needs text or an image.', 'ohmylms' ); }
+					$has_words = '' !== trim( (string) ( $item['text'] ?? '' ) );
+					$problem   = self::picture_problem( $item, $has_words );
+					if ( null !== $problem ) {
+						return $problem; }
 					if ( ! isset( $key[ $id ] ) || ! in_array( (string) $key[ $id ], array_map( 'strval', $buckets ), true ) ) {
 						return __( 'Every item must belong to one of the groups.', 'ohmylms' ); }
 				}

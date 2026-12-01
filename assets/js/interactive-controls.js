@@ -14,6 +14,25 @@
 	var MARKER =
 		/\[\[ohmylms-math:latex:(?:inline|display)\]\][\s\S]{1,2000}?\[\[\/ohmylms-math\]\]|\{([a-z0-9_-]{1,20})\}/gi;
 
+	// Touch and pen drags are turned into the browser's drag events by a small module, loaded only on touch devices.
+	var scriptUrl = document.currentScript && document.currentScript.src;
+	var touchDrag;
+	function loadTouchDrag() {
+		if ( ! touchDrag ) {
+			var touch =
+				'ontouchstart' in window || ( navigator.maxTouchPoints || 0 ) > 0;
+			touchDrag =
+				touch && scriptUrl
+					? import(
+							new URL( '../interactivity/pointer-drag.mjs', scriptUrl ).href
+						).catch( function () {
+							return null;
+						} )
+					: Promise.resolve( null );
+		}
+		return touchDrag;
+	}
+
 	function el( tag, attrs, children ) {
 		var node = document.createElement( tag );
 		Object.keys( attrs || {} ).forEach( function ( name ) {
@@ -97,19 +116,26 @@
 		var zones = el( 'div', { class: 'ohmylms-cat-groups' } );
 		var drops = {};
 		buckets.forEach( function ( bucket ) {
+			// A group may be a picture alone; its description names it then.
+			var name = bucket.label || bucket.alt || '';
 			var drop = el( 'div', { class: 'ohmylms-cat-drop' } );
 			drops[ bucket.id ] = drop;
 			var place = el( 'button', {
 				type: 'button',
 				class: 'ohmylms-cat-place',
-				text: bucket.label,
 			} );
+			if ( bucket.image_url ) {
+				place.appendChild(
+					el( 'img', { src: bucket.image_url, alt: '' } )
+				);
+			}
+			place.appendChild( document.createTextNode( name ) );
 			var zone = el(
 				'div',
 				{
 					class: 'ohmylms-cat-bucket',
 					role: 'group',
-					'aria-label': bucket.label,
+					'aria-label': name,
 				},
 				[ place, drop ]
 			);
@@ -117,7 +143,7 @@
 				item.select.value = bucket.id;
 				changed( item.select );
 				selected = null;
-				status.textContent = item.text + ' → ' + bucket.label;
+				status.textContent = item.text + ' → ' + name;
 				render();
 			}
 			place.addEventListener( 'click', function () {
@@ -229,6 +255,18 @@
 		root.appendChild( bank );
 		root.appendChild( zones );
 		root.appendChild( status );
+		loadTouchDrag().then( function ( touch ) {
+			if ( touch ) {
+				touch.bridgeTouchDrag( root, {
+					// Not tied to the draggable attribute: the bridge switches it off while a finger is down.
+					itemSelector: '.ohmylms-tile:not(.ohmylms-tile-slot)',
+					targetSelector: '.ohmylms-cat-bucket, .ohmylms-cat-bank',
+					announce: function ( text ) {
+						status.textContent = text;
+					},
+				} );
+			}
+		} );
 		render();
 	}
 
@@ -565,13 +603,16 @@
 				select.appendChild( el( 'option', { value: '', text: '…' } ) );
 				( settings.buckets || [] ).forEach( function ( bucket ) {
 					select.appendChild(
-						el( 'option', { value: bucket.id, text: bucket.label } )
+						el( 'option', {
+							value: bucket.id,
+							text: bucket.label || bucket.alt || '',
+						} )
 					);
 				} );
 				var label = el( 'label', {}, [
 					el( 'span', {
 						class: 'ohmylms-cat-label',
-						text: item.text,
+						text: item.text || item.alt || '',
 					} ),
 					select,
 				] );
@@ -583,7 +624,7 @@
 							item.image_url
 								? el( 'img', {
 										src: item.image_url,
-										alt: item.text,
+										alt: '',
 									} )
 								: null,
 							label,

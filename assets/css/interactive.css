@@ -75,7 +75,7 @@
 }
 
 .ohmylms-tile {
-	min-height: 44px;
+	min-height: 48px;
 	padding: var(--oml-space-2) var(--oml-space-4);
 	border: 2px solid var(--oml-border);
 	border-radius: var(--oml-radius-control);
@@ -130,6 +130,7 @@
 
 .ohmylms-cat-place {
 	width: 100%;
+	min-height: 48px;
 	padding: var(--oml-space-2);
 	border: 0;
 	background: transparent;
@@ -137,6 +138,13 @@
 	font: inherit;
 	font-weight: var(--oml-weight-strong);
 	cursor: pointer;
+}
+
+.ohmylms-cat-place img {
+	display: block;
+	max-width: 96px;
+	max-height: 64px;
+	margin: 0 auto var(--oml-space-1);
 }
 
 .ohmylms-expression-input {
@@ -517,6 +525,99 @@
 .ohmylms-grid-cell:focus-visible {
 	outline: 3px solid var(--oml-focus);
 	outline-offset: 1px;
+}
+
+/* Question editors: pictures and built-in shapes for items, groups and options */
+.ohmylms-picture-field {
+	flex: 1 1 100%;
+	min-width: 0;
+}
+
+.ohmylms-picture-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--oml-space-2);
+}
+
+.ohmylms-picture-current {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--oml-space-3);
+	align-items: flex-start;
+}
+
+.ohmylms-picture-current > img {
+	width: 72px;
+	height: 72px;
+	object-fit: contain;
+	border: 1px solid var(--oml-border);
+	border-radius: var(--oml-radius, 8px);
+}
+
+.ohmylms-picture-details {
+	display: grid;
+	flex: 1 1 200px;
+	gap: var(--oml-space-2);
+	justify-items: start;
+}
+
+.ohmylms-picture-item {
+	display: grid;
+	flex: 1 1 100%;
+	gap: var(--oml-space-2);
+	padding: var(--oml-space-2) 0;
+	border-top: 1px solid var(--oml-border);
+}
+
+.ohmylms-shape-gallery {
+	display: grid;
+	gap: var(--oml-space-2);
+	margin-top: var(--oml-space-2);
+}
+
+.ohmylms-shape-colours,
+.ohmylms-shape-grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--oml-space-2);
+}
+
+.ohmylms-shape-colour {
+	box-sizing: border-box;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 2px solid var(--oml-border);
+	border-radius: 50%;
+	cursor: pointer;
+}
+
+.ohmylms-shape-colour[aria-checked="true"] {
+	outline: 2px solid var(--wp-admin-theme-color, var(--oml-primary));
+	outline-offset: 2px;
+}
+
+.ohmylms-shape-choice {
+	box-sizing: border-box;
+	width: 56px;
+	height: 56px;
+	padding: var(--oml-space-1);
+	border: 1px solid var(--oml-border);
+	border-radius: var(--oml-radius, 8px);
+	background: transparent;
+	cursor: pointer;
+}
+
+.ohmylms-shape-choice:focus-visible,
+.ohmylms-shape-colour:focus-visible {
+	outline: 2px solid var(--wp-admin-theme-color, var(--oml-primary));
+	outline-offset: 2px;
+}
+
+.ohmylms-shape-choice img {
+	display: block;
+	width: 100%;
+	height: 100%;
 }
 
 /* Question editors (admin): rows of fields, and the randomize panel */
