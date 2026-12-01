@@ -2980,3 +2980,119 @@
 	border-color: var(--hub-accent);
 	font-weight: 700;
 }
+
+
+.ohmylms-student-hub .oml-family-switcher {
+	margin: 0 0 16px;
+}
+
+.ohmylms-student-hub .oml-family-switcher-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ohmylms-student-hub .oml-family-switcher .is-current {
+	border-color: var(--hub-accent);
+	background: var(--hub-selected-bg);
+	font-weight: 700;
+}
+
+.ohmylms-student-hub .oml-family-switcher-count {
+	margin-inline-start: 6px;
+	font-weight: 700;
+}
+
+/* A photo with the learner's drawing laid over it: the box shrinks to the picture so the drawing lines up. */
+.ohmylms-student-hub .oml-journal-photo {
+	position: relative;
+	display: inline-block;
+	max-width: 100%;
+	line-height: 0;
+}
+
+.ohmylms-student-hub .oml-journal-media .oml-journal-photo img,
+.ohmylms-student-hub .oml-journal-photo .oml-journal-preview {
+	width: auto;
+	height: auto;
+	max-width: 100%;
+	max-height: 360px;
+	object-fit: fill;
+}
+
+.ohmylms-student-hub .oml-journal-photo-drawing {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	color: var(--oml-danger);
+	pointer-events: none;
+}
+
+.ohmylms-student-hub .oml-journal-photo-drawing.is-drawing {
+	pointer-events: auto;
+	cursor: crosshair;
+	touch-action: none;
+	outline: 3px solid var(--hub-accent);
+}
+
+.ohmylms-student-hub .oml-journal-photo-tools {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 8px 0;
+}
+
+
+.ohmylms-student-hub .oml-journal-folder-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0 0 12px;
+	padding: 0;
+	list-style: none;
+}
+
+.ohmylms-student-hub .oml-journal-folder-list .is-current {
+	border-color: var(--hub-accent);
+	background: var(--hub-selected-bg);
+	font-weight: 700;
+}
+
+.ohmylms-student-hub .oml-journal-folder-tools {
+	margin: 0 0 12px;
+}
+
+.ohmylms-student-hub .oml-journal-folder-form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 8px 0;
+}
+
+.ohmylms-student-hub .oml-journal-organise {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-block-start: 8px;
+}
+
+.ohmylms-student-hub .oml-journal-move {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.ohmylms-student-hub .oml-journal-star-chip {
+	border-color: var(--hub-accent);
+	font-weight: 700;
+}
+
+.ohmylms-student-hub .oml-journal-year {
+	margin: 16px 0 8px;
+}

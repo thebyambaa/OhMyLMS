@@ -90,3 +90,28 @@
 	padding: 0 var(--oml-space-2, 0.5rem);
 	font-weight: var(--oml-weight-medium, 500);
 }
+
+/* A photo with the learner's drawing over it: the box shrinks to the picture so the drawing lines up. */
+.oml-review .oml-journal-photo {
+	position: relative;
+	display: inline-block;
+	max-width: 100%;
+	line-height: 0;
+}
+
+.oml-review .oml-journal-media .oml-journal-photo img {
+	width: auto;
+	height: auto;
+	max-width: 100%;
+	max-height: 16rem;
+	object-fit: fill;
+}
+
+.oml-review .oml-journal-photo-drawing {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	color: var(--oml-danger);
+	pointer-events: none;
+}

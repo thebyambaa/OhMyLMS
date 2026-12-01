@@ -30,6 +30,13 @@ $home_labels = array(
 	'assignment' => __( 'Assignment submitted', 'ohmylms' ),
 	'practice'   => __( 'Practice completed', 'ohmylms' ),
 );
+ohmylms_get_template(
+	'student-hub/parent-switcher.php',
+	array(
+		'switcher_student' => $home_child,
+		'switcher_school'  => 0,
+	)
+);
 ?>
 <section class="oml-hub-card oml-hub-settings-card oml-hub-family-report">
 	<a class="oml-hub-pill" href="<?php echo esc_url( ParentWorkspace::url() ); ?>">&larr; <?php esc_html_e( 'My children', 'ohmylms' ); ?></a>

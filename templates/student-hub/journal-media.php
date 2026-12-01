@@ -17,7 +17,14 @@ $journal_label = '' !== $journal_media['alt'] ? $journal_media['alt'] : $journal
 ?>
 <div class="oml-journal-media" data-kind="<?php echo esc_attr( $journal_media['kind'] ); ?>">
 	<?php if ( 'photo' === $journal_media['kind'] && $journal_media['url'] ) : ?>
-		<img src="<?php echo esc_url( $journal_media['url'] ); ?>" alt="<?php echo esc_attr( $journal_label ); ?>" loading="lazy" decoding="async">
+		<?php if ( ! empty( $journal_media['drawing'] ) ) : ?>
+			<span class="oml-journal-photo">
+				<img src="<?php echo esc_url( $journal_media['url'] ); ?>" alt="<?php echo esc_attr( $journal_label ); ?>" loading="lazy" decoding="async">
+				<svg class="oml-journal-photo-drawing" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="<?php echo esc_attr( $journal_media['drawing'] ); ?>" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+			</span>
+		<?php else : ?>
+			<img src="<?php echo esc_url( $journal_media['url'] ); ?>" alt="<?php echo esc_attr( $journal_label ); ?>" loading="lazy" decoding="async">
+		<?php endif; ?>
 	<?php elseif ( 'draw' === $journal_media['kind'] && $journal_media['drawing'] ) : ?>
 		<svg class="oml-journal-drawing" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="<?php echo esc_attr( $journal_label ); ?>" focusable="false"><path d="<?php echo esc_attr( $journal_media['drawing'] ); ?>" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
 	<?php elseif ( 'audio' === $journal_media['kind'] && $journal_media['url'] ) : ?>

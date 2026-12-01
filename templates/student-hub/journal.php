@@ -7,7 +7,9 @@
 
 use OhMyLMS\Instructions\Player as InstructionPlayer;
 use OhMyLMS\Journal\Access as JournalAccess;
+use OhMyLMS\Journal\Actions as JournalActions;
 use OhMyLMS\Journal\Media as JournalMedia;
+use OhMyLMS\Journal\Portfolio as JournalPortfolio;
 use OhMyLMS\Journal\Rules;
 use OhMyLMS\Journal\Schema as JournalSchema;
 use OhMyLMS\Journal\Service as Journal;
@@ -19,6 +21,27 @@ $journal_classes = JournalAccess::learner_classes();
 $journal_posts   = Journal::mine();
 $journal_kinds   = Journal::kind_labels();
 $journal_status  = Journal::status_labels();
+$journal_folders = JournalPortfolio::folders();
+$journal_flash   = JournalActions::flash();
+// Which part of the journal is open: everything, the portfolio, posts with no folder, or one folder.
+// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only filter in the address; nothing changes.
+$journal_view = isset( $_GET['journal_folder'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['journal_folder'] ) ) : '';
+if ( 'highlights' !== $journal_view && 'none' !== $journal_view && ! ( ctype_digit( $journal_view ) && in_array( (int) $journal_view, array_column( $journal_folders, 'id' ), true ) ) ) {
+	$journal_view = '';
+}
+if ( 'highlights' === $journal_view ) {
+	$journal_groups = JournalPortfolio::by_year();
+} else {
+	$journal_shown  = array_values(
+		array_filter(
+			$journal_posts,
+			static function ( $post ) use ( $journal_view ) {
+				return '' === $journal_view || ( 'none' === $journal_view ? 0 === (int) $post['folder_id'] : (int) $post['folder_id'] === (int) $journal_view );
+			}
+		)
+	);
+	$journal_groups = $journal_shown ? array( '' => $journal_shown ) : array();
+}
 // Prompts stay listed until the teacher approves the learner's answer; the answer then lives in the journal below.
 $journal_prompts = array_values(
 	array_filter(
@@ -219,15 +242,35 @@ $journal_widgets = array(
 					?>
 				</p>
 			<?php endif; ?>
+			<?php if ( $journal_flash ) : ?>
+				<p class="oml-journal-flash" role="status"><?php echo esc_html( $journal_flash['error'] ?? $journal_flash['message'] ?? '' ); ?></p>
+			<?php endif; ?>
+			<?php if ( $journal_posts ) : ?>
+				<?php
+				ohmylms_get_template(
+					'student-hub/journal-folders.php',
+					array(
+						'journal_folders' => $journal_folders,
+						'journal_view'    => $journal_view,
+					)
+				);
+				?>
+			<?php endif; ?>
 			<?php if ( ! $journal_posts ) : ?>
 				<div class="oml-hub-empty"><p><?php esc_html_e( 'Nothing here yet. Add your first piece of work above.', 'ohmylms' ); ?></p></div>
+			<?php elseif ( ! $journal_groups ) : ?>
+				<div class="oml-hub-empty"><p><?php echo esc_html( 'highlights' === $journal_view ? __( 'Your portfolio is empty. Add approved work to it from your journal.', 'ohmylms' ) : __( 'Nothing in this folder yet.', 'ohmylms' ) ); ?></p></div>
 			<?php else : ?>
+				<?php foreach ( $journal_groups as $journal_group_label => $journal_group_posts ) : ?>
+					<?php if ( '' !== (string) $journal_group_label ) : ?>
+						<h3 class="oml-journal-year"><?php echo esc_html( $journal_group_label ); ?></h3>
+					<?php endif; ?>
 				<ul class="oml-journal-posts">
-					<?php foreach ( $journal_posts as $journal_post ) : ?>
+					<?php foreach ( $journal_group_posts as $journal_post ) : ?>
 						<li class="oml-hub-card oml-journal-post" data-status="<?php echo esc_attr( $journal_post['status'] ); ?>" id="<?php echo esc_attr( 'journal-post-' . $journal_post['id'] ); ?>">
 							<?php ohmylms_get_template( 'student-hub/journal-items.php', array( 'journal_post' => $journal_post ) ); ?>
 							<div class="oml-journal-post-body">
-								<p class="oml-journal-meta"><?php echo ! empty( $journal_post['is_new'] ) ? '<span class="oml-hub-chip oml-journal-new-chip">' . esc_html__( 'New', 'ohmylms' ) . '</span> ' : ''; ?><span class="oml-hub-chip oml-journal-status-chip" data-status="<?php echo esc_attr( $journal_post['status'] ); ?>"><?php echo esc_html( $journal_post['status_label'] ); ?></span> <?php echo esc_html( Journal::kinds_text( $journal_post['kinds'] ) ); ?> · <?php echo esc_html( $journal_post['class_name'] ); ?></p>
+								<p class="oml-journal-meta"><?php echo ! empty( $journal_post['highlight'] ) ? '<span class="oml-hub-chip oml-journal-star-chip">' . esc_html__( 'In my portfolio', 'ohmylms' ) . '</span> ' : ''; ?><?php echo ! empty( $journal_post['is_new'] ) ? '<span class="oml-hub-chip oml-journal-new-chip">' . esc_html__( 'New', 'ohmylms' ) . '</span> ' : ''; ?><span class="oml-hub-chip oml-journal-status-chip" data-status="<?php echo esc_attr( $journal_post['status'] ); ?>"><?php echo esc_html( $journal_post['status_label'] ); ?></span> <?php echo esc_html( Journal::kinds_text( $journal_post['kinds'] ) ); ?> · <?php echo esc_html( $journal_post['class_name'] ); ?></p>
 								<?php if ( $journal_post['prompt'] ) : ?>
 									<p class="oml-journal-prompt-ref">
 										<?php
@@ -288,10 +331,20 @@ $journal_widgets = array(
 										<?php endif; ?>
 									</p>
 								<?php endif; ?>
+								<?php
+								ohmylms_get_template(
+									'student-hub/journal-organise.php',
+									array(
+										'journal_post'    => $journal_post,
+										'journal_folders' => $journal_folders,
+									)
+								);
+								?>
 							</div>
 						</li>
 					<?php endforeach; ?>
 				</ul>
+				<?php endforeach; ?>
 			<?php endif; ?>
 		</section>
 	<?php endif; ?>

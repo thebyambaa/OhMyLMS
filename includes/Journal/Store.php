@@ -310,6 +310,91 @@ final class Store {
 	}
 
 	/**
+	 * A learner's highlighted, approved posts across every class, newest first.
+	 *
+	 * @param int $student_id Learner ID.
+	 * @param int $limit      Most posts to return.
+	 * @return array
+	 */
+	public static function highlights( $student_id, $limit ) {
+		global $wpdb;
+		return (array) $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE student_id=%d AND highlight=1 AND status='approved' ORDER BY reviewed_at DESC,id DESC LIMIT %d", Schema::table( 'posts' ), (int) $student_id, (int) $limit ), ARRAY_A );
+	}
+
+	/**
+	 * A learner's folders, A to Z, with how many posts each holds.
+	 *
+	 * @param int $student_id Learner ID.
+	 * @return array[] Each {id, student_id, name, count}.
+	 */
+	public static function folders( $student_id ) {
+		global $wpdb;
+		$rows = (array) $wpdb->get_results( $wpdb->prepare( 'SELECT f.id,f.student_id,f.name,(SELECT COUNT(*) FROM %i p WHERE p.folder_id=f.id AND p.student_id=f.student_id) AS count FROM %i f WHERE f.student_id=%d ORDER BY f.name,f.id LIMIT 100', Schema::table( 'posts' ), Schema::table( 'folders' ), (int) $student_id ), ARRAY_A );
+		foreach ( $rows as &$row ) {
+			$row['id']    = (int) $row['id'];
+			$row['count'] = (int) $row['count'];
+		}
+		return $rows;
+	}
+
+	/**
+	 * One folder.
+	 *
+	 * @param int $id Folder ID.
+	 * @return array|null
+	 */
+	public static function folder( $id ) {
+		global $wpdb;
+		$row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id=%d', Schema::table( 'folders' ), (int) $id ), ARRAY_A );
+		return $row ? $row : null;
+	}
+
+	/**
+	 * Add a folder.
+	 *
+	 * @param int    $student_id Learner ID.
+	 * @param string $name       Folder name.
+	 * @return int New ID.
+	 * @throws \RuntimeException When the row cannot be written.
+	 */
+	public static function insert_folder( $student_id, $name ) {
+		global $wpdb;
+		if ( ! $wpdb->insert(
+			Schema::table( 'folders' ),
+			array(
+				'student_id' => (int) $student_id,
+				'name'       => (string) $name,
+				'created_at' => self::now(),
+			)
+		) ) {
+			throw new \RuntimeException( esc_html__( 'The folder could not be saved.', 'ohmylms' ), 500 );
+		}
+		return (int) $wpdb->insert_id;
+	}
+
+	/**
+	 * Rename a folder.
+	 *
+	 * @param int    $id   Folder ID.
+	 * @param string $name New name.
+	 */
+	public static function rename_folder( $id, $name ) {
+		global $wpdb;
+		$wpdb->update( Schema::table( 'folders' ), array( 'name' => (string) $name ), array( 'id' => (int) $id ) );
+	}
+
+	/**
+	 * Delete a folder; its posts stay, with no folder.
+	 *
+	 * @param int $id Folder ID.
+	 */
+	public static function delete_folder( $id ) {
+		global $wpdb;
+		$wpdb->update( Schema::table( 'posts' ), array( 'folder_id' => 0 ), array( 'folder_id' => (int) $id ) );
+		$wpdb->delete( Schema::table( 'folders' ), array( 'id' => (int) $id ) );
+	}
+
+	/**
 	 * Posts in a status for a set of classes, oldest submission first.
 	 *
 	 * @param int[]|null $class_ids Class IDs, or null for every class (site owner).

@@ -218,16 +218,19 @@ try {
 			)
 		);
 	}
-	journal_video_row(
-		'guardian_links',
-		array(
-			'school_id'        => $journal_state['school'],
-			'guardian_user_id' => $journal_users['guardian'],
-			'student_user_id'  => $journal_users['learner'],
-			'approved_by'      => 1,
-			'approved_at'      => $journal_now,
-		)
-	);
+	// The guardian follows both learners, so the family pages have a child switcher.
+	foreach ( array( 'learner', 'peer' ) as $journal_child ) {
+		journal_video_row(
+			'guardian_links',
+			array(
+				'school_id'        => $journal_state['school'],
+				'guardian_user_id' => $journal_users['guardian'],
+				'student_user_id'  => $journal_users[ $journal_child ],
+				'approved_by'      => 1,
+				'approved_at'      => $journal_now,
+			)
+		);
+	}
 	$journal_state['base']    = home_url();
 	$journal_state['rest']    = rest_url( 'ohmylms/v1/journal' );
 	$journal_state['journal'] = Hub::url( 'journal' );

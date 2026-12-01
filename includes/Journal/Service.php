@@ -350,6 +350,17 @@ final class Service {
 		return $out;
 	}
 
+	/**
+	 * Present post rows the way the learner sees them (used by the portfolio).
+	 *
+	 * @param array[] $rows Post rows.
+	 * @param string  $view learner, staff or family.
+	 * @return array
+	 */
+	public static function present_rows( array $rows, $view ) {
+		return self::present_many( $rows, $view );
+	}
+
 	/** Remember that the signed-in learner has now seen every reply. */
 	public static function mark_seen() {
 		if ( is_user_logged_in() ) {
@@ -886,10 +897,21 @@ final class Service {
 		if ( in_array( $kind, Rules::FILE_KINDS, true ) ) {
 			$asset = Store::asset( absint( $input['asset_id'] ?? 0 ) );
 			self::need( $asset && (int) $asset['owner_id'] === (int) $owner && $kind === $asset['kind'] && in_array( (int) $asset['post_id'], array( 0, (int) $post_id ), true ), __( 'Upload your file first.', 'ohmylms' ), 400 );
-			return array(
+			$out = array(
 				'id'       => (int) $asset['id'],
 				'alt_text' => $alt,
 			);
+			if ( 'photo' === $kind ) {
+				// A photo may carry the learner's drawing over it; sending none clears an earlier one.
+				$drawn = $input['points'] ?? '';
+				$out['draw_json'] = null;
+				if ( ! empty( $drawn ) ) {
+					$points = Rules::points( $drawn );
+					self::need( $points, __( 'The drawing on the photo could not be read. Draw it again.', 'ohmylms' ), 400 );
+					$out['draw_json'] = wp_json_encode( $points );
+				}
+			}
+			return $out;
 		}
 		if ( 'draw' === $kind ) {
 			$points = Rules::points( $input['points'] ?? '' );
@@ -926,14 +948,15 @@ final class Service {
 			$kind = $item['kind'];
 			unset( $item['kind'] );
 			if ( ! empty( $item['id'] ) ) {
-				Store::update_asset(
-					(int) $item['id'],
-					array(
-						'post_id'  => $post_id,
-						'alt_text' => $item['alt_text'],
-						'position' => $position,
-					)
+				$changes = array(
+					'post_id'  => $post_id,
+					'alt_text' => $item['alt_text'],
+					'position' => $position,
 				);
+				if ( array_key_exists( 'draw_json', $item ) ) {
+					$changes['draw_json'] = $item['draw_json'];
+				}
+				Store::update_asset( (int) $item['id'], $changes );
 				continue;
 			}
 			Store::insert_asset(
@@ -1032,7 +1055,7 @@ final class Service {
 	 * @return array
 	 */
 	private static function present_item( array $asset, $view ) {
-		$points = 'draw' === $asset['kind'] ? Rules::points( (string) $asset['draw_json'] ) : null;
+		$points = in_array( $asset['kind'], array( 'draw', 'photo' ), true ) ? Rules::points( (string) $asset['draw_json'] ) : null;
 		return array(
 			'id'      => (int) $asset['id'],
 			'kind'    => (string) $asset['kind'],
@@ -1119,6 +1142,10 @@ final class Service {
 			$out['scores']    = (object) ( is_array( $earned ) ? $earned : array() );
 			$out['score']     = (float) $row['score'];
 			$out['score_max'] = (float) $row['score_max'];
+		}
+		$out['highlight'] = ! empty( $row['highlight'] );
+		if ( 'learner' === $view ) {
+			$out['folder_id'] = (int) ( $row['folder_id'] ?? 0 );
 		}
 		if ( 'family' !== $view ) {
 			$out['review_comment'] = (string) $row['review_comment'];

@@ -58,6 +58,9 @@ final class Rules {
 
 	const FAMILY_COMMENT_MAX = 500;
 
+	/** Longest folder name. */
+	const FOLDER_MAX = 60;
+
 	const CAPTION_MAX = 500;
 	const COMMENT_MAX = 1000;
 	const NOTE_MAX    = 5000;
@@ -115,6 +118,16 @@ final class Rules {
 		$reviewed = strtotime( $reviewed_at . ' UTC' );
 		$seen     = is_string( $seen_at ) && '' !== $seen_at ? strtotime( $seen_at . ' UTC' ) : 0;
 		return false !== $reviewed && $reviewed > $seen && $reviewed >= $now - self::NEW_REPLY_DAYS * 86400;
+	}
+
+	/**
+	 * A folder name as stored: one trimmed line, or '' when empty or too long.
+	 *
+	 * @param mixed $value Raw text, already stripped of tags.
+	 * @return string
+	 */
+	public static function folder_name( $value ) {
+		return self::line( $value, self::FOLDER_MAX );
 	}
 
 	/**

@@ -16,9 +16,11 @@ require $journal_site . '/wp-load.php';
 
 use OhMyLMS\Downloads\PrivateFiles;
 use OhMyLMS\Journal\Access;
+use OhMyLMS\Journal\FamilyNav;
 use OhMyLMS\Journal\Media;
 use OhMyLMS\Journal\Notices;
 use OhMyLMS\Journal\Privacy;
+use OhMyLMS\Journal\Portfolio;
 use OhMyLMS\Journal\Responses;
 use OhMyLMS\Journal\Schema;
 use OhMyLMS\Journal\Service;
@@ -403,6 +405,43 @@ try {
 			journal_check( null === Responses::comment_row( $voice ) && ! is_file( $dir . $key ) && 0 === (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE user_id=%d', Schema::table( 'reactions' ), $guardian ) ), 'Erasing a user kept their comments, files or reactions.' );
 			wp_set_current_user( 0 );
 
+			// Several children: the switcher lists only the guardian's own, each with the new approved work since the last visit.
+			wp_set_current_user( $guardian );
+			delete_user_meta( $guardian, FamilyNav::SEEN_META );
+			$learner_key = FamilyNav::key( $learner, $school );
+			$peer_key    = FamilyNav::key( $peer, $school );
+			journal_check( 1 === count( FamilyNav::children() ) && array() === FamilyNav::switcher( $learner, $school ), 'A guardian with one child got a switcher.' );
+			$approved_now = count( Service::feed( $learner, $school ) );
+			journal_check( $approved_now > 0 && $approved_now === FamilyNav::counts()[ $learner_key ], 'New approved work was not counted for the child.' );
+			journal_row(
+				'guardian_links',
+				array(
+					'school_id'        => $school,
+					'guardian_user_id' => $guardian,
+					'student_user_id'  => $peer,
+					'approved_by'      => $admin,
+					'approved_at'      => $now,
+				)
+			);
+			$switcher = FamilyNav::switcher( $learner, $school );
+			journal_check( 2 === count( $switcher ) && 1 === count( array_filter( array_column( $switcher, 'current' ) ) ), 'The switcher did not list both children with one open.' );
+			journal_check( 0 === FamilyNav::counts()[ $peer_key ], 'A child with no approved work had a count.' );
+			FamilyNav::mark_seen( $learner, $school );
+			journal_check( 0 === FamilyNav::counts()[ $learner_key ], 'Opening the child did not clear the count.' );
+			update_user_meta( $guardian, FamilyNav::SEEN_META, array( $learner_key => '2000-01-01 00:00:00' ) );
+			journal_check( $approved_now === FamilyNav::counts()[ $learner_key ], 'Work reviewed after the last visit was not counted again.' );
+			ob_start();
+			ohmylms_get_template( 'student-hub/parent-switcher.php', array( 'switcher_student' => $learner, 'switcher_school' => $school ) );
+			$nav_html = (string) ob_get_clean();
+			journal_check( false !== strpos( $nav_html, 'aria-current="page"' ) && false !== strpos( $nav_html, 'new' ), 'The switcher markup lacks the open child or the count.' );
+			wp_set_current_user( $stranger );
+			FamilyNav::mark_seen( $learner, $school );
+			journal_check( array() === FamilyNav::children() && array() === FamilyNav::counts() && '' === (string) get_user_meta( $stranger, FamilyNav::SEEN_META, true ), 'An unlinked parent got children, counts or a stored visit.' );
+			wp_set_current_user( 0 );
+			journal_check( array() === FamilyNav::children(), 'A signed-out visitor got children.' );
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Fixture change inside the transaction; the link was only for these checks.
+			$wpdb->delete( SchoolSchema::table( 'guardian_links' ), array( 'student_user_id' => $peer ) );
+
 			// Phase 2: teacher prompts with Student Choice, and posts that combine several pieces.
 			$private = static function ( $kind, $mime, $bytes ) use ( $dir, $learner ) {
 				$key = wp_generate_uuid4() . ( 'photo' === $kind ? '.png' : '.webm' );
@@ -779,6 +818,89 @@ try {
 			remove_all_filters( 'pre_wp_mail' );
 			journal_check( 0 < count( $replies ), 'Replies were not announced.' );
 			wp_set_current_user( 0 );
+
+			// Drawing on a photo: the learner's strokes travel with the photo and every viewer sees them over it.
+			$photo_file = static function () use ( $dir, $learner ) {
+				$key = wp_generate_uuid4() . '.png';
+				file_put_contents( $dir . $key, "\x89PNG\r\n\x1A\n" . str_repeat( "\0", 32 ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Test file in private storage.
+				$GLOBALS['journal_files'][] = $dir . $key;
+				return Store::insert_asset(
+					array(
+						'post_id'  => 0,
+						'owner_id' => $learner,
+						'kind'     => 'photo',
+						'file_key' => $key,
+						'mime'     => 'image/png',
+						'bytes'    => 40,
+					)
+				);
+			};
+			$strokes = wp_json_encode( array( array( 'x' => 10, 'y' => 20, 'start' => true ), array( 'x' => 30.456, 'y' => 40 ) ) );
+			wp_set_current_user( $learner );
+			$circled_asset = $photo_file();
+			journal_check( 400 === journal_refused( static fn() => Service::create( array( 'class_id' => $class, 'caption' => 'Bad strokes', 'items' => array( array( 'kind' => 'photo', 'asset_id' => $circled_asset, 'points' => '[{"x":"nope"}]' ) ) ) ) ), 'An unreadable drawing on a photo was accepted.' );
+			$circled = Service::create( array( 'class_id' => $class, 'caption' => 'Circled the leaf', 'submit' => 1, 'items' => array( array( 'kind' => 'photo', 'asset_id' => $circled_asset, 'alt_text' => 'A leaf', 'points' => $strokes ) ) ) );
+			journal_check( 'M10 20 L30.46 40' === $circled['items'][0]['drawing'] && 2 === count( $circled['items'][0]['points'] ), 'The drawing on the photo was not kept.' );
+			journal_check( 1 === count( $circled['items'] ), 'The drawing became a separate item.' );
+			wp_set_current_user( $teacher );
+			Service::review( $circled['id'], 'approve' );
+			wp_set_current_user( $guardian );
+			$seen = array_column( Service::feed( $learner, $school ), null, 'id' )[ $circled['id'] ];
+			journal_check( 'M10 20 L30.46 40' === $seen['items'][0]['drawing'] && null === $seen['items'][0]['points'], 'The family did not see the drawing, or got the editable points.' );
+			wp_set_current_user( $learner );
+			// A draw item is unchanged, and saving the photo without strokes clears them.
+			$second_asset = $photo_file();
+			$sketch       = Service::create( array( 'class_id' => $class, 'caption' => 'A sketch to clear', 'items' => array( array( 'kind' => 'photo', 'asset_id' => $second_asset, 'points' => $strokes ) ) ) );
+			journal_check( '' !== $sketch['items'][0]['drawing'], 'A draft photo lost its drawing.' );
+			$plain = Service::update( $sketch['id'], array( 'items' => array( array( 'kind' => 'photo', 'asset_id' => $second_asset, 'alt_text' => 'A leaf' ) ) ) );
+			journal_check( '' === $plain['items'][0]['drawing'], 'Saving a photo without strokes kept the old drawing.' );
+			wp_set_current_user( 0 );
+
+			// Folders and portfolio: the learner's own, private to them; highlights only for approved work.
+			wp_set_current_user( $learner );
+			$science = Portfolio::create( '  Science  ' );
+			journal_check( 'Science' === $science['name'], 'The folder name was not trimmed.' );
+			journal_check( 409 === journal_refused( static fn() => Portfolio::create( 'SCIENCE' ) ), 'A duplicate folder name was accepted.' );
+			journal_check( 400 === journal_refused( static fn() => Portfolio::create( '   ' ) ) && 400 === journal_refused( static fn() => Portfolio::create( str_repeat( 'a', 61 ) ) ), 'An empty or long folder name was accepted.' );
+			$art = Portfolio::create( 'Art' );
+			journal_check( 409 === journal_refused( static fn() => Portfolio::rename( $art['id'], 'science' ) ) && 'Painting' === Portfolio::rename( $art['id'], 'Painting' )['name'], 'Renaming checked names wrongly.' );
+			for ( $i = 0; $i < Portfolio::MAX_FOLDERS - 2; $i++ ) {
+				Portfolio::create( 'Folder ' . $i );
+			}
+			journal_check( Portfolio::MAX_FOLDERS === count( Portfolio::folders() ) && 409 === journal_refused( static fn() => Portfolio::create( 'One too many' ) ), 'The folder limit was not enforced.' );
+			wp_set_current_user( $peer );
+			$peer_folder = Portfolio::create( 'Peer folder' );
+			journal_check( 404 === journal_refused( static fn() => Portfolio::rename( $science['id'], 'Mine now' ) ) && 404 === journal_refused( static fn() => Portfolio::delete( $science['id'] ) ), 'A learner changed another learner\'s folder.' );
+			journal_check( 404 === journal_refused( static fn() => Portfolio::move( $circled['id'], $peer_folder['id'] ) ), 'A learner moved another learner\'s post.' );
+			wp_set_current_user( $learner );
+			journal_check( 404 === journal_refused( static fn() => Portfolio::move( $circled['id'], $peer_folder['id'] ) ), 'A post went into another learner\'s folder.' );
+			Portfolio::move( $circled['id'], $science['id'] );
+			$in_folder = array_column( Service::mine(), null, 'id' )[ $circled['id'] ];
+			journal_check( (int) $science['id'] === $in_folder['folder_id'], 'The post is not in its folder.' );
+			journal_check( 1 === array_column( Portfolio::folders(), 'count', 'id' )[ $science['id'] ], 'The folder count is wrong.' );
+			journal_check( 409 === journal_refused( static fn() => Portfolio::highlight( $sketch['id'], true ) ), 'A draft went into the portfolio.' );
+			journal_check( true === Portfolio::highlight( $circled['id'], true )['highlight'], 'Approved work could not be highlighted.' );
+			$years = Portfolio::by_year();
+			journal_check( 1 === count( $years ) && $circled['id'] === array_values( $years )[0][0]['id'], 'The portfolio did not list the highlight under its school year.' );
+			ob_start();
+			ohmylms_get_template( 'student-hub/journal-folders.php', array( 'journal_folders' => Portfolio::folders(), 'journal_view' => 'highlights' ) );
+			$folders_html = (string) ob_get_clean();
+			journal_check( false !== strpos( $folders_html, 'Portfolio' ) && false !== strpos( $folders_html, 'aria-current="page"' ) && false !== strpos( $folders_html, 'Science (1)' ), 'The folder filter lacks the portfolio, the open view or a folder count.' );
+			wp_set_current_user( $peer );
+			journal_check( 404 === journal_refused( static fn() => Portfolio::highlight( $circled['id'], false ) ), 'A learner changed another learner\'s highlight.' );
+			wp_set_current_user( $guardian );
+			journal_check( 404 === journal_refused( static fn() => Portfolio::highlight( $circled['id'], false ) ) && 404 === journal_refused( static fn() => Portfolio::move( $circled['id'], 0 ) ), 'A parent changed the learner\'s portfolio or folders.' );
+			$starred = array_column( Service::feed( $learner, $school ), null, 'id' )[ $circled['id'] ];
+			journal_check( true === $starred['highlight'] && ! array_key_exists( 'folder_id', $starred ), 'The family sees the highlight but not the private folder.' );
+			wp_set_current_user( $teacher );
+			journal_check( 404 === journal_refused( static fn() => Portfolio::highlight( $circled['id'], false ) ), 'A teacher changed the learner\'s portfolio.' );
+			wp_set_current_user( $learner );
+			Portfolio::delete( $science['id'] );
+			$after = array_column( Service::mine(), null, 'id' )[ $circled['id'] ];
+			journal_check( 0 === $after['folder_id'] && true === $after['highlight'], 'Deleting the folder removed the post or its highlight.' );
+			journal_check( false === Portfolio::highlight( $circled['id'], false )['highlight'] && array() === Portfolio::by_year(), 'Removing a highlight left it in the portfolio.' );
+			wp_set_current_user( 0 );
+			journal_check( array() === Portfolio::folders() && 403 === journal_refused( static fn() => Portfolio::create( 'Signed out' ) ), 'A signed-out visitor used folders.' );
 
 			global $wpdb;
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Fixture change inside the transaction.

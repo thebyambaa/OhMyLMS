@@ -13,6 +13,7 @@
 		return;
 	}
 	const { __, sprintf } = window.wp.i18n;
+	const scriptUrl = document.currentScript && document.currentScript.src;
 	const form = root.querySelector( '[data-journal-form]' );
 	const status = root.querySelector( '[data-journal-status]' );
 	const list = root.querySelector( '[data-journal-items]' );
@@ -142,20 +143,125 @@
 		}
 	}
 
+	/** @type {Promise<any>|undefined} */
+	let drawModule;
+
+	/**
+	 * The pen for drawing on photos, loaded only when a photo is shown.
+	 *
+	 * @return {Promise<any>} The module, or null when it cannot load (the photo then simply has no pen).
+	 */
+	function loadPhotoDraw() {
+		if ( ! drawModule ) {
+			drawModule = scriptUrl
+				? import(
+						new URL( '../interactivity/photo-draw.mjs', scriptUrl ).href
+					).catch( () => null )
+				: Promise.resolve( null );
+		}
+		return drawModule;
+	}
+
+	/**
+	 * A photo with a pen layer over it and the buttons that go with it. The drawing is kept on the item as
+	 * `data-points` and sent with the photo.
+	 *
+	 * @param {HTMLElement} item   Composer item.
+	 * @param {string}      url    Photo address.
+	 * @param {Object[]}    points Saved drawing, if any.
+	 * @return {HTMLElement} The editor.
+	 */
+	function photoEditor( item, url, points ) {
+		const doc = root.ownerDocument;
+		const svgNs = 'http://www.w3.org/2000/svg';
+		const wrap = doc.createElement( 'div' );
+		wrap.className = 'oml-journal-photo-editor';
+		const box = doc.createElement( 'span' );
+		box.className = 'oml-journal-photo';
+		const img = doc.createElement( 'img' );
+		img.className = 'oml-journal-preview';
+		img.src = url;
+		img.alt = '';
+		const layer = doc.createElementNS( svgNs, 'svg' );
+		layer.setAttribute( 'class', 'oml-journal-photo-drawing' );
+		layer.setAttribute( 'viewBox', '0 0 100 100' );
+		layer.setAttribute( 'preserveAspectRatio', 'none' );
+		layer.setAttribute( 'aria-hidden', 'true' );
+		const path = doc.createElementNS( svgNs, 'path' );
+		path.setAttribute( 'fill', 'none' );
+		path.setAttribute( 'stroke', 'currentColor' );
+		path.setAttribute( 'stroke-width', '2.5' );
+		path.setAttribute( 'stroke-linecap', 'round' );
+		path.setAttribute( 'stroke-linejoin', 'round' );
+		path.setAttribute( 'vector-effect', 'non-scaling-stroke' );
+		layer.appendChild( path );
+		box.append( img, layer );
+		const tools = doc.createElement( 'div' );
+		tools.className = 'oml-journal-photo-tools';
+		/**
+		 * @param {string}   text    Button text.
+		 * @param {Function} handler Click handler.
+		 * @return {HTMLButtonElement} Button.
+		 */
+		const tool = ( text, handler ) => {
+			const button = doc.createElement( 'button' );
+			button.type = 'button';
+			button.className = 'oml-hub-pill';
+			button.textContent = text;
+			button.addEventListener( 'click', () => handler() );
+			return button;
+		};
+		let pen = null;
+		const draw = tool( __( 'Draw on this photo', 'ohmylms' ), () => {
+			pen.start();
+			setDrawing( true );
+			say( __( 'Drawing is on. Draw on the photo with your mouse, finger or pen.', 'ohmylms' ) );
+		} );
+		const undo = tool( __( 'Undo last line', 'ohmylms' ), () => pen.undo() );
+		const clear = tool( __( 'Clear drawing', 'ohmylms' ), () => pen.clear() );
+		const done = tool( __( 'Done drawing', 'ohmylms' ), () => {
+			pen.stop();
+			setDrawing( false );
+			say( __( 'Drawing saved with the photo.', 'ohmylms' ) );
+		} );
+		const setDrawing = ( on ) => {
+			draw.hidden = on;
+			undo.hidden = ! on;
+			clear.hidden = ! on;
+			done.hidden = ! on;
+		};
+		setDrawing( false );
+		// The pen button appears once the drawing module has loaded.
+		draw.hidden = true;
+		tools.append( draw, undo, clear, done );
+		wrap.append( box, tools );
+		item.dataset.points = points && points.length ? JSON.stringify( points ) : '';
+		loadPhotoDraw().then( ( module ) => {
+			if ( ! module ) {
+				return;
+			}
+			pen = module.mountPhotoDraw( layer, path, {
+				points: points || [],
+				onChange: ( next ) => {
+					item.dataset.points = next.length ? JSON.stringify( next ) : '';
+				},
+			} );
+			draw.hidden = false;
+		} );
+		return wrap;
+	}
+
 	/**
 	 * Read-only preview of saved work that stays unless removed.
 	 *
-	 * @param {Object} saved Item from the learner view.
+	 * @param {Object}      saved Item from the learner view.
+	 * @param {HTMLElement} item  Composer item the preview belongs to.
 	 * @return {HTMLElement} Preview.
 	 */
-	function preview( saved ) {
+	function preview( saved, item ) {
 		const doc = root.ownerDocument;
 		if ( saved.kind === 'photo' ) {
-			const img = doc.createElement( 'img' );
-			img.className = 'oml-journal-preview';
-			img.src = saved.url;
-			img.alt = '';
-			return img;
+			return photoEditor( item, saved.url, saved.points || [] );
 		}
 		if ( saved.kind === 'audio' || saved.kind === 'video' ) {
 			const player = doc.createElement( saved.kind );
@@ -199,7 +305,7 @@
 		item.dataset.kind = which;
 		if ( saved && which !== 'note' ) {
 			item.dataset.keep = JSON.stringify( saved );
-			body.appendChild( preview( saved ) );
+			body.appendChild( preview( saved, item ) );
 			if ( which === 'photo' ) {
 				addAlt( body, saved.alt );
 			}
@@ -255,15 +361,10 @@
 		call( '/media', 'POST', body )
 			.then( ( data ) => {
 				item.dataset.asset = String( data.id );
-				let img = item.querySelector( '.oml-journal-preview' );
-				if ( ! img ) {
-					img = root.ownerDocument.createElement( 'img' );
-					img.className = 'oml-journal-preview';
-					img.alt = '';
-					input.closest( '.oml-hub-field' ).after( img );
-				}
-				img.src = data.url;
-				say( __( 'Photo ready.', 'ohmylms' ) );
+				// A new photo starts without the old photo's drawing.
+				item.querySelector( '.oml-journal-photo-editor' )?.remove();
+				input.closest( '.oml-hub-field' ).after( photoEditor( item, data.url, [] ) );
+				say( __( 'Photo ready. You can draw on it if you like.', 'ohmylms' ) );
 			} )
 			.catch( ( error ) => say( error.message ) );
 	}
@@ -284,14 +385,26 @@
 		}
 		if ( item.dataset.keep ) {
 			const saved = JSON.parse( item.dataset.keep );
-			return which === 'draw'
-				? { kind: which, points: JSON.stringify( saved.points || [] ) }
-				: { kind: which, asset_id: saved.id, alt_text: alt };
+			if ( which === 'draw' ) {
+				return { kind: which, points: JSON.stringify( saved.points || [] ) };
+			}
+			const kept = { kind: which, asset_id: saved.id, alt_text: alt };
+			return which === 'photo' && item.dataset.points
+				? { ...kept, points: item.dataset.points }
+				: kept;
 		}
 		if ( which === 'photo' ) {
-			return item.dataset.asset
-				? { kind: which, asset_id: Number( item.dataset.asset ), alt_text: alt }
-				: null;
+			if ( ! item.dataset.asset ) {
+				return null;
+			}
+			const photo = {
+				kind: which,
+				asset_id: Number( item.dataset.asset ),
+				alt_text: alt,
+			};
+			return item.dataset.points
+				? { ...photo, points: item.dataset.points }
+				: photo;
 		}
 		const key = which === 'draw' ? 'points' : 'media';
 		const input = item.querySelector( 'input[data-answer-key="' + key + '"]' );

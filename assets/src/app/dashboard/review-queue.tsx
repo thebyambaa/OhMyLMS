@@ -102,7 +102,28 @@ export function JournalArtifact( {
 	return (
 		<div className="oml-journal-media" data-kind={ media.kind }>
 			{ media.kind === 'photo' && media.url && (
-				<img src={ media.url } alt={ label } loading="lazy" />
+				<span className="oml-journal-photo">
+					<img src={ media.url } alt={ label } loading="lazy" />
+					{ media.drawing && (
+						<svg
+							className="oml-journal-photo-drawing"
+							viewBox="0 0 100 100"
+							preserveAspectRatio="none"
+							aria-hidden="true"
+							focusable="false"
+						>
+							<path
+								d={ media.drawing }
+								fill="none"
+								stroke="currentColor"
+								strokeWidth={ 2.5 }
+								strokeLinecap="round"
+								strokeLinejoin="round"
+								vectorEffect="non-scaling-stroke"
+							/>
+						</svg>
+					) }
+				</span>
 			) }
 			{ media.kind === 'draw' && media.drawing && (
 				<svg

@@ -243,8 +243,8 @@
 			"gzip": 4100
 		},
 		"chunks/admin-app-dashboard-review.css": {
-			"raw": 2200,
-			"gzip": 800
+			"raw": 2800,
+			"gzip": 950
 		},
 		"chunks/admin-app-dashboard-review-voice.js": {
 			"raw": 6400,

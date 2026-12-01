@@ -93,4 +93,10 @@ check(!Rules::is_new_reply('approved', '2026-11-20 08:00:00', '', $now), 'a repl
 check(!Rules::is_new_reply('draft', '2026-12-09 08:00:00', '', $now) && !Rules::is_new_reply('submitted', '2026-12-09 08:00:00', '', $now), 'drafts and waiting posts are never new');
 check(!Rules::is_new_reply('approved', null, '', $now) && !Rules::is_new_reply('approved', '', '', $now), 'a post without a review time is not new');
 
+// ---- Folder names: one trimmed line, at most 60 characters ----
+check('Science' === Rules::folder_name("  Science \n"), 'folder names are trimmed to one line');
+check('' === Rules::folder_name('') && '' === Rules::folder_name('   ') && '' === Rules::folder_name(null) && '' === Rules::folder_name(['x']), 'empty folder names are refused');
+check(60 === Rules::length(Rules::folder_name(str_repeat('a', 60))) && '' === Rules::folder_name(str_repeat('a', 61)), 'a folder name is at most 60 characters');
+check(str_repeat('ө', 60) === Rules::folder_name(str_repeat('ө', 60)), 'folder name length counts characters');
+
 echo "Journal rule checks passed: $checks\n";

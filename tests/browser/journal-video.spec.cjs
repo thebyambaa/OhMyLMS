@@ -154,6 +154,51 @@ async function playsBack( page, video ) {
 	return { ...result, seeked, ranges };
 }
 
+/**
+ * A small valid PNG, so the browser lays the photo out at a real size.
+ *
+ * @param {number} width  Width in pixels.
+ * @param {number} height Height in pixels.
+ */
+function png( width, height ) {
+	const zlib = require( 'node:zlib' );
+	const table = Array.from( { length: 256 }, ( _, n ) => {
+		let c = n;
+		for ( let k = 0; k < 8; k++ ) {
+			c = c & 1 ? 0xedb88320 ^ ( c >>> 1 ) : c >>> 1;
+		}
+		return c >>> 0;
+	} );
+	const crc = ( buffer ) => {
+		let c = 0xffffffff;
+		for ( const byte of buffer ) {
+			c = table[ ( c ^ byte ) & 255 ] ^ ( c >>> 8 );
+		}
+		return ( c ^ 0xffffffff ) >>> 0;
+	};
+	const chunk = ( type, data ) => {
+		const length = Buffer.alloc( 4 );
+		length.writeUInt32BE( data.length );
+		const body = Buffer.concat( [ Buffer.from( type ), data ] );
+		const sum = Buffer.alloc( 4 );
+		sum.writeUInt32BE( crc( body ) );
+		return Buffer.concat( [ length, body, sum ] );
+	};
+	const header = Buffer.alloc( 13 );
+	header.writeUInt32BE( width, 0 );
+	header.writeUInt32BE( height, 4 );
+	header[ 8 ] = 8;
+	header[ 9 ] = 2;
+	const row = Buffer.concat( [ Buffer.from( [ 0 ] ), Buffer.alloc( width * 3, 200 ) ] );
+	const raw = Buffer.concat( Array.from( { length: height }, () => row ) );
+	return Buffer.concat( [
+		Buffer.from( [ 0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a ] ),
+		chunk( 'IHDR', header ),
+		chunk( 'IDAT', zlib.deflateSync( raw ) ),
+		chunk( 'IEND', Buffer.alloc( 0 ) ),
+	] );
+}
+
 test.beforeAll( () => {
 	stateFile = path.join(
 		fs.mkdtempSync( path.join( os.tmpdir(), 'journal-video-' ) ),
@@ -413,6 +458,149 @@ test( 'a teacher sends work back with a voice note and the child hears it', asyn
 	const parent = await signedIn( browser, 'guardian' );
 	const refused = await parent.page.request.get( src );
 	expect( refused.status() ).toBeGreaterThanOrEqual( 400 );
+	await parent.context.close();
+} );
+
+test( 'a parent with two children switches between them and sees new work counted once', async ( {
+	browser,
+} ) => {
+	const NEW = 'A fresh approved note';
+	const learner = await signedIn( browser, 'learner' );
+	await learner.page.goto( state.journal );
+	const created = await learner.page.request.post( state.rest + '/posts', {
+		headers: { 'X-WP-Nonce': await nonceOf( learner.page ) },
+		data: { kind: 'note', class_id: state.class, caption: NEW, note: 'Roots grow down.', submit: 1 },
+	} );
+	expect( created.ok() ).toBeTruthy();
+	const postId = ( await created.json() ).id;
+	await learner.context.close();
+	const teacher = await signedIn( browser, 'teacher' );
+	await teacher.page.goto( state.review );
+	const approved = await teacher.page.request.post( state.rest + '/posts/' + postId + '/approve', {
+		headers: { 'X-WP-Nonce': await nonceOf( teacher.page ) },
+		data: {},
+	} );
+	expect( approved.ok() ).toBeTruthy();
+	await teacher.context.close();
+
+	const parent = await signedIn( browser, 'guardian' );
+	await parent.page.goto( state.family );
+	const nav = parent.page.getByRole( 'navigation', { name: 'Switch child' } );
+	await expect( nav.getByRole( 'link' ) ).toHaveCount( 2 );
+	await expect( nav.locator( '[aria-current="page"]' ) ).toContainText( 'Video Learner' );
+	// The new approved post is counted while the page is open, then counted as seen.
+	await expect( nav.getByRole( 'link', { name: /Video Learner/ } ) ).toContainText( '1 new' );
+	await expect( parent.page.locator( '.oml-journal-feed' ) ).toContainText( NEW );
+
+	// The other child opens from the switcher, with nothing new of their own.
+	await nav.getByRole( 'link', { name: /Video Peer/ } ).click();
+	await expect( parent.page.getByRole( 'heading', { level: 1 } ) ).toContainText( 'Video Peer' );
+	const next = parent.page.getByRole( 'navigation', { name: 'Switch child' } );
+	await expect( next.locator( '[aria-current="page"]' ) ).toContainText( 'Video Peer' );
+	await expect( next.getByRole( 'link', { name: /Video Learner/ } ) ).not.toContainText( 'new' );
+	expect( parent.errors ).toEqual( [] );
+	await parent.context.close();
+} );
+
+test( 'a learner draws on a photo, and the teacher and parent see the drawing over it', async ( {
+	browser,
+} ) => {
+	const LEAF = 'Leaf with a circle';
+	const learner = await signedIn( browser, 'learner' );
+	await learner.page.goto( state.journal );
+	await learner.page.locator( '[data-journal-add="photo"]' ).click();
+	const item = learner.page.locator( '.oml-journal-item[data-kind="photo"]' );
+	await item.locator( 'input[data-journal-photo]' ).setInputFiles( {
+		name: 'leaf.png',
+		mimeType: 'image/png',
+		buffer: png( 160, 100 ),
+	} );
+	await expect( item.locator( '.oml-journal-photo img' ) ).toBeVisible( { timeout: 30000 } );
+	await item.getByRole( 'button', { name: 'Draw on this photo' } ).click();
+	const layer = item.locator( '.oml-journal-photo-drawing' );
+	const box = await layer.boundingBox();
+	await learner.page.mouse.move( box.x + box.width * 0.25, box.y + box.height * 0.3 );
+	await learner.page.mouse.down();
+	await learner.page.mouse.move( box.x + box.width * 0.6, box.y + box.height * 0.5, { steps: 6 } );
+	await learner.page.mouse.move( box.x + box.width * 0.4, box.y + box.height * 0.8, { steps: 6 } );
+	await learner.page.mouse.up();
+	await expect( layer.locator( 'path' ) ).toHaveAttribute( 'd', /^M\d/ );
+	await item.getByRole( 'button', { name: 'Done drawing' } ).click();
+	await learner.page.fill( '[data-journal-form] [name="caption"]', LEAF );
+	await Promise.all( [
+		learner.page.waitForNavigation(),
+		learner.page.locator( '[data-journal-form] button[value="submit"]' ).click(),
+	] );
+	const own = learner.page.locator( '.oml-journal-post', { hasText: LEAF } );
+	await expect( own.locator( '.oml-journal-photo-drawing path' ) ).toHaveAttribute( 'd', /^M\d/ );
+	expect( learner.errors ).toEqual( [] );
+	await learner.context.close();
+
+	const teacher = await signedIn( browser, 'teacher' );
+	await teacher.page.goto( state.review );
+	const card = teacher.page.locator( '.oml-review-item', { hasText: LEAF } );
+	await expect( card.locator( '.oml-journal-photo-drawing path' ) ).toHaveAttribute( 'd', /^M\d/, { timeout: 30000 } );
+	await card.getByRole( 'button', { name: 'Approve' } ).click();
+	await expect( teacher.page.getByText( /family can see it now/ ) ).toBeVisible();
+	await teacher.context.close();
+
+	const parent = await signedIn( browser, 'guardian' );
+	await parent.page.goto( state.family );
+	const seen = parent.page.locator( '.oml-journal-feed .oml-journal-post', { hasText: LEAF } );
+	await expect( seen.locator( '.oml-journal-photo-drawing path' ) ).toHaveAttribute( 'd', /^M\d/ );
+	expect( parent.errors ).toEqual( [] );
+	await parent.context.close();
+} );
+
+test( 'a learner sorts work into a folder and a portfolio that the family can filter', async ( {
+	browser,
+} ) => {
+	const LEAF = 'Leaf with a circle';
+	const learner = await signedIn( browser, 'learner' );
+	await learner.page.goto( state.journal );
+	await learner.page.getByText( 'Manage folders' ).click();
+	await learner.page.getByLabel( 'New folder' ).fill( 'Science' );
+	await Promise.all( [
+		learner.page.waitForNavigation(),
+		learner.page.getByRole( 'button', { name: 'Add folder' } ).click(),
+	] );
+	await expect( learner.page.getByRole( 'status' ).filter( { hasText: 'Folder added.' } ) ).toBeVisible();
+	const folders = learner.page.getByRole( 'navigation', { name: 'Folders' } );
+	await expect( folders.getByRole( 'link', { name: 'Science (0)' } ) ).toBeVisible();
+
+	const post = learner.page.locator( '.oml-journal-post', { hasText: LEAF } );
+	await post.getByLabel( 'Folder' ).selectOption( { label: 'Science' } );
+	await Promise.all( [
+		learner.page.waitForNavigation(),
+		post.getByRole( 'button', { name: 'Move' } ).click(),
+	] );
+	await expect( folders.getByRole( 'link', { name: 'Science (1)' } ) ).toBeVisible();
+	await folders.getByRole( 'link', { name: 'Science (1)' } ).click();
+	await expect( learner.page.locator( '.oml-journal-post' ) ).toHaveCount( 1 );
+
+	await learner.page.goto( state.journal );
+	await Promise.all( [
+		learner.page.waitForNavigation(),
+		learner.page
+			.locator( '.oml-journal-post', { hasText: LEAF } )
+			.getByRole( 'button', { name: 'Add to my portfolio' } )
+			.click(),
+	] );
+	await folders.getByRole( 'link', { name: 'Portfolio' } ).click();
+	await expect( learner.page.locator( '.oml-journal-post', { hasText: LEAF } ) ).toBeVisible();
+	await expect( learner.page.locator( '.oml-journal-year' ) ).toHaveCount( 1 );
+	expect( learner.errors ).toEqual( [] );
+	await learner.context.close();
+
+	const parent = await signedIn( browser, 'guardian' );
+	await parent.page.goto( state.family );
+	const filter = parent.page.getByRole( 'navigation', { name: 'Journal filter' } );
+	await expect( filter.getByRole( 'link', { name: 'Highlights' } ) ).toBeVisible();
+	await filter.getByRole( 'link', { name: 'Highlights' } ).click();
+	await expect( parent.page.locator( '.oml-journal-feed .oml-journal-post' ) ).toHaveCount( 1 );
+	await expect( parent.page.locator( '.oml-journal-feed' ) ).toContainText( LEAF );
+	await expect( parent.page.locator( '.oml-journal-feed' ) ).not.toContainText( 'Science' );
+	expect( parent.errors ).toEqual( [] );
 	await parent.context.close();
 } );
 

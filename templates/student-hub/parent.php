@@ -34,6 +34,13 @@ $family_selected = $family_child_id ? ParentWorkspace::child( $family_child_id, 
 	</div>
 <?php elseif ( $family_selected ) : ?>
 	<?php
+	ohmylms_get_template(
+		'student-hub/parent-switcher.php',
+		array(
+			'switcher_student' => (int) $family_selected['student_user_id'],
+			'switcher_school'  => (int) $family_selected['school_id'],
+		)
+	);
 	$family_page = max( 1, absint( get_query_var( 'current_page', 1 ) ) );
 	$family_work = ParentWorkspace::work( $family_selected, $family_page );
 	$family_done = count( array_filter( array_column( $family_work, 'completed_at' ) ) );
@@ -125,6 +132,7 @@ $family_selected = $family_child_id ? ParentWorkspace::child( $family_child_id, 
 		</div>
 	<?php endif; ?>
 	<?php $family_summary = $family_children ? ParentHome::summary( array_slice( $family_children, 0, 20 ), time() ) : null; ?>
+	<?php $family_new = \OhMyLMS\Journal\Schema::enabled() ? \OhMyLMS\Journal\FamilyNav::counts() : array(); ?>
 	<?php if ( $family_summary ) : ?>
 		<section class="oml-hub-card oml-hub-settings-card oml-hub-parent-home" aria-labelledby="oml-parent-home-title">
 			<h2 id="oml-parent-home-title"><?php esc_html_e( 'This week', 'ohmylms' ); ?></h2>
@@ -156,7 +164,7 @@ $family_selected = $family_child_id ? ParentWorkspace::child( $family_child_id, 
 		<ul class="oml-hub-commerce-list">
 			<?php foreach ( $family_children as $family_child ) : ?>
 				<?php $family_figures = $family_summary['rows'][ (int) $family_child['student_user_id'] . ':' . (int) $family_child['school_id'] ] ?? null; ?>
-				<li><div><strong><?php echo esc_html( $family_child['display_name'] ); ?></strong><p><?php echo esc_html( $family_child['school_name'] ); ?></p>
+				<li><div><strong><?php echo esc_html( $family_child['display_name'] ); ?></strong><p><?php echo esc_html( $family_child['school_name'] ); ?><?php echo ! empty( $family_new[ (int) $family_child['student_user_id'] . ':' . (int) $family_child['school_id'] ] ) ? ' · <span class="oml-family-switcher-count">' . esc_html( sprintf( /* translators: %d: number of new journal posts. */ _n( '%d new journal post', '%d new journal posts', $family_new[ (int) $family_child['student_user_id'] . ':' . (int) $family_child['school_id'] ], 'ohmylms' ), $family_new[ (int) $family_child['student_user_id'] . ':' . (int) $family_child['school_id'] ] ) ) . '</span>' : ''; ?></p>
 				<?php if ( $family_figures ) : ?>
 					<p>
 						<?php
@@ -196,7 +204,7 @@ $family_selected = $family_child_id ? ParentWorkspace::child( $family_child_id, 
 				<ul class="oml-hub-commerce-list">
 					<?php foreach ( $family_home as $family_kid ) : ?>
 						<li>
-							<div><strong><?php echo esc_html( $family_kid['display_name'] ); ?></strong><p class="oml-hub-family-meta"><span class="oml-hub-chip"><?php esc_html_e( 'Home learning', 'ohmylms' ); ?></span></p></div>
+							<div><strong><?php echo esc_html( $family_kid['display_name'] ); ?></strong><p class="oml-hub-family-meta"><span class="oml-hub-chip"><?php esc_html_e( 'Home learning', 'ohmylms' ); ?></span><?php echo ! empty( $family_new[ (int) $family_kid['learner_user_id'] . ':0' ] ) ? ' <span class="oml-family-switcher-count">' . esc_html( sprintf( /* translators: %d: number of new journal posts. */ _n( '%d new journal post', '%d new journal posts', $family_new[ (int) $family_kid['learner_user_id'] . ':0' ], 'ohmylms' ), $family_new[ (int) $family_kid['learner_user_id'] . ':0' ] ) ) . '</span>' : ''; ?></p></div>
 							<div class="oml-hub-family-actions">
 								<?php
 								$family_report_url = add_query_arg(

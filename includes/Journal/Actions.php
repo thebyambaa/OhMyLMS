@@ -1,6 +1,6 @@
 <?php // phpcs:ignore WordPress.Files.FileName -- Preserve the Composer PSR-4 class/file mapping.
 /**
- * Form posts for family reactions and comments, for browsers without JavaScript.
+ * Form posts for family reactions and comments, and a learner's folders and portfolio, for browsers without JavaScript.
  *
  * @package OhMyLMS
  */
@@ -23,7 +23,7 @@ final class Actions {
 	/**
 	 * Hidden fields for one operation on one post.
 	 *
-	 * @param string $operation react, comment or delete.
+	 * @param string $operation react, comment, delete, folder_create, folder_rename, folder_delete, move or highlight.
 	 * @param int    $post_id   Post ID.
 	 */
 	public static function fields( $operation, $post_id ) {
@@ -59,6 +59,22 @@ final class Actions {
 			} elseif ( 'delete' === $operation ) {
 				Responses::remove( isset( $_POST['comment'] ) ? absint( wp_unslash( $_POST['comment'] ) ) : 0 );
 				$flash = array( 'message' => __( 'Your comment was deleted.', 'ohmylms' ) );
+			} elseif ( 'folder_create' === $operation ) {
+				Portfolio::create( isset( $_POST['name'] ) && is_string( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '' );
+				$flash = array( 'message' => __( 'Folder added.', 'ohmylms' ) );
+			} elseif ( 'folder_rename' === $operation ) {
+				Portfolio::rename( isset( $_POST['folder'] ) ? absint( wp_unslash( $_POST['folder'] ) ) : 0, isset( $_POST['name'] ) && is_string( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '' );
+				$flash = array( 'message' => __( 'Folder renamed.', 'ohmylms' ) );
+			} elseif ( 'folder_delete' === $operation ) {
+				Portfolio::delete( isset( $_POST['folder'] ) ? absint( wp_unslash( $_POST['folder'] ) ) : 0 );
+				$flash = array( 'message' => __( 'Folder deleted. Its posts are still in your journal.', 'ohmylms' ) );
+			} elseif ( 'move' === $operation ) {
+				Portfolio::move( $post_id, isset( $_POST['folder'] ) ? absint( wp_unslash( $_POST['folder'] ) ) : 0 );
+				$flash = array( 'message' => __( 'Post moved.', 'ohmylms' ) );
+			} elseif ( 'highlight' === $operation ) {
+				$on = isset( $_POST['on'] ) && '1' === sanitize_text_field( wp_unslash( $_POST['on'] ) );
+				Portfolio::highlight( $post_id, $on );
+				$flash = array( 'message' => $on ? __( 'Added to your portfolio.', 'ohmylms' ) : __( 'Removed from your portfolio.', 'ohmylms' ) );
 			} else {
 				$flash = array( 'error' => __( 'Unknown request.', 'ohmylms' ) );
 			}
