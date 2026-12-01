@@ -122,7 +122,8 @@ function addStyles( root, touch, handle ) {
 	rule.textContent = handle
 		? // `touch-action` does not apply to an inline element, so a grip becomes a box; its children (an icon) stop
 			// taking touches, so a finger always lands on the grip itself, whatever the browser does with SVG.
-			`${ grips.join( ', ' ) } { display: inline-block; touch-action: none; }
+			// A finger needs a finger-sized grip: a thin one beside buttons has the touch snapped to the button.
+			`${ grips.join( ', ' ) } { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; touch-action: none; }
 ${ grips.map( ( part ) => `${ part } *` ).join( ', ' ) } { pointer-events: none; }`
 		: // A whole piece: it and its parts stop the page from scrolling.
 			`${ grips.join( ', ' ) }, ${ grips.map( ( part ) => `${ part } *` ).join( ', ' ) } { touch-action: none; }`;
