@@ -5,6 +5,7 @@
  * @package OhMyLMS
  */
 
+use OhMyLMS\Instructions\Player as InstructionPlayer;
 use OhMyLMS\Journal\Access as JournalAccess;
 use OhMyLMS\Journal\Media as JournalMedia;
 use OhMyLMS\Journal\Rules;
@@ -88,6 +89,7 @@ $journal_widgets = array(
 							<?php if ( '' !== $journal_prompt['instructions'] ) : ?>
 								<div class="oml-journal-prompt-text"><?php echo wp_kses_post( wpautop( esc_html( $journal_prompt['instructions'] ) ) ); ?></div>
 							<?php endif; ?>
+							<?php InstructionPlayer::render( $journal_prompt['instruction'] ); ?>
 							<?php ohmylms_get_template( 'student-hub/journal-rubric.php', array( 'journal_rubric' => $journal_prompt['rubric'] ) ); ?>
 							<p class="oml-journal-tools">
 								<?php

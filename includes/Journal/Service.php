@@ -8,6 +8,7 @@
 namespace OhMyLMS\Journal;
 
 use OhMyLMS\Assessment\Rubric;
+use OhMyLMS\Instructions\Instruction;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -46,6 +47,37 @@ final class Service {
 		self::need( $used < Media::PER_HOUR && Store::pending_uploads( $user, Retention::cutoff() ) < Media::PER_HOUR, __( 'Too many uploads. Please try again later.', 'ohmylms' ), 429 );
 		set_transient( $key, $used + 1, HOUR_IN_SECONDS );
 		$stored = Media::store( $file, $kind );
+		$id     = Store::insert_asset(
+			array(
+				'post_id'  => 0,
+				'owner_id' => $user,
+				'kind'     => $kind,
+				'file_key' => $stored['key'],
+				'mime'     => $stored['mime'],
+				'bytes'    => $stored['bytes'],
+			)
+		);
+		return array(
+			'id'  => $id,
+			'url' => self::media_url( $id ),
+		);
+	}
+
+	/**
+	 * Store a teacher's instruction recording or caption file, not yet attached to a prompt.
+	 *
+	 * @param array  $file PHP upload entry.
+	 * @param string $kind audio, video or captions.
+	 * @return array{id: int, url: string}
+	 */
+	public static function upload_instruction( array $file, $kind ) {
+		self::need( Access::may_review_any(), __( 'Only teachers can add instructions.', 'ohmylms' ) );
+		$user = get_current_user_id();
+		$key  = 'ohmylms_journal_instruction_' . $user;
+		$used = (int) get_transient( $key );
+		self::need( $used < Media::PER_HOUR && Store::pending_uploads( $user, Retention::cutoff() ) < Media::PER_HOUR, __( 'Too many uploads. Please try again later.', 'ohmylms' ), 429 );
+		set_transient( $key, $used + 1, HOUR_IN_SECONDS );
+		$stored = Media::store( $file, $kind, true );
 		$id     = Store::insert_asset(
 			array(
 				'post_id'  => 0,
@@ -370,9 +402,10 @@ final class Service {
 		$class = Access::may_manage_class( absint( $input['class_id'] ?? 0 ) );
 		self::need( $class, __( 'Choose one of your classes.', 'ohmylms' ), 403 );
 		$data = self::prompt_input( $input, true );
+		$plan = self::instruction_plan( $input, null );
 		$now  = Store::now();
 		$id   = Store::insert_prompt(
-			$data + array(
+			$data + $plan['columns'] + array(
 				'class_id'   => (int) $class['id'],
 				'school_id'  => (int) $class['school_id'],
 				'author_id'  => get_current_user_id(),
@@ -381,6 +414,7 @@ final class Service {
 				'updated_at' => $now,
 			)
 		);
+		self::instruction_commit( $id, $plan );
 		return self::present_prompt( Store::prompt( $id ), (string) $class['name'] );
 	}
 
@@ -401,7 +435,9 @@ final class Service {
 			self::need( in_array( $input['status'], array( 'active', 'archived' ), true ), __( 'Unknown prompt status.', 'ohmylms' ), 400 );
 			$data['status'] = $input['status'];
 		}
-		Store::update_prompt( (int) $prompt['id'], $data + array( 'updated_at' => Store::now() ) );
+		$plan = self::instruction_plan( $input, $prompt );
+		Store::update_prompt( (int) $prompt['id'], $data + $plan['columns'] + array( 'updated_at' => Store::now() ) );
+		self::instruction_commit( (int) $prompt['id'], $plan );
 		return self::present_prompt( Store::prompt( (int) $prompt['id'] ), (string) $class['name'] );
 	}
 
@@ -443,6 +479,116 @@ final class Service {
 	 */
 	public static function format_points( $points ) {
 		return (string) round( (float) $points, 4 );
+	}
+
+	/**
+	 * What a prompt write does with its voice or video instruction, checked before anything is saved.
+	 *
+	 * Without an `instruction` key nothing changes; an empty one removes the instruction. A recording and its
+	 * captions must be the caller's own unattached uploads, or the files the prompt already holds.
+	 *
+	 * @param array      $input  Request input: `instruction` {kind, asset_id, captions_id, transcript}.
+	 * @param array|null $prompt Stored prompt row, or null for a new prompt.
+	 * @return array{columns: array, attach: int[], release: int[]}
+	 */
+	private static function instruction_plan( array $input, $prompt ) {
+		$plan = array(
+			'columns' => array(),
+			'attach'  => array(),
+			'release' => array(),
+		);
+		if ( ! array_key_exists( 'instruction', $input ) ) {
+			return $plan;
+		}
+		$held = $prompt ? array_values( array_filter( array( (int) $prompt['instruction_asset_id'], (int) $prompt['instruction_captions_id'] ) ) ) : array();
+		$raw  = $input['instruction'];
+		if ( empty( $raw ) ) {
+			$plan['columns'] = array(
+				'instruction_kind'        => '',
+				'instruction_asset_id'    => 0,
+				'instruction_captions_id' => 0,
+				'instruction_transcript'  => null,
+			);
+			$plan['release'] = $held;
+			return $plan;
+		}
+		$checked = Instruction::check( $raw );
+		self::need( ! is_wp_error( $checked ), is_wp_error( $checked ) ? $checked->get_error_message() : '', 422 );
+		$asset_id    = absint( $raw['asset_id'] ?? 0 );
+		$captions_id = absint( $raw['captions_id'] ?? 0 );
+		self::need( 'video' === $checked['kind'] || ! $captions_id, __( 'Captions are only for video.', 'ohmylms' ), 422 );
+		self::instruction_asset( $asset_id, $checked['kind'], $held );
+		if ( $captions_id ) {
+			self::instruction_asset( $captions_id, 'captions', $held );
+		}
+		$used            = array_values( array_filter( array( $asset_id, $captions_id ) ) );
+		$plan['columns'] = array(
+			'instruction_kind'        => $checked['kind'],
+			'instruction_asset_id'    => $asset_id,
+			'instruction_captions_id' => $captions_id,
+			'instruction_transcript'  => $checked['transcript'],
+		);
+		$plan['attach']  = array_values( array_diff( $used, $held ) );
+		$plan['release'] = array_values( array_diff( $held, $used ) );
+		return $plan;
+	}
+
+	/**
+	 * An uploaded file a prompt may use as its instruction.
+	 *
+	 * @param int    $id   Asset ID.
+	 * @param string $kind audio, video or captions.
+	 * @param int[]  $held Files the prompt already holds.
+	 * @return array Asset row.
+	 */
+	private static function instruction_asset( $id, $kind, array $held ) {
+		$row = $id ? Store::asset( $id ) : null;
+		self::need( $row && $kind === $row['kind'] && '' !== $row['file_key'], __( 'Upload the recording again.', 'ohmylms' ), 422 );
+		$mine = get_current_user_id() === (int) $row['owner_id'] && 0 === (int) $row['post_id'] && 0 === (int) $row['prompt_id'];
+		self::need( $mine || in_array( (int) $id, $held, true ), __( 'This recording is not available.', 'ohmylms' ), 422 );
+		return $row;
+	}
+
+	/**
+	 * Attach new instruction files to a saved prompt and delete the ones it no longer uses.
+	 *
+	 * @param int   $prompt_id Prompt ID.
+	 * @param array $plan      From {@see self::instruction_plan()}.
+	 */
+	private static function instruction_commit( $prompt_id, array $plan ) {
+		foreach ( $plan['attach'] as $asset_id ) {
+			Store::update_asset( $asset_id, array( 'prompt_id' => (int) $prompt_id ) );
+		}
+		foreach ( $plan['release'] as $asset_id ) {
+			$row = Store::asset( $asset_id );
+			if ( $row ) {
+				Media::delete( (string) $row['file_key'] );
+				Store::delete_asset( $asset_id );
+			}
+		}
+	}
+
+	/**
+	 * A prompt's instruction for output, with playback addresses.
+	 *
+	 * @param array $row Prompt row.
+	 * @return array|null
+	 */
+	private static function present_instruction( array $row ) {
+		$kind     = (string) ( $row['instruction_kind'] ?? '' );
+		$asset    = (int) ( $row['instruction_asset_id'] ?? 0 );
+		$captions = (int) ( $row['instruction_captions_id'] ?? 0 );
+		if ( '' === $kind || ! $asset ) {
+			return null;
+		}
+		return array(
+			'kind'         => $kind,
+			'asset_id'     => $asset,
+			'captions_id'  => $captions,
+			'url'          => self::media_url( $asset ),
+			'captions_url' => $captions ? self::media_url( $captions ) : '',
+			'transcript'   => (string) ( $row['instruction_transcript'] ?? '' ),
+		);
 	}
 
 	/**
@@ -521,6 +667,7 @@ final class Service {
 			'kinds'        => $kinds,
 			'choice'       => count( $kinds ) > 1,
 			'rubric'       => self::rubric_of( $row['rubric'] ?? null ),
+			'instruction'  => self::present_instruction( $row ),
 			'status'       => (string) $row['status'],
 			'created'      => self::time( $row['created_at'] ),
 		);

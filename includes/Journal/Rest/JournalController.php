@@ -200,6 +200,22 @@ class JournalController extends RestController {
 		);
 		register_rest_route(
 			$this->namespace,
+			$base . '/prompts/media',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'upload_instruction' ),
+				'permission_callback' => array( $this, 'signed_in' ),
+				'args'                => array(
+					'kind' => array(
+						'type'     => 'string',
+						'enum'     => array( 'audio', 'video', 'captions' ),
+						'required' => true,
+					),
+				),
+			)
+		);
+		register_rest_route(
+			$this->namespace,
 			$base . '/media/(?P<id>\d+)',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
@@ -299,6 +315,8 @@ class JournalController extends RestController {
 				'type'  => 'array',
 				'items' => array( 'type' => 'object' ),
 			),
+			// {kind, asset_id, captions_id, transcript}; an empty object removes the instruction.
+			'instruction'  => array( 'type' => 'object' ),
 			'kinds'        => array(
 				'type'     => 'array',
 				'required' => $create,
@@ -597,6 +615,25 @@ class JournalController extends RestController {
 					throw new \RuntimeException( esc_html__( 'No file was received.', 'ohmylms' ), 400 );
 				}
 				return Service::upload( $file, $kind );
+			}
+		);
+	}
+
+	/**
+	 * Upload a teacher's instruction recording or captions.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function upload_instruction( $request ) {
+		$file = $request->get_file_params()['file'] ?? null;
+		$kind = (string) $request->get_param( 'kind' );
+		return $this->run(
+			static function () use ( $file, $kind ) {
+				if ( ! is_array( $file ) ) {
+					throw new \RuntimeException( esc_html__( 'No file was received.', 'ohmylms' ), 400 );
+				}
+				return Service::upload_instruction( $file, $kind );
 			}
 		);
 	}

@@ -10,6 +10,7 @@ namespace OhMyLMS\Journal;
 use OhMyLMS\Assessment\ResponseMedia;
 use OhMyLMS\Downloads\MediaStream;
 use OhMyLMS\Downloads\PrivateFiles;
+use OhMyLMS\Instructions\Vtt;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -36,15 +37,19 @@ final class Media {
 		'm4a'  => 'audio/mp4',
 		'mp4'  => 'video/mp4',
 		'wav'  => 'audio/wav',
+		'vtt'  => 'text/vtt',
 	);
 
 	/**
 	 * Largest accepted file for a kind.
 	 *
-	 * @param string $kind photo, audio or video.
+	 * @param string $kind photo, audio, video or captions.
 	 * @return int Bytes.
 	 */
 	public static function limit( $kind ) {
+		if ( 'captions' === $kind ) {
+			return Vtt::MAX_BYTES;
+		}
 		return 'photo' === $kind ? min( self::MAX_PHOTO, (int) wp_max_upload_size() ) : ResponseMedia::limit( $kind );
 	}
 
@@ -60,13 +65,14 @@ final class Media {
 	/**
 	 * Validate and move an uploaded file into private storage.
 	 *
-	 * @param array  $file PHP upload entry.
-	 * @param string $kind photo, audio or video.
+	 * @param array  $file     PHP upload entry.
+	 * @param string $kind     photo, audio or video; also captions when $captions is true.
+	 * @param bool   $captions Whether a WebVTT caption file may be stored (teachers' instructions only).
 	 * @return array{key: string, mime: string, bytes: int}
 	 * @throws \RuntimeException When the file is missing, too large, of the wrong type, or cannot be stored.
 	 */
-	public static function store( array $file, $kind ) {
-		if ( ! in_array( $kind, Rules::FILE_KINDS, true ) ) {
+	public static function store( array $file, $kind, $captions = false ) {
+		if ( ! in_array( $kind, Rules::FILE_KINDS, true ) && ! ( $captions && 'captions' === $kind ) ) {
 			throw new \RuntimeException( esc_html__( 'Choose a photo, audio or video file.', 'ohmylms' ), 400 );
 		}
 		$tmp = $file['tmp_name'] ?? '';
@@ -82,7 +88,13 @@ final class Media {
 		if ( $handle ) {
 			fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
 		}
-		if ( 'photo' === $kind ) {
+		if ( 'captions' === $kind ) {
+			$extension = 'vtt' === strtolower( pathinfo( (string) ( $file['name'] ?? '' ), PATHINFO_EXTENSION ) ) ? 'vtt' : '';
+			$checked   = '' === $extension ? true : Vtt::check( (string) file_get_contents( $tmp ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reads an uploaded temp file of at most 256 KB.
+			if ( is_wp_error( $checked ) ) {
+				throw new \RuntimeException( esc_html( $checked->get_error_message() ), 422 );
+			}
+		} elseif ( 'photo' === $kind ) {
 			$extension = Rules::image_type( $head );
 		} else {
 			$extension = strtolower( pathinfo( (string) ( $file['name'] ?? '' ), PATHINFO_EXTENSION ) );

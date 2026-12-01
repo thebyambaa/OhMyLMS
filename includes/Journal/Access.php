@@ -164,6 +164,9 @@ final class Access {
 		if ( ! $user ) {
 			return false;
 		}
+		if ( (int) ( $asset['prompt_id'] ?? 0 ) > 0 ) {
+			return self::may_view_instruction( $asset, $user );
+		}
 		if ( ! $post ) {
 			return (int) $asset['owner_id'] === $user && 0 === (int) $asset['post_id'];
 		}
@@ -171,5 +174,27 @@ final class Access {
 			return true;
 		}
 		return self::may_review( $post ) || self::family_may_see( $post );
+	}
+
+	/**
+	 * Whether a user may open a teacher's instruction recording or captions: its owner, whoever manages the
+	 * prompt's class, and a learner of that class while the prompt is open.
+	 *
+	 * @param array $asset Asset row with a prompt.
+	 * @param int   $user  User ID.
+	 * @return bool
+	 */
+	private static function may_view_instruction( array $asset, $user ) {
+		if ( (int) $asset['owner_id'] === (int) $user ) {
+			return true;
+		}
+		$prompt = Store::prompt( (int) $asset['prompt_id'] );
+		if ( ! $prompt ) {
+			return false;
+		}
+		if ( self::may_manage_class( (int) $prompt['class_id'] ) ) {
+			return true;
+		}
+		return 'active' === $prompt['status'] && (bool) self::learner_class( (int) $prompt['class_id'] );
 	}
 }

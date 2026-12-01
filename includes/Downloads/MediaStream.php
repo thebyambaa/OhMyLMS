@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 final class MediaStream {
 
 	/** Content types a stream may declare; anything else is sent as octet-stream. */
-	const TYPES = array( 'image/jpeg', 'image/png', 'image/webp', 'video/webm', 'audio/webm', 'audio/ogg', 'video/ogg', 'audio/mpeg', 'audio/mp4', 'video/mp4', 'audio/wav' );
+	const TYPES = array( 'image/jpeg', 'image/png', 'image/webp', 'video/webm', 'audio/webm', 'audio/ogg', 'video/ogg', 'audio/mpeg', 'audio/mp4', 'video/mp4', 'audio/wav', 'text/vtt' );
 
 	/**
 	 * Parse one `bytes=` range against a file size.

@@ -6,6 +6,17 @@ import { Checkbox } from '../../ui/Checkbox';
 import { Input } from '../../ui/Input';
 import { Select } from '../../ui/Select';
 import { Textarea } from '../../ui/Textarea';
+import {
+	InstructionEditor,
+	emptyInstruction,
+	journalPayload,
+	validateInstruction,
+} from '../features/instructions/public';
+import type {
+	InstructionAdapter,
+	InstructionErrors,
+	InstructionValue,
+} from '../features/instructions/public';
 import { RubricEditor } from '../features/questions/RubricEditor';
 import {
 	newCriterion,
@@ -31,6 +42,8 @@ export interface JournalPrompt {
 	choice: boolean;
 	/** Marking rubric; empty when the prompt has none. */
 	rubric: RubricCriterion[];
+	/** Voice or video instruction; `null` when the prompt has none. */
+	instruction: { kind: 'audio' | 'video' } | null;
 	status: string;
 	created: string;
 	responses?: number;
@@ -42,6 +55,20 @@ interface Managed {
 }
 
 const DEFAULT_KINDS = [ 'photo', 'draw', 'audio' ];
+
+/** Instruction recordings and captions stay private to the class: the journal stores and plays them. */
+const journalFiles: InstructionAdapter = {
+	upload: async ( blob, kind, name ) => {
+		const form = new FormData();
+		form.append( 'kind', kind );
+		form.append( 'file', blob, name );
+		const stored = await coreApi< { id: number; url: string } >(
+			'/journal/prompts/media',
+			{ method: 'POST', body: form }
+		);
+		return { id: stored.id, url: stored.url };
+	},
+};
 
 /**
  * Journal prompts: ask a class for a post and choose which tools learners may use.
@@ -58,6 +85,10 @@ export function JournalPrompts() {
 	const [ kinds, setKinds ] = useState< string[] >( DEFAULT_KINDS );
 	const [ rubric, setRubric ] = useState< RubricCriterionForm[] >( [] );
 	const [ rubricErrors, setRubricErrors ] = useState< FormErrors >( {} );
+	const [ instruction, setInstruction ] =
+		useState< InstructionValue >( emptyInstruction() );
+	const [ instructionErrors, setInstructionErrors ] =
+		useState< InstructionErrors >( {} );
 	const [ busy, setBusy ] = useState( 0 );
 	const formRef = useRef< HTMLFormElement >( null );
 	const newRef = useRef< HTMLDivElement >( null );
@@ -103,6 +134,8 @@ export function JournalPrompts() {
 		setKinds( DEFAULT_KINDS );
 		setRubric( [] );
 		setRubricErrors( {} );
+		setInstruction( emptyInstruction() );
+		setInstructionErrors( {} );
 		window.requestAnimationFrame( () =>
 			newRef.current
 				?.querySelector< HTMLButtonElement >( 'button' )
@@ -122,7 +155,10 @@ export function JournalPrompts() {
 		const problems: FormErrors = {};
 		validateRubric( rubric, problems );
 		setRubricErrors( problems );
-		if ( Object.keys( problems ).length ) {
+		const spoken: InstructionErrors = {};
+		validateInstruction( instruction, spoken );
+		setInstructionErrors( spoken );
+		if ( Object.keys( problems ).length || Object.keys( spoken ).length ) {
 			return;
 		}
 		setBusy( -1 );
@@ -135,6 +171,7 @@ export function JournalPrompts() {
 				instructions: instructions.trim(),
 				kinds,
 				rubric: rubricSettings( rubric ),
+				instruction: journalPayload( instruction ),
 			} ),
 		} )
 			.then( ( prompt ) => {
@@ -304,6 +341,13 @@ export function JournalPrompts() {
 									) }
 						</p>
 					</fieldset>
+					<InstructionEditor
+						value={ instruction }
+						errors={ instructionErrors }
+						disabled={ busy !== 0 }
+						adapter={ journalFiles }
+						onChange={ setInstruction }
+					/>
 					{ rubric.length > 0 ? (
 						<RubricEditor
 							rows={ rubric }
@@ -376,6 +420,18 @@ export function JournalPrompts() {
 										),
 										prompt.responses || 0
 									) }
+									{ prompt.instruction &&
+										` · ${
+											'video' === prompt.instruction.kind
+												? __(
+														'Video instruction',
+														'ohmylms'
+													)
+												: __(
+														'Voice instruction',
+														'ohmylms'
+													)
+										}` }
 								</p>
 							</div>
 							<Button

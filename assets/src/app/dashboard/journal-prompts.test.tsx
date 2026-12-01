@@ -16,6 +16,7 @@ const existing: JournalPrompt = {
 	kinds: [ 'photo', 'note' ],
 	choice: true,
 	rubric: [],
+	instruction: null,
 	status: 'active',
 	created: '2026-11-30T06:00:00+00:00',
 	responses: 2,
@@ -31,6 +32,12 @@ beforeEach( () => {
 					{ id: 3, name: 'Grade 3 Science' },
 					{ id: 9, name: 'Reading club' },
 				],
+			} );
+		}
+		if ( path === '/journal/prompts/media' ) {
+			return Promise.resolve( {
+				id: 11,
+				url: 'https://x.test/journal/media/11',
 			} );
 		}
 		if ( path === '/journal/prompts' && init?.method === 'POST' ) {
@@ -94,6 +101,7 @@ describe( 'JournalPrompts', () => {
 					instructions: '',
 					kinds: [ 'draw' ],
 					rubric: [],
+					instruction: {},
 				} ),
 			} )
 		);
@@ -158,6 +166,77 @@ describe( 'JournalPrompts', () => {
 		expect( await screen.findByRole( 'alert' ) ).toHaveTextContent(
 			/Enter a title/
 		);
+	} );
+
+	it( 'sends a voice instruction with its transcript', async () => {
+		const user = userEvent.setup();
+		const { container } = render( <JournalPrompts /> );
+		await user.click(
+			await screen.findByRole( 'button', { name: 'New prompt' } )
+		);
+		await user.type( screen.getByLabelText( /Title/ ), 'Listen and draw' );
+		const file = new File( [ 'x' ], 'hello.mp3', { type: 'audio/mpeg' } );
+		await user.upload(
+			container.querySelector(
+				'input[accept="audio/*"]'
+			) as HTMLInputElement,
+			file
+		);
+		await user.click(
+			screen.getByRole( 'button', { name: 'Use this recording' } )
+		);
+		await user.type(
+			await screen.findByLabelText( /Transcript/ ),
+			'Listen, then draw.'
+		);
+		await user.click(
+			screen.getByRole( 'button', { name: 'Send prompt' } )
+		);
+		const upload = mocked.coreApi.mock.calls.find(
+			( call ) => call[ 0 ] === '/journal/prompts/media'
+		);
+		const form = upload?.[ 1 ]?.body as FormData;
+		expect( form.get( 'kind' ) ).toBe( 'audio' );
+		expect( ( form.get( 'file' ) as File ).name ).toBe( 'hello.mp3' );
+		const sent = JSON.parse(
+			String( mocked.coreApi.mock.calls.at( -1 )?.[ 1 ]?.body )
+		);
+		expect( sent.instruction ).toEqual( {
+			kind: 'audio',
+			asset_id: 11,
+			captions_id: 0,
+			transcript: 'Listen, then draw.',
+		} );
+	} );
+
+	it( 'does not send a recording without a transcript', async () => {
+		const user = userEvent.setup();
+		const { container } = render( <JournalPrompts /> );
+		await user.click(
+			await screen.findByRole( 'button', { name: 'New prompt' } )
+		);
+		await user.type( screen.getByLabelText( /Title/ ), 'Listen and draw' );
+		await user.upload(
+			container.querySelector(
+				'input[accept="audio/*"]'
+			) as HTMLInputElement,
+			new File( [ 'x' ], 'hello.mp3', { type: 'audio/mpeg' } )
+		);
+		await user.click(
+			screen.getByRole( 'button', { name: 'Use this recording' } )
+		);
+		// Only spaces: the browser accepts the field, the transcript rule does not.
+		await user.type( await screen.findByLabelText( /Transcript/ ), '   ' );
+		await user.click(
+			screen.getByRole( 'button', { name: 'Send prompt' } )
+		);
+		expect( mocked.coreApi ).not.toHaveBeenCalledWith(
+			'/journal/prompts',
+			expect.anything()
+		);
+		expect(
+			await screen.findByText( /Type what the recording says/ )
+		).toBeInTheDocument();
 	} );
 
 	it( 'needs a title and at least one tool', async () => {

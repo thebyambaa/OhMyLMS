@@ -470,6 +470,92 @@ try {
 			// Clearing the rubric from a prompt leaves it a plain prompt.
 			journal_check( array() === Service::update_prompt( $graded['id'], array( 'rubric' => array() ) )['rubric'], 'The rubric could not be removed.' );
 
+			// Voice and video instructions: private files owned by the teacher, played by the class.
+			$instruction_file = static function ( $kind, $owner, $bytes = null ) use ( $dir ) {
+				$extension = array( 'audio' => '.webm', 'video' => '.mp4', 'captions' => '.vtt' )[ $kind ];
+				$key       = wp_generate_uuid4() . $extension;
+				$bytes     = $bytes ?? ( 'captions' === $kind ? "WEBVTT\n\n00:00.000 --> 00:02.000\nOpen your books\n" : str_repeat( "\0", 32 ) );
+				file_put_contents( $dir . $key, $bytes ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Test file in private storage.
+				$GLOBALS['journal_files'][] = $dir . $key;
+				return array(
+					Store::insert_asset(
+						array(
+							'post_id'  => 0,
+							'owner_id' => $owner,
+							'kind'     => $kind,
+							'file_key' => $key,
+							'mime'     => 'captions' === $kind ? 'text/vtt' : ( 'audio' === $kind ? 'audio/webm' : 'video/mp4' ),
+							'bytes'    => strlen( $bytes ),
+						)
+					),
+					$dir . $key,
+				);
+			};
+			wp_set_current_user( $learner );
+			journal_check( 403 === journal_refused( static fn() => Service::upload_instruction( array(), 'audio' ) ), 'A learner uploaded a teacher instruction.' );
+			wp_set_current_user( $teacher );
+			list( $voice_asset, $voice_path ) = $instruction_file( 'audio', $teacher );
+			list( $foreign_asset )            = $instruction_file( 'audio', $other );
+			$make_instruction                 = static fn( $kind, $asset, $captions = 0, $transcript = 'Listen, then draw what you hear.' ) => array( 'kind' => $kind, 'asset_id' => $asset, 'captions_id' => $captions, 'transcript' => $transcript );
+			$talk                             = static fn( $extra ) => array( 'class_id' => $class, 'title' => 'Listen and draw', 'kinds' => array( 'draw' ) ) + $extra;
+			journal_check( 422 === journal_refused( static fn() => Service::create_prompt( $talk( array( 'instruction' => $make_instruction( 'audio', $voice_asset, 0, '  ' ) ) ) ) ), 'An instruction without a transcript was accepted.' );
+			journal_check( 422 === journal_refused( static fn() => Service::create_prompt( $talk( array( 'instruction' => $make_instruction( 'audio', 0 ) ) ) ) ), 'An instruction without a recording was accepted.' );
+			journal_check( 422 === journal_refused( static fn() => Service::create_prompt( $talk( array( 'instruction' => $make_instruction( 'audio', $foreign_asset ) ) ) ) ), 'A teacher used another teacher’s upload.' );
+			journal_check( 422 === journal_refused( static fn() => Service::create_prompt( $talk( array( 'instruction' => $make_instruction( 'video', $voice_asset ) ) ) ) ), 'An audio file was accepted as a video instruction.' );
+			journal_check( 422 === journal_refused( static fn() => Service::create_prompt( $talk( array( 'instruction' => $make_instruction( 'audio', $voice_asset, $voice_asset ) ) ) ) ), 'Captions were accepted on an audio instruction.' );
+			journal_check( 422 === journal_refused( static fn() => Service::create_prompt( $talk( array( 'instruction' => $make_instruction( 'gif', $voice_asset ) ) ) ) ), 'An unknown instruction kind was accepted.' );
+			journal_check( null !== Store::asset( $voice_asset ) && 0 === (int) Store::asset( $voice_asset )['prompt_id'], 'A refused prompt attached the recording.' );
+			$spoken = Service::create_prompt( $talk( array( 'instruction' => $make_instruction( 'audio', $voice_asset ) ) ) );
+			journal_check( 'audio' === $spoken['instruction']['kind'] && 'Listen, then draw what you hear.' === $spoken['instruction']['transcript'] && '' === $spoken['instruction']['captions_url'] && false !== strpos( $spoken['instruction']['url'], '/journal/media/' . $voice_asset ), 'The voice instruction was not stored.' );
+			journal_check( (int) $spoken['id'] === (int) Store::asset( $voice_asset )['prompt_id'], 'The recording was not attached to its prompt.' );
+			journal_check( null === $single['instruction'], 'A prompt without a recording must report none.' );
+
+			list( $clip_asset )    = $instruction_file( 'video', $teacher );
+			list( $caption_asset ) = $instruction_file( 'captions', $teacher );
+			$shown                 = Service::create_prompt( $talk( array( 'title' => 'Watch and explain', 'instruction' => $make_instruction( 'video', $clip_asset, $caption_asset, 'Watch the clip.' ) ) ) );
+			journal_check( 'video' === $shown['instruction']['kind'] && false !== strpos( $shown['instruction']['captions_url'], '/journal/media/' . $caption_asset ), 'The video and its captions were not stored.' );
+
+			// Playback: the class, its teacher and its school administrator; nobody else.
+			foreach ( array( $voice_asset, $clip_asset, $caption_asset ) as $file_id ) {
+				wp_set_current_user( $learner );
+				journal_check( is_array( Service::viewable( $file_id ) ), 'A learner in the class could not open an instruction file.' );
+				wp_set_current_user( $admin );
+				journal_check( is_array( Service::viewable( $file_id ) ), 'A school administrator could not open an instruction file.' );
+				foreach ( array( $peer, $other, $stranger, 0 ) as $outsider ) {
+					wp_set_current_user( $outsider );
+					journal_check( in_array( journal_refused( static fn() => Service::viewable( $file_id ) ), array( 403, 404 ), true ), 'Someone outside the class opened an instruction file.' );
+				}
+			}
+			wp_set_current_user( $learner );
+			journal_check( 'text/vtt' === Service::viewable( $caption_asset )['mime'] && 'audio/webm' === Service::viewable( $voice_asset )['mime'], 'Instruction files are served with their own type.' );
+			journal_check( 'audio' === array_column( Service::learner_prompts(), null, 'id' )[ $spoken['id'] ]['instruction']['kind'], 'The learner did not get the instruction with the prompt.' );
+
+			// Editing: a new recording replaces and deletes the old file; the transcript alone keeps it.
+			wp_set_current_user( $teacher );
+			$kept = Service::update_prompt( $spoken['id'], array( 'instruction' => $make_instruction( 'audio', $voice_asset, 0, 'New words.' ) ) );
+			journal_check( 'New words.' === $kept['instruction']['transcript'] && file_exists( $voice_path ) && null !== Store::asset( $voice_asset ), 'Editing only the transcript lost the recording.' );
+			journal_check( 'audio' === Service::update_prompt( $spoken['id'], array( 'title' => 'Renamed' ) )['instruction']['kind'], 'Editing another field removed the instruction.' );
+			list( $second_asset ) = $instruction_file( 'audio', $teacher );
+			$replaced             = Service::update_prompt( $spoken['id'], array( 'instruction' => $make_instruction( 'audio', $second_asset ) ) );
+			journal_check( $second_asset === $replaced['instruction']['asset_id'] && null === Store::asset( $voice_asset ) && ! file_exists( $voice_path ), 'Replacing the recording left the old file behind.' );
+			journal_check( 422 === journal_refused( static fn() => Service::update_prompt( $spoken['id'], array( 'instruction' => $make_instruction( 'audio', $voice_asset ) ) ) ), 'A deleted recording could be used again.' );
+
+			// Unattached uploads are cleaned up; files held by a prompt are not.
+			list( $stray_asset ) = $instruction_file( 'audio', $teacher );
+			$orphans             = array_column( Store::orphan_assets( '9999-12-31 00:00:00', 500 ), 'id' );
+			journal_check( in_array( (string) $stray_asset, array_map( 'strval', $orphans ), true ) && ! in_array( (string) $second_asset, array_map( 'strval', $orphans ), true ) && ! in_array( (string) $clip_asset, array_map( 'strval', $orphans ), true ), 'The purge missed a stray upload or took an attached one.' );
+
+			// Archiving closes the instruction to learners but not to the class’s teacher.
+			Service::update_prompt( $shown['id'], array( 'status' => 'archived' ) );
+			wp_set_current_user( $learner );
+			journal_check( 403 === journal_refused( static fn() => Service::viewable( $clip_asset ) ), 'A learner opened the instruction of an archived prompt.' );
+			wp_set_current_user( $teacher );
+			journal_check( is_array( Service::viewable( $clip_asset ) ), 'The teacher lost an archived prompt’s instruction.' );
+
+			// Removing the instruction deletes its files.
+			$removed = Service::update_prompt( $spoken['id'], array( 'instruction' => array() ) );
+			journal_check( null === $removed['instruction'] && null === Store::asset( $second_asset ) && '' === Store::prompt( $spoken['id'] )['instruction_kind'], 'Removing the instruction left it behind.' );
+
 			// A site owner can pick any class for a first prompt, before any prompt exists.
 			$owner = $user( 'siteowner', 'administrator' );
 			wp_set_current_user( $owner );

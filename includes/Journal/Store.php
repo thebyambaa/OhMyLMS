@@ -250,7 +250,7 @@ final class Store {
 	 */
 	public static function orphan_assets( $before, $limit ) {
 		global $wpdb;
-		return (array) $wpdb->get_results( $wpdb->prepare( 'SELECT id,file_key FROM %i WHERE post_id=0 AND created_at<%s ORDER BY id LIMIT %d', Schema::table( 'assets' ), (string) $before, max( 1, (int) $limit ) ), ARRAY_A );
+		return (array) $wpdb->get_results( $wpdb->prepare( 'SELECT id,file_key FROM %i WHERE post_id=0 AND prompt_id=0 AND created_at<%s ORDER BY id LIMIT %d', Schema::table( 'assets' ), (string) $before, max( 1, (int) $limit ) ), ARRAY_A );
 	}
 
 	/**
