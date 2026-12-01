@@ -309,6 +309,7 @@ return array(
     'OhMyLMS\\Assessment\\MathLive' => $baseDir . '/includes/Assessment/MathLive.php',
     'OhMyLMS\\Assessment\\Migration' => $baseDir . '/includes/Assessment/Migration.php',
     'OhMyLMS\\Assessment\\NumericAnswer' => $baseDir . '/includes/Assessment/NumericAnswer.php',
+    'OhMyLMS\\Assessment\\PictureShapes' => $baseDir . '/includes/Assessment/PictureShapes.php',
     'OhMyLMS\\Assessment\\Pools' => $baseDir . '/includes/Assessment/Pools.php',
     'OhMyLMS\\Assessment\\PreviewPlayer' => $baseDir . '/includes/Assessment/PreviewPlayer.php',
     'OhMyLMS\\Assessment\\Profiles' => $baseDir . '/includes/Assessment/Profiles.php',

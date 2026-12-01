@@ -387,6 +387,7 @@ class ComposerStaticInitOhMyLMSCore
         'OhMyLMS\\Assessment\\MathLive' => __DIR__ . '/../..' . '/includes/Assessment/MathLive.php',
         'OhMyLMS\\Assessment\\Migration' => __DIR__ . '/../..' . '/includes/Assessment/Migration.php',
         'OhMyLMS\\Assessment\\NumericAnswer' => __DIR__ . '/../..' . '/includes/Assessment/NumericAnswer.php',
+        'OhMyLMS\\Assessment\\PictureShapes' => __DIR__ . '/../..' . '/includes/Assessment/PictureShapes.php',
         'OhMyLMS\\Assessment\\Pools' => __DIR__ . '/../..' . '/includes/Assessment/Pools.php',
         'OhMyLMS\\Assessment\\PreviewPlayer' => __DIR__ . '/../..' . '/includes/Assessment/PreviewPlayer.php',
         'OhMyLMS\\Assessment\\Profiles' => __DIR__ . '/../..' . '/includes/Assessment/Profiles.php',

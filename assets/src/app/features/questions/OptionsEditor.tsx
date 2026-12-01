@@ -108,6 +108,7 @@ export function OptionsEditor( {
 							/>
 							{ ! fixed && (
 								<MediaChoice
+									shapes
 									kind="image"
 									label={ sprintf(
 										/* translators: %d: option number. */
@@ -164,6 +165,7 @@ export function OptionsEditor( {
 										message={ errors[ labelKey ] }
 									/>
 									<MediaChoice
+										shapes
 										kind="image"
 										label={ sprintf(
 											/* translators: %d: option number. */

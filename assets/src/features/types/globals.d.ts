@@ -29,6 +29,8 @@ interface OhMyLMSMathConfig {
 interface Window {
 	ohmylmsNativeLesson?: OhMyLMSNativeLessonData;
 	ohmylmsMath?: OhMyLMSMathConfig;
+	/** Where the built-in picture shapes live; printed by OhMyLMS\Assessment\PictureShapes. */
+	ohmylmsShapes?: { base: string };
 	/** The math-runtime bundle (features/math/runtime.mjs) once loaded. */
 	OhMyLMSMath?: Record< string, any >;
 	/** Player template choices, OhMyLMS\Quiz\PlayerTemplates::choices(). */
