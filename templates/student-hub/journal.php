@@ -205,6 +205,20 @@ $journal_widgets = array(
 	<?php if ( JournalSchema::enabled() && ( $journal_posts || $journal_classes ) ) : ?>
 		<section class="oml-journal-list" aria-labelledby="oml-journal-list-title">
 			<h2 id="oml-journal-list-title"><?php esc_html_e( 'My journal', 'ohmylms' ); ?></h2>
+			<?php $journal_new = count( array_filter( array_column( $journal_posts, 'is_new' ) ) ); ?>
+			<?php if ( $journal_new ) : ?>
+				<p class="oml-journal-new-banner" role="status">
+					<?php
+					echo esc_html(
+						sprintf(
+							/* translators: %d: number of posts with a new reply. */
+							_n( '%d new reply from your teacher', '%d new replies from your teacher', $journal_new, 'ohmylms' ),
+							$journal_new
+						)
+					);
+					?>
+				</p>
+			<?php endif; ?>
 			<?php if ( ! $journal_posts ) : ?>
 				<div class="oml-hub-empty"><p><?php esc_html_e( 'Nothing here yet. Add your first piece of work above.', 'ohmylms' ); ?></p></div>
 			<?php else : ?>
@@ -213,7 +227,7 @@ $journal_widgets = array(
 						<li class="oml-hub-card oml-journal-post" data-status="<?php echo esc_attr( $journal_post['status'] ); ?>" id="<?php echo esc_attr( 'journal-post-' . $journal_post['id'] ); ?>">
 							<?php ohmylms_get_template( 'student-hub/journal-items.php', array( 'journal_post' => $journal_post ) ); ?>
 							<div class="oml-journal-post-body">
-								<p class="oml-journal-meta"><span class="oml-hub-chip oml-journal-status-chip" data-status="<?php echo esc_attr( $journal_post['status'] ); ?>"><?php echo esc_html( $journal_post['status_label'] ); ?></span> <?php echo esc_html( Journal::kinds_text( $journal_post['kinds'] ) ); ?> · <?php echo esc_html( $journal_post['class_name'] ); ?></p>
+								<p class="oml-journal-meta"><?php echo ! empty( $journal_post['is_new'] ) ? '<span class="oml-hub-chip oml-journal-new-chip">' . esc_html__( 'New', 'ohmylms' ) . '</span> ' : ''; ?><span class="oml-hub-chip oml-journal-status-chip" data-status="<?php echo esc_attr( $journal_post['status'] ); ?>"><?php echo esc_html( $journal_post['status_label'] ); ?></span> <?php echo esc_html( Journal::kinds_text( $journal_post['kinds'] ) ); ?> · <?php echo esc_html( $journal_post['class_name'] ); ?></p>
 								<?php if ( $journal_post['prompt'] ) : ?>
 									<p class="oml-journal-prompt-ref">
 										<?php
@@ -245,10 +259,15 @@ $journal_widgets = array(
 									);
 								}
 								?>
-								<?php if ( 'sent_back' === $journal_post['status'] && '' !== $journal_post['review_comment'] ) : ?>
-									<div class="oml-journal-comment">
+								<?php if ( in_array( $journal_post['status'], array( 'sent_back', 'approved' ), true ) && ( ! empty( $journal_post['feedback'] ) || ( 'sent_back' === $journal_post['status'] && '' !== $journal_post['review_comment'] ) ) ) : ?>
+									<div class="oml-journal-comment oml-journal-feedback<?php echo 'approved' === $journal_post['status'] ? ' is-approved' : ''; ?>">
 										<p><strong><?php esc_html_e( 'Your teacher says', 'ohmylms' ); ?></strong></p>
-										<p><?php echo esc_html( $journal_post['review_comment'] ); ?></p>
+										<?php if ( 'sent_back' === $journal_post['status'] && '' !== $journal_post['review_comment'] ) : ?>
+											<p><?php echo esc_html( $journal_post['review_comment'] ); ?></p>
+										<?php endif; ?>
+										<?php if ( ! empty( $journal_post['feedback']['url'] ) ) : ?>
+											<audio controls preload="none" src="<?php echo esc_url( $journal_post['feedback']['url'] ); ?>" aria-label="<?php esc_attr_e( 'Your teacher’s voice note', 'ohmylms' ); ?>"><?php esc_html_e( 'Your browser cannot play this recording.', 'ohmylms' ); ?></audio>
+										<?php endif; ?>
 									</div>
 								<?php endif; ?>
 								<?php if ( in_array( $journal_post['status'], array( 'draft', 'sent_back' ), true ) ) : ?>
@@ -278,3 +297,8 @@ $journal_widgets = array(
 	<?php endif; ?>
 	</div>
 </div>
+<?php
+// The child has now seen every reply; the next visit flags only newer ones.
+if ( JournalSchema::enabled() ) {
+	Journal::mark_seen();
+}

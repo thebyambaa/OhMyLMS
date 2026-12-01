@@ -81,6 +81,7 @@ function journal_video_cleanup( array $state ) {
 	if ( Schema::enabled() && $users ) {
 		$dir = PrivateFiles::folder( Media::FOLDER );
 		foreach ( $users as $user ) {
+			\OhMyLMS\Journal\Responses::erase_user( $user );
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Fixture learner rows only.
 			$assets = $wpdb->get_results( $wpdb->prepare( 'SELECT id, post_id, file_key FROM ' . Schema::table( 'assets' ) . ' WHERE owner_id = %d', $user ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Plugin table name.
 			foreach ( $assets as $asset ) {

@@ -22,6 +22,7 @@ final class Notices {
 	public static function init() {
 		add_action( 'ohmylms_journal_comment_submitted', array( __CLASS__, 'submitted' ), 10, 2 );
 		add_action( 'ohmylms_journal_comment_approved', array( __CLASS__, 'approved' ), 10, 2 );
+		add_action( 'ohmylms_journal_reviewed', array( __CLASS__, 'reviewed' ), 10, 2 );
 	}
 
 	/**
@@ -89,6 +90,49 @@ final class Notices {
 						__( 'Your teacher approved your comment on "%s". Your child can see it now.', 'ohmylms' ),
 						(string) $post['caption']
 					)
+				);
+			}
+		);
+	}
+
+	/**
+	 * Tell the learner their teacher has replied, when the learner has an email address.
+	 *
+	 * @param int    $post_id Post ID.
+	 * @param string $action  approve or send_back.
+	 */
+	public static function reviewed( $post_id, $action ) {
+		if ( ! apply_filters( 'ohmylms_journal_notices', true ) ) {
+			return;
+		}
+		$post    = Store::post( (int) $post_id );
+		$learner = $post ? get_userdata( (int) $post['student_id'] ) : null;
+		if ( ! $post || ! $learner || ! is_email( $learner->user_email ) ) {
+			return;
+		}
+		$voice = (bool) Store::feedback_asset( (int) $post['id'] );
+		$link  = \OhMyLMS\Student\Hub::url( 'journal' );
+		RecipientLocale::run(
+			$learner,
+			static function () use ( $learner, $post, $action, $voice, $link ) {
+				$approved = 'approve' === $action;
+				$lines    = array(
+					$approved
+						/* translators: %s: post caption. */
+						? sprintf( __( 'Your teacher approved "%s".', 'ohmylms' ), (string) $post['caption'] )
+						/* translators: %s: post caption. */
+						: sprintf( __( 'Your teacher sent "%s" back with a note.', 'ohmylms' ), (string) $post['caption'] ),
+				);
+				if ( $voice ) {
+					$lines[] = __( 'Your teacher also left a voice note.', 'ohmylms' );
+				}
+				$lines[] = '';
+				/* translators: %s: link to the journal. */
+				$lines[] = sprintf( __( 'Open your journal: %s', 'ohmylms' ), $link );
+				wp_mail(
+					$learner->user_email,
+					$approved ? __( 'Your journal post was approved', 'ohmylms' ) : __( 'Your teacher replied to your journal post', 'ohmylms' ),
+					implode( "\n", $lines )
 				);
 			}
 		);

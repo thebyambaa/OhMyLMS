@@ -83,4 +83,14 @@ check('Well done!' === Rules::family_comment("  Well   done!\n") && "Line one\nL
 check('' === Rules::family_comment('') && '' === Rules::family_comment(" \n ") && '' === Rules::family_comment(null) && '' === Rules::family_comment(['x']), 'empty family comments are refused');
 check(500 === Rules::length(Rules::family_comment(str_repeat('a', 500))) && '' === Rules::family_comment(str_repeat('a', 501)) && '' !== Rules::family_comment(str_repeat('ө', 500)), 'a family comment is at most 500 characters, counted as characters');
 
+
+// ---- A teacher's reply is new until the learner has opened the journal ----
+$now = strtotime('2026-12-10 12:00:00 UTC');
+check(Rules::is_new_reply('approved', '2026-12-09 08:00:00', '', $now) && Rules::is_new_reply('sent_back', '2026-12-09 08:00:00', '', $now), 'approved and sent-back work with no earlier visit is new');
+check(!Rules::is_new_reply('approved', '2026-12-09 08:00:00', '2026-12-09 09:00:00', $now), 'a reply older than the last visit is not new');
+check(Rules::is_new_reply('approved', '2026-12-09 08:00:00', '2026-12-09 07:59:59', $now), 'a reply after the last visit is new');
+check(!Rules::is_new_reply('approved', '2026-11-20 08:00:00', '', $now), 'a reply older than 14 days is not flagged on a first visit');
+check(!Rules::is_new_reply('draft', '2026-12-09 08:00:00', '', $now) && !Rules::is_new_reply('submitted', '2026-12-09 08:00:00', '', $now), 'drafts and waiting posts are never new');
+check(!Rules::is_new_reply('approved', null, '', $now) && !Rules::is_new_reply('approved', '', '', $now), 'a post without a review time is not new');
+
 echo "Journal rule checks passed: $checks\n";

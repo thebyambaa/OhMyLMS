@@ -96,6 +96,27 @@ final class Rules {
 		return self::TO[ $action ] ?? $status;
 	}
 
+	/** Days a teacher's reply counts as new, so a first visit does not flag old work. */
+	const NEW_REPLY_DAYS = 14;
+
+	/**
+	 * Whether a post carries a teacher reply the learner has not seen yet.
+	 *
+	 * @param string      $status      Post status.
+	 * @param string|null $reviewed_at Review time, UTC `Y-m-d H:i:s`.
+	 * @param string      $seen_at     When the learner last opened the journal, UTC; '' for never.
+	 * @param int         $now         Current Unix time.
+	 * @return bool
+	 */
+	public static function is_new_reply( $status, $reviewed_at, $seen_at, $now ) {
+		if ( ! in_array( $status, array( 'approved', 'sent_back' ), true ) || ! is_string( $reviewed_at ) || '' === $reviewed_at ) {
+			return false;
+		}
+		$reviewed = strtotime( $reviewed_at . ' UTC' );
+		$seen     = is_string( $seen_at ) && '' !== $seen_at ? strtotime( $seen_at . ' UTC' ) : 0;
+		return false !== $reviewed && $reviewed > $seen && $reviewed >= $now - self::NEW_REPLY_DAYS * 86400;
+	}
+
 	/**
 	 * A reaction kind as stored, or '' when it is not one of the allowed kinds.
 	 *

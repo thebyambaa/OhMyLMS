@@ -136,12 +136,24 @@ final class Store {
 		if ( ! $post_ids ) {
 			return array();
 		}
-		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE post_id IN (' . implode( ',', array_fill( 0, count( $post_ids ), '%d' ) ) . ') ORDER BY position,id', array_merge( array( Schema::table( 'assets' ) ), $post_ids ) ), ARRAY_A );
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE post_id IN (' . implode( ',', array_fill( 0, count( $post_ids ), '%d' ) ) . ') AND role=\'\' ORDER BY position,id', array_merge( array( Schema::table( 'assets' ) ), $post_ids ) ), ARRAY_A );
 		$out  = array();
 		foreach ( (array) $rows as $row ) {
 			$out[ (int) $row['post_id'] ][] = $row;
 		}
 		return $out;
+	}
+
+	/**
+	 * The teacher's voice feedback on a post, if any.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return array|null Asset row.
+	 */
+	public static function feedback_asset( $post_id ) {
+		global $wpdb;
+		$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM %i WHERE post_id=%d AND role='feedback' ORDER BY id DESC LIMIT 1", Schema::table( 'assets' ), (int) $post_id ), ARRAY_A );
+		return $row ? $row : null;
 	}
 
 	/**

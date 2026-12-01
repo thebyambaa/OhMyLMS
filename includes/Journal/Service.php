@@ -18,6 +18,9 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Service {
 
+	/** User meta holding when a learner last opened their journal (UTC). */
+	const SEEN_META = 'ohmylms_journal_seen';
+
 	/**
 	 * Throw unless a condition holds.
 	 *
@@ -52,6 +55,37 @@ final class Service {
 				'post_id'  => 0,
 				'owner_id' => $user,
 				'kind'     => $kind,
+				'file_key' => $stored['key'],
+				'mime'     => $stored['mime'],
+				'bytes'    => $stored['bytes'],
+			)
+		);
+		return array(
+			'id'  => $id,
+			'url' => self::media_url( $id ),
+		);
+	}
+
+	/**
+	 * Store a teacher's voice feedback, not yet attached to a post.
+	 *
+	 * @param array $file PHP upload entry.
+	 * @return array{id: int, url: string}
+	 */
+	public static function upload_feedback( array $file ) {
+		self::need( Access::may_review_any(), __( 'Only teachers can add voice feedback.', 'ohmylms' ) );
+		$user = get_current_user_id();
+		$key  = 'ohmylms_journal_feedback_' . $user;
+		$used = (int) get_transient( $key );
+		self::need( $used < Media::PER_HOUR && Store::pending_uploads( $user, Retention::cutoff() ) < Media::PER_HOUR, __( 'Too many uploads. Please try again later.', 'ohmylms' ), 429 );
+		set_transient( $key, $used + 1, HOUR_IN_SECONDS );
+		$stored = Media::store( $file, 'audio' );
+		$id     = Store::insert_asset(
+			array(
+				'post_id'  => 0,
+				'owner_id' => $user,
+				'kind'     => 'audio',
+				'role'     => 'feedback',
 				'file_key' => $stored['key'],
 				'mime'     => $stored['mime'],
 				'bytes'    => $stored['bytes'],
@@ -238,14 +272,16 @@ final class Service {
 	 * @param mixed  $scores  Points by criterion ID; required to approve a post that has a rubric.
 	 * @return array Presented post.
 	 */
-	public static function review( $id, $action, $comment = '', $scores = null ) {
+	public static function review( $id, $action, $comment = '', $scores = null, $feedback_id = 0 ) {
 		self::need( in_array( $action, array( 'approve', 'send_back' ), true ), __( 'Unknown review action.', 'ohmylms' ), 400 );
 		$post = Store::post( absint( $id ) );
 		self::need( $post && Access::may_review( $post, true ), __( 'You cannot review this post.', 'ohmylms' ), $post ? 403 : 404 );
 		self::need( Rules::allows( $post['status'], $action ), __( 'This post is no longer waiting for review.', 'ohmylms' ), 409 );
 		$comment = trim( sanitize_textarea_field( (string) $comment ) );
 		self::need( Rules::length( $comment ) <= Rules::COMMENT_MAX, __( 'Keep the comment under 1000 characters.', 'ohmylms' ), 400 );
-		self::need( 'approve' === $action || '' !== $comment, __( 'Tell the learner what to change.', 'ohmylms' ), 400 );
+		$feedback = (int) $feedback_id > 0 ? Store::asset( (int) $feedback_id ) : null;
+		self::need( ! (int) $feedback_id || ( $feedback && 'feedback' === $feedback['role'] && get_current_user_id() === (int) $feedback['owner_id'] && 0 === (int) $feedback['post_id'] ), __( 'Record your voice note again.', 'ohmylms' ), 400 );
+		self::need( 'approve' === $action || '' !== $comment || $feedback, __( 'Tell the learner what to change.', 'ohmylms' ), 400 );
 		$status  = Rules::next( $post['status'], $action );
 		$now     = Store::now();
 		$marks   = array();
@@ -274,7 +310,22 @@ final class Service {
 				'score_max'      => $marks ? $marks['score_max'] : null,
 			)
 		);
-		Store::event( (int) $post['id'], get_current_user_id(), $action, trim( $comment . ' ' . $summary ) );
+		if ( $feedback ) {
+			$older = Store::feedback_asset( (int) $post['id'] );
+			Store::update_asset( (int) $feedback['id'], array( 'post_id' => (int) $post['id'] ) );
+			if ( $older ) {
+				Media::delete( $older['file_key'] );
+				Store::delete_asset( (int) $older['id'] );
+			}
+		}
+		Store::event( (int) $post['id'], get_current_user_id(), $action, trim( $comment . ' ' . $summary . ( $feedback ? ' ' . __( '(voice note)', 'ohmylms' ) : '' ) ) );
+		/**
+		 * Fires after a teacher approves or sends back a post.
+		 *
+		 * @param int    $post_id Post ID.
+		 * @param string $action  approve or send_back.
+		 */
+		do_action( 'ohmylms_journal_reviewed', (int) $post['id'], $action );
 		return self::present( Store::post( (int) $post['id'] ), 'staff' );
 	}
 
@@ -287,7 +338,22 @@ final class Service {
 		if ( ! is_user_logged_in() || ! Schema::enabled() ) {
 			return array();
 		}
-		return self::present_many( Store::student_posts( get_current_user_id() ), 'learner' );
+		$rows = Store::student_posts( get_current_user_id() );
+		$seen = (string) get_user_meta( get_current_user_id(), self::SEEN_META, true );
+		$now  = time();
+		$out  = array();
+		foreach ( self::present_many( $rows, 'learner' ) as $index => $post ) {
+			$post['is_new'] = Rules::is_new_reply( (string) $rows[ $index ]['status'], $rows[ $index ]['reviewed_at'] ?? null, $seen, $now );
+			$out[]          = $post;
+		}
+		return $out;
+	}
+
+	/** Remember that the signed-in learner has now seen every reply. */
+	public static function mark_seen() {
+		if ( is_user_logged_in() ) {
+			update_user_meta( get_current_user_id(), self::SEEN_META, Store::now() );
+		}
 	}
 
 	/**
@@ -1055,6 +1121,11 @@ final class Service {
 		}
 		if ( 'family' !== $view ) {
 			$out['review_comment'] = (string) $row['review_comment'];
+			$voice                 = in_array( $row['status'], array( 'approved', 'sent_back' ), true ) ? Store::feedback_asset( $id ) : null;
+			$out['feedback']       = $voice ? array(
+				'kind' => 'audio',
+				'url'  => self::media_url( (int) $voice['id'] ),
+			) : null;
 		}
 		if ( 'staff' === $view ) {
 			$student        = get_userdata( (int) $row['student_id'] );

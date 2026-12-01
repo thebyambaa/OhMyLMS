@@ -2958,3 +2958,25 @@
 	text-decoration: underline;
 	cursor: pointer;
 }
+
+.ohmylms-student-hub .oml-journal-feedback.is-approved {
+	border-left-color: var(--hub-accent);
+	background: var(--hub-surface);
+}
+
+.ohmylms-student-hub .oml-journal-feedback audio {
+	width: 100%;
+}
+
+.ohmylms-student-hub .oml-journal-new-banner {
+	margin: 0 0 12px;
+	padding: 8px 12px;
+	border-left: 4px solid var(--hub-accent);
+	background: var(--hub-selected-bg);
+	font-weight: 600;
+}
+
+.ohmylms-student-hub .oml-journal-new-chip {
+	border-color: var(--hub-accent);
+	font-weight: 700;
+}

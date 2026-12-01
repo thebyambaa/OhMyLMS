@@ -167,6 +167,10 @@ final class Access {
 		if ( (int) ( $asset['prompt_id'] ?? 0 ) > 0 ) {
 			return self::may_view_instruction( $asset, $user );
 		}
+		if ( 'feedback' === ( $asset['role'] ?? '' ) ) {
+			// A teacher's voice note: its author, the post's reviewers and the learner it is for; never the family.
+			return (int) $asset['owner_id'] === $user || ( $post && ( (int) $post['student_id'] === $user || self::may_review( $post ) ) );
+		}
 		if ( ! $post ) {
 			return (int) $asset['owner_id'] === $user && 0 === (int) $asset['post_id'];
 		}

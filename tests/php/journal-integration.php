@@ -682,6 +682,104 @@ try {
 			journal_check( $class_b === Service::create_prompt( array( 'class_id' => $class_b, 'title' => 'Owner prompt', 'kinds' => array( 'note' ) ) )['class_id'], 'A site owner could not create a prompt.' );
 
 			// Leaving the class ends the teacher's access at once.
+			// Voice feedback: a teacher's recording answers one post, for the child only.
+			$voice_file = static function ( $owner ) use ( $dir ) {
+				$key = wp_generate_uuid4() . '.webm';
+				file_put_contents( $dir . $key, "\x1A\x45\xDF\xA3" . str_repeat( "\0", 32 ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Test file in private storage.
+				$GLOBALS['journal_files'][] = $dir . $key;
+				return array(
+					Store::insert_asset(
+						array(
+							'post_id'  => 0,
+							'owner_id' => $owner,
+							'kind'     => 'audio',
+							'role'     => 'feedback',
+							'file_key' => $key,
+							'mime'     => 'audio/webm',
+							'bytes'    => 36,
+						)
+					),
+					$key,
+				);
+			};
+			wp_set_current_user( $learner );
+			$spoken = Service::create( array( 'kind' => 'note', 'class_id' => $class, 'caption' => 'Needs a voice reply', 'note' => 'My plan', 'submit' => 1 ) );
+			journal_check( 403 === journal_refused( static fn() => Service::upload_feedback( array() ) ), 'A learner uploaded voice feedback.' );
+			list( $first_voice, $first_key ) = $voice_file( $teacher );
+			list( $other_voice )             = $voice_file( $other );
+			wp_set_current_user( $other );
+			journal_check( 403 === journal_refused( static fn() => Service::review( $spoken['id'], 'send_back', '', null, $other_voice ) ), 'A teacher outside the class sent work back.' );
+			wp_set_current_user( $teacher );
+			journal_check( 400 === journal_refused( static fn() => Service::review( $spoken['id'], 'send_back', '', null, 0 ) ), 'A send-back needed neither words nor a voice note.' );
+			journal_check( 400 === journal_refused( static fn() => Service::review( $spoken['id'], 'send_back', '', null, $other_voice ) ), 'A teacher used another teacher’s recording.' );
+			$back = Service::review( $spoken['id'], 'send_back', '', null, $first_voice );
+			journal_check( 'sent_back' === $back['status'] && ! empty( $back['feedback']['url'] ) && 1 === count( $back['items'] ), 'A voice-only send-back failed, or the recording became a post item.' );
+			journal_check( (int) $spoken['id'] === (int) Store::asset( $first_voice )['post_id'], 'The recording was not attached to the post.' );
+			wp_set_current_user( $learner );
+			$heard = array_column( Service::mine(), null, 'id' )[ $spoken['id'] ];
+			journal_check( ! empty( $heard['feedback']['url'] ) && 1 === count( $heard['items'] ), 'The child cannot hear the voice note.' );
+			journal_check( 'audio/webm' === Service::viewable( $first_voice )['mime'], 'The child could not play the voice note.' );
+			Service::submit( $spoken['id'] );
+			wp_set_current_user( $peer );
+			journal_check( 403 === journal_refused( static fn() => Service::viewable( $first_voice ) ), 'A classmate played the voice note.' );
+			wp_set_current_user( $teacher );
+			list( $second_voice ) = $voice_file( $teacher );
+			$okay                 = Service::review( $spoken['id'], 'approve', '', null, $second_voice );
+			journal_check( 'approved' === $okay['status'] && null === Store::asset( $first_voice ) && ! is_file( $dir . $first_key ), 'Replacing the voice note kept the old file.' );
+			wp_set_current_user( $guardian );
+			$family_view = array_column( Service::feed( $learner, $school ), null, 'id' )[ $spoken['id'] ];
+			journal_check( ! array_key_exists( 'feedback', $family_view ) && 403 === journal_refused( static fn() => Service::viewable( $second_voice ) ), 'The family could reach the voice note.' );
+			wp_set_current_user( $learner );
+			journal_check( 'audio/webm' === Service::viewable( $second_voice )['mime'], 'The child could not play the approval voice note.' );
+			wp_set_current_user( 0 );
+
+			// Learner notices: a reply is new until the journal is opened, and the learner is emailed when they have an address.
+			$replies = array();
+			add_action(
+				'ohmylms_journal_reviewed',
+				static function ( $reviewed_id, $reviewed_action ) use ( &$replies ) {
+					$replies[] = array( (int) $reviewed_id, $reviewed_action );
+				},
+				10,
+				2
+			);
+			$mails = array();
+			add_filter(
+				'pre_wp_mail',
+				static function ( $short, $atts ) use ( &$mails ) {
+					$mails[] = array( (array) $atts['to'], (string) $atts['message'] );
+					return true;
+				},
+				10,
+				2
+			);
+			wp_set_current_user( $learner );
+			$latest = Service::create( array( 'kind' => 'note', 'class_id' => $class, 'caption' => 'Fresh reply', 'note' => 'Notes', 'submit' => 1 ) );
+			delete_user_meta( $learner, Service::SEEN_META );
+			wp_set_current_user( $teacher );
+			Service::review( $latest['id'], 'send_back', 'Add one detail.' );
+			journal_check( array( array( (int) $latest['id'], 'send_back' ) ) === $replies, 'Reviewing did not announce the reply once.' );
+			journal_check( array() === $mails, 'A learner without an email address was mailed.' );
+			wp_update_user( array( 'ID' => $learner, 'user_email' => 'journal-learner-' . $learner . '@example.test' ) );
+			$mails = array(); // WordPress mails the old address about the change itself.
+			list( $voice_reply )  = $voice_file( $teacher );
+			wp_set_current_user( $learner );
+			Service::submit( $latest['id'] );
+			wp_set_current_user( $teacher );
+			Service::review( $latest['id'], 'approve', '', null, $voice_reply );
+			journal_check( 1 === count( $mails ) && array( 'journal-learner-' . $learner . '@example.test' ) === $mails[0][0], 'The learner with an address was not mailed exactly once.' );
+			journal_check( false !== strpos( $mails[0][1], 'voice note' ) && false !== strpos( $mails[0][1], 'Fresh reply' ), 'The email lacks the caption or the voice note mention.' );
+			wp_set_current_user( $learner );
+			$flagged = array_column( Service::mine(), 'is_new', 'id' );
+			journal_check( ! empty( $flagged[ $latest['id'] ] ), 'The new reply was not flagged for the learner.' );
+			Service::mark_seen();
+			$flagged = array_column( Service::mine(), 'is_new', 'id' );
+			journal_check( empty( $flagged[ $latest['id'] ] ), 'Opening the journal did not clear the new reply.' );
+			wp_set_current_user( $teacher );
+			remove_all_filters( 'pre_wp_mail' );
+			journal_check( 0 < count( $replies ), 'Replies were not announced.' );
+			wp_set_current_user( 0 );
+
 			global $wpdb;
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Fixture change inside the transaction.
 			$wpdb->update( SchoolSchema::table( 'class_memberships' ), array( 'status' => 'inactive' ), array( 'class_id' => $class, 'user_id' => $teacher ) );

@@ -32,6 +32,7 @@ defined( 'ABSPATH' ) || exit;
  * - GET  review                    teacher queue (status, class)
  * - GET  feed                      approved posts for a linked child (child, school)
  * - POST media                     upload a photo, audio or video (multipart: file, kind)
+ * - POST feedback-media            a teacher's voice note, attached by approve or send-back (feedback_asset_id)
  * - GET  media/{id}                permission-checked playback
  * - POST posts/{id}/reaction       a linked family member's heart, star or clap ('' clears it)
  * - POST posts/{id}/comments       a family comment, text or a voice file; held for the teacher
@@ -208,6 +209,15 @@ class JournalController extends RestController {
 		);
 		register_rest_route(
 			$this->namespace,
+			$base . '/feedback-media',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'upload_feedback' ),
+				'permission_callback' => array( $this, 'signed_in' ),
+			)
+		);
+		register_rest_route(
+			$this->namespace,
 			$base . '/prompts/media',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
@@ -363,15 +373,27 @@ class JournalController extends RestController {
 	private function review_args( $action ) {
 		if ( 'send-back' === $action ) {
 			return array(
-				'comment' => array(
-					'type'     => 'string',
-					'required' => true,
+				'comment'           => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'feedback_asset_id' => array(
+					'type'    => 'integer',
+					'default' => 0,
+					'minimum' => 0,
 				),
 			);
 		}
 		if ( 'approve' === $action ) {
 			// Points by rubric criterion ID; the service checks them against the post's rubric.
-			return array( 'scores' => array( 'type' => 'object' ) );
+			return array(
+				'scores'            => array( 'type' => 'object' ),
+				'feedback_asset_id' => array(
+					'type'    => 'integer',
+					'default' => 0,
+					'minimum' => 0,
+				),
+			);
 		}
 		return array();
 	}
@@ -546,9 +568,10 @@ class JournalController extends RestController {
 	public function approve_post( $request ) {
 		$id     = (int) $request['id'];
 		$scores = $request->get_param( 'scores' );
+		$voice  = (int) $request->get_param( 'feedback_asset_id' );
 		return $this->run(
-			static function () use ( $id, $scores ) {
-				return Service::review( $id, 'approve', '', $scores );
+			static function () use ( $id, $scores, $voice ) {
+				return Service::review( $id, 'approve', '', $scores, $voice );
 			}
 		);
 	}
@@ -562,9 +585,10 @@ class JournalController extends RestController {
 	public function send_back_post( $request ) {
 		$id      = (int) $request['id'];
 		$comment = (string) $request->get_param( 'comment' );
+		$voice   = (int) $request->get_param( 'feedback_asset_id' );
 		return $this->run(
-			static function () use ( $id, $comment ) {
-				return Service::review( $id, 'send_back', $comment );
+			static function () use ( $id, $comment, $voice ) {
+				return Service::review( $id, 'send_back', $comment, null, $voice );
 			}
 		);
 	}
@@ -693,6 +717,24 @@ class JournalController extends RestController {
 					throw new \RuntimeException( esc_html__( 'No file was received.', 'ohmylms' ), 400 );
 				}
 				return Service::upload( $file, $kind );
+			}
+		);
+	}
+
+	/**
+	 * Upload a teacher's voice feedback.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function upload_feedback( $request ) {
+		$file = $request->get_file_params()['file'] ?? null;
+		return $this->run(
+			static function () use ( $file ) {
+				if ( ! is_array( $file ) ) {
+					throw new \RuntimeException( esc_html__( 'No file was received.', 'ohmylms' ), 400 );
+				}
+				return Service::upload_feedback( $file );
 			}
 		);
 	}

@@ -34,6 +34,8 @@ test.use( {
 			'--use-fake-ui-for-media-stream',
 			'--use-fake-device-for-media-stream',
 			'--autoplay-policy=no-user-gesture-required',
+			// A site on plain http (such as a Local .local domain) needs `--unsafely-treat-insecure-origin-as-secure=<url>` to record.
+			...( process.env.OHMYLMS_CHROMIUM_ARGS ? process.env.OHMYLMS_CHROMIUM_ARGS.split( ' ' ) : [] ),
 		],
 	},
 } );
@@ -66,7 +68,13 @@ async function signedIn( browser, role ) {
 	await context.addCookies( state.cookies[ role ] );
 	const page = await context.newPage();
 	const errors = [];
-	page.on( 'pageerror', ( error ) => errors.push( error.message ) );
+	// A dev site may carry other plugins with their own script errors; OHMYLMS_IGNORE_PAGE_ERRORS is a regular expression for them.
+	const ignored = process.env.OHMYLMS_IGNORE_PAGE_ERRORS ? new RegExp( process.env.OHMYLMS_IGNORE_PAGE_ERRORS ) : null;
+	page.on( 'pageerror', ( error ) => {
+		if ( ! ignored || ! ignored.test( error.message ) ) {
+			errors.push( error.message );
+		}
+	} );
 	return { context, page, errors };
 }
 
@@ -299,6 +307,113 @@ test( 'parent plays the approved video back in the family feed', async ( {
 	} );
 	expect( refused.status() ).toBe( 403 );
 	await peer.context.close();
+} );
+
+test( 'a family comment waits for the teacher, then the child sees it', async ( {
+	browser,
+} ) => {
+	const COMMENT = 'We watched it twice, so proud!';
+	// The linked parent reacts and comments; the comment is held and the child cannot see it yet.
+	const family = await signedIn( browser, 'guardian' );
+	await family.page.goto( state.family );
+	const familyPost = family.page.locator( '.oml-journal-feed .oml-journal-post', {
+		hasText: CAPTION,
+	} );
+	await expect( familyPost ).toBeVisible( { timeout: 30000 } );
+	const heart = familyPost.locator( '.oml-journal-reaction[data-kind="heart"]' );
+	await heart.click();
+	await expect( heart ).toHaveAttribute( 'aria-pressed', 'true' );
+	await expect( heart.locator( '[data-count]' ) ).toHaveText( '1' );
+	await familyPost.getByLabel( 'Leave a comment' ).fill( COMMENT );
+	await familyPost.getByRole( 'button', { name: 'Send comment' } ).click();
+	await expect( familyPost.locator( '.oml-journal-comment' ) ).toContainText( [ COMMENT ] );
+	await expect( familyPost.locator( '.oml-journal-comment-state' ) ).toContainText(
+		'Waiting for the teacher'
+	);
+	// The voice button appears where the browser can record.
+	await expect( familyPost.locator( '[data-journal-record]' ) ).toBeVisible();
+	expect( family.errors ).toEqual( [] );
+	await family.context.close();
+
+	const before = await signedIn( browser, 'learner' );
+	await before.page.goto( state.journal );
+	const childPost = before.page.locator( '.oml-journal-post', { hasText: CAPTION } );
+	await expect( childPost ).toBeVisible( { timeout: 30000 } );
+	await expect( childPost ).not.toContainText( COMMENT );
+	await before.context.close();
+
+	// The teacher reads it in Review and approves it.
+	const teacher = await signedIn( browser, 'teacher' );
+	await teacher.page.goto( state.review );
+	const waiting = teacher.page.locator( '.oml-review-family' );
+	await expect( waiting ).toContainText( COMMENT, { timeout: 30000 } );
+	await waiting.getByRole( 'button', { name: 'Approve comment' } ).click();
+	await expect( teacher.page.getByText( /can see this comment now/ ) ).toBeVisible();
+	expect( teacher.errors ).toEqual( [] );
+	await teacher.context.close();
+
+	// Now the child sees the comment and the reaction, with nothing to reply with.
+	const after = await signedIn( browser, 'learner' );
+	await after.page.goto( state.journal );
+	const shown = after.page.locator( '.oml-journal-post', { hasText: CAPTION } );
+	await expect( shown.locator( '.oml-journal-comment' ) ).toContainText( COMMENT );
+	await expect( shown.locator( '.oml-journal-reactions' ) ).toContainText( '1' );
+	await expect( shown.locator( '[data-journal-comment-form]' ) ).toHaveCount( 0 );
+	expect( after.errors ).toEqual( [] );
+	await after.context.close();
+} );
+
+test( 'a teacher sends work back with a voice note and the child hears it', async ( {
+	browser,
+} ) => {
+	const NOTE = 'Please add what you noticed';
+	// The learner sends a short note for review.
+	const learner = await signedIn( browser, 'learner' );
+	await learner.page.goto( state.journal );
+	const created = await learner.page.request.post( state.rest + '/posts', {
+		headers: { 'X-WP-Nonce': await nonceOf( learner.page ) },
+		data: { kind: 'note', class_id: state.class, caption: NOTE, note: 'Plants grow.', submit: 1 },
+	} );
+	expect( created.ok() ).toBeTruthy();
+	await learner.context.close();
+
+	// The teacher records a voice note and sends the work back without typing a comment.
+	const teacher = await signedIn( browser, 'teacher' );
+	await teacher.page.goto( state.review );
+	const card = teacher.page.locator( '.oml-review-item', { hasText: NOTE } );
+	await expect( card ).toBeVisible( { timeout: 30000 } );
+	await card.getByRole( 'button', { name: 'Record a voice note' } ).click();
+	await teacher.page.waitForTimeout( 2500 );
+	await card.getByRole( 'button', { name: 'Stop recording' } ).click();
+	await expect( card.getByLabel( 'Your voice note' ) ).toBeVisible( { timeout: 15000 } );
+	await card.getByRole( 'button', { name: 'Send back' } ).click();
+	await card.getByRole( 'button', { name: 'Send back with comment' } ).click();
+	await expect( teacher.page.getByText( /Sent back to .* with your comment/ ) ).toBeVisible( { timeout: 30000 } );
+	expect( teacher.errors ).toEqual( [] );
+	await teacher.context.close();
+
+	// The child hears it under "Your teacher says"; a parent never gets it.
+	const child = await signedIn( browser, 'learner' );
+	await child.page.goto( state.journal );
+	const post = child.page.locator( '.oml-journal-post', { hasText: NOTE } );
+	// The reply is announced once: a banner and a New label, gone on the next visit.
+	await expect( child.page.locator( '.oml-journal-new-banner' ) ).toContainText( /new repl/ );
+	await expect( post.locator( '.oml-journal-new-chip' ) ).toHaveText( 'New' );
+	await expect( post.locator( '.oml-journal-feedback audio' ) ).toHaveCount( 1 );
+	const src = ( await post.locator( '.oml-journal-feedback audio' ).getAttribute( 'src' ) ) || '';
+	const heard = await child.page.request.get( src );
+	expect( heard.status() ).toBe( 200 );
+	expect( heard.headers()[ 'content-type' ] ).toMatch( /^audio\// );
+	await child.page.reload();
+	await expect( child.page.locator( '.oml-journal-new-banner' ) ).toHaveCount( 0 );
+	await expect( child.page.locator( '.oml-journal-new-chip' ) ).toHaveCount( 0 );
+	expect( child.errors ).toEqual( [] );
+	await child.context.close();
+
+	const parent = await signedIn( browser, 'guardian' );
+	const refused = await parent.page.request.get( src );
+	expect( refused.status() ).toBeGreaterThanOrEqual( 400 );
+	await parent.context.close();
 } );
 
 test( 'a recording stops by itself before it outgrows the upload limit', async ( {

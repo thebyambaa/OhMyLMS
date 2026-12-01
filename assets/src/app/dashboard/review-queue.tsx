@@ -18,12 +18,19 @@ import type { RubricCriterion, RubricScores } from '../features/quizzes/types';
 import { coreApi } from './api';
 import { FamilyComments } from './family-comments';
 import { kindsText } from './journal-kinds';
+import type { Recording } from '../features/instructions/useRecorder';
 import './review-queue.css';
 
 const JournalPrompts = lazy( () =>
 	import(
 		/* webpackChunkName: "admin-app-dashboard-review-prompts" */ './journal-prompts'
 	).then( ( mod ) => ( { default: mod.JournalPrompts } ) )
+);
+
+const VoiceFeedback = lazy( () =>
+	import(
+		/* webpackChunkName: "admin-app-dashboard-review-voice" */ './voice-feedback'
+	).then( ( mod ) => ( { default: mod.VoiceFeedback } ) )
 );
 
 export interface JournalMedia {
@@ -58,6 +65,8 @@ export interface JournalPost {
 	score?: number;
 	score_max?: number;
 	student?: { id: number; name: string };
+	/** The teacher's voice note, once the post has been reviewed. */
+	feedback?: { kind: 'audio'; url: string } | null;
 }
 
 interface Queue {
@@ -203,6 +212,39 @@ function scoreSummary( marks: {
 }
 
 /**
+ * Keep or drop one post's recording.
+ *
+ * @param current All recordings by post ID.
+ * @param id      Post ID.
+ * @param note    The recording, or null to drop it.
+ * @return The new map.
+ */
+function setNote(
+	current: Record< number, Recording >,
+	id: number,
+	note: Recording | null
+) {
+	const { [ id ]: _old, ...rest } = current;
+	return note ? { ...rest, [ id ]: note } : rest;
+}
+
+/**
+ * Store a recorded voice note and get its id for the approve or send-back call.
+ *
+ * @param note The finished recording.
+ * @return ID of the stored recording.
+ */
+async function uploadVoice( note: Recording ) {
+	const form = new FormData();
+	form.append( 'file', note.blob, note.name );
+	const stored = await coreApi< { id: number } >( '/journal/feedback-media', {
+		method: 'POST',
+		body: form,
+	} );
+	return stored.id;
+}
+
+/**
  * Journal review: approve learners' work for their families, or send it back with a comment.
  * The server lists only classes the reviewer currently teaches or administers.
  */
@@ -215,6 +257,7 @@ export function ReviewQueue() {
 	const [ busy, setBusy ] = useState( 0 );
 	const [ replying, setReplying ] = useState( 0 );
 	const [ comment, setComment ] = useState( '' );
+	const [ voice, setVoice ] = useState< Record< number, Recording > >( {} );
 	const [ scoring, setScoring ] = useState< Record< number, RubricScores > >(
 		{}
 	);
@@ -267,6 +310,10 @@ export function ReviewQueue() {
 		setNotice( message );
 		setReplying( 0 );
 		setComment( '' );
+		setVoice( ( current ) => {
+			const { [ post.id ]: _sent, ...rest } = current;
+			return rest;
+		} );
 		setBusy( 0 );
 		// Keep keyboard users in the list: focus the next post's heading.
 		window.requestAnimationFrame( () => {
@@ -285,13 +332,22 @@ export function ReviewQueue() {
 		} else if ( post.rubric?.length ) {
 			payload = { scores: pointsOf( scoring[ post.id ] ) };
 		}
-		void coreApi< JournalPost >(
-			`/journal/posts/${ post.id }/${ action }`,
-			{
-				method: 'POST',
-				body: JSON.stringify( payload ),
-			}
-		)
+		const note = voice[ post.id ];
+		const sent = note
+			? uploadVoice( note ).then( ( id ) => {
+					payload = { ...payload, feedback_asset_id: id };
+				} )
+			: Promise.resolve();
+		void sent
+			.then( () =>
+				coreApi< JournalPost >(
+					`/journal/posts/${ post.id }/${ action }`,
+					{
+						method: 'POST',
+						body: JSON.stringify( payload ),
+					}
+				)
+			)
 			.then( () =>
 				finish(
 					post,
@@ -465,6 +521,17 @@ export function ReviewQueue() {
 								<p className="oml-review-caption">
 									{ post.caption }
 								</p>
+								{ post.feedback && (
+									<audio
+										controls
+										preload="none"
+										src={ post.feedback.url }
+										aria-label={ __(
+											'Voice note',
+											'ohmylms'
+										) }
+									/>
+								) }
 								{ post.review_comment && (
 									<p className="oml-dash-note">
 										{ sprintf(
@@ -528,6 +595,26 @@ export function ReviewQueue() {
 											</p>
 										</fieldset>
 									) }
+								{ post.status === 'submitted' && (
+									<Suspense fallback={ null }>
+										<VoiceFeedback
+											label={ __(
+												'Add a voice note (optional)',
+												'ohmylms'
+											) }
+											disabled={ busy > 0 }
+											onChange={ ( note ) =>
+												setVoice( ( current ) =>
+													setNote(
+														current,
+														post.id,
+														note
+													)
+												)
+											}
+										/>
+									</Suspense>
+								) }
 								{ post.status === 'submitted' &&
 									replying !== post.id && (
 										<div className="oml-dash-actions">
@@ -571,7 +658,7 @@ export function ReviewQueue() {
 											value={ comment }
 											maxLength={ 1000 }
 											rows={ 3 }
-											required
+											required={ ! voice[ post.id ] }
 											onChange={ ( event ) =>
 												setComment( event.target.value )
 											}
@@ -582,7 +669,9 @@ export function ReviewQueue() {
 												variant="primary"
 												loading={ busy === post.id }
 												disabled={
-													busy > 0 || ! comment.trim()
+													busy > 0 ||
+													( ! comment.trim() &&
+														! voice[ post.id ] )
 												}
 											>
 												{ __(

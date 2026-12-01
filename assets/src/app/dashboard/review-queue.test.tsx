@@ -4,6 +4,25 @@ import { ReviewQueue, type JournalPost } from './review-queue';
 import * as api from './api';
 
 vi.mock( './api', () => ( { coreApi: vi.fn() } ) );
+vi.mock( './voice-feedback', () => ( {
+	VoiceFeedback: ( {
+		onChange,
+	}: {
+		onChange: ( note: { blob: Blob; name: string } | null ) => void;
+	} ) => (
+		<button
+			type="button"
+			onClick={ () =>
+				onChange( {
+					blob: new Blob( [ 'x' ], { type: 'audio/webm' } ),
+					name: 'instruction.webm',
+				} )
+			}
+		>
+			Attach voice
+		</button>
+	),
+} ) );
 
 const mocked = vi.mocked( api );
 
@@ -113,6 +132,55 @@ describe( 'ReviewQueue', () => {
 				body: JSON.stringify( {
 					comment: 'Add a sentence about why.',
 				} ),
+			} )
+		);
+		expect(
+			await screen.findByText(
+				'Sent back to Temuulen with your comment.'
+			)
+		).toBeInTheDocument();
+	} );
+
+	it( 'sends work back with a voice note and no typed comment', async () => {
+		const user = userEvent.setup();
+		mocked.coreApi.mockImplementation( ( path: string ) => {
+			if ( path.startsWith( '/journal/review' ) ) {
+				return Promise.resolve( {
+					posts: [ post( 2, 'Seedlings' ) ],
+					classes: [ { id: 3, name: 'Grade 3 Science' } ],
+					waiting: 1,
+				} );
+			}
+			if ( path === '/journal/feedback-media' ) {
+				return Promise.resolve( { id: 77, url: '' } );
+			}
+			return Promise.resolve( {} );
+		} );
+		render( <ReviewQueue /> );
+		const item = ( await screen.findByText( 'Seedlings' ) ).closest(
+			'li'
+		) as HTMLElement;
+		await user.click(
+			await within( item ).findByRole( 'button', {
+				name: 'Attach voice',
+			} )
+		);
+		await user.click(
+			within( item ).getByRole( 'button', { name: 'Send back' } )
+		);
+		const send = within( item ).getByRole( 'button', {
+			name: 'Send back with comment',
+		} );
+		expect( send ).toBeEnabled();
+		await user.click( send );
+		expect( mocked.coreApi ).toHaveBeenCalledWith(
+			'/journal/feedback-media',
+			expect.objectContaining( { method: 'POST' } )
+		);
+		expect( mocked.coreApi ).toHaveBeenCalledWith(
+			'/journal/posts/2/send-back',
+			expect.objectContaining( {
+				body: JSON.stringify( { comment: '', feedback_asset_id: 77 } ),
 			} )
 		);
 		expect(
