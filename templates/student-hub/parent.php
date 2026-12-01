@@ -70,6 +70,7 @@ $family_selected = $family_child_id ? ParentWorkspace::child( $family_child_id, 
 			<?php endif; ?>
 		</nav>
 	</section>
+	<?php ohmylms_get_template( 'student-hub/parent-results.php', array( 'family_selected' => $family_selected ) ); ?>
 	<?php
 	// Approved journal work for this school only; the feed rechecks the guardian link.
 	ohmylms_get_template(

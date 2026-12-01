@@ -1381,6 +1381,14 @@ class QuizController extends RestController {
 							'type' => 'string',
 							'enum' => AssessmentSettings::FEEDBACK,
 						),
+						'mode'                 => array(
+							'type' => 'string',
+							'enum' => QuizSettings::MODES,
+						),
+						'family_results'       => array(
+							'type' => 'string',
+							'enum' => AssessmentSettings::FAMILY_RESULTS,
+						),
 						'available_from'       => array(
 							'type'   => array( 'string', 'null' ),
 							'format' => 'date-time',

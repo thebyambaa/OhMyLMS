@@ -44,6 +44,11 @@ final class QuizSettings {
 	const MAX_ATTEMPTS = 1000;
 
 	/**
+	 * Modes a quiz can have: practice (answers at once, never shared with families) or assessment.
+	 */
+	const MODES = array( 'assessment', 'practice' );
+
+	/**
 	 * Largest number of questions on one page.
 	 */
 	const MAX_PER_PAGE = 100;
@@ -63,6 +68,8 @@ final class QuizSettings {
 			'layout'               => 'one_question_per_page',
 			'questions_per_page'   => 1,
 			'feedback_mode'        => 'immediate',
+			'mode'                 => 'assessment',
+			'family_results'       => 'hidden',
 			'available_from'       => null,
 			'available_until'      => null,
 		);
@@ -106,6 +113,8 @@ final class QuizSettings {
 		$out['questions_per_page']   = max( 1, min( self::MAX_PER_PAGE, $per_page ) );
 		$assessment                  = AssessmentSettings::get( $quiz_id );
 		$out['feedback_mode']        = in_array( $assessment['feedback_release'], AssessmentSettings::FEEDBACK, true ) ? $assessment['feedback_release'] : 'immediate';
+		$out['mode']                 = 'practice' === $assessment['kind'] ? 'practice' : 'assessment';
+		$out['family_results']       = in_array( $assessment['family_results'], AssessmentSettings::FAMILY_RESULTS, true ) ? $assessment['family_results'] : 'hidden';
 		$out['available_from']       = self::to_iso( $assessment['available_from'] );
 		$out['available_until']      = self::to_iso( $assessment['available_until'] );
 
@@ -176,6 +185,12 @@ final class QuizSettings {
 		if ( ! in_array( $merged['feedback_mode'], AssessmentSettings::FEEDBACK, true ) ) {
 			return self::invalid( 'ohmylms_quiz_invalid_feedback_mode', __( 'Unknown feedback mode.', 'ohmylms' ) );
 		}
+		if ( ! in_array( $merged['mode'], self::MODES, true ) ) {
+			return self::invalid( 'ohmylms_quiz_invalid_mode', __( 'The mode must be practice or assessment.', 'ohmylms' ) );
+		}
+		if ( ! in_array( $merged['family_results'], AssessmentSettings::FAMILY_RESULTS, true ) ) {
+			return self::invalid( 'ohmylms_quiz_invalid_family_results', __( 'Unknown family results setting.', 'ohmylms' ) );
+		}
 		$from  = self::parse_time( $merged['available_from'] );
 		$until = self::parse_time( $merged['available_until'] );
 		if ( false === $from || false === $until ) {
@@ -231,9 +246,14 @@ final class QuizSettings {
 		$raw['layout']               = $settings['layout'];
 		$raw['question_in_one_page'] = (int) $settings['questions_per_page'];
 
+		// Practice is its own kind; assessment keeps any other kind the quiz already has (an exam stays an exam).
+		$kind       = (string) AssessmentSettings::get( $quiz_id )['kind'];
+		$kind       = 'practice' === $settings['mode'] ? 'practice' : ( 'practice' === $kind ? 'quiz' : $kind );
 		$assessment = AssessmentSettings::validate(
 			$quiz_id,
 			array(
+				'kind'             => $kind,
+				'family_results'   => $settings['family_results'],
 				'feedback_release' => $settings['feedback_mode'],
 				'available_from'   => null === $settings['available_from'] ? '' : gmdate( 'Y-m-d H:i:s', (int) strtotime( $settings['available_from'] ) ),
 				'available_until'  => null === $settings['available_until'] ? '' : gmdate( 'Y-m-d H:i:s', (int) strtotime( $settings['available_until'] ) ),

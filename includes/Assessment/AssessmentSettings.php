@@ -22,6 +22,8 @@ final class AssessmentSettings {
 	// How the assessment is presented: a short quiz, a unit test, or a course challenge (mixed-skill checks).
 	const STYLES   = array( 'quiz', 'unit-test', 'course-challenge' );
 	const FEEDBACK = array( 'immediate', 'after_close', 'manual' );
+	// Whether families see a learner's score for this assessment: hidden until the teacher releases it.
+	const FAMILY_RESULTS = array( 'hidden', 'released' );
 
 	/**
 	 * Defaults for Assessment settings.
@@ -32,6 +34,7 @@ final class AssessmentSettings {
 			'style'            => 'quiz',
 			'feedback_release' => 'immediate',
 			'released'         => false,
+			'family_results'   => 'hidden',
 			'available_from'   => '',
 			'available_until'  => '',
 			'grace_seconds'    => Deadlines::DEFAULT_GRACE,
@@ -75,6 +78,8 @@ final class AssessmentSettings {
 			return self::invalid( __( 'Unknown assessment style.', 'ohmylms' ) ); }
 		if ( ! in_array( $settings['feedback_release'], self::FEEDBACK, true ) ) {
 			return self::invalid( __( 'Unknown feedback release policy.', 'ohmylms' ) ); }
+		if ( ! in_array( $settings['family_results'], self::FAMILY_RESULTS, true ) ) {
+			return self::invalid( __( 'Unknown family results setting.', 'ohmylms' ) ); }
 		$settings['released'] = rest_sanitize_boolean( $settings['released'] );
 		foreach ( array( 'available_from', 'available_until' ) as $key ) {
 			$value = trim( (string) $settings[ $key ] );
@@ -236,10 +241,13 @@ final class AssessmentSettings {
 		if ( ! $context ) {
 			return true; }
 		$revision = RevisionPublisher::revision( (int) $context['revision_id'] );
-		$policy   = $revision['settings']['feedback_release'] ?? 'immediate';
+		$current  = self::get( (int) $revision['quiz_id'] );
+		// Practice always answers at once; only assessments wait for a release.
+		if ( 'practice' === $current['kind'] ) {
+			return true; }
+		$policy = $revision['settings']['feedback_release'] ?? 'immediate';
 		if ( 'immediate' === $policy ) {
 			return true; }
-		$current = self::get( (int) $revision['quiz_id'] );
 		if ( 'manual' === $policy ) {
 			return ! empty( $current['released'] ); }
 		// after_close: once the assessment closes (or a teacher releases early).

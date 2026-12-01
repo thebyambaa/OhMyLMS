@@ -679,6 +679,82 @@ export default function QuizEditorPage() {
 											}
 										} }
 									/>
+									<SelectControl
+										label={ __( 'Mode', 'ohmylms' ) }
+										value={ form.mode }
+										help={
+											form.mode === 'practice'
+												? __(
+														'Practice shows answers at once and is never shared with families.',
+														'ohmylms'
+													)
+												: __(
+														'An assessment follows the release setting below.',
+														'ohmylms'
+													)
+										}
+										options={ [
+											{
+												value: 'assessment',
+												label: __(
+													'Assessment',
+													'ohmylms'
+												),
+											},
+											{
+												value: 'practice',
+												label: __(
+													'Practice',
+													'ohmylms'
+												),
+											},
+										] }
+										onChange={ ( next ) =>
+											update(
+												'mode',
+												next === 'practice'
+													? 'practice'
+													: 'assessment'
+											)
+										}
+									/>
+									{ form.mode === 'assessment' && (
+										<SelectControl
+											label={ __(
+												'Share results with families',
+												'ohmylms'
+											) }
+											value={ form.family_results }
+											help={ __(
+												'Families see only the score, and only after you share it.',
+												'ohmylms'
+											) }
+											options={ [
+												{
+													value: 'hidden',
+													label: __(
+														'Not shared yet',
+														'ohmylms'
+													),
+												},
+												{
+													value: 'released',
+													label: __(
+														'Shared with families',
+														'ohmylms'
+													),
+												},
+											] }
+											onChange={ ( next ) =>
+												update(
+													'family_results',
+													next === 'released'
+														? 'released'
+														: 'hidden'
+												)
+											}
+										/>
+									) }
 									<CheckboxControl
 										label={ __(
 											'Show correct answers on the results page',

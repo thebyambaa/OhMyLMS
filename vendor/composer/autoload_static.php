@@ -766,6 +766,7 @@ class ComposerStaticInitOhMyLMSCore
         'OhMyLMS\\Family\\Bootstrap' => __DIR__ . '/../..' . '/includes/Family/Bootstrap.php',
         'OhMyLMS\\Family\\Provenance' => __DIR__ . '/../..' . '/includes/Family/Provenance.php',
         'OhMyLMS\\Family\\Reports' => __DIR__ . '/../..' . '/includes/Family/Reports.php',
+        'OhMyLMS\\Family\\Results' => __DIR__ . '/../..' . '/includes/Family/Results.php',
         'OhMyLMS\\Family\\Schema' => __DIR__ . '/../..' . '/includes/Family/Schema.php',
         'OhMyLMS\\Family\\Service' => __DIR__ . '/../..' . '/includes/Family/Service.php',
         'OhMyLMS\\FormHandler' => __DIR__ . '/../..' . '/includes/FormHandler.php',

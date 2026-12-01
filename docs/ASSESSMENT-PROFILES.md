@@ -143,3 +143,18 @@ Unselected native question blocks open an author-only frame through `POST /ohmyl
 The edited quiz's `settings.presentation` selects Paper View or the standard student player. The current assessment profile and player design apply to standard previews. Paper previews run the same server-rendered paper (`PaperPresentation::sheet()`) with one public question item. Switching presentation refreshes the frames; the editor's Paper view toggle remains an authoring layout control.
 
 Extensions do not register a second inline preview component. Register their normal question renderer and public settings/view, and enqueue their student assets as usual. Their markup and assets are used by the isolated preview document, including theme template overrides. Preview sessions contain only the public question view, are bound to the author and parent document, and expire after 15 minutes.
+
+### Practice mode and results shared with families
+
+The quiz settings carry two teacher-facing switches, stored with the assessment settings (`QuizSettings::read/save`):
+
+- `mode`: `assessment` (default) or `practice`. Practice is the `practice` kind: learners always get their feedback at once
+  (`AssessmentSettings::feedback_visible`), and the quiz is never shown to families. Saving `assessment` keeps any other
+  kind the quiz already has, so an exam stays an exam. Practice mode does not change the teacher gradebooks.
+- `family_results`: `hidden` (default) or `released`. A family sees a score only for a released quiz that is not practice.
+  It is a live switch, not frozen into revisions, so releasing it also shows earlier attempts.
+
+`Family\Results::for_child()` builds the family card ("Results shared by the teacher" in `student-hub/parent-results.php`).
+It takes a row of `ParentWorkspace::child()` (which proves the guardian link for that school), reads only the child's
+distributed quizzes, applies exam holds and the feedback release policy, and returns the title, course, date, score and
+maximum. It never returns answers or comments, and it does not cover home-learning children, who have no teacher.

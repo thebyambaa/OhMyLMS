@@ -337,6 +337,14 @@
 					"type": "string",
 					"enum": [ "immediate", "after_close", "manual" ]
 				},
+				"mode": {
+					"type": "string",
+					"enum": [ "assessment", "practice" ]
+				},
+				"family_results": {
+					"type": "string",
+					"enum": [ "hidden", "released" ]
+				},
 				"available_from": {
 					"type": [ "string", "null" ],
 					"format": "date-time"
@@ -373,6 +381,8 @@
 		"ohmylms_quiz_invalid_layout",
 		"ohmylms_quiz_invalid_questions_per_page",
 		"ohmylms_quiz_invalid_feedback_mode",
+		"ohmylms_quiz_invalid_mode",
+		"ohmylms_quiz_invalid_family_results",
 		"ohmylms_quiz_invalid_availability",
 		"ohmylms_grade_unexpected_field",
 		"ohmylms_grade_unknown_question",

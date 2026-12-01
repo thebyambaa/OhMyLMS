@@ -688,6 +688,7 @@ return array(
     'OhMyLMS\\Family\\Bootstrap' => $baseDir . '/includes/Family/Bootstrap.php',
     'OhMyLMS\\Family\\Provenance' => $baseDir . '/includes/Family/Provenance.php',
     'OhMyLMS\\Family\\Reports' => $baseDir . '/includes/Family/Reports.php',
+    'OhMyLMS\\Family\\Results' => $baseDir . '/includes/Family/Results.php',
     'OhMyLMS\\Family\\Schema' => $baseDir . '/includes/Family/Schema.php',
     'OhMyLMS\\Family\\Service' => $baseDir . '/includes/Family/Service.php',
     'OhMyLMS\\FormHandler' => $baseDir . '/includes/FormHandler.php',

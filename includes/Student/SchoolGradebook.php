@@ -136,9 +136,11 @@ final class SchoolGradebook {
 				continue; }
 			if ( in_array( $attempt['status'], array( 'completed', 'passed', 'failed' ), true ) ) {
 				return array(
-					'score'  => max( 0.0, (float) $attempt['score'] ),
-					'max'    => isset( $attempt['max'] ) ? (float) $attempt['max'] : $item['max'],
-					'status' => 'graded',
+					'score'      => max( 0.0, (float) $attempt['score'] ),
+					'max'        => isset( $attempt['max'] ) ? (float) $attempt['max'] : $item['max'],
+					'status'     => 'graded',
+					'attempt_id' => (int) ( $attempt['id'] ?? 0 ),
+					'date'       => (string) ( $attempt['start_date'] ?? '' ),
 				);
 			}
 			$cell['status'] = 'pending';
