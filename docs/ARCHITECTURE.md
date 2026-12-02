@@ -4,7 +4,7 @@ Current authoring batches are documented in [course authoring](api/course-author
 [syllabus authoring](api/syllabus-authoring.md), [course settings](api/course-settings.md),
 and [lesson authoring](api/lesson-authoring.md).
 The historical first-batch notes below describe
-their original scope; use the [current roadmap](MODULARIZATION-ROADMAP.md) for present coverage.
+their original scope; use the [capabilities page](CAPABILITIES.md) for present coverage.
 
 The admin app lives in `assets/src/app`. Six WordPress pages under the OhMyLMS menu mount it (one bundle):
 Dashboard (`admin.php?page=ohmylms`), Content Hub (`ohmylms-content`), Account Hub (`ohmylms-accounts`),

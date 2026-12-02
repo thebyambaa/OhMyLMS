@@ -2,16 +2,16 @@
 
 Start with [OhMyLMS Learning Architecture](docs/LEARNING-ARCHITECTURE.md) for product intent, curriculum, courses, shared skills, authoring and learner completion.
 
-WordPress LMS with editable React feature modules, a reproducible source build and a Khan-style learner hub (`[ohmylms_student_hub]`) for learners, teachers, parents and school staff. Mongolian is the only bundled translation. This repository is the plugin; `CONTINUE-LEARNER-HUB.md` is the shared work ledger and `AGENTS.md` holds the rules every contributor and assistant follows.
+WordPress LMS with editable React feature modules, a reproducible source build and a Khan-style learner hub (`[ohmylms_student_hub]`) for learners, teachers, parents and school staff. Mongolian is the only bundled translation. This repository is the plugin; `AGENTS.md` holds the rules every contributor and assistant follows.
 
 ## Start here
 
 - [Documentation index](docs/README.md): full map of maintained docs.
 - [AGENTS.md](AGENTS.md) and [Coding standards](docs/CODING-STANDARDS.md): WordPress standards, compatibility exceptions and the lint commands.
 - [Build and local setup](docs/DEVELOPMENT.md): commands, isolated testing, source-asset activation, translations.
-- [Admin architecture](docs/ARCHITECTURE.md), [modularization roadmap](docs/MODULARIZATION-ROADMAP.md) and [React development](docs/REACT-DEVELOPMENT.md).
+- [Admin architecture](docs/ARCHITECTURE.md), [current features and capabilities](docs/CAPABILITIES.md) and [React development](docs/REACT-DEVELOPMENT.md).
 - [Learner Interactivity](docs/INTERACTIVITY.md) and [learner script map](docs/LEARNER-FRONTEND.md).
-- [Work ledger](CONTINUE-LEARNER-HUB.md): learner hub checkpoints (newest facts first in "Current state").
+- [Features and capabilities](docs/CAPABILITIES.md): the one page for what exists today and what is in progress.
 - [Verification](docs/ACCEPTANCE.md): which suites and docs to use for acceptance today.
 
 ## Learners, teachers, parents and schools

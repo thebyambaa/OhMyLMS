@@ -70,7 +70,7 @@ and caching warnings for these prepared queries; no rule is disabled for them.
 
 The old dashboard, profile and My Courses shortcodes remain registered but now print a link to the matching
 hub section, and their generated pages are retired to the Trash with redirects that survive (see
-[learner-experience/LEGACY-RETIREMENT-PLAN.md](learner-experience/LEGACY-RETIREMENT-PLAN.md)). Configured
+[CAPABILITIES.md](CAPABILITIES.md)). Configured
 Dashboard/Profile/My Courses bookmarks and account endpoint helpers resolve to hub sections while the hub is
 enabled and its page is published. POST handlers and logout remain in the existing account pipeline. Disabling
 the hub link setting restores original navigation and the legacy renderers. Invoice rendering checks
@@ -95,7 +95,7 @@ pointing to the private credentials file for the disposable
 its settings and fixtures. Provider credentials are not needed.
 
 Validated in the disposable WordPress site (first release, 50 checks; the suite has grown since and is
-recorded in the checkpoints of [CONTINUE-LEARNER-HUB.md](../CONTINUE-LEARNER-HUB.md)): 50 integration checks covering
+recorded in the checkpoints of [CAPABILITIES.md](CAPABILITIES.md)): 50 integration checks covering
 installation, settings capability/nonce enforcement, layout persistence, legacy
 URLs/pagination, guest isolation, invoice ownership, enrolled work, school class
 memberships, approved connections and immediate revocation. The existing JavaScript

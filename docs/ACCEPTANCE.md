@@ -12,9 +12,9 @@ The long acceptance log for the **recovered admin and source-recovery project** 
 
 | Area | Document |
 | --- | --- |
-| Learner hub, schools, Khan practice, MCP | [../CONTINUE-LEARNER-HUB.md](../CONTINUE-LEARNER-HUB.md) |
+| Learner hub, schools, Khan practice, MCP | [CAPABILITIES.md](CAPABILITIES.md) |
 | Hub release checklist | [learner-experience/RELEASE-READINESS.md](learner-experience/RELEASE-READINESS.md) |
-| Modularization parity | [MODULARIZATION-ROADMAP.md](MODULARIZATION-ROADMAP.md) (feature table) |
+| Modularization parity | [CAPABILITIES.md](CAPABILITIES.md) |
 | Interactivity modules | [INTERACTIVITY.md](INTERACTIVITY.md) and [LEARNER-FRONTEND.md](LEARNER-FRONTEND.md) |
 | REST contracts | [api/](api/) plus matching `tests/php/*-integration.php` |
 

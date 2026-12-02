@@ -88,7 +88,7 @@ about dynamic class names or every dynamically assembled SQL query; those still 
 The targeted WordPress suites passed after extraction: assignments (185 checks), course structure (61),
 students REST (135) and school integration. Added standalone regressions exercise grading hook counts,
 completion/regrading, compatibility responses, optional tables, status scope and write failures.
-Final integrated verification is recorded in [the roadmap](MODULARIZATION-ROADMAP.md).
+Final integrated verification is recorded in [the capabilities page](CAPABILITIES.md).
 
 ## Summary
 

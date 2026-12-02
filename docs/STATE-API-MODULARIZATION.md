@@ -1,6 +1,6 @@
 # State and API access (roadmap step 4)
 
-Step 4 of the [modularization roadmap](MODULARIZATION-ROADMAP.md): every feature imports its own
+Step 4 of the [capabilities page](CAPABILITIES.md): every feature imports its own
 stores, hooks and API client directly, and reaches another feature's data only through that
 feature's `public.ts`. This page is the audit of 31 October 2026 and the rules that came out of it.
 

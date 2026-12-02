@@ -12,7 +12,7 @@ machine-readable form is `assets/src/app/features/taxonomies/contract.json`. Ser
 ## What these endpoints are now
 
 Both are **legacy, read-only compatibility views**. Course categories were replaced by the
-curriculum and course tags by Course Bundles (`docs/MODULARIZATION-ROADMAP.md`;
+curriculum and course tags by Course Bundles (`docs/CAPABILITIES.md`;
 `Curriculum\Placement`):
 
 - `/categories` lists **curriculum items** (`ohmylms_curriculum_items`) with their parent and the

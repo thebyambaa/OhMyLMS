@@ -13,7 +13,7 @@ This folder is the source of truth for how the plugin is built, extended and ver
 | [DEVELOPMENT.md](DEVELOPMENT.md) | Node/PHP commands, test databases, `OHMYLMS_SOURCE_ASSETS`, translations |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Typed admin app: routing, boundaries, extension host |
 | [REACT-DEVELOPMENT.md](REACT-DEVELOPMENT.md) | Feature workflow, component rules, tests |
-| [MODULARIZATION-ROADMAP.md](MODULARIZATION-ROADMAP.md) | What is modularized, what remains, feature parity table |
+| [CAPABILITIES.md](CAPABILITIES.md) | What OhMyLMS does today, and what is in progress |
 | [STATE-API-MODULARIZATION.md](STATE-API-MODULARIZATION.md) | Shared hooks and API access patterns in the app |
 | [ENFORCEMENT.md](ENFORCEMENT.md) | Architecture checks, CI jobs, byte budgets |
 | [CODING-STANDARDS.md](CODING-STANDARDS.md) | WordPress standards and repository exceptions |

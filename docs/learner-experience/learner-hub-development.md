@@ -5,7 +5,7 @@ Updated: October 16, 2026, Asia/Ulaanbaatar.
 Status (checked October 19, 2026): **P0 to P5 are delivered; P6 (parent read-only reports and release
 verification) is delivered in part.** This document keeps the screen specification and the rules the
 parent and child experience must obey; the delivery table in section 5 records what was built and
-where. See "Current state: start here" in [CONTINUE-LEARNER-HUB.md](../../CONTINUE-LEARNER-HUB.md)
+where. See "Current state: start here" in [CAPABILITIES.md](../CAPABILITIES.md)
 for the current summary and chronological ledger.
 
 Built and verified: shared role contexts and sign-in chooser, parent sign-up, the parent workspace
@@ -231,4 +231,4 @@ changes and checks.
 
 ## Hub address and administration (October 2026)
 
-The hub page slug is `profile`; `/student-home/` redirects permanently with its query string, so invitation emails and bookmarks keep working. Retired-page redirects must never match the hub's own address (the old profile page also used `/profile/`). Hub administration, one-click role previews and the optional sample preview people live on the Account Hub home tab; see "Account Hub home, previews and the profile slug" in CONTINUE-LEARNER-HUB.md for the files, options and tests.
+The hub page slug is `profile`; `/student-home/` redirects permanently with its query string, so invitation emails and bookmarks keep working. Retired-page redirects must never match the hub's own address (the old profile page also used `/profile/`). Hub administration, one-click role previews and the optional sample preview people live on the Account Hub home tab; see "Account Hub home, previews and the profile slug" in the retired learner-hub ledger (git history) for the files, options and tests.

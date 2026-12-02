@@ -5,7 +5,7 @@ parents and learners all work inside the hub page (`[ohmylms_student_hub]`, slug
 role** moves between the Learner, Teacher, Parent and School workspaces that an account is eligible for.
 Platform administrators manage accounts, schools and classes in wp-admin. The old portal address
 (`/?ohmylms_portal=1`) and the old blocks and shortcodes only forward to the hub; see
-[learner-experience/LEGACY-RETIREMENT-PLAN.md](learner-experience/LEGACY-RETIREMENT-PLAN.md).
+[CAPABILITIES.md](CAPABILITIES.md).
 
 The same plugin includes all school and family features. No Pro/free split applies.
 

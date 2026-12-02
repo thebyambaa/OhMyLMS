@@ -2,7 +2,7 @@
 
 Status: batches L1–L7 done on 31 October 2026 (foundation through lesson/assignment player and video).
 L3–L7 build on the [shared helper API](#shared-helper-api-l2) below. Roadmap item 6 in
-[MODULARIZATION-ROADMAP](MODULARIZATION-ROADMAP.md).
+[CAPABILITIES](CAPABILITIES.md).
 
 The admin is the typed app. Learner UI is implemented with Interactivity script modules in
 `assets/interactivity` ([INTERACTIVITY](INTERACTIVITY.md)), plus a few vanilla helpers in `assets/js`.

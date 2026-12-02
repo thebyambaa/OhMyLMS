@@ -15,7 +15,7 @@ activity reports and launch provenance are implemented; see
 (parent dashboard, family linking, recovery, personalization step two) remain proposed designs.
 The current summary is "Current state: start here" in the continuation ledger.
 Read with [the screen specification](learner-hub-development.md) and the
-[continuation ledger](../../CONTINUE-LEARNER-HUB.md).
+[capabilities page](../CAPABILITIES.md).
 
 ## Existing services and boundaries
 
@@ -136,5 +136,5 @@ P3 was delivered in four slices:
   guardian links into family links, and the unobserved reference screens.
 
 Legacy retirement was handled slice by slice; see
-[LEGACY-RETIREMENT-PLAN.md](LEGACY-RETIREMENT-PLAN.md). Checkout is an active dependency and
+[CAPABILITIES.md](../CAPABILITIES.md). Checkout is an active dependency and
 remains separate from the hub.

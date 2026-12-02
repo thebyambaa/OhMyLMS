@@ -256,7 +256,7 @@ Checked the nine new assessment/intro/Khan/MCP/REST/template files: 16 errors an
 after formatting fixes and removal of WordPress-global loop variables from the authoring template.
 Twelve errors are the retained PSR-4 filenames (a compatibility exception, with findings visible);
 the rest concern the Khan bulk-read SQL and the 200-course authoring query limit. No rules were
-disabled. See the final live-folder checkpoint in `CONTINUE-LEARNER-HUB.md` for commands, verification
+disabled. See the final live-folder checkpoint in the retired learner-hub ledger (git history) for commands, verification
 results and the remaining integration work. This pass did not rerun the disposable-site browser flows.
 
 The subsequent five-part release pass resolved the bulk SQL findings with prepared identifiers and

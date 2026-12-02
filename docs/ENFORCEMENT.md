@@ -1,6 +1,6 @@
 # Enforcement checks
 
-Roadmap step 10 (see [the modularization roadmap](MODULARIZATION-ROADMAP.md)). These checks keep
+Modularization step 10 (see [the capabilities page](CAPABILITIES.md)). These checks keep
 the typed admin app (`assets/src/app`) independent of the recovered runtime, and keep its published
 bundles (`assets/dist/admin`) small and free of duplicate React or WordPress code. CI also runs the
 Node tests, ESLint, the PHP unit and integration suites and the WordPress coding standards on every
@@ -591,4 +591,4 @@ screen legitimately grows, or when you add or remove a chunk:
 ### Runtime dependency inventory
 
 Retired on 31 October 2026 with the recovered runtime it inventoried; see
-[MODULARIZATION-ROADMAP.md](MODULARIZATION-ROADMAP.md).
+[CAPABILITIES.md](CAPABILITIES.md).

@@ -44,7 +44,7 @@ for the current sequence; the original findings below describe the earlier desig
    the learner works on paper or on screen, then self-marks against the mark scheme or a teacher marks. The `written` part kind plus `rubric` is the base;
    a marking screen and a learner self-mark flow are not built.
 3. **Exam entity.** Header fields, attached documents (question paper PDF, mark scheme PDF, reference sheet), duration, total marks and calculator rule.
-   Built on the quiz engine (Option A in `CONTINUE-LEARNER-HUB.md`). Documents must be visible only when allowed (the mark scheme only after results are released).
+   Built on the quiz engine (Option A in the retired learner-hub ledger, kept in git history). Documents must be visible only when allowed (the mark scheme only after results are released).
 4. **Access.** Quizzes and exams are gated by enrollment in their course (`Quiz\\Submission::access`, `CommonHook::restrict_access`, the single-lesson
    template) and attempts store `course_id`. A truly course-less exam would be locked for learners and absent from course reports. The safe route for
    "stand-alone" exams is a hidden, automatically managed single-exam wrapper course, with auto-enrollment when the learner starts. This is a decision for the owner.

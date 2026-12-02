@@ -1,6 +1,6 @@
 # Wordwall-inspired activities: first implementation
 
-Implemented 2026-10-21. This is the first delivery of the [34-template plan](WORDWALL-TEMPLATE-AUDIT-AND-PLAN.md), not complete Wordwall parity.
+Implemented 2026-10-21. This is the first delivery of the 34-template plan (retired; see git history), not complete Wordwall parity.
 
 ## Existing blocks extended
 

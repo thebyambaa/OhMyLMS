@@ -3,7 +3,7 @@
 Status (October 19, 2026): this is a dated verification record, not a living checklist. Test counts,
 lint totals and translation coverage below are the figures of October 16 and change with every build;
 rerun the commands for current numbers. The "Remaining release gates" at the end are still open
-unless the ledger in [CONTINUE-LEARNER-HUB.md](../../CONTINUE-LEARNER-HUB.md) says otherwise.
+unless the ledger in [CAPABILITIES.md](../CAPABILITIES.md) says otherwise.
 
 This checkpoint covers the requested code checks, integration verification, browser acceptance,
 report additions, translations and local build. Work was done in the live OhMyLMS plugin checkout.
