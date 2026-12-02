@@ -806,7 +806,7 @@ final class Service {
 		$content   = absint( $data['content_id'] ?? 0 );
 		$course    = get_post( $course_id );
 		self::need( $course && OHMYLMS_COURSE_CPT === $course->post_type && 'publish' === $course->post_status, 'Select a published course.' );
-		// Content distribution does not grant access or change purchases/enrollments.
+		// The work must belong to the course; recipients without access to the course are given it below.
 		if ( $content ) {
 			$rel      = Schema::table( 'content_relationship' );
 			$chapters = Schema::table( 'chapter_relationship' );
@@ -830,7 +830,7 @@ final class Service {
 			self::need( ! empty( $data['prior_completion'] ) || ! ( $content ? $student->maybe_completed( $content ) : $student->is_course_completed( $course_id ) ), 'A recipient already completed this work. Enable counting prior completion or choose different work.' );
 		}
 		$settings = self::assignment_settings( $data['settings'] ?? array() );
-		$due = null;
+		$due      = null;
 		if ( ! empty( $data['due_at'] ) ) {
 			try {
 				$school = self::row( 'schools', $record['school_id'] );
@@ -863,7 +863,7 @@ final class Service {
 						self::grant_access( $user, $course_id, (int) $class );
 						self::audit( $record['school_id'], 'learning_access_granted', $id );
 					}
-					$done    = ! empty( $data['prior_completion'] ) && ( $content ? $student->maybe_completed( $content ) : $student->is_course_completed( $course_id ) );
+					$done = ! empty( $data['prior_completion'] ) && ( $content ? $student->maybe_completed( $content ) : $student->is_course_completed( $course_id ) );
 					self::insert(
 						'assignment_recipients',
 						array(

@@ -106,6 +106,40 @@ final class TeacherActions {
 				ClassManagement::restore( $class_id );
 				$result['message'] = __( 'Class restored.', 'ohmylms' );
 				break;
+			case 'assign':
+				$assigned           = Service::create_assignment(
+					$class_id,
+					array(
+						'course_id'        => absint( $data['course_id'] ?? 0 ),
+						'content_id'       => absint( $data['content_id'] ?? 0 ),
+						'title'            => $data['title'] ?? '',
+						'due_at'           => $data['due_at'] ?? '',
+						'prior_completion' => ! empty( $data['prior_completion'] ),
+						'settings'         => array( 'family_results' => 'yes' === ( $data['share_with_families'] ?? '' ) ? 'released' : 'hidden' ),
+					)
+				);
+				$result['section']  = 'work';
+				$result['message']  = __( 'Assigned. Students who did not have the course yet were given access to it.', 'ohmylms' );
+				$result['assigned'] = (int) $assigned['id'];
+				break;
+			case 'assignment_edit':
+				Service::update_assignment(
+					absint( $data['assignment_id'] ?? 0 ),
+					array(
+						'title'    => $data['title'] ?? '',
+						'due_at'   => $data['due_at'] ?? '',
+						'settings' => array( 'family_results' => 'yes' === ( $data['share_with_families'] ?? '' ) ? 'released' : 'hidden' ),
+					)
+				);
+				$result['section'] = 'work';
+				$result['message'] = __( 'Assignment updated.', 'ohmylms' );
+				break;
+			case 'assignment_archive':
+				Service::need( 'yes' === ( $data['confirm'] ?? '' ), __( 'Confirm archiving this assignment.', 'ohmylms' ) );
+				Service::archive_assignment( absint( $data['assignment_id'] ?? 0 ) );
+				$result['section'] = 'work';
+				$result['message'] = __( 'Assignment archived. Students keep their access and their work.', 'ohmylms' );
+				break;
 			default:
 				Service::need( false, __( 'That class action is not available.', 'ohmylms' ) );
 		}
@@ -119,7 +153,7 @@ final class TeacherActions {
 			wp_die( esc_html__( 'This form has expired. Reload the page and try again.', 'ohmylms' ), '', array( 'response' => 403 ) );
 		}
 		$data = array();
-		foreach ( array( 'class_id', 'name', 'subject', 'grade', 'academic_year_id', 'student_id', 'email', 'invitation_id', 'confirm' ) as $field ) {
+		foreach ( array( 'class_id', 'name', 'subject', 'grade', 'academic_year_id', 'student_id', 'email', 'invitation_id', 'confirm', 'course_id', 'content_id', 'title', 'due_at', 'prior_completion', 'share_with_families', 'assignment_id' ) as $field ) {
 			if ( isset( $_POST[ $field ] ) && is_string( $_POST[ $field ] ) ) {
 				$data[ $field ] = sanitize_text_field( wp_unslash( $_POST[ $field ] ) );
 			}
