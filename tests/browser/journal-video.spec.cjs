@@ -40,6 +40,9 @@ test.use( {
 	},
 } );
 
+/** Statuses of the journal media requests each page made, from its first navigation. */
+const mediaStatuses = new WeakMap();
+
 /** @type {any} */
 let state;
 let stateFile = '';
@@ -67,6 +70,14 @@ async function signedIn( browser, role ) {
 	} );
 	await context.addCookies( state.cookies[ role ] );
 	const page = await context.newPage();
+	// Media requests are noted from the first navigation: a server-rendered video starts loading before the test asks.
+	const statuses = [];
+	mediaStatuses.set( page, statuses );
+	page.on( 'response', ( response ) => {
+		if ( /journal(?:\/|%2F)media(?:\/|%2F)\d+/.test( response.url() ) ) {
+			statuses.push( response.status() );
+		}
+	} );
 	const errors = [];
 	// A dev site may carry other plugins with their own script errors; OHMYLMS_IGNORE_PAGE_ERRORS is a regular expression for them.
 	const ignored = process.env.OHMYLMS_IGNORE_PAGE_ERRORS ? new RegExp( process.env.OHMYLMS_IGNORE_PAGE_ERRORS ) : null;
@@ -98,12 +109,7 @@ async function nonceOf( page ) {
  * @param {import('@playwright/test').Locator} video Video element.
  */
 async function playsBack( page, video ) {
-	const ranges = [];
-	page.on( 'response', ( response ) => {
-		if ( /journal(?:\/|%2F)media(?:\/|%2F)\d+/.test( response.url() ) ) {
-			ranges.push( response.status() );
-		}
-	} );
+	const ranges = mediaStatuses.get( page ) || [];
 	await video.scrollIntoViewIfNeeded();
 	const result = await video.evaluate(
 		( element ) =>
