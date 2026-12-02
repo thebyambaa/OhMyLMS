@@ -8,6 +8,7 @@
 namespace OhMyLMS\Rest\V1;
 
 use OhMyLMS\Abstracts\RestController;
+use OhMyLMS\Authoring\TeacherAccess;
 use OhMyLMS\Curriculum\Comparison;
 use OhMyLMS\Dashboard\Front;
 use OhMyLMS\Learning\QuestionAliases;
@@ -125,13 +126,28 @@ class StudioController extends RestController {
 	}
 
 	/**
-	 * Whether this user may change a post.
+	 * Whether this user may change a post: their own, or anyone's when they may edit other people's content.
 	 *
 	 * @param int $id Post ID.
 	 * @return bool
 	 */
 	private function can_edit( $id ) {
-		return current_user_can( 'edit_post', $id ) || current_user_can( 'edit_posts' );
+		return current_user_can( 'edit_post', $id );
+	}
+
+	/**
+	 * Address of the block editor for a post, or '' when this user cannot open wp-admin (a school teacher authors in
+	 * Studio only).
+	 *
+	 * @param int $id Post ID.
+	 * @return string
+	 */
+	private function editor_link( $id ) {
+		if ( ! TeacherAccess::can_open_editor( $id ) ) {
+			return '';
+		}
+		$link = get_edit_post_link( $id, 'raw' );
+		return $link ? (string) $link : '';
 	}
 
 	/**
@@ -244,7 +260,7 @@ class StudioController extends RestController {
 	 */
 	public function add_item( $request ) {
 		$chapter = (int) $request['id'];
-		if ( OHMYLMS_CHAPTER_CPT !== get_post_type( $chapter ) || ! current_user_can( 'edit_posts' ) ) {
+		if ( OHMYLMS_CHAPTER_CPT !== get_post_type( $chapter ) || ! current_user_can( 'edit_posts' ) || ! $this->can_edit( $chapter ) ) {
 			return new \WP_Error( 'ohmylms_studio_forbidden', __( 'You cannot add to this unit.', 'ohmylms' ), array( 'status' => 403 ) );
 		}
 		$body     = $request->get_json_params();
@@ -554,7 +570,7 @@ class StudioController extends RestController {
 				'id'     => (int) $post->ID,
 				'title'  => get_the_title( $post ),
 				'status' => (string) $post->post_status,
-				'edit'   => get_edit_post_link( $post->ID, 'raw' ) ? get_edit_post_link( $post->ID, 'raw' ) : '',
+				'edit'   => $this->editor_link( (int) $post->ID ),
 			);
 		}
 		return $out;
@@ -581,7 +597,7 @@ class StudioController extends RestController {
 					'title'  => get_the_title( $post ),
 					'type'   => (string) $item->content_type,
 					'kind'   => OHMYLMS_QUIZ_CPT === $post->post_type ? 'quiz' : 'lesson',
-					'edit'   => OHMYLMS_LESSON_CPT === $post->post_type ? (string) get_edit_post_link( $post->ID, 'raw' ) : '',
+					'edit'   => OHMYLMS_LESSON_CPT === $post->post_type ? $this->editor_link( (int) $post->ID ) : '',
 					'skills' => array_map( 'intval', is_array( $terms ) ? $terms : array() ),
 				);
 			}

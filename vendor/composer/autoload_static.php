@@ -418,6 +418,7 @@ class ComposerStaticInitOhMyLMSCore
         'OhMyLMS\\Assets\\AdminAssets' => __DIR__ . '/../..' . '/includes/Assets/AdminAssets.php',
         'OhMyLMS\\Assets\\FrontendAssets' => __DIR__ . '/../..' . '/includes/Assets/FrontendAssets.php',
         'OhMyLMS\\Assignment\\Comments' => __DIR__ . '/../..' . '/includes/Assignment/Comments.php',
+        'OhMyLMS\\Authoring\\TeacherAccess' => __DIR__ . '/../..' . '/includes/Authoring/TeacherAccess.php',
         'OhMyLMS\\Assignment\\Delivery' => __DIR__ . '/../..' . '/includes/Assignment/Delivery.php',
         'OhMyLMS\\Assignment\\Grading' => __DIR__ . '/../..' . '/includes/Assignment/Grading.php',
         'OhMyLMS\\Assignment\\Submissions' => __DIR__ . '/../..' . '/includes/Assignment/Submissions.php',

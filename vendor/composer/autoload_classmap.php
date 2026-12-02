@@ -340,6 +340,7 @@ return array(
     'OhMyLMS\\Assets\\AdminAssets' => $baseDir . '/includes/Assets/AdminAssets.php',
     'OhMyLMS\\Assets\\FrontendAssets' => $baseDir . '/includes/Assets/FrontendAssets.php',
     'OhMyLMS\\Assignment\\Comments' => $baseDir . '/includes/Assignment/Comments.php',
+    'OhMyLMS\\Authoring\\TeacherAccess' => $baseDir . '/includes/Authoring/TeacherAccess.php',
     'OhMyLMS\\Assignment\\Delivery' => $baseDir . '/includes/Assignment/Delivery.php',
     'OhMyLMS\\Assignment\\Grading' => $baseDir . '/includes/Assignment/Grading.php',
     'OhMyLMS\\Assignment\\Submissions' => $baseDir . '/includes/Assignment/Submissions.php',

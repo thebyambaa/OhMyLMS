@@ -95,7 +95,7 @@ async function parentCard( browser ) {
  * @param {{mode?: string, share?: string}}   choices Mode and the family switch, by option label.
  */
 async function teacherSaves( browser, choices ) {
-	const teacher = await signedIn( browser, 'author' );
+	const teacher = await signedIn( browser, 'teacher' );
 	await teacher.page.goto( state.quizEditor );
 	await teacher.page.getByRole( 'button', { name: 'Quiz settings' } ).click( { timeout: 60000 } );
 	const mode = teacher.page.getByLabel( 'Mode', { exact: true } );
@@ -132,7 +132,7 @@ test( 'the teacher shares the quiz and the parent sees the score', async ( { bro
 
 test( 'a practice quiz is never shared, even after it was released', async ( { browser } ) => {
 	await teacherSaves( browser, { mode: 'Practice' } );
-	const teacher = await signedIn( browser, 'author' );
+	const teacher = await signedIn( browser, 'teacher' );
 	await teacher.page.goto( state.quizEditor );
 	await teacher.page.getByRole( 'button', { name: 'Quiz settings' } ).click( { timeout: 60000 } );
 	await expect( teacher.page.getByLabel( 'Mode', { exact: true } ) ).toHaveValue( 'practice', { timeout: 60000 } );

@@ -35,6 +35,7 @@ final class Bootstrap {
 	 */
 	public static function init() {
 		add_filter( 'map_meta_cap', array( Access::class, 'map_meta_cap' ), 10, 3 );
+		\OhMyLMS\Authoring\TeacherAccess::init();
 		add_filter( 'ohmylms_app_capabilities', array( Access::class, 'app_capabilities' ) );
 		add_filter( 'ohmylms_hide_admin_for_user', array( Access::class, 'keep_dashboard_open' ), 20, 2 );
 		add_action( 'rest_api_init', array( __CLASS__, 'register_routes' ) );

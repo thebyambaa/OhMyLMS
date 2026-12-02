@@ -1,7 +1,7 @@
 <?php
 /**
  * Fixture for tests/browser/journal-video.spec.cjs and family-results.spec.cjs: a school class with a teacher, two
- * learners and a linked guardian, each with a short-lived login cookie (no passwords), and a quiz the teacher
+ * learners and a linked guardian, each with a short-lived login cookie (no passwords), and a quiz the class teacher
  * wrote, handed to the class, with one graded attempt (4 of 10) by the learner. `setup` prints the session as JSON;
  * `cleanup <json-file>` removes the users, school rows, journal posts and private files it made.
  *
@@ -171,8 +171,6 @@ try {
 		'learner'  => 'subscriber',
 		'peer'     => 'subscriber',
 		'guardian' => 'ohmylms_parent',
-		// Writes and edits the quiz in the Studio builder; class teachers cannot.
-		'author'   => 'administrator',
 	) as $journal_role => $journal_wp_role ) {
 		$journal_id = wp_insert_user(
 			array(
@@ -271,7 +269,7 @@ try {
 				'post_type'   => $journal_post[0],
 				'post_status' => 'publish',
 				'post_title'  => $journal_post[1],
-				'post_author' => $journal_users['author'],
+				'post_author' => $journal_teacher,
 			)
 		);
 		if ( ! $journal_made || is_wp_error( $journal_made ) ) {
