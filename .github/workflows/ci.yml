@@ -236,6 +236,15 @@ jobs:
           # every later HTTP suite. The JIT is off so the suites test the plugin, not the JIT.
           ini-values: display_errors=stderr, error_reporting=E_ALL, memory_limit=1G, opcache.jit=disable, opcache.jit_buffer_size=0
 
+      # setup-php sometimes fails to install WP-CLI ("Could not setup wp-cli"); fetch it directly then.
+      - name: Make sure WP-CLI is installed
+        run: |
+          command -v wp >/dev/null || {
+            sudo curl -fsSL https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o /usr/local/bin/wp
+            sudo chmod +x /usr/local/bin/wp
+          }
+          wp --info | head -n 3
+
       - run: echo "127.0.0.1 ohmylms.test" | sudo tee -a /etc/hosts
 
       # pdftoppm for figure-assets-integration.
@@ -321,6 +330,15 @@ jobs:
           tools: wp-cli
           extensions: mysqli, mbstring, sodium, zip, intl, gd
           ini-values: display_errors=stderr, error_reporting=E_ALL, memory_limit=1G, opcache.jit=disable, opcache.jit_buffer_size=0
+
+      # setup-php sometimes fails to install WP-CLI ("Could not setup wp-cli"); fetch it directly then.
+      - name: Make sure WP-CLI is installed
+        run: |
+          command -v wp >/dev/null || {
+            sudo curl -fsSL https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o /usr/local/bin/wp
+            sudo chmod +x /usr/local/bin/wp
+          }
+          wp --info | head -n 3
 
       - run: npm ci
         working-directory: plugin
