@@ -21,10 +21,7 @@ final class StudioWorkspace {
 	private static function sections() {
 		return array(
 			'studio-home'      => array( 'home', __( 'Home', 'ohmylms' ), 'home' ),
-			'studio-courses'   => array( 'courses', __( 'Courses', 'ohmylms' ), 'content' ),
-			'studio-quizzes'   => array( 'quizzes', __( 'Quizzes', 'ohmylms' ), 'content' ),
-			'studio-skills'    => array( 'skills', __( 'Skills', 'ohmylms' ), 'content' ),
-			'studio-content'   => array( 'content', __( 'Lessons', 'ohmylms' ), 'content' ),
+			'studio-content'   => array( 'content', __( 'Content', 'ohmylms' ), 'content' ),
 			'studio-classes'   => array( 'classes', __( 'Classes', 'ohmylms' ), 'classes' ),
 			'studio-people'    => array( 'people', __( 'People', 'ohmylms' ), 'people' ),
 			'studio-gradebook' => array( 'gradebook', __( 'Gradebook', 'ohmylms' ), 'gradebook' ),

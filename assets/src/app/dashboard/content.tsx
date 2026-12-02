@@ -3,29 +3,20 @@ import { __ } from '@wordpress/i18n';
 import { api } from './api';
 import type { ContentItem } from './types';
 
+const TYPES: Array< [ string, string ] > = [
+	[ 'course', __( 'Courses', 'ohmylms' ) ],
+	[ 'quiz', __( 'Quizzes & exams', 'ohmylms' ) ],
+	[ 'lesson', __( 'Lessons', 'ohmylms' ) ],
+];
+
 /**
- * Lists courses, lessons and quizzes. Lessons open in Gutenberg.
- *
- * @param props        Props.
- * @param props.filter course, lesson or quiz.
- * @param props.onOpen Open a studio section.
+ * Read-only list of courses, quizzes and lessons. Content is built in the wp-admin editors, so each row links there.
  */
-export function Content( {
-	filter,
-	onOpen,
-}: {
-	filter: string;
-	onOpen: ( section: string ) => void;
-} ) {
-	const [ type, setType ] = useState( filter || 'course' );
+export function Content() {
+	const [ type, setType ] = useState( 'course' );
 	const [ status, setStatus ] = useState( '' );
 	const [ search, setSearch ] = useState( '' );
 	const [ items, setItems ] = useState< ContentItem[] >( [] );
-	useEffect( () => {
-		if ( filter ) {
-			setType( filter );
-		}
-	}, [ filter ] );
 	useEffect( () => {
 		void api< { items: ContentItem[] } >(
 			`/content?type=${ type }&status=${ status }&search=${ encodeURIComponent( search ) }`
@@ -33,52 +24,26 @@ export function Content( {
 	}, [ type, status, search ] );
 	return (
 		<section>
+			<p className="oml-dash-note">
+				{ __(
+					'Content is built in the WordPress editors. Open an item there to change it.',
+					'ohmylms'
+				) }
+			</p>
 			<div className="oml-dash-actions">
-				<button
-					type="button"
-					className="oml-dash-btn"
-					onClick={ () => onOpen( 'courses' ) }
-				>
-					{ __( 'Course builder', 'ohmylms' ) }
-				</button>
-				<button
-					type="button"
-					className="oml-dash-btn"
-					onClick={ () => onOpen( 'quizzes' ) }
-				>
-					{ __( 'Quiz builder', 'ohmylms' ) }
-				</button>
-				<button
-					type="button"
-					className="oml-dash-btn"
-					onClick={ () => onOpen( 'skills' ) }
-				>
-					{ __( 'Skills', 'ohmylms' ) }
-				</button>
-			</div>
-			<div className="oml-dash-actions">
-				<button
-					type="button"
-					className="oml-dash-btn"
-					onClick={ () => setType( 'course' ) }
-				>
-					{ __( 'Courses', 'ohmylms' ) }
-				</button>
-				<button
-					type="button"
-					className="oml-dash-btn"
-					onClick={ () => setType( 'lesson' ) }
-				>
-					{ __( 'Lessons', 'ohmylms' ) }
-				</button>
-				<button
-					type="button"
-					className="oml-dash-btn"
-					onClick={ () => setType( 'quiz' ) }
-				>
-					{ __( 'Quizzes & exams', 'ohmylms' ) }
-				</button>
+				{ TYPES.map( ( [ value, label ] ) => (
+					<button
+						key={ value }
+						type="button"
+						className="oml-dash-btn"
+						aria-pressed={ type === value }
+						onClick={ () => setType( value ) }
+					>
+						{ label }
+					</button>
+				) ) }
 				<select
+					aria-label={ __( 'Status', 'ohmylms' ) }
 					value={ status }
 					onChange={ ( event ) => setStatus( event.target.value ) }
 				>
@@ -89,6 +54,7 @@ export function Content( {
 					<option value="draft">{ __( 'Draft', 'ohmylms' ) }</option>
 				</select>
 				<input
+					aria-label={ __( 'Search', 'ohmylms' ) }
 					placeholder={ __( 'Search', 'ohmylms' ) }
 					value={ search }
 					onChange={ ( event ) => setSearch( event.target.value ) }
@@ -101,14 +67,12 @@ export function Content( {
 							<td>{ item.title }</td>
 							<td>{ item.status }</td>
 							<td>
-								{ item.edit ? (
-									<a href={ item.edit }>
-										{ item.type === 'lesson'
-											? __(
-													'Edit in Gutenberg',
-													'ohmylms'
-												)
-											: __( 'Edit', 'ohmylms' ) }
+								{ item.adminUrl || item.edit ? (
+									<a href={ item.adminUrl || item.edit }>
+										{ __(
+											'Open in the editor',
+											'ohmylms'
+										) }
 									</a>
 								) : null }
 							</td>

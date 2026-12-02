@@ -1,33 +1,36 @@
-# Studio is where teachers author
+# Content is built in wp-admin; Studio shows progress
 
-Teachers create and edit courses, units, lessons, quizzes and questions in **Studio** (the hub's creator workspace). wp-admin
-and the block editor stay for administrators and for advanced work Studio hands off, and nothing here retires them.
+Courses, lessons, quizzes, questions and skills are built in **wp-admin**: the OhMyLMS editors and the block editor. Only
+administrators and editors can open them. **Studio** (the hub's staff workspace) is for classes, people, student progress,
+journal review and settings. It does not build content, and a school teacher (`ohmylms_teacher`, which holds only `read`)
+does not either.
 
-## Who can author in Studio
+## What Studio shows of content
 
-A school teacher has the WordPress role `ohmylms_teacher` (or an active teacher membership in an active school), which holds
-only `read`. That keeps them out of wp-admin (`Student\LoginExperience::is_hub_user()`), but the routes Studio saves through ask
-for `edit_posts`. `Authoring\TeacherAccess` bridges the two:
+`Studio → Content` is a read-only list of courses, quizzes and lessons, with a status filter and search. Each row has
+**Open in the editor**, which goes to the wp-admin screen for that item. `GET /ohmylms/v1/front-dashboard/content` returns that
+address as `adminUrl`, built with `Admin\LegacyRoutes::app_url()` so it follows the app's routes (`/courses/:id`,
+`/quizzes/:id`, `/content-hub/lessons/:id`).
 
-- While one of the authoring routes is being served, a teacher is given `edit_posts`, `publish_posts`, `edit_published_posts`,
-  `delete_posts`, `delete_published_posts` and `upload_files`. On every other request they hold nothing extra, so wp-admin
-  stays closed to them.
-- The routes are `courses`, `chapters`, `lessons`, `quizzes` and `questions` under `/ohmylms/v1`, and Studio's
-  `front-dashboard/studio/{courses,quizzes,units}`. Skills are left out on purpose: they are shared across the site.
-- `edit_others_posts` and `delete_others_posts` are never given, so WordPress lets a teacher change **only content they wrote**.
-  `StudioController::can_edit()` asks only `edit_post`, which is where that rule is applied.
-- A teacher gets no link into the block editor from Studio (`TeacherAccess::can_open_editor()`), because wp-admin would send
-  them back to the hub.
+The `content` navigation entry, and the route behind it, is given only to the site owner and to editors
+(`Dashboard\Front::scope()`), so a class teacher or school administrator sees no list they cannot act on.
 
-Tests: `tests/php/teacher-access-unit.php` (the route matcher), `tests/php/studio-teacher-access-integration.php` (who can do
-what, with real users) and `tests/browser/family-results.spec.cjs` (a class teacher saves quiz settings in Studio).
+## What was removed
 
-## Where this is going
+Studio used to carry its own course, quiz and skill builders and a `front-dashboard/studio/*` REST controller, and a brief
+teacher authoring grant (`Authoring\TeacherAccess`). All of that is gone: one place builds content, so there is one quiz
+settings form. Old Studio addresses for the removed screens (`hub_section=studio-courses`, `-quizzes`, `-skills`) fall back to
+Studio Home.
 
-1. Teachers can author in Studio (this change).
-2. One quiz settings form and one set of labels for Studio and wp-admin (Studio lacks the time limit, layout, release of
-   results and the availability window).
-3. More question types in Studio, reusing the shared question editors (Studio edits 5 of about 38 today).
-4. Assignments, exams and class work in Studio (today only in the wp-admin Account Hub).
-5. Merge the duplicate course editors and skill workspaces.
-6. One save, validation and error model across Studio, wp-admin and the block editor.
+## Tests
+
+- `tests/php/studio-storage-integration.php` and the dashboard checks cover the content list and who gets the `content` entry.
+- `tests/browser/family-results.spec.cjs` edits the quiz mode in the wp-admin editor as an administrator author, and a class
+  teacher's sharing choice is made on the assignment.
+
+## Still to make consistent inside wp-admin
+
+1. Two course editors (`features/courses` and `features/course-structure`).
+2. Two skill workspaces (`content-hub` and `curriculum`).
+3. Quiz settings differ between the React quiz editor and the block editor (the block editor lacks Mode).
+4. One save, validation and error model across the editors.

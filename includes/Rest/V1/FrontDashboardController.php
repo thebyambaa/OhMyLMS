@@ -411,15 +411,21 @@ class FrontDashboardController extends RestController {
 				'order'          => 'DESC',
 			)
 		);
+		$routes    = array(
+			'course' => '/courses/',
+			'lesson' => '/content-hub/lessons/',
+			'quiz'   => '/quizzes/',
+		);
 		$items     = array();
 		foreach ( $query->posts as $post ) {
 			$edit    = get_edit_post_link( $post->ID, 'raw' );
 			$items[] = array(
-				'id'     => (int) $post->ID,
-				'title'  => get_the_title( $post ),
-				'status' => (string) $post->post_status,
-				'type'   => $type,
-				'edit'   => $edit ? $edit : '',
+				'id'       => (int) $post->ID,
+				'title'    => get_the_title( $post ),
+				'status'   => (string) $post->post_status,
+				'type'     => $type,
+				'edit'     => $edit ? $edit : '',
+				'adminUrl' => \OhMyLMS\Admin\LegacyRoutes::app_url( $routes[ $type ] . $post->ID ),
 			);
 		}
 		return rest_ensure_response( array( 'items' => $items ) );

@@ -6,16 +6,13 @@ import {
 	useState,
 } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
-import { api, boot } from './api';
+import { boot } from './api';
 
 const HUB: Record< string, string > = {
 	home: 'studio-home',
 	schools: 'studio-schools',
 	classes: 'studio-classes',
 	people: 'studio-people',
-	courses: 'studio-courses',
-	quizzes: 'studio-quizzes',
-	skills: 'studio-skills',
 	content: 'studio-content',
 	gradebook: 'studio-gradebook',
 	review: 'studio-review',
@@ -25,20 +22,10 @@ const HUB: Record< string, string > = {
 	commerce: 'studio-home',
 };
 
-const RECENT = 'ohmylms-recent';
-
-export interface RecentItem {
-	kind: 'course' | 'quiz' | 'skill';
-	id: number;
-	title: string;
-}
-
 interface Extra {
 	create?: string;
 	role?: string;
 	pane?: string;
-	course?: string;
-	quiz?: string;
 	attach?: string;
 }
 
@@ -55,7 +42,7 @@ interface Hit {
  * On the standalone dashboard it updates the address and tells the shell.
  *
  * @param section App section.
- * @param extra   Query flags such as create, role, course or quiz.
+ * @param extra   Query flags such as create, role or pane.
  */
 export function openDestination( section: string, extra: Extra = {} ) {
 	const url = new URL( window.location.href );
@@ -80,41 +67,6 @@ export function openDestination( section: string, extra: Extra = {} ) {
 	);
 }
 
-/**
- * Remember a course, quiz or skill the person just opened.
- *
- * @param item Recent item.
- */
-export function remember( item: RecentItem ) {
-	try {
-		const parsed = JSON.parse(
-			window.localStorage.getItem( RECENT ) || '[]'
-		) as RecentItem[];
-		const prior = Array.isArray( parsed ) ? parsed : [];
-		const next = [
-			item,
-			...prior.filter(
-				( row ) => ! ( row.kind === item.kind && row.id === item.id )
-			),
-		].slice( 0, 6 );
-		window.localStorage.setItem( RECENT, JSON.stringify( next ) );
-	} catch {
-		// Private mode has no storage. Recent items are a convenience.
-	}
-}
-
-/** Recently opened courses, quizzes and skills on this browser. */
-export function recentItems(): RecentItem[] {
-	try {
-		const parsed = JSON.parse(
-			window.localStorage.getItem( RECENT ) || '[]'
-		) as RecentItem[];
-		return Array.isArray( parsed ) ? parsed.slice( 0, 6 ) : [];
-	} catch {
-		return [];
-	}
-}
-
 function destinations(): Hit[] {
 	const nav = boot().nav;
 	const rows: Hit[] = [];
@@ -132,66 +84,6 @@ function destinations(): Hit[] {
 			extra: {},
 		},
 		'home'
-	);
-	add(
-		{
-			id: 'new-course',
-			label: __( 'New course', 'ohmylms' ),
-			hint: __( 'Create', 'ohmylms' ),
-			section: 'courses',
-			extra: { create: 'course' },
-		},
-		'content'
-	);
-	add(
-		{
-			id: 'courses',
-			label: __( 'Courses', 'ohmylms' ),
-			hint: __( 'Go', 'ohmylms' ),
-			section: 'courses',
-			extra: {},
-		},
-		'content'
-	);
-	add(
-		{
-			id: 'new-quiz',
-			label: __( 'New quiz', 'ohmylms' ),
-			hint: __( 'Create', 'ohmylms' ),
-			section: 'quizzes',
-			extra: { create: 'quiz' },
-		},
-		'content'
-	);
-	add(
-		{
-			id: 'quizzes',
-			label: __( 'Quizzes', 'ohmylms' ),
-			hint: __( 'Go', 'ohmylms' ),
-			section: 'quizzes',
-			extra: {},
-		},
-		'content'
-	);
-	add(
-		{
-			id: 'skills',
-			label: __( 'Skills', 'ohmylms' ),
-			hint: __( 'Go', 'ohmylms' ),
-			section: 'skills',
-			extra: {},
-		},
-		'content'
-	);
-	add(
-		{
-			id: 'lessons',
-			label: __( 'Lessons', 'ohmylms' ),
-			hint: __( 'Go', 'ohmylms' ),
-			section: 'content',
-			extra: {},
-		},
-		'content'
 	);
 	add(
 		{
@@ -289,15 +181,6 @@ export function CommandPalette() {
 	const [ open, setOpen ] = useState( false );
 	const [ query, setQuery ] = useState( '' );
 	const [ active, setActive ] = useState( 0 );
-	const [ courses, setCourses ] = useState<
-		Array< { id: number; title: string } >
-	>( [] );
-	const [ quizzes, setQuizzes ] = useState<
-		Array< { id: number; title: string } >
-	>( [] );
-	const [ skills, setSkills ] = useState<
-		Array< { id: number; name: string } >
-	>( [] );
 	const titleId = useId();
 	const listId = useId();
 	const searchRef = useRef< HTMLInputElement >( null );
@@ -313,94 +196,13 @@ export function CommandPalette() {
 		return () => window.removeEventListener( 'keydown', onKey );
 	}, [] );
 
-	useEffect( () => {
-		if ( ! open || ! boot().nav.includes( 'content' ) ) {
-			return;
-		}
-		let live = true;
-		void api< { courses: Array< { id: number; title: string } > } >(
-			'/studio/courses'
-		).then( ( body ) => {
-			if ( live ) {
-				setCourses( body.courses );
-			}
-		} );
-		void api< { quizzes: Array< { id: number; title: string } > } >(
-			'/studio/quizzes'
-		).then( ( body ) => {
-			if ( live ) {
-				setQuizzes( body.quizzes );
-			}
-		} );
-		void api< { skills: Array< { id: number; name: string } > } >(
-			'/studio/skills'
-		).then( ( body ) => {
-			if ( live ) {
-				setSkills( body.skills );
-			}
-		} );
-		return () => {
-			live = false;
-		};
-	}, [ open ] );
-
 	const hits = useMemo( () => {
 		const needle = query.trim().toLowerCase();
 		const rows = destinations().filter( ( hit ) =>
 			hit.label.toLowerCase().includes( needle )
 		);
-		recentItems().forEach( ( item ) => {
-			if ( needle && ! item.title.toLowerCase().includes( needle ) ) {
-				return;
-			}
-			rows.push( {
-				id: `recent-${ item.kind }-${ item.id }`,
-				label: item.title,
-				hint: __( 'Recent', 'ohmylms' ),
-				section: item.kind === 'course' ? 'courses' : 'quizzes',
-				extra:
-					item.kind === 'course'
-						? { course: String( item.id ) }
-						: { quiz: String( item.id ) },
-			} );
-		} );
-		if ( needle ) {
-			courses.forEach( ( course ) => {
-				if ( course.title.toLowerCase().includes( needle ) ) {
-					rows.push( {
-						id: `course-${ course.id }`,
-						label: course.title,
-						hint: __( 'Course', 'ohmylms' ),
-						section: 'courses',
-						extra: { course: String( course.id ) },
-					} );
-				}
-			} );
-			quizzes.forEach( ( quiz ) => {
-				if ( quiz.title.toLowerCase().includes( needle ) ) {
-					rows.push( {
-						id: `quiz-${ quiz.id }`,
-						label: quiz.title,
-						hint: __( 'Quiz', 'ohmylms' ),
-						section: 'quizzes',
-						extra: { quiz: String( quiz.id ) },
-					} );
-				}
-			} );
-			skills.forEach( ( skill ) => {
-				if ( skill.name.toLowerCase().includes( needle ) ) {
-					rows.push( {
-						id: `skill-${ skill.id }`,
-						label: skill.name,
-						hint: __( 'Skill', 'ohmylms' ),
-						section: 'skills',
-						extra: {},
-					} );
-				}
-			} );
-		}
 		return rows.slice( 0, 12 );
-	}, [ query, courses, quizzes, skills ] );
+	}, [ query ] );
 
 	useEffect( () => {
 		setActive( 0 );
@@ -456,7 +258,7 @@ export function CommandPalette() {
 							ref={ searchRef }
 							value={ query }
 							placeholder={ __(
-								'Course, quiz, skill or task',
+								'Class, person or screen',
 								'ohmylms'
 							) }
 							onChange={ ( event ) =>

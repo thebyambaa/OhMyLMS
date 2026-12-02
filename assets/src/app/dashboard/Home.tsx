@@ -1,21 +1,8 @@
 import { useEffect, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import { api, boot } from './api';
-import { openDestination, recentItems } from './command-palette';
+import { openDestination } from './command-palette';
 import type { Summary } from './types';
-
-function recentTarget( kind: string, id: number ) {
-	if ( kind === 'course' ) {
-		return {
-			section: 'courses',
-			extra: { course: String( id ) },
-		};
-	}
-	if ( kind === 'quiz' ) {
-		return { section: 'quizzes', extra: { quiz: String( id ) } };
-	}
-	return { section: 'skills', extra: {} };
-}
 
 function drillTitle( level: string ) {
 	if ( level === 'students' ) {
@@ -117,23 +104,6 @@ export function Home( {
 		section: string;
 		extra: Record< string, string >;
 	} > = [];
-	if ( nav.includes( 'content' ) ) {
-		tasks.push( {
-			label: __( 'New course', 'ohmylms' ),
-			section: 'courses',
-			extra: { create: 'course' },
-		} );
-		tasks.push( {
-			label: __( 'New quiz', 'ohmylms' ),
-			section: 'quizzes',
-			extra: { create: 'quiz' },
-		} );
-		tasks.push( {
-			label: __( 'Skills', 'ohmylms' ),
-			section: 'skills',
-			extra: {},
-		} );
-	}
 	if ( nav.includes( 'people' ) ) {
 		tasks.push( {
 			label: __( 'Add a teacher', 'ohmylms' ),
@@ -162,7 +132,6 @@ export function Home( {
 			extra: { pane: 'branding' },
 		} );
 	}
-	const recent = recentItems();
 	return (
 		<>
 			<header className="oml-page-bar">
@@ -198,32 +167,6 @@ export function Home( {
 					</button>
 				) ) }
 			</div>
-			{ recent.length > 0 && (
-				<section className="oml-dash-card">
-					<h2>{ __( 'Recent', 'ohmylms' ) }</h2>
-					<div className="oml-tasks">
-						{ recent.map( ( item ) => (
-							<button
-								key={ `${ item.kind }-${ item.id }` }
-								type="button"
-								className="oml-dash-btn"
-								onClick={ () => {
-									const target = recentTarget(
-										item.kind,
-										item.id
-									);
-									openDestination(
-										target.section,
-										target.extra
-									);
-								} }
-							>
-								{ item.title }
-							</button>
-						) ) }
-					</div>
-				</section>
-			) }
 			{ quiet ? (
 				<p className="oml-dash-note">
 					{ __(

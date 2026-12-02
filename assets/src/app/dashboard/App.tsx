@@ -24,21 +24,6 @@ const Content = lazy( () =>
 		/* webpackChunkName: "admin-app-dashboard-content" */ './content'
 	).then( ( mod ) => ( { default: mod.Content } ) )
 );
-const CourseBuilder = lazy( () =>
-	import(
-		/* webpackChunkName: "admin-app-dashboard-courses" */ './course-builder'
-	).then( ( mod ) => ( { default: mod.CourseBuilder } ) )
-);
-const QuizBuilder = lazy( () =>
-	import(
-		/* webpackChunkName: "admin-app-dashboard-quizzes" */ './quiz-builder'
-	).then( ( mod ) => ( { default: mod.QuizBuilder } ) )
-);
-const SkillsScreen = lazy( () =>
-	import(
-		/* webpackChunkName: "admin-app-dashboard-skills" */ './skills-screen'
-	).then( ( mod ) => ( { default: mod.SkillsScreen } ) )
-);
 const Gradebook = lazy( () =>
 	import(
 		/* webpackChunkName: "admin-app-dashboard-gradebook" */ './gradebook'
@@ -171,9 +156,6 @@ function NavIcon( { name }: { name: string } ) {
 
 const PAGES: Array< [ string, string ] > = [
 	[ 'home', 'home' ],
-	[ 'courses', 'content' ],
-	[ 'quizzes', 'content' ],
-	[ 'skills', 'content' ],
 	[ 'content', 'content' ],
 	[ 'classes', 'classes' ],
 	[ 'people', 'people' ],
@@ -190,10 +172,7 @@ const LABELS: Record< string, string > = {
 	schools: __( 'Schools', 'ohmylms' ),
 	classes: __( 'Classes', 'ohmylms' ),
 	people: __( 'People', 'ohmylms' ),
-	content: __( 'Lessons', 'ohmylms' ),
-	courses: __( 'Courses', 'ohmylms' ),
-	quizzes: __( 'Quizzes', 'ohmylms' ),
-	skills: __( 'Skills', 'ohmylms' ),
+	content: __( 'Content', 'ohmylms' ),
 	gradebook: __( 'Gradebook', 'ohmylms' ),
 	review: __( 'Review', 'ohmylms' ),
 	reports: __( 'Reports', 'ohmylms' ),
@@ -205,12 +184,6 @@ function sectionFromUrl() {
 	const value =
 		new URLSearchParams( window.location.search ).get( 'section' ) ||
 		'home';
-	if (
-		[ 'courses', 'quizzes', 'skills' ].includes( value ) &&
-		boot().nav.includes( 'content' )
-	) {
-		return value;
-	}
 	return boot().nav.includes( value ) ? value : boot().nav[ 0 ] || 'home';
 }
 
@@ -228,7 +201,6 @@ export function App() {
 			new URLSearchParams( window.location.search ).get( 'role' ) ||
 			'student'
 	);
-	const [ contentFilter, setContentFilter ] = useState( 'course' );
 	const [ settingsPane, setSettingsPane ] = useState(
 		() =>
 			new URLSearchParams( window.location.search ).get( 'pane' ) ||
@@ -242,9 +214,6 @@ export function App() {
 		url.searchParams.set( 'section', next );
 		window.history.pushState( {}, '', url );
 		setSection( next );
-		if ( 'content' === next ) {
-			setContentFilter( 'lesson' );
-		}
 		setOpen( false );
 	}
 
@@ -287,12 +256,7 @@ export function App() {
 			{ section === 'people' && (
 				<People school={ school } view={ peopleView } />
 			) }
-			{ section === 'content' && (
-				<Content filter={ contentFilter } onOpen={ go } />
-			) }
-			{ section === 'courses' && <CourseBuilder /> }
-			{ section === 'quizzes' && <QuizBuilder /> }
-			{ section === 'skills' && <SkillsScreen /> }
+			{ section === 'content' && <Content /> }
 			{ section === 'gradebook' && <Gradebook onOpen={ go } /> }
 			{ section === 'review' && <ReviewQueue /> }
 			{ section === 'reports' && <Reports /> }
@@ -303,7 +267,7 @@ export function App() {
 		</Suspense>
 	);
 
-	// Only these sections change with the school; courses, quizzes, skills and lessons do not.
+	// Only these sections change with the school; content does not.
 	const showSchool =
 		data.schools.length > 0 &&
 		[ 'home', 'classes', 'people', 'settings' ].includes( section );
@@ -465,13 +429,7 @@ export function App() {
 					) ) }
 				</nav>
 				<main className="oml-dash-main">
-					{ ! [
-						'home',
-						'courses',
-						'quizzes',
-						'skills',
-						'review',
-					].includes( section ) && (
+					{ ! [ 'home', 'review' ].includes( section ) && (
 						<h1 className="oml-dash-title">
 							{ LABELS[ section ] || section }
 						</h1>

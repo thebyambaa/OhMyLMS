@@ -57,4 +57,5 @@ export interface ContentItem {
 	status: string;
 	type: string;
 	edit: string;
+	adminUrl: string;
 }

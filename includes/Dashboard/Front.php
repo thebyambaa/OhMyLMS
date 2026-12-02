@@ -130,7 +130,8 @@ final class Front {
 		if ( $owner || $admin ) {
 			$nav[] = 'people';
 		}
-		if ( $owner || $editor || $teacher ) {
+		// Content is built in wp-admin, so only people who can open the editors see the list.
+		if ( $owner || $editor ) {
 			$nav[] = 'content';
 		}
 		if ( $grade ) {

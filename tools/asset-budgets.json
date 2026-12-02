@@ -174,10 +174,6 @@
 			"raw": 6800,
 			"gzip": 2500
 		},
-		"chunks/admin-app-dashboard-courses.js": {
-			"raw": 16000,
-			"gzip": 4700
-		},
 		"chunks/admin-app-dashboard-feature.css": {
 			"raw": 4600,
 			"gzip": 1200
@@ -217,10 +213,6 @@
 		"chunks/admin-app-dashboard-people.js": {
 			"raw": 5000,
 			"gzip": 1800
-		},
-		"chunks/admin-app-dashboard-quizzes.js": {
-			"raw": 18000,
-			"gzip": 5600
 		},
 		"chunks/admin-app-dashboard-reports.js": {
 			"raw": 800,
@@ -273,10 +265,6 @@
 		"chunks/admin-app-dashboard-site-health.js": {
 			"raw": 3000,
 			"gzip": 1400
-		},
-		"chunks/admin-app-dashboard-skills.js": {
-			"raw": 9700,
-			"gzip": 3200
 		},
 		"chunks/admin-app-emails.js": {
 			"raw": 27400,
