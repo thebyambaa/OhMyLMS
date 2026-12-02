@@ -10,7 +10,6 @@ import type {
 	CourseChoice,
 	CourseRef,
 	Drafts,
-	FamilyResults,
 	FeedbackMode,
 	GradeEvent,
 	GradeInput,
@@ -53,10 +52,6 @@ export const LAYOUTS: readonly QuizLayout[] = [
 
 /** Feedback modes the server accepts. */
 export const QUIZ_MODES: readonly QuizMode[] = [ 'assessment', 'practice' ];
-export const FAMILY_RESULTS: readonly FamilyResults[] = [
-	'hidden',
-	'released',
-];
 export const FEEDBACK_MODES: readonly FeedbackMode[] = [
 	'immediate',
 	'after_close',
@@ -203,7 +198,6 @@ export function parseSettings( value: unknown ): QuizSettings {
 		questions_per_page: positiveId( item.questions_per_page ),
 		feedback_mode: oneOf( item.feedback_mode, FEEDBACK_MODES ),
 		mode: oneOf( item.mode, QUIZ_MODES ),
-		family_results: oneOf( item.family_results, FAMILY_RESULTS ),
 		available_from: nullableText( item.available_from ),
 		available_until: nullableText( item.available_until ),
 	};
@@ -450,7 +444,6 @@ export function formFromQuiz( quiz: QuizDetail ): QuizForm {
 		questions_per_page: String( s.questions_per_page ),
 		feedback_mode: s.feedback_mode,
 		mode: s.mode,
-		family_results: s.family_results,
 		available_from: toLocalInput( s.available_from ),
 		available_until: toLocalInput( s.available_until ),
 	};
@@ -610,7 +603,6 @@ export function toInput( form: QuizForm, baseModified: string ): QuizInput {
 			questions_per_page: perPage,
 			feedback_mode: form.feedback_mode,
 			mode: form.mode,
-			family_results: form.family_results,
 			available_from: from,
 			available_until: until,
 		},

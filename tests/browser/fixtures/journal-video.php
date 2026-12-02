@@ -155,6 +155,19 @@ if ( 'cleanup' === $journal_mode ) {
 	echo "cleaned\n";
 	exit( 0 );
 }
+if ( 'share' === $journal_mode ) {
+	// Stands in for the teacher's assign form: sets whether families see the scores of this assignment.
+	$journal_file  = (string) ( $argv[2] ?? '' );
+	$journal_json  = is_file( $journal_file ) ? json_decode( (string) file_get_contents( $journal_file ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local fixture session.
+	$journal_value = 'released' === ( $argv[3] ?? '' ) ? 'released' : 'hidden';
+	if ( ! is_array( $journal_json ) || empty( $journal_json['assignment'] ) ) {
+		fwrite( STDERR, "No assignment in the session file.\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- CLI fixture.
+		exit( 2 );
+	}
+	$wpdb->update( \OhMyLMS\Schools\Schema::table( 'learning_assignments' ), array( 'settings' => wp_json_encode( array( 'family_results' => $journal_value ) ) ), array( 'id' => (int) $journal_json['assignment'] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Fixture row.
+	echo "shared {$journal_value}\n";
+	exit( 0 );
+}
 if ( 'setup' !== $journal_mode ) {
 	fwrite( STDERR, "Usage: journal-video.php setup|cleanup <file>\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- CLI fixture.
 	exit( 2 );
@@ -168,6 +181,7 @@ try {
 	$journal_now = gmdate( 'Y-m-d H:i:s' );
 	foreach ( array(
 		'teacher'  => 'ohmylms_teacher',
+		'author'   => 'administrator',
 		'learner'  => 'subscriber',
 		'peer'     => 'subscriber',
 		'guardian' => 'ohmylms_parent',
@@ -255,9 +269,9 @@ try {
 			)
 		);
 	}
-	// A quiz the teacher wrote and gave to the class, with one graded attempt: 4 of 10.
-	$journal_teacher = $journal_users['teacher'];
-	wp_set_current_user( $journal_teacher );
+	// A quiz an administrator wrote in wp-admin and the class teacher gave to the class, with one graded attempt: 4 of 10.
+	$journal_author = $journal_users['author'];
+	wp_set_current_user( $journal_author );
 	foreach ( array(
 		'course'   => array( OHMYLMS_COURSE_CPT, 'Shared results course' ),
 		'chapter'  => array( 'ohmylms-chapter', 'Shared results chapter' ),
@@ -269,7 +283,7 @@ try {
 				'post_type'   => $journal_post[0],
 				'post_status' => 'publish',
 				'post_title'  => $journal_post[1],
-				'post_author' => $journal_teacher,
+				'post_author' => $journal_author,
 			)
 		);
 		if ( ! $journal_made || is_wp_error( $journal_made ) ) {
@@ -322,7 +336,7 @@ try {
 			'start_date' => SchoolService::now(),
 		)
 	);
-	SchoolService::create_assignment(
+	$journal_given               = SchoolService::create_assignment(
 		$journal_state['class'],
 		array(
 			'course_id'  => $journal_state['course'],
@@ -330,6 +344,7 @@ try {
 			'title'      => 'Fractions check',
 		)
 	);
+	$journal_state['assignment'] = (int) $journal_given['id'];
 	$journal_attempt = SchoolService::insert(
 		'quiz_attempts',
 		array(
@@ -355,15 +370,8 @@ try {
 		)
 	);
 	wp_set_current_user( 0 );
-	// The teacher edits the quiz in the Studio builder, where the Mode and family switches are.
-	$journal_state['quizEditor'] = add_query_arg(
-		array(
-			'hub_role'    => 'studio',
-			'hub_section' => 'studio-quizzes',
-			'quiz'        => $journal_state['quiz'],
-		),
-		Hub::url()
-	);
+	// The quiz is edited in the wp-admin quiz editor, which only an administrator or editor can open.
+	$journal_state['quizEditor'] = \OhMyLMS\Admin\LegacyRoutes::app_url( '/quizzes/' . $journal_state['quiz'] );
 	$journal_state['base']    = home_url();
 	$journal_state['rest']    = rest_url( 'ohmylms/v1/journal' );
 	$journal_state['journal'] = Hub::url( 'journal' );

@@ -1,7 +1,7 @@
 /**
- * Quiz results shared with families, end to end in a real browser: a teacher's "Share results with families"
- * switch in the quiz editor decides what a linked parent sees on the child's page. Hidden until shared, shown
- * with the score once shared, and never shown for practice.
+ * Quiz results shared with families, end to end in a real browser: whether the teacher shared the assignment
+ * decides what a linked parent sees on the child's page. Hidden until shared, shown with the score once shared,
+ * and never shown for practice. The quiz editor holds no family switch; the choice belongs to the assignment.
  *
  * Needs OHMYLMS_TEST_URL (the site) and OHMYLMS_TEST_SITE_PATH (its WordPress folder) for the fixture in
  * fixtures/journal-video.php, which makes its own school, quiz and users and removes them afterwards.
@@ -89,13 +89,23 @@ async function parentCard( browser ) {
 }
 
 /**
- * The teacher saves the quiz with the given choices in the quiz editor.
+ * Share the assignment with families, or take the share back. The teacher's assign form does this in the hub;
+ * until that form exists in the browser flow the fixture stands in for it.
+ *
+ * @param {'released'|'hidden'} value Whether families see the scores.
+ */
+function share( value ) {
+	php( [ 'share', stateFile, value ] );
+}
+
+/**
+ * The quiz author saves the quiz mode in the wp-admin quiz editor. Content is built there; a class teacher cannot open it.
  *
  * @param {import('@playwright/test').Browser} browser Browser.
- * @param {{mode?: string, share?: string}}   choices Mode and the family switch, by option label.
+ * @param {{mode?: string}}                   choices Mode, by option label.
  */
 async function teacherSaves( browser, choices ) {
-	const teacher = await signedIn( browser, 'teacher' );
+	const teacher = await signedIn( browser, 'author' );
 	await teacher.page.goto( state.quizEditor );
 	await teacher.page.getByRole( 'button', { name: 'Quiz settings' } ).click( { timeout: 60000 } );
 	const mode = teacher.page.getByLabel( 'Mode', { exact: true } );
@@ -103,16 +113,14 @@ async function teacherSaves( browser, choices ) {
 	if ( choices.mode ) {
 		await mode.selectOption( { label: choices.mode } );
 	}
-	if ( choices.share ) {
-		await teacher.page.getByLabel( 'Share results with families' ).selectOption( { label: choices.share } );
-	}
+	await expect( teacher.page.getByLabel( 'Share results with families' ) ).toHaveCount( 0 );
 	await teacher.page.getByRole( 'button', { name: 'Save quiz' } ).click();
 	await expect( teacher.page.getByText( 'Quiz saved.' ).first() ).toBeVisible( { timeout: 30000 } );
 	expect( teacher.errors ).toEqual( [] );
 	await teacher.context.close();
 }
 
-test( 'a parent sees no score until the teacher shares the quiz', async ( { browser } ) => {
+test( 'a parent sees no score until the teacher shares the assignment', async ( { browser } ) => {
 	const parent = await parentCard( browser );
 	await expect( parent.card ).toContainText( 'No results yet' );
 	await expect( parent.card ).not.toContainText( 'Fractions check' );
@@ -120,8 +128,8 @@ test( 'a parent sees no score until the teacher shares the quiz', async ( { brow
 	await parent.context.close();
 } );
 
-test( 'the teacher shares the quiz and the parent sees the score', async ( { browser } ) => {
-	await teacherSaves( browser, { share: 'Shared with families' } );
+test( 'the teacher shares the assignment and the parent sees the score', async ( { browser } ) => {
+	share( 'released' );
 	const parent = await parentCard( browser );
 	await expect( parent.card ).toContainText( 'Fractions check' );
 	await expect( parent.card ).toContainText( '4 of 10' );
@@ -132,12 +140,10 @@ test( 'the teacher shares the quiz and the parent sees the score', async ( { bro
 
 test( 'a practice quiz is never shared, even after it was released', async ( { browser } ) => {
 	await teacherSaves( browser, { mode: 'Practice' } );
-	const teacher = await signedIn( browser, 'teacher' );
+	const teacher = await signedIn( browser, 'author' );
 	await teacher.page.goto( state.quizEditor );
 	await teacher.page.getByRole( 'button', { name: 'Quiz settings' } ).click( { timeout: 60000 } );
 	await expect( teacher.page.getByLabel( 'Mode', { exact: true } ) ).toHaveValue( 'practice', { timeout: 60000 } );
-	// A practice quiz has no family switch at all.
-	await expect( teacher.page.getByLabel( 'Share results with families' ) ).toHaveCount( 0 );
 	await teacher.context.close();
 	const parent = await parentCard( browser );
 	await expect( parent.card ).toContainText( 'No results yet' );
@@ -150,7 +156,7 @@ test( 'taking the quiz back to an assessment shares it again, and stopping the s
 	let parent = await parentCard( browser );
 	await expect( parent.card ).toContainText( '4 of 10' );
 	await parent.context.close();
-	await teacherSaves( browser, { share: 'Not shared yet' } );
+	share( 'hidden' );
 	parent = await parentCard( browser );
 	await expect( parent.card ).toContainText( 'No results yet' );
 	await parent.context.close();

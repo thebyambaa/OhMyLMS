@@ -69,7 +69,6 @@ final class QuizSettings {
 			'questions_per_page'   => 1,
 			'feedback_mode'        => 'immediate',
 			'mode'                 => 'assessment',
-			'family_results'       => 'hidden',
 			'available_from'       => null,
 			'available_until'      => null,
 		);
@@ -114,7 +113,6 @@ final class QuizSettings {
 		$assessment                  = AssessmentSettings::get( $quiz_id );
 		$out['feedback_mode']        = in_array( $assessment['feedback_release'], AssessmentSettings::FEEDBACK, true ) ? $assessment['feedback_release'] : 'immediate';
 		$out['mode']                 = 'practice' === $assessment['kind'] ? 'practice' : 'assessment';
-		$out['family_results']       = in_array( $assessment['family_results'], AssessmentSettings::FAMILY_RESULTS, true ) ? $assessment['family_results'] : 'hidden';
 		$out['available_from']       = self::to_iso( $assessment['available_from'] );
 		$out['available_until']      = self::to_iso( $assessment['available_until'] );
 
@@ -188,9 +186,6 @@ final class QuizSettings {
 		if ( ! in_array( $merged['mode'], self::MODES, true ) ) {
 			return self::invalid( 'ohmylms_quiz_invalid_mode', __( 'The mode must be practice or assessment.', 'ohmylms' ) );
 		}
-		if ( ! in_array( $merged['family_results'], AssessmentSettings::FAMILY_RESULTS, true ) ) {
-			return self::invalid( 'ohmylms_quiz_invalid_family_results', __( 'Unknown family results setting.', 'ohmylms' ) );
-		}
 		$from  = self::parse_time( $merged['available_from'] );
 		$until = self::parse_time( $merged['available_until'] );
 		if ( false === $from || false === $until ) {
@@ -253,7 +248,6 @@ final class QuizSettings {
 			$quiz_id,
 			array(
 				'kind'             => $kind,
-				'family_results'   => $settings['family_results'],
 				'feedback_release' => $settings['feedback_mode'],
 				'available_from'   => null === $settings['available_from'] ? '' : gmdate( 'Y-m-d H:i:s', (int) strtotime( $settings['available_from'] ) ),
 				'available_until'  => null === $settings['available_until'] ? '' : gmdate( 'Y-m-d H:i:s', (int) strtotime( $settings['available_until'] ) ),

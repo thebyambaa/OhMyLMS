@@ -84,7 +84,10 @@ class or school, and year rollover, keep their WordPress account and learning re
 ## Assigning and grading work
 
 An assignment distributes an existing published course or activity to the current roster of a class. Recipients
-must already have access; an assignment does not enroll anyone or bypass content or payment rules. The due date
+who do not yet have access to the course are given it when the work is assigned (and the audit log records that);
+a banned student is refused. The assignment also holds the option to share quiz scores with families (hidden by
+default; practice quizzes are never shared). Archiving an assignment removes it from every list and keeps the
+students' access and work. The due date
 uses the school's time zone, and the form asks whether earlier completion counts. New class members do not receive
 earlier assignments; create a new distribution when needed. Completion comes from the existing LMS completion
 events, so there is no second grading system.

@@ -151,7 +151,7 @@ The quiz settings carry two teacher-facing switches, stored with the assessment 
 - `mode`: `assessment` (default) or `practice`. Practice is the `practice` kind: learners always get their feedback at once
   (`AssessmentSettings::feedback_visible`), and the quiz is never shown to families. Saving `assessment` keeps any other
   kind the quiz already has, so an exam stays an exam. Practice mode does not change the teacher gradebooks.
-- `family_results`: `hidden` (default) or `released`. A family sees a score only for a released quiz that is not practice.
+- Sharing with families is not a quiz setting. It is an option of the assignment that gave the quiz to the child (`settings.family_results`: `hidden`, the default, or `released`). A family sees a score only when such an assignment is released and the quiz is not practice.
   It is a live switch, not frozen into revisions, so releasing it also shows earlier attempts.
 
 `Family\Results::for_child()` builds the family card ("Results shared by the teacher" in `student-hub/parent-results.php`).

@@ -88,12 +88,6 @@ describe( 'response parsers', () => {
 				settings: { ...quiz.settings, mode: 'exam' },
 			} )
 		).toThrow();
-		expect( () =>
-			parseQuizDetail( {
-				...quiz,
-				settings: { ...quiz.settings, family_results: 'maybe' },
-			} )
-		).toThrow();
 	} );
 } );
 

@@ -825,9 +825,11 @@ final class Service {
 		self::need( $users, 'Add students to the class first.' );
 		foreach ( $users as $user ) {
 			$student = new \OhMyLMS\Data\Student( $user );
-			self::need( $student->maybe_enrolled( $course_id ), 'Every recipient must already have access to this course. Assignment does not enroll students.' );
+			self::need( ! $student->maybe_banned(), 'A selected student cannot be given access to this course.' );
+			// A student without access to the course gets it when the class is given the work, inside the transaction below.
 			self::need( ! empty( $data['prior_completion'] ) || ! ( $content ? $student->maybe_completed( $content ) : $student->is_course_completed( $course_id ) ), 'A recipient already completed this work. Enable counting prior completion or choose different work.' );
 		}
+		$settings = self::assignment_settings( $data['settings'] ?? array() );
 		$due = null;
 		if ( ! empty( $data['due_at'] ) ) {
 			try {
@@ -839,7 +841,7 @@ final class Service {
 		if ( ! $title ) {
 			$title = get_the_title( $content ? $content : $course_id ); }
 		return self::transaction(
-			function () use ( $record, $class, $course_id, $content, $due, $title, $users, $data ) {
+			function () use ( $record, $class, $course_id, $content, $due, $title, $users, $data, $settings ) {
 				$id = self::insert(
 					'learning_assignments',
 					array(
@@ -851,11 +853,16 @@ final class Service {
 						'content_id'       => $content,
 						'due_at'           => $due,
 						'prior_completion' => ! empty( $data['prior_completion'] ) ? 1 : 0,
+						'settings'         => wp_json_encode( $settings ),
 						'created_at'       => self::now(),
 					)
 				);
 				foreach ( $users as $user ) {
 					$student = new \OhMyLMS\Data\Student( $user );
+					if ( ! $student->maybe_enrolled( $course_id ) ) {
+						self::grant_access( $user, $course_id, (int) $class );
+						self::audit( $record['school_id'], 'learning_access_granted', $id );
+					}
 					$done    = ! empty( $data['prior_completion'] ) && ( $content ? $student->maybe_completed( $content ) : $student->is_course_completed( $course_id ) );
 					self::insert(
 						'assignment_recipients',
@@ -875,6 +882,144 @@ final class Service {
 			}
 		);
 	}
+	/** Options of an assignment that a teacher may set, and their allowed values. */
+	const ASSIGNMENT_OPTIONS = array(
+		'family_results' => array( 'hidden', 'released' ),
+	);
+
+	/**
+	 * The options of an assignment as stored: known keys only, each with an allowed value, the rest at their defaults.
+	 *
+	 * @param mixed $input Submitted options.
+	 * @return array{family_results: string}
+	 */
+	public static function assignment_settings( $input ) {
+		$input = is_array( $input ) ? $input : array();
+		$out   = array( 'family_results' => 'hidden' );
+		foreach ( self::ASSIGNMENT_OPTIONS as $key => $allowed ) {
+			if ( isset( $input[ $key ] ) ) {
+				self::need( is_string( $input[ $key ] ) && in_array( $input[ $key ], $allowed, true ), 'Unknown assignment option.' );
+				$out[ $key ] = $input[ $key ];
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * The options stored with an assignment row.
+	 *
+	 * @param string|null $json Stored JSON.
+	 * @return array{family_results: string}
+	 */
+	public static function settings_of( $json ) {
+		$saved = is_string( $json ) && '' !== $json ? json_decode( $json, true ) : array();
+		$out   = array( 'family_results' => 'hidden' );
+		foreach ( self::ASSIGNMENT_OPTIONS as $key => $allowed ) {
+			if ( is_array( $saved ) && isset( $saved[ $key ] ) && in_array( $saved[ $key ], $allowed, true ) ) {
+				$out[ $key ] = $saved[ $key ];
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Give a student access to a course because their class was given work from it.
+	 *
+	 * @param int $user_id   Student.
+	 * @param int $course_id Course.
+	 * @param int $class_id  Class the work was given to.
+	 */
+	private static function grant_access( $user_id, $course_id, $class_id ) {
+		$inserted = \OhMyLMS\Student\Enrollments::create(
+			array(
+				'user_id'    => (int) $user_id,
+				'course_id'  => (int) $course_id,
+				'status'     => 'enrolled',
+				'progress'   => 'running',
+				'start_date' => current_time( 'mysql' ),
+			),
+			array(
+				'source'      => 'roster',
+				'source_type' => 'class',
+				'source_ref'  => (int) $class_id,
+				'class_id'    => (int) $class_id,
+			),
+			array( '%d', '%d', '%s', '%s', '%s' )
+		);
+		self::need( $inserted, 'The student could not be given access to the course.' );
+		update_user_meta( (int) $user_id, '_is_ohmylms_student', 'yes' );
+		/** This action is documented in includes/Student/Enrollments.php */
+		do_action( 'ohmylms_manual_student_enrollment', (int) $user_id, (int) $course_id );
+	}
+
+	/**
+	 * An active assignment the signed-in user may manage (a teacher of its class, or a school administrator).
+	 *
+	 * @param int $id Assignment ID.
+	 * @return array Assignment row.
+	 */
+	private static function managed_assignment( $id ) {
+		$row = self::row( 'learning_assignments', absint( $id ) );
+		self::need( $row, 'Assignment not found.' );
+		Access::require_access( Access::classroom( (int) $row['class_id'], true ) );
+		self::need( 'active' === $row['status'], 'This assignment was archived.' );
+		return $row;
+	}
+
+	/**
+	 * Change an assignment's title, due date or options.
+	 *
+	 * @param int   $id   Assignment ID.
+	 * @param array $data title, due_at (empty clears it) and settings.
+	 * @return array {id}
+	 * @throws \RuntimeException When the due date is invalid.
+	 */
+	public static function update_assignment( $id, $data ) {
+		global $wpdb;
+		$row     = self::managed_assignment( $id );
+		$changes = array();
+		if ( array_key_exists( 'title', (array) $data ) ) {
+			$title = self::text( $data['title'] );
+			self::need( '' !== $title, 'Give the assignment a title.' );
+			$changes['title'] = $title;
+		}
+		if ( array_key_exists( 'due_at', (array) $data ) ) {
+			$changes['due_at'] = null;
+			if ( '' !== trim( (string) $data['due_at'] ) ) {
+				try {
+					$school            = self::row( 'schools', $row['school_id'] );
+					$changes['due_at'] = ( new \DateTimeImmutable( (string) $data['due_at'], new \DateTimeZone( $school['timezone'] ) ) )->setTimezone( new \DateTimeZone( 'UTC' ) )->format( 'Y-m-d H:i:s' );
+				} catch ( \Exception $error ) {
+					throw new \RuntimeException( 'Invalid due date.', 400 );
+				}
+			}
+		}
+		if ( array_key_exists( 'settings', (array) $data ) ) {
+			$changes['settings'] = wp_json_encode( self::assignment_settings( array_merge( self::settings_of( $row['settings'] ?? '' ), (array) $data['settings'] ) ) );
+		}
+		if ( $changes ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- One assignment the caller manages.
+			$wpdb->update( Schema::table( 'learning_assignments' ), $changes, array( 'id' => (int) $row['id'] ) );
+			self::audit( $row['school_id'], 'learning_assignment_updated', (int) $row['id'] );
+		}
+		return array( 'id' => (int) $row['id'] );
+	}
+
+	/**
+	 * Archive an assignment: it leaves every list, and the students keep their access and their work.
+	 *
+	 * @param int $id Assignment ID.
+	 * @return array {id}
+	 */
+	public static function archive_assignment( $id ) {
+		global $wpdb;
+		$row = self::managed_assignment( $id );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- One assignment the caller manages.
+		$wpdb->update( Schema::table( 'learning_assignments' ), array( 'status' => 'archived' ), array( 'id' => (int) $row['id'] ) );
+		self::audit( $row['school_id'], 'learning_assignment_archived', (int) $row['id'] );
+		return array( 'id' => (int) $row['id'] );
+	}
+
 	/**
 	 * Assignments for Service.
 	 *
@@ -908,7 +1053,7 @@ final class Service {
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $scope holds only fragments built with $wpdb->prepare() above.
-				"SELECT a.id,a.title,a.course_id,a.content_id,a.due_at,a.created_at,a.class_id,c.name AS class_name,a.school_id,r.student_user_id,u.display_name AS student_name,r.completed_at FROM %i a JOIN %i r ON r.assignment_id=a.id JOIN %i c ON c.id=a.class_id JOIN %i s ON s.id=a.school_id AND s.status='active' JOIN {$wpdb->users} u ON u.ID=r.student_user_id JOIN %i sm ON sm.school_id=a.school_id AND sm.user_id=r.student_user_id AND sm.role='student' AND sm.status='active' JOIN %i cm ON cm.class_id=a.class_id AND cm.user_id=r.student_user_id AND cm.role='student' AND cm.status='active' WHERE a.status='active' AND $scope ORDER BY a.id DESC,r.student_user_id LIMIT 50 OFFSET %d",
+				"SELECT a.id,a.title,a.course_id,a.content_id,a.kind,a.prompt_id,a.due_at,a.created_at,a.class_id,c.name AS class_name,a.school_id,r.student_user_id,u.display_name AS student_name,r.completed_at FROM %i a JOIN %i r ON r.assignment_id=a.id JOIN %i c ON c.id=a.class_id JOIN %i s ON s.id=a.school_id AND s.status='active' JOIN {$wpdb->users} u ON u.ID=r.student_user_id JOIN %i sm ON sm.school_id=a.school_id AND sm.user_id=r.student_user_id AND sm.role='student' AND sm.status='active' JOIN %i cm ON cm.class_id=a.class_id AND cm.user_id=r.student_user_id AND cm.role='student' AND cm.status='active' WHERE a.status='active' AND $scope ORDER BY a.id DESC,r.student_user_id LIMIT 50 OFFSET %d",
 				$a,
 				$r,
 				$c,

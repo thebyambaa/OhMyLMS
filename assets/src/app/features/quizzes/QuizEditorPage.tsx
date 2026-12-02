@@ -718,43 +718,6 @@ export default function QuizEditorPage() {
 											)
 										}
 									/>
-									{ form.mode === 'assessment' && (
-										<SelectControl
-											label={ __(
-												'Share results with families',
-												'ohmylms'
-											) }
-											value={ form.family_results }
-											help={ __(
-												'Families see only the score, and only after you share it.',
-												'ohmylms'
-											) }
-											options={ [
-												{
-													value: 'hidden',
-													label: __(
-														'Not shared yet',
-														'ohmylms'
-													),
-												},
-												{
-													value: 'released',
-													label: __(
-														'Shared with families',
-														'ohmylms'
-													),
-												},
-											] }
-											onChange={ ( next ) =>
-												update(
-													'family_results',
-													next === 'released'
-														? 'released'
-														: 'hidden'
-												)
-											}
-										/>
-									) }
 									<CheckboxControl
 										label={ __(
 											'Show correct answers on the results page',

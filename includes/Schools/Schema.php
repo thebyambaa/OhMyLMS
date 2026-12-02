@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 
 /** Additive, independently versioned school schema. Existing learning tables stay intact. */
 final class Schema {
-	const VERSION = '3';
+	const VERSION = '4';
 	/**
 	 * Table for Schema.
 	 *
@@ -40,7 +40,7 @@ final class Schema {
 			'class_memberships'       => "class_id bigint unsigned NOT NULL, user_id bigint unsigned NOT NULL, role varchar(20) NOT NULL, status varchar(20) NOT NULL DEFAULT 'active', joined_at datetime NOT NULL, UNIQUE KEY membership (class_id,user_id,role), KEY user_scope (user_id,status)",
 			'guardian_links'          => "school_id bigint unsigned NOT NULL, guardian_user_id bigint unsigned NOT NULL, student_user_id bigint unsigned NOT NULL, status varchar(20) NOT NULL DEFAULT 'active', approved_by bigint unsigned NOT NULL, approved_at datetime NOT NULL, UNIQUE KEY guardian (school_id,guardian_user_id,student_user_id), KEY child (student_user_id,status), KEY parent_scope (guardian_user_id,status)",
 			'school_invitations'      => 'token_hash char(64) NOT NULL, school_id bigint unsigned NOT NULL, class_id bigint unsigned NOT NULL DEFAULT 0, student_user_id bigint unsigned NOT NULL DEFAULT 0, role varchar(30) NOT NULL, email varchar(190) NOT NULL, expires_at datetime NOT NULL, consumed_at datetime NULL, revoked_at datetime NULL, invited_by bigint unsigned NOT NULL, created_at datetime NOT NULL, UNIQUE KEY token_hash (token_hash), KEY school_scope (school_id,expires_at)',
-			'learning_assignments'    => "school_id bigint unsigned NOT NULL, class_id bigint unsigned NOT NULL, creator_id bigint unsigned NOT NULL, title varchar(190) NOT NULL, course_id bigint unsigned NOT NULL, content_id bigint unsigned NOT NULL DEFAULT 0, due_at datetime NULL, status varchar(20) NOT NULL DEFAULT 'active', prior_completion tinyint NOT NULL DEFAULT 0, created_at datetime NOT NULL, KEY class_scope (class_id,status)",
+			'learning_assignments'    => "school_id bigint unsigned NOT NULL, class_id bigint unsigned NOT NULL, creator_id bigint unsigned NOT NULL, title varchar(190) NOT NULL, course_id bigint unsigned NOT NULL, content_id bigint unsigned NOT NULL DEFAULT 0, due_at datetime NULL, status varchar(20) NOT NULL DEFAULT 'active', prior_completion tinyint NOT NULL DEFAULT 0, kind varchar(20) NOT NULL DEFAULT 'content', prompt_id bigint unsigned NOT NULL DEFAULT 0, settings longtext NULL, created_at datetime NOT NULL, KEY class_scope (class_id,status)",
 			'assignment_recipients'   => 'assignment_id bigint unsigned NOT NULL, student_user_id bigint unsigned NOT NULL, assigned_at datetime NOT NULL, completed_at datetime NULL, UNIQUE KEY recipient (assignment_id,student_user_id), KEY student_scope (student_user_id,completed_at)',
 			'school_audit_log'        => 'school_id bigint unsigned NOT NULL DEFAULT 0, actor_id bigint unsigned NOT NULL, action varchar(60) NOT NULL, object_id bigint unsigned NOT NULL DEFAULT 0, created_at datetime NOT NULL, KEY school_time (school_id,created_at)',
 		);

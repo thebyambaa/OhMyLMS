@@ -12,7 +12,6 @@ export type FeedbackMode = 'immediate' | 'after_close' | 'manual';
 /** Practice answers at once and is never shared with families; assessment is the default. */
 export type QuizMode = 'assessment' | 'practice';
 /** Whether families see a learner's score for the quiz. */
-export type FamilyResults = 'hidden' | 'released';
 
 /** A course reference. */
 export interface CourseRef {
@@ -58,7 +57,6 @@ export interface QuizSettings {
 	questions_per_page: number;
 	feedback_mode: FeedbackMode;
 	mode: QuizMode;
-	family_results: FamilyResults;
 	available_from: string | null;
 	available_until: string | null;
 }
@@ -94,7 +92,6 @@ export interface QuizForm {
 	questions_per_page: string;
 	feedback_mode: FeedbackMode;
 	mode: QuizMode;
-	family_results: FamilyResults;
 	available_from: string;
 	available_until: string;
 }

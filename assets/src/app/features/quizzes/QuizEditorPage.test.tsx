@@ -209,7 +209,7 @@ describe( 'QuizEditorPage', () => {
 		).toBeInTheDocument();
 		expect( screen.queryByText( 'You have unsaved changes.' ) ).toBeNull();
 	} );
-	it( 'saves the mode and whether families see the score', async () => {
+	it( 'saves the mode', async () => {
 		vi.mocked( api.updateQuiz ).mockResolvedValue( quiz );
 		const user = userEvent.setup();
 		renderPage();
@@ -218,10 +218,8 @@ describe( 'QuizEditorPage', () => {
 			'assessment'
 		);
 		await user.selectOptions(
-			screen.getByRole( 'combobox', {
-				name: 'Share results with families',
-			} ),
-			'released'
+			screen.getByRole( 'combobox', { name: 'Mode' } ),
+			'practice'
 		);
 		await user.click( screen.getByRole( 'button', { name: 'Save quiz' } ) );
 		await waitFor( () =>
@@ -230,10 +228,13 @@ describe( 'QuizEditorPage', () => {
 		expect(
 			vi.mocked( api.updateQuiz ).mock.calls[ 0 ]![ 1 ]
 		).toMatchObject( {
-			settings: { mode: 'assessment', family_results: 'released' },
+			settings: { mode: 'practice' },
 		} );
+		expect(
+			vi.mocked( api.updateQuiz ).mock.calls[ 0 ]![ 1 ].settings
+		).not.toHaveProperty( 'family_results' );
 	} );
-	it( 'hides the family switch for practice, which is never shared', async () => {
+	it( 'says practice is never shared with families', async () => {
 		const user = userEvent.setup();
 		renderPage();
 		await screen.findByRole( 'textbox', { name: /Title/ } );
@@ -241,11 +242,6 @@ describe( 'QuizEditorPage', () => {
 			screen.getByRole( 'combobox', { name: 'Mode' } ),
 			'practice'
 		);
-		expect(
-			screen.queryByRole( 'combobox', {
-				name: 'Share results with families',
-			} )
-		).toBeNull();
 		expect(
 			screen.getByText(
 				'Practice shows answers at once and is never shared with families.'

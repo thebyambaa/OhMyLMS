@@ -19,7 +19,6 @@ export const settings: QuizSettings = {
 	questions_per_page: 1,
 	feedback_mode: 'immediate',
 	mode: 'assessment',
-	family_results: 'hidden',
 	available_from: null,
 	available_until: null,
 };

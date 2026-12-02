@@ -36,7 +36,7 @@ final class Results {
 			return array();
 		}
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- The child's own distributed work in one school.
-		$distributions = (array) $wpdb->get_results( $wpdb->prepare( 'SELECT a.course_id,a.content_id,a.prior_completion,r.assigned_at FROM %i a JOIN %i r ON r.assignment_id=a.id WHERE a.school_id=%d AND a.status=\'active\' AND r.student_user_id=%d', Schema::table( 'learning_assignments' ), Schema::table( 'assignment_recipients' ), $school, $student ), ARRAY_A );
+		$distributions = (array) $wpdb->get_results( $wpdb->prepare( 'SELECT a.course_id,a.content_id,a.prior_completion,a.settings,r.assigned_at FROM %i a JOIN %i r ON r.assignment_id=a.id WHERE a.school_id=%d AND a.status=\'active\' AND r.student_user_id=%d', Schema::table( 'learning_assignments' ), Schema::table( 'assignment_recipients' ), $school, $student ), ARRAY_A );
 		$courses       = array();
 		foreach ( $distributions as $row ) {
 			$courses[ (int) $row['course_id'] ][] = $row;
@@ -45,14 +45,16 @@ final class Results {
 		foreach ( $courses as $course_id => $scope_rows ) {
 			$course_title = (string) get_the_title( $course_id );
 			foreach ( Gradebook::items( $course_id ) as $item ) {
-				if ( 'quiz' !== $item['type'] || ! self::shared( $item['id'] ) ) {
+				if ( 'quiz' !== $item['type'] || 'practice' === AssessmentSettings::get( (int) $item['id'] )['kind'] ) {
 					continue;
 				}
 				$scope = array_values(
 					array_filter(
 						$scope_rows,
 						static function ( $row ) use ( $item ) {
-							return 0 === (int) $row['content_id'] || (int) $row['content_id'] === $item['id'];
+							// Only assignments that reach this quiz and that the teacher released to families count.
+							return ( 0 === (int) $row['content_id'] || (int) $row['content_id'] === $item['id'] )
+								&& 'released' === \OhMyLMS\Schools\Service::settings_of( $row['settings'] ?? '' )['family_results'];
 						}
 					)
 				);
@@ -80,17 +82,6 @@ final class Results {
 			}
 		);
 		return $out;
-	}
-
-	/**
-	 * Whether a quiz is one the teacher shares with families: an assessment (not practice) that was released.
-	 *
-	 * @param int $quiz_id Quiz ID.
-	 * @return bool
-	 */
-	public static function shared( $quiz_id ) {
-		$settings = AssessmentSettings::get( (int) $quiz_id );
-		return 'released' === $settings['family_results'] && 'practice' !== $settings['kind'];
 	}
 
 	/**
