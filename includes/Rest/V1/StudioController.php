@@ -330,6 +330,8 @@ class StudioController extends RestController {
 					'pass'     => $settings['passing_score'],
 					'attempts' => $settings['attempts_allowed'],
 					'shuffle'  => (bool) $settings['randomize_questions'],
+					'mode'     => $settings['mode'],
+					'family'   => $settings['family_results'],
 				),
 				'levels'    => $this->levels(),
 				'questions' => $this->questions( (int) $quiz->ID ),
@@ -359,6 +361,8 @@ class StudioController extends RestController {
 				'passing_score'       => isset( $settings['pass'] ) ? (float) $settings['pass'] : (float) $current['passing_score'],
 				'attempts_allowed'    => isset( $settings['attempts'] ) ? (int) $settings['attempts'] : (int) $current['attempts_allowed'],
 				'randomize_questions' => array_key_exists( 'shuffle', $settings ) ? (bool) $settings['shuffle'] : (bool) $current['randomize_questions'],
+				'mode'                => isset( $settings['mode'] ) ? (string) $settings['mode'] : (string) $current['mode'],
+				'family_results'      => isset( $settings['family'] ) ? (string) $settings['family'] : (string) $current['family_results'],
 			),
 			$current
 		);

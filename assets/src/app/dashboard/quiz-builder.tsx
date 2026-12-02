@@ -424,6 +424,77 @@ export function QuizBuilder() {
 									} )
 								}
 							/>
+							<Select
+								label={ __( 'Mode', 'ohmylms' ) }
+								help={
+									quiz.settings.mode === 'practice'
+										? __(
+												'Practice shows answers at once and is never shared with families.',
+												'ohmylms'
+											)
+										: __(
+												'An assessment follows the usual release of results.',
+												'ohmylms'
+											)
+								}
+								value={ quiz.settings.mode }
+								onChange={ ( event ) =>
+									setQuiz( {
+										...quiz,
+										settings: {
+											...quiz.settings,
+											mode:
+												event.target.value ===
+												'practice'
+													? 'practice'
+													: 'assessment',
+										},
+									} )
+								}
+							>
+								<option value="assessment">
+									{ __( 'Assessment', 'ohmylms' ) }
+								</option>
+								<option value="practice">
+									{ __( 'Practice', 'ohmylms' ) }
+								</option>
+							</Select>
+							{ quiz.settings.mode === 'assessment' && (
+								<Select
+									label={ __(
+										'Share results with families',
+										'ohmylms'
+									) }
+									help={ __(
+										'Families see only the score, and only after you share it.',
+										'ohmylms'
+									) }
+									value={ quiz.settings.family }
+									onChange={ ( event ) =>
+										setQuiz( {
+											...quiz,
+											settings: {
+												...quiz.settings,
+												family:
+													event.target.value ===
+													'released'
+														? 'released'
+														: 'hidden',
+											},
+										} )
+									}
+								>
+									<option value="hidden">
+										{ __( 'Not shared yet', 'ohmylms' ) }
+									</option>
+									<option value="released">
+										{ __(
+											'Shared with families',
+											'ohmylms'
+										) }
+									</option>
+								</Select>
+							) }
 							<Checkbox
 								label={ __( 'Shuffle questions', 'ohmylms' ) }
 								checked={ quiz.settings.shuffle }

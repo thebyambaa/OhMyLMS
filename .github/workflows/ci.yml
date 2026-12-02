@@ -293,7 +293,7 @@ jobs:
           sudo dmesg | grep -iE 'php|segfault|oom|killed' | tail -n 20 || true
 
   journal-browser:
-    name: Journal browser spec (Playwright against WordPress + MySQL)
+    name: Journal browser specs (Playwright against WordPress + MySQL)
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     services:
@@ -361,13 +361,14 @@ jobs:
           cat "$RUNNER_TEMP/server.log"; exit 1
 
       # Learner, teacher and parent in a real Chromium: video, voice feedback, family comments, drawing on a photo,
-      # folders and the portfolio. The fixture (tests/browser/fixtures/journal-video.php) makes and removes its own users.
-      - name: Journal spec
+      # folders and the portfolio; then the quiz results a teacher shares with families. The fixture
+      # (tests/browser/fixtures/journal-video.php) makes and removes its own users, school and quiz.
+      - name: Journal and family results specs
         working-directory: plugin
         env:
           OHMYLMS_TEST_URL: http://localhost:8080
           OHMYLMS_TEST_SITE_PATH: ${{ env.WP_ROOT }}
-        run: npx playwright test tests/browser/journal-video.spec.cjs
+        run: npx playwright test tests/browser/journal-video.spec.cjs tests/browser/family-results.spec.cjs
 
       - uses: actions/upload-artifact@v7
         if: failure()

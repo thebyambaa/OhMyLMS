@@ -21,7 +21,15 @@ export interface QuizBody {
 	id: number;
 	title: string;
 	canEdit: boolean;
-	settings: { pass: number; attempts: number; shuffle: boolean };
+	settings: {
+		pass: number;
+		attempts: number;
+		shuffle: boolean;
+		/** Practice answers at once and is never shared with families; assessment is the default. */
+		mode: 'assessment' | 'practice';
+		/** Whether families see a learner's score for the quiz. */
+		family: 'hidden' | 'released';
+	};
 	levels: string[];
 	questions: Question[];
 	skills: Array< { id: number; name: string } >;

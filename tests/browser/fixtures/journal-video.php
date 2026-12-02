@@ -1,7 +1,8 @@
 <?php
 /**
- * Fixture for tests/browser/journal-video.spec.cjs: a school class with a teacher, two learners and a linked
- * guardian, each with a short-lived login cookie (no passwords). `setup` prints the session as JSON;
+ * Fixture for tests/browser/journal-video.spec.cjs and family-results.spec.cjs: a school class with a teacher, two
+ * learners and a linked guardian, each with a short-lived login cookie (no passwords), and a quiz the teacher
+ * wrote, handed to the class, with one graded attempt (4 of 10) by the learner. `setup` prints the session as JSON;
  * `cleanup <json-file>` removes the users, school rows, journal posts and private files it made.
  *
  * Usage: OHMYLMS_TEST_SITE_PATH=/path/to/wordpress php journal-video.php setup|cleanup <file>
@@ -23,6 +24,7 @@ use OhMyLMS\Downloads\PrivateFiles;
 use OhMyLMS\Journal\Media;
 use OhMyLMS\Journal\Schema;
 use OhMyLMS\Schools\Schema as SchoolSchema;
+use OhMyLMS\Schools\Service as SchoolService;
 use OhMyLMS\Student\Hub;
 
 /**
@@ -114,7 +116,29 @@ function journal_video_cleanup( array $state ) {
 		}
 	}
 	if ( ! empty( $state['school'] ) ) {
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Fixture rows only.
+		foreach ( (array) $wpdb->get_col( $wpdb->prepare( 'SELECT id FROM %i WHERE school_id=%d', SchoolSchema::table( 'learning_assignments' ), (int) $state['school'] ) ) as $journal_assignment ) {
+			$wpdb->delete( SchoolSchema::table( 'assignment_recipients' ), array( 'assignment_id' => (int) $journal_assignment ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Fixture rows only.
+		}
+		$wpdb->delete( SchoolSchema::table( 'learning_assignments' ), array( 'school_id' => (int) $state['school'] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Fixture rows only.
 		$wpdb->delete( SchoolSchema::table( 'schools' ), array( 'id' => (int) $state['school'] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Fixture row only.
+	}
+	if ( ! empty( $state['quiz'] ) ) {
+		foreach ( array(
+			array( 'quiz_attempts_answers', 'quiz_id', (int) $state['quiz'] ),
+			array( 'quiz_attempts', 'quiz_id', (int) $state['quiz'] ),
+			array( 'quiz_questions_relationship', 'quiz_id', (int) $state['quiz'] ),
+			array( 'content_relationship', 'content_id', (int) $state['quiz'] ),
+			array( 'chapter_relationship', 'course_id', (int) ( $state['course'] ?? 0 ) ),
+			array( 'user_enrollment', 'course_id', (int) ( $state['course'] ?? 0 ) ),
+		) as $journal_cleanup ) {
+			$wpdb->delete( SchoolSchema::table( $journal_cleanup[0] ), array( $journal_cleanup[1] => $journal_cleanup[2] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Fixture rows only.
+		}
+		foreach ( array( 'quiz', 'question', 'chapter', 'course' ) as $journal_post_key ) {
+			if ( ! empty( $state[ $journal_post_key ] ) ) {
+				wp_delete_post( (int) $state[ $journal_post_key ], true );
+			}
+		}
 	}
 	foreach ( $users as $user ) {
 		wp_delete_user( $user );
@@ -147,6 +171,8 @@ try {
 		'learner'  => 'subscriber',
 		'peer'     => 'subscriber',
 		'guardian' => 'ohmylms_parent',
+		// Writes and edits the quiz in the Studio builder; class teachers cannot.
+		'author'   => 'administrator',
 	) as $journal_role => $journal_wp_role ) {
 		$journal_id = wp_insert_user(
 			array(
@@ -231,6 +257,115 @@ try {
 			)
 		);
 	}
+	// A quiz the teacher wrote and gave to the class, with one graded attempt: 4 of 10.
+	$journal_teacher = $journal_users['teacher'];
+	wp_set_current_user( $journal_teacher );
+	foreach ( array(
+		'course'   => array( OHMYLMS_COURSE_CPT, 'Shared results course' ),
+		'chapter'  => array( 'ohmylms-chapter', 'Shared results chapter' ),
+		'quiz'     => array( OHMYLMS_QUIZ_CPT, 'Fractions check' ),
+		'question' => array( OHMYLMS_QUESTION_CPT, 'Which fraction is larger?' ),
+	) as $journal_key => $journal_post ) {
+		$journal_made = wp_insert_post(
+			array(
+				'post_type'   => $journal_post[0],
+				'post_status' => 'publish',
+				'post_title'  => $journal_post[1],
+				'post_author' => $journal_users['author'],
+			)
+		);
+		if ( ! $journal_made || is_wp_error( $journal_made ) ) {
+			throw new RuntimeException( 'Quiz fixture failed.' );
+		}
+		$journal_state[ $journal_key ] = (int) $journal_made;
+	}
+	update_post_meta(
+		$journal_state['question'],
+		'_question_settings',
+		array(
+			'type'  => 'single-choice',
+			'score' => array(
+				'enabled' => true,
+				'value'   => 10,
+			),
+		)
+	);
+	SchoolService::insert(
+		'quiz_questions_relationship',
+		array(
+			'quiz_id'      => $journal_state['quiz'],
+			'question_id'  => $journal_state['question'],
+			'order_number' => 1,
+		)
+	);
+	SchoolService::insert(
+		'chapter_relationship',
+		array(
+			'course_id'  => $journal_state['course'],
+			'chapter_id' => $journal_state['chapter'],
+		)
+	);
+	SchoolService::insert(
+		'content_relationship',
+		array(
+			'chapter_id'   => $journal_state['chapter'],
+			'content_id'   => $journal_state['quiz'],
+			'content_type' => 'quiz',
+		)
+	);
+	// An assignment does not enrol anyone: the learner must already have the course.
+	SchoolService::insert(
+		'user_enrollment',
+		array(
+			'user_id'    => $journal_users['learner'],
+			'course_id'  => $journal_state['course'],
+			'status'     => 'enrolled',
+			'progress'   => 'running',
+			'start_date' => SchoolService::now(),
+		)
+	);
+	SchoolService::create_assignment(
+		$journal_state['class'],
+		array(
+			'course_id'  => $journal_state['course'],
+			'content_id' => $journal_state['quiz'],
+			'title'      => 'Fractions check',
+		)
+	);
+	$journal_attempt = SchoolService::insert(
+		'quiz_attempts',
+		array(
+			'course_id'  => $journal_state['course'],
+			'quiz_id'    => $journal_state['quiz'],
+			'student_id' => $journal_users['learner'],
+			'total'      => 4,
+			'status'     => 'completed',
+			'start_date' => get_date_from_gmt( gmdate( 'Y-m-d H:i:s', time() + 2 ) ),
+		)
+	);
+	SchoolService::insert(
+		'quiz_attempts_answers',
+		array(
+			'student_id'      => $journal_users['learner'],
+			'quiz_id'         => $journal_state['quiz'],
+			'question_id'     => $journal_state['question'],
+			'quiz_attempt_id' => $journal_attempt,
+			'given_answer'    => 'test',
+			'question_marks'  => 10,
+			'achive_mark'     => 4,
+			'minus_mark'      => 0,
+		)
+	);
+	wp_set_current_user( 0 );
+	// The teacher edits the quiz in the Studio builder, where the Mode and family switches are.
+	$journal_state['quizEditor'] = add_query_arg(
+		array(
+			'hub_role'    => 'studio',
+			'hub_section' => 'studio-quizzes',
+			'quiz'        => $journal_state['quiz'],
+		),
+		Hub::url()
+	);
 	$journal_state['base']    = home_url();
 	$journal_state['rest']    = rest_url( 'ohmylms/v1/journal' );
 	$journal_state['journal'] = Hub::url( 'journal' );

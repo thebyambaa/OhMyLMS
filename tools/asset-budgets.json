@@ -219,8 +219,8 @@
 			"gzip": 1800
 		},
 		"chunks/admin-app-dashboard-quizzes.js": {
-			"raw": 17000,
-			"gzip": 5200
+			"raw": 18000,
+			"gzip": 5600
 		},
 		"chunks/admin-app-dashboard-reports.js": {
 			"raw": 800,
