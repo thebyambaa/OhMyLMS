@@ -162,12 +162,14 @@ if ( $hub_profile && in_array( 'home', $config['tabs'], true ) ) {
 						<?php endforeach; ?>
 					</nav>
 				<?php endif; ?>
-				<?php
-				if ( $teacher_mode && in_array( $section, array( 'classes', 'work', 'roster', 'progress', 'skills', 'class-settings' ), true ) ) {
-					ohmylms_get_template( 'student-hub/teacher.php', array( 'section' => $section ) );
-				} elseif ( $studio_mode && 0 === strpos( $section, 'studio-' ) ) {
-					ohmylms_get_template( 'student-hub/studio.php', array( 'section' => $section ) );
-				} elseif ( $school_mode && 0 === strpos( $section, 'school-' ) ) {
+					<?php
+					if ( $teacher_mode && in_array( $section, array( 'classes', 'work', 'roster', 'progress', 'skills', 'class-settings' ), true ) ) {
+						ohmylms_get_template( 'student-hub/teacher.php', array( 'section' => $section ) );
+					} elseif ( $teacher_mode && 'library' === $section ) {
+						ohmylms_get_template( 'student-hub/teacher-library.php', array( 'config' => $config ) );
+					} elseif ( $studio_mode && 0 === strpos( $section, 'studio-' ) ) {
+						ohmylms_get_template( 'student-hub/studio.php', array( 'section' => $section ) );
+					} elseif ( $school_mode && 0 === strpos( $section, 'school-' ) ) {
 					ohmylms_get_template( 'student-hub/school.php', array( 'section' => $section ) );
 				} elseif ( $parent_mode && 'family' === $section ) {
 					ohmylms_get_template( 'student-hub/parent.php' );

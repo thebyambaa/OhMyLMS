@@ -40,11 +40,15 @@ Detail lives in the maintained documents linked from [README.md](README.md); kee
 
 - Schools with years, classes, memberships, invitations, managed student accounts, guardian links and an audit log.
 - **Assignments** (`learning_assignments`, schema 4): a whole course or one lesson/quiz, due date in the school's time
-  zone, an option to count earlier completion, and `settings`. Recipients are the class (or chosen students).
+  zone (the site timezone for independent classes), an option to count earlier completion, and `settings`.
+  Recipients are the class (or chosen students through the service).
   Completion comes from the normal LMS completion events; there is no second grading system.
   - Assigning gives recipients who lack the course access to it (audited); banned students are refused.
   - A teacher of the class can edit the title, due date and options, or archive the assignment (students keep their
     access and work). Code: `Schools\Service`, `Student\TeacherActions` (`assign`, `assignment_edit`, `assignment_archive`).
+  - Native teacher Library forms assign published work without JavaScript or enrolling the teacher. The Assignments
+    tab shows one card per assignment, current-roster completion counts, pagination, and edit/archive forms with nonces.
+    Independent-class learners see their assigned work too; roster and school membership revocations apply immediately.
 - **Sharing quiz scores with families** is an option of the assignment (`family_results`: `hidden` by default, or
   `released`). A family sees a score only for a quiz whose assignment is released, and never for practice.
   It is not a quiz setting.
@@ -62,10 +66,13 @@ Detail lives in the maintained documents linked from [README.md](README.md); kee
 Part 1, teachers assign library work:
 
 - Done: schema 4, auto access on assignment, assignment options, update and archive, family sharing on the assignment,
-  the teacher hub operations and their tests.
-- Next: the hub screens. "Assign to a class" in the Library tab (class, whole course or one lesson/quiz, due date,
-  share with families), and "New assignment", "Edit due date" and "Archive" in the Assignments tab. Then the browser
-  spec uses that form instead of the fixture's `share` command.
+  the teacher hub operations, and the server-rendered hub screens: "Assign to a class" in Library (class, whole course
+  or one lesson/quiz, optional title and due date, earlier completion, family sharing), plus "New assignment",
+  "Edit due date" and confirmed "Archive" in Assignments.
+- Verified: PHP integration checks cover permissions, published resource choices, no teacher enrollment, timezone
+  round trips, current-roster counts, independent classes and pagination. `family-results.spec.cjs` creates, edits and
+  archives through the real forms with teacher JavaScript disabled; it checks sharing/revocation and practice exclusion.
+  The fixture no longer creates the assignment or offers a `share` mutation.
 
 Part 2, journal prompts as assignments (grading is optional per prompt):
 

@@ -808,6 +808,8 @@ final class Service {
 		self::need( $course && OHMYLMS_COURSE_CPT === $course->post_type && 'publish' === $course->post_status, 'Select a published course.' );
 		// The work must belong to the course; recipients without access to the course are given it below.
 		if ( $content ) {
+			$activity = get_post( $content );
+			self::need( $activity && 'publish' === $activity->post_status && in_array( $activity->post_type, array( OHMYLMS_LESSON_CPT, OHMYLMS_QUIZ_CPT, OHMYLMS_ASSIGNMENT_CPT ), true ), 'Select a published lesson, quiz or assignment.' );
 			$rel      = Schema::table( 'content_relationship' );
 			$chapters = Schema::table( 'chapter_relationship' );
 			// The activity is in the course's chapters, or placed by the course's published learning program.
@@ -817,7 +819,19 @@ final class Service {
 		}
 		$m     = Schema::table( 'class_memberships' );
 		$sm    = Schema::table( 'school_memberships' );
-		$users = array_map( 'intval', $wpdb->get_col( $wpdb->prepare( 'SELECT cm.user_id FROM %i cm JOIN %i sm ON sm.user_id=cm.user_id AND sm.school_id=%d AND sm.role=\'student\' AND sm.status=\'active\' WHERE cm.class_id=%d AND cm.role=\'student\' AND cm.status=\'active\'', $m, $sm, $record['school_id'], $class ) ) );
+		$users = array_map(
+			'intval',
+			$wpdb->get_col(
+				$wpdb->prepare(
+					"SELECT cm.user_id FROM %i cm WHERE cm.class_id=%d AND cm.role='student' AND cm.status='active' AND (%d=0 OR EXISTS (SELECT 1 FROM %i sm WHERE sm.user_id=cm.user_id AND sm.school_id=%d AND sm.role='student' AND sm.status='active'))",
+					$m,
+					$class,
+					$record['school_id'],
+					$sm,
+					$record['school_id']
+				)
+			)
+		);
 		if ( ! empty( $data['student_ids'] ) ) {
 			$selected = array_unique( array_map( 'absint', (array) $data['student_ids'] ) );
 			self::need( ! array_diff( $selected, $users ), 'A selected student is outside this class.' );
@@ -833,9 +847,12 @@ final class Service {
 		$due      = null;
 		if ( ! empty( $data['due_at'] ) ) {
 			try {
-				$school = self::row( 'schools', $record['school_id'] );
-				$due    = ( new \DateTimeImmutable( $data['due_at'], new \DateTimeZone( $school['timezone'] ) ) )->setTimezone( new \DateTimeZone( 'UTC' ) )->format( 'Y-m-d H:i:s' ); } catch ( \Exception $error ) {
-				throw new \RuntimeException( 'Invalid due date.', 400 ); }
+				$school   = self::row( 'schools', $record['school_id'] );
+				$timezone = $school ? new \DateTimeZone( $school['timezone'] ) : wp_timezone();
+				$due      = ( new \DateTimeImmutable( $data['due_at'], $timezone ) )->setTimezone( new \DateTimeZone( 'UTC' ) )->format( 'Y-m-d H:i:s' );
+			} catch ( \Exception $error ) {
+				throw new \RuntimeException( 'Invalid due date.', 400 );
+			}
 		}
 		$title = self::text( $data['title'] ?? '' );
 		if ( ! $title ) {
@@ -988,7 +1005,8 @@ final class Service {
 			if ( '' !== trim( (string) $data['due_at'] ) ) {
 				try {
 					$school            = self::row( 'schools', $row['school_id'] );
-					$changes['due_at'] = ( new \DateTimeImmutable( (string) $data['due_at'], new \DateTimeZone( $school['timezone'] ) ) )->setTimezone( new \DateTimeZone( 'UTC' ) )->format( 'Y-m-d H:i:s' );
+					$timezone          = $school ? new \DateTimeZone( $school['timezone'] ) : wp_timezone();
+					$changes['due_at'] = ( new \DateTimeImmutable( (string) $data['due_at'], $timezone ) )->setTimezone( new \DateTimeZone( 'UTC' ) )->format( 'Y-m-d H:i:s' );
 				} catch ( \Exception $error ) {
 					throw new \RuntimeException( 'Invalid due date.', 400 );
 				}
@@ -1049,11 +1067,11 @@ final class Service {
 		}
 		if ( $filter_class ) {
 			$scope .= $wpdb->prepare( ' AND a.class_id=%d', $filter_class ); }
-		// Report only distributed school work and current memberships; never global student history.
+		// Report only distributed class work and current memberships; never global student history.
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $scope holds only fragments built with $wpdb->prepare() above.
-				"SELECT a.id,a.title,a.course_id,a.content_id,a.kind,a.prompt_id,a.due_at,a.created_at,a.class_id,c.name AS class_name,a.school_id,r.student_user_id,u.display_name AS student_name,r.completed_at FROM %i a JOIN %i r ON r.assignment_id=a.id JOIN %i c ON c.id=a.class_id JOIN %i s ON s.id=a.school_id AND s.status='active' JOIN {$wpdb->users} u ON u.ID=r.student_user_id JOIN %i sm ON sm.school_id=a.school_id AND sm.user_id=r.student_user_id AND sm.role='student' AND sm.status='active' JOIN %i cm ON cm.class_id=a.class_id AND cm.user_id=r.student_user_id AND cm.role='student' AND cm.status='active' WHERE a.status='active' AND $scope ORDER BY a.id DESC,r.student_user_id LIMIT 50 OFFSET %d",
+				"SELECT a.id,a.title,a.course_id,a.content_id,a.kind,a.prompt_id,a.due_at,a.created_at,a.class_id,c.name AS class_name,a.school_id,r.student_user_id,u.display_name AS student_name,r.completed_at FROM %i a JOIN %i r ON r.assignment_id=a.id JOIN %i c ON c.id=a.class_id LEFT JOIN %i s ON s.id=a.school_id AND s.status='active' JOIN {$wpdb->users} u ON u.ID=r.student_user_id LEFT JOIN %i sm ON sm.school_id=a.school_id AND sm.user_id=r.student_user_id AND sm.role='student' AND sm.status='active' JOIN %i cm ON cm.class_id=a.class_id AND cm.user_id=r.student_user_id AND cm.role='student' AND cm.status='active' WHERE a.status='active' AND (a.school_id=0 OR (s.id IS NOT NULL AND sm.id IS NOT NULL)) AND $scope ORDER BY a.id DESC,r.student_user_id LIMIT 50 OFFSET %d",
 				$a,
 				$r,
 				$c,

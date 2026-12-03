@@ -34,11 +34,14 @@ final class TeacherActions {
 	 *
 	 * @param string $operation Mutation name.
 	 * @param int    $class_id Class ID.
+	 * @param bool   $hidden_class Whether to print the hidden class ID rather than a visible selector.
 	 */
-	public static function fields( $operation, $class_id = 0 ) {
+	public static function fields( $operation, $class_id = 0, $hidden_class = true ) {
 		echo '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '">';
 		echo '<input type="hidden" name="operation" value="' . esc_attr( $operation ) . '">';
-		echo '<input type="hidden" name="class_id" value="' . esc_attr( $class_id ) . '">';
+		if ( $hidden_class ) {
+			echo '<input type="hidden" name="class_id" value="' . esc_attr( $class_id ) . '">';
+		}
 		Hub::nonce_field( self::ACTION . '_' . $operation );
 	}
 

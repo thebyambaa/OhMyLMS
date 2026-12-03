@@ -12,6 +12,7 @@ use OhMyLMS\Student\TeacherActions;
 defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.DirectDatabaseQuery -- Fixture rows in the disposable database.
 require_once __DIR__ . '/school-report-checks.php';
+require_once __DIR__ . '/teacher-assignment-ui-checks.php';
 
 /**
  * Build two teachers with their own classes and a student, then check what the assign operations do.
@@ -78,6 +79,7 @@ function ohmylms_teacher_assign_checks() {
 		$check( null !== $row['due_at'] && 'released' === Service::settings_of( $row['settings'] )['family_results'], 'The due date or the family option was not stored.' );
 		$check( $enrolled(), 'Assigning did not give the student the course.' );
 		$check( 1 === (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE assignment_id=%d AND student_user_id=%d', Schema::table( 'assignment_recipients' ), $id, $student ) ), 'The student is not a recipient.' );
+		ohmylms_teacher_assignment_ui_checks( $fixture, $id, $check );
 
 		// A teacher of another school or class can neither add to this class nor change this assignment.
 		wp_set_current_user( $other_teacher );

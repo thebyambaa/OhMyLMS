@@ -1,8 +1,8 @@
 <?php
 /**
  * Fixture for tests/browser/journal-video.spec.cjs and family-results.spec.cjs: a school class with a teacher, two
- * learners and a linked guardian, each with a short-lived login cookie (no passwords), and a quiz the class teacher
- * wrote, handed to the class, with one graded attempt (4 of 10) by the learner. `setup` prints the session as JSON;
+ * learners and a linked guardian, each with a short-lived login cookie (no passwords), and a quiz with one graded
+ * attempt (4 of 10) by the learner. `setup` prints the session as JSON;
  * `cleanup <json-file>` removes the users, school rows, journal posts and private files it made.
  *
  * Usage: OHMYLMS_TEST_SITE_PATH=/path/to/wordpress php journal-video.php setup|cleanup <file>
@@ -155,19 +155,7 @@ if ( 'cleanup' === $journal_mode ) {
 	echo "cleaned\n";
 	exit( 0 );
 }
-if ( 'share' === $journal_mode ) {
-	// Stands in for the teacher's assign form: sets whether families see the scores of this assignment.
-	$journal_file  = (string) ( $argv[2] ?? '' );
-	$journal_json  = is_file( $journal_file ) ? json_decode( (string) file_get_contents( $journal_file ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local fixture session.
-	$journal_value = 'released' === ( $argv[3] ?? '' ) ? 'released' : 'hidden';
-	if ( ! is_array( $journal_json ) || empty( $journal_json['assignment'] ) ) {
-		fwrite( STDERR, "No assignment in the session file.\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- CLI fixture.
-		exit( 2 );
-	}
-	$wpdb->update( \OhMyLMS\Schools\Schema::table( 'learning_assignments' ), array( 'settings' => wp_json_encode( array( 'family_results' => $journal_value ) ) ), array( 'id' => (int) $journal_json['assignment'] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Fixture row.
-	echo "shared {$journal_value}\n";
-	exit( 0 );
-}
+
 if ( 'setup' !== $journal_mode ) {
 	fwrite( STDERR, "Usage: journal-video.php setup|cleanup <file>\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- CLI fixture.
 	exit( 2 );
@@ -269,7 +257,7 @@ try {
 			)
 		);
 	}
-	// A quiz an administrator wrote in wp-admin and the class teacher gave to the class, with one graded attempt: 4 of 10.
+	// A quiz an administrator wrote in wp-admin, with one graded attempt: 4 of 10.
 	$journal_author = $journal_users['author'];
 	wp_set_current_user( $journal_author );
 	foreach ( array(
@@ -325,7 +313,6 @@ try {
 			'content_type' => 'quiz',
 		)
 	);
-	// An assignment does not enrol anyone: the learner must already have the course.
 	SchoolService::insert(
 		'user_enrollment',
 		array(
@@ -336,15 +323,6 @@ try {
 			'start_date' => SchoolService::now(),
 		)
 	);
-	$journal_given               = SchoolService::create_assignment(
-		$journal_state['class'],
-		array(
-			'course_id'  => $journal_state['course'],
-			'content_id' => $journal_state['quiz'],
-			'title'      => 'Fractions check',
-		)
-	);
-	$journal_state['assignment'] = (int) $journal_given['id'];
 	$journal_attempt = SchoolService::insert(
 		'quiz_attempts',
 		array(
@@ -381,6 +359,22 @@ try {
 			'hub_section' => 'studio-review',
 		),
 		Hub::url()
+	);
+	$journal_state['teacherLibrary'] = add_query_arg(
+		array(
+			'hub_role'   => 'teacher',
+			'hub_section' => 'library',
+			'hub_course' => $journal_state['course'],
+		),
+		Hub::url( 'library' )
+	);
+	$journal_state['teacherWork'] = add_query_arg(
+		array(
+			'hub_role'   => 'teacher',
+			'hub_section' => 'work',
+			'hub_class'  => $journal_state['class'],
+		),
+		Hub::url( 'work' )
 	);
 	$journal_state['family']  = add_query_arg(
 		array(
