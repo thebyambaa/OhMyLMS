@@ -60,6 +60,13 @@ Detail lives in the maintained documents linked from [README.md](README.md); kee
 - **Sharing quiz scores with families** is an option of the assignment (`family_results`: `hidden` by default, or
   `released`). A family sees a score only for a quiz whose assignment is released, and never for practice.
   It is not a quiz setting.
+  - **Release email** (`Family\ReleaseEmail`): each linked guardian gets one email per child naming the quizzes whose
+    results just became visible on the Family page, with no marks and a button to sign in. Visibility is decided by
+    `Family\Results::for_child()`, so unshared, practice, unmarked and not-yet-released work never sends, and feedback
+    released later is announced at the next hourly sweep. Each attempt is announced once per guardian
+    (`release_notices`); a failed send is retried; only attempts started after the feature first ran count. Switch off
+    with the `ohmylms_family_release_email_enabled` filter or the option `ohmylms_family_release_email` = `no`. The text
+    is fixed and translatable; it is not yet listed under Emails.
 - Gradebook: quiz and written-assignment matrix, weighted totals, submission review, CSV export, grade events.
 
 ## Integrations and platform
@@ -98,7 +105,7 @@ After that: nothing is scheduled; see the known gaps below.
 
 ## Known gaps
 
-- Cross-site import of label and sort pictures; release emails for shared quiz results.
+- Cross-site import of label and sort pictures; an editable "results shared" email under Emails.
 - A shared quiz settings form for wp-admin (the Studio form is gone).
 - Repository-wide PHP standards debt remains on lines this work did not touch; changed lines are held to zero errors by
   `npm run lint:php:changed`.

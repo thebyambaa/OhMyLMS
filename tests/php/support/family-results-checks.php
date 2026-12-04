@@ -6,6 +6,7 @@
  */
 
 use OhMyLMS\Assessment\AssessmentSettings;
+use OhMyLMS\Family\ReleaseEmail;
 use OhMyLMS\Family\Results;
 use OhMyLMS\Quiz\QuizSettings;
 use OhMyLMS\Schools\Schema;
@@ -150,6 +151,65 @@ function ohmylms_family_results_checks() {
 		$shared = Results::for_child( $child );
 		$check( 1 === count( $shared ) && 4.0 === $shared[0]['score'] && 10.0 === $shared[0]['max'] && 'Shared quiz fixture' === $shared[0]['title'], 'The released score is missing or wrong.' );
 		$check( ! array_key_exists( 'answers', $shared[0] ) && ! array_key_exists( 'given_answer', $shared[0] ), 'The family view carried answers.' );
+
+		// Release email: the guardian is told once, without marks, and only about results the family can already see.
+		$address = 'guardian-' . wp_generate_password( 8, false ) . '@example.test';
+		wp_update_user(
+			array(
+				'ID'         => $guardian,
+				'user_email' => $address,
+			)
+		);
+		$mails   = array();
+		$capture = static function ( $short, $atts ) use ( &$mails ) {
+			$mails[] = $atts;
+			return true;
+		};
+		add_filter( 'pre_wp_mail', $capture, 999, 2 );
+		$notices = static fn() => (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE guardian_user_id=%d', \OhMyLMS\Family\Schema::table( 'release_notices' ), $guardian ) );
+		$reset   = static function () use ( $wpdb, $guardian, &$mails ) {
+			$wpdb->delete( \OhMyLMS\Family\Schema::table( 'release_notices' ), array( 'guardian_user_id' => $guardian ) );
+			$mails = array();
+		};
+		$release( 'hidden' );
+		$check( 0 === ReleaseEmail::notify_students( array( $student ) ) && array() === $mails && 0 === $notices(), 'A guardian was emailed about a result the teacher did not share.' );
+		$release( 'released' );
+		$check( 1 === ReleaseEmail::notify_students( array( $student ) ) && 1 === count( $mails ) && 1 === $notices(), 'The guardian was not emailed when the result was shared.' );
+		$mail = $mails[0];
+		$check( $address === $mail['to'] && str_contains( (string) $mail['message'], 'Shared quiz fixture' ), 'The release email went to the wrong address or omits the quiz.' );
+		$check( ! str_contains( (string) $mail['message'], '4 of 10' ) && ! preg_match( '/>\s*4(\.0+)?\s*</', (string) $mail['message'] ) && ! str_contains( (string) $mail['subject'], '4' ), 'The release email carried the marks.' );
+		$check( str_contains( (string) $mail['message'], 'hub_child=' . $student ), 'The release email does not lead to the child.' );
+		$check( 0 === ReleaseEmail::notify_students( array( $student ) ) && 1 === count( $mails ), 'The same result was announced twice.' );
+		$reset();
+		// A guardian without a usable address cannot be told; nothing is remembered, so the next sweep tries again.
+		$wpdb->update( $wpdb->users, array( 'user_email' => '' ), array( 'ID' => $guardian ) );
+		clean_user_cache( $guardian );
+		$check( 0 === ReleaseEmail::notify_students( array( $student ) ) && 0 === $notices() && array() === $mails, 'A failed send was remembered as sent.' );
+		$wpdb->update( $wpdb->users, array( 'user_email' => $address ), array( 'ID' => $guardian ) );
+		clean_user_cache( $guardian );
+		$check( 1 === ReleaseEmail::notify_students( array( $student ) ) && 1 === $notices(), 'A failed send was not retried.' );
+		$reset();
+		$set( array( 'kind' => 'practice' ) );
+		$check( 0 === ReleaseEmail::notify_students( array( $student ) ), 'Practice results were announced to the family.' );
+		$set( array( 'kind' => 'quiz' ) );
+		add_filter( 'ohmylms_family_release_email_enabled', '__return_false' );
+		$check( 0 === ReleaseEmail::notify_students( array( $student ) ) && 0 === $notices(), 'The switch did not turn the email off.' );
+		remove_filter( 'ohmylms_family_release_email_enabled', '__return_false' );
+		$since = get_option( ReleaseEmail::SINCE );
+		update_option( ReleaseEmail::SINCE, gmdate( 'Y-m-d H:i:s', time() + DAY_IN_SECONDS ), false );
+		$check( 0 === ReleaseEmail::notify_students( array( $student ) ), 'Results from before the feature first ran were announced.' );
+		update_option( ReleaseEmail::SINCE, $since, false );
+		$link = array(
+			'guardian_user_id' => $guardian,
+			'student_user_id'  => $student,
+		);
+		$wpdb->update( Schema::table( 'guardian_links' ), array( 'status' => 'revoked' ), $link );
+		$check( 0 === ReleaseEmail::notify_students( array( $student ) ), 'A guardian whose link ended was emailed.' );
+		$wpdb->update( Schema::table( 'guardian_links' ), array( 'status' => 'active' ), $link );
+		ReleaseEmail::sweep();
+		$check( 1 === count( array_filter( $mails, static fn( $sent ) => $address === $sent['to'] ) ), 'The sweep did not announce the shared result.' );
+		remove_filter( 'pre_wp_mail', $capture, 999 );
+		$reset();
 
 		// The family page shows the card with the score, and says so when nothing is shared.
 		ob_start();

@@ -26,7 +26,7 @@ final class Results {
 	 * Released scores of one linked child in one school, newest first.
 	 *
 	 * @param array $child Row returned by `ParentWorkspace::child()`.
-	 * @return array[] Each {quiz_id, title, course, score, max, date}.
+	 * @return array[] Each {quiz_id, attempt_id, title, course, score, max, date}.
 	 */
 	public static function for_child( array $child ) {
 		global $wpdb;
@@ -66,12 +66,13 @@ final class Results {
 					continue;
 				}
 				$out[] = array(
-					'quiz_id' => (int) $item['id'],
-					'title'   => (string) $item['title'],
-					'course'  => $course_title,
-					'score'   => (float) $cell['score'],
-					'max'     => (float) $cell['max'],
-					'date'    => (string) $cell['date'],
+					'quiz_id'    => (int) $item['id'],
+					'attempt_id' => (int) $cell['attempt_id'],
+					'title'      => (string) $item['title'],
+					'course'     => $course_title,
+					'score'      => (float) $cell['score'],
+					'max'        => (float) $cell['max'],
+					'date'       => (string) $cell['date'],
 				);
 			}
 		}

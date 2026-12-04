@@ -19,5 +19,6 @@ final class Bootstrap {
 		}
 		add_action( 'init', array( Schema::class, 'install' ), 7 );
 		Provenance::init();
+		ReleaseEmail::init();
 	}
 }
