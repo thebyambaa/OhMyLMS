@@ -122,6 +122,51 @@ function ohmylms_teacher_assignment_ui_checks( array &$fixture, $assignment_id, 
 		set_query_var( 'hub_course', 0 );
 		$check( str_contains( $html, 'oml-hub-teacher-assign' ) && str_contains( $html, 'name="content_id"' ) && str_contains( $html, 'name="prior_completion"' ), 'The native library assign form is missing.' );
 		$check( 1 === substr_count( $html, 'name="class_id"' ), 'The creation form posts duplicate class IDs.' );
+		// Preview and suggestions: read only, library courses only, and never work the class already has.
+		$preview = TeacherAssignments::preview( $posts[0] );
+		$check( $preview && 1 === $preview['lessons'] && 0 === $preview['quizzes'] && 1 === count( $preview['items'] ) && 0 === $preview['more'], 'The course preview does not describe the course.' );
+		$check( null === TeacherAssignments::preview( $posts[2] ) && null === TeacherAssignments::preview( 0 ), 'A non-course was previewed.' );
+		$check( str_contains( $html, 'oml-hub-course-preview' ) && str_contains( $html, '1 lesson' ), 'The assign screen lacks the course preview.' );
+		$hidden_course = (int) wp_insert_post(
+			array(
+				'post_type'     => OHMYLMS_COURSE_CPT,
+				'post_status'   => 'publish',
+				'post_title'    => 'Password course',
+				'post_password' => 'secret',
+			)
+		);
+		$tagged_course = (int) wp_insert_post(
+			array(
+				'post_type'   => OHMYLMS_COURSE_CPT,
+				'post_status' => 'publish',
+				'post_title'  => 'Tagged course',
+			)
+		);
+		$fixture['posts'] = array_merge( $fixture['posts'], array( $hidden_course, $tagged_course ) );
+		$taxonomy         = (string) ( get_object_taxonomies( OHMYLMS_COURSE_CPT )[0] ?? '' );
+		$term             = $taxonomy ? wp_insert_term( 'Oml suggestion subject', $taxonomy ) : null;
+		if ( is_array( $term ) ) {
+			wp_set_object_terms( $tagged_course, array( (int) $term['term_id'] ), $taxonomy );
+			$wpdb->update( Schema::table( 'classes' ), array( 'subject' => 'Oml suggestion subject' ), array( 'id' => $class_id ) );
+		}
+		$suggested = TeacherAssignments::suggestions( $class_id );
+		$ids       = array_column( $suggested, 'id' );
+		$check( $suggested && count( $suggested ) <= TeacherAssignments::SUGGESTIONS, 'No suggestions were offered for the class.' );
+		$check( ! in_array( $hidden_course, $ids, true ), 'A password-protected course was suggested.' );
+		$check( ! in_array( (int) $fixture['library'], $ids, true ), 'A course already assigned to the class was suggested.' );
+		if ( is_array( $term ) ) {
+			$check( $ids[0] === $tagged_course && 'Matches this class’s subject or grade' === $suggested[0]['reason'], 'A course matching the class subject was not suggested first.' );
+			$wpdb->update( Schema::table( 'classes' ), array( 'subject' => '' ), array( 'id' => $class_id ) );
+			wp_delete_term( (int) $term['term_id'], $taxonomy );
+		}
+		wp_set_current_user( $fixture['users'][1] );
+		try {
+			$other = TeacherAssignments::suggestions( $class_id );
+		} catch ( Throwable $error ) {
+			$other = array();
+		}
+		wp_set_current_user( $teacher );
+		$check( array() === $other, 'Another teacher saw suggestions for this class.' );
 		$denied = false;
 		try {
 			Service::create_assignment(

@@ -46,6 +46,10 @@ Detail lives in the maintained documents linked from [README.md](README.md); kee
   - Assigning gives recipients who lack the course access to it (audited); banned students are refused.
   - A teacher of the class can edit the title, due date and options, or archive the assignment (students keep their
     access and work). Code: `Schools\Service`, `Student\TeacherActions` (`assign`, `assignment_edit`, `assignment_archive`).
+  - **Library preview and suggestions**: choosing a course shows its description, image, lesson and quiz counts and the
+    first outline entries before assigning (`TeacherAssignments::preview()`, read only, nothing is enrolled). With a class
+    selected, the Library suggests up to six courses (`TeacherAssignments::suggestions()`): first those tagged like the
+    class's subject or grade, then the newest, never a course the class already has an active assignment for.
   - **Attempts allowed** (`settings.attempts`, 0 to 100, blank or 0 keeps the quiz's own limit): a teacher may give a
     class more or fewer attempts than the quiz allows. `Schools\Service::attempt_limit()` takes the most generous active
     assignment that reaches the quiz for a learner still on the roster; archiving the assignment restores the quiz's
@@ -90,7 +94,7 @@ Part 3, journal scores in the school gradebook:
 - A column per graded journal prompt (approved score over maximum; pending while submitted, missing when not posted),
   included in totals, and a grade event on review.
 
-After that: library browsing with previews and suggestions.
+After that: nothing is scheduled; see the known gaps below.
 
 ## Known gaps
 

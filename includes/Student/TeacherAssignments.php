@@ -35,7 +35,7 @@ final class TeacherAssignments {
 	 * Published lessons and quizzes in the saved public outline, without enrolling the teacher.
 	 *
 	 * @param int $course_id Course post ID.
-	 * @return array<int, array{id:int,title:string,label:string}>
+	 * @return array<int, array{id:int,title:string,label:string,kind:string}>
 	 */
 	public static function resources( $course_id ) {
 		if ( ! TeacherWorkspace::available() || ! self::course_available( $course_id ) ) {
@@ -57,9 +57,137 @@ final class TeacherAssignments {
 				'id'    => (int) $post->ID,
 				'title' => get_the_title( $post ),
 				'label' => 'quiz' === $kind ? __( 'Quiz', 'ohmylms' ) : __( 'Lesson', 'ohmylms' ),
+				'kind'  => $kind,
 			);
 		}
 		return array_values( $choices );
+	}
+
+	/** Most outline entries a course preview lists. */
+	const PREVIEW_ITEMS = 8;
+
+	/** Most courses suggested for a class. */
+	const SUGGESTIONS = 6;
+
+	/**
+	 * A teacher-facing preview of a library course: description, thumbnail and what is in it. Read only; nothing is enrolled.
+	 *
+	 * @param int $course_id Course post ID.
+	 * @return array{title:string,excerpt:string,image:string,lessons:int,quizzes:int,items:array,more:int}|null Null when the course is not in the library.
+	 */
+	public static function preview( $course_id ) {
+		if ( ! TeacherWorkspace::available() || ! self::course_available( $course_id ) ) {
+			return null;
+		}
+		$post      = get_post( absint( $course_id ) );
+		$resources = self::resources( $post->ID );
+		$quizzes   = count( array_filter( $resources, static fn( $entry ) => 'quiz' === $entry['kind'] ) );
+		$text      = '' !== $post->post_excerpt ? $post->post_excerpt : wp_strip_all_tags( strip_shortcodes( $post->post_content ) );
+		return array(
+			'title'   => get_the_title( $post ),
+			'excerpt' => wp_trim_words( $text, 40 ),
+			'image'   => (string) get_the_post_thumbnail_url( $post, 'medium' ),
+			'lessons' => count( $resources ) - $quizzes,
+			'quizzes' => $quizzes,
+			'items'   => array_slice( $resources, 0, self::PREVIEW_ITEMS ),
+			'more'    => max( 0, count( $resources ) - self::PREVIEW_ITEMS ),
+		);
+	}
+
+	/**
+	 * Library courses worth offering a class: those tagged like its subject or grade, then the newest, never one already assigned to it.
+	 *
+	 * The class must be one the signed-in teacher may use. A course is skipped while an active assignment of it exists for the
+	 * class, so a suggestion never repeats work already given.
+	 *
+	 * @param int $class_id Class ID.
+	 * @return array<int, array{id:int,title:string,reason:string}>
+	 */
+	public static function suggestions( $class_id ) {
+		$class_row = Access::classroom( absint( $class_id ), true );
+		if ( ! TeacherWorkspace::available() || ! $class_row ) {
+			return array();
+		}
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Live read; an assignment archived a moment ago must make its course suggestable at once.
+		$assigned = array_map( 'intval', (array) $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT course_id FROM %i WHERE class_id=%d AND status='active'", Schema::table( 'learning_assignments' ), absint( $class_id ) ) ) );
+		$exclude  = array_merge( $assigned, LearnerCatalog::roadmap_course_ids() );
+		$found    = array();
+		$terms    = array();
+		foreach ( array( 'subject', 'grade' ) as $field ) {
+			$name = trim( (string) ( $class_row[ $field ] ?? '' ) );
+			if ( '' === $name ) {
+				continue;
+			}
+			foreach ( get_object_taxonomies( OHMYLMS_COURSE_CPT ) as $taxonomy ) {
+				foreach ( (array) get_terms(
+					array(
+						'taxonomy'   => $taxonomy,
+						'name__like' => $name,
+						'hide_empty' => true,
+						'fields'     => 'ids',
+						'number'     => 20,
+					)
+				) as $term_id ) {
+					$terms[ $taxonomy ][] = (int) $term_id;
+				}
+			}
+		}
+		if ( $terms ) {
+			$tax_query = array( 'relation' => 'OR' );
+			foreach ( $terms as $taxonomy => $ids ) {
+				$tax_query[] = array(
+					'taxonomy' => $taxonomy,
+					'field'    => 'term_id',
+					'terms'    => array_unique( $ids ),
+				);
+			}
+			foreach ( self::library_ids( $exclude, self::SUGGESTIONS, $tax_query ) as $id ) {
+				$found[ $id ] = __( 'Matches this class’s subject or grade', 'ohmylms' );
+			}
+		}
+		if ( count( $found ) < self::SUGGESTIONS ) {
+			foreach ( self::library_ids( array_merge( $exclude, array_keys( $found ) ), self::SUGGESTIONS - count( $found ) ) as $id ) {
+				$found[ $id ] = __( 'Recently added to the library', 'ohmylms' );
+			}
+		}
+		$out = array();
+		foreach ( $found as $id => $reason ) {
+			$out[] = array(
+				'id'     => (int) $id,
+				'title'  => get_the_title( $id ),
+				'reason' => $reason,
+			);
+		}
+		return $out;
+	}
+
+	/**
+	 * Published, public library course IDs, newest first.
+	 *
+	 * @param int[] $exclude   Course IDs to leave out.
+	 * @param int   $limit     Most to return.
+	 * @param array $tax_query Optional taxonomy query.
+	 * @return int[]
+	 */
+	private static function library_ids( array $exclude, $limit, array $tax_query = array() ) {
+		$args = array(
+			'post_type'      => OHMYLMS_COURSE_CPT,
+			'post_status'    => 'publish',
+			'has_password'   => false,
+			'post__not_in'   => array_values( array_unique( array_map( 'absint', $exclude ) ) ),
+			'posts_per_page' => max( 1, (int) $limit ),
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+			'orderby'        => array(
+				'date' => 'DESC',
+				'ID'   => 'DESC',
+			),
+		);
+		if ( $tax_query ) {
+			$args['tax_query'] = $tax_query; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- A handful of subject and grade terms, limited to six courses.
+		}
+		return array_map( 'intval', get_posts( $args ) );
 	}
 
 	/**

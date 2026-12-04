@@ -56,7 +56,39 @@ if ( $teacher_current && ! in_array( $teacher_class, array_map( 'intval', array_
 <?php if ( $teacher_course && TeacherAssignments::course_available( $teacher_course ) ) : ?>
 	<section class="oml-hub-card oml-hub-settings-card oml-hub-class-panel" aria-labelledby="teacher-assign-title">
 		<h2 id="teacher-assign-title"><?php esc_html_e( 'Assign to a class', 'ohmylms' ); ?></h2>
+		<?php $teacher_preview = TeacherAssignments::preview( $teacher_course ); ?>
 		<p><strong><?php echo esc_html( get_the_title( $teacher_course ) ); ?></strong></p>
+		<?php if ( $teacher_preview ) : ?>
+			<div class="oml-hub-course-preview">
+				<?php if ( '' !== $teacher_preview['image'] ) : ?>
+					<img src="<?php echo esc_url( $teacher_preview['image'] ); ?>" alt="" loading="lazy" width="160">
+				<?php endif; ?>
+				<?php if ( '' !== $teacher_preview['excerpt'] ) : ?>
+					<p><?php echo esc_html( $teacher_preview['excerpt'] ); ?></p>
+				<?php endif; ?>
+				<p>
+					<?php
+					/* translators: %d: lesson count. */
+					echo esc_html( sprintf( _n( '%d lesson', '%d lessons', $teacher_preview['lessons'], 'ohmylms' ), $teacher_preview['lessons'] ) . ' · ' . sprintf( _n( '%d quiz', '%d quizzes', $teacher_preview['quizzes'], 'ohmylms' ), $teacher_preview['quizzes'] ) );
+					?>
+				</p>
+				<?php if ( $teacher_preview['items'] ) : ?>
+					<ol class="oml-hub-course-outline">
+						<?php foreach ( $teacher_preview['items'] as $teacher_item ) : ?>
+							<li><span class="oml-hub-pill"><?php echo esc_html( $teacher_item['label'] ); ?></span> <?php echo esc_html( $teacher_item['title'] ); ?></li>
+						<?php endforeach; ?>
+					</ol>
+					<?php if ( $teacher_preview['more'] > 0 ) : ?>
+						<p>
+							<?php
+							/* translators: %d: number of further lessons and quizzes. */
+							echo esc_html( sprintf( _n( '…and %d more', '…and %d more', $teacher_preview['more'], 'ohmylms' ), $teacher_preview['more'] ) );
+							?>
+						</p>
+					<?php endif; ?>
+				<?php endif; ?>
+			</div>
+		<?php endif; ?>
 		<?php if ( $teacher_classes ) : ?>
 			<form class="oml-hub-teacher-assign" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<?php TeacherActions::fields( 'assign', 0, false ); ?>
@@ -117,6 +149,34 @@ if ( $teacher_current && ! in_array( $teacher_class, array_map( 'intval', array_
 <?php elseif ( $teacher_course ) : ?>
 	<div class="oml-hub-empty"><?php esc_html_e( 'This course is not available. Choose another published course.', 'ohmylms' ); ?></div>
 <?php endif; ?>
+<?php $teacher_suggestions = $teacher_current ? TeacherAssignments::suggestions( $teacher_class ) : array(); ?>
+<?php if ( $teacher_suggestions ) : ?>
+	<section class="oml-hub-card oml-hub-class-panel" aria-labelledby="teacher-suggestions-title">
+		<h2 id="teacher-suggestions-title">
+			<?php
+			/* translators: %s: class name. */
+			echo esc_html( sprintf( __( 'Suggested for %s', 'ohmylms' ), $teacher_current['name'] ) );
+			?>
+		</h2>
+		<ul class="oml-hub-commerce-list">
+			<?php foreach ( $teacher_suggestions as $teacher_suggestion ) : ?>
+				<li>
+					<span><strong><?php echo esc_html( $teacher_suggestion['title'] ); ?></strong><br><small><?php echo esc_html( $teacher_suggestion['reason'] ); ?></small></span>
+					<?php
+					$teacher_url = add_query_arg(
+						array(
+							'hub_course' => $teacher_suggestion['id'],
+							'hub_class'  => $teacher_class,
+						),
+						TeacherWorkspace::url( 'library' )
+					);
+					?>
+					<a class="oml-hub-button" href="<?php echo esc_url( $teacher_url ); ?>"><?php esc_html_e( 'Preview and assign', 'ohmylms' ); ?></a>
+				</li>
+			<?php endforeach; ?>
+		</ul>
+	</section>
+<?php endif; ?>
 <form class="oml-hub-search" method="get" action="<?php echo esc_url( Hub::base_url() ); ?>" role="search">
 	<?php if ( ! get_option( 'permalink_structure' ) ) : ?>
 		<input type="hidden" name="page_id" value="<?php echo esc_attr( $config['page_id'] ); ?>">
@@ -140,7 +200,16 @@ if ( $teacher_current && ! in_array( $teacher_class, array_map( 'intval', array_
 				TeacherWorkspace::url( 'library' )
 			);
 			?>
-			<li><strong><?php echo esc_html( get_the_title( $teacher_post ) ); ?></strong><a class="oml-hub-button" href="<?php echo esc_url( $teacher_url ); ?>"><?php esc_html_e( 'Assign to a class', 'ohmylms' ); ?></a></li>
+			<?php $teacher_summary = wp_trim_words( '' !== $teacher_post->post_excerpt ? $teacher_post->post_excerpt : wp_strip_all_tags( strip_shortcodes( $teacher_post->post_content ) ), 18 ); ?>
+			<li>
+				<span>
+					<strong><?php echo esc_html( get_the_title( $teacher_post ) ); ?></strong>
+					<?php if ( '' !== $teacher_summary ) : ?>
+						<br><small><?php echo esc_html( $teacher_summary ); ?></small>
+					<?php endif; ?>
+				</span>
+				<a class="oml-hub-button" href="<?php echo esc_url( $teacher_url ); ?>"><?php esc_html_e( 'Preview and assign', 'ohmylms' ); ?></a>
+			</li>
 		<?php endforeach; ?>
 	</ul>
 	<?php if ( ! $teacher_library->posts ) : ?>
