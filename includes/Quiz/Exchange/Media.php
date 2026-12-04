@@ -140,13 +140,51 @@ final class Media {
 			return $value;
 		}
 		return preg_replace_callback(
-			'#' . preg_quote( $this->source_base, '#' ) . '/[^\s"\'<>()\[\]\\\\]+#',
+			self::pattern( $this->source_base ),
 			function ( $found ) use ( $number ) {
 				$id = $this->attachment( $found[0], $number, __( 'a file used in the question', 'ohmylms' ) );
 				return $id ? (string) wp_get_attachment_url( $id ) : $found[0];
 			},
 			$value
 		);
+	}
+
+	/**
+	 * The pattern that finds source-site upload addresses inside text.
+	 *
+	 * @param string $source_base Uploads address of the source site.
+	 * @return string
+	 */
+	private static function pattern( $source_base ) {
+		return '#' . preg_quote( (string) $source_base, '#' ) . '/[^\s"\'<>()\[\]\\\\]+#';
+	}
+
+	/**
+	 * The distinct source-site upload addresses a structure of text holds, which is what {@see self::rewrite()} would copy.
+	 *
+	 * Pictures kept inside question settings (picture labels, sorting items and groups, the labeling and hotspot images)
+	 * are found here, so a dry run can say how many files an import will bring in. Empty when the source is unknown or is
+	 * this site, as for the real copy.
+	 *
+	 * @param mixed  $value       Text or a structure of text.
+	 * @param string $source_base Uploads address of the source site.
+	 * @return string[]
+	 */
+	public static function addresses( $value, $source_base ) {
+		$source_base = (string) $source_base;
+		if ( '' === $source_base || self::is_own( $source_base ) ) {
+			return array();
+		}
+		$found = array();
+		if ( is_array( $value ) ) {
+			foreach ( $value as $item ) {
+				$found = array_merge( $found, self::addresses( $item, $source_base ) );
+			}
+		} elseif ( is_string( $value ) && false !== strpos( $value, $source_base . '/' ) ) {
+			preg_match_all( self::pattern( $source_base ), $value, $matches );
+			$found = $matches[0];
+		}
+		return array_values( array_unique( $found ) );
 	}
 
 	/**
@@ -184,6 +222,16 @@ final class Media {
 	 * @return bool
 	 */
 	private function is_local( $base ) {
+		return self::is_own( $base );
+	}
+
+	/**
+	 * Is this uploads address this site's own?
+	 *
+	 * @param string $base Address.
+	 * @return bool
+	 */
+	private static function is_own( $base ) {
 		$uploads = wp_get_upload_dir();
 		return rtrim( (string) ( $uploads['baseurl'] ?? '' ), '/' ) === rtrim( $base, '/' );
 	}

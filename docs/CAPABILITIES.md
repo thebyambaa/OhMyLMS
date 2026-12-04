@@ -106,7 +106,6 @@ After that: nothing is scheduled; see the known gaps below.
 
 ## Known gaps
 
-- Cross-site import of label and sort pictures.
 - A shared quiz settings form for wp-admin (the Studio form is gone).
 - Repository-wide PHP standards debt remains on lines this work did not touch; changed lines are held to zero errors by
   `npm run lint:php:changed`.

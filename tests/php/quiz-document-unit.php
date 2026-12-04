@@ -15,6 +15,7 @@ function wp_json_encode( $value, $flags = 0 ) {
 	return json_encode( $value, $flags );
 }
 require dirname( __DIR__, 2 ) . '/includes/Quiz/Exchange/Document.php';
+require dirname( __DIR__, 2 ) . '/includes/Quiz/Exchange/Media.php';
 
 use OhMyLMS\Quiz\Exchange\Document as D;
 

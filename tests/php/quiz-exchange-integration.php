@@ -1005,6 +1005,49 @@ try {
 	ok( 1 === count( array_keys( $http_log, $remote . '/inline.png', true ) ), 'A file used twice is downloaded once' );
 	$attachments_after = (int) $GLOBALS['wpdb']->get_var( "SELECT COUNT(*) FROM {$GLOBALS['wpdb']->posts} WHERE post_type='attachment'" );
 	ok( $attachments_after - $attachments_before === $media_result['media_copied'], 'Exactly the copied files were added to the media library' );
+	// Pictures kept inside question settings (picture labels, sort items and groups) are copied like any other media.
+	$picture_types = array_column( array_column( $base['questions'], 'settings' ), 'type' );
+	$label_at      = (int) array_search( 'labeling', $picture_types, true );
+	$sort_at       = (int) array_search( 'categorize', $picture_types, true );
+	$pictures      = $mutate(
+		static function ( &$d ) use ( $remote, $label_at, $sort_at ) {
+			$d['source']['uploads_url']                                  = 'https://source.example/wp-content/uploads';
+			$d['quiz']['name']                                           = 'IT picture quiz';
+			$d['questions'][ $label_at ]['settings']['image_url']        = $remote . '/diagram.png';
+			$d['questions'][ $label_at ]['settings']['labels']           = array(
+				array(
+					'id'        => 'l1',
+					'text'      => '',
+					'image_url' => $remote . '/label-one.png',
+					'alt'       => 'A circle',
+				),
+				array(
+					'id'        => 'l2',
+					'text'      => 'Square',
+					'image_url' => $remote . '/label-two.png',
+					'alt'       => '',
+				),
+			);
+			$d['questions'][ $label_at ]['settings']['targets'][0]['label_id'] = 'l1';
+			$d['questions'][ $label_at ]['settings']['targets'][1]['label_id'] = 'l2';
+			$d['questions'][ $sort_at ]['settings']['buckets'][0]['image_url'] = $remote . '/group.png';
+			$d['questions'][ $sort_at ]['settings']['items'][0]['image_url']   = $remote . '/item.png';
+		}
+	);
+	$http_log   = array();
+	$pictures_dry = Importer::run( $pictures, array( 'dry_run' => true ) );
+	ok( ! is_wp_error( $pictures_dry ) && array() === $http_log, 'A dry run of picture settings downloads nothing: ' . ( is_wp_error( $pictures_dry ) ? problems_text( $pictures_dry ) : '' ) );
+	$plain_dry = Importer::run( encode_file( $base ), array( 'dry_run' => true ) );
+	ok( 5 === $pictures_dry['summary']['media'] - $plain_dry['summary']['media'], 'The dry run counts the pictures kept in settings: ' . (int) $pictures_dry['summary']['media'] . ' against ' . (int) $plain_dry['summary']['media'] );
+	$pictures_result = Importer::run( $pictures, array() );
+	ok( ! is_wp_error( $pictures_result ), 'The picture import succeeds: ' . ( is_wp_error( $pictures_result ) ? problems_text( $pictures_result ) : '' ) );
+	$picture_rows = question_rows( $pictures_result['id'] );
+	$kept         = wp_json_encode( array( $picture_rows[ $label_at ]['settings'], $picture_rows[ $sort_at ]['settings'] ) );
+	ok( false === strpos( $kept, 'source.example' ), 'No picture still points at the source site: ' . $kept );
+	ok( 5 === $pictures_result['media_copied'] && 5 === count( $http_log ), 'Five picture files were copied: ' . (int) $pictures_result['media_copied'] );
+	ok( 0 === strpos( $picture_rows[ $label_at ]['settings']['labels'][0]['image_url'], $uploads['baseurl'] ) && 'A circle' === $picture_rows[ $label_at ]['settings']['labels'][0]['alt'] && 'l1' === $picture_rows[ $label_at ]['settings']['labels'][0]['id'], 'A picture label keeps its id and description and points at this site' );
+	ok( 0 === strpos( $picture_rows[ $sort_at ]['settings']['items'][0]['image_url'], $uploads['baseurl'] ) && 0 === strpos( $picture_rows[ $sort_at ]['settings']['buckets'][0]['image_url'], $uploads['baseurl'] ), 'Sorting pictures point at this site' );
+	ok( array() === ( $pictures_result['warnings'] ?? array() ), 'Copying the pictures raised no warnings' );
 	$no_copy = Importer::run( $foreign, array( 'copy_media' => false ) );
 	ok( ! is_wp_error( $no_copy ) && empty( $no_copy['media_copied'] ), 'Copying can be switched off' );
 	ok( false !== strpos( implode( ' | ', $no_copy['warnings'] ), 'copying media was switched off' ), 'Skipped media is reported' );

@@ -100,7 +100,7 @@ Nothing is evaluated at import time; the copy draws numbers the same way the ori
 ## Media
 
 - A question's `image_url` / `video_url` and options' `image_url` become media-library attachments. If this site already has the file, that attachment is reused; otherwise it is downloaded with WordPress's safe fetcher (private addresses are refused) and added to the library. Matching-definition images are copied the same way and keep their link if the copy fails.
-- Addresses **inside text and settings** (a question's HTML, an option, a hint, a `labeling` image) are copied and rewritten only when they point at the source site's uploads folder (`source.uploads_url`). Other links, such as a YouTube address, are left alone.
+- Addresses **inside text and settings** (a question's HTML, an option, a hint, a `labeling` or `hotspot` image, the pictures of picture labels, and the pictures of sort-into-groups items and groups) are copied and rewritten only when they point at the source site's uploads folder (`source.uploads_url`). A picture label keeps its `id` and description (`alt`), so answers and grading still match. Other links, such as a YouTube address, are left alone. A dry run counts these pictures with the other files it would copy.
 - A file used several times is downloaded once. Up to 200 files are copied per import.
 - A question or option image that cannot be copied is left out and reported as a warning. A dry run downloads nothing. The import request's `copy_media: false` skips copying.
 

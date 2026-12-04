@@ -452,6 +452,8 @@ final class Document {
 				++$randomized;
 			}
 			$media += ( '' !== $question['image_url'] ? 1 : 0 ) + ( '' !== $question['video_url'] ? 1 : 0 );
+			// Pictures kept in settings (picture labels, sorting items and groups, the labeling image) are copied too.
+			$media += count( Media::addresses( $question['settings'], $document['source']['uploads_url'] ?? '' ) );
 			foreach ( $question['options'] as $option ) {
 				$media += ( '' !== $option['image_url'] ? 1 : 0 ) + ( '' !== ( $option['matching_data']['image_url'] ?? '' ) ? 1 : 0 );
 			}
