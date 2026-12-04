@@ -237,7 +237,7 @@ try {
 		'',
 		array(
 			'per_page' => 5,
-			'page'     => 4,
+			'page'     => 5,
 		)
 	);
 	ok( 400 === $page->get_status() && 'ohmylms_email_invalid_page' === code_of( $page ), 'page beyond the last is 400' );
