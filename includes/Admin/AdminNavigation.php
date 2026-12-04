@@ -14,7 +14,7 @@ use OhMyLMS\QuestionBank\ImportPage;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * One source for the admin navigation (docs/ADMIN-REDESIGN.md, "Pages and tabs").
+ * One source for the admin navigation (docs/ARCHITECTURE.md, "Routing").
  *
  * - {@see AdminNavigation::groups()}: the sidebar pages with their tabs (`&tab=`) and sections
  *   (`&section=`, `.subsubsub` links), each tab with a capability and an optional flag filter.

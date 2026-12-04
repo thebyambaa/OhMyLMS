@@ -184,7 +184,7 @@ the player. The generated `assets/css/frontend/**` stays ignored. `assets/css/om
 
 `assets/src/design-system/admin/` keeps `public-selectors.json` for stylelint’s public-class
 allowlist; the ordered admin CSS modules that used to live there were deleted with the legacy
-admin cutover ([STYLESHEET-OWNERSHIP](STYLESHEET-OWNERSHIP.md), [CUTOVER.md](CUTOVER.md)).
+admin cutover ([STYLESHEET-OWNERSHIP](STYLESHEET-OWNERSHIP.md)).
 Admin chrome is `admin-design-system.css` plus authored `assets/src/app` CSS. Video controls
 retain a documented fixed media palette over arbitrary footage. Status text has separate
 contrast-adjusted `--oml-{success,warning,danger,info}-text` tokens for soft backgrounds.

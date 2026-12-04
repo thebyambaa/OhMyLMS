@@ -8,7 +8,7 @@ repository; only its structure is described.
 Update October 18, 2026: structured per-part imports are now implemented and rehearsed in
 WordPress. Private PDF extraction/review, the Exam entity and a shell extending the quiz player
 are implemented with synthetic integration and browser coverage. Real-paper extraction quality,
-interactive figure reconstruction and the supplied mockup design remain pending. Follow [EXAM-IMPORT-IMPLEMENTATION.md](EXAM-IMPORT-IMPLEMENTATION.md)
+interactive figure reconstruction and the supplied mockup design remain pending. See [EXAM-IMPORT-JOBS.md](EXAM-IMPORT-JOBS.md) and [PRIVATE-FIGURE-ASSETS.md](PRIVATE-FIGURE-ASSETS.md)
 for the current sequence; the original findings below describe the earlier design state.
 
 ## 1. What a real paper looks like

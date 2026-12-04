@@ -15,11 +15,11 @@ with explicit, immutable launch context ([the reporting contract](HOME-LEARNING-
 unknown activity and global mastery are excluded). Managed-child recovery and grade-then-collections
 refinements are implemented. P5 added grouped unit activities, a mastery legend, focused program
 lessons and course practice, collapsible course navigation, unit return links and keyboard-friendly
-practice controls ([P5 checkpoint](P5-UNIT-PRACTICE.md)). The Khan-style practice runner, level model
+practice controls . The Khan-style practice runner, level model
 and mixed-skill assessments came after that ([KHAN-ACTIVITIES.md](KHAN-ACTIVITIES.md)).
 Remaining visual acceptance: the parent dashboard reference screens and a same-viewport reference
 comparison were never observed, so exact parity is not claimed (see
-[RELEASE-READINESS.md](RELEASE-READINESS.md)).
+[CAPABILITIES.md](../CAPABILITIES.md)).
 
 The user explicitly requested UI replication of the observed Khan Academy screens, with OhMyLMS
 branding. Roadmaps stay hidden shared-syllabus infrastructure, a class is a student roster, and there
@@ -198,8 +198,8 @@ prepared queries, contextual escaping, and generic unauthorized responses.
 | P2 | Parent workspace using existing school guardian links | Two children switch correctly; unrelated child IDs denied; revocation effective immediately | Delivered |
 | P3 | Independent family links and child setup | No-school family works; duplicate identity, expired/replayed invitation, recovery and multi-guardian cases pass | Delivered (P3a-P3d) |
 | P4 | Child personalization, My learning, profile and connections | Reference composition reproduced with real data, empty states, supported metrics and working navigation | Delivered in the learner hub; unobserved reference screens not claimed |
-| P5 | Unit and practice presentation integration | Question extensions and genuine assessment behavior preserved; resume/exit and keyboard flow verified | Delivered: [P5-UNIT-PRACTICE.md](P5-UNIT-PRACTICE.md) |
-| P6 | Parent read-only reports and release verification | Cross-school/home scope tests, visual comparison, localization, migration rehearsal and rollback checks pass | Reports delivered ([HOME-LEARNING-REPORTS.md](HOME-LEARNING-REPORTS.md)); the visual comparison, full localization and migration rehearsal remain open ([RELEASE-READINESS.md](RELEASE-READINESS.md)) |
+| P5 | Unit and practice presentation integration | Question extensions and genuine assessment behavior preserved; resume/exit and keyboard flow verified | Delivered: [KHAN-ACTIVITIES.md](KHAN-ACTIVITIES.md) |
+| P6 | Parent read-only reports and release verification | Cross-school/home scope tests, visual comparison, localization, migration rehearsal and rollback checks pass | Reports delivered ([HOME-LEARNING-REPORTS.md](HOME-LEARNING-REPORTS.md)); the visual comparison, full localization and migration rehearsal remain open ([CAPABILITIES.md](../CAPABILITIES.md)) |
 
 Update the continuation ledger after each slice with changed files, checks actually
 run, known failures, and one exact next step.

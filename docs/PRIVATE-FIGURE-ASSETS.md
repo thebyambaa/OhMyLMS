@@ -1,6 +1,6 @@
 # PDF diagrams and native figures
 
-Status: Cambridge diagram workflow implemented, October 25, 2026. This extends the existing PDF importer; imports still require teacher review and never publish automatically. See [the implementation plan](PDF-FIGURES-IMPLEMENTATION.md) for the broader release sequence.
+Status: Cambridge diagram workflow implemented, October 25, 2026. This extends the existing PDF importer; imports still require teacher review and never publish automatically.
 
 ## Workflow
 

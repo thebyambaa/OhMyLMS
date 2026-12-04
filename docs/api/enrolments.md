@@ -1,6 +1,6 @@
 # Enrolments: storage, sources and the `ohmylms_enrolments` table
 
-Phase C, part 1 of the [admin redesign](../ADMIN-REDESIGN.md): the enrolment data model the gradebook will
+The enrolment data model (`ohmylms_enrolments`) that the gradebook and
 build on. There is no new REST route. Server code is in `includes/Student/`: `Enrollments` (the service that
 owns every write and the shared reads), `EnrolmentMirror` (legacy row → new row), `EnrolmentMigration`
 (batched fill, revert, watchdog) and `EnrolmentSchema` (the table). Tests:

@@ -2,7 +2,7 @@
 
 The admin UI is one typed React app in `assets/src/app`, opened at `admin.php?page=ohmylms-app#/…`. It is the only
 admin: the recovered runtime and its `createComponent(readRuntime)` factories, `components.json` contracts, adapters
-and extension SDK were deleted at the cutover ([CUTOVER.md](CUTOVER.md)). Read [ARCHITECTURE.md](ARCHITECTURE.md) for
+and extension SDK were deleted at the cutover . Read [ARCHITECTURE.md](ARCHITECTURE.md) for
 the boundaries, [EXTENSIONS.md](EXTENSIONS.md) for the public extension contract and [ENFORCEMENT.md](ENFORCEMENT.md)
 for the checks CI runs.
 

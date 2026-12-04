@@ -24,9 +24,9 @@ WordPress LMS with editable React feature modules, a reproducible source build a
 ## Authoring content
 
 - [Content Hub](docs/CONTENT-HUB.md): courses, the lesson library and the skill library (skills are a core feature).
-- [Curriculum and Course Bundles](docs/CURRICULUM-BUNDLES.md), [Syllabuses](docs/SYLLABUS.md) and [Shared skills](docs/SHARED-SKILLS.md).
+- [Curriculum](docs/CURRICULUM.md), [Syllabuses](docs/SYLLABUS.md) and [Shared skills](docs/SHARED-SKILLS.md).
 - [Quiz Player block](docs/QUIZ-PLAYER-BLOCK.md), [quiz and question editors](docs/question-block-editor.md), [assessment engine](docs/ASSESSMENT-ENGINE.md) and [assessment modules](docs/ASSESSMENT-MODULES.md).
-- [Question bulk import](docs/QUESTION-BULK-IMPORT.md), [quiz import and export](docs/QUIZ-IMPORT-EXPORT.md) and [exam PDF import](docs/EXAM-IMPORT-IMPLEMENTATION.md).
+- [Question bulk import](docs/QUESTION-BULK-IMPORT.md), [quiz import and export](docs/QUIZ-IMPORT-EXPORT.md) and [Exams REST API](docs/api/exams.md).
 - [Block cleanup](docs/BLOCK-CLEANUP.md): retired editor blocks and existing-content compatibility.
 
 ## Integrations and extension points

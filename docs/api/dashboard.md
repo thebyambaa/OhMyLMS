@@ -1,6 +1,6 @@
 # Scoped dashboard (`ohmylms/v1/dashboard/scopes`, `ohmylms/v1/dashboard/widgets/*`)
 
-Phase B of the [admin redesign](../ADMIN-REDESIGN.md): the Dashboard page for site administrators, school
+The Dashboard page (`admin.php?page=ohmylms`) for site administrators, school
 administrators and teachers, each limited to their own schools and classes. This document is the contract
 for the next widget engineers: the PHP API (scope, period, cache, widget base class), the REST routes and
 the React registry. The older site-wide overview (`GET /dashboard`, earnings and course lists) is unchanged

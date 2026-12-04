@@ -1,6 +1,6 @@
 # Verification and acceptance
 
-The long acceptance log for the **recovered admin and source-recovery project** (September–October 2026) was retired when that runtime was deleted on 31 October 2026 ([CUTOVER.md](CUTOVER.md)). Do not use old counts or paths from that era.
+The long acceptance log for the **recovered admin and source-recovery project** (September–October 2026) was retired when that runtime was deleted on 31 October 2026. Do not use old counts or paths from that era.
 
 ## What to run today
 
@@ -13,7 +13,6 @@ The long acceptance log for the **recovered admin and source-recovery project** 
 | Area | Document |
 | --- | --- |
 | Learner hub, schools, Khan practice, MCP | [CAPABILITIES.md](CAPABILITIES.md) |
-| Hub release checklist | [learner-experience/RELEASE-READINESS.md](learner-experience/RELEASE-READINESS.md) |
 | Modularization parity | [CAPABILITIES.md](CAPABILITIES.md) |
 | Interactivity modules | [INTERACTIVITY.md](INTERACTIVITY.md) and [LEARNER-FRONTEND.md](LEARNER-FRONTEND.md) |
 | REST contracts | [api/](api/) plus matching `tests/php/*-integration.php` |

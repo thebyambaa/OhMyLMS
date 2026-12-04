@@ -27,7 +27,7 @@ with a notice.
 The markers are removed from WordPress' canonical admin URL (`removable_query_args`). The `ohmylms_legacy_routes`
 filter can add rules; `ohmylms_legacy_unavailable_screens` lists add-on screens in the notice. The former switch
 (`OHMYLMS_LEGACY_ADMIN`, `ohmylms_legacy_admin_enabled`, `ohmylms_legacy_routes_enabled`) and the `&ohmylms_legacy=1`
-opt-out are gone. See [CUTOVER](CUTOVER.md).
+opt-out are gone. 
 
 Examples (all tested): `page=ohmylms#/order-edit/12` → `page=ohmylms-commerce&tab=orders&id=12`;
 `page=ohmylms#/settings/payments-settings/tax` → `page=ohmylms-settings&tab=settings&section=tax`;

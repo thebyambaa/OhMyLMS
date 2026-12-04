@@ -6,7 +6,7 @@ feature's `public.ts`. This page is the audit of 31 October 2026 and the rules t
 
 The earlier version of this page analysed the recovered `ohmylms/store` (webpack factory 86169) and a
 plan to split it into slices. That store, its adapters and the SDK were deleted at the cutover
-([CUTOVER.md](CUTOVER.md)); the analysis is in the history of this file. Nothing in `assets/src`
+; the analysis is in the history of this file. Nothing in `assets/src`
 refers to `ohmylms/store` or `ohmylms_params` any more.
 
 ## Rules

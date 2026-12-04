@@ -7,7 +7,7 @@ Curriculum syllabus rows link to it. It owns skill-group fields, order and delet
 assignment, skill fields and placement order/moves, the source details and profile, CSV review/apply,
 mirrored course creation/sync, its skill requirements and reviewed publication, individual shared-skill mappings, pairwise
 syllabus comparison, and the entry to [independent course generation](../COURSE-FROM-SYLLABUS.md#screen). It uses WordPress controls
-and existing styles. The recovered runtime it was built beside was deleted at the cutover ([CUTOVER.md](../CUTOVER.md)).
+and existing styles. The recovered runtime it was built beside was deleted on 31 October 2026.
 
 ## Boundaries
 

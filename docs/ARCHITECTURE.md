@@ -9,7 +9,7 @@ their original scope; use the [capabilities page](CAPABILITIES.md) for present c
 The admin app lives in `assets/src/app`. Six WordPress pages under the OhMyLMS menu mount it (one bundle):
 Dashboard (`admin.php?page=ohmylms`), Content Hub (`ohmylms-content`), Account Hub (`ohmylms-accounts`),
 Commerce (`ohmylms-commerce`), Engagement (`ohmylms-engagement`) and Settings (`ohmylms-settings`). It is the
-only admin: the recovered runtime and its extension SDK were deleted at the cutover ([CUTOVER.md](CUTOVER.md)).
+only admin: the recovered runtime and its extension SDK were deleted on 31 October 2026.
 Old addresses (`page=ohmylms#/…`, `page=ohmylms-app#/…`) keep working ([LEGACY-ROUTES.md](LEGACY-ROUTES.md)).
 
 ## Routing

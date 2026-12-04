@@ -32,7 +32,7 @@ visible WordPress filename findings, like the other MCP classes; no filename rul
 
 `includes/Curriculum/CourseObjectives.php` intentionally follows the existing namespace-to-file autoloader. Its two WordPress filename findings remain visible; renaming it requires an autoloader migration. The course-scoped relationship query is prepared and intentionally uncached so editor refreshes show current native placements; PHPCS reports its two direct-query warnings. No rule is suppressed.
 
-Coverage batches skill taxonomy reads and indexes draft attachment links rather than scanning every attachment for each content item. The objective panel and picker of the recovered course editor, their stylesheet (`course-objectives.css`), JavaScript tests and browser spec were deleted at the cutover ([CUTOVER.md](CUTOVER.md)); the PHP service and REST routes remain.
+Coverage batches skill taxonomy reads and indexes draft attachment links rather than scanning every attachment for each content item. The objective panel and picker of the recovered course editor, their stylesheet (`course-objectives.css`), JavaScript tests and browser spec were deleted at the cutover ; the PHP service and REST routes remain.
 
 Run `tests/php/course-objectives-integration.php`. It requires the isolated `ohmylms_source_test` installation and external `OHMYLMS_TEST_CREDENTIALS`; fixtures clean up their own records.
 

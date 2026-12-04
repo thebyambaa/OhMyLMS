@@ -84,7 +84,7 @@ Skills are subject- and source-agnostic: subject profiles supply classifications
 
 Roadmaps reference skills in a chosen learning order and name their sources. Changing sources does not automatically add steps or erase connections. Comparison identifies mapped overlap, source-only coverage and unmapped objectives. Unmapped or unassessed does not mean failed. Source version omissions must remain visible; mapping Digital SAT and IGCSE does not certify that imported wording matches a particular official edition.
 
-Direct skill mastery, mapping coverage and pooled shared mastery are different measures. Bundle comparison pools equivalent evidence on read, deduplicating graded parts; it does not write another course's completion or grant access. Course evidence reuse is controlled separately by the program's evidence policy. See [shared-skill contracts](SHARED-SKILLS.md), [curriculum and bundles](CURRICULUM-BUNDLES.md), and [skill workspace API](api/skill-workspace.md).
+Direct skill mastery, mapping coverage and pooled shared mastery are different measures. Bundle comparison pools equivalent evidence on read, deduplicating graded parts; it does not write another course's completion or grant access. Course evidence reuse is controlled separately by the program's evidence policy. See [shared-skill contracts](SHARED-SKILLS.md), [curriculum](CURRICULUM.md), and [skill workspace API](api/skill-workspace.md).
 
 ## Teaching links, practice and assessment evidence
 

@@ -121,7 +121,7 @@ Each question gets `_ohmylms_import_key` (the identity above), `_ohmylms_import_
 - **Other question types:** any type registered through the extension registry can be imported by giving its `settings` (and `options_raw`). The writer validates them with the type's own rules.
 - **AI classification and review:** import through the MCP tool (`import_questions`) always flags questions for review and never approves them. The admin page lists them under **Waiting for review** with the skills the AI chose, its confidence and its notes; *Approve selected* approves the current version, *Keep as draft* only removes the flag. See `docs/MCP.md`.
 - **PDF exams:** the Exams tab provides private PDF upload, explicit extraction, teacher review,
-  draft commit, version approval and exam publication. See [EXAM-IMPORT-IMPLEMENTATION.md](EXAM-IMPORT-IMPLEMENTATION.md).
+  draft commit, version approval and exam publication. See [EXAM-IMPORT-JOBS.md](EXAM-IMPORT-JOBS.md) and [Exams REST API](api/exams.md).
 - **Deferred:** translations, interactive reconstruction of PDF figures and handwriting input.
 
 ## Question Bank organisation

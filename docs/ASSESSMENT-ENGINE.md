@@ -9,7 +9,7 @@ challenges in [learner-experience/KHAN-ACTIVITIES.md](learner-experience/KHAN-AC
 quiz and question editors in [question-block-editor.md](question-block-editor.md), quiz files in
 [QUIZ-IMPORT-EXPORT.md](QUIZ-IMPORT-EXPORT.md), bulk import in
 [QUESTION-BULK-IMPORT.md](QUESTION-BULK-IMPORT.md) and exam PDFs in
-[EXAM-IMPORT-IMPLEMENTATION.md](EXAM-IMPORT-IMPLEMENTATION.md).
+[Exams REST API](api/exams.md) and [EXAM-IMPORT-JOBS.md](EXAM-IMPORT-JOBS.md).
 
 The engine extends the existing quiz/question post types, React editors, question
 type registry, submission/review entry points and gradebook. There is no second

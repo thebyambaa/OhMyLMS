@@ -11,7 +11,7 @@ Membership plans combine individual courses, curriculum items (including everyth
 
 The Courses step restores all saved selections and previews the currently included courses with their matching sources. POST `/ohmylms/v1/membership/course-preview` computes unsaved selections without changing enrollments and requires the existing membership-editor permission.
 
-The plan editor is the typed app's `#/memberships` screen (`assets/src/app/features/memberships/`). The curriculum mindmap of the recovered editor (`assets/src/extensions/mindmap/`, `CurriculumMindmap.jsx`) was deleted at the cutover ([CUTOVER.md](CUTOVER.md)); `GET curriculum/outline?courses=1` still returns the outline with linked courses for a future picker.
+The plan editor is the typed app's `#/memberships` screen (`assets/src/app/features/memberships/`). The curriculum mindmap of the recovered editor (`assets/src/extensions/mindmap/`, `CurriculumMindmap.jsx`) was deleted at the cutover ; `GET curriculum/outline?courses=1` still returns the outline with linked courses for a future picker.
 
 The explicit `products` selection remains separate from `course_curriculum`, `course_bundles` and `excluded_courses`. Metadata uses `_products`, `_course_curriculum`, `_course_bundles` and `_excluded_courses`. `Membership::get_products('edit')` reads explicit choices for editing/persistence; its default view resolves current rules for checkout, course counts and member-facing lists. Omitted fields preserve existing selections.
 

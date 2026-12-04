@@ -97,4 +97,4 @@ reports would need further source-scoped evidence queries and must not substitut
 or unknown historical results.
 
 The later release pass added the activity breakdowns above and verified report revocation through
-the real parent form in the browser. See `RELEASE-READINESS.md` for current tests and limits.
+the real parent form in the browser. See [ACCEPTANCE.md](../ACCEPTANCE.md) and [CAPABILITIES.md](../CAPABILITIES.md) for current tests and limits.

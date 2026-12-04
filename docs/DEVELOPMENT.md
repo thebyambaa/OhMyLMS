@@ -13,7 +13,7 @@ The admin is the typed app in `assets/src/app` ([ARCHITECTURE.md](ARCHITECTURE.m
 ## Source layout
 
 The recovered admin (`admin.php?page=ohmylms`, its Webpack factories, fragments, adapters and SDK) was deleted
-at the cutover ([CUTOVER.md](CUTOVER.md)); `admin.php?page=ohmylms` only redirects to the new app.
+on 31 October 2026; `admin.php?page=ohmylms` opens the Dashboard.
 
 - `assets/src/app/`: the typed admin app, its extension host (`app/extensions/`: registry, `api.ts`,
   `ExtensionBoundary.tsx`, slots, DOM mounting) and the registration entry.
@@ -81,7 +81,7 @@ the separate Community add-on's REST routes. Legacy `#/communities` links open I
 switch lives. The course `has_community` flag, the integration switch and the enrolment hook remain, so an
 add-on can still provide communities and add its own admin page through the extension API
 (`registerAdminPage`, see [EXTENSIONS.md](EXTENSIONS.md)). The recovered route and its fragments are deleted
-with the rest of the recovered runtime (see [CUTOVER.md](CUTOVER.md)).
+with the rest of the recovered runtime .
 
 ## Design tokens and admin page layout
 

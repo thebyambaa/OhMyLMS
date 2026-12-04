@@ -162,7 +162,7 @@ With the Khan model on:
 
 Not built: a migration of old history into the log. (When this section was written the leveled up/down list on the quiz result, the unit
 test and course challenge, and teacher-side reports of Khan levels were also missing; the first two arrived in sections 9 and 11 and the
-class-only teacher levels in `RELEASE-READINESS.md`.) Retry is not offered to guests' lesson style or inside quizzes.
+class-only teacher levels in [CAPABILITIES.md](../CAPABILITIES.md).) Retry is not offered to guests' lesson style or inside quizzes.
 
 Verification: assessment phase `khan` (87 checks: all rule tables, setting validation and permissions, retry flow with event and
 row checks, no leak of the solution, summary changes, assessment up/down, replay idempotency, evidence-model fallback), phases skip,
@@ -263,7 +263,7 @@ The subsequent five-part release pass resolved the bulk SQL findings with prepar
 documented query-local generated-placeholder annotations. The protected assessment run passed 1,049
 checks, including empty/deduplicated bulk reads. Teacher Reports now replays only attributed class
 quiz outcomes for a selected period, without reading overall skill history; its UI and privacy limits
-are in `RELEASE-READINESS.md`. That checkpoint also supersedes the earlier credential/browser blockers
+are in [ACCEPTANCE.md](../ACCEPTANCE.md). That checkpoint also supersedes the earlier credential/browser blockers
 and records the remaining full-repository standards and exact-parity differences.
 
 ## 12. Where it lives in the code (checked October 19, 2026)

@@ -82,7 +82,7 @@ The recovered admin was deleted, so the build of its stylesheets went with it:
 
 Front-end SCSS, `oml-ui.css`, the learner CSS, block styles, theme-support CSS and the app's own CSS are unchanged.
 The shipped outputs (`assets/dist/css/admin`, `assets/dist/css/chunks`, `assets/css/oml-ui-*.css`, `admin-ui.css`,
-`tailwind.css`) and their PHP handles are removed by the build and PHP steps of [CUTOVER.md](CUTOVER.md).
+`tailwind.css`) and their PHP handles are removed by the build and PHP steps of the 31 October 2026 cutover.
 
 ## WordPress list tables and admin colour scheme (31 October 2026)
 
