@@ -170,47 +170,47 @@ if ( $hub_profile && in_array( 'home', $config['tabs'], true ) ) {
 					} elseif ( $studio_mode && 0 === strpos( $section, 'studio-' ) ) {
 						ohmylms_get_template( 'student-hub/studio.php', array( 'section' => $section ) );
 					} elseif ( $school_mode && 0 === strpos( $section, 'school-' ) ) {
-					ohmylms_get_template( 'student-hub/school.php', array( 'section' => $section ) );
-				} elseif ( $parent_mode && 'family' === $section ) {
-					ohmylms_get_template( 'student-hub/parent.php' );
-				} elseif ( 'home' === $section ) {
-					$dashboard = Dashboard::data( $user->ID );
-					ohmylms_get_template( 'student-hub/home.php', compact( 'config', 'student', 'dashboard', 'user' ) );
-					do_action( 'ohmylms_lms_student_dashboard_sections' );
-				} elseif ( 'journal' === $section ) {
-					ohmylms_get_template( 'student-hub/journal.php' );
-				} elseif ( 'history' === $section ) {
-					ohmylms_get_template( 'student-hub/history.php' );
-				} elseif ( 'achievements' === $section ) {
-					ohmylms_get_template( 'student-hub/achievements.php', array( 'student' => $student ) );
-				} elseif ( 'library' === $section && absint( get_query_var( 'hub_course', 0 ) ) ) {
-					ohmylms_get_template( 'student-hub/course.php' );
-				} elseif ( 'library' === $section ) {
-					ohmylms_get_template( 'student-hub/library.php', array( 'config' => $config ) );
-				} elseif ( 'classes' === $section ) {
-					ohmylms_get_template( 'student-hub/classes.php', array( 'view' => $view ) );
-				} elseif ( 'membership' === $section ) {
-					ohmylms_get_template( 'student-hub/membership.php', array( 'view' => $view ) );
-				} elseif ( 'account' === $section ) {
-					if ( in_array( $view, array( 'account', 'appearance', 'notifications', 'classes' ), true ) ) {
-						ohmylms_get_template( 'student-hub/settings.php', compact( 'view', 'teacher_mode', 'parent_mode', 'school_mode' ) );
+						ohmylms_get_template( 'student-hub/school.php', array( 'section' => $section ) );
+					} elseif ( $parent_mode && 'family' === $section ) {
+						ohmylms_get_template( 'student-hub/parent.php' );
+					} elseif ( 'home' === $section ) {
+						$dashboard = Dashboard::data( $user->ID );
+						ohmylms_get_template( 'student-hub/home.php', compact( 'config', 'student', 'dashboard', 'user' ) );
+						do_action( 'ohmylms_lms_student_dashboard_sections' );
+					} elseif ( 'journal' === $section ) {
+						ohmylms_get_template( 'student-hub/journal.php' );
+					} elseif ( 'history' === $section ) {
+						ohmylms_get_template( 'student-hub/history.php' );
+					} elseif ( 'achievements' === $section ) {
+						ohmylms_get_template( 'student-hub/achievements.php', array( 'student' => $student ) );
+					} elseif ( 'library' === $section && absint( get_query_var( 'hub_course', 0 ) ) ) {
+						ohmylms_get_template( 'student-hub/course.php' );
+					} elseif ( 'library' === $section ) {
+						ohmylms_get_template( 'student-hub/library.php', array( 'config' => $config ) );
+					} elseif ( 'classes' === $section ) {
+						ohmylms_get_template( 'student-hub/classes.php', array( 'view' => $view ) );
+					} elseif ( 'membership' === $section ) {
+						ohmylms_get_template( 'student-hub/membership.php', array( 'view' => $view ) );
+					} elseif ( 'account' === $section ) {
+						if ( in_array( $view, array( 'account', 'appearance', 'notifications', 'classes' ), true ) ) {
+							ohmylms_get_template( 'student-hub/settings.php', compact( 'view', 'teacher_mode', 'parent_mode', 'school_mode' ) );
+						} else {
+							echo '<div class="ohmylms-student-profile oml-hub-legacy">';
+							Hub::account( $view );
+							echo '</div>';
+						}
+					} elseif ( 'learn' === $section ) {
+						ohmylms_get_template( 'student-hub/my-learning.php' );
+					} elseif ( 'progress' === $section && 'achievements' === $view ) {
+						ohmylms_get_template( 'student-hub/achievements.php', array( 'student' => $student ) );
+					} elseif ( 'skills' === $section || ( 'progress' === $section && 'skills' === $view ) ) {
+						// The existing renderer escapes its own complete HTML fragment.
+						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Trusted shortcode renderer with context-specific escaping.
+						echo '<div class="oml-hub-legacy">' . Frontend::skills() . '</div>';
 					} else {
-						echo '<div class="ohmylms-student-profile oml-hub-legacy">';
-						Hub::account( $view );
-						echo '</div>';
+						ohmylms_get_template( 'student-hub/learning.php', compact( 'section', 'view', 'student' ) );
 					}
-				} elseif ( 'learn' === $section ) {
-					ohmylms_get_template( 'student-hub/my-learning.php' );
-				} elseif ( 'progress' === $section && 'achievements' === $view ) {
-					ohmylms_get_template( 'student-hub/achievements.php', array( 'student' => $student ) );
-				} elseif ( 'skills' === $section || ( 'progress' === $section && 'skills' === $view ) ) {
-					// The existing renderer escapes its own complete HTML fragment.
-					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Trusted shortcode renderer with context-specific escaping.
-					echo '<div class="oml-hub-legacy">' . Frontend::skills() . '</div>';
-				} else {
-					ohmylms_get_template( 'student-hub/learning.php', compact( 'section', 'view', 'student' ) );
-				}
-				?>
+					?>
 			</div>
 		</div>
 	</section>
