@@ -46,6 +46,17 @@ final class TeacherActions {
 	}
 
 	/**
+	 * The attempts-allowed field of an assignment form: blank keeps the quiz's own limit (0), anything else is checked by the service.
+	 *
+	 * @param array $data Submitted form values.
+	 * @return mixed
+	 */
+	private static function attempts_input( array $data ) {
+		$value = $data['attempts'] ?? '';
+		return is_string( $value ) && '' === trim( $value ) ? 0 : $value;
+	}
+
+	/**
 	 * Apply an authorized operation; callable independently for integration tests.
 	 *
 	 * @param string $operation Mutation name.
@@ -118,7 +129,10 @@ final class TeacherActions {
 						'title'            => $data['title'] ?? '',
 						'due_at'           => $data['due_at'] ?? '',
 						'prior_completion' => ! empty( $data['prior_completion'] ),
-						'settings'         => array( 'family_results' => 'yes' === ( $data['share_with_families'] ?? '' ) ? 'released' : 'hidden' ),
+						'settings'         => array(
+							'family_results' => 'yes' === ( $data['share_with_families'] ?? '' ) ? 'released' : 'hidden',
+							'attempts'       => self::attempts_input( $data ),
+						),
 					)
 				);
 				$result['section']  = 'work';
@@ -131,7 +145,10 @@ final class TeacherActions {
 					array(
 						'title'    => $data['title'] ?? '',
 						'due_at'   => $data['due_at'] ?? '',
-						'settings' => array( 'family_results' => 'yes' === ( $data['share_with_families'] ?? '' ) ? 'released' : 'hidden' ),
+						'settings' => array(
+							'family_results' => 'yes' === ( $data['share_with_families'] ?? '' ) ? 'released' : 'hidden',
+							'attempts'       => self::attempts_input( $data ),
+						),
 					)
 				);
 				$result['section'] = 'work';

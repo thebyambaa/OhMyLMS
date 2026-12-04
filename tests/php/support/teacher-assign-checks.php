@@ -81,6 +81,61 @@ function ohmylms_teacher_assign_checks() {
 		$check( 1 === (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE assignment_id=%d AND student_user_id=%d', Schema::table( 'assignment_recipients' ), $id, $student ) ), 'The student is not a recipient.' );
 		ohmylms_teacher_assignment_ui_checks( $fixture, $id, $check );
 
+		// Attempts allowed: absent keeps the quiz's own limit; a teacher's number replaces it for this class's learners only.
+		$quiz_id = 999999;
+		$check( 0 === Service::settings_of( $row['settings'] )['attempts'] && 1 === Service::attempt_limit( $student, $quiz_id, $course, 1 ), 'An assignment without attempts changed the quiz limit.' );
+		TeacherActions::apply(
+			'assignment_edit',
+			array(
+				'assignment_id' => $id,
+				'title'         => 'Course for the class',
+				'due_at'        => '',
+				'attempts'      => '3',
+			)
+		);
+		$check( 3 === Service::settings_of( Service::row( 'learning_assignments', $id )['settings'] )['attempts'], 'The attempts option was not stored.' );
+		$check( 3 === Service::attempt_limit( $student, $quiz_id, $course, 1 ), 'The assignment did not raise the learner attempts.' );
+		$check( 1 === Service::attempt_limit( $other_teacher, $quiz_id, $course, 1 ), 'The assignment changed attempts for someone outside the class.' );
+		foreach ( array( '101', '-1', '2.5', 'many' ) as $bad ) {
+			$check(
+				$refused(
+					static fn() => TeacherActions::apply(
+						'assignment_edit',
+						array(
+							'assignment_id' => $id,
+							'title'         => 'Course for the class',
+							'attempts'      => $bad,
+						)
+					)
+				),
+				'An invalid attempts value was accepted.'
+			);
+		}
+		$check( 3 === Service::settings_of( Service::row( 'learning_assignments', $id )['settings'] )['attempts'], 'A refused edit changed the attempts.' );
+		TeacherActions::apply(
+			'assignment_edit',
+			array(
+				'assignment_id' => $id,
+				'title'         => 'Course for the class',
+				'attempts'      => '',
+			)
+		);
+		$check( 1 === Service::attempt_limit( $student, $quiz_id, $course, 1 ), 'A blank attempts field did not restore the quiz limit.' );
+		TeacherActions::apply(
+			'assignment_edit',
+			array(
+				'assignment_id'       => $id,
+				'title'               => 'Course for the class',
+				'due_at'              => '2026-12-20T09:00',
+				'share_with_families' => 'yes',
+				'attempts'            => '2',
+			)
+		);
+		Service::archive_assignment( $id );
+		$check( 1 === Service::attempt_limit( $student, $quiz_id, $course, 1 ), 'An archived assignment still changed the attempts.' );
+		$wpdb->update( $assignments_table, array( 'status' => 'active' ), array( 'id' => $id ) );
+		$check( 2 === Service::attempt_limit( $student, $quiz_id, $course, 1 ), 'Restoring the fixture row did not restore the attempts.' );
+
 		// A teacher of another school or class can neither add to this class nor change this assignment.
 		wp_set_current_user( $other_teacher );
 		$check(

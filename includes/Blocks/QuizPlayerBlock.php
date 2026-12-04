@@ -343,7 +343,7 @@ final class QuizPlayerBlock {
 			}
 		);
 		$latest    = $attempts[0] ?? null;
-		$remaining = $quiz->count_total_attempt( get_current_user_id(), $course_id ) < $quiz->get_take_attempts();
+		$remaining = $quiz->count_total_attempt( get_current_user_id(), $course_id ) < \OhMyLMS\Schools\Service::attempt_limit( get_current_user_id(), $quiz->get_id(), $course_id, $quiz->get_take_attempts() );
 		// The same score and answer review as the lesson quiz page; empty when the quiz keeps its answers private.
 		$review = \OhMyLMS\Quiz\AnswerReview::render( $quiz, $attempts );
 		?>

@@ -904,6 +904,9 @@ final class Service {
 		'family_results' => array( 'hidden', 'released' ),
 	);
 
+	/** Most attempts a teacher may allow on one assignment; 0 keeps the quiz's own limit. */
+	const ASSIGNMENT_MAX_ATTEMPTS = 100;
+
 	/**
 	 * The options of an assignment as stored: known keys only, each with an allowed value, the rest at their defaults.
 	 *
@@ -912,12 +915,19 @@ final class Service {
 	 */
 	public static function assignment_settings( $input ) {
 		$input = is_array( $input ) ? $input : array();
-		$out   = array( 'family_results' => 'hidden' );
+		$out   = array(
+			'family_results' => 'hidden',
+			'attempts'       => 0,
+		);
 		foreach ( self::ASSIGNMENT_OPTIONS as $key => $allowed ) {
 			if ( isset( $input[ $key ] ) ) {
 				self::need( is_string( $input[ $key ] ) && in_array( $input[ $key ], $allowed, true ), 'Unknown assignment option.' );
 				$out[ $key ] = $input[ $key ];
 			}
+		}
+		if ( isset( $input['attempts'] ) ) {
+			self::need( ( is_int( $input['attempts'] ) || ( is_string( $input['attempts'] ) && 1 === preg_match( '/^\d{1,3}$/', $input['attempts'] ) ) ) && (int) $input['attempts'] >= 0 && (int) $input['attempts'] <= self::ASSIGNMENT_MAX_ATTEMPTS, 'Attempts must be a whole number from 0 to 100.' );
+			$out['attempts'] = (int) $input['attempts'];
 		}
 		return $out;
 	}
@@ -926,17 +936,61 @@ final class Service {
 	 * The options stored with an assignment row.
 	 *
 	 * @param string|null $json Stored JSON.
-	 * @return array{family_results: string}
+	 * @return array{family_results: string, attempts: int}
 	 */
 	public static function settings_of( $json ) {
 		$saved = is_string( $json ) && '' !== $json ? json_decode( $json, true ) : array();
-		$out   = array( 'family_results' => 'hidden' );
+		$out   = array(
+			'family_results' => 'hidden',
+			'attempts'       => 0,
+		);
 		foreach ( self::ASSIGNMENT_OPTIONS as $key => $allowed ) {
 			if ( is_array( $saved ) && isset( $saved[ $key ] ) && in_array( $saved[ $key ], $allowed, true ) ) {
 				$out[ $key ] = $saved[ $key ];
 			}
 		}
+		if ( is_array( $saved ) && isset( $saved['attempts'] ) && is_int( $saved['attempts'] ) && $saved['attempts'] >= 0 && $saved['attempts'] <= self::ASSIGNMENT_MAX_ATTEMPTS ) {
+			$out['attempts'] = $saved['attempts'];
+		}
 		return $out;
+	}
+
+	/**
+	 * Attempts a learner may make at a quiz: the most generous active assignment that reaches it, else the quiz's own limit.
+	 *
+	 * An assignment only widens or narrows the limit for the learners it was given to; a quiz outside any assignment is
+	 * untouched. The read is live, so archiving an assignment or removing a learner from the roster takes effect at once.
+	 *
+	 * @param int $student_id Learner.
+	 * @param int $quiz_id    Quiz post ID.
+	 * @param int $course_id  Course the quiz is taken in.
+	 * @param int $quiz_limit The quiz's own limit.
+	 * @return int
+	 */
+	public static function attempt_limit( $student_id, $quiz_id, $course_id, $quiz_limit ) {
+		$quiz_limit = (int) $quiz_limit;
+		if ( (int) $student_id < 1 ) {
+			return $quiz_limit;
+		}
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Live relationship read; a cache would outlive a revocation.
+		$rows  = (array) $wpdb->get_col(
+			$wpdb->prepare(
+				"SELECT a.settings FROM %i a JOIN %i r ON r.assignment_id=a.id JOIN %i cm ON cm.class_id=a.class_id AND cm.user_id=r.student_user_id AND cm.role='student' AND cm.status='active' WHERE a.status='active' AND a.course_id=%d AND (a.content_id=0 OR a.content_id=%d) AND r.student_user_id=%d AND (a.school_id=0 OR EXISTS (SELECT 1 FROM %i sm WHERE sm.school_id=a.school_id AND sm.user_id=r.student_user_id AND sm.role='student' AND sm.status='active'))",
+				Schema::table( 'learning_assignments' ),
+				Schema::table( 'assignment_recipients' ),
+				Schema::table( 'class_memberships' ),
+				absint( $course_id ),
+				absint( $quiz_id ),
+				absint( $student_id ),
+				Schema::table( 'school_memberships' )
+			)
+		);
+		$limit = 0;
+		foreach ( $rows as $json ) {
+			$limit = max( $limit, self::settings_of( $json )['attempts'] );
+		}
+		return $limit > 0 ? $limit : $quiz_limit;
 	}
 
 	/**

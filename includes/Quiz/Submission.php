@@ -264,7 +264,7 @@ final class Submission {
 					return $open;
 				}
 			}
-			if ( ! $preview && $quiz->count_total_attempt( $student_id, $course_id ) >= $quiz->get_take_attempts() ) {
+			if ( ! $preview && $quiz->count_total_attempt( $student_id, $course_id ) >= \OhMyLMS\Schools\Service::attempt_limit( $student_id, $quiz_id, $course_id, $quiz->get_take_attempts() ) ) {
 				return new \WP_Error( 'quiz_attempt_limit', 'No attempts remaining.', array( 'status' => 403 ) );
 			}
 			foreach ( $quiz->get_questions() as $q ) {

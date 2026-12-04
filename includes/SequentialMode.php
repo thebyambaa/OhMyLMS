@@ -139,7 +139,7 @@ class SequentialMode {
 		if ( $prev_post && OHMYLMS_QUIZ_CPT === $prev_post->post_type ) {
 			$quiz = ohmylms_get_quiz( $prev_id );
 			if ( $quiz ) {
-				$max_attempts  = (int) $quiz->get_take_attempts();
+				$max_attempts  = \OhMyLMS\Schools\Service::attempt_limit( $student_id, $prev_id, $course_id, (int) $quiz->get_take_attempts() );
 				$used_attempts = (int) $quiz->count_total_attempt( $student_id, $course_id );
 				if ( $max_attempts > 0 && $used_attempts >= $max_attempts ) {
 					return false;

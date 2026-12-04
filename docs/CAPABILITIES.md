@@ -46,6 +46,10 @@ Detail lives in the maintained documents linked from [README.md](README.md); kee
   - Assigning gives recipients who lack the course access to it (audited); banned students are refused.
   - A teacher of the class can edit the title, due date and options, or archive the assignment (students keep their
     access and work). Code: `Schools\Service`, `Student\TeacherActions` (`assign`, `assignment_edit`, `assignment_archive`).
+  - **Attempts allowed** (`settings.attempts`, 0 to 100, blank or 0 keeps the quiz's own limit): a teacher may give a
+    class more or fewer attempts than the quiz allows. `Schools\Service::attempt_limit()` takes the most generous active
+    assignment that reaches the quiz for a learner still on the roster; archiving the assignment restores the quiz's
+    limit. Enforced when an attempt starts, on the embedded quiz player and in sequential unlocking.
   - Native teacher Library forms assign published work without JavaScript or enrolling the teacher. The Assignments
     tab shows one card per assignment, current-roster completion counts, pagination, and edit/archive forms with nonces.
     Independent-class learners see their assigned work too; roster and school membership revocations apply immediately.
@@ -86,8 +90,7 @@ Part 3, journal scores in the school gradebook:
 - A column per graded journal prompt (approved score over maximum; pending while submitted, missing when not posted),
   included in totals, and a grade event on review.
 
-After that: library browsing with previews and suggestions, attempts allowed per assignment, and removing the teacher
-authoring grant (`Authoring\TeacherAccess`) now that teachers do not author.
+After that: library browsing with previews and suggestions.
 
 ## Known gaps
 
