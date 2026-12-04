@@ -228,10 +228,10 @@ try {
 		'',
 		array(
 			'per_page' => 5,
-			'page'     => 3,
+			'page'     => 4,
 		)
 	);
-	ok( 200 === $page->get_status() && 5 === count( $page->get_data() ) && '3' === $page->get_headers()['X-WP-TotalPages'], 'last page holds the remainder' );
+	ok( 200 === $page->get_status() && 1 === count( $page->get_data() ) && '4' === $page->get_headers()['X-WP-TotalPages'], 'last page holds the remainder' );
 	$page = call_api(
 		'GET',
 		'',
