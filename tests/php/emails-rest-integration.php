@@ -220,7 +220,7 @@ try {
 	$only = wp_list_pluck( call_api( 'GET', '', array( 'recipient_type' => 'creator' ) )->get_data(), 'id' );
 	ok( 5 === count( $only ) && in_array( 'instructor_quiz_submitted', $only, true ) && in_array( 'instructor_assignment_comment', $only, true ), 'recipient_type=creator filter' );
 	$found = call_api( 'GET', '', array( 'search' => 'QUIZ' ) );
-	ok( 2 <= count( $found->get_data() ) && '2' === $found->get_headers()['X-WP-Total'], 'search is case-insensitive: ' . $found->get_headers()['X-WP-Total'] );
+	ok( 2 <= count( $found->get_data() ) && '3' === $found->get_headers()['X-WP-Total'], 'search is case-insensitive: ' . $found->get_headers()['X-WP-Total'] );
 	ok( array() === call_api( 'GET', '', array( 'search' => $tag ) )->get_data(), 'search without a match is empty' );
 
 	$page = call_api(

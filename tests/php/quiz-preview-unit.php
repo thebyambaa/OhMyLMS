@@ -16,6 +16,9 @@ namespace OhMyLMS\Data {
 namespace OhMyLMS\Student {
     final class Enrollments { public static function update($data, $where) { $GLOBALS['enrolment_updates'][] = [$data, $where]; return 1; } }
 }
+namespace OhMyLMS\Schools {
+    final class Service { public static function attempt_limit($student_id, $quiz_id, $course_id, $quiz_limit) { return $quiz_limit; } }
+}
 namespace OhMyLMS\Learning {
     final class CourseProgram { public static function managed($student_id, $course_id) { return false; } }
 }
