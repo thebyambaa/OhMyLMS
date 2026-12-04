@@ -9,6 +9,7 @@ namespace OhMyLMS\Family;
 
 use OhMyLMS\Emails\EmailManager;
 use OhMyLMS\Emails\Emails;
+use OhMyLMS\Emails\StudentsEmail\FamilyResultsShared;
 use OhMyLMS\I18n\RecipientLocale;
 use OhMyLMS\Schools\Schema as Schools;
 use OhMyLMS\Student\ParentWorkspace;
@@ -24,13 +25,15 @@ defined( 'ABSPATH' ) || exit;
  * A row in the `release_notices` table is claimed before sending, so a guardian is told once per attempt even when
  * the sweep and the grading hook race. A failed send gives the claim back and is retried until the attempt is older
  * than {@see self::WINDOW_DAYS}. Only attempts started after the feature first ran are announced, so switching it on
- * never mails the results of last term. Rollback: filter `ohmylms_family_release_email_enabled` to false, or set
- * the option `ohmylms_family_release_email` to `no`.
+ * never mails the results of last term.
+ *
+ * What the email says is set under Emails as `student_family_results_shared` ({@see FamilyResultsShared}: toggle,
+ * subject, heading, body, button, footer, merge tags `student_name`, `guardian_name` and `quiz_names`) with the global
+ * email settings. Rollback: turn that email off there, or filter `ohmylms_family_release_email_enabled` to false.
  */
 final class ReleaseEmail {
 
 	const HOOK        = 'ohmylms_family_release_sweep';
-	const OPTION      = 'ohmylms_family_release_email';
 	const SINCE       = 'ohmylms_family_release_since';
 	const WINDOW_DAYS = 30;
 	const BATCH       = 50;
@@ -57,17 +60,26 @@ final class ReleaseEmail {
 	}
 
 	/**
-	 * Whether guardians are emailed.
+	 * Stored email settings over the defaults.
+	 *
+	 * @return array
+	 */
+	public static function settings() {
+		return ( new FamilyResultsShared() )->settings();
+	}
+
+	/**
+	 * Whether guardians are emailed: the email is on under Emails and nothing filters it off.
 	 *
 	 * @return bool
 	 */
 	public static function enabled() {
 		/**
-		 * Switch the guardian release email off or on.
+		 * Switch the guardian release email off or on, beyond its toggle under Emails.
 		 *
-		 * @param bool $enabled Whether to send; on unless the option is `no`.
+		 * @param bool $enabled Whether to send.
 		 */
-		return (bool) apply_filters( 'ohmylms_family_release_email_enabled', 'no' !== get_option( self::OPTION, 'yes' ) );
+		return (bool) apply_filters( 'ohmylms_family_release_email_enabled', Emails::is_enabled( self::settings() ) );
 	}
 
 	/**
@@ -183,35 +195,24 @@ final class ReleaseEmail {
 	 * @return array{subject:string,html:string}
 	 */
 	public static function render( \WP_User $guardian, $child, $child_id, $school, array $titles ) {
-		$list = '';
-		foreach ( $titles as $title ) {
-			$list .= '<li>' . esc_html( wp_specialchars_decode( $title, ENT_QUOTES ) ) . '</li>';
-		}
-		$paragraph = '<p style="margin: 0 0 15px 0; padding:0;">';
-		/* translators: %s: guardian name. */
-		$body = $paragraph . esc_html( sprintf( __( 'Hi %s,', 'ohmylms' ), $guardian->display_name ) ) . '</p>'
-			/* translators: %s: child's name. */
-			. $paragraph . esc_html( sprintf( __( 'Your child’s teacher has shared new quiz results for %s. Sign in to see them.', 'ohmylms' ), $child ) ) . '</p>'
-			. '<ul style="margin: 0 0 15px 20px; padding:0;">' . $list . '</ul>';
-		/* translators: %s: child's name. */
-		$heading = sprintf( __( 'New results for %s', 'ohmylms' ), $child );
+		$settings = self::settings();
+		$values   = array(
+			'student_name'  => $child,
+			'guardian_name' => $guardian->display_name,
+			'quiz_names'    => implode( ', ', array_map( static fn( $title ) => wp_specialchars_decode( $title, ENT_QUOTES ), $titles ) ),
+		);
 		ob_start();
 		ohmylms_get_template(
 			'emails/parent-family-results-released',
 			array(
-				'settings'       => array(
-					'heading'            => $heading,
-					'additional_content' => $body,
-					'button_text'        => __( 'See the results', 'ohmylms' ),
-					'footer_text'        => esc_html( sprintf( /* translators: %s: site name. */ __( 'You receive this email because you are linked to a student on %s.', 'ohmylms' ), get_bloginfo( 'name' ) ) ),
-				),
+				'settings'       => $settings,
 				'email_settings' => Emails::get_email_settings(),
-				'button_url'     => ParentWorkspace::child_url( $child_id, $school ),
+				'button_url'     => ! empty( $settings['button_link'] ) ? (string) $settings['button_link'] : ParentWorkspace::child_url( $child_id, $school ),
 			)
 		);
 		return array(
-			'subject' => sanitize_text_field( $heading ),
-			'html'    => (string) ob_get_clean(),
+			'subject' => sanitize_text_field( Emails::render_tags( (string) $settings['subject'], $values, false ) ),
+			'html'    => Emails::render_tags( (string) ob_get_clean(), $values, true ),
 		);
 	}
 

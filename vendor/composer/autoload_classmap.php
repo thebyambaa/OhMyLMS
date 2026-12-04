@@ -587,6 +587,7 @@ return array(
     'OhMyLMS\\Emails\\StudentsEmail\\ConfirmEnrollment' => $baseDir . '/includes/Emails/StudentsEmail/ConfirmEnrollment.php',
     'OhMyLMS\\Emails\\StudentsEmail\\EmailVerification' => $baseDir . '/includes/Emails/StudentsEmail/EmailVerification.php',
     'OhMyLMS\\Emails\\StudentsEmail\\ExamResultsReleased' => $baseDir . '/includes/Emails/StudentsEmail/ExamResultsReleased.php',
+    'OhMyLMS\\Emails\\StudentsEmail\\FamilyResultsShared' => $baseDir . '/includes/Emails/StudentsEmail/FamilyResultsShared.php',
     'OhMyLMS\\Emails\\StudentsEmail\\ManualEnrollment' => $baseDir . '/includes/Emails/StudentsEmail/ManualEnrollment.php',
     'OhMyLMS\\Emails\\StudentsEmail\\NewOrder' => $baseDir . '/includes/Emails/StudentsEmail/NewOrder.php',
     'OhMyLMS\\Emails\\StudentsEmail\\QuizGraded' => $baseDir . '/includes/Emails/StudentsEmail/QuizGraded.php',

@@ -665,6 +665,7 @@ class ComposerStaticInitOhMyLMSCore
         'OhMyLMS\\Emails\\StudentsEmail\\ConfirmEnrollment' => __DIR__ . '/../..' . '/includes/Emails/StudentsEmail/ConfirmEnrollment.php',
         'OhMyLMS\\Emails\\StudentsEmail\\EmailVerification' => __DIR__ . '/../..' . '/includes/Emails/StudentsEmail/EmailVerification.php',
         'OhMyLMS\\Emails\\StudentsEmail\\ExamResultsReleased' => __DIR__ . '/../..' . '/includes/Emails/StudentsEmail/ExamResultsReleased.php',
+        'OhMyLMS\\Emails\\StudentsEmail\\FamilyResultsShared' => __DIR__ . '/../..' . '/includes/Emails/StudentsEmail/FamilyResultsShared.php',
         'OhMyLMS\\Emails\\StudentsEmail\\ManualEnrollment' => __DIR__ . '/../..' . '/includes/Emails/StudentsEmail/ManualEnrollment.php',
         'OhMyLMS\\Emails\\StudentsEmail\\NewOrder' => __DIR__ . '/../..' . '/includes/Emails/StudentsEmail/NewOrder.php',
         'OhMyLMS\\Emails\\StudentsEmail\\QuizGraded' => __DIR__ . '/../..' . '/includes/Emails/StudentsEmail/QuizGraded.php',

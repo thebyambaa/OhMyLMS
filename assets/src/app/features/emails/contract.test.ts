@@ -21,7 +21,7 @@ describe( 'emails REST contract', () => {
 	} );
 
 	it( 'lists the fifteen emails once and every id is URL safe', () => {
-		expect( new Set( contract.emailIds ).size ).toBe( 15 );
+		expect( new Set( contract.emailIds ).size ).toBe( 16 );
 		for ( const id of contract.emailIds ) {
 			expect( id ).toMatch( /^[a-z][a-z0-9_]*$/ );
 			expect( editorPath( id ) ).toBe( `/emails?email=${ id }` );

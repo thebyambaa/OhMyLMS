@@ -78,6 +78,7 @@ class Emails {
 			'student_assignment_graded'       => \OhMyLMS\Emails\StudentsEmail\AssignmentGraded::class,
 			'student_quiz_graded'             => \OhMyLMS\Emails\StudentsEmail\QuizGraded::class,
 			'student_exam_results_released'   => \OhMyLMS\Emails\StudentsEmail\ExamResultsReleased::class,
+			'student_family_results_shared'   => \OhMyLMS\Emails\StudentsEmail\FamilyResultsShared::class,
 			'student_at_risk_nudge'           => \OhMyLMS\Emails\StudentsEmail\AtRiskNudge::class,
 			'instructor_assignment_comment'   => \OhMyLMS\Emails\CreatorsEmail\AssignmentComment::class,
 			'student_assignment_comment'      => \OhMyLMS\Emails\StudentsEmail\AssignmentComment::class,

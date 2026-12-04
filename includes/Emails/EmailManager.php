@@ -80,6 +80,7 @@ class EmailManager {
 			'student_assignment_graded'       => array( 'student_name', 'course_name', 'assignment_name', 'status' ),
 			'student_quiz_graded'             => array( 'student_name', 'course_name', 'quiz_name' ),
 			'student_exam_results_released'   => array( 'student_name', 'exam_name' ),
+			'student_family_results_shared'   => array( 'student_name', 'guardian_name', 'quiz_names' ),
 			'student_at_risk_nudge'           => array( 'student_name', 'sender_name', 'reasons' ),
 			'instructor_assignment_comment'   => array( 'student_name', 'course_name', 'assignment_name', 'commenter_name', 'comment' ),
 			'student_assignment_comment'      => array( 'student_name', 'course_name', 'assignment_name', 'commenter_name', 'comment' ),
@@ -112,6 +113,14 @@ class EmailManager {
 			'exam_name'                => array(
 				'label'       => __( 'Exam name', 'ohmylms' ),
 				'description' => __( 'Title of the exam whose results were released.', 'ohmylms' ),
+			),
+			'guardian_name'            => array(
+				'label'       => __( 'Guardian name', 'ohmylms' ),
+				'description' => __( 'Display name of the guardian the email is sent to.', 'ohmylms' ),
+			),
+			'quiz_names'               => array(
+				'label'       => __( 'Quiz names', 'ohmylms' ),
+				'description' => __( 'Titles of the quizzes whose results were shared, separated by commas.', 'ohmylms' ),
 			),
 			'status'                   => array(
 				'label'       => __( 'Result', 'ohmylms' ),
@@ -164,6 +173,8 @@ class EmailManager {
 			'quiz_name'       => __( 'Chapter 1 Quiz', 'ohmylms' ),
 			'assignment_name' => __( 'Essay on Linear Equations', 'ohmylms' ),
 			'exam_name'       => __( 'End of Term Mathematics Exam', 'ohmylms' ),
+			'guardian_name'   => __( 'Sam Guardian', 'ohmylms' ),
+			'quiz_names'      => __( 'Chapter 1 Quiz, Chapter 2 Quiz', 'ohmylms' ),
 			'status'          => __( 'Passed', 'ohmylms' ),
 			'sender_name'     => __( 'Ms. Rivera', 'ohmylms' ),
 			'reasons'         => __( 'Inactive 9 days · 2 overdue items', 'ohmylms' ),
@@ -1038,6 +1049,11 @@ class EmailManager {
 							'digest_items' => array(),
 						)
 					),
+				);
+			case 'student_family_results_shared':
+				return array(
+					'emails/parent-family-results-released',
+					array_merge( $common, array( 'button_url' => (string) $settings['button_link'] ) ),
 				);
 			case 'student_at_risk_nudge':
 				return array(

@@ -195,6 +195,29 @@ function ohmylms_family_results_checks() {
 		add_filter( 'ohmylms_family_release_email_enabled', '__return_false' );
 		$check( 0 === ReleaseEmail::notify_students( array( $student ) ) && 0 === $notices(), 'The switch did not turn the email off.' );
 		remove_filter( 'ohmylms_family_release_email_enabled', '__return_false' );
+		// What the email says is set under Emails: the saved subject and link are used, and its toggle switches it off.
+		$option = \OhMyLMS\Emails\Emails::OPTION_PREFIX . 'student_family_results_shared';
+		$kept   = get_option( $option, null );
+		$reset();
+		update_option(
+			$option,
+			array(
+				'enable'      => true,
+				'subject'     => 'Custom {student_name}: {quiz_names}',
+				'button_link' => 'https://example.test/family-results',
+			)
+		);
+		$check( 1 === ReleaseEmail::notify_students( array( $student ) ) && 1 === count( $mails ), 'The email did not send with customised settings.' );
+		$check( str_starts_with( (string) $mails[0]['subject'], 'Custom ' ) && str_contains( (string) $mails[0]['subject'], 'Shared quiz fixture' ), 'The saved subject was not used.' );
+		$check( str_contains( (string) $mails[0]['message'], 'https://example.test/family-results' ) && ! str_contains( (string) $mails[0]['message'], 'hub_child=' ), 'The saved button link was not used.' );
+		$reset();
+		update_option( $option, array( 'enable' => false ) );
+		$check( false === ReleaseEmail::enabled() && 0 === ReleaseEmail::notify_students( array( $student ) ) && array() === $mails && 0 === $notices(), 'Turning the email off under Emails did not stop it.' );
+		if ( null === $kept ) {
+			delete_option( $option );
+		} else {
+			update_option( $option, $kept );
+		}
 		$since = get_option( ReleaseEmail::SINCE );
 		update_option( ReleaseEmail::SINCE, gmdate( 'Y-m-d H:i:s', time() + DAY_IN_SECONDS ), false );
 		$check( 0 === ReleaseEmail::notify_students( array( $student ) ), 'Results from before the feature first ran were announced.' );

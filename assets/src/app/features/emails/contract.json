@@ -18,6 +18,7 @@
 		"student_assignment_graded",
 		"student_quiz_graded",
 		"student_exam_results_released",
+		"student_family_results_shared",
 		"student_at_risk_nudge",
 		"instructor_assignment_comment",
 		"student_assignment_comment"
@@ -106,6 +107,7 @@
 						"student_assignment_graded",
 						"student_quiz_graded",
 						"student_exam_results_released",
+						"student_family_results_shared",
 						"student_at_risk_nudge",
 						"instructor_assignment_comment",
 						"student_assignment_comment"
@@ -139,6 +141,7 @@
 						"student_assignment_graded",
 						"student_quiz_graded",
 						"student_exam_results_released",
+						"student_family_results_shared",
 						"student_at_risk_nudge",
 						"instructor_assignment_comment",
 						"student_assignment_comment"
@@ -173,6 +176,7 @@
 						"student_assignment_graded",
 						"student_quiz_graded",
 						"student_exam_results_released",
+						"student_family_results_shared",
 						"student_at_risk_nudge",
 						"instructor_assignment_comment",
 						"student_assignment_comment"
@@ -207,6 +211,7 @@
 						"student_assignment_graded",
 						"student_quiz_graded",
 						"student_exam_results_released",
+						"student_family_results_shared",
 						"student_at_risk_nudge",
 						"instructor_assignment_comment",
 						"student_assignment_comment"
@@ -264,6 +269,11 @@
 				"quiz_name"
 			],
 			"student_exam_results_released": [ "student_name", "exam_name" ],
+			"student_family_results_shared": [
+				"student_name",
+				"guardian_name",
+				"quiz_names"
+			],
 			"student_at_risk_nudge": [
 				"student_name",
 				"sender_name",
@@ -375,6 +385,7 @@
 						"student_assignment_graded",
 						"student_quiz_graded",
 						"student_exam_results_released",
+						"student_family_results_shared",
 						"student_at_risk_nudge",
 						"instructor_assignment_comment",
 						"student_assignment_comment"
