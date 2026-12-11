@@ -443,8 +443,8 @@ semantic validation, stale revisions, storage, what publishing freezes (override
 page breaks), removal cleanup, bank permission and pool shortage; and pinning an older version: the
 version list and content as the dialog reads them, a stale pin refused, the slot delivering the pinned
 version 1 (with its marks) while the question is at version 2, publishing freezing it, and unpinning back
-to the latest version. App tests: `QuizQuestions.test.tsx`, `VersionPinDialog.test.tsx`,
-`questionsApi.test.ts`, `questionsModel.test.ts`, `QuizEditorPage.test.tsx`, `RubricGrading.test.tsx`.
+to the latest version. App tests: `questionsApi.test.ts`, `questionsModel.test.ts`, `RubricGrading.test.tsx`. Quizzes are
+edited only in the WordPress block editor; `#/quizzes/<id>` redirects there (`QuizRedirect.test.tsx`).
 
 ## Old callers that break
 

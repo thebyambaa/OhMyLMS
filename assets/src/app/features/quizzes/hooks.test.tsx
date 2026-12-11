@@ -4,7 +4,6 @@ import type { Collection } from '../../lib/api/collection';
 import { getAttempt, getQuiz, listAttempts, listQuizzes } from './api';
 import { attempt, attemptDetail, quiz, summary } from './fixtures';
 import { useAttemptDetail, useAttempts } from './useAttempts';
-import { useQuizEditor } from './useQuizEditor';
 import { useQuizzes } from './useQuizzes';
 import type { Quiz } from './types';
 
@@ -122,40 +121,6 @@ describe( 'useQuizzes', () => {
 			expect( view.result.current.error ).toBe( 'Broken.' )
 		);
 		expect( view.result.current.loading ).toBe( false );
-	} );
-} );
-
-describe( 'useQuizEditor', () => {
-	it( 'requests nothing for an invalid id', () => {
-		const view = renderHook( () => useQuizEditor( null ) );
-		expect( getQuiz ).not.toHaveBeenCalled();
-		expect( view.result.current.loading ).toBe( false );
-	} );
-	it( 'loads, reloads and cancels on unmount', async () => {
-		vi.mocked( getQuiz ).mockResolvedValue( quiz );
-		const view = renderHook( () => useQuizEditor( 11 ) );
-		await waitFor( () =>
-			expect( view.result.current.quiz ).toEqual( quiz )
-		);
-		const signal = vi.mocked( getQuiz ).mock.calls[ 0 ]?.[ 1 ];
-		act( () => view.result.current.reload() );
-		await waitFor( () => expect( getQuiz ).toHaveBeenCalledTimes( 2 ) );
-		view.unmount();
-		expect( signal?.aborted ).toBe( true );
-	} );
-	it( 'exposes the typed error', async () => {
-		vi.mocked( getQuiz ).mockRejectedValue(
-			new ApiError( {
-				status: 403,
-				code: 'ohmylms_quiz_cannot_view',
-				message: 'No.',
-			} )
-		);
-		const view = renderHook( () => useQuizEditor( 11 ) );
-		await waitFor( () =>
-			expect( view.result.current.error?.status ).toBe( 403 )
-		);
-		expect( view.result.current.quiz ).toBeNull();
 	} );
 } );
 

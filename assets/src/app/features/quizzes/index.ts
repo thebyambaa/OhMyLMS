@@ -19,12 +19,12 @@ export const quizzes: FeatureDefinition = {
 };
 
 /**
- * Quiz settings editor at `#/quizzes/<id>`. A separate hidden route entry because the registry does not
- * accept wildcard paths; it shares the chunk with the list.
+ * `#/quizzes/<id>` opens the quiz in the WordPress block editor, the only place quizzes are edited. A
+ * separate hidden route entry because the registry does not accept wildcard paths.
  */
 export const quizEditor: FeatureDefinition = {
 	id: 'quizzes-editor',
-	title: __( 'Quiz settings', 'ohmylms' ),
+	title: __( 'Quiz editor', 'ohmylms' ),
 	path: '/quizzes/:id',
 	group: 'content',
 	tab: 'quizzes',
@@ -34,7 +34,7 @@ export const quizEditor: FeatureDefinition = {
 	component: lazy(
 		() =>
 			import(
-				/* webpackChunkName: "admin-app-quizzes" */ './QuizEditorPage'
+				/* webpackChunkName: "admin-app-quizzes" */ './QuizRedirect'
 			)
 	),
 };

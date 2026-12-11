@@ -67,15 +67,26 @@ function renderPage( route = '/quizzes' ) {
 							</>
 						}
 					/>
-					<Route
-						path="/quizzes/:id"
-						element={ <p>Editor route reached</p> }
-					/>
 				</Routes>
 			</MemoryRouter>
 		</BootstrapProvider>
 	);
 }
+
+const originalLocation = window.location;
+const assign = vi.fn();
+beforeEach( () => {
+	Object.defineProperty( window, 'location', {
+		value: { ...originalLocation, assign },
+		configurable: true,
+	} );
+} );
+afterEach( () => {
+	Object.defineProperty( window, 'location', {
+		value: originalLocation,
+		configurable: true,
+	} );
+} );
 
 beforeEach( () => {
 	vi.resetAllMocks();
@@ -143,9 +154,11 @@ describe( 'quiz import', () => {
 			dialog.getByText( 'Skill fractions does not exist here.' )
 		).toBeVisible();
 		await user.click( importButton );
-		expect(
-			await screen.findByText( 'Editor route reached' )
-		).toBeVisible();
+		await waitFor( () =>
+			expect( assign ).toHaveBeenCalledWith(
+				'post.php?post=77&action=edit'
+			)
+		);
 		expect( exchange.importQuizFile ).toHaveBeenCalledWith(
 			file,
 			'',

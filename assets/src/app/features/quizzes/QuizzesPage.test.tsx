@@ -34,10 +34,6 @@ function renderPage() {
 			<MemoryRouter initialEntries={ [ '/quizzes' ] }>
 				<Routes>
 					<Route path="/quizzes" element={ <QuizzesPage /> } />
-					<Route
-						path="/quizzes/:id"
-						element={ <p>Editor route reached</p> }
-					/>
 				</Routes>
 			</MemoryRouter>
 		</BootstrapProvider>
@@ -47,6 +43,21 @@ function renderPage() {
 const notice = { selector: '.components-notice__content' };
 const rejection = ( status: number, code: string, message: string ) =>
 	new ApiError( { status, code, message } );
+
+const originalLocation = window.location;
+const assign = vi.fn();
+beforeEach( () => {
+	Object.defineProperty( window, 'location', {
+		value: { ...originalLocation, assign },
+		configurable: true,
+	} );
+} );
+afterEach( () => {
+	Object.defineProperty( window, 'location', {
+		value: originalLocation,
+		configurable: true,
+	} );
+} );
 
 beforeEach( () => {
 	vi.resetAllMocks();
@@ -74,17 +85,15 @@ describe( 'QuizzesPage', () => {
 		const first = within( rows[ 1 ]! );
 		expect(
 			first.getByRole( 'link', { name: 'Fractions check' } )
-		).toHaveAttribute( 'href', '/quizzes/11' );
+		).toHaveAttribute( 'href', 'post.php?post=11&action=edit' );
 		expect( first.getByText( 'Maths 101' ) ).toBeInTheDocument();
 		expect( first.getByText( /3\s+\(1 to grade\)/ ) ).toBeInTheDocument();
 		expect(
 			first.getByRole( 'link', { name: 'Attempts for Fractions check' } )
 		).toHaveAttribute( 'href', '/quizzes/11/attempts' );
 		expect(
-			first.getByRole( 'link', {
-				name: 'Edit questions of Fractions check',
-			} )
-		).toHaveAttribute( 'href', '/quizzes/11' );
+			first.getByRole( 'link', { name: 'Edit Fractions check' } )
+		).toHaveAttribute( 'href', 'post.php?post=11&action=edit' );
 		const trashed = within( rows[ 2 ]! );
 		expect(
 			trashed.getByRole( 'button', { name: 'Restore Trashed quiz' } )
@@ -224,9 +233,11 @@ describe( 'QuizzesPage', () => {
 			'Algebra',
 			expect.any( AbortSignal )
 		);
-		expect(
-			await screen.findByText( 'Editor route reached' )
-		).toBeInTheDocument();
+		await waitFor( () =>
+			expect( assign ).toHaveBeenCalledWith(
+				'post.php?post=77&action=edit'
+			)
+		);
 	} );
 	it( 'ignores a second submit while creating', async () => {
 		let finish!: () => void;
@@ -254,7 +265,12 @@ describe( 'QuizzesPage', () => {
 		);
 		expect( api.createQuiz ).toHaveBeenCalledTimes( 1 );
 		finish();
-		await screen.findByText( 'Editor route reached' );
+		await waitFor( () =>
+			expect( assign ).toHaveBeenCalledWith(
+				'post.php?post=77&action=edit'
+			)
+		);
+		expect( assign ).toHaveBeenCalledTimes( 1 );
 	} );
 	it( 'shows a server error inside the create dialog and keeps the title', async () => {
 		vi.mocked( api.createQuiz ).mockRejectedValue(

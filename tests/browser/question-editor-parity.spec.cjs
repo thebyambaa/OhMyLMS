@@ -257,31 +257,78 @@ test( 'every built-in type is created, edited, previewed and saved in the new ed
 	expect( Object.keys( created ) ).toHaveLength( Object.keys( TYPES ).length );
 } );
 
+/** Open a collapsed panel of the block editor's document sidebar. */
+async function openPanel( page, name ) {
+	const button = page.getByRole( 'button', { name, exact: true } );
+	await expect( button ).toBeVisible();
+	if ( ( await button.getAttribute( 'aria-expanded' ) ) !== 'true' ) {
+		await button.click();
+	}
+}
+
+/** Open a quiz in the block editor with the document sidebar showing. */
+async function openQuizEditor( page ) {
+	await page.goto( `/wp-admin/post.php?post=${ state.quiz }&action=edit` );
+	await page.waitForFunction( () =>
+		window.wp?.plugins?.getPlugin( 'ohmylms-native-quiz-settings' )
+	);
+	await page.evaluate( () => {
+		// A new administrator sees the welcome guide, which covers the sidebar.
+		wp.data
+			.dispatch( 'core/preferences' )
+			.set( 'core/edit-post', 'welcomeGuide', false );
+		wp.data
+			.dispatch( 'core/edit-post' )
+			.openGeneralSidebar( 'edit-post/document' );
+	} );
+}
+
+const quizQuestions = ( page ) =>
+	page.evaluate(
+		( quiz ) =>
+			window.wp.apiFetch( {
+				path: `/ohmylms/v1/quizzes/${ quiz }/questions`,
+			} ),
+		state.quiz
+	);
+
 test( 'the questions are placed in a quiz with marks, a section and a random pool', async ( {
 	page,
 } ) => {
 	track( page, 'quiz' );
 	await login( page, state.users.admin );
-	await page.goto(
-		`/wp-admin/admin.php?page=ohmylms-app#/quizzes/${ state.quiz }`
-	);
-	// Two questions through the picker, the rest through the same route.
+	await openQuizEditor( page );
+	// Two questions through the bank picker of the block editor, saved with the document.
+	await openPanel( page, 'Quiz and exam' );
 	await page
-		.getByRole( 'button', { name: 'Add from question bank' } )
+		.getByRole( 'button', { name: 'Add from question bank', exact: true } )
 		.click();
-	const picker = page.getByRole( 'dialog', {
-		name: 'Add questions from the question bank',
-	} );
+	const picker = page.getByRole( 'dialog' );
 	await picker
-		.getByRole( 'textbox', { name: 'Search questions' } )
+		.getByLabel( 'Search', { exact: true } )
 		.fill( `${ state.tag } Which number` );
-	await picker.getByRole( 'button', { name: 'Search' } ).click();
 	await picker.getByRole( 'checkbox', { name: /Which number is even/ } ).check();
 	await picker
 		.getByRole( 'checkbox', { name: /Which numbers are even/ } )
 		.check();
-	await picker.getByRole( 'button', { name: 'Add 2 questions' } ).click();
-	await expect( page.getByText( 'Added 2 questions.' ).first() ).toBeVisible();
+	await picker
+		.getByRole( 'button', { name: 'Add 2 question(s)', exact: true } )
+		.click();
+	await expect( picker ).toHaveCount( 0 );
+	await expect
+		.poll( () =>
+			page.evaluate( () =>
+				wp.data.select( 'core/editor' ).isPostSavingLocked()
+			)
+		)
+		.toBe( false );
+	await page.evaluate( () => wp.data.dispatch( 'core/editor' ).savePost() );
+	await expect
+		.poll( async () => ( await quizQuestions( page ) ).questions.length, {
+			timeout: 30000,
+		} )
+		.toBe( 2 );
+	// The rest through the same placement route.
 	const rest = Object.entries( created )
 		.filter( ( [ type ] ) => ! [ 'single-choice', 'multiple-choice' ].includes( type ) )
 		.map( ( [ , id ] ) => id );
@@ -304,49 +351,67 @@ test( 'the questions are placed in a quiz with marks, a section and a random poo
 		{ quiz: state.quiz, ids: rest }
 	);
 	await page.reload();
-	await expect(
-		page.getByText( `${ Object.keys( created ).length } questions · Total marks:`, {
-			exact: false,
-		} )
-	).toBeVisible( { timeout: 20000 } );
+	await page.waitForFunction( () =>
+		window.wp?.plugins?.getPlugin( 'ohmylms-native-quiz-settings' )
+	);
+	expect( ( await quizQuestions( page ) ).questions ).toHaveLength(
+		Object.keys( created ).length
+	);
+	await openQuizEditor( page );
 
-	// Marks override.
-	await page
-		.getByRole( 'button', { name: /^Change the marks of .*Which number is even/ } )
-		.click();
-	const marks = page.getByRole( 'dialog', { name: /^Marks of/ } );
-	await marks.getByRole( 'spinbutton', { name: 'Marks in this quiz' } ).fill( '3' );
-	await marks.getByRole( 'button', { name: 'Save marks' } ).click();
-	await expect( page.getByText( /is now worth 3 in this quiz/ ).first() ).toBeVisible();
-
-	// A section.
-	await page.getByRole( 'button', { name: 'Edit sections' } ).click();
-	const sections = page.getByRole( 'dialog', { name: 'Sections' } );
-	await sections.getByRole( 'button', { name: 'Add section' } ).click();
-	await sections
-		.getByRole( 'textbox', { name: 'Title of section 1' } )
+	// A section, and a marks override for one question, saved with the document.
+	await openPanel( page, 'Quiz settings' );
+	const settings = page.locator( '.ohmylms-assessment-settings' );
+	await settings.getByRole( 'button', { name: 'Add section' } ).click();
+	await settings
+		.getByRole( 'textbox', { name: 'Section 1 title' } )
 		.fill( 'Choice questions' );
-	await sections
-		.getByRole( 'combobox', { name: /^1\. / } )
-		.selectOption( { label: 'Choice questions' } );
-	await sections
-		.getByRole( 'combobox', { name: /^2\. / } )
-		.selectOption( { label: 'Choice questions' } );
-	await sections.getByRole( 'button', { name: 'Save sections' } ).click();
-	await expect( page.getByText( 'Sections saved.' ).first() ).toBeVisible();
+	const row = ( pattern ) => settings.locator( 'tr' ).filter( { hasText: pattern } );
+	for ( const pattern of [ /Which number is even/, /Which numbers are even/ ] ) {
+		await row( pattern )
+			.getByRole( 'combobox' )
+			.selectOption( { label: 'Choice questions' } );
+	}
+	await row( /Which number is even/ )
+		.getByRole( 'spinbutton', { name: 'Slot marks' } )
+		.fill( '3' );
+	await expect
+		.poll( () =>
+			page.evaluate( () =>
+				wp.data.select( 'core/editor' ).isPostSavingLocked()
+			)
+		)
+		.toBe( false );
+	await page.evaluate( () => wp.data.dispatch( 'core/editor' ).savePost() );
+	await expect
+		.poll(
+			async () => {
+				const saved = await quizQuestions( page );
+				return saved.sections.map( ( section ) => [
+					section.title,
+					section.question_ids.length,
+				] );
+			},
+			{ timeout: 30000 }
+		)
+		.toEqual( [ [ 'Choice questions', 2 ] ] );
+	const slot = ( await quizQuestions( page ) ).questions.find( ( item ) =>
+		/Which number is even/.test( item.name || item.title || '' )
+	);
+	expect( Number( slot?.marks ) ).toBe( 3 );
 
-	// A random pool of the fixture skill.
-	await page.getByRole( 'button', { name: 'Edit random pools' } ).click();
-	const pools = page.getByRole( 'dialog', { name: 'Random pools' } );
-	await pools.getByRole( 'button', { name: 'Add pool' } ).click();
-	await pools.getByRole( 'textbox', { name: 'Title' } ).fill( 'Warm-up' );
-	await pools
-		.getByRole( 'textbox', { name: 'Search skills for Skill of pool 1' } )
-		.fill( `${ state.tag } skill` );
-	await pools.getByRole( 'button', { name: 'Search' } ).click();
-	await pools.getByRole( 'button', { name: `Add ${ state.tag } skill` } ).click();
-	await pools.getByRole( 'button', { name: 'Save pools' } ).click();
-	await expect( page.getByText( 'Random pools saved.' ).first() ).toBeVisible();
+	// A random pool of the fixture skill, saved with its own button.
+	await settings.getByRole( 'button', { name: 'Add pool' } ).click();
+	await settings
+		.getByRole( 'textbox', { name: 'Section title', exact: true } )
+		.fill( 'Warm-up' );
+	await settings
+		.getByRole( 'combobox', { name: 'Skill', exact: true } )
+		.selectOption( { label: `${ state.tag } skill` } );
+	await settings.getByRole( 'button', { name: 'Save pools' } ).click();
+	await expect(
+		page.getByText( /Pools saved/ ).first()
+	).toBeVisible();
 
 	// Publish.
 	const published = await page.evaluate( async ( quiz ) => {

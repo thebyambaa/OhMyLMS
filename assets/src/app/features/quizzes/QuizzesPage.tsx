@@ -6,7 +6,7 @@ import {
 import { Button, Modal, Notice, TextControl } from '@wordpress/components';
 import { useCallback, useEffect, useRef, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { statusViews } from '../../components/listViews';
 import { useRequest } from '../../hooks/useRequest';
 import {
@@ -16,6 +16,7 @@ import {
 import { normalizeApiError } from '../../lib/api';
 import { saveFile } from '../questions/public';
 import { exportQuiz } from './exchange';
+import { blockEditorUrl } from './editUrl';
 import { ImportQuizDialog } from './ImportQuizDialog';
 import {
 	createQuiz,
@@ -37,12 +38,11 @@ type Dialog =
 /**
  * Quiz list (`#/quizzes`): paged and searchable, filtered by status and course, with create, import,
  * export, trash, restore and confirmed permanent delete. `?action=new` opens the create dialog and
- * `?action=import` the import dialog. Settings live at `#/quizzes/<id>`, attempts at
+ * `?action=import` the import dialog. Editing opens the block editor, attempts are at
  * `#/quizzes/<id>/attempts`.
  */
 export default function QuizzesPage() {
 	const list = useQuizzes();
-	const navigate = useNavigate();
 	const bank = useBankControls( {
 		folder: list.folder,
 		tag: list.tag,
@@ -127,7 +127,7 @@ export default function QuizzesPage() {
 				return;
 			}
 			setDialog( null );
-			navigate( `/quizzes/${ created.id }` );
+			window.location.assign( blockEditorUrl( created.id ) );
 		} );
 	}
 	function trash( item: Quiz ) {
@@ -339,12 +339,12 @@ export default function QuizzesPage() {
 								<strong>
 									{ item.can_edit &&
 									'trash' !== item.status ? (
-										<Link
+										<a
 											className="row-title"
-											to={ `/quizzes/${ item.id }` }
+											href={ blockEditorUrl( item.id ) }
 										>
 											{ item.title }
-										</Link>
+										</a>
 									) : (
 										item.title
 									) }
@@ -428,40 +428,20 @@ export default function QuizzesPage() {
 							: [
 									item.can_edit && {
 										key: 'edit',
-										label: __( 'Settings', 'ohmylms' ),
+										label: __( 'Edit', 'ohmylms' ),
 										render: (
-											<Link
-												to={ `/quizzes/${ item.id }` }
+											<a
+												href={ blockEditorUrl(
+													item.id
+												) }
 												aria-label={ sprintf(
 													/* translators: %s: quiz title. */
-													__(
-														'Settings for %s',
-														'ohmylms'
-													),
+													__( 'Edit %s', 'ohmylms' ),
 													item.title
 												) }
 											>
-												{ __( 'Settings', 'ohmylms' ) }
-											</Link>
-										),
-									},
-									item.can_edit && {
-										key: 'questions',
-										label: __( 'Questions', 'ohmylms' ),
-										render: (
-											<Link
-												to={ `/quizzes/${ item.id }` }
-												aria-label={ sprintf(
-													/* translators: %s: quiz title. */
-													__(
-														'Edit questions of %s',
-														'ohmylms'
-													),
-													item.title
-												) }
-											>
-												{ __( 'Questions', 'ohmylms' ) }
-											</Link>
+												{ __( 'Edit', 'ohmylms' ) }
+											</a>
 										),
 									},
 									item.can_edit && {
@@ -579,7 +559,9 @@ export default function QuizzesPage() {
 			{ dialog?.kind === 'import' && (
 				<ImportQuizDialog
 					onClose={ close }
-					onImported={ ( id ) => navigate( `/quizzes/${ id }` ) }
+					onImported={ ( id ) =>
+						window.location.assign( blockEditorUrl( id ) )
+					}
 				/>
 			) }
 			{ ( dialog?.kind === 'trash' || dialog?.kind === 'delete' ) && (
