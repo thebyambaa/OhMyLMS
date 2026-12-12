@@ -13,8 +13,8 @@ use OhMyLMS\Dashboard\Directory;
 use OhMyLMS\Dashboard\MasteryRepository;
 use OhMyLMS\Dashboard\Period;
 use OhMyLMS\Dashboard\Scope;
-use OhMyLMS\Dashboard\Widgets\MasteryLevels;
 use OhMyLMS\Journal\Grades;
+use OhMyLMS\Performance\Levels;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -198,11 +198,10 @@ final class Views {
 	 */
 	private static function learner_mastery( $user_id ) {
 		global $wpdb;
-		$thresholds = MasteryLevels::thresholds();
-		$skills     = array();
+		$skills = array();
 		if ( class_exists( AssessmentSchema::class ) && AssessmentSchema::ready() ) {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Bounded read, cached with the transcript.
-			$rows  = $wpdb->get_results( $wpdb->prepare( 'SELECT term_id, mastery, evidence_count, last_evidence_at FROM %i WHERE student_id = %d AND evidence_count > 0 ORDER BY last_evidence_at DESC, term_id LIMIT 40', $wpdb->prefix . 'ohmylms_student_skill_state', (int) $user_id ), ARRAY_A );
+			$rows  = $wpdb->get_results( $wpdb->prepare( 'SELECT term_id, level, mastery, evidence_count, last_evidence_at FROM %i WHERE student_id = %d AND evidence_count > 0 ORDER BY last_evidence_at DESC, term_id LIMIT 40', $wpdb->prefix . 'ohmylms_student_skill_state', (int) $user_id ), ARRAY_A );
 			$rows  = is_array( $rows ) ? $rows : array();
 			$terms = MasteryRepository::terms( array_map( 'intval', wp_list_pluck( $rows, 'term_id' ) ) );
 			foreach ( $rows as $row ) {
@@ -213,14 +212,48 @@ final class Views {
 				$percent  = max( 0.0, min( 100.0, (float) $row['mastery'] ) );
 				$skills[] = $term + array(
 					'percent' => round( $percent, 1 ),
-					'level'   => MasteryLevels::level( $percent, true, $thresholds ),
+					'level'   => self::stored_level( $row['level'], true ),
 				);
 			}
 		}
 		return array(
 			'skills' => $skills,
-			'levels' => MasteryLevels::legend( $thresholds ),
+			'levels' => self::legend(),
 		);
+	}
+
+	/**
+	 * The level the school's skill policy stored for a learner and skill: the one the student and family pages show.
+	 * Evidence without a stored level counts as Attempted, and no evidence as Not started.
+	 *
+	 * @param mixed $level    Stored level.
+	 * @param bool  $assessed Whether there is any evidence.
+	 * @return string One of Levels::SCALE.
+	 */
+	private static function stored_level( $level, $assessed ) {
+		if ( ! $assessed ) {
+			return 'not-started';
+		}
+		$level = (string) $level;
+		return in_array( $level, array( 'attempted', 'familiar', 'proficient', 'mastered' ), true ) ? $level : 'attempted';
+	}
+
+	/**
+	 * The levels, highest first. They have no percentage bounds: the policy decides a level from the evidence, and
+	 * the percentage shown beside it is the separate mastery score.
+	 *
+	 * @return array[] Each: id, label, min (always null).
+	 */
+	private static function legend() {
+		$legend = array();
+		foreach ( array_reverse( Levels::SCALE ) as $level ) {
+			$legend[] = array(
+				'id'    => $level,
+				'label' => Levels::label( $level ),
+				'min'   => null,
+			);
+		}
+		return $legend;
 	}
 
 	/**
@@ -300,7 +333,6 @@ final class Views {
 		}
 		$ids        = array_slice( array_map( 'intval', wp_list_pluck( $people, 'id' ) ), 0, self::MAX_MASTERY_LEARNERS );
 		$skills     = MasteryRepository::top_skills( $ids, self::MAX_SKILLS );
-		$thresholds = MasteryLevels::thresholds();
 		$since      = gmdate( 'Y-m-d H:i:s', time() - self::COVERAGE_DAYS * DAY_IN_SECONDS );
 		$rows       = array();
 		if ( $ids && $skills && AssessmentSchema::ready() ) {
@@ -308,15 +340,14 @@ final class Views {
 			$learner    = Scope::in_condition( 'student_id', $ids, $query_args );
 			$skill      = Scope::in_condition( 'term_id', wp_list_pluck( $skills, 'id' ), $query_args );
 			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery -- Fragments use placeholders; the scope's learners only.
-			$rows = $wpdb->get_results( $wpdb->prepare( "SELECT student_id, term_id, mastery, evidence_count, last_evidence_at FROM %i WHERE $learner AND $skill", $query_args ), ARRAY_A );
+			$rows = $wpdb->get_results( $wpdb->prepare( "SELECT student_id, term_id, level, evidence_count, last_evidence_at FROM %i WHERE $learner AND $skill", $query_args ), ARRAY_A );
 			$rows = is_array( $rows ) ? $rows : array();
 		}
 		$state = array();
 		foreach ( $rows as $row ) {
 			if ( (int) $row['evidence_count'] > 0 ) {
-				$percent                                           = max( 0.0, min( 100.0, (float) $row['mastery'] ) );
 				$state[ (int) $row['term_id'] ][ (int) $row['student_id'] ] = array(
-					'level'  => MasteryLevels::level( $percent, true, $thresholds ),
+					'level'  => self::stored_level( $row['level'], true ),
 					'recent' => ! empty( $row['last_evidence_at'] ) && (string) $row['last_evidence_at'] >= $since,
 				);
 			}
@@ -414,7 +445,6 @@ final class Views {
 		$page     = max( 1, (int) ( $args['page'] ?? 1 ) );
 		$slice    = array_slice( $people, ( $page - 1 ) * $per_page, $per_page );
 
-		$thresholds = MasteryLevels::thresholds();
 		$skills     = MasteryRepository::top_skills( array_slice( wp_list_pluck( $people, 'id' ), 0, self::MAX_MASTERY_LEARNERS ), self::MAX_SKILLS );
 		$states     = array();
 		if ( $slice && $skills && AssessmentSchema::ready() ) {
@@ -422,13 +452,13 @@ final class Views {
 			$learner    = Scope::in_condition( 'student_id', wp_list_pluck( $slice, 'id' ), $query_args );
 			$skill      = Scope::in_condition( 'term_id', wp_list_pluck( $skills, 'id' ), $query_args );
 			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery -- Fragments use placeholders; one page of learners.
-			$rows = $wpdb->get_results( $wpdb->prepare( "SELECT student_id, term_id, mastery, evidence_count FROM %i WHERE $learner AND $skill", $query_args ), ARRAY_A );
+			$rows = $wpdb->get_results( $wpdb->prepare( "SELECT student_id, term_id, level, mastery, evidence_count FROM %i WHERE $learner AND $skill", $query_args ), ARRAY_A );
 			foreach ( is_array( $rows ) ? $rows : array() as $row ) {
 				$assessed = (int) $row['evidence_count'] > 0;
 				$percent  = max( 0.0, min( 100.0, (float) $row['mastery'] ) );
 				$states[ (int) $row['student_id'] ][ (string) $row['term_id'] ] = array(
 					'percent' => $assessed ? round( $percent, 1 ) : null,
-					'level'   => MasteryLevels::level( $percent, $assessed, $thresholds ),
+					'level'   => self::stored_level( $row['level'], $assessed ),
 				);
 			}
 		}
@@ -439,7 +469,7 @@ final class Views {
 		return array(
 			'skills'      => $skills,
 			'learners'    => $slice,
-			'levels'      => MasteryLevels::legend( $thresholds ),
+			'levels'      => self::legend(),
 			'total'       => $total,
 			'total_pages' => $pages,
 			'page'        => $page,

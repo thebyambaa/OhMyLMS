@@ -389,8 +389,12 @@ function gbfx_create( $tag, $perf = false ) {
 	gbfx_quiz_attempt( $fx['course'], $fx['q2'], $l[8], 'completed', 9, 10 );
 
 	$fx['skill'] = masteryfx_skill( $tag, 'Linear equations', 'Mathematics' );
-	masteryfx_state( $l[1], $fx['skill'], 90 );
+	masteryfx_state( $l[1], $fx['skill'], 90, 'proficient' );
 	masteryfx_state( $l[2], $fx['skill'], 40 );
+	// The stored level, not the percentage, decides what the Progress book shows: a high score the policy has not
+	// accepted stays Attempted, and a level the policy granted stands even beside a low score.
+	masteryfx_state( $l[3], $fx['skill'], 95 );
+	masteryfx_state( $l[4], $fx['skill'], 10, 'mastered' );
 
 	if ( $perf ) {
 		$fx['perf'] = gbfx_perf( $tag, $fx );

@@ -41,15 +41,16 @@ use OhMyLMS\Skills\Taxonomy;
  * @param int        $learner  Learner.
  * @param int        $skill    Skill.
  * @param float|null $mastery  Percentage; null for a row without evidence.
+ * @param string     $level    Stored level; '' for Attempted (or Not started without evidence).
  * @return void
  */
-function masteryfx_state( $learner, $skill, $mastery ) {
+function masteryfx_state( $learner, $skill, $mastery, $level = '' ) {
 	dashfx_insert(
 		AssessmentSchema::table( 'student_skill_state' ),
 		array(
 			'student_id'     => $learner,
 			'term_id'        => $skill,
-			'level'          => null === $mastery ? 'not-started' : 'attempted',
+			'level'          => null === $mastery ? 'not-started' : ( '' !== $level ? $level : 'attempted' ),
 			'policy'         => 'evidence',
 			'evidence_count' => null === $mastery ? 0 : 3,
 			'mastery'        => null === $mastery ? 0 : $mastery,

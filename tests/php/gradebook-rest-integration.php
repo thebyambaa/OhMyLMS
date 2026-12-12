@@ -513,6 +513,10 @@ try {
 	same( 74.5, $tr['enrolments'][0]['row']['total']['percent'], 'transcript total matches the grid' );
 	same( 1, count( $tr['mastery']['skills'] ), 'L1 mastery' );
 	same( 'proficient', $tr['mastery']['skills'][0]['level'], 'L1 skill level' );
+	$tr3 = call( $fx['sa'], 'GET', '/gradebook/learners/' . $l[3], array( 'scope' => $scope_a ) )->get_data();
+	same( 'attempted', $tr3['mastery']['skills'][0]['level'], 'a 95% score the policy has not accepted stays Attempted' );
+	same( 95.0, $tr3['mastery']['skills'][0]['percent'], 'the percentage is still shown beside it' );
+	same( 'mastered', call( $fx['sa'], 'GET', '/gradebook/learners/' . $l[4], array( 'scope' => $scope_a ) )->get_data()['mastery']['skills'][0]['level'], 'a stored Mastered level stands beside a low score' );
 	status_is( call( $fx['sa'], 'GET', '/gradebook/learners/' . $l[8], array( 'scope' => $scope_a ) ), 404, 'ohmylms_gradebook_learner_not_found', 'individual outside the school' );
 	$picker = call( $fx['teacher'], 'GET', '/gradebook/learners', array( 'scope' => $scope_1, 'search' => 'L1' ) )->get_data();
 	ok( in_array( $l[1], wp_list_pluck( $picker['learners'], 'id' ), true ) && ! in_array( $l[5], wp_list_pluck( $picker['learners'], 'id' ), true ), 'learner picker scoped' );
@@ -522,6 +526,10 @@ try {
 	$md = $mastery->get_data();
 	same( 10, $md['total'], 'mastery learners' );
 	same( array( $fx['skill'] ), wp_list_pluck( $md['skills'], 'id' ), 'mastery skills' );
+	$grid = array_column( $md['learners'], null, 'id' );
+	same( 'attempted', ( (array) $grid[ $l[3] ]['cells'] )[ (string) $fx['skill'] ]['level'], 'grid shows the stored level for a high score' );
+	same( 'mastered', ( (array) $grid[ $l[4] ]['cells'] )[ (string) $fx['skill'] ]['level'], 'grid shows the stored level for a low score' );
+	same( array( null ), array_values( array_unique( array_column( $md['levels'], 'min' ) ) ), 'levels carry no percentage bounds' );
 	status_is( call( $fx['admin'], 'GET', '/gradebook/mastery', array( 'scope' => 'all' ) ), 400, 'ohmylms_gradebook_course_required', 'all needs a course' );
 	same( 4, call( $fx['teacher'], 'GET', '/gradebook/mastery', array( 'scope' => $scope_1 ) )->get_data()['total'], 'class mastery without a course' );
 
@@ -535,6 +543,8 @@ try {
 	same( 10, $cs['assessed'] + $cs['no_evidence'], 'assessed plus no evidence is every learner' );
 	ok( $cs['assessed'] >= 1 && $cs['proficient'] >= 1 && $cs['proficient'] <= $cs['assessed'] && $cs['recent'] <= $cs['assessed'], 'proficiency is counted among the assessed only' );
 	same( $cv['totals']['pairs'], 10, 'one skill over ten learners is ten pairs' );
+	same( 4, $cs['assessed'], 'four learners have evidence on the skill' );
+	same( 2, $cs['proficient'], 'coverage counts the stored levels: one Proficient and one Mastered, not the percentages' );
 	same( $cs['no_evidence'], count( $cv['drill']['no_evidence'] ), 'the drilldown lists each learner with no evidence' );
 	ok( in_array( $l[1], array_diff( array( $l[1] ), wp_list_pluck( $cv['drill']['no_evidence'], 'id' ) ), true ), 'a learner with evidence is not listed as needing a check' );
 	ok( ! $cs['support'] && array() === $cv['support'], 'a skill with fewer than three assessed learners is not flagged' );

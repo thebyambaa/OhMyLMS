@@ -108,6 +108,8 @@ All below `/wp-json/ohmylms/v1`, `Cache-Control: private, no-store`; reads say `
 | DELETE | `/gradebook/views/<id>` | — | `{ deleted, id }`; 404 for another user's view |
 | GET, PATCH | `/settings/grade-scale` | `a_min`, `b_min`, `c_min`, `d_min` (1–100, descending), `missing_as_zero` | settings-group contract (`{ group, values, changed }`; 400 types/unknown, 422 per field) |
 
+Skill levels in `/gradebook/mastery`, `/gradebook/coverage` and the transcript's `mastery` are the level the school's skill policy stored for each learner and skill (`student_skill_state.level`), the same one the student My progress and family Learning update show. `percent` is the separate 0–100 mastery score, shown beside the level, and `levels[].min` is always `null` because a percentage no longer decides a level. Evidence without a stored level counts as Attempted; no evidence is Not started.
+
 Errors: 422 `ohmylms_gradebook_too_large` (more than 3000 learners or 150 000 cells: pick a school or class),
 500 `ohmylms_gradebook_query_failed` / `ohmylms_gradebook_storage`.
 
