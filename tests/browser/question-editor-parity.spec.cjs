@@ -198,6 +198,10 @@ test( 'every built-in type is created, edited, previewed and saved in the new ed
 					{ timeout: 20000 }
 				);
 				await completeDraft( page, type );
+				// The title is derived from the wording, which the address no longer fills in.
+				await page
+					.getByRole( 'textbox', { name: 'Question', exact: true } )
+					.fill( name );
 				const hint = page.getByRole( 'textbox', { name: 'Hint' } );
 				if ( await hint.count() ) {
 					await hint.fill( `Hint for ${ type }` );
@@ -212,8 +216,14 @@ test( 'every built-in type is created, edited, previewed and saved in the new ed
 				const id = Number( page.url().match( SAVED_URL )[ 1 ] );
 
 				// Edit and save again: a new version.
-				const name2 = page.getByRole( 'textbox', { name: 'Name' } );
-				await name2.fill( `${ name } (edited)` );
+				// The editor derives the title from the question's wording, so edit the wording.
+				const wording = page.getByRole( 'textbox', {
+					name: 'Question',
+					exact: true,
+				} );
+				await wording.fill(
+					( await wording.inputValue() ) + ' (edited)'
+				);
 				await page
 					.getByRole( 'button', { name: 'Save question' } )
 					.click();
@@ -221,8 +231,16 @@ test( 'every built-in type is created, edited, previewed and saved in the new ed
 					page.getByText( 'Question saved.' ).first()
 				).toBeVisible( { timeout: 20000 } );
 				await expect(
-					page.getByText( /^Type: .* · v2 ·/ )
+					page.getByText( /^v2 · .*Used in/ )
 				).toBeVisible();
+
+				// Quizzes and pools only offer approved questions.
+				await page
+					.getByRole( 'button', { name: 'Approve this version' } )
+					.click();
+				await expect(
+					page.locator( '.oml-editor-status-approved' )
+				).toBeVisible( { timeout: 20000 } );
 
 				// Preview in the learner player.
 				if ( KNOWN_PREVIEW_FAULTS[ type ] ) {
