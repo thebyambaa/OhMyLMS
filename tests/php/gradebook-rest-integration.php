@@ -524,6 +524,25 @@ try {
 	status_is( call( $fx['admin'], 'GET', '/gradebook/mastery', array( 'scope' => 'all' ) ), 400, 'ohmylms_gradebook_course_required', 'all needs a course' );
 	same( 4, call( $fx['teacher'], 'GET', '/gradebook/mastery', array( 'scope' => $scope_1 ) )->get_data()['total'], 'class mastery without a course' );
 
+	// Evidence coverage: pairs with any evidence, kept apart from proficiency, and who still needs a check.
+	$coverage = call( $fx['admin'], 'GET', '/gradebook/coverage', array( 'scope' => 'all', 'course' => $course, 'skill' => $fx['skill'] ) );
+	status_is( $coverage, 200, '', 'coverage' );
+	$cv = $coverage->get_data();
+	same( 10, $cv['learners'], 'coverage learners' );
+	same( array( $fx['skill'] ), wp_list_pluck( $cv['skills'], 'id' ), 'coverage skills' );
+	$cs = $cv['skills'][0];
+	same( 10, $cs['assessed'] + $cs['no_evidence'], 'assessed plus no evidence is every learner' );
+	ok( $cs['assessed'] >= 1 && $cs['proficient'] >= 1 && $cs['proficient'] <= $cs['assessed'] && $cs['recent'] <= $cs['assessed'], 'proficiency is counted among the assessed only' );
+	same( $cv['totals']['pairs'], 10, 'one skill over ten learners is ten pairs' );
+	same( $cs['no_evidence'], count( $cv['drill']['no_evidence'] ), 'the drilldown lists each learner with no evidence' );
+	ok( in_array( $l[1], array_diff( array( $l[1] ), wp_list_pluck( $cv['drill']['no_evidence'], 'id' ) ), true ), 'a learner with evidence is not listed as needing a check' );
+	ok( ! $cs['support'] && array() === $cv['support'], 'a skill with fewer than three assessed learners is not flagged' );
+	status_is( call( $fx['admin'], 'GET', '/gradebook/coverage', array( 'scope' => 'all' ) ), 400, 'ohmylms_gradebook_course_required', 'coverage over all needs a course' );
+	$class_cv = call( $fx['teacher'], 'GET', '/gradebook/coverage', array( 'scope' => $scope_1, 'skill' => $fx['skill'] ) )->get_data();
+	same( 4, $class_cv['learners'], 'a teacher sees only the class learners' );
+	same( 4, $class_cv['skills'][0]['assessed'] + $class_cv['skills'][0]['no_evidence'], 'class coverage covers the four learners' );
+	ok( ! array_intersect( wp_list_pluck( $class_cv['drill']['no_evidence'], 'id' ), array( $l[5], $l[8] ) ), 'the drilldown never names a learner outside the class' );
+
 	$rollup = call( $fx['admin'], 'GET', '/gradebook/rollup', array( 'scope' => 'all' ) );
 	status_is( $rollup, 200, '', 'roll-up' );
 	$nodes = array();

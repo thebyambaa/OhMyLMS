@@ -275,3 +275,34 @@ export interface SkillEvidence {
 	evidence: EvidenceRow[];
 	recommendations: NextStepSuggestion[];
 }
+
+/** Evidence coverage of one skill over the learners in view. */
+export interface CoverageSkill {
+	id: number;
+	name: string;
+	assessed: number;
+	no_evidence: number;
+	recent: number;
+	proficient: number;
+	support: boolean;
+}
+
+/** Evidence coverage of the skills grid, with an optional drilldown of one skill. */
+export interface CoverageView {
+	learners: number;
+	days: number;
+	skills: CoverageSkill[];
+	totals: {
+		pairs: number;
+		assessed: number;
+		recent: number;
+		proficient: number;
+	};
+	support: number[];
+	truncated: boolean;
+	drill?: {
+		skill: number;
+		no_evidence: { id: number; name: string }[];
+		developing: { id: number; name: string; level: string }[];
+	};
+}

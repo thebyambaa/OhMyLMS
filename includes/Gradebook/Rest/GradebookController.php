@@ -161,6 +161,32 @@ final class GradebookController extends WP_REST_Controller {
 				),
 			)
 		);
+		register_rest_route(
+			$this->namespace,
+			'/gradebook/coverage',
+			array(
+				$read(
+					array( $this, 'coverage' ),
+					array(
+						'course'   => array(
+							'type'    => 'integer',
+							'minimum' => 0,
+							'default' => 0,
+						),
+						'audience' => array(
+							'type'    => 'string',
+							'pattern' => '^(all|individuals|class:[1-9][0-9]{0,18})$',
+							'default' => 'all',
+						),
+						'skill'    => array(
+							'type'    => 'integer',
+							'minimum' => 0,
+							'default' => 0,
+						),
+					)
+				),
+			)
+		);
 		register_rest_route( $this->namespace, '/gradebook/rollup', array( $read( array( $this, 'rollup' ) ) ) );
 		register_rest_route(
 			$this->namespace,
@@ -551,6 +577,28 @@ final class GradebookController extends WP_REST_Controller {
 		return $this->respond(
 			static function () use ( $scope, $request ) {
 				return Views::mastery( $scope, $request->get_params() );
+			}
+		);
+	}
+
+	/**
+	 * Evidence coverage and support needed over the learners of the scope.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function coverage( $request ) {
+		$scope = $this->scope( $request );
+		if ( is_wp_error( $scope ) ) {
+			return $scope;
+		}
+		$course_id = (int) $request['course'];
+		if ( $course_id && ! Access::has_course( $scope, $course_id ) ) {
+			return Access::course_not_found();
+		}
+		return $this->respond(
+			static function () use ( $scope, $request ) {
+				return Views::coverage( $scope, $request->get_params() );
 			}
 		);
 	}

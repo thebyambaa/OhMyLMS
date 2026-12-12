@@ -29,6 +29,8 @@ final class Views {
 	const MAX_TRANSCRIPT        = 20;
 	const MAX_SKILLS            = 20;
 	const MAX_MASTERY_LEARNERS  = 1000;
+	const COVERAGE_DAYS         = 30;
+	const SUPPORT_MIN_ASSESSED  = 3;
 	const MAX_ROLLUP_CLASSES    = 60;
 	const MAX_ROLLUP_COURSES    = 12;
 	const MAX_INDIVIDUAL_COURSE = 10;
@@ -219,15 +221,14 @@ final class Views {
 	}
 
 	/**
-	 * Skill mastery: learners × skills. Learners are a course's (audience filtered) or, without a course,
-	 * the scope's learners (a school or class scope only).
+	 * The learners behind a skills view: a course's (audience filtered) or, without a course, the scope's
+	 * learners (a school or class scope only).
 	 *
 	 * @param Scope $scope Scope.
-	 * @param array $args  `course`, `audience`, `search`, `page`, `per_page`.
-	 * @return array|\WP_Error
+	 * @param array $args  `course`, `audience`, `search`.
+	 * @return array[]|\WP_Error Each: id, name, source, rosters.
 	 */
-	public static function mastery( Scope $scope, array $args ) {
-		global $wpdb;
+	private static function mastery_people( Scope $scope, array $args ) {
 		$course_id = (int) ( $args['course'] ?? 0 );
 		$people    = array();
 		if ( $course_id ) {
@@ -272,6 +273,137 @@ final class Views {
 					return $order ? $order : $a['id'] <=> $b['id'];
 				}
 			);
+		}
+		return $people;
+	}
+
+	/**
+	 * Evidence coverage of the skills grid: of the learner-skill pairs in view, how many have any evidence,
+	 * how many have recent evidence, and how many reached Proficient. Coverage is not proficiency: a pair
+	 * with no evidence is "not yet checked", never a low result, and proficiency is counted among the
+	 * assessed pairs only. A skill needs support when at least three learners are assessed and fewer than
+	 * half of them are Proficient or Mastered. With `skill`, also the learners with no evidence and those
+	 * still developing on it, so a teacher knows who to check next.
+	 *
+	 * @param Scope $scope Scope.
+	 * @param array $args  `course`, `audience`, `search`, `skill` (a skill ID for the drilldown).
+	 * @return array|\WP_Error
+	 */
+	public static function coverage( Scope $scope, array $args ) {
+		global $wpdb;
+		$people = self::mastery_people( $scope, $args );
+		if ( is_wp_error( $people ) ) {
+			return $people;
+		}
+		$ids        = array_slice( array_map( 'intval', wp_list_pluck( $people, 'id' ) ), 0, self::MAX_MASTERY_LEARNERS );
+		$skills     = MasteryRepository::top_skills( $ids, self::MAX_SKILLS );
+		$thresholds = MasteryLevels::thresholds();
+		$since      = gmdate( 'Y-m-d H:i:s', time() - self::COVERAGE_DAYS * DAY_IN_SECONDS );
+		$rows       = array();
+		if ( $ids && $skills && AssessmentSchema::ready() ) {
+			$query_args = array( $wpdb->prefix . 'ohmylms_student_skill_state' );
+			$learner    = Scope::in_condition( 'student_id', $ids, $query_args );
+			$skill      = Scope::in_condition( 'term_id', wp_list_pluck( $skills, 'id' ), $query_args );
+			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery -- Fragments use placeholders; the scope's learners only.
+			$rows = $wpdb->get_results( $wpdb->prepare( "SELECT student_id, term_id, mastery, evidence_count, last_evidence_at FROM %i WHERE $learner AND $skill", $query_args ), ARRAY_A );
+			$rows = is_array( $rows ) ? $rows : array();
+		}
+		$state = array();
+		foreach ( $rows as $row ) {
+			if ( (int) $row['evidence_count'] > 0 ) {
+				$percent                                           = max( 0.0, min( 100.0, (float) $row['mastery'] ) );
+				$state[ (int) $row['term_id'] ][ (int) $row['student_id'] ] = array(
+					'level'  => MasteryLevels::level( $percent, true, $thresholds ),
+					'recent' => ! empty( $row['last_evidence_at'] ) && (string) $row['last_evidence_at'] >= $since,
+				);
+			}
+		}
+		$out    = array();
+		$totals = array(
+			'pairs'      => 0,
+			'assessed'   => 0,
+			'recent'     => 0,
+			'proficient' => 0,
+		);
+		$need   = array();
+		foreach ( $skills as $item ) {
+			$by         = $state[ (int) $item['id'] ] ?? array();
+			$proficient = count(
+				array_filter(
+					$by,
+					static function ( $entry ) {
+						return in_array( $entry['level'], array( 'proficient', 'mastered' ), true );
+					}
+				)
+			);
+			$recent     = count( array_filter( array_column( $by, 'recent' ) ) );
+			$assessed   = count( $by );
+			$support    = $assessed >= self::SUPPORT_MIN_ASSESSED && $proficient * 2 < $assessed;
+			$out[]      = array(
+				'id'          => (int) $item['id'],
+				'name'        => (string) $item['name'],
+				'assessed'    => $assessed,
+				'no_evidence' => count( $ids ) - $assessed,
+				'recent'      => $recent,
+				'proficient'  => $proficient,
+				'support'     => $support,
+			);
+			$totals['pairs']      += count( $ids );
+			$totals['assessed']   += $assessed;
+			$totals['recent']     += $recent;
+			$totals['proficient'] += $proficient;
+			if ( $support ) {
+				$need[] = (int) $item['id'];
+			}
+		}
+		$result = array(
+			'learners'  => count( $ids ),
+			'days'      => self::COVERAGE_DAYS,
+			'skills'    => $out,
+			'totals'    => $totals,
+			'support'   => $need,
+			'truncated' => count( $people ) > count( $ids ),
+		);
+		$pick   = (int) ( $args['skill'] ?? 0 );
+		if ( $pick && in_array( $pick, array_column( $out, 'id' ), true ) ) {
+			$by      = $state[ $pick ] ?? array();
+			$names   = Repository::names( $ids );
+			$drill   = array(
+				'skill'       => $pick,
+				'no_evidence' => array(),
+				'developing'  => array(),
+			);
+			foreach ( $ids as $id ) {
+				$entry = array(
+					'id'   => $id,
+					'name' => (string) ( $names[ $id ] ?? '' ),
+				);
+				if ( ! isset( $by[ $id ] ) ) {
+					$drill['no_evidence'][] = $entry;
+				} elseif ( ! in_array( $by[ $id ]['level'], array( 'proficient', 'mastered' ), true ) ) {
+					$drill['developing'][] = $entry + array( 'level' => $by[ $id ]['level'] );
+				}
+			}
+			$drill['no_evidence'] = array_slice( $drill['no_evidence'], 0, 100 );
+			$drill['developing']  = array_slice( $drill['developing'], 0, 100 );
+			$result['drill']      = $drill;
+		}
+		return $result;
+	}
+
+	/**
+	 * Skill mastery: learners × skills. Learners are a course's (audience filtered) or, without a course,
+	 * the scope's learners (a school or class scope only).
+	 *
+	 * @param Scope $scope Scope.
+	 * @param array $args  `course`, `audience`, `search`, `page`, `per_page`.
+	 * @return array|\WP_Error
+	 */
+	public static function mastery( Scope $scope, array $args ) {
+		global $wpdb;
+		$people = self::mastery_people( $scope, $args );
+		if ( is_wp_error( $people ) ) {
+			return $people;
 		}
 		$total    = count( $people );
 		$per_page = max( 1, min( 100, (int) ( $args['per_page'] ?? 50 ) ) );

@@ -3,6 +3,7 @@ import { __, sprintf } from '@wordpress/i18n';
 import { Link } from 'react-router-dom';
 import { EmptyState } from '../../../ui/EmptyState';
 import { Pagination } from '../../components/Pagination';
+import { CoveragePanel } from './CoveragePanel';
 import { getMastery } from './api';
 import { masteryCsv } from './exports';
 import { GradeGrid, type GridColumn, type GridRow } from './GradeGrid';
@@ -266,6 +267,11 @@ export default function MasteryPage() {
 							</span>
 						) ) }
 					</p>
+					<CoveragePanel
+						query={ query }
+						loadKey={ search.replace( /(^|&)page=\d+/, '' ) }
+						queue="/content-hub/gradebook/portfolio"
+					/>
 					{ data.skills.length && rows.length ? (
 						<div className="ohmylms-gradebook-scroll">
 							<GradeGrid

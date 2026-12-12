@@ -298,10 +298,6 @@
 			"raw": 9900,
 			"gzip": 2300
 		},
-		"chunks/admin-app-gradebook-mastery.js": {
-			"raw": 10000,
-			"gzip": 3600
-		},
 		"chunks/admin-app-gradebook-rollup.css": {
 			"raw": 9900,
 			"gzip": 2300

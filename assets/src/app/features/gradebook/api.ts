@@ -5,6 +5,7 @@ import type {
 	CourseGrid,
 	GradebookContext,
 	GradeItem,
+	CoverageView,
 	MasteryView,
 	SkillEvidence,
 	RollupView,
@@ -139,6 +140,32 @@ export async function getMastery(
 			signal,
 		} ),
 		[ 'skills', 'learners', 'levels' ]
+	);
+}
+
+/**
+ * Evidence coverage of the skills in view, with who still needs a check for one skill when `skill` is given.
+ *
+ * @param query  Scope, course and audience.
+ * @param skill  Skill to drill into (0 for none).
+ * @param signal Cancels the request.
+ */
+export async function getCoverage(
+	query: GradebookQuery,
+	skill: number,
+	signal?: AbortSignal
+) {
+	return expectShape< CoverageView >(
+		await get< unknown >( `${ BASE }/coverage`, {
+			query: {
+				...scoped( query.scope ),
+				course: query.course,
+				audience: query.audience,
+				...( skill ? { skill } : {} ),
+			},
+			signal,
+		} ),
+		[ 'learners', 'skills', 'totals', 'support' ]
 	);
 }
 
