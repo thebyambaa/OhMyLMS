@@ -869,6 +869,24 @@ try {
 			Service::mark_seen();
 			$flagged = array_column( Service::mine(), 'is_new', 'id' );
 			journal_check( empty( $flagged[ $latest['id'] ] ), 'Opening the journal did not clear the new reply.' );
+			// A score correction mails the learner once, without the teacher's reason, and flags the post as new again.
+			wp_set_current_user( $teacher );
+			$marked = Service::create_prompt( array( 'class_id' => $class, 'title' => 'Corrected note', 'kinds' => array( 'note' ), 'rubric' => $rubric ) );
+			wp_set_current_user( $learner );
+			$marked_post = Service::create( array( 'prompt_id' => $marked['id'], 'caption' => 'Marked piece', 'items' => array( array( 'kind' => 'note', 'note' => 'Work' ) ), 'submit' => true ) );
+			wp_set_current_user( $teacher );
+			Service::review( $marked_post['id'], 'approve', '', array( 'idea' => 2, 'care' => 1 ) );
+			wp_set_current_user( $learner );
+			Service::mark_seen();
+			journal_check( empty( array_column( Service::mine(), 'is_new', 'id' )[ $marked_post['id'] ] ), 'The approved post was still new after the learner looked.' );
+			update_user_meta( $learner, Service::SEEN_META, gmdate( 'Y-m-d H:i:s', time() - 120 ) ); // The learner looked a little while ago.
+			$mails = array();
+			wp_set_current_user( $teacher );
+			Service::correct( $marked_post['id'], array( 'idea' => 2, 'care' => 3 ), 'Secret reason' );
+			journal_check( 1 === count( $mails ) && array( 'journal-learner-' . $learner . '@example.test' ) === $mails[0][0], 'The learner was not mailed once about the correction.' );
+			journal_check( false !== strpos( $mails[0][1], 'Marked piece' ) && false !== strpos( $mails[0][1], 'from 3 to 5 out of 5' ) && false === strpos( $mails[0][1], 'Secret reason' ), 'The correction email is wrong or leaks the reason.' );
+			wp_set_current_user( $learner );
+			journal_check( ! empty( array_column( Service::mine(), 'is_new', 'id' )[ $marked_post['id'] ] ), 'A corrected score was not flagged as new.' );
 			wp_set_current_user( $teacher );
 			remove_all_filters( 'pre_wp_mail' );
 			journal_check( 0 < count( $replies ), 'Replies were not announced.' );

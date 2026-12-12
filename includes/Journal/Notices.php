@@ -23,6 +23,45 @@ final class Notices {
 		add_action( 'ohmylms_journal_comment_submitted', array( __CLASS__, 'submitted' ), 10, 2 );
 		add_action( 'ohmylms_journal_comment_approved', array( __CLASS__, 'approved' ), 10, 2 );
 		add_action( 'ohmylms_journal_reviewed', array( __CLASS__, 'reviewed' ), 10, 2 );
+		add_action( 'ohmylms_journal_corrected', array( __CLASS__, 'corrected' ), 10, 3 );
+	}
+
+	/**
+	 * Tell the learner their score changed, when the learner has an email address. The teacher's reason
+	 * stays in the post history and is not sent.
+	 *
+	 * @param int   $post_id Post ID.
+	 * @param float $old     Earlier points.
+	 * @param float $new     New points.
+	 */
+	public static function corrected( $post_id, $old, $new ) {
+		if ( ! apply_filters( 'ohmylms_journal_notices', true ) ) {
+			return;
+		}
+		$post    = Store::post( (int) $post_id );
+		$learner = $post ? get_userdata( (int) $post['student_id'] ) : null;
+		if ( ! $post || ! $learner || ! is_email( $learner->user_email ) ) {
+			return;
+		}
+		$link = \OhMyLMS\Student\Hub::url( 'journal' );
+		RecipientLocale::run(
+			$learner,
+			static function () use ( $learner, $post, $old, $new, $link ) {
+				wp_mail(
+					$learner->user_email,
+					__( 'Your teacher updated a score', 'ohmylms' ),
+					sprintf(
+						/* translators: 1: post caption, 2: old points, 3: new points, 4: points possible, 5: link to the journal. */
+						__( "Your teacher changed the score on \"%1\$s\" from %2\$s to %3\$s out of %4\$s.\n\nOpen your journal: %5\$s", 'ohmylms' ),
+						(string) $post['caption'],
+						(string) round( (float) $old, 4 ),
+						(string) round( (float) $new, 4 ),
+						(string) round( (float) $post['score_max'], 4 ),
+						$link
+					)
+				);
+			}
+		);
 	}
 
 	/**

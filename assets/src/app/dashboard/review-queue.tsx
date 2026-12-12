@@ -756,7 +756,7 @@ export function ReviewQueue() {
 										/>
 										<p className="oml-dash-note">
 											{ __(
-												'The learner and family see the new score. The old score and your reason stay in the post history.',
+												'The learner and family see the new score, and the learner is told by email if they have an address. The old score and your reason stay in the post history.',
 												'ohmylms'
 											) }
 										</p>

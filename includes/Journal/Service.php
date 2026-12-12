@@ -360,6 +360,9 @@ final class Service {
 				'rubric_scores' => wp_json_encode( $marks['scores'] ),
 				'score'         => $marks['score'],
 				'score_max'     => $marks['score_max'],
+				// A correction is a new reply from the teacher: the learner sees the post as new again.
+				'reviewed_by'   => get_current_user_id(),
+				'reviewed_at'   => $now,
 				'updated_at'    => $now,
 			)
 		);
