@@ -1100,8 +1100,9 @@ final class Service {
 	 * @param int $school School.
 	 * @param int $page Page.
 	 * @param int $filter_class Filter class.
+	 * @param int $only_student With a class, only this learner's rows (a teacher previewing one learner).
 	 */
-	public static function assignments( $class = 0, $student = 0, $school = 0, $page = 1, $filter_class = 0 ) {
+	public static function assignments( $class = 0, $student = 0, $school = 0, $page = 1, $filter_class = 0, $only_student = 0 ) {
 		global $wpdb;
 		$a  = Schema::table( 'learning_assignments' );
 		$r  = Schema::table( 'assignment_recipients' );
@@ -1112,6 +1113,9 @@ final class Service {
 		if ( $class ) {
 			Access::require_access( Access::classroom( $class ) );
 			$scope = $wpdb->prepare( 'a.class_id=%d', $class );
+			if ( $only_student ) {
+				$scope .= $wpdb->prepare( ' AND r.student_user_id=%d', $only_student );
+			}
 		} else {
 			$student = $student ? $student : get_current_user_id();
 			Access::require_access( get_current_user_id() === $student || ( $school && Access::guardian( $school, $student ) ) );

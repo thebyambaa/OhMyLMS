@@ -68,7 +68,7 @@ final class LearningUpdate {
 		);
 		$work   = array();
 		try {
-			$work = \OhMyLMS\Schools\Service::assignments( 0, $student_id, $school, 1 );
+			$work = \OhMyLMS\Schools\Service::assignments( $class_id, 0, $school, 1, 0, $student_id );
 		} catch ( \Throwable $error ) {
 			$work = array();
 		}
