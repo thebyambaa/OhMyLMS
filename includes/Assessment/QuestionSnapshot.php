@@ -302,7 +302,7 @@ class QuestionSnapshot {
 		}
 		// Only settings a renderer needs are public; a type may name more via 'public_settings'.
 		$definition = \OhMyLMS\Extensions\Registry::get( 'question', $type );
-		$public     = array_merge( array( 'type', 'required', 'score', 'randomize', 'instruction' ), (array) ( $definition['public_settings'] ?? array() ) );
+		$public     = array_merge( array( 'type', 'required', 'score', 'randomize', 'instruction' ), (array) ( $definition['public_settings'] ?? array() ), array_keys( \OhMyLMS\Extensions\Registry::variant_settings( $type ) ) );
 		$settings   = array_intersect_key( $this->get_settings(), array_flip( $public ) );
 		if ( 'structured' === $type ) {
 			$settings['parts'] = Structured::public_parts( $this->get_settings(), $this->get_id() . '|' . $this->get_version_id(), $scope ); }

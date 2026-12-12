@@ -30,9 +30,20 @@ final class QuestionTypes {
 					'snapshot'        => true,
 					// Answers reference options; versioned deliveries send opaque option tokens.
 					'answers'         => in_array( $type, array( 'multiple-choice', 'single-choice', 'true-false', 'reorder', 'matching' ), true ) ? 'options' : 'text',
-					'public_settings' => array(
-						'fill-in-the-blank' => array( 'blank_mode' ),
-						'matching'          => array( 'match_layout' ),
+					// A variant is declared once: it is validated, shown to learners and offered to the editor from here.
+					'variant_settings' => array(
+						'fill-in-the-blank' => array(
+							'blank_mode' => array(
+								'choices' => array( '', 'drag', 'type' ),
+								'message' => __( 'Choose how learners fill the blanks.', 'ohmylms' ),
+							),
+						),
+						'matching'          => array(
+							'match_layout' => array(
+								'choices' => array( 'wire', 'grid' ),
+								'message' => __( 'Choose a matching layout.', 'ohmylms' ),
+							),
+						),
 					)[ $type ] ?? array(),
 					'label'           => ucwords( str_replace( '-', ' ', $type ) ),
 					'editor'          => array(

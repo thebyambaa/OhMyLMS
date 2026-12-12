@@ -71,6 +71,14 @@ final class Registry {
 				throw new \InvalidArgumentException( 'Missing callback: ' . $callback ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Developer-facing registration error; not output here.
 			}
 		}
+		if ( 'question' === $kind ) {
+			foreach ( (array) ( $definition['variant_settings'] ?? array() ) as $key => $variant ) {
+				$choices = is_array( $variant ) ? ( $variant['choices'] ?? null ) : null;
+				if ( ! is_string( $key ) || ! preg_match( '/^[a-z][a-z0-9_]*$/D', $key ) || ! is_array( $choices ) || ! $choices || array_filter( $choices, static fn( $choice ) => ! is_string( $choice ) ) ) {
+					throw new \InvalidArgumentException( 'Invalid variant setting.' );
+				}
+			}
+		}
 		if ( 'layout' === $kind && ( ! isset( $definition['contexts'] ) || array_diff( $definition['contexts'], array( 'course', 'chapter', 'lesson', 'quiz' ) ) ) ) {
 			throw new \InvalidArgumentException( 'Invalid layout contexts.' );
 		}
@@ -85,6 +93,17 @@ final class Registry {
 	public static function get( $kind, $id ) {
 		return self::$items[ $kind ][ $id ] ?? null; }
 	/**
+	 * Variant settings a question type declares: key => array( 'choices' => string[], 'default' => string, 'label' => string, 'message' => string ).
+	 * One declaration drives validation, the learner-visible settings and the editor manifest.
+	 *
+	 * @param string $type Question type.
+	 * @return array<string,array>
+	 */
+	public static function variant_settings( $type ) {
+		$definition = self::get( 'question', $type );
+		return is_array( $definition ) ? (array) ( $definition['variant_settings'] ?? array() ) : array();
+	}
+	/**
 	 * All for Registry.
 	 *
 	 * @param mixed $kind Kind.
@@ -98,7 +117,7 @@ final class Registry {
 		$result = array();
 		foreach ( self::$items as $kind => $items ) {
 			foreach ( $items as $id => $definition ) {
-				$result[ $kind ][ $id ] = array_intersect_key( $definition, array_flip( array( 'label', 'contexts', 'editor' ) ) );
+				$result[ $kind ][ $id ] = array_intersect_key( $definition, array_flip( array( 'label', 'contexts', 'editor', 'variant_settings' ) ) );
 			}
 		}
 		return $result;

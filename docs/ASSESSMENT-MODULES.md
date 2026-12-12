@@ -28,6 +28,21 @@ window.ohmylms.extensions.registerQuestionEditor('my-question', {
 
 `MyQuestionEditor` receives `{ question, value, onChange }`. `value` contains question settings; `onChange(settingsPatch)` merges settings through the existing authoring store and keeps the registered type ID. The existing server manifest controls which custom types are available. Register frontend validators and dynamic mount adapters through `ohmylms/interactivity`. See [EXTENSIONS.md](EXTENSIONS.md) and [INTERACTIVITY.md](INTERACTIVITY.md) for full registration contracts. Custom types retain the current selection and preview behavior; the static form dropdown/preview renderer is not an automatic plugin registry.
 
+### Variant settings
+
+A type can offer a presentation choice, such as how blanks are filled or how matches are drawn, without becoming a new type. Declare it once in the registration:
+
+```php
+'variant_settings' => array(
+    'blank_mode' => array(
+        'choices' => array( '', 'drag', 'type' ),
+        'message' => __( 'Choose how learners fill the blanks.', 'ohmylms' ),
+    ),
+),
+```
+
+That one entry makes the question API reject any other value (422 `ohmylms_question_invalid_settings`, naming `settings.<key>`), sends the setting to learners in the frozen question view, and lists it in the extension manifest for the editor. `choices` must be a non-empty list of strings. Registration throws if a declaration is malformed. Built-in uses are `blank_mode` on fill-in-the-blank and `match_layout` on matching.
+
 For a new built-in authoring component, add its factory to the appropriate module interface and its runtime contract to that module's manifest. For question form types, update `questionBlocks.mjs`, the appropriate answer controls and preview renderer. Keep bank management in the bank module and player interactions in the player module.
 
 ## Interactive question types

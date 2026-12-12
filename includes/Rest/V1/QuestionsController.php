@@ -1460,11 +1460,13 @@ class QuestionsController extends RestController {
 				);
 			}
 		}
-		if ( isset( $settings['blank_mode'] ) && ! in_array( $settings['blank_mode'], array( '', 'drag', 'type' ), true ) ) {
-			return $this->invalid( 'ohmylms_question_invalid_settings', __( 'Choose how learners fill the blanks.', 'ohmylms' ), 'settings.blank_mode' );
-		}
-		if ( isset( $settings['match_layout'] ) && ! in_array( $settings['match_layout'], array( 'wire', 'grid' ), true ) ) {
-			return $this->invalid( 'ohmylms_question_invalid_settings', __( 'Choose a matching layout.', 'ohmylms' ), 'settings.match_layout' );
+		// A variant key is checked whichever type carries it, so a stray value is never stored.
+		foreach ( array_keys( Registry::all( 'question' ) ) as $type_id ) {
+			foreach ( Registry::variant_settings( $type_id ) as $key => $variant ) {
+				if ( isset( $settings[ $key ] ) && ! in_array( $settings[ $key ], $variant['choices'], true ) ) {
+					return $this->invalid( 'ohmylms_question_invalid_settings', $variant['message'] ?? __( 'Choose one of the available options.', 'ohmylms' ), "settings.$key" );
+				}
+			}
 		}
 
 		return true;

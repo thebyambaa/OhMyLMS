@@ -9,6 +9,17 @@ use OhMyLMS\Extensions\QuestionTypes as Q;
 use OhMyLMS\Extensions\Registry as R;
 
 require dirname( __DIR__ ) . '/vendor/autoload.php';
+if ( ! function_exists( '__' ) ) {
+	/**
+	 * Translation stand-in: the registry declares translated messages.
+	 *
+	 * @param string $text Text.
+	 * @return string
+	 */
+	function __( $text ) {
+		return $text;
+	}
+}
 /**
  * Return correct options for the fixture question.
  *
