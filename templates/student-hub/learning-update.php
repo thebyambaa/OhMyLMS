@@ -16,7 +16,18 @@ defined( 'ABSPATH' ) || exit;
 $update_preview = ! empty( $update_preview );
 ?>
 <section class="oml-hub-card oml-hub-settings-card oml-hub-class-panel oml-learning-update" aria-labelledby="oml-learning-update-title">
-	<h2 id="oml-learning-update-title"><?php echo esc_html( $update_preview ? __( 'Learning update preview', 'ohmylms' ) : __( 'Learning update', 'ohmylms' ) ); ?></h2>
+	<h2 id="oml-learning-update-title">
+		<?php
+		if ( $update_preview ) {
+			esc_html_e( 'Learning update preview', 'ohmylms' );
+		} elseif ( '' !== trim( (string) $update_name ) ) {
+			/* translators: %s: learner name. */
+			echo esc_html( sprintf( __( 'Learning update for %s', 'ohmylms' ), $update_name ) );
+		} else {
+			esc_html_e( 'Learning update', 'ohmylms' );
+		}
+		?>
+	</h2>
 	<?php if ( $update_preview ) : ?>
 		<p class="oml-hub-family-meta">
 			<?php
@@ -52,8 +63,8 @@ $update_preview = ! empty( $update_preview );
 			<?php endif; ?>
 			<?php foreach ( $update['shared'] as $update_post ) : ?>
 				<div class="oml-journal-post-body">
-					<?php ohmylms_get_template( 'student-hub/journal-items.php', array( 'journal_post' => $update_post ) ); ?>
 					<p class="oml-journal-caption"><?php echo esc_html( $update_post['caption'] ); ?></p>
+					<?php ohmylms_get_template( 'student-hub/journal-items.php', array( 'journal_post' => $update_post ) ); ?>
 				</div>
 			<?php endforeach; ?>
 		<?php endif; ?>
