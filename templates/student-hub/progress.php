@@ -16,12 +16,12 @@ $progress_next = $progress['next'];
 $progress_tabs = Hub::settings()['tabs'];
 ?>
 <h1><?php esc_html_e( 'My progress', 'ohmylms' ); ?></h1>
-<section class="oml-hub-card oml-progress" aria-labelledby="oml-progress-title">
+<section class="oml-hub-card oml-my-progress" aria-labelledby="oml-progress-title">
 	<h2 id="oml-progress-title"><?php esc_html_e( 'Where you are', 'ohmylms' ); ?></h2>
 	<?php if ( ! $progress['started'] ) : ?>
 		<p><?php esc_html_e( 'You have not started any skills yet. Answer a quiz, a lesson check or a practice question and your progress will show here.', 'ohmylms' ); ?></p>
 	<?php else : ?>
-		<ul class="oml-progress-counts">
+		<ul class="oml-my-progress-counts">
 			<li><strong><?php echo esc_html( (int) $progress['counts']['mastered'] ); ?></strong> <?php esc_html_e( 'mastered', 'ohmylms' ); ?></li>
 			<li><strong><?php echo esc_html( (int) $progress['counts']['proficient'] ); ?></strong> <?php esc_html_e( 'proficient', 'ohmylms' ); ?></li>
 			<li><strong><?php echo esc_html( (int) $progress['counts']['practising'] ); ?></strong> <?php esc_html_e( 'still practising', 'ohmylms' ); ?></li>
@@ -40,7 +40,7 @@ $progress_tabs = Hub::settings()['tabs'];
 		</p>
 	<?php endif; ?>
 </section>
-<section class="oml-hub-card oml-progress" aria-labelledby="oml-progress-next-title">
+<section class="oml-hub-card oml-my-progress" aria-labelledby="oml-progress-next-title">
 	<h2 id="oml-progress-next-title"><?php esc_html_e( 'Your next step', 'ohmylms' ); ?></h2>
 	<?php if ( $progress_next ) : ?>
 		<p><strong><?php echo esc_html( $progress_next['skill'] ); ?></strong></p>
@@ -51,9 +51,9 @@ $progress_tabs = Hub::settings()['tabs'];
 	<?php endif; ?>
 </section>
 <?php if ( $progress['work'] ) : ?>
-	<section class="oml-hub-card oml-progress" aria-labelledby="oml-progress-work-title">
+	<section class="oml-hub-card oml-my-progress" aria-labelledby="oml-progress-work-title">
 		<h2 id="oml-progress-work-title"><?php esc_html_e( 'Work your teacher approved', 'ohmylms' ); ?></h2>
-		<ul class="oml-progress-work">
+		<ul class="oml-my-progress-work">
 			<?php foreach ( $progress['work'] as $progress_post ) : ?>
 				<li>
 					<p><strong><?php echo esc_html( '' !== $progress_post['caption'] ? $progress_post['caption'] : __( 'Journal work', 'ohmylms' ) ); ?></strong></p>
