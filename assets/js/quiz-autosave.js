@@ -27,6 +27,7 @@
 		var timers = {};
 		var pending = {};
 		var closed = false;
+		var held = false;
 		var status = document.createElement( 'span' );
 		status.className = 'ohmylms-autosave-status';
 		status.setAttribute( 'role', 'status' );
@@ -95,7 +96,7 @@
 		}
 
 		function send( questionId, attempt ) {
-			if ( closed ) return;
+			if ( closed || held ) return;
 			var response = collect( questionId );
 			var body = JSON.stringify( {
 				question_id: Number( questionId ),
@@ -200,6 +201,18 @@
 			);
 		} );
 		window.addEventListener( 'online', saveChanged );
+		// Submitting sends every answer with the form, so saves still waiting would only reach a finished
+		// attempt (409). Hold them while a submission starts; if it is cancelled, saving resumes.
+		root.addEventListener( 'ohmylms:quiz-before-submit', function () {
+			held = true;
+			Object.keys( timers ).forEach( function ( questionId ) {
+				clearTimeout( timers[ questionId ] );
+			} );
+			setTimeout( function () {
+				held = false;
+				saveChanged();
+			}, 4000 );
+		} );
 		root.addEventListener(
 			'ohmylms:quiz-unmounted',
 			function () {

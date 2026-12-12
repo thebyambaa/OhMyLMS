@@ -77,12 +77,16 @@ test.afterAll( () => {
 async function login( page, user, redirect = '' ) {
 	await page.goto(
 		'/wp-login.php' +
-			( redirect ? `?redirect_to=${ encodeURIComponent( redirect ) }` : '' )
+			( redirect
+				? `?redirect_to=${ encodeURIComponent( redirect ) }`
+				: '' )
 	);
 	await page.locator( '#user_login' ).fill( user.login );
 	await page.locator( '#user_pass' ).fill( user.password );
 	await page.locator( '#wp-submit' ).click();
-	await page.waitForURL( ( url ) => ! url.pathname.endsWith( 'wp-login.php' ) );
+	await page.waitForURL(
+		( url ) => ! url.pathname.endsWith( 'wp-login.php' )
+	);
 }
 
 function track( page, label ) {
@@ -128,8 +132,12 @@ async function completeDraft( page, type ) {
 				.fill( '7' );
 			break;
 		case 'categorize':
-			await form.getByRole( 'textbox', { name: 'Group 1' } ).fill( 'Even' );
-			await form.getByRole( 'textbox', { name: 'Group 2' } ).fill( 'Odd' );
+			await form
+				.getByRole( 'textbox', { name: 'Group 1' } )
+				.fill( 'Even' );
+			await form
+				.getByRole( 'textbox', { name: 'Group 2' } )
+				.fill( 'Odd' );
 			await form.getByRole( 'combobox', { name: /Even/ } ).fill( '2' );
 			await page.keyboard.press( 'Enter' );
 			await form.getByRole( 'combobox', { name: /Odd/ } ).fill( '3' );
@@ -139,7 +147,9 @@ async function completeDraft( page, type ) {
 			await form
 				.getByRole( 'textbox', { name: /^Correct answer/ } )
 				.fill( '2 + 3' );
-			await form.getByRole( 'textbox', { name: /^Correct answer/ } ).blur();
+			await form
+				.getByRole( 'textbox', { name: /^Correct answer/ } )
+				.blur();
 			break;
 		case 'labeling':
 		case 'hotspot':
@@ -160,89 +170,102 @@ test( 'every built-in type is created, edited, previewed and saved in the new ed
 } ) => {
 	track( page, 'editor' );
 	await login( page, state.users.admin );
-	const only = ( process.env.OHMYLMS_TYPES || '' ).split( ',' ).filter( Boolean );
+	const only = ( process.env.OHMYLMS_TYPES || '' )
+		.split( ',' )
+		.filter( Boolean );
 	for ( const type of Object.keys( TYPES ).filter(
 		( id ) => ! only.length || only.includes( id )
 	) ) {
 		const name = `${ state.tag } ${ TYPES[ type ].name }`;
 		for ( let attempt = 1; attempt <= 2 && ! created[ type ]; attempt++ ) {
-		try {
-			await page.goto(
-				`/wp-admin/admin.php?page=ohmylms-app#/content-hub/question-bank/new?type=${ type }&name=${ encodeURIComponent(
-					name
-				) }`
-			);
-			await expect(
-				page.getByRole( 'heading', { name: /^New question:/ } )
-			).toBeVisible( { timeout: 20000 } );
-			await expect(
-				page.getByText( /No editor is available/ )
-			).toHaveCount( 0 );
-			await expect(
-				page.getByText( 'This extension could not be displayed.' )
-			).toHaveCount( 0 );
-			await expect(
-				page.getByText( 'Loading editor…' )
-			).toHaveCount( 0, { timeout: 20000 } );
-			await completeDraft( page, type );
-			const hint = page.getByRole( 'textbox', { name: 'Hint' } );
-			if ( await hint.count() ) {
-				await hint.fill( `Hint for ${ type }` );
-			}
-			await page.getByRole( 'button', { name: 'Save question' } ).click();
-			await expect(
-				page.getByText( 'Question created.' ).first()
-			).toBeVisible( { timeout: 20000 } );
-			await expect( page ).toHaveURL( SAVED_URL );
-			const id = Number( page.url().match( SAVED_URL )[ 1 ] );
+			try {
+				await page.goto(
+					`/wp-admin/admin.php?page=ohmylms-app#/content-hub/question-bank/new?type=${ type }&name=${ encodeURIComponent(
+						name
+					) }`
+				);
+				await expect(
+					page.getByRole( 'heading', { name: /^New question:/ } )
+				).toBeVisible( { timeout: 20000 } );
+				await expect(
+					page.getByText( /No editor is available/ )
+				).toHaveCount( 0 );
+				await expect(
+					page.getByText( 'This extension could not be displayed.' )
+				).toHaveCount( 0 );
+				await expect( page.getByText( 'Loading editor…' ) ).toHaveCount(
+					0,
+					{ timeout: 20000 }
+				);
+				await completeDraft( page, type );
+				const hint = page.getByRole( 'textbox', { name: 'Hint' } );
+				if ( await hint.count() ) {
+					await hint.fill( `Hint for ${ type }` );
+				}
+				await page
+					.getByRole( 'button', { name: 'Save question' } )
+					.click();
+				await expect(
+					page.getByText( 'Question created.' ).first()
+				).toBeVisible( { timeout: 20000 } );
+				await expect( page ).toHaveURL( SAVED_URL );
+				const id = Number( page.url().match( SAVED_URL )[ 1 ] );
 
-			// Edit and save again: a new version.
-			const name2 = page.getByRole( 'textbox', { name: 'Name' } );
-			await name2.fill( `${ name } (edited)` );
-			await page.getByRole( 'button', { name: 'Save question' } ).click();
-			await expect(
-				page.getByText( 'Question saved.' ).first()
-			).toBeVisible( { timeout: 20000 } );
-			await expect( page.getByText( /^Type: .* · v2 ·/ ) ).toBeVisible();
+				// Edit and save again: a new version.
+				const name2 = page.getByRole( 'textbox', { name: 'Name' } );
+				await name2.fill( `${ name } (edited)` );
+				await page
+					.getByRole( 'button', { name: 'Save question' } )
+					.click();
+				await expect(
+					page.getByText( 'Question saved.' ).first()
+				).toBeVisible( { timeout: 20000 } );
+				await expect(
+					page.getByText( /^Type: .* · v2 ·/ )
+				).toBeVisible();
 
-			// Preview in the learner player.
-			if ( KNOWN_PREVIEW_FAULTS[ type ] ) {
-				known.push( `${ type }: ${ KNOWN_PREVIEW_FAULTS[ type ] }` );
+				// Preview in the learner player.
+				if ( KNOWN_PREVIEW_FAULTS[ type ] ) {
+					known.push(
+						`${ type }: ${ KNOWN_PREVIEW_FAULTS[ type ] }`
+					);
+					created[ type ] = id;
+					continue;
+				}
+				await page
+					.getByRole( 'button', { name: 'Preview as a learner' } )
+					.click();
+				const frame = page.frameLocator(
+					'iframe[title="Learner preview of the question"]'
+				);
+				await expect(
+					frame.locator( '.ohmylms-question-preview-content' )
+				).toBeVisible( { timeout: 20000 } );
+				await expect(
+					frame.locator( '.ohmylms-quiz-box' )
+				).toHaveCount( 1 );
+				const markup = await frame
+					.locator( '.ohmylms-question-preview-content' )
+					.innerHTML();
+				if ( /Fatal error|Warning:|Notice:/.test( markup ) ) {
+					problems.push( `${ type }: PHP output in the preview` );
+				}
 				created[ type ] = id;
-				continue;
+			} catch ( error ) {
+				if ( 1 === attempt ) {
+					retried.push(
+						`${ type }: ${ error.message.split( '\n' )[ 0 ] }`
+					);
+					continue;
+				}
+				problems.push(
+					`${ type }: ${ error.message.split( '\n' )[ 0 ] } at ${ page.url() }`
+				);
+				await page.screenshot( {
+					path: `test-results/question-editor-${ type }.png`,
+					fullPage: true,
+				} );
 			}
-			await page
-				.getByRole( 'button', { name: 'Preview as a learner' } )
-				.click();
-			const frame = page.frameLocator(
-				'iframe[title="Learner preview of the question"]'
-			);
-			await expect(
-				frame.locator( '.ohmylms-question-preview-content' )
-			).toBeVisible( { timeout: 20000 } );
-			await expect(
-				frame.locator( '.ohmylms-quiz-box' )
-			).toHaveCount( 1 );
-			const markup = await frame
-				.locator( '.ohmylms-question-preview-content' )
-				.innerHTML();
-			if ( /Fatal error|Warning:|Notice:/.test( markup ) ) {
-				problems.push( `${ type }: PHP output in the preview` );
-			}
-			created[ type ] = id;
-		} catch ( error ) {
-			if ( 1 === attempt ) {
-				retried.push( `${ type }: ${ error.message.split( '\n' )[ 0 ] }` );
-				continue;
-			}
-			problems.push(
-				`${ type }: ${ error.message.split( '\n' )[ 0 ] } at ${ page.url() }`
-			);
-			await page.screenshot( {
-				path: `test-results/question-editor-${ type }.png`,
-				fullPage: true,
-			} );
-		}
 		}
 	}
 	fs.writeFileSync(
@@ -254,7 +277,9 @@ test( 'every built-in type is created, edited, previewed and saved in the new ed
 		)
 	);
 	expect( problems ).toEqual( [] );
-	expect( Object.keys( created ) ).toHaveLength( Object.keys( TYPES ).length );
+	expect( Object.keys( created ) ).toHaveLength(
+		Object.keys( TYPES ).length
+	);
 } );
 
 /** Open a collapsed panel of the block editor's document sidebar. */
@@ -290,6 +315,8 @@ async function openQuizEditor( page ) {
  * When the first test did not run (for example `-g "placed in a quiz"`), create one approved question of
  * every built-in type through the REST API instead of the question editor.
  */
+let seededByApi = false;
+
 async function seedQuestions( page ) {
 	const seeded = await page.evaluate(
 		async ( { types, tag } ) => {
@@ -300,7 +327,10 @@ async function seedQuestions( page ) {
 					const saved = await window.wp.apiFetch( {
 						path: '/ohmylms/v1/questions',
 						method: 'POST',
-						data: { ...body, name: `${ tag } ${ definition.name }` },
+						data: {
+							...body,
+							name: `${ tag } ${ definition.name }`,
+						},
 					} );
 					await window.wp.apiFetch( {
 						path: `/ohmylms/v1/questions/${ saved.id }/approve`,
@@ -317,6 +347,7 @@ async function seedQuestions( page ) {
 		{ types: TYPES, tag: state.tag }
 	);
 	Object.assign( created, seeded );
+	seededByApi = true;
 	expect( seeded[ 'single-choice' ] ).toBeTruthy();
 	expect( seeded[ 'multiple-choice' ] ).toBeTruthy();
 }
@@ -348,7 +379,9 @@ test( 'the questions are placed in a quiz with marks, a section and a random poo
 	await picker
 		.getByLabel( 'Search', { exact: true } )
 		.fill( `${ state.tag } Which number` );
-	await picker.getByRole( 'checkbox', { name: /Which number is even/ } ).check();
+	await picker
+		.getByRole( 'checkbox', { name: /Which number is even/ } )
+		.check();
 	await picker
 		.getByRole( 'checkbox', { name: /Which numbers are even/ } )
 		.check();
@@ -371,7 +404,10 @@ test( 'the questions are placed in a quiz with marks, a section and a random poo
 		.toBe( 2 );
 	// The rest through the same placement route.
 	const rest = Object.entries( created )
-		.filter( ( [ type ] ) => ! [ 'single-choice', 'multiple-choice' ].includes( type ) )
+		.filter(
+			( [ type ] ) =>
+				! [ 'single-choice', 'multiple-choice' ].includes( type )
+		)
 		.map( ( [ , id ] ) => id );
 	await page.evaluate(
 		async ( { quiz, ids } ) => {
@@ -407,8 +443,12 @@ test( 'the questions are placed in a quiz with marks, a section and a random poo
 	await settings
 		.getByRole( 'textbox', { name: 'Section 1 title' } )
 		.fill( 'Choice questions' );
-	const row = ( pattern ) => settings.locator( 'tr' ).filter( { hasText: pattern } );
-	for ( const pattern of [ /Which number is even/, /Which numbers are even/ ] ) {
+	const row = ( pattern ) =>
+		settings.locator( 'tr' ).filter( { hasText: pattern } );
+	for ( const pattern of [
+		/Which number is even/,
+		/Which numbers are even/,
+	] ) {
 		await row( pattern )
 			.getByRole( 'combobox' )
 			.selectOption( { label: 'Choice questions' } );
@@ -452,9 +492,7 @@ test( 'the questions are placed in a quiz with marks, a section and a random poo
 		.getByRole( 'combobox', { name: 'Skill', exact: true } )
 		.selectOption( { label: `${ state.tag } skill` } );
 	await settings.getByRole( 'button', { name: 'Save pools' } ).click();
-	await expect(
-		page.getByText( /Pools saved/ ).first()
-	).toBeVisible();
+	await expect( page.getByText( /Pools saved/ ).first() ).toBeVisible();
 
 	// Publish.
 	const published = await page.evaluate( async ( quiz ) => {
@@ -471,7 +509,9 @@ test( 'the questions are placed in a quiz with marks, a section and a random poo
 	}, state.quiz );
 	expect( published.error ).toBeUndefined();
 	state.quiz_url = published.permalink;
-	expect( pageErrors.filter( ( line ) => line.startsWith( 'quiz' ) ) ).toEqual( [] );
+	expect(
+		pageErrors.filter( ( line ) => line.startsWith( 'quiz' ) )
+	).toEqual( [] );
 } );
 
 test( 'the learner takes the quiz and the saved questions play and grade', async ( {
@@ -493,15 +533,35 @@ test( 'the learner takes the quiz and the saved questions play and grade', async
 			has: page.locator( `.question-type-${ type }` ),
 			hasNotText: '1 + 1 = 2',
 		} );
-	await box( 'single-choice' ).getByText( 'Option 1', { exact: true } ).click();
-	await box( 'multiple-choice' ).getByText( 'Option 1', { exact: true } ).click();
+	// The editor names its first options "Option 1"; the REST fixtures use their own first answers.
+	const first = ( type ) =>
+		seededByApi ? TYPES[ type ].options[ 0 ].answer : 'Option 1';
+	await box( 'single-choice' )
+		.getByText( first( 'single-choice' ), { exact: true } )
+		.click();
+	await box( 'multiple-choice' )
+		.getByText( first( 'multiple-choice' ), { exact: true } )
+		.click();
 	await box( 'true-false' ).getByText( 'True', { exact: true } ).click();
 	await box( 'statement' ).locator( 'input[type="text"]' ).fill( '4' );
-	await box( 'fill-in-the-blank' ).locator( 'input[type="text"]' ).first().fill( 'Paris' );
+	await box( 'fill-in-the-blank' )
+		.locator( 'input[type="text"]' )
+		.first()
+		.fill( 'Paris' );
 	await box( 'short-text' ).locator( 'input[type="text"]' ).fill( 'Red' );
 	await box( 'long-text' ).locator( 'textarea' ).fill( 'Light scatters.' );
-	await box( 'numerical' ).locator( 'input[type="text"], input[type="number"]' ).first().fill( '7' );
-	await box( 'text-entry' ).locator( 'input[type="text"]' ).first().fill( 'Answer' );
+	await box( 'numerical' )
+		.locator( 'input[type="text"], input[type="number"]' )
+		.first()
+		.fill( '7' );
+	await box( 'text-entry' )
+		.locator( 'input[type="text"]' )
+		.first()
+		.fill(
+			seededByApi
+				? TYPES[ 'text-entry' ].settings.accepted[ 0 ]
+				: 'Answer'
+		);
 	const pooled = boxes.filter( { hasText: '1 + 1 = 2' } );
 	await pooled.getByText( 'True', { exact: true } ).click();
 	page.on( 'dialog', ( dialog ) => dialog.accept() );
@@ -509,22 +569,40 @@ test( 'the learner takes the quiz and the saved questions play and grade', async
 		page.waitForNavigation( { timeout: 60000 } ),
 		page.locator( '.ohmylms-button.quiz-submit' ).first().click(),
 	] );
-	const result = JSON.parse( fixture( 'attempt', state.tag ).trim().split( '\n' ).pop() );
+	const result = JSON.parse(
+		fixture( 'attempt', state.tag ).trim().split( '\n' ).pop()
+	);
 	fs.writeFileSync(
 		`test-results/question-editor-attempt-${ state.tag }.json`,
 		JSON.stringify( { result, pageErrors, failedRequests }, null, 2 )
 	);
 	const byType = Object.fromEntries(
-		result.answers.map( ( answer ) => [ answer.type + ':' + answer.question_id, answer ] )
+		result.answers.map( ( answer ) => [
+			answer.type + ':' + answer.question_id,
+			answer,
+		] )
 	);
 	const answer = ( type ) =>
-		result.answers.find( ( row ) => row.type === type && Number( row.question_id ) === created[ type ] );
+		result.answers.find(
+			( row ) =>
+				row.type === type &&
+				Number( row.question_id ) === created[ type ]
+		);
 	expect( result.attempt ).toBeTruthy();
 	expect( result.answers.length ).toBe( Object.keys( created ).length + 1 );
 	expect( Number( answer( 'single-choice' ).achive_mark ) ).toBe( 3 );
 	expect( Number( answer( 'single-choice' ).question_marks ) ).toBe( 3 );
-	for ( const type of [ 'multiple-choice', 'true-false', 'statement', 'fill-in-the-blank', 'numerical', 'text-entry' ] ) {
-		expect( Number( answer( type ).achive_mark ), type ).toBeGreaterThan( 0 );
+	for ( const type of [
+		'multiple-choice',
+		'true-false',
+		'statement',
+		'fill-in-the-blank',
+		'numerical',
+		'text-entry',
+	] ) {
+		expect( Number( answer( type ).achive_mark ), type ).toBeGreaterThan(
+			0
+		);
 	}
 	for ( const type of [ 'poll', 'slide', 'word-cloud', 'flashcards' ] ) {
 		expect( Number( answer( type ).question_marks ), type ).toBe( 0 );
