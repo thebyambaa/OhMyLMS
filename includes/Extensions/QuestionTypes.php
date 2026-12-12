@@ -55,6 +55,10 @@ final class QuestionTypes {
 								),
 								'message' => __( 'Choose a matching layout.', 'ohmylms' ),
 							),
+							'scoring'      => self::scoring_variant(),
+						),
+						'reorder'           => array(
+							'scoring' => self::scoring_variant(),
 						),
 					)[ $type ] ?? array(),
 					'label'           => ucwords( str_replace( '-', ' ', $type ) ),
@@ -76,6 +80,23 @@ final class QuestionTypes {
 				)
 			);
 		}
+	}
+	/**
+	 * The scoring variant shared by the types whose answer is a set of placements.
+	 *
+	 * @return array Variant declaration for the registry.
+	 */
+	private static function scoring_variant() {
+		return array(
+			'choices' => array( 'all', 'partial' ),
+			'default' => 'all',
+			'label'   => __( 'Scoring', 'ohmylms' ),
+			'labels'  => array(
+				'all'     => __( 'All or nothing', 'ohmylms' ),
+				'partial' => __( 'Part of the points for each correct placement', 'ohmylms' ),
+			),
+			'message' => __( 'Choose how this question is scored.', 'ohmylms' ),
+		);
 	}
 	/** Mathematics types: tolerance-based numerical answers and structured multi-part questions. */
 	public static function register_math() {
@@ -220,6 +241,15 @@ final class QuestionTypes {
 		}
 	}
 	/**
+	 * Whether a placement question gives part of the points for each correct placement.
+	 *
+	 * @param object $question Question being graded.
+	 * @return bool
+	 */
+	private static function scores_partially( $question ) {
+		return method_exists( $question, 'get_settings' ) && 'partial' === ( $question->get_settings()['scoring'] ?? 'all' );
+	}
+	/**
 	 * Grade builtin for Question types.
 	 *
 	 * @param mixed $type Type.
@@ -265,11 +295,34 @@ final class QuestionTypes {
 		$correct = false;
 		if ( 'matching' === $type ) {
 			$correct = count( $options ) > 0 && count( $answer ) === count( $options );
+			$hits    = 0;
 			foreach ( $options as $option ) {
-				$correct = $correct && isset( $answer[ $option['id'] ] ) && $answer[ $option['id'] ] === (string) $option['id'];
+				$placed  = isset( $answer[ $option['id'] ] ) && $answer[ $option['id'] ] === (string) $option['id'];
+				$hits   += $placed ? 1 : 0;
+				$correct = $correct && $placed;
+			}
+			if ( ! $correct && self::scores_partially( $question ) && count( $options ) > 0 ) {
+				return array(
+					'correct'  => false,
+					'fraction' => $hits / count( $options ),
+					'manual'   => false,
+				);
 			}
 		} elseif ( 'reorder' === $type ) {
-			$correct = count( $options ) > 0 && array_values( $answer ) === array_map( 'strval', array_column( $options, 'id' ) );
+			$expected = array_map( 'strval', array_column( $options, 'id' ) );
+			$given    = array_values( $answer );
+			$correct  = count( $options ) > 0 && $given === $expected;
+			if ( ! $correct && self::scores_partially( $question ) && count( $options ) > 0 && count( $given ) === count( $expected ) ) {
+				$hits = 0;
+				foreach ( $expected as $position => $id ) {
+					$hits += $id === $given[ $position ] ? 1 : 0;
+				}
+				return array(
+					'correct'  => false,
+					'fraction' => $hits / count( $expected ),
+					'manual'   => false,
+				);
+			}
 		} else {
 			// Correctness comes from the options of the object being graded (a frozen version
 			// in the versioned engine), never from the current answer tables.
