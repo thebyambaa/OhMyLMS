@@ -69,6 +69,7 @@
 }
 
 @media (max-width: 640px) {
+
 	.oml-review-item {
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -114,4 +115,9 @@
 	height: 100%;
 	color: var(--oml-danger);
 	pointer-events: none;
+}
+
+/* Score corrections: the note first, then who made it and when on a line of their own. */
+.oml-review .oml-review-history li .oml-dash-note {
+	display: block;
 }
