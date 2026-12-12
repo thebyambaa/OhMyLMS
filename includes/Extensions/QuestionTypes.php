@@ -35,12 +35,24 @@ final class QuestionTypes {
 						'fill-in-the-blank' => array(
 							'blank_mode' => array(
 								'choices' => array( '', 'drag', 'type' ),
+								'default' => 'type',
+								'label'   => __( 'How learners fill the blanks', 'ohmylms' ),
+								'labels'  => array(
+									'type' => __( 'Type the answers', 'ohmylms' ),
+									'drag' => __( 'Drag the answers from a word bank', 'ohmylms' ),
+								),
 								'message' => __( 'Choose how learners fill the blanks.', 'ohmylms' ),
 							),
 						),
 						'matching'          => array(
 							'match_layout' => array(
 								'choices' => array( 'wire', 'grid' ),
+								'default' => 'wire',
+								'label'   => __( 'Matching layout', 'ohmylms' ),
+								'labels'  => array(
+									'wire' => __( 'Connect with lines', 'ohmylms' ),
+									'grid' => __( 'Choose from a grid', 'ohmylms' ),
+								),
 								'message' => __( 'Choose a matching layout.', 'ohmylms' ),
 							),
 						),

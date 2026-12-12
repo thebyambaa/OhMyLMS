@@ -32,6 +32,7 @@ import { VariableChips, variableNames } from './VariableChips';
 import { insertIntoStatement } from './formulaInput.mjs';
 import { QuestionLivePreview } from './QuestionLivePreview';
 import { QuestionSourceSwitch } from './QuestionSourceSwitch';
+import { variantSettings } from './variantSettings.mjs';
 import {
 	allowedSources,
 	editorDeliveries,
@@ -205,41 +206,26 @@ export function MultipleChoiceFields( {
 								) }
 							</p>
 						) }
-						{ question.settings.type === 'matching' && (
+						{ variantSettings(
+							question.settings.type,
+							question.settings
+						).map( ( variant ) => (
 							<SelectControl
-								label={ __( 'Player layout', 'ohmylms' ) }
-								value={
-									question.settings.match_layout === 'grid'
-										? 'grid'
-										: 'wire'
-								}
-								options={ [
-									{
-										value: 'wire',
-										label: __(
-											'Wire — draw a line between pairs',
-											'ohmylms'
-										),
-									},
-									{
-										value: 'grid',
-										label: __(
-											'Grid — place tiles under definitions',
-											'ohmylms'
-										),
-									},
-								] }
-								onChange={ ( layout ) =>
+								key={ variant.key }
+								label={ variant.label }
+								value={ variant.value }
+								options={ variant.options }
+								onChange={ ( choice ) =>
 									onChange?.( {
 										settings: {
 											...question.settings,
-											match_layout: layout,
+											[ variant.key ]: choice,
 										},
 									} )
 								}
 								__nextHasNoMarginBottom
 							/>
-						) }
+						) ) }
 						{ [ 'short-text', 'long-text' ].includes(
 							question.settings.type
 						) ? (

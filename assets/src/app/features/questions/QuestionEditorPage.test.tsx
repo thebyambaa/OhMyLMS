@@ -92,7 +92,42 @@ const numberQuestion: QuestionDetail = {
 	options: [],
 };
 
+// The server declares presentation variants once; the editor builds its controls from them.
+const variantManifest = {
+	question: {
+		'fill-in-the-blank': {
+			variant_settings: {
+				blank_mode: {
+					choices: [ '', 'drag', 'type' ],
+					default: 'type',
+					label: 'How learners fill the blanks',
+					labels: {
+						type: 'Type the answers',
+						drag: 'Drag the answers from a word bank',
+					},
+				},
+			},
+		},
+		matching: {
+			variant_settings: {
+				match_layout: {
+					choices: [ 'wire', 'grid' ],
+					default: 'wire',
+					label: 'Matching layout',
+					labels: {
+						wire: 'Connect with lines',
+						grid: 'Choose from a grid',
+					},
+				},
+			},
+		},
+	},
+};
+
 beforeEach( () => {
+	(
+		window as { ohmylmsExtensionManifest?: unknown }
+	 ).ohmylmsExtensionManifest = variantManifest;
 	vi.resetAllMocks();
 	loadQuestion( question );
 	vi.mocked( api.listQuestionTypes ).mockResolvedValue( types );

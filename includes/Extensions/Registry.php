@@ -74,7 +74,11 @@ final class Registry {
 		if ( 'question' === $kind ) {
 			foreach ( (array) ( $definition['variant_settings'] ?? array() ) as $key => $variant ) {
 				$choices = is_array( $variant ) ? ( $variant['choices'] ?? null ) : null;
-				if ( ! is_string( $key ) || ! preg_match( '/^[a-z][a-z0-9_]*$/D', $key ) || ! is_array( $choices ) || ! $choices || array_filter( $choices, static fn( $choice ) => ! is_string( $choice ) ) ) {
+				$labels  = is_array( $variant ) ? ( $variant['labels'] ?? array() ) : array();
+				$default = is_array( $variant ) ? ( $variant['default'] ?? null ) : null;
+				if ( ! is_string( $key ) || ! preg_match( '/^[a-z][a-z0-9_]*$/D', $key ) || ! is_array( $choices ) || ! $choices || array_filter( $choices, static fn( $choice ) => ! is_string( $choice ) )
+					|| ! is_array( $labels ) || array_diff_key( $labels, array_flip( $choices ) ) || array_filter( $labels, static fn( $label ) => ! is_string( $label ) )
+					|| ( null !== $default && ! in_array( $default, $choices, true ) ) ) {
 					throw new \InvalidArgumentException( 'Invalid variant setting.' );
 				}
 			}
@@ -93,7 +97,8 @@ final class Registry {
 	public static function get( $kind, $id ) {
 		return self::$items[ $kind ][ $id ] ?? null; }
 	/**
-	 * Variant settings a question type declares: key => array( 'choices' => string[], 'default' => string, 'label' => string, 'message' => string ).
+	 * Variant settings a question type declares: key => array( 'choices' => string[], 'default' => string, 'label' => string, 'labels' => choice => label, 'message' => string ).
+	 * A choice with a label is offered by the editors; a choice without one (such as the legacy empty value) is only accepted.
 	 * One declaration drives validation, the learner-visible settings and the editor manifest.
 	 *
 	 * @param string $type Question type.

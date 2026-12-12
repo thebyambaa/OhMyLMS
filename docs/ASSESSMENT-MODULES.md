@@ -36,12 +36,18 @@ A type can offer a presentation choice, such as how blanks are filled or how mat
 'variant_settings' => array(
     'blank_mode' => array(
         'choices' => array( '', 'drag', 'type' ),
+        'default' => 'type',
+        'label'   => __( 'How learners fill the blanks', 'ohmylms' ),
+        'labels'  => array(
+            'type' => __( 'Type the answers', 'ohmylms' ),
+            'drag' => __( 'Drag the answers from a word bank', 'ohmylms' ),
+        ),
         'message' => __( 'Choose how learners fill the blanks.', 'ohmylms' ),
     ),
 ),
 ```
 
-That one entry makes the question API reject any other value (422 `ohmylms_question_invalid_settings`, naming `settings.<key>`), sends the setting to learners in the frozen question view, and lists it in the extension manifest for the editor. `choices` must be a non-empty list of strings. Registration throws if a declaration is malformed. Built-in uses are `blank_mode` on fill-in-the-blank and `match_layout` on matching.
+That one entry makes the question API reject any other value (422 `ohmylms_question_invalid_settings`, naming `settings.<key>`), sends the setting to learners in the frozen question view, and lists it in the extension manifest for the editor. Both editors draw a select from `label`, `labels` and `default` when the type has at least two labelled choices, so a new variant needs no editor code; a choice without a label (such as the legacy empty value) is accepted but not offered. `choices` must be a non-empty list of strings, and `labels` and `default` must refer to those choices. Registration throws if a declaration is malformed. Built-in uses are `blank_mode` on fill-in-the-blank and `match_layout` on matching.
 
 For a new built-in authoring component, add its factory to the appropriate module interface and its runtime contract to that module's manifest. For question form types, update `questionBlocks.mjs`, the appropriate answer controls and preview renderer. Keep bank management in the bank module and player interactions in the player module.
 

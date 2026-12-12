@@ -1,9 +1,4 @@
-import {
-	Button,
-	CheckboxControl,
-	SelectControl,
-	TextControl,
-} from '@wordpress/components';
+import { Button, CheckboxControl, TextControl } from '@wordpress/components';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import {
 	flag,
@@ -237,24 +232,6 @@ export function BlankAnswers( {
 								'ohmylms'
 							) }
 				</p>
-				<SelectControl
-					label={ __( 'How learners fill the blanks', 'ohmylms' ) }
-					value={ 'drag' === settings.blank_mode ? 'drag' : 'type' }
-					options={ [
-						{
-							value: 'type',
-							label: __( 'Type the answers', 'ohmylms' ),
-						},
-						{
-							value: 'drag',
-							label: __(
-								'Drag the answers from a word bank',
-								'ohmylms'
-							),
-						},
-					] }
-					onChange={ ( mode ) => onSettings( { blank_mode: mode } ) }
-				/>
 				<CheckboxControl
 					label={ __( 'Answers are case-sensitive', 'ohmylms' ) }
 					checked={ flag( settings.case_sensitive, true ) }

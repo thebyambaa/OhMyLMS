@@ -21,6 +21,7 @@ import {
 	questionTypePatch,
 } from '../../assets/src/features/question-editor/questionBlocks.mjs';
 import { defaultTemplate } from '../../assets/src/features/question-editor/templateModel.mjs';
+import { variantSettings } from '../../assets/src/features/question-editor/variantSettings.mjs';
 import { choiceModePatch } from '../../assets/src/features/question-editor/choiceModel.mjs';
 const element = ( type, props, ...children ) => ( { type, props, children } );
 function compile( file, scope, expression ) {
@@ -56,6 +57,7 @@ function compile( file, scope, expression ) {
 			VariableChips: 'variable-chips',
 			variableNames: () => [],
 			insertIntoStatement: ( html ) => html,
+			variantSettings,
 			...scope,
 		} ),
 		`${ code }; return ${ expression };`
@@ -77,6 +79,7 @@ function compile( file, scope, expression ) {
 			VariableChips: 'variable-chips',
 			variableNames: () => [],
 			insertIntoStatement: ( html ) => html,
+			variantSettings,
 			...scope,
 		} )
 	);

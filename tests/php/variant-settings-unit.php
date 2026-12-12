@@ -30,6 +30,8 @@ foreach ( array(
 	'non-string item' => array( 'k' => array( 'choices' => array( 1 ) ) ),
 	'bad key'         => array( 'Bad-Key' => array( 'choices' => array( 'a' ) ) ),
 	'no choices'      => array( 'k' => array() ),
+	'label for unknown choice' => array( 'k' => array( 'choices' => array( 'a' ), 'labels' => array( 'z' => 'Z' ) ) ),
+	'default not a choice'      => array( 'k' => array( 'choices' => array( 'a' ), 'default' => 'z' ) ),
 ) as $name => $variants ) {
 	try {
 		Registry::register( 'question', 'bad' . md5( $name ), $base + array( 'variant_settings' => $variants ) );

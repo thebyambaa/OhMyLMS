@@ -19,6 +19,7 @@ import {
 	skillParts,
 } from './model';
 import { errorId, FieldError } from './OptionsEditor';
+import { VariantFields } from './VariantFields';
 import type {
 	BankRef,
 	FormErrors,
@@ -94,27 +95,11 @@ export function SharedSettingsFields( {
 						}
 					/>
 				) }
-				{ 'matching' === type && (
-					<SelectControl
-						label={ __( 'Matching layout', 'ohmylms' ) }
-						value={
-							'grid' === settings.match_layout ? 'grid' : 'wire'
-						}
-						options={ [
-							{
-								value: 'wire',
-								label: __( 'Connect with lines', 'ohmylms' ),
-							},
-							{
-								value: 'grid',
-								label: __( 'Choose from a grid', 'ohmylms' ),
-							},
-						] }
-						onChange={ ( layout ) =>
-							onChange( { match_layout: layout } )
-						}
-					/>
-				) }
+				<VariantFields
+					type={ type }
+					settings={ settings }
+					onChange={ onChange }
+				/>
 			</fieldset>
 			{ applies.feedback && (
 				<fieldset disabled={ disabled }>
