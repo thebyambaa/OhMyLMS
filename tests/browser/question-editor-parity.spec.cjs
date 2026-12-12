@@ -89,7 +89,36 @@ async function login( page, user, redirect = '' ) {
 	);
 }
 
-function track( page, label ) {
+/**
+ * The Local site serves PHP from two single-threaded php-cgi processes that exit after a fixed number of
+ * requests; a request in flight at that moment is reset and nginx answers 502. A reading REST request
+ * that gets a 502 is sent again (up to twice) before the page sees it, so the spec fails on what the
+ * product does, not on the host restarting a worker. Writes are never repeated.
+ */
+async function retryBadGateway( page ) {
+	await page.route( '**/wp-json/**', async ( route ) => {
+		const request = route.request();
+		const readsOnly =
+			'GET' === request.method() ||
+			request.url().includes( '/ohmylms/v1/question-preview' );
+		let response = await route.fetch().catch( () => null );
+		for ( let attempt = 0; readsOnly && attempt < 2; attempt++ ) {
+			if ( response && 502 !== response.status() ) {
+				break;
+			}
+			await new Promise( ( resolve ) => setTimeout( resolve, 1500 ) );
+			response = await route.fetch().catch( () => response );
+		}
+		if ( response ) {
+			await route.fulfill( { response } );
+		} else {
+			await route.abort();
+		}
+	} );
+}
+
+async function track( page, label ) {
+	await retryBadGateway( page );
 	page.on( 'pageerror', ( error ) =>
 		pageErrors.push( `${ label }: ${ error.message }` )
 	);
@@ -168,7 +197,7 @@ async function completeDraft( page, type ) {
 test( 'every built-in type is created, edited, previewed and saved in the new editor', async ( {
 	page,
 } ) => {
-	track( page, 'editor' );
+	await track( page, 'editor' );
 	await login( page, state.users.admin );
 	const only = ( process.env.OHMYLMS_TYPES || '' )
 		.split( ',' )
@@ -411,7 +440,7 @@ const quizQuestions = ( page ) =>
 test( 'the questions are placed in a quiz with marks, a section and a random pool', async ( {
 	page,
 } ) => {
-	track( page, 'quiz' );
+	await track( page, 'quiz' );
 	await login( page, state.users.admin );
 	await openQuizEditor( page );
 	if ( ! Object.keys( created ).length ) {
@@ -565,7 +594,7 @@ test( 'the questions are placed in a quiz with marks, a section and a random poo
 test( 'the learner takes the quiz and the saved questions play and grade', async ( {
 	page,
 } ) => {
-	track( page, 'learner' );
+	await track( page, 'learner' );
 	await login( page, state.users.learner, state.quiz_url );
 	await page.goto( state.quiz_url );
 	await page.getByRole( 'button', { name: 'Start Quiz' } ).click();
