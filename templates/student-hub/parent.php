@@ -41,6 +41,14 @@ $family_selected = $family_child_id ? ParentWorkspace::child( $family_child_id, 
 			'switcher_school'  => (int) $family_selected['school_id'],
 		)
 	);
+	ohmylms_get_template(
+		'student-hub/learning-update.php',
+		array(
+			'update'         => \OhMyLMS\Student\LearningUpdate::for_family( $family_selected ),
+			'update_name'    => $family_selected['display_name'],
+			'update_preview' => false,
+		)
+	);
 	$family_page = max( 1, absint( get_query_var( 'current_page', 1 ) ) );
 	$family_work = ParentWorkspace::work( $family_selected, $family_page );
 	$family_done = count( array_filter( array_column( $family_work, 'completed_at' ) ) );

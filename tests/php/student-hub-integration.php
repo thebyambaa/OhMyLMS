@@ -294,6 +294,27 @@ try {
 		time() - DAY_IN_SECONDS
 	);
 	ohmylms_hub_check( 1 === $hub_snapshot['counts']['mastered'] && 1 === $hub_snapshot['counts']['proficient'] && 1 === $hub_snapshot['counts']['practising'] && 3 === $hub_snapshot['started'] && 1 === $hub_snapshot['week'] && 'Fractions' === $hub_snapshot['next']['skill'] && str_contains( $hub_snapshot['next']['url'], 'ohmylms_practice=5' ) && null === \OhMyLMS\Student\MyProgress::next_step( null ), 'My progress counts or next step are wrong.' );
+	// Learning update: skills split into learning and went well, only unfinished future work is next, and nothing shared says so plainly.
+	$hub_update = \OhMyLMS\Student\LearningUpdate::compose(
+		array( 'Fractions' => 'familiar', 'Decimals' => 'mastered', 'Ratios' => 'attempted', 'Angles' => 'not-started' ),
+		array(
+			array( 'title' => 'Later', 'due_at' => gmdate( 'Y-m-d H:i:s', time() + 2 * DAY_IN_SECONDS ), 'completed_at' => '' ),
+			array( 'title' => 'Sooner', 'due_at' => gmdate( 'Y-m-d H:i:s', time() + DAY_IN_SECONDS ), 'completed_at' => '' ),
+			array( 'title' => 'Done', 'due_at' => gmdate( 'Y-m-d H:i:s', time() + DAY_IN_SECONDS ), 'completed_at' => '2026-01-01' ),
+			array( 'title' => 'Past', 'due_at' => '2001-01-01 00:00:00', 'completed_at' => '' ),
+		),
+		array(),
+		time()
+	);
+	ohmylms_hub_check( array( 'Fractions', 'Ratios' ) === array_column( $hub_update['learning'], 'name' ) && array( 'Decimals' ) === array_column( $hub_update['well'], 'name' ) && array( 'Sooner', 'Later' ) === array_column( $hub_update['coming'], 'title' ) && ! $hub_update['empty'] && str_contains( $hub_update['help'], 'Fractions' ), 'The learning update did not sort skills and work.' );
+	$hub_nothing = \OhMyLMS\Student\LearningUpdate::compose( array( 'Angles' => 'not-started' ), array(), array(), time() );
+	ohmylms_hub_check( $hub_nothing['empty'] && '' === $hub_nothing['help'], 'A learner with nothing to show was not reported as having no update.' );
+	ob_start();
+	ohmylms_get_template( 'student-hub/learning-update.php', array( 'update' => $hub_nothing, 'update_name' => 'Ana', 'update_preview' => true ) );
+	$hub_empty_html = ob_get_clean();
+	ohmylms_hub_check( str_contains( $hub_empty_html, 'Your teacher hasn’t shared an update yet.' ) && ! str_contains( $hub_empty_html, 'no progress' ) && str_contains( $hub_empty_html, 'Learning update preview' ), 'The empty learning update or its preview wording is wrong.' );
+	// A teacher cannot preview a learner outside a class they may open.
+	ohmylms_hub_check( null === \OhMyLMS\Student\LearningUpdate::for_teacher( 0, $hub_users[0] ) && null === \OhMyLMS\Student\LearningUpdate::for_teacher( 999999, $hub_users[0] ), 'A learning update preview opened without a class the teacher may review.' );
 	$hub_course  = wp_insert_post(
 		array(
 			'post_type'   => OHMYLMS_COURSE_CPT,

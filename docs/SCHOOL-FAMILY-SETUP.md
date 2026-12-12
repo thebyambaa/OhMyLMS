@@ -81,6 +81,23 @@ receives WordPress administrator or general content-editing permissions.
 One person can have more than one responsibility, including teacher and parent. Removing someone from a
 class or school, and year rollover, keep their WordPress account and learning records.
 
+## Learning update
+
+A parent who opens a school-linked child sees a **Learning update** above the assigned work
+(`Student\LearningUpdate`, `student-hub/learning-update.php`). It answers four questions in plain words: what the
+child is learning (skills at Attempted or Familiar, with a family explanation beside the level), what went well
+(skills at Proficient or Mastered, and approved family-visible journal posts), what comes next (up to three
+unfinished assignments that are not yet due) and one question to talk about at home. It composes only data the
+family may already see, rechecks the active guardian link on every request, and shows no grades, drafts, private
+teacher notes, classmates or unreleased results. When there is nothing to show it says "Your teacher hasn't shared an
+update yet", never that the child has no progress. Home-learning children keep their own report, which never reads
+global skill levels, so the update is not shown there.
+
+A teacher sees the same story before the family does: **Preview family update** beside each student in the class
+roster (`LearningUpdate::for_teacher()`, allowed only for a learner in a class the teacher may open). Reviewing a post
+and sharing it with the family stay separate actions; the preview lists only posts already approved for the family
+(`Journal\Service::family_preview()`).
+
 ## Assigning and grading work
 
 An assignment distributes an existing published course or activity to the current roster of a class. Recipients

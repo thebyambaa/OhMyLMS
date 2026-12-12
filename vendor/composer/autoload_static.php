@@ -1229,6 +1229,7 @@ class ComposerStaticInitOhMyLMSCore
         'OhMyLMS\\Student\\HistoryFeed' => __DIR__ . '/../..' . '/includes/Student/HistoryFeed.php',
         'OhMyLMS\\Student\\Hub' => __DIR__ . '/../..' . '/includes/Student/Hub.php',
         'OhMyLMS\\Student\\LearnerCatalog' => __DIR__ . '/../..' . '/includes/Student/LearnerCatalog.php',
+        'OhMyLMS\\Student\\LearningUpdate' => __DIR__ . '/../..' . '/includes/Student/LearningUpdate.php',
         'OhMyLMS\\Student\\LearnerProfile' => __DIR__ . '/../..' . '/includes/Student/LearnerProfile.php',
         'OhMyLMS\\Student\\LegacyLessonLinks' => __DIR__ . '/../..' . '/includes/Student/LegacyLessonLinks.php',
         'OhMyLMS\\Student\\LegacyPages' => __DIR__ . '/../..' . '/includes/Student/LegacyPages.php',

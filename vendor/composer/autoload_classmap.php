@@ -1151,6 +1151,7 @@ return array(
     'OhMyLMS\\Student\\HistoryFeed' => $baseDir . '/includes/Student/HistoryFeed.php',
     'OhMyLMS\\Student\\Hub' => $baseDir . '/includes/Student/Hub.php',
     'OhMyLMS\\Student\\LearnerCatalog' => $baseDir . '/includes/Student/LearnerCatalog.php',
+    'OhMyLMS\\Student\\LearningUpdate' => $baseDir . '/includes/Student/LearningUpdate.php',
     'OhMyLMS\\Student\\LearnerProfile' => $baseDir . '/includes/Student/LearnerProfile.php',
     'OhMyLMS\\Student\\LegacyLessonLinks' => $baseDir . '/includes/Student/LegacyLessonLinks.php',
     'OhMyLMS\\Student\\LegacyPages' => $baseDir . '/includes/Student/LegacyPages.php',

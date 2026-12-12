@@ -56,10 +56,32 @@ $teacher_search = is_string( $teacher_search ) ? sanitize_text_field( $teacher_s
 	$teacher_more_students = 20 < count( $teacher_students );
 	$teacher_students      = array_slice( $teacher_students, 0, 20 );
 	?>
+	<?php
+	$teacher_preview = absint( get_query_var( 'hub_child', 0 ) ) ? \OhMyLMS\Student\LearningUpdate::for_teacher( $teacher_class, absint( get_query_var( 'hub_child', 0 ) ) ) : null;
+	if ( $teacher_preview ) {
+		ohmylms_get_template(
+			'student-hub/learning-update.php',
+			array(
+				'update'         => $teacher_preview,
+				'update_name'    => $teacher_preview['name'],
+				'update_preview' => true,
+			)
+		);
+	}
+	?>
 	<h3><?php esc_html_e( 'Students', 'ohmylms' ); ?></h3>
 	<ul class="oml-hub-commerce-list">
 		<?php foreach ( $teacher_students as $teacher_student ) : ?>
 			<li><strong><?php echo esc_html( $teacher_student['display_name'] ); ?></strong>
+				<a class="oml-hub-pill" href="<?php echo esc_url(
+					add_query_arg(
+						array(
+							'hub_class' => (int) $teacher_class,
+							'hub_child' => (int) $teacher_student['user_id'],
+						),
+						TeacherWorkspace::url( 'roster' )
+					) . '#oml-learning-update-title'
+				); ?>"><?php esc_html_e( 'Preview family update', 'ohmylms' ); ?></a>
 				<?php if ( $teacher_active ) : ?>
 					<details class="oml-hub-roster-remove"><summary><?php esc_html_e( 'Remove', 'ohmylms' ); ?></summary>
 						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">

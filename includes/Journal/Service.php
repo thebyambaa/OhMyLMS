@@ -767,6 +767,22 @@ final class Service {
 	}
 
 	/**
+	 * The posts a family would see for a learner, for a teacher who may review the learner's class: approved,
+	 * family-visible, exactly what the family feed returns once a guardian is linked.
+	 *
+	 * @param int $student_id Learner ID.
+	 * @param int $school_id  School ID; 0 for an independent class.
+	 * @return array Presented posts, as the family sees them.
+	 */
+	public static function family_preview( $student_id, $school_id ) {
+		if ( ! Schema::enabled() ) {
+			return array();
+		}
+		$rows = array_values( array_filter( Store::approved( (int) $student_id, (int) $school_id ), array( Access::class, 'may_review' ) ) );
+		return self::present_many( $rows, 'family' );
+	}
+
+	/**
 	 * An asset the signed-in user may open, with its file path.
 	 *
 	 * @param int $id Asset ID.
