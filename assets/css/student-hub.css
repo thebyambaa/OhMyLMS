@@ -3096,3 +3096,8 @@
 .ohmylms-student-hub .oml-journal-year {
 	margin: 16px 0 8px;
 }
+
+/* The learning update's sections need room after the text above them (the preview's intro, a list). */
+.ohmylms-student-hub .oml-learning-update > :not(h2) + h3 {
+	margin-top: 24px;
+}
