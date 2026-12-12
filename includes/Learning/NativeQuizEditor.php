@@ -44,14 +44,24 @@ final class NativeQuizEditor {
 	 * @return array<int,array> Question data by question ID.
 	 */
 	public static function editor_questions( $post ) {
-		$ids    = array_slice( array_unique( array_filter( self::reference_ids( parse_blocks( self::editor_content( $post ) ) ) ) ), 0, self::EMBED_LIMIT );
+		global $wpdb;
 		$server = rest_get_server();
 		$found  = array();
-		foreach ( $ids as $id ) {
-			$response = rest_do_request( new \WP_REST_Request( 'GET', '/' . OHMYLMS_API_URL . '/questions/' . (int) $id ) );
-			if ( 200 === $response->get_status() ) {
-				$found[ (int) $id ] = $server->response_to_data( $response, false );
+		// A long quiz would otherwise query the answers and their meta once per question, both while its
+		// content is built and while each question is embedded.
+		\OhMyLMS\DataStores\QuestionStore::prime_answers(
+			$wpdb->get_col( $wpdb->prepare( 'SELECT question_id FROM %i WHERE quiz_id = %d', $wpdb->prefix . 'ohmylms_quiz_questions_relationship', $post->ID ) ) // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- One read of the quiz's own question list.
+		);
+		try {
+			$ids = array_slice( array_unique( array_filter( self::reference_ids( parse_blocks( self::editor_content( $post ) ) ) ) ), 0, self::EMBED_LIMIT );
+			foreach ( $ids as $id ) {
+				$response = rest_do_request( new \WP_REST_Request( 'GET', '/' . OHMYLMS_API_URL . '/questions/' . (int) $id ) );
+				if ( 200 === $response->get_status() ) {
+					$found[ (int) $id ] = $server->response_to_data( $response, false );
+				}
 			}
+		} finally {
+			\OhMyLMS\DataStores\QuestionStore::release_answers();
 		}
 		return $found;
 	}

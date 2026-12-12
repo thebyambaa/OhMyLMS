@@ -248,6 +248,83 @@ class QuestionStore extends DataStore {
 
 
 	/**
+	 * Answers (with their meta) loaded for a whole list of questions, while a list is being built.
+	 *
+	 * @var array<int,array>|null
+	 */
+	private static $primed = null;
+
+	/**
+	 * Load the answers and answer meta of many questions in two queries, so building a list of questions
+	 * does not query once per answer. Call {@see release_answers()} when the list is built: later reads in
+	 * the same request must see their own writes.
+	 *
+	 * @param int[] $question_ids Question IDs.
+	 */
+	public static function prime_answers( array $question_ids ) {
+		global $wpdb;
+		$question_ids = array_values( array_unique( array_filter( array_map( 'absint', $question_ids ) ) ) );
+		self::$primed = array_fill_keys( $question_ids, array() );
+		if ( ! $question_ids ) {
+			return;
+		}
+		$answers_table = $wpdb->prefix . 'ohmylms_question_answers';
+		$meta_table    = $wpdb->prefix . 'ohmylms_question_answermeta';
+		$marks         = implode( ',', array_fill( 0, count( $question_ids ), '%d' ) );
+		$answers       = $wpdb->get_results(
+			$wpdb->prepare( "SELECT * FROM %i WHERE question_id IN ($marks) ORDER BY order_number ASC", array_merge( array( $answers_table ), $question_ids ) ), // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Placeholders are generated from the ID count.
+			ARRAY_A
+		);
+		$by_answer     = array();
+		$answer_ids    = array_map( 'absint', array_column( (array) $answers, 'id' ) );
+		if ( $answer_ids ) {
+			$answer_marks = implode( ',', array_fill( 0, count( $answer_ids ), '%d' ) );
+			$rows         = $wpdb->get_results(
+				$wpdb->prepare( "SELECT answer_id, meta_key, meta_value FROM %i WHERE answer_id IN ($answer_marks)", array_merge( array( $meta_table ), $answer_ids ) ), // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Placeholders are generated from the ID count.
+				ARRAY_A
+			);
+			foreach ( (array) $rows as $row ) {
+				$by_answer[ (int) $row['answer_id'] ][] = array(
+					'meta_key'   => $row['meta_key'],
+					'meta_value' => $row['meta_value'],
+				);
+			}
+		}
+		foreach ( (array) $answers as $answer ) {
+			self::$primed[ (int) $answer['question_id'] ][] = self::shape_answer( $answer, $by_answer[ (int) $answer['id'] ] ?? array() );
+		}
+	}
+
+	/** Drop the answers loaded by {@see prime_answers()}. */
+	public static function release_answers() {
+		self::$primed = null;
+	}
+
+	/**
+	 * Add the thumbnail, image URL and matching data held in answer meta to an answer row.
+	 *
+	 * @param array   $answer      Answer row.
+	 * @param array[] $answer_meta Rows of meta_key and meta_value.
+	 * @return array
+	 */
+	private static function shape_answer( array $answer, array $answer_meta ) {
+		$meta_values = array(
+			'_thumbnail_id'  => '',
+			'_matching_data' => '',
+			'_image_url'     => '',
+		);
+		foreach ( $answer_meta as $meta ) {
+			if ( array_key_exists( $meta['meta_key'], $meta_values ) ) {
+				$meta_values[ $meta['meta_key'] ] = $meta['meta_value'];
+			}
+		}
+		$answer['thumbnail_id']  = $meta_values['_thumbnail_id'];
+		$answer['matching_data'] = maybe_unserialize( $meta_values['_matching_data'] );
+		$answer['image_url']     = ! empty( $answer['thumbnail_id'] ) ? wp_get_attachment_url( $answer['thumbnail_id'] ) : '';
+		return $answer;
+	}
+
+	/**
 	 * Get questions for Question store.
 	 *
 	 * @param mixed $question Question.
@@ -258,6 +335,9 @@ class QuestionStore extends DataStore {
 		$answers_table = $wpdb->prefix . 'ohmylms_question_answers';
 		$meta_table    = $wpdb->prefix . 'ohmylms_question_answermeta';
 		$question_id   = $question->get_id();
+		if ( isset( self::$primed[ $question_id ] ) ) {
+			return self::$primed[ $question_id ];
+		}
 
 		$results = $wpdb->get_results(
 			$wpdb->prepare( 'SELECT * FROM %i WHERE question_id = %d ORDER BY order_number ASC', $answers_table, $question_id ),
@@ -265,30 +345,15 @@ class QuestionStore extends DataStore {
 		);
 
 		foreach ( $results as &$answer ) {
-			$meta_values = array(
-				'_thumbnail_id'  => '',
-				'_matching_data' => '',
-				'_image_url'     => '',
-			);
-
 			$answer_meta = $wpdb->get_results(
 				$wpdb->prepare( 'SELECT meta_key, meta_value FROM %i WHERE answer_id = %d', $meta_table, $answer['id'] ),
 				ARRAY_A
 			);
-
-			if ( ! empty( $answer_meta ) ) {
-				foreach ( $answer_meta as $meta ) {
-					if ( array_key_exists( $meta['meta_key'], $meta_values ) ) {
-						$meta_values[ $meta['meta_key'] ] = $meta['meta_value'];
-					}
-				}
-			}
-			$answer['thumbnail_id']  = $meta_values['_thumbnail_id'];
-			$answer['matching_data'] = maybe_unserialize( $meta_values['_matching_data'] );
-			$answer['image_url']     = ! empty( $answer['thumbnail_id'] ) ? wp_get_attachment_url( $answer['thumbnail_id'] ) : '';
+			$answer      = self::shape_answer( $answer, (array) $answer_meta );
 		}
+		unset( $answer );
 
-		return $results;
+				return $results;
 	}
 
 	/**
