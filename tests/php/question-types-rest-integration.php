@@ -217,6 +217,7 @@ try {
 		array( array( 'blank_mode' => 'guess' ), 'settings.blank_mode' ),
 		array( array( 'match_layout' => 'list' ), 'settings.match_layout' ),
 		array( array( 'scoring' => 'half' ), 'settings.scoring' ),
+		array( array( 'answer_source' => 'sideways' ), 'settings.answer_source' ),
 	) as $case ) {
 		ok_error( call_api( 'POST', '/questions', array_merge( $base, array( 'settings' => array_merge( array( 'type' => 'single-choice' ), $case[0] ) ) ) ), 422, 'ohmylms_question_invalid_settings', 'shared setting ' . $case[1], $case[1] );
 	}

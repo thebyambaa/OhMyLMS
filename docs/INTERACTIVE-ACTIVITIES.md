@@ -22,6 +22,17 @@ Each type stores a small versioned `config` object in the block attributes. Only
 - PHP: `InteractiveActivityBlock::sanitize_activity()` applies the same limits on every render, so a saved block can never exceed them.
 - `tests/fixtures/interactive-activity-contract.json` lists input and expected output for both sides. `tests/js/interactive-activities.test.mjs` and `tests/php/interactive-activity-contract-unit.php` each check it, and a JavaScript test checks that the PHP type and unit lists match the script.
 
+## Questions under an activity
+
+An activity block can hold inner blocks. Place an OhMyLMS Question under it and set the question's **Answer with** setting to the interactive activity; the question then draws no widget of its own and is answered by what the learner does with the activity above it.
+
+- Supported pairs: the clock activity with a **Set the clock** question, and the number line activity with a **Number line** question. Any other combination reports nothing.
+- An activity reports an answer by dispatching `ohmylms:activity-answer` on its host when the learner changes it (never for the starting state or an editor update). `detail` is `{ question, values, text }`: the question type it answers, the answer in that type's own shape (`{ h, m }` for the clock, `{ value }` for a number line) and a readable form. A mounter opts in by returning `answer()` from its setup and calling `ctx.emit()` after each render.
+- `assets/js/interactive-visual.js` writes those values into the same hidden fields the question's own widget would, so required-answer checks, autosave and submission are unchanged, and the server grades them with the question's own key and tolerance. The key never reaches the page.
+- A question set to answer from an activity but placed outside one shows a short message instead of a widget.
+
+To support another pair, add `answer()` to the activity's mounter, add the question type to `Visual::ACTIVITY_ANSWERS`, and make the values match the answer fields of that question type.
+
 ## Adding a type
 
 1. Add its configuration and any pure helpers to `activities.mjs`, with matching limits in `sanitize_activity()` and cases in the fixture.

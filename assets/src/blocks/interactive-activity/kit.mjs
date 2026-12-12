@@ -115,6 +115,9 @@ export function field( doc, label, attributes, tag = 'input' ) {
 	return { field: wrapper, input };
 }
 
+/** Fired on the activity's host when the learner changes it; `detail` is `{ question, values, text }`. */
+export const ANSWER_EVENT = 'ohmylms:activity-answer';
+
 /**
  * Shared shell of an activity: normalizes the configuration, owns the root element and offers the
  * update and destroy handle every activity returns.
@@ -137,14 +140,32 @@ export function createActivity( type, container, raw, options, setup ) {
 	};
 	const root = html( doc, 'div', `ohmylms-activity-kit is-${ type }` );
 	container.replaceChildren( root );
-	const activity = setup( root, ctx );
+	// Only what the learner does is reported, never the starting state or an editor update.
+	let live = false;
+	let activity = null;
+	/**
+	 * Tell the page the learner changed the activity. A question placed under the activity reads
+	 * the answer from this event (see assets/js/interactive-visual.js); the server grades it.
+	 */
+	ctx.emit = () => {
+		const detail = live && activity?.answer?.();
+		if ( detail ) {
+			container.dispatchEvent(
+				new CustomEvent( ANSWER_EVENT, { bubbles: true, detail } )
+			);
+		}
+	};
+	activity = setup( root, ctx );
 	activity.reset?.();
 	activity.render();
+	live = true;
 	return {
 		update( next ) {
+			live = false;
 			ctx.config = normalizeActivity( type, next );
 			activity.reset?.();
 			activity.render();
+			live = true;
 		},
 		destroy() {
 			activity.dispose?.();

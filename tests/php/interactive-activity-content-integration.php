@@ -51,6 +51,54 @@ if ( 1 !== substr_count( $with, 'data-ohmylms-activity=' ) ) {
 	$failures[] = 'the widget is rendered once';
 }
 
+// A visual question can take its answer from the activity it sits under.
+$visual = static function ( array $settings ) {
+	ob_start();
+	ohmylms_get_template(
+		'single-lesson/quiz-loop/visual.php',
+		array(
+			'question' => array(
+				'id'       => 7,
+				'settings' => array_merge(
+					array(
+						'type'   => 'set-clock',
+						'hour'   => 3,
+						'minute' => 15,
+					),
+					$settings
+				),
+			),
+			'attempt'  => array( 'id' => 1 ),
+		)
+	);
+	return (string) ob_get_clean();
+};
+++$checks;
+$own = $visual( array() );
+if ( false !== strpos( $own, 'data-answer-from' ) || false === strpos( $own, 'data-ohmylms-interactive="set-clock"' ) ) {
+	$failures[] = 'a clock question answers with its own widget by default: ' . $own;
+}
+++$checks;
+$bound = $visual( array( 'answer_source' => 'activity' ) );
+if ( false === strpos( $bound, 'data-answer-from="activity"' ) ) {
+	$failures[] = 'a clock question can answer from the activity: ' . $bound;
+}
+++$checks;
+if ( false !== strpos( $bound, '"hour"' ) || false !== strpos( $bound, '"minute"' ) ) {
+	$failures[] = 'the answer key stays out of the page: ' . $bound;
+}
+foreach ( array( 'set-clock', 'number-line' ) as $type ) {
+	++$checks;
+	$variants = \OhMyLMS\Extensions\Registry::variant_settings( $type );
+	if ( empty( $variants['answer_source'] ) ) {
+		$failures[] = "$type declares where its answer comes from";
+	}
+}
+++$checks;
+if ( \OhMyLMS\Extensions\Registry::variant_settings( 'single-choice' ) && isset( \OhMyLMS\Extensions\Registry::variant_settings( 'single-choice' )['answer_source'] ) ) {
+	$failures[] = 'other types do not offer an activity answer';
+}
+
 if ( $failures ) {
 	echo 'FAILED: ', implode( "\nFAILED: ", $failures ), "\n";
 	exit( 1 );

@@ -143,6 +143,8 @@ export function mountClock( container, raw, options = {} ) {
 			hours.input.value = hour;
 			minutes.input.value = minute;
 			minutes.input.step = ctx.config.snap;
+
+			ctx.emit();
 		};
 
 		return {
@@ -151,6 +153,12 @@ export function mountClock( container, raw, options = {} ) {
 				minute = ctx.config.minute;
 			},
 			render,
+			// The answer shape of the set-clock question type: hour 1 to 12 and minute.
+			answer: () => ( {
+				question: 'set-clock',
+				values: { h: hour % 12 || 12, m: minute },
+				text: clockText( hour, minute, ctx.config.format24 ),
+			} ),
 		};
 	} );
 }

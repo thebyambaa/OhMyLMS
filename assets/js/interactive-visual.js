@@ -50,15 +50,47 @@
 		'grid-build': 'Select squares on the grid to build the shape.',
 	};
 	var translate = window.wp && window.wp.i18n ? window.wp.i18n.__ : function ( text ) { return text; };
+	/**
+	 * Answer from an Interactive Activity instead of a widget of the question's own. The question sits
+	 * under the activity in the same block; the activity announces what the learner did
+	 * ( assets/src/blocks/interactive-activity/kit.mjs ) and this writes it into the same hidden fields
+	 * the widget would, so the server grades it exactly as before.
+	 */
+	var ANSWER_EVENT = 'ohmylms:activity-answer';
+	function bindActivity( root, type ) {
+		var group = root.closest( '.ohmylms-activity-group' );
+		var readout = el( 'p', { class: 'ohmylms-vis-readout', 'aria-live': 'polite' } );
+		root.appendChild( readout );
+		if ( ! group ) {
+			readout.textContent = translate( 'This question needs the activity it belongs to.', 'ohmylms' );
+			return;
+		}
+		readout.textContent = translate( 'Use the activity above to answer.', 'ohmylms' );
+		group.addEventListener( ANSWER_EVENT, function ( event ) {
+			var detail = event.detail || {};
+			if ( detail.question !== type || ! detail.values ) {
+				return;
+			}
+			Object.keys( detail.values ).forEach( function ( key ) {
+				setAnswer( root, key, detail.values[ key ] );
+			} );
+			readout.textContent = translate( 'Your answer: ', 'ohmylms' ) + String( detail.text || '' );
+		} );
+	}
+
 	var registerWidget = host.register;
 	host.register = function ( type, widget ) {
 		var build = widget.build;
-		if ( HINTS[ type ] ) {
-			widget.build = function ( root, config ) {
+		widget.build = function ( root, config ) {
+			if ( root.getAttribute( 'data-answer-from' ) === 'activity' ) {
+				bindActivity( root, type );
+				return;
+			}
+			if ( HINTS[ type ] ) {
 				root.appendChild( el( 'p', { class: 'ohmylms-vis-hint', text: translate( HINTS[ type ], 'ohmylms' ) } ) );
-				build( root, config );
-			};
-		}
+			}
+			build( root, config );
+		};
 		return registerWidget.call( host, type, widget );
 	};
 

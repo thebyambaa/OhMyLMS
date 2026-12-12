@@ -205,6 +205,7 @@ final class QuestionTypes {
 					'public_settings'   => array(),
 					'public_view'       => static function ( array $settings, $seed = '' ) use ( $type ) {
 						return \OhMyLMS\Assessment\Interactive::public_view( $type, $settings, $seed ); },
+					'variant_settings'  => in_array( $type, \OhMyLMS\Assessment\Visual::ACTIVITY_ANSWERS, true ) ? array( 'answer_source' => self::answer_source_variant() ) : array(),
 					'editor'            => array( 'format' => 'ohmylms-settings' ),
 					'validate_settings' => static function ( array $settings ) use ( $type ) {
 						return \OhMyLMS\Assessment\Interactive::validate_settings( $type, $settings ); },
@@ -228,6 +229,24 @@ final class QuestionTypes {
 			);
 		}
 	}
+	/**
+	 * Where a visual question takes its answer from: its own widget, or the Interactive Activity it sits under.
+	 *
+	 * @return array Variant declaration for the registry.
+	 */
+	private static function answer_source_variant() {
+		return array(
+			'choices' => array( 'own', 'activity' ),
+			'default' => 'own',
+			'label'   => __( 'Answer with', 'ohmylms' ),
+			'labels'  => array(
+				'own'      => __( 'The question\'s own widget', 'ohmylms' ),
+				'activity' => __( 'The interactive activity above it', 'ohmylms' ),
+			),
+			'message' => __( 'Choose how learners answer this question.', 'ohmylms' ),
+		);
+	}
+
 	/**
 	 * Render for Question types.
 	 *

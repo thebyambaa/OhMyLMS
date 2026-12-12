@@ -171,6 +171,7 @@ export function mountNumberLine( container, raw, options = {} ) {
 						)
 					)
 				);
+				ctx.emit();
 			};
 
 			return {
@@ -178,6 +179,15 @@ export function mountNumberLine( container, raw, options = {} ) {
 					values = ctx.config.points.map( snapped );
 				},
 				render,
+				// The answer shape of the number-line question type: the first point.
+				answer: () =>
+					values.length
+						? {
+								question: 'number-line',
+								values: { value: values[ 0 ] },
+								text: formatNumber( values[ 0 ] ),
+							}
+						: null,
 			};
 		}
 	);

@@ -27,6 +27,9 @@ defined( 'ABSPATH' ) || exit;
 final class Visual {
 	const TYPES = array( 'number-line', 'shade-model', 'count-blocks', 'set-clock', 'make-amount', 'fill-level', 'build-chart', 'grid-build' );
 
+	/** Types that can take their answer from an Interactive Activity placed above them (see QuestionTypes). */
+	const ACTIVITY_ANSWERS = array( 'number-line', 'set-clock' );
+
 	const PLACES = array(
 		'thousands' => 1000,
 		'hundreds'  => 100,
