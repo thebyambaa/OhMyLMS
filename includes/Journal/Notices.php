@@ -27,8 +27,8 @@ final class Notices {
 	}
 
 	/**
-	 * Tell the learner their score changed, when the learner has an email address. The teacher's reason
-	 * stays in the post history and is not sent.
+	 * Tell the learner their score changed, when the learner has an email address, and the family who can see
+	 * the post. The teacher's reason stays in the post history and is not sent.
 	 *
 	 * @param int   $post_id Post ID.
 	 * @param float $old     Earlier points.
@@ -40,7 +40,11 @@ final class Notices {
 		}
 		$post    = Store::post( (int) $post_id );
 		$learner = $post ? get_userdata( (int) $post['student_id'] ) : null;
-		if ( ! $post || ! $learner || ! is_email( $learner->user_email ) ) {
+		if ( ! $post || ! $learner ) {
+			return;
+		}
+		self::tell_family( $post, $learner, (float) $old, (float) $new );
+		if ( ! is_email( $learner->user_email ) ) {
 			return;
 		}
 		$link = \OhMyLMS\Student\Hub::url( 'journal' );
@@ -132,6 +136,83 @@ final class Notices {
 				);
 			}
 		);
+	}
+
+	/**
+	 * Tell each active guardian that a score they can see has changed. Only posts the family can see are
+	 * announced, the email names the child and the points but never the teacher's reason, and the link leads
+	 * to the signed-in family page.
+	 *
+	 * @param array    $post    Post row.
+	 * @param \WP_User $learner The learner.
+	 * @param float    $old     Earlier points.
+	 * @param float    $new     New points.
+	 */
+	private static function tell_family( array $post, \WP_User $learner, $old, $new ) {
+		if ( 'approved' !== $post['status'] || 'student_and_family' !== $post['visibility'] ) {
+			return;
+		}
+		$school = (int) $post['school_id'];
+		$link   = add_query_arg(
+			array_filter(
+				array(
+					'hub_section' => 'family',
+					'hub_role'    => 'parent',
+					'hub_child'   => (int) $learner->ID,
+					'hub_school'  => $school,
+				)
+			),
+			\OhMyLMS\Student\Hub::url()
+		);
+		foreach ( self::guardians( (int) $learner->ID, $school ) as $guardian_id ) {
+			$guardian = get_userdata( $guardian_id );
+			if ( ! $guardian || ! is_email( $guardian->user_email ) ) {
+				continue;
+			}
+			RecipientLocale::run(
+				$guardian,
+				static function () use ( $guardian, $learner, $post, $old, $new, $link ) {
+					wp_mail(
+						$guardian->user_email,
+						/* translators: %s: child's name. */
+						sprintf( __( 'A score changed in %s’s journal', 'ohmylms' ), $learner->display_name ),
+						sprintf(
+							/* translators: 1: child's name, 2: post caption, 3: old points, 4: new points, 5: points possible, 6: link. */
+							__( "%1\$s's teacher changed the score on \"%2\$s\" from %3\$s to %4\$s out of %5\$s.\n\nSee it: %6\$s", 'ohmylms' ),
+							$learner->display_name,
+							(string) $post['caption'],
+							(string) round( $old, 4 ),
+							(string) round( $new, 4 ),
+							(string) round( (float) $post['score_max'], 4 ),
+							$link
+						)
+					);
+				}
+			);
+		}
+	}
+
+	/**
+	 * Active guardians who may see a learner's work: school-linked ones in an active school where the learner is
+	 * still a student, or, for home learning, the parents who manage the child.
+	 *
+	 * @param int $student_id Learner ID.
+	 * @param int $school_id  School ID; 0 for home learning.
+	 * @return int[]
+	 */
+	private static function guardians( $student_id, $school_id ) {
+		global $wpdb;
+		if ( $school_id < 1 ) {
+			if ( ! \OhMyLMS\Family\Schema::enabled() ) {
+				return array();
+			}
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Live link state; a revoked guardian must not be emailed.
+			$ids = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT guardian_user_id FROM %i WHERE learner_user_id=%d AND scope=%s AND status='active' LIMIT 20", \OhMyLMS\Family\Schema::table( 'links' ), $student_id, \OhMyLMS\Family\Schema::SCOPE ) );
+			return array_map( 'intval', (array) $ids );
+		}
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Live link state; a revoked guardian must not be emailed.
+		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT g.guardian_user_id FROM %i g JOIN %i s ON s.id=g.school_id AND s.status='active' JOIN %i m ON m.school_id=g.school_id AND m.user_id=g.student_user_id AND m.role='student' AND m.status='active' WHERE g.student_user_id=%d AND g.school_id=%d AND g.status='active' LIMIT 20", Schools::table( 'guardian_links' ), Schools::table( 'schools' ), Schools::table( 'school_memberships' ), $student_id, $school_id ) );
+		return array_map( 'intval', (array) $ids );
 	}
 
 	/**

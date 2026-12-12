@@ -880,13 +880,26 @@ try {
 			Service::mark_seen();
 			journal_check( empty( array_column( Service::mine(), 'is_new', 'id' )[ $marked_post['id'] ] ), 'The approved post was still new after the learner looked.' );
 			update_user_meta( $learner, Service::SEEN_META, gmdate( 'Y-m-d H:i:s', time() - 120 ) ); // The learner looked a little while ago.
+			wp_update_user( array( 'ID' => $guardian, 'user_email' => 'journal-guardian-' . $guardian . '@example.test' ) );
 			$mails = array();
 			wp_set_current_user( $teacher );
 			Service::correct( $marked_post['id'], array( 'idea' => 2, 'care' => 3 ), 'Secret reason' );
-			journal_check( 1 === count( $mails ) && array( 'journal-learner-' . $learner . '@example.test' ) === $mails[0][0], 'The learner was not mailed once about the correction.' );
-			journal_check( false !== strpos( $mails[0][1], 'Marked piece' ) && false !== strpos( $mails[0][1], 'from 3 to 5 out of 5' ) && false === strpos( $mails[0][1], 'Secret reason' ), 'The correction email is wrong or leaks the reason.' );
+			$to_learner  = array_values( array_filter( $mails, static fn( $m ) => array( 'journal-learner-' . $learner . '@example.test' ) === $m[0] ) );
+			$to_guardian = array_values( array_filter( $mails, static fn( $m ) => array( 'journal-guardian-' . $guardian . '@example.test' ) === $m[0] ) );
+			journal_check( 1 === count( $to_learner ), 'The learner was not mailed once about the correction.' );
+			journal_check( false !== strpos( $to_learner[0][1], 'Marked piece' ) && false !== strpos( $to_learner[0][1], 'from 3 to 5 out of 5' ) && false === strpos( $to_learner[0][1], 'Secret reason' ), 'The correction email is wrong or leaks the reason.' );
+			journal_check( 1 === count( $to_guardian ) && 2 === count( $mails ), 'The linked guardian was not mailed exactly once about the correction.' );
+			journal_check( false !== strpos( $to_guardian[0][1], 'Marked piece' ) && false !== strpos( $to_guardian[0][1], 'from 3 to 5 out of 5' ) && false !== strpos( $to_guardian[0][1], 'hub_role=parent' ) && false === strpos( $to_guardian[0][1], 'Secret reason' ), 'The family email is wrong or leaks the reason.' );
 			wp_set_current_user( $learner );
 			journal_check( ! empty( array_column( Service::mine(), 'is_new', 'id' )[ $marked_post['id'] ] ), 'A corrected score was not flagged as new.' );
+			// A guardian whose link was revoked hears nothing.
+			global $wpdb;
+			$wpdb->update( SchoolSchema::table( 'guardian_links' ), array( 'status' => 'revoked' ), array( 'guardian_user_id' => $guardian, 'student_user_id' => $learner ) );
+			$mails = array();
+			wp_set_current_user( $teacher );
+			Service::correct( $marked_post['id'], array( 'idea' => 2, 'care' => 2 ), 'Again' );
+			journal_check( 1 === count( $mails ) && array( 'journal-learner-' . $learner . '@example.test' ) === $mails[0][0], 'A guardian with a revoked link was mailed.' );
+			$wpdb->update( SchoolSchema::table( 'guardian_links' ), array( 'status' => 'active' ), array( 'guardian_user_id' => $guardian, 'student_user_id' => $learner ) );
 			wp_set_current_user( $teacher );
 			remove_all_filters( 'pre_wp_mail' );
 			journal_check( 0 < count( $replies ), 'Replies were not announced.' );
