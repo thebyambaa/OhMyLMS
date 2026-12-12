@@ -122,6 +122,9 @@ function LessonChoiceEdit( {
 	const [ shared, setShared ] = useState( false );
 	const loadedId = useRef( 0 );
 	const revision = useRef( 0 );
+	// Set while the post saves; the details are re-read once the block is on screen, not for every block.
+	const wasSaving = useRef( false );
+	const stale = useRef( false );
 	const history = useRef(
 		/** @type {QuestionHistory} */ ( { past: [], future: [] } )
 	);
@@ -242,9 +245,23 @@ function LessonChoiceEdit( {
 		};
 	}, [ attributes.questionId, attributes.uuid, setAttributes ] );
 	useEffect( () => {
-		if ( coreSaving || ! attributes.questionId || ! loadedId.current ) {
+		if ( coreSaving ) {
+			wasSaving.current = true;
 			return undefined;
 		}
+		if ( ! attributes.questionId || ! loadedId.current ) {
+			return undefined;
+		}
+		if ( wasSaving.current ) {
+			wasSaving.current = false;
+			stale.current = true;
+		}
+		// A long quiz would re-read every question after each save. Only the selected one is read now; the
+		// others are read when selected, or just before their own save.
+		if ( ! stale.current || ! isSelected ) {
+			return undefined;
+		}
+		stale.current = false;
 		let active = true;
 		loadBankQuestion( attributes.questionId )
 			.then( ( fresh ) => active && setDetail( fresh ) )
@@ -252,7 +269,7 @@ function LessonChoiceEdit( {
 		return () => {
 			active = false;
 		};
-	}, [ coreSaving, attributes.questionId ] );
+	}, [ coreSaving, attributes.questionId, isSelected ] );
 	const save = useCallback(
 		async ( approve = false ) => {
 			// Saves start from a loaded draft: autosave, Retry and Approve need one.
@@ -262,7 +279,7 @@ function LessonChoiceEdit( {
 			setError( '' );
 			try {
 				const base = attributes.questionId
-					? detail ||
+					? ( ! stale.current && detail ) ||
 						( await loadBankQuestion( attributes.questionId ) )
 					: null;
 				const payload = {
@@ -305,6 +322,7 @@ function LessonChoiceEdit( {
 				setAttributes( { questionId: id } );
 				const fresh = await loadBankQuestion( id );
 				setDetail( fresh );
+				stale.current = false;
 				const current = latestQuestion.current || draft;
 				const unchanged = revision.current === submittedRevision;
 				const reconciled = reconcileChoiceSave( draft, current, fresh );
