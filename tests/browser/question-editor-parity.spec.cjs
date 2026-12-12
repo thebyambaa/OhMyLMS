@@ -331,6 +331,34 @@ test( 'every built-in type is created, edited, previewed and saved in the new ed
 
 /** Open a collapsed panel of the block editor's document sidebar. */
 async function openPanel( page, name ) {
+	// The quiz builder selects the first question once the list has loaded, and selecting a question block
+	// switches the sidebar to its Block tab, which hides the quiz panels. Let that settle, leave the question the
+	// way a person does (Title and introduction), then show the document tab (named after the post type).
+	// An empty quiz has no list, only the prompt to add a first question.
+	const questionList = page.locator( '.ohmylms-quiz-workspace-list li' );
+	await expect(
+		questionList
+			.first()
+			.or( page.getByRole( 'button', { name: 'Add question' } ) )
+			.first()
+	).toBeVisible();
+	if ( await questionList.count() ) {
+		const intro = page.getByRole( 'button', {
+			name: 'Title and introduction',
+		} );
+		if ( ( await intro.getAttribute( 'aria-pressed' ) ) !== 'true' ) {
+			await intro.click();
+		}
+	}
+	const documentTab = page
+		.locator( '.interface-complementary-area' )
+		.getByRole( 'tab' )
+		.filter( { hasNotText: /^Block$/ } )
+		.first();
+	await expect( documentTab ).toBeVisible();
+	if ( ( await documentTab.getAttribute( 'aria-selected' ) ) !== 'true' ) {
+		await documentTab.click();
+	}
 	// Only the sidebar's panel toggles: the quiz builder bar has a button of the same name.
 	const button = page
 		.locator( '.components-panel__body-toggle' )
@@ -533,6 +561,8 @@ test( 'the questions are placed in a quiz with marks, a section and a random poo
 	await row( /Which number is even/ )
 		.getByRole( 'spinbutton', { name: 'Slot marks' } )
 		.fill( '3' );
+	// The value reaches the editor when the field loses focus; save only after it has.
+	await page.keyboard.press( 'Tab' );
 	await expect
 		.poll( () =>
 			page.evaluate( () =>
@@ -553,10 +583,20 @@ test( 'the questions are placed in a quiz with marks, a section and a random poo
 			{ timeout: 30000 }
 		)
 		.toEqual( [ [ 'Choice questions', 2 ] ] );
-	const slot = ( await quizQuestions( page ) ).questions.find( ( item ) =>
-		/Which number is even/.test( item.name || item.title || '' )
-	);
-	expect( Number( slot?.marks ) ).toBe( 3 );
+	// Sections and the marks override are written by separate requests; wait for the second one too.
+	await expect
+		.poll(
+			async () =>
+				Number(
+					( await quizQuestions( page ) ).questions.find( ( item ) =>
+						/Which number is even/.test(
+							item.name || item.title || ''
+						)
+					)?.marks
+				),
+			{ timeout: 30000 }
+		)
+		.toBe( 3 );
 
 	// A random pool of the fixture skill, saved with its own button.
 	// Saving selects the first question, which switches the sidebar to the Block tab.
@@ -586,8 +626,29 @@ test( 'the questions are placed in a quiz with marks, a section and a random poo
 	}, state.quiz );
 	expect( published.error ).toBeUndefined();
 	state.quiz_url = published.permalink;
+	// Question placement changes the revision on every native save, so the pool editor's first save can answer
+	// 409 and then retries with the fresh revision by design (PoolsEditor.save). That one answer is not a fault.
+	const quizFailures = failedRequests.filter( ( line ) =>
+		line.startsWith( 'quiz' )
+	);
+	const handledConflicts = quizFailures.filter(
+		( line ) =>
+			line.startsWith( 'quiz 409 POST' ) &&
+			line.includes( '/questions/pools' ) &&
+			line.includes( 'ohmylms_quiz_questions_conflict' )
+	).length;
+	expect( quizFailures.length, quizFailures.join( '\n' ) ).toBe(
+		handledConflicts
+	);
 	expect(
-		pageErrors.filter( ( line ) => line.startsWith( 'quiz' ) )
+		pageErrors.filter(
+			( line ) =>
+				line.startsWith( 'quiz' ) &&
+				! (
+					handledConflicts &&
+					line.endsWith( 'status of 409 (Conflict)' )
+				)
+		)
 	).toEqual( [] );
 } );
 
