@@ -155,7 +155,7 @@ export async function getCoverage(
 	skill: number,
 	signal?: AbortSignal
 ) {
-	return expectShape< CoverageView >(
+	const view = expectShape< CoverageView >(
 		await get< unknown >( `${ BASE }/coverage`, {
 			query: {
 				...scoped( query.scope ),
@@ -165,8 +165,17 @@ export async function getCoverage(
 			},
 			signal,
 		} ),
-		[ 'learners', 'skills', 'totals', 'support' ]
+		[ 'skills', 'support' ]
 	);
+	// `learners` is a count and `totals` an object, so expectShape (arrays only) cannot check them.
+	if (
+		typeof view.learners !== 'number' ||
+		! view.totals ||
+		typeof view.totals !== 'object'
+	) {
+		throw invalid();
+	}
+	return view;
 }
 
 export async function getRollup( scope: string, signal?: AbortSignal ) {
