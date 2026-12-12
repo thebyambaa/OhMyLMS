@@ -80,9 +80,8 @@ export function NativeQuestionDetails( {
 			loadBankQuestion( id ),
 			loadVersions( id ),
 			listBanks(),
-			listSkills( '' ),
 		] )
-			.then( ( [ loaded, history, catalogue, taxonomy ] ) => {
+			.then( ( [ loaded, history, catalogue ] ) => {
 				if ( ! active ) {
 					return;
 				}
@@ -101,17 +100,24 @@ export function NativeQuestionDetails( {
 				);
 				setMap( loaded.skill_map || {} );
 				setBanks( catalogue.banks || [] );
-				setNames( ( current ) => ( {
-					...Object.fromEntries(
-						( taxonomy.skills || [] ).map(
-							/** @param {{ id: number, name: string, code?: string }} skill Skill. */
-							( skill ) => [ skill.id, skill ]
-						)
-					),
-					...current,
-				} ) );
 			} )
 			.catch( ( cause ) => active && setError( cause.message ) );
+		// Skill names only label the chips, so they never hold up the question itself.
+		listSkills( '' )
+			.then(
+				( taxonomy ) =>
+					active &&
+					setNames( ( current ) => ( {
+						...Object.fromEntries(
+							( taxonomy.skills || [] ).map(
+								/** @param {{ id: number, name: string, code?: string }} skill Skill. */
+								( skill ) => [ skill.id, skill ]
+							)
+						),
+						...current,
+					} ) )
+			)
+			.catch( () => {} );
 		return () => {
 			active = false;
 		};

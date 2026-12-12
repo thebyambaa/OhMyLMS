@@ -36,6 +36,9 @@ final class NativeLessonEditor {
 		add_action( 'rest_api_init', array( __CLASS__, 'register_settings' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue' ), 20 );
 		add_action( 'enqueue_block_assets', array( __CLASS__, 'question_block_styles' ) );
+		add_action( 'enqueue_block_editor_assets', array( __CLASS__, 'trim_editor_scripts' ), 99 );
+		// Block scripts are queued by core after the editor assets hook, so trim again just before printing.
+		add_action( 'admin_print_footer_scripts', array( __CLASS__, 'trim_editor_scripts' ), 1 );
 		add_action( 'rest_after_insert_ohmylms-lesson', array( __CLASS__, 'after_save' ), 10, 3 );
 		add_filter( 'ohmylms_rest_prepare_lesson', array( __CLASS__, 'legacy_response' ), 10, 2 );
 		add_filter( 'rest_prepare_ohmylms-lesson', array( __CLASS__, 'blocks_for_editor' ), 10, 3 );
@@ -383,6 +386,21 @@ final class NativeLessonEditor {
 		return (string) get_edit_post_link( $lesson_id, 'raw' );
 	}
 
+	/**
+	 * Keep scripts that only lessons and pages need out of the quiz and question editors.
+	 * The Interactive activity block pulls in the 800 KB maths runtime as a dependency, and the
+	 * commerce blocks (checkout, profile, dashboard, buy now, offers, memberships) add more; none
+	 * can appear in a quiz or a question. Maths fields still load their runtime on demand.
+	 */
+	public static function trim_editor_scripts() {
+		$screen = is_admin() && function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || ! in_array( $screen->post_type, array( 'ohmylms-quiz', 'ohmylms-question' ), true ) || ! $screen->is_block_editor() ) {
+			return;
+		}
+		foreach ( array( 'ohmylms-interactive-activity-block', 'ohmylms-interactive-activity-view', 'ohmylms-checkout-block', 'ohmylms-dashboard-block', 'ohmylms-profile-block', 'ohmylms-buy-now-block', 'ohmylms-offer-button-block', 'ohmylms-membership-list-block' ) as $handle ) {
+			wp_dequeue_script( $handle );
+		}
+	}
 	/** Enqueue only the settings extension on native lesson screens. */
 	public static function enqueue() {
 		$screen = get_current_screen();

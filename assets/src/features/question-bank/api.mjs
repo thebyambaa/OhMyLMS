@@ -1,5 +1,9 @@
 import { queryString as query, request } from '../rest.mjs';
 
+const SKILL_LIST_TTL = 60000;
+/** @type {Map<string, {at: number, promise: Promise<RestData>}>} */
+const skillLists = new Map();
+
 const QUESTIONS = '/ohmylms/v1/questions';
 
 /**
@@ -373,15 +377,30 @@ export const pinQuestion = async (
  * @param {(options: Object) => Promise<Object>} fetch    Transport.
  * @return {Promise<RestData>} Skills (`skills`).
  */
-export const listSkills = ( search = '', fetch = request ) =>
-	fetch( { path: `/ohmylms/v1/skills${ query( { search } ) }` } );
+export const listSkills = ( search = '', fetch = request ) => {
+	const path = `/ohmylms/v1/skills${ query( { search } ) }`;
+	if ( fetch !== request ) {
+		return fetch( { path } );
+	}
+	// The quiz editor asks for the same list from several panels; share one request for a minute.
+	const cached = skillLists.get( path );
+	if ( cached && Date.now() - cached.at < SKILL_LIST_TTL ) {
+		return cached.promise;
+	}
+	const promise = fetch( { path } );
+	skillLists.set( path, { at: Date.now(), promise } );
+	promise.catch( () => skillLists.delete( path ) );
+	return promise;
+};
 /**
  * @param {Record<string, unknown>}              data  New skill fields.
  * @param {(options: Object) => Promise<Object>} fetch Transport.
  * @return {Promise<RestData>} Created skill.
  */
-export const createSkill = ( data, fetch = request ) =>
-	fetch( { path: '/ohmylms/v1/skills', method: 'POST', data } );
+export const createSkill = ( data, fetch = request ) => {
+	skillLists.clear();
+	return fetch( { path: '/ohmylms/v1/skills', method: 'POST', data } );
+};
 /**
  * Create a question directly in the bank (not placed in any quiz).
  *
