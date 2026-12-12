@@ -6,6 +6,7 @@ import type {
 	GradebookContext,
 	GradeItem,
 	MasteryView,
+	SkillEvidence,
 	RollupView,
 	RosterView,
 	SavedView,
@@ -252,4 +253,23 @@ export async function createView(
 
 export async function deleteView( id: string ) {
 	return del< unknown >( `${ BASE }/views/${ encodeURIComponent( id ) }` );
+}
+
+/**
+ * A learner's skill evidence and next-step suggestions for the teacher (the scoped skill report).
+ *
+ * @param learnerId Learner.
+ * @param signal    Cancels the request.
+ */
+export async function getSkillEvidence(
+	learnerId: number,
+	signal?: AbortSignal
+) {
+	return expectShape< SkillEvidence >(
+		await get< unknown >(
+			`/ohmylms/v1/reports/skills/students/${ learnerId }`,
+			{ signal }
+		),
+		[ 'evidence', 'recommendations' ]
+	);
 }

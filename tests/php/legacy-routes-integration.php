@@ -390,7 +390,7 @@ try {
 			array( 'Dashboard', OHMYLMS_SLUG ),
 			array( 'Studio', 'ohmylms-studio' ),
 			array( 'Courses', 'ohmylms-content' ),
-			array( 'Gradebook', 'ohmylms-gradebook' ),
+			array( 'Progress book', 'ohmylms-gradebook' ),
 			array( 'Curriculum', 'ohmylms-curriculum' ),
 			array( 'People', 'ohmylms-accounts' ),
 			array( 'Engagement', 'ohmylms-engagement' ),
@@ -633,9 +633,11 @@ try {
 	ok( false !== strpos( $content_html, 'href="' . esc_url( address_url( 'page=ohmylms-content&tab=courses&section=overview' ) ) . '" data-section="overview"' ), 'page: Overview is a section link with its existing URL' );
 	ok( false === strpos( $content_html, '<a data-tab="gradebook" href="' ), 'page: Gradebook has moved out of Courses' );
 	$gradebook_html = render_page( array( 'page' => 'ohmylms-gradebook' ) );
-	ok( false !== strpos( $gradebook_html, '<h1 class="wp-heading-inline">Gradebook</h1>' ), 'gradebook page: heading' );
-	ok( false === strpos( $gradebook_html, 'id="' . AdminNavigation::TABS_ID . '"' ), 'gradebook page: no redundant tab' );
-	ok( false !== strpos( $gradebook_html, 'data-page="ohmylms-gradebook" data-tab="gradebook" data-section=""' ), 'gradebook page: the sidebar address opens the course grid' );
+	ok( false !== strpos( $gradebook_html, '<h1 class="wp-heading-inline">Progress book</h1>' ), 'gradebook page: heading' );
+	ok( 3 === preg_match_all( '/class="nav-tab(?: nav-tab-active)?"/', $gradebook_html ), 'gradebook page: Skills, Work and Portfolio are the tabs' );
+	ok( false !== strpos( $gradebook_html, 'data-page="ohmylms-gradebook" data-tab="skills" data-section=""' ), 'gradebook page: the sidebar address opens Skills' );
+	ok( array( 'skills', 'gradebook', 'portfolio' ) === array_keys( AdminNavigation::groups()['gradebook']['tabs'] ) && ! isset( AdminNavigation::groups()['gradebook']['tabs']['gradebook']['sections']['mastery'] ), 'progress book: Skills, Work and Portfolio, with mastery as the Skills screen' );
+	ok( array( 'page' => 'ohmylms-gradebook', 'tab' => 'skills', 'course' => '983' ) === AdminNavigation::moved_query( array( 'page' => 'ohmylms-gradebook', 'tab' => 'gradebook', 'section' => 'mastery', 'course' => '983' ) ), 'progress book: the old Skill mastery address opens Skills' );
 	$old_gradebook = array(
 		'page'    => 'ohmylms-content',
 		'tab'     => 'gradebook',
@@ -643,7 +645,12 @@ try {
 		'course'  => '983',
 		'scope'   => 'all',
 	);
-	ok( array_replace( $old_gradebook, array( 'page' => 'ohmylms-gradebook' ) ) === AdminNavigation::moved_query( $old_gradebook ), 'gradebook bookmark: redirect keeps view and filters' );
+	ok( array(
+		'page'   => 'ohmylms-gradebook',
+		'tab'    => 'skills',
+		'course' => '983',
+		'scope'  => 'all',
+	) === AdminNavigation::moved_query( $old_gradebook ), 'gradebook bookmark: redirect keeps view and filters' );
 	$bank_html = render_page(
 		array(
 			'page' => 'ohmylms-content',

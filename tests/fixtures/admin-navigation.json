@@ -99,6 +99,14 @@
 			"page": "ohmylms-gradebook",
 			"tabs": [
 				{
+					"id": "skills",
+					"capability": "ohmylms_view_gradebook",
+					"flag": "",
+					"sections": [],
+					"serverSections": [],
+					"defaultSection": ""
+				},
+				{
 					"id": "gradebook",
 					"capability": "ohmylms_view_gradebook",
 					"flag": "",
@@ -106,9 +114,16 @@
 						"",
 						"roster",
 						"student",
-						"mastery",
 						"rollup"
 					],
+					"serverSections": [],
+					"defaultSection": ""
+				},
+				{
+					"id": "portfolio",
+					"capability": "ohmylms_view_gradebook",
+					"flag": "",
+					"sections": [],
 					"serverSections": [],
 					"defaultSection": ""
 				}
@@ -598,8 +613,7 @@
 			"id": "gradebook-mastery",
 			"path": "/content-hub/gradebook/mastery",
 			"group": "gradebook",
-			"tab": "gradebook",
-			"section": "mastery"
+			"tab": "skills"
 		},
 		{
 			"id": "gradebook-rollup",
@@ -607,6 +621,12 @@
 			"group": "gradebook",
 			"tab": "gradebook",
 			"section": "rollup"
+		},
+		{
+			"id": "gradebook-portfolio",
+			"path": "/content-hub/gradebook/portfolio",
+			"group": "gradebook",
+			"tab": "portfolio"
 		},
 		{
 			"id": "exams",
@@ -1155,7 +1175,7 @@
 		],
 		[
 			"/content-hub/gradebook/mastery?course=983&scope=all",
-			"page=ohmylms-gradebook&tab=gradebook&section=mastery&course=983&scope=all"
+			"page=ohmylms-gradebook&tab=skills&course=983&scope=all"
 		]
 	]
 }

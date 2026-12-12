@@ -299,12 +299,16 @@
 			"gzip": 2300
 		},
 		"chunks/admin-app-gradebook-mastery.js": {
-			"raw": 7900,
-			"gzip": 3000
+			"raw": 10000,
+			"gzip": 3600
 		},
 		"chunks/admin-app-gradebook-rollup.css": {
 			"raw": 9900,
 			"gzip": 2300
+		},
+		"chunks/admin-app-gradebook-portfolio.js": {
+			"raw": 1000,
+			"gzip": 700
 		},
 		"chunks/admin-app-gradebook-rollup.js": {
 			"raw": 4200,
@@ -347,7 +351,7 @@
 			"gzip": 1100
 		},
 		"chunks/admin-app-questions.js": {
-			"raw": 79500,
+			"raw": 79900,
 			"gzip": 24000
 		},
 		"chunks/admin-app-quiz-reports.js": {

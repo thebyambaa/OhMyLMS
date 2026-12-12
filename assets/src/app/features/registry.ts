@@ -43,6 +43,7 @@ import { gamification } from './gamification';
 import {
 	gradebook,
 	gradebookMastery,
+	gradebookPortfolio,
 	gradebookRollup,
 	gradebookRoster,
 	gradebookStudent,
@@ -99,6 +100,7 @@ export const features: readonly FeatureDefinition[] = [
 	gradebookStudent,
 	gradebookMastery,
 	gradebookRollup,
+	gradebookPortfolio,
 	exams,
 	examImportReview,
 	examEditor,

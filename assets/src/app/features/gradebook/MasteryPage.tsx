@@ -7,6 +7,7 @@ import { getMastery } from './api';
 import { masteryCsv } from './exports';
 import { GradeGrid, type GridColumn, type GridRow } from './GradeGrid';
 import { downloadCsv, formatPercent } from './model';
+import { SkillEvidenceDrawer } from './SkillEvidenceDrawer';
 import {
 	CourseSelect,
 	LoadState,
@@ -35,6 +36,9 @@ export default function MasteryPage() {
 		( signal ) => getMastery( query, signal )
 	);
 	const [ text, setText ] = useState( query.search );
+	const [ open, setOpen ] = useState< { row: number; skill: number } | null >(
+		null
+	);
 	const data = view.data;
 
 	const columns: GridColumn[] = [
@@ -94,6 +98,7 @@ export default function MasteryPage() {
 				const cell = learner.cells[ String( skill.id ) ];
 				const level = cell?.level ?? 'not-started';
 				return {
+					activatable: true,
 					className: `ohmylms-gradebook-mastery is-${ level }`,
 					label: `${ skill.name }: ${ label( level ) }${ cell?.percent !== null && cell?.percent !== undefined ? `, ${ formatPercent( cell.percent ) }` : '' }`,
 					content: (
@@ -277,6 +282,10 @@ export default function MasteryPage() {
 								rows={ rows }
 								rowCount={ data.total }
 								rowOffset={ ( data.page - 1 ) * 50 }
+								onActivate={ ( row, column ) =>
+									column > 0 &&
+									setOpen( { row, skill: column - 1 } )
+								}
 							/>
 						</div>
 					) : (
@@ -287,6 +296,21 @@ export default function MasteryPage() {
 							) }
 						/>
 					) }
+					{ open &&
+						data.learners[ open.row ] &&
+						data.skills[ open.skill ] && (
+							<SkillEvidenceDrawer
+								learner={ data.learners[ open.row ]! }
+								skill={ data.skills[ open.skill ]! }
+								level={ label(
+									data.learners[ open.row ]!.cells[
+										String( data.skills[ open.skill ]!.id )
+									]?.level ?? 'not-started'
+								) }
+								portfolio="/content-hub/gradebook/portfolio"
+								onClose={ () => setOpen( null ) }
+							/>
+						) }
 					{ data.total_pages > 1 && (
 						<Pagination
 							page={ data.page }

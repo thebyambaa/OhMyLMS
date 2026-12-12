@@ -250,3 +250,28 @@ export interface SavedView {
 	query: string;
 	created_at: string;
 }
+
+/** One check that fed a skill level. */
+export interface EvidenceRow {
+	term_id: number | string;
+	awarded: number | string | null;
+	available: number | string | null;
+	independent: number | string | boolean | null;
+	first_try: number | string | boolean | null;
+	source_type: string;
+	evidence_at: string;
+	question?: string;
+}
+
+/** A suggestion for the learner's next learning step. */
+export interface NextStepSuggestion {
+	type: string;
+	term_id: number | string;
+	message: string;
+}
+
+/** The scoped skill report of one learner: evidence rows and next-step suggestions. */
+export interface SkillEvidence {
+	evidence: EvidenceRow[];
+	recommendations: NextStepSuggestion[];
+}

@@ -1,8 +1,10 @@
 # Gradebook (`ohmylms/v1/gradebook/*`, `ohmylms/v1/settings/grade-scale`)
 
 Gradebook REST contract:
-Content Hub › Gradebook with five views (Course × Students,
-Roster × Assignments, Student transcript, Skill mastery, Org roll-up), per-cell manual overrides with a reason and
+the **Progress book** page (`ohmylms-gradebook`) with three tabs: **Skills** (Skill mastery; a cell opens the checks
+behind it, from `GET /reports/skills/students/<id>`), **Work** (Course × Students, Roster × Assignments, Student
+transcript, Org roll-up) and **Portfolio** (the journal's review queue and approved work; it never changes a skill
+level or a grade). Per-cell manual overrides with a reason and
 history, category weighting per course with an optional per-class override, and one site-wide letter scale.
 
 Server code: `includes/Gradebook/` (`Schema`, `Repository`, `Items`, `Weights`, `GradeMath`, `CourseGrid`,
@@ -144,8 +146,10 @@ value. CSV export (all matching rows) neutralises spreadsheet formulas.
 
 ## Known gaps
 
-- The Content Hub › Gradebook tab and its sections are registered by the coordinator in `AdminNavigation`; the
-  Content Hub page itself still needs `manage_options`, so school staff use the endpoints but cannot open the page
-  until it admits `ohmylms_view_gradebook` (as for the dashboard).
+- The Progress book page admits `ohmylms_view_gradebook`, so school staff with a scope open it without
+  `manage_options` (see `AdminNavigation::page_capability()`).
+- The skill drawer shows evidence and the skill report's suggested next steps; assigning the next step from it is
+  not built yet. The student "My progress" snapshot, the family "Learning update" and school evidence-coverage
+  drilldowns of the design brief are not built yet.
 - "Seat" sources appear when the enrolment service records them; no seat writer exists yet.
 - Due dates come from item settings or Account Hub class assignments; per-learner extensions are not modelled.

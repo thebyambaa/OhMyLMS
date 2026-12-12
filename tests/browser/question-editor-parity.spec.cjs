@@ -259,7 +259,10 @@ test( 'every built-in type is created, edited, previewed and saved in the new ed
 
 /** Open a collapsed panel of the block editor's document sidebar. */
 async function openPanel( page, name ) {
-	const button = page.getByRole( 'button', { name, exact: true } );
+	// Only the sidebar's panel toggles: the quiz builder bar has a button of the same name.
+	const button = page
+		.locator( '.components-panel__body-toggle' )
+		.filter( { hasText: new RegExp( `^${ name }$` ) } );
 	await expect( button ).toBeVisible();
 	if ( ( await button.getAttribute( 'aria-expanded' ) ) !== 'true' ) {
 		await button.click();
@@ -283,6 +286,41 @@ async function openQuizEditor( page ) {
 	} );
 }
 
+/**
+ * When the first test did not run (for example `-g "placed in a quiz"`), create one approved question of
+ * every built-in type through the REST API instead of the question editor.
+ */
+async function seedQuestions( page ) {
+	const seeded = await page.evaluate(
+		async ( { types, tag } ) => {
+			const made = {};
+			for ( const [ type, definition ] of Object.entries( types ) ) {
+				try {
+					const { answer, ...body } = definition;
+					const saved = await window.wp.apiFetch( {
+						path: '/ohmylms/v1/questions',
+						method: 'POST',
+						data: { ...body, name: `${ tag } ${ definition.name }` },
+					} );
+					await window.wp.apiFetch( {
+						path: `/ohmylms/v1/questions/${ saved.id }/approve`,
+						method: 'POST',
+						data: {},
+					} );
+					made[ type ] = saved.id;
+				} catch ( error ) {
+					// A type the REST API refuses without extra setup is left out of the quiz.
+				}
+			}
+			return made;
+		},
+		{ types: TYPES, tag: state.tag }
+	);
+	Object.assign( created, seeded );
+	expect( seeded[ 'single-choice' ] ).toBeTruthy();
+	expect( seeded[ 'multiple-choice' ] ).toBeTruthy();
+}
+
 const quizQuestions = ( page ) =>
 	page.evaluate(
 		( quiz ) =>
@@ -298,6 +336,9 @@ test( 'the questions are placed in a quiz with marks, a section and a random poo
 	track( page, 'quiz' );
 	await login( page, state.users.admin );
 	await openQuizEditor( page );
+	if ( ! Object.keys( created ).length ) {
+		await seedQuestions( page );
+	}
 	// Two questions through the bank picker of the block editor, saved with the document.
 	await openPanel( page, 'Quiz and exam' );
 	await page
@@ -401,6 +442,8 @@ test( 'the questions are placed in a quiz with marks, a section and a random poo
 	expect( Number( slot?.marks ) ).toBe( 3 );
 
 	// A random pool of the fixture skill, saved with its own button.
+	// Saving selects the first question, which switches the sidebar to the Block tab.
+	await page.getByRole( 'tab', { name: 'Quiz', exact: true } ).click();
 	await settings.getByRole( 'button', { name: 'Add pool' } ).click();
 	await settings
 		.getByRole( 'textbox', { name: 'Section title', exact: true } )

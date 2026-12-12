@@ -57,14 +57,13 @@ export const gradebookStudent: FeatureDefinition = {
 	),
 };
 
-/** Gradebook › Skill mastery (`&section=mastery`). */
+/** Progress book › Skills: Skill mastery, the tab's own screen. */
 export const gradebookMastery: FeatureDefinition = {
 	id: 'gradebook-mastery',
 	title: __( 'Skill mastery', 'ohmylms' ),
 	path: '/content-hub/gradebook/mastery',
 	group: 'gradebook',
-	tab: 'gradebook',
-	section: 'mastery',
+	tab: 'skills',
 	capability: CAPABILITY,
 	hidden: true,
 	component: lazy(
@@ -89,6 +88,23 @@ export const gradebookRollup: FeatureDefinition = {
 		() =>
 			import(
 				/* webpackChunkName: "admin-app-gradebook-rollup" */ './RollupPage'
+			)
+	),
+};
+
+/** Progress book › Portfolio: approved journal work and the review queue. */
+export const gradebookPortfolio: FeatureDefinition = {
+	id: 'gradebook-portfolio',
+	title: __( 'Portfolio', 'ohmylms' ),
+	path: '/content-hub/gradebook/portfolio',
+	group: 'gradebook',
+	tab: 'portfolio',
+	capability: CAPABILITY,
+	hidden: true,
+	component: lazy(
+		() =>
+			import(
+				/* webpackChunkName: "admin-app-gradebook-portfolio" */ './PortfolioPage'
 			)
 	),
 };

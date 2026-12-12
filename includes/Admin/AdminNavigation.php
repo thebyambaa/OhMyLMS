@@ -194,18 +194,27 @@ final class AdminNavigation {
 			),
 			'gradebook'  => array(
 				'page'  => 'ohmylms-gradebook',
-				'label' => __( 'Gradebook', 'ohmylms' ),
+				'label' => __( 'Progress book', 'ohmylms' ),
 				'tabs'  => array(
+					// Skills, Work and Portfolio: what learners can do, what was assigned and reviewed, and the work
+					// that shows their thinking. The `gradebook` tab id stays the Work tab so old addresses keep working.
+					'skills'    => array(
+						'label'      => __( 'Skills', 'ohmylms' ),
+						'capability' => \OhMyLMS\Gradebook\Access::CAPABILITY,
+					),
 					'gradebook' => array(
-						'label'      => __( 'Gradebook', 'ohmylms' ),
+						'label'      => __( 'Work', 'ohmylms' ),
 						'capability' => \OhMyLMS\Gradebook\Access::CAPABILITY,
 						'sections'   => array(
 							''        => __( 'Course × Students', 'ohmylms' ),
 							'roster'  => __( 'Roster × Assignments', 'ohmylms' ),
 							'student' => __( 'Student transcript', 'ohmylms' ),
-							'mastery' => __( 'Skill mastery', 'ohmylms' ),
 							'rollup'  => __( 'Org roll-up', 'ohmylms' ),
 						),
+					),
+					'portfolio' => array(
+						'label'      => __( 'Portfolio', 'ohmylms' ),
+						'capability' => \OhMyLMS\Gradebook\Access::CAPABILITY,
 					),
 				),
 			),
@@ -596,12 +605,23 @@ final class AdminNavigation {
 			array(
 				'gradebook-mastery',
 				'/content-hub/gradebook/mastery',
-				$gradebook + array( 'section' => 'mastery' ),
+				array(
+					'group' => 'gradebook',
+					'tab'   => 'skills',
+				),
 			),
 			array(
 				'gradebook-rollup',
 				'/content-hub/gradebook/rollup',
 				$gradebook + array( 'section' => 'rollup' ),
+			),
+			array(
+				'gradebook-portfolio',
+				'/content-hub/gradebook/portfolio',
+				array(
+					'group' => 'gradebook',
+					'tab'   => 'portfolio',
+				),
 			),
 			array( 'exams', '/exams', $bank + array( 'tab' => 'exams' ) ),
 			array(
@@ -952,7 +972,9 @@ final class AdminNavigation {
 	 * (group, tab, section; null keeps the section, false drops it). Every other query parameter is kept.
 	 */
 	const MOVED_PLACES = array(
+		array( array( 'content', 'gradebook', 'mastery' ), array( 'gradebook', 'skills', false ) ),
 		array( array( 'content', 'gradebook', null ), array( 'gradebook', 'gradebook', null ) ),
+		array( array( 'gradebook', 'gradebook', 'mastery' ), array( 'gradebook', 'skills', false ) ),
 		array( array( 'commerce', 'cohorts', null ), array( 'accounts', 'cohorts', false ) ),
 		array( array( 'commerce', 'automations', null ), array( 'engagement', 'automations', false ) ),
 		array( array( 'engagement', 'emails', null ), array( 'settings', 'emails', false ) ),
@@ -1582,7 +1604,7 @@ final class AdminNavigation {
 				<span id="<?php echo esc_attr( self::TITLE_ACTIONS_ID ); ?>" class="ohmylms-title-actions"></span>
 			<?php endif; ?>
 			<hr class="wp-header-end">
-			<?php if ( $tabs && 'gradebook' !== $current['group'] ) : ?>
+			<?php if ( $tabs ) : ?>
 				<?php self::render_tabs( $current, $tabs ); ?>
 			<?php endif; ?>
 			<?php if ( isset( $tabs[ $current['tab'] ] ) && count( $tabs[ $current['tab'] ]['sections'] ) > 1 ) : ?>
