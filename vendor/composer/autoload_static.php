@@ -1237,6 +1237,7 @@ class ComposerStaticInitOhMyLMSCore
         'OhMyLMS\\Student\\LoginExperience' => __DIR__ . '/../..' . '/includes/Student/LoginExperience.php',
         'OhMyLMS\\Student\\MembershipView' => __DIR__ . '/../..' . '/includes/Student/MembershipView.php',
         'OhMyLMS\\Student\\MyLearning' => __DIR__ . '/../..' . '/includes/Student/MyLearning.php',
+        'OhMyLMS\\Student\\MyProgress' => __DIR__ . '/../..' . '/includes/Student/MyProgress.php',
         'OhMyLMS\\Student\\ParentActions' => __DIR__ . '/../..' . '/includes/Student/ParentActions.php',
         'OhMyLMS\\Student\\ParentHome' => __DIR__ . '/../..' . '/includes/Student/ParentHome.php',
         'OhMyLMS\\Student\\ParentWorkspace' => __DIR__ . '/../..' . '/includes/Student/ParentWorkspace.php',

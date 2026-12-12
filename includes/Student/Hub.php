@@ -102,7 +102,7 @@ final class Hub {
 			'home'         => __( 'Home', 'ohmylms' ),
 			'classes'      => __( 'My classes', 'ohmylms' ),
 			'learn'        => __( 'My learning', 'ohmylms' ),
-			'skills'       => __( 'My skills', 'ohmylms' ),
+			'skills'       => __( 'My progress', 'ohmylms' ),
 			'journal'      => __( 'Journal', 'ohmylms' ),
 			'library'      => __( 'Browse subjects', 'ohmylms' ),
 			'achievements' => __( 'Achievements', 'ohmylms' ),
@@ -185,6 +185,8 @@ final class Hub {
 		foreach ( self::sections() as $key => $label ) {
 			$labels                   = is_array( $input['labels'] ?? null ) ? $input['labels'] : array();
 			$value                    = $labels[ $key ] ?? $label;
+			// "My skills" was this section's default name before it became My progress.
+			$value = 'skills' === $key && 'My skills' === $value ? $label : $value;
 			$value                    = is_string( $value ) ? sanitize_text_field( $value ) : '';
 			$result['labels'][ $key ] = '' !== trim( $value ) ? $value : $label;
 		}

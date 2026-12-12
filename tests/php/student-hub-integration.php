@@ -198,6 +198,8 @@ try {
 	);
 	ohmylms_hub_check( array( 'learn', 'account' ) === $hub_invalid['tabs'] && 'learn' === $hub_invalid['default'], 'Invalid/duplicate sections or hidden defaults accepted.' );
 	ohmylms_hub_check( array() === $hub_invalid['cards'] && 'Study' === $hub_invalid['labels']['learn'] && true === $hub_invalid['accent_brand'] && \OhMyLMS\Design\Tokens::color( 'ohmylms_primary_color_scheme' ) === $hub_invalid['accent'], 'Presentation settings not sanitized.' );
+	// The skills section is My progress; a site that saved the old default name follows the new one, a custom name stays.
+	ohmylms_hub_check( 'My progress' === Hub::sanitize( array() )['labels']['skills'] && 'My progress' === Hub::sanitize( array( 'labels' => array( 'skills' => 'My skills' ) ) )['labels']['skills'] && 'Maths' === Hub::sanitize( array( 'labels' => array( 'skills' => 'Maths' ) ) )['labels']['skills'], 'My progress label did not replace the old My skills default.' );
 	$hub_custom = Hub::sanitize( array( 'accent' => '#ff0066' ) );
 	ohmylms_hub_check( false === $hub_custom['accent_brand'] && '#ff0066' === $hub_custom['accent'], 'A saved accent color should stay custom.' );
 	$hub_follow = Hub::sanitize( array( 'accent' => '#ff0066', 'accent_brand' => '1' ) );
@@ -276,6 +278,22 @@ try {
 			ohmylms_hub_check( str_contains( $hub_html, 'Student workspace' ) && ! str_contains( $hub_html, 'Customize Student Home' ), 'Section failed or leaked admin controls.' );
 		}
 	}
+	// My progress: the snapshot first, then the full skills page; a learner with no evidence sees "not started", never a zero.
+	$wp_query->set( 'hub_section', 'skills' );
+	$wp_query->set( 'hub_view', '' );
+	$hub_progress = do_shortcode( '[ohmylms_student_hub]' );
+	ohmylms_hub_check( str_contains( $hub_progress, 'Where you are' ) && str_contains( $hub_progress, 'You have not started any skills yet' ) && str_contains( $hub_progress, 'Your next step' ) && str_contains( $hub_progress, 'ohmylms-skill-progress' ), 'My progress did not show the snapshot and the skills page.' );
+	$hub_snapshot = \OhMyLMS\Student\MyProgress::summarize(
+		array(
+			array( 'level' => 'mastered', 'last_evidence_at' => gmdate( 'Y-m-d H:i:s' ) ),
+			array( 'level' => 'proficient', 'last_evidence_at' => '2001-01-01 00:00:00' ),
+			array( 'level' => 'familiar', 'last_evidence_at' => '' ),
+			array( 'level' => 'not-started' ),
+		),
+		array( 'message' => 'Try again.', 'skill' => array( 'id' => 5, 'name' => 'Fractions' ), 'lessons' => array() ),
+		time() - DAY_IN_SECONDS
+	);
+	ohmylms_hub_check( 1 === $hub_snapshot['counts']['mastered'] && 1 === $hub_snapshot['counts']['proficient'] && 1 === $hub_snapshot['counts']['practising'] && 3 === $hub_snapshot['started'] && 1 === $hub_snapshot['week'] && 'Fractions' === $hub_snapshot['next']['skill'] && str_contains( $hub_snapshot['next']['url'], 'ohmylms_practice=5' ) && null === \OhMyLMS\Student\MyProgress::next_step( null ), 'My progress counts or next step are wrong.' );
 	$hub_course  = wp_insert_post(
 		array(
 			'post_type'   => OHMYLMS_COURSE_CPT,

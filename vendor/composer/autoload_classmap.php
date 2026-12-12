@@ -1159,6 +1159,7 @@ return array(
     'OhMyLMS\\Student\\LoginExperience' => $baseDir . '/includes/Student/LoginExperience.php',
     'OhMyLMS\\Student\\MembershipView' => $baseDir . '/includes/Student/MembershipView.php',
     'OhMyLMS\\Student\\MyLearning' => $baseDir . '/includes/Student/MyLearning.php',
+    'OhMyLMS\\Student\\MyProgress' => $baseDir . '/includes/Student/MyProgress.php',
     'OhMyLMS\\Student\\ParentActions' => $baseDir . '/includes/Student/ParentActions.php',
     'OhMyLMS\\Student\\ParentHome' => $baseDir . '/includes/Student/ParentHome.php',
     'OhMyLMS\\Student\\ParentWorkspace' => $baseDir . '/includes/Student/ParentWorkspace.php',

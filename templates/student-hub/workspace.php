@@ -204,9 +204,19 @@ if ( $hub_profile && in_array( 'home', $config['tabs'], true ) ) {
 					} elseif ( 'progress' === $section && 'achievements' === $view ) {
 						ohmylms_get_template( 'student-hub/achievements.php', array( 'student' => $student ) );
 					} elseif ( 'skills' === $section || ( 'progress' === $section && 'skills' === $view ) ) {
-						// The existing renderer escapes its own complete HTML fragment.
-						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Trusted shortcode renderer with context-specific escaping.
-						echo '<div class="oml-hub-legacy">' . Frontend::skills() . '</div>';
+						if ( 'skills' === $section ) {
+							ohmylms_get_template(
+								'student-hub/progress.php',
+								array(
+									'progress'    => \OhMyLMS\Student\MyProgress::snapshot( get_current_user_id() ),
+									'skills_html' => Frontend::skills(),
+								)
+							);
+						} else {
+							// The existing renderer escapes its own complete HTML fragment.
+							// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Trusted shortcode renderer with context-specific escaping.
+							echo '<div class="oml-hub-legacy">' . Frontend::skills() . '</div>';
+						}
 					} else {
 						ohmylms_get_template( 'student-hub/learning.php', compact( 'section', 'view', 'student' ) );
 					}
