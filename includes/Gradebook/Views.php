@@ -14,6 +14,7 @@ use OhMyLMS\Dashboard\MasteryRepository;
 use OhMyLMS\Dashboard\Period;
 use OhMyLMS\Dashboard\Scope;
 use OhMyLMS\Dashboard\Widgets\MasteryLevels;
+use OhMyLMS\Journal\Grades;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -115,6 +116,8 @@ final class Views {
 			),
 			'courses'   => $courses,
 			'learners'  => $learners,
+			// Graded journal tasks: a separate group, never part of a course total.
+			'journal'   => Grades::for_class( (int) $class['id'], wp_list_pluck( $learners, 'id' ) ),
 			'truncated' => count( $linked ) > count( $courses ) || count( $members ) > self::MAX_ROSTER_LEARNERS,
 			'scale'     => ScaleSettings::scale(),
 		);

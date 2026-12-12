@@ -500,6 +500,7 @@ try {
 	status_is( $roster_view, 200, '', 'roster × assignments' );
 	$rv = $roster_view->get_data();
 	same( 4, count( $rv['learners'] ), 'class A1 learners' );
+	ok( isset( $rv['journal'] ) && array() === $rv['journal']['tasks'] && array() === (array) $rv['journal']['cells'], 'the roster carries a journal group, empty without a graded prompt' );
 	same( 2, count( $rv['courses'] ), 'class A1 courses (Algebra and the performance course)' );
 	$first = (array) $rv['learners'][0]['cells'];
 	ok( isset( $first[ $course . ':' . $fx['q1'] ] ), 'cells keyed course:item' );

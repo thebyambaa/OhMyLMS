@@ -42,6 +42,10 @@ export interface JournalPrompt {
 	choice: boolean;
 	/** Marking rubric; empty when the prompt has none. */
 	rubric: RubricCriterion[];
+	/** Marked with the rubric and shown in the Progress book; needs a rubric. */
+	graded?: boolean;
+	/** Total points of the rubric. */
+	max_marks?: number;
 	/** Voice or video instruction; `null` when the prompt has none. */
 	instruction: { kind: 'audio' | 'video' } | null;
 	status: string;
@@ -85,6 +89,7 @@ export function JournalPrompts() {
 	const [ kinds, setKinds ] = useState< string[] >( DEFAULT_KINDS );
 	const [ rubric, setRubric ] = useState< RubricCriterionForm[] >( [] );
 	const [ rubricErrors, setRubricErrors ] = useState< FormErrors >( {} );
+	const [ graded, setGraded ] = useState( false );
 	const [ instruction, setInstruction ] =
 		useState< InstructionValue >( emptyInstruction() );
 	const [ instructionErrors, setInstructionErrors ] =
@@ -134,6 +139,7 @@ export function JournalPrompts() {
 		setKinds( DEFAULT_KINDS );
 		setRubric( [] );
 		setRubricErrors( {} );
+		setGraded( false );
 		setInstruction( emptyInstruction() );
 		setInstructionErrors( {} );
 		window.requestAnimationFrame( () =>
@@ -171,6 +177,7 @@ export function JournalPrompts() {
 				instructions: instructions.trim(),
 				kinds,
 				rubric: rubricSettings( rubric ),
+				graded: graded && rubric.length > 0,
 				instruction: journalPayload( instruction ),
 			} ),
 		} )
@@ -371,6 +378,26 @@ export function JournalPrompts() {
 							</Button>
 						</div>
 					) }
+					{ rubric.length > 0 && (
+						<div>
+							<Checkbox
+								label={ __(
+									'Graded: show the score in the Progress book',
+									'ohmylms'
+								) }
+								checked={ graded }
+								onChange={ ( event ) =>
+									setGraded( event.target.checked )
+								}
+							/>
+							<p className="oml-dash-note">
+								{ __(
+									'The rubric total is the maximum. It is shown in the class Work view as a journal task and is not added to any course total. Leave this off for a reflection that is not marked.',
+									'ohmylms'
+								) }
+							</p>
+						</div>
+					) }
 					<div className="oml-dash-actions">
 						<Button
 							type="submit"
@@ -420,6 +447,15 @@ export function JournalPrompts() {
 										),
 										prompt.responses || 0
 									) }
+									{ prompt.graded &&
+										` · ${ sprintf(
+											/* translators: %s: maximum points. */
+											__(
+												'Graded, out of %s',
+												'ohmylms'
+											),
+											String( prompt.max_marks ?? 0 )
+										) }` }
 									{ prompt.instruction &&
 										` · ${
 											'video' === prompt.instruction.kind

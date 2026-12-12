@@ -880,6 +880,7 @@ class ComposerStaticInitOhMyLMSCore
         'OhMyLMS\\Journal\\Assets' => __DIR__ . '/../..' . '/includes/Journal/Assets.php',
         'OhMyLMS\\Journal\\Bootstrap' => __DIR__ . '/../..' . '/includes/Journal/Bootstrap.php',
         'OhMyLMS\\Journal\\FamilyNav' => __DIR__ . '/../..' . '/includes/Journal/FamilyNav.php',
+        'OhMyLMS\\Journal\\Grades' => __DIR__ . '/../..' . '/includes/Journal/Grades.php',
         'OhMyLMS\\Journal\\Media' => __DIR__ . '/../..' . '/includes/Journal/Media.php',
         'OhMyLMS\\Journal\\Notices' => __DIR__ . '/../..' . '/includes/Journal/Notices.php',
         'OhMyLMS\\Journal\\Portfolio' => __DIR__ . '/../..' . '/includes/Journal/Portfolio.php',

@@ -101,6 +101,7 @@ describe( 'JournalPrompts', () => {
 					instructions: '',
 					kinds: [ 'draw' ],
 					rubric: [],
+					graded: false,
 					instruction: {},
 				} ),
 			} )
@@ -142,6 +143,33 @@ describe( 'JournalPrompts', () => {
 			points: 4,
 			levels: [],
 		} );
+	} );
+
+	it( 'offers to grade a prompt only once it has a rubric', async () => {
+		const user = userEvent.setup();
+		render( <JournalPrompts /> );
+		await user.click(
+			await screen.findByRole( 'button', { name: 'New prompt' } )
+		);
+		await user.type( screen.getByLabelText( /Title/ ), 'Explain it' );
+		expect(
+			screen.queryByLabelText( /Graded: show the score/ )
+		).not.toBeInTheDocument();
+		await user.click(
+			screen.getByRole( 'button', { name: 'Add a marking rubric' } )
+		);
+		await user.type( screen.getByLabelText( 'Criterion 1' ), 'Clear idea' );
+		const points = screen.getByLabelText( /^Points/ );
+		await user.clear( points );
+		await user.type( points, '4' );
+		await user.click( screen.getByLabelText( /Graded: show the score/ ) );
+		await user.click(
+			screen.getByRole( 'button', { name: 'Send prompt' } )
+		);
+		const sent = JSON.parse(
+			String( mocked.coreApi.mock.calls.at( -1 )?.[ 1 ]?.body )
+		);
+		expect( sent.graded ).toBe( true );
 	} );
 
 	it( 'does not send a rubric that is incomplete', async () => {

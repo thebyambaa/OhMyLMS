@@ -479,7 +479,7 @@ final class Service {
 	public static function create_prompt( array $input ) {
 		$class = Access::may_manage_class( absint( $input['class_id'] ?? 0 ) );
 		self::need( $class, __( 'Choose one of your classes.', 'ohmylms' ), 403 );
-		$data = self::prompt_input( $input, true );
+		$data = self::prompt_input( $input, true, null );
 		$plan = self::instruction_plan( $input, null );
 		$now  = Store::now();
 		$id   = Store::insert_prompt(
@@ -508,7 +508,7 @@ final class Service {
 		self::need( $prompt, __( 'This prompt is not available.', 'ohmylms' ), 404 );
 		$class = Access::may_manage_class( (int) $prompt['class_id'] );
 		self::need( $class, __( 'You do not manage this class.', 'ohmylms' ) );
-		$data = self::prompt_input( $input, false );
+		$data = self::prompt_input( $input, false, $prompt );
 		if ( isset( $input['status'] ) ) {
 			self::need( in_array( $input['status'], array( 'active', 'archived' ), true ), __( 'Unknown prompt status.', 'ohmylms' ), 400 );
 			$data['status'] = $input['status'];
@@ -524,9 +524,10 @@ final class Service {
 	 *
 	 * @param array $input    Request input.
 	 * @param bool  $required Whether title and kinds must be present (create).
+	 * @param array|null $existing The prompt being edited, null on create.
 	 * @return array
 	 */
-	private static function prompt_input( array $input, $required ) {
+	private static function prompt_input( array $input, $required, $existing ) {
 		$data = array();
 		if ( $required || isset( $input['title'] ) ) {
 			$title = Rules::line( sanitize_text_field( (string) ( $input['title'] ?? '' ) ), Rules::TITLE_MAX );
@@ -545,6 +546,13 @@ final class Service {
 		}
 		if ( $required || array_key_exists( 'rubric', $input ) ) {
 			$data['rubric'] = self::rubric_input( $input['rubric'] ?? array() );
+		}
+		// A graded prompt is marked with its rubric, whose total is the frozen maximum of every post that answers it.
+		$graded = array_key_exists( 'graded', $input ) ? ! empty( $input['graded'] ) : ! empty( $existing['graded'] );
+		$rubric = array_key_exists( 'rubric', $data ) ? $data['rubric'] : ( $existing['rubric'] ?? null );
+		self::need( ! $graded || self::rubric_of( $rubric ), __( 'A graded prompt needs a marking rubric.', 'ohmylms' ), 422 );
+		if ( $required || array_key_exists( 'graded', $input ) ) {
+			$data['graded'] = $graded ? 1 : 0;
 		}
 		return $data;
 	}
@@ -745,6 +753,8 @@ final class Service {
 			'kinds'        => $kinds,
 			'choice'       => count( $kinds ) > 1,
 			'rubric'       => self::rubric_of( $row['rubric'] ?? null ),
+			'graded'       => ! empty( $row['graded'] ),
+			'max_marks'    => round( (float) array_sum( array_column( self::rubric_of( $row['rubric'] ?? null ), 'points' ) ), 4 ),
 			'instruction'  => self::present_instruction( $row ),
 			'status'       => (string) $row['status'],
 			'created'      => self::time( $row['created_at'] ),

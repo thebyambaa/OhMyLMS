@@ -17,6 +17,7 @@ require $journal_site . '/wp-load.php';
 use OhMyLMS\Downloads\PrivateFiles;
 use OhMyLMS\Journal\Access;
 use OhMyLMS\Journal\FamilyNav;
+use OhMyLMS\Journal\Grades;
 use OhMyLMS\Journal\Media;
 use OhMyLMS\Journal\Notices;
 use OhMyLMS\Journal\Privacy;
@@ -625,6 +626,41 @@ try {
 			wp_set_current_user( $teacher );
 			$back = Service::review( $second['id'], 'send_back', 'Add more detail', array( 'idea' => 2, 'care' => 3 ) );
 			journal_check( 'sent_back' === $back['status'] && ! isset( $back['scores'] ) && null === Store::post( $second['id'] )['score'], 'Sending back stored a score.' );
+			// Graded journal tasks: opt in per prompt, marked by the rubric, and shown to staff as a separate group.
+			journal_check( 422 === journal_refused( static fn() => Service::create_prompt( array( 'class_id' => $class, 'title' => 'No rubric', 'kinds' => array( 'note' ), 'graded' => true ) ) ), 'A graded prompt without a rubric was accepted.' );
+			journal_check( ! $graded['graded'] && 5.0 === $graded['max_marks'], 'A prompt with a rubric is graded without being asked.' );
+			journal_check( array() === Grades::for_class( $class, array( $learner ) )['tasks'], 'An ungraded prompt appeared as a graded task.' );
+			$task = Service::create_prompt( array( 'class_id' => $class, 'title' => 'Marked reflection', 'kinds' => array( 'note' ), 'rubric' => $rubric, 'graded' => true ) );
+			journal_check( $task['graded'] && 5.0 === $task['max_marks'], 'The graded prompt does not report it is graded with its maximum.' );
+			journal_check( 422 === journal_refused( static fn() => Service::update_prompt( $task['id'], array( 'rubric' => array() ) ) ), 'The rubric was removed from a graded prompt.' );
+			journal_check( ! Service::update_prompt( $task['id'], array( 'graded' => false ) )['graded'] && $task['id'] !== ( Grades::for_class( $class, array( $learner ) )['tasks'][0]['id'] ?? 0 ), 'A prompt could not be made ungraded.' );
+			journal_check( Service::update_prompt( $task['id'], array( 'graded' => true ) )['graded'], 'A prompt could not be graded again.' );
+			$board = Grades::for_class( $class, array( $learner ) );
+			journal_check( 1 === count( $board['tasks'] ) && 5.0 === $board['tasks'][0]['max'] && 'Marked reflection' === $board['tasks'][0]['title'], 'The graded task is not listed with its maximum.' );
+			journal_check( ! isset( $board['cells']->{ $learner . ':' . $task['id'] } ), 'A learner who has not answered has a cell.' );
+			wp_set_current_user( $learner );
+			$answer = Service::create( array( 'prompt_id' => $task['id'], 'caption' => 'My reflection', 'items' => array( array( 'kind' => 'note', 'note' => 'Thinking' ) ), 'submit' => true ) );
+			$cell   = Grades::for_class( $class, array( $learner ) )['cells']->{ $learner . ':' . $task['id'] };
+			journal_check( 'in_review' === $cell['state'] && null === $cell['score'], 'Work in review is not shown as in review.' );
+			wp_set_current_user( $teacher );
+			Service::review( $answer['id'], 'send_back', 'Add detail' );
+			journal_check( 'sent_back' === Grades::for_class( $class, array( $learner ) )['cells']->{ $learner . ':' . $task['id'] }['state'], 'Work sent back is not shown as sent back.' );
+			wp_set_current_user( $learner );
+			$again = Service::create( array( 'prompt_id' => $task['id'], 'caption' => 'Better', 'items' => array( array( 'kind' => 'note', 'note' => 'More thinking' ) ), 'submit' => true ) );
+			wp_set_current_user( $teacher );
+			Service::review( $again['id'], 'approve', 'Good', array( 'idea' => 2, 'care' => 2.5 ) );
+			$cell = Grades::for_class( $class, array( $learner ) )['cells']->{ $learner . ':' . $task['id'] };
+			journal_check( 'graded' === $cell['state'] && 4.5 === $cell['score'] && 5.0 === $cell['max'], 'The approved score is not shown.' );
+			// Editing the prompt's rubric afterwards does not change the mark that was given.
+			$bigger          = $rubric;
+			$bigger[1]['points'] = 10;
+			Service::update_prompt( $task['id'], array( 'rubric' => $bigger ) );
+			$cell = Grades::for_class( $class, array( $learner ) )['cells']->{ $learner . ':' . $task['id'] };
+			journal_check( 4.5 === $cell['score'] && 5.0 === $cell['max'], 'Editing the rubric changed a mark already given.' );
+			journal_check( 12.0 === Grades::for_class( $class, array( $learner ) )['tasks'][0]['max'], 'The task maximum did not follow the edited rubric.' );
+			journal_check( array() === (array) Grades::for_class( $class, array() )['cells'], 'A class without learners has cells.' );
+			journal_check( array() === Grades::for_class( 0, array( $learner ) )['tasks'], 'Class 0 has graded tasks.' );
+			Service::update_prompt( $task['id'], array( 'status' => 'archived' ) );
 			// Clearing the rubric from a prompt leaves it a plain prompt.
 			journal_check( array() === Service::update_prompt( $graded['id'], array( 'rubric' => array() ) )['rubric'], 'The rubric could not be removed.' );
 

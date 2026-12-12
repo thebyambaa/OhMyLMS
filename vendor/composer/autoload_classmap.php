@@ -802,6 +802,7 @@ return array(
     'OhMyLMS\\Journal\\Assets' => $baseDir . '/includes/Journal/Assets.php',
     'OhMyLMS\\Journal\\Bootstrap' => $baseDir . '/includes/Journal/Bootstrap.php',
     'OhMyLMS\\Journal\\FamilyNav' => $baseDir . '/includes/Journal/FamilyNav.php',
+    'OhMyLMS\\Journal\\Grades' => $baseDir . '/includes/Journal/Grades.php',
     'OhMyLMS\\Journal\\Media' => $baseDir . '/includes/Journal/Media.php',
     'OhMyLMS\\Journal\\Notices' => $baseDir . '/includes/Journal/Notices.php',
     'OhMyLMS\\Journal\\Portfolio' => $baseDir . '/includes/Journal/Portfolio.php',

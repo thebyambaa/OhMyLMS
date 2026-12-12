@@ -159,6 +159,19 @@ export interface RosterCourse {
 	average: number | null;
 }
 
+/** A learner's standing on one graded journal task. */
+export interface JournalCell {
+	state: 'graded' | 'in_review' | 'sent_back' | 'not_submitted';
+	score: number | null;
+	max: number | null;
+}
+
+/** Graded journal tasks of a class; cells are keyed `learner:task`. */
+export interface JournalTasks {
+	tasks: { id: number; title: string; max: number }[];
+	cells: Record< string, JournalCell >;
+}
+
 export interface RosterView {
 	class: ClassRef & { school_id: number; school_name: string };
 	courses: RosterCourse[];
@@ -176,6 +189,8 @@ export interface RosterView {
 		>;
 		cells: Record< string, Cell >;
 	}[];
+	/** Absent on responses from before graded journal tasks. */
+	journal?: JournalTasks;
 	truncated: boolean;
 	scale: ScaleStep[];
 }

@@ -411,6 +411,8 @@ class JournalController extends RestController {
 				'required' => $create,
 			),
 			'instructions' => array( 'type' => 'string' ),
+			// Marked with the rubric; its total is the maximum. Needs a rubric.
+			'graded'       => array( 'type' => 'boolean' ),
 			'rubric'       => array(
 				'type'  => 'array',
 				'items' => array( 'type' => 'object' ),

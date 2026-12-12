@@ -8,6 +8,7 @@ import { getRoster } from './api';
 import { CellDialog } from './CellDialog';
 import { rosterCsv } from './exports';
 import { GradeGrid, type GridColumn, type GridRow } from './GradeGrid';
+import { JournalTasksGrid } from './JournalTasksGrid';
 import { useGradebookLock } from './lock';
 import {
 	cellDescription,
@@ -298,6 +299,16 @@ export default function RosterPage() {
 							'ohmylms'
 						) }
 					</p>
+					{ data.journal && (
+						<JournalTasksGrid
+							journal={ data.journal }
+							learners={ data.learners }
+							className={ data.class.name }
+							studentLink={ ( learner ) =>
+								linkTo( 'student', { learner } )
+							}
+						/>
+					) }
 				</>
 			) }
 			{ open && (
