@@ -34,6 +34,8 @@ final class LessonBlocks {
 		'ohmylms/lesson-callout',
 		'ohmylms/lesson-math',
 		'ohmylms/lesson-exercise',
+		// A question from the bank, written in place; also allowed under an interactive activity.
+		'ohmylms/shared-multiple-choice',
 		// Try-and-learn activity: type an equation and watch it graph.
 		'ohmylms/interactive-activity',
 	);

@@ -355,10 +355,11 @@ final class InteractiveActivityBlock {
 	/**
 	 * Render the host element; the view script mounts the activity from its data attributes.
 	 *
-	 * @param array $attributes Block attributes.
+	 * @param array  $attributes Block attributes.
+	 * @param string $content    Rendered inner blocks (questions and text placed under the activity).
 	 * @return string Block markup.
 	 */
-	public static function render( $attributes ) {
+	public static function render( $attributes, $content = '' ) {
 		$activity = in_array( $attributes['activity'] ?? '', self::ACTIVITIES, true ) ? $attributes['activity'] : 'function-graph';
 		$stored   = $attributes['config'] ?? array();
 		if ( 'function-graph' === $activity ) {
@@ -373,11 +374,18 @@ final class InteractiveActivityBlock {
 		}
 		$config = self::sanitize_activity( $activity, $stored );
 		$labels = self::labels();
-		return '<div ' . get_block_wrapper_attributes( array( 'class' => 'ohmylms-activity' ) )
-			. ' data-ohmylms-activity="' . esc_attr( $activity ) . '"'
+		$data   = ' data-ohmylms-activity="' . esc_attr( $activity ) . '"'
 			. ' data-config="' . esc_attr( wp_json_encode( $config ) ) . '"'
 			. ' data-labels="' . esc_attr( wp_json_encode( $labels ) ) . '"'
-			. ' data-fonts="' . esc_url( plugins_url( 'assets/dist/mathlive/fonts', OHMYLMS_FILE ) ) . '">'
-			. '<noscript>' . esc_html__( 'This interactive activity needs JavaScript.', 'ohmylms' ) . '</noscript></div>';
+			. ' data-fonts="' . esc_url( plugins_url( 'assets/dist/mathlive/fonts', OHMYLMS_FILE ) ) . '"';
+		$host   = '<noscript>' . esc_html__( 'This interactive activity needs JavaScript.', 'ohmylms' ) . '</noscript>';
+		if ( '' === trim( (string) $content ) ) {
+			// No blocks under the activity: the widget is the block, as before.
+			return '<div ' . get_block_wrapper_attributes( array( 'class' => 'ohmylms-activity' ) ) . $data . '>' . $host . '</div>';
+		}
+		// The widget replaces its host's contents when it mounts, so the blocks under it sit beside the host.
+		return '<div ' . get_block_wrapper_attributes( array( 'class' => 'ohmylms-activity-group' ) ) . '>'
+			. '<div class="ohmylms-activity"' . $data . '>' . $host . '</div>'
+			. '<div class="ohmylms-activity-content">' . $content . '</div></div>';
 	}
 }

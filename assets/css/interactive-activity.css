@@ -277,3 +277,11 @@ code.ohmylms-activity-field {
 	padding: 4px 12px 4px 0;
 	text-align: left;
 }
+
+/* Questions and text placed under an activity. */
+.ohmylms-activity-group > .ohmylms-activity-content {
+	margin-top: 1rem;
+}
+.ohmylms-activity-content > * + * {
+	margin-top: 1rem;
+}

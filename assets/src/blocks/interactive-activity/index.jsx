@@ -1,7 +1,11 @@
 /** @jsx createElement */
 import { createElement, useEffect, useRef } from '@wordpress/element';
 import { registerBlockType } from '@wordpress/blocks';
-import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
+import {
+	InnerBlocks,
+	InspectorControls,
+	useBlockProps,
+} from '@wordpress/block-editor';
 import {
 	Button,
 	PanelBody,
@@ -187,6 +191,18 @@ function ActivityPreview( { activity, config } ) {
  * @param {function(Object):void} props.setAttributes Update saved attributes.
  * @return {Element} Editor.
  */
+/**
+ * Blocks that can sit under an activity: questions to answer about it, and text to frame them.
+ */
+const ACTIVITY_CONTENT_BLOCKS = [
+	'ohmylms/shared-multiple-choice',
+	'ohmylms/question-player',
+	'core/paragraph',
+	'core/heading',
+	'core/list',
+	'core/image',
+];
+
 export function InteractiveActivityEdit( { attributes, setAttributes } ) {
 	const activity = MOUNTERS[ attributes.activity ]
 		? attributes.activity
@@ -426,11 +442,19 @@ export function InteractiveActivityEdit( { attributes, setAttributes } ) {
 				activity={ activity }
 				config={ config }
 			/>
+			<div className="ohmylms-activity-content">
+				<InnerBlocks
+					allowedBlocks={ ACTIVITY_CONTENT_BLOCKS }
+					templateLock={ false }
+					renderAppender={ InnerBlocks.ButtonBlockAppender }
+				/>
+			</div>
 		</div>
 	);
 }
 
 registerBlockType( metadata, {
 	edit: InteractiveActivityEdit,
-	save: () => null,
+	// Dynamic block: the widget is server-rendered, the blocks placed under it are stored as inner blocks.
+	save: () => <InnerBlocks.Content />,
 } );
