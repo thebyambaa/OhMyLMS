@@ -58,3 +58,26 @@ test( 'a question embedded in the page replaces its first request only', async (
 	assert.equal( later.name, 'Fetched' );
 	delete globalThis.ohmylmsEditorQuestions;
 } );
+
+test( 'one question is read from its own route, several from the batch route', async () => {
+	const { readBankQuestions } = await import(
+		'../../assets/src/features/question-bank/api.mjs'
+	);
+	const calls = [];
+	const fetch = async ( options ) => {
+		calls.push( options.path );
+		return calls.length === 1
+			? { id: 5 }
+			: { items: { 5: { id: 5 }, 6: { id: 6 } }, errors: {} };
+	};
+	assert.deepEqual( await readBankQuestions( [ '5' ], fetch ), {
+		items: { 5: { id: 5 } },
+		errors: {},
+	} );
+	const batch = await readBankQuestions( [ '5', '6' ], fetch );
+	assert.deepEqual( Object.keys( batch.items ), [ '5', '6' ] );
+	assert.deepEqual( calls, [
+		'/ohmylms/v1/questions/5',
+		'/ohmylms/v1/questions/batch?ids=5%2C6',
+	] );
+} );

@@ -375,21 +375,23 @@ async function seedQuestions( page ) {
  * local site's PHP workers cannot take all 51 types at once, so the quiz holds the ones the learner
  * test answers plus the unscored ones.
  */
-const PLACED = [
-	'single-choice',
-	'multiple-choice',
-	'true-false',
-	'statement',
-	'fill-in-the-blank',
-	'short-text',
-	'long-text',
-	'numerical',
-	'text-entry',
-	'poll',
-	'slide',
-	'word-cloud',
-	'flashcards',
-];
+const PLACED = process.env.OHMYLMS_PLACE_ALL
+	? Object.keys( TYPES )
+	: [
+			'single-choice',
+			'multiple-choice',
+			'true-false',
+			'statement',
+			'fill-in-the-blank',
+			'short-text',
+			'long-text',
+			'numerical',
+			'text-entry',
+			'poll',
+			'slide',
+			'word-cloud',
+			'flashcards',
+		];
 const placedCount = () => PLACED.filter( ( type ) => created[ type ] ).length;
 
 const quizQuestions = ( page ) =>

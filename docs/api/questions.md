@@ -42,6 +42,7 @@ response carries `Cache-Control: private, no-store`.
 | GET | `/questions` | `edit_posts` (author); a named `bank` must be visible to the user | 200 summaries + `X-WP-Total`, `X-WP-TotalPages`, `Link` | 400, 401, 403, 503 |
 | POST | `/questions` | `edit_posts` | 201 editor view + `Location` | 400, 401, 403, 409, 413, 422, 500, 503 |
 | GET | `/questions/types` | `edit_posts` | 200 type list | 401, 403 |
+| GET | `/questions/batch` | `edit_posts`, then `can_edit_question` per question | 200 `{items: {id: editor view}, errors: {id: {code, message, data.status}}}`; `ids` (1–50) | 400, 401, 403, 503 |
 | GET | `/questions/{id}` | `AccessPolicy::can_edit_question` | 200 editor view | 401, 403, 404, 503 |
 | PATCH / PUT / POST | `/questions/{id}` | `can_edit_question` | 200 editor view | 400, 401, 403, 404, 409, 413, 422, 500, 503 |
 | DELETE | `/questions/{id}` | `AccessPolicy::can_delete_question` (`delete_post`; bank grants never delete) | 200 `{deleted, archived, previous}` | 400, 401, 403, 404, 409, 500, 503 |

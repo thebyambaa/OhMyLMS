@@ -141,15 +141,108 @@ export const searchBank = ( params, fetch = request ) =>
 		items: Array.isArray( rows ) ? rows.map( bankView ) : [],
 	} ) );
 
+/** Most questions asked for in one batch request (the route's limit). */
+const BATCH_SIZE = 50;
+/** @type {Map<string, { resolve: (value: RestData) => void, reject: (reason: unknown) => void }[]>} */
+let waiting = new Map();
+/** @type {ReturnType<typeof setTimeout>|null} */
+let flushing = null;
+
+/**
+ * Read questions in one request: the question's own route for one, the batch route for several.
+ *
+ * @param {string[]}                             ids   Question IDs (at most 50).
+ * @param {(options: Object) => Promise<Object>} fetch Transport.
+ * @return {Promise<{items: Record<string, RestData>, errors: Record<string, unknown>}>} Views and refusals by ID.
+ */
+export const readBankQuestions = ( ids, fetch ) =>
+	Promise.resolve(
+		1 === ids.length
+			? fetch( { path: `${ QUESTIONS }/${ ids[ 0 ] }` } ).then(
+					( view ) => ( {
+						items: { [ ids[ 0 ] ]: view },
+						errors: {},
+					} )
+				)
+			: fetch( {
+					path: `${ QUESTIONS }/batch${ query( {
+						ids: ids.join( ',' ),
+					} ) }`,
+				} )
+	);
+
+/** Send the questions asked for in this tick: one request for one question, a batch for several. */
+const flush = () => {
+	const queue = waiting;
+	waiting = new Map();
+	flushing = null;
+	const ids = [ ...queue.keys() ];
+	const settle = ( id, view, failure ) =>
+		( queue.get( id ) || [] ).forEach( ( entry ) =>
+			failure
+				? entry.reject( failure )
+				: entry.resolve( bankView( view ) )
+		);
+	for ( let from = 0; from < ids.length; from += BATCH_SIZE ) {
+		const chunk = ids.slice( from, from + BATCH_SIZE );
+		const batch = readBankQuestions( chunk, request );
+		Promise.resolve( batch ).then(
+			( result ) => {
+				const items = /** @type {Record<string, RestData>} */ (
+					result?.items || {}
+				);
+				const errors = /** @type {Record<string, unknown>} */ (
+					result?.errors || {}
+				);
+				chunk.forEach( ( id ) =>
+					settle(
+						id,
+						items[ id ],
+						items[ id ]
+							? null
+							: errors[ id ] || {
+									code: 'ohmylms_question_missing',
+									message: 'Question not found.',
+								}
+					)
+				);
+			},
+			( failure ) => chunk.forEach( ( id ) => settle( id, {}, failure ) )
+		);
+	}
+};
+
+/**
+ * Read a question through the site's REST transport. Reads asked for in the same moment (every question
+ * block of a quiz refreshes after the quiz is saved) go out as one batch request instead of one each;
+ * each question is still read, or refused, as it would be alone.
+ *
+ * @param {number|string} id Question ID.
+ * @return {Promise<RestData>} Editor view.
+ */
+const loadBatched = ( id ) =>
+	new Promise( ( resolve, reject ) => {
+		const key = String( id );
+		waiting.set( key, [
+			...( waiting.get( key ) || [] ),
+			{ resolve, reject },
+		] );
+		if ( null === flushing ) {
+			flushing = setTimeout( flush, 15 );
+		}
+	} );
+
 /**
  * @param {number|string}                        id    Question ID.
  * @param {(options: Object) => Promise<Object>} fetch Transport.
  * @return {Promise<RestData>} Editor view.
  */
 export const loadBankQuestion = ( id, fetch = request ) =>
-	Promise.resolve( fetch( { path: `${ QUESTIONS }/${ id }` } ) ).then(
-		bankView
-	);
+	fetch === request
+		? loadBatched( id )
+		: Promise.resolve( fetch( { path: `${ QUESTIONS }/${ id }` } ) ).then(
+				bankView
+			);
 /** @type {Map<string, { at: number, result: Promise<RestData> }>} */
 const opening = new Map();
 /**

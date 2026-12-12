@@ -637,6 +637,36 @@ try {
 	$question_ids[] = $own_copy;
 	ok( (int) get_post_field( 'post_author', $own_copy ) === $other && true === $shared_copy->get_data()['questions'][0]['permissions']['can_edit'], 'the copy belongs to the grantee and is editable' );
 
+	// `GET /questions/batch`: several editor views in one request, each read or refused as for that question alone.
+	$batch_admin = (int) get_users(
+		array(
+			'role'   => 'administrator',
+			'number' => 1,
+			'fields' => 'ID',
+		)
+	)[0];
+	wp_set_current_user( $batch_admin );
+	$batch_one = make_question( 'batch one' );
+	$batch_two = make_question( 'batch two' );
+	$batch     = call_api( 'GET', '/questions/batch', array( 'ids' => array( $batch_one, $batch_two, 99999999 ) ) );
+	ok( 200 === $batch->get_status(), 'a batch read answers 200' );
+	$batch_data = json_decode( wp_json_encode( $batch->get_data() ), true );
+	ok( array( (string) $batch_one, (string) $batch_two ) === array_map( 'strval', array_keys( $batch_data['items'] ) ), 'the batch returns the questions the user may read' );
+	ok( "$tag batch one" === $batch_data['items'][ $batch_one ]['name'] && isset( $batch_data['items'][ $batch_one ]['options'] ), 'a batch item is the editor view of the question' );
+	$single = json_decode( wp_json_encode( call_api( 'GET', '/questions/' . $batch_two )->get_data() ), true );
+	ok( $single['name'] === $batch_data['items'][ $batch_two ]['name'] && $single['id'] === $batch_data['items'][ $batch_two ]['id'], 'a batch item matches the single read' );
+	ok( 404 === ( $batch_data['errors'][99999999]['data']['status'] ?? 0 ) && '' !== $batch_data['errors'][99999999]['code'], 'a missing question is an error entry, not a failed batch' );
+	$batch_author = make_test_user( 'batch_author', 'author' );
+	wp_set_current_user( $batch_author );
+	$private = json_decode( wp_json_encode( call_api( 'GET', '/questions/batch', array( 'ids' => array( $batch_one ) ) )->get_data() ), true );
+	ok( ! isset( $private['items'][ $batch_one ] ) && isset( $private['errors'][ $batch_one ] ) && in_array( $private['errors'][ $batch_one ]['data']['status'], array( 403, 404 ), true ), 'another author cannot read the question through a batch' );
+	wp_set_current_user( make_test_user( 'batch_subscriber', 'subscriber' ) );
+	$denied = call_api( 'GET', '/questions/batch', array( 'ids' => array( $batch_one ) ) );
+	ok( in_array( $denied->get_status(), array( 401, 403 ), true ), 'a user who cannot author cannot use the batch route' );
+	ok( 400 === call_api( 'GET', '/questions/batch', array( 'ids' => range( 1, 51 ) ) )->get_status() || 403 === call_api( 'GET', '/questions/batch', array( 'ids' => range( 1, 51 ) ) )->get_status(), 'more than 50 ids is refused' );
+	wp_set_current_user( $batch_admin );
+	ok( 400 === call_api( 'GET', '/questions/batch', array( 'ids' => range( 1, 51 ) ) )->get_status(), 'an administrator asking for more than 50 questions is refused' );
+
 	echo "OK question-delete-copy-integration: $checks checks\n";
 	$exit_code = 0;
 } catch ( Throwable $error ) {

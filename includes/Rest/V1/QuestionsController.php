@@ -92,6 +92,11 @@ class QuestionsController extends RestController {
 	const MAX_BULK_DELETE = 100;
 
 	/**
+	 * Most questions read by one batch request.
+	 */
+	const MAX_BATCH = 50;
+
+	/**
 	 * Body fields accepted by create and update.
 	 */
 	const WRITABLE = array( 'name', 'description', 'settings', 'options', 'skills', 'bank', 'thumbnail_id', 'video_id', 'extension_settings' );
@@ -176,6 +181,32 @@ class QuestionsController extends RestController {
 							'description' => __( 'Delete the others when some questions cannot be deleted, instead of refusing the request.', 'ohmylms' ),
 							'type'        => 'boolean',
 							'default'     => false,
+						),
+					),
+				),
+			)
+		);
+
+		register_rest_route(
+			$this->namespace,
+			$base . '/batch',
+			array(
+				array(
+					'methods'             => WP_REST_Server::READABLE,
+					'callback'            => array( $this, 'get_batch' ),
+					'permission_callback' => array( $this, 'get_types_permissions_check' ),
+					'args'                => array(
+						'ids' => array(
+							'description' => __( 'Questions to read (editor views), at most 50.', 'ohmylms' ),
+							'type'        => 'array',
+							'required'    => true,
+							'minItems'    => 1,
+							'maxItems'    => self::MAX_BATCH,
+							'uniqueItems' => true,
+							'items'       => array(
+								'type'    => 'integer',
+								'minimum' => 1,
+							),
 						),
 					),
 				),
@@ -709,6 +740,42 @@ class QuestionsController extends RestController {
 		$response->header( 'Cache-Control', 'private, no-store' );
 
 		return $response;
+	}
+
+	/**
+	 * Editor views of several questions in one request, for editors that open a quiz of many question blocks.
+	 * Each question goes through its own route, so it is read, or refused, exactly as a request for that
+	 * question alone: `items` holds what the user may read and `errors` the code, message and status of the rest.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response
+	 */
+	public function get_batch( $request ) {
+		$server = rest_get_server();
+		$items  = array();
+		$errors = array();
+		foreach ( array_slice( array_unique( array_map( 'absint', (array) $request['ids'] ) ), 0, self::MAX_BATCH ) as $id ) {
+			if ( $id < 1 ) {
+				continue;
+			}
+			$response = rest_do_request( new WP_REST_Request( 'GET', '/' . $this->namespace . '/' . $this->rest_base . '/' . $id ) );
+			if ( 200 === $response->get_status() ) {
+				$items[ $id ] = $server->response_to_data( $response, false );
+				continue;
+			}
+			$failure        = (array) $response->get_data();
+			$errors[ $id ] = array(
+				'code'    => (string) ( $failure['code'] ?? 'ohmylms_question_error' ),
+				'message' => (string) ( $failure['message'] ?? '' ),
+				'data'    => array( 'status' => $response->get_status() ),
+			);
+		}
+		return rest_ensure_response(
+			array(
+				'items'  => (object) $items,
+				'errors' => (object) $errors,
+			)
+		);
 	}
 
 	/**
