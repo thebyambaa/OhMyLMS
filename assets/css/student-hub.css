@@ -2871,6 +2871,19 @@
 	.ohmylms-student-hub .oml-journal-post {
 		grid-template-columns: minmax(0, 1fr);
 	}
+
+	/* A family reads what the work is before they see it: kind and caption first, then the work, then the score. */
+	.ohmylms-student-hub .oml-journal-feed .oml-journal-post-body {
+		display: contents;
+	}
+
+	.ohmylms-student-hub .oml-journal-feed .oml-journal-meta {
+		order: -2;
+	}
+
+	.ohmylms-student-hub .oml-journal-feed .oml-journal-caption {
+		order: -1;
+	}
 }
 
 .ohmylms-student-hub .oml-journal-responses {
