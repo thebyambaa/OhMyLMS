@@ -69,8 +69,9 @@ $hub_icon    = static function ( $key ) use ( $hub_icons ) {
 	return '<svg class="oml-hub-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="' . esc_attr( $hub_icons[ $key ] ?? $hub_icons['home'] ) . '"/></svg>';
 };
 $hub_main    = array_values( array_diff( $config['tabs'], array( 'account', 'home' ) ) );
-$hub_profile = ! $teacher_mode && ! $parent_mode && ! $school_mode && ! $studio_mode && 'home' === $section;
-if ( $hub_profile && in_array( 'home', $config['tabs'], true ) ) {
+// A student's Home (the profile) is a menu item on every student screen, not only while it is open.
+$hub_student = ! $teacher_mode && ! $parent_mode && ! $school_mode && ! $studio_mode;
+if ( $hub_student && in_array( 'home', $config['tabs'], true ) ) {
 	array_unshift( $hub_main, 'home' );
 }
 ?>
