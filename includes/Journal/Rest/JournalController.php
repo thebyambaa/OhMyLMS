@@ -29,6 +29,7 @@ defined( 'ABSPATH' ) || exit;
  * - POST posts/{id}/submit         send for review
  * - POST posts/{id}/approve        teacher approves
  * - POST posts/{id}/send-back      teacher sends back with a comment
+ * - POST posts/{id}/correct        teacher corrects an approved rubric score (scores, reason)
  * - GET  review                    teacher queue (status, class)
  * - GET  feed                      approved posts for a linked child (child, school)
  * - POST media                     upload a photo, audio or video (multipart: file, kind)
@@ -101,6 +102,25 @@ class JournalController extends RestController {
 				)
 			);
 		}
+		register_rest_route(
+			$this->namespace,
+			$base . '/posts/(?P<id>\d+)/correct',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'correct_post' ),
+				'permission_callback' => array( $this, 'signed_in' ),
+				'args'                => array(
+					'scores' => array(
+						'type'     => 'object',
+						'required' => true,
+					),
+					'reason' => array(
+						'type'     => 'string',
+						'required' => true,
+					),
+				),
+			)
+		);
 		register_rest_route(
 			$this->namespace,
 			$base . '/review',
@@ -574,6 +594,23 @@ class JournalController extends RestController {
 		return $this->run(
 			static function () use ( $id, $scores, $voice ) {
 				return Service::review( $id, 'approve', '', $scores, $voice );
+			}
+		);
+	}
+
+	/**
+	 * Correct the score of an approved post.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function correct_post( $request ) {
+		$id     = (int) $request['id'];
+		$scores = $request->get_param( 'scores' );
+		$reason = (string) $request->get_param( 'reason' );
+		return $this->run(
+			static function () use ( $id, $scores, $reason ) {
+				return Service::correct( $id, $scores, $reason );
 			}
 		);
 	}

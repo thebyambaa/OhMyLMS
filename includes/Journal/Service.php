@@ -331,6 +331,63 @@ final class Service {
 	}
 
 	/**
+	 * Correct the score of an approved post.
+	 *
+	 * Only the points change: the post stays approved, keeps its frozen rubric and maximum, and the old
+	 * and new totals and the reason go to the post's history, so every correction stays on record. A post
+	 * that was approved without a rubric has no score to correct.
+	 *
+	 * @param int    $id     Post ID.
+	 * @param mixed  $scores Points by criterion ID, every criterion.
+	 * @param string $reason Why the score changes (required).
+	 * @return array Presented post.
+	 */
+	public static function correct( $id, $scores, $reason ) {
+		$post = Store::post( absint( $id ) );
+		self::need( $post && Access::may_review( $post, true ), __( 'You cannot review this post.', 'ohmylms' ), $post ? 403 : 404 );
+		self::need( Rules::allows( $post['status'], 'correct' ), __( 'Only approved work can be corrected.', 'ohmylms' ), 409 );
+		$rubric = self::rubric_of( $post['rubric'] ?? null );
+		self::need( $rubric && null !== $post['score'], __( 'This post was approved without a rubric score.', 'ohmylms' ), 409 );
+		$reason = trim( sanitize_textarea_field( (string) $reason ) );
+		self::need( '' !== $reason, __( 'Say why the score changes.', 'ohmylms' ), 400 );
+		self::need( Rules::length( $reason ) <= Rules::COMMENT_MAX, __( 'Keep the reason under 1000 characters.', 'ohmylms' ), 400 );
+		$marks = self::rubric_marks( $rubric, $scores, (int) $post['id'] );
+		$old   = round( (float) $post['score'], 4 );
+		$now   = Store::now();
+		Store::update_post(
+			(int) $post['id'],
+			array(
+				'rubric_scores' => wp_json_encode( $marks['scores'] ),
+				'score'         => $marks['score'],
+				'score_max'     => $marks['score_max'],
+				'updated_at'    => $now,
+			)
+		);
+		Store::event(
+			(int) $post['id'],
+			get_current_user_id(),
+			'correct',
+			sprintf(
+				/* translators: 1: old points, 2: new points, 3: points possible, 4: reason. */
+				__( 'Score corrected from %1$s to %2$s of %3$s. Reason: %4$s', 'ohmylms' ),
+				(string) $old,
+				(string) $marks['score'],
+				(string) $marks['score_max'],
+				$reason
+			)
+		);
+		/**
+		 * Fires after a teacher corrects the score of an approved post.
+		 *
+		 * @param int   $post_id Post ID.
+		 * @param float $old     Earlier points.
+		 * @param float $new     New points.
+		 */
+		do_action( 'ohmylms_journal_corrected', (int) $post['id'], $old, $marks['score'] );
+		return self::present( Store::post( (int) $post['id'] ), 'staff' );
+	}
+
+	/**
 	 * The signed-in learner's posts.
 	 *
 	 * @return array Presented posts.
@@ -1168,6 +1225,19 @@ final class Service {
 			$out['scores']    = (object) ( is_array( $earned ) ? $earned : array() );
 			$out['score']     = (float) $row['score'];
 			$out['score_max'] = (float) $row['score_max'];
+			if ( 'staff' === $view ) {
+				// Every correction, oldest first, so a changed mark never loses its reason.
+				$out['corrections'] = array();
+				foreach ( Store::events( $id ) as $event ) {
+					if ( 'correct' === $event['action'] ) {
+						$out['corrections'][] = array(
+							'by'   => (string) ( get_userdata( (int) $event['actor_id'] )->display_name ?? '' ),
+							'at'   => self::time( $event['created_at'] ),
+							'note' => (string) $event['note'],
+						);
+					}
+				}
+			}
 		}
 		$out['highlight'] = ! empty( $row['highlight'] );
 		if ( 'learner' === $view ) {

@@ -28,6 +28,7 @@ final class Rules {
 		'submit'    => array( 'draft', 'sent_back' ),
 		'approve'   => array( 'submitted' ),
 		'send_back' => array( 'submitted' ),
+		'correct'   => array( 'approved' ),
 		'delete'    => array( 'draft' ),
 	);
 

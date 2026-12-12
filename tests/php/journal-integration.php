@@ -651,6 +651,25 @@ try {
 			Service::review( $again['id'], 'approve', 'Good', array( 'idea' => 2, 'care' => 2.5 ) );
 			$cell = Grades::for_class( $class, array( $learner ) )['cells']->{ $learner . ':' . $task['id'] };
 			journal_check( 'graded' === $cell['state'] && 4.5 === $cell['score'] && 5.0 === $cell['max'], 'The approved score is not shown.' );
+			// Re-review: an approved score can be corrected with a reason, and the history keeps every change.
+			$again_id = $again['id'];
+			journal_check( 400 === journal_refused( static fn() => Service::correct( $again_id, array( 'idea' => 2, 'care' => 3 ), '' ) ), 'A correction without a reason was accepted.' );
+			journal_check( 422 === journal_refused( static fn() => Service::correct( $again_id, array( 'idea' => 2, 'care' => 4 ), 'Typo' ) ), 'A correction above the criterion points was accepted.' );
+			journal_check( 409 === journal_refused( static fn() => Service::correct( $second['id'], array( 'idea' => 2, 'care' => 3 ), 'x' ) ), 'A post that was not approved was corrected.' );
+			$fixed = Service::correct( $again_id, array( 'idea' => 2, 'care' => 3 ), 'Counted the second paragraph' );
+			journal_check( 'approved' === $fixed['status'] && 5.0 === $fixed['score'] && 5.0 === $fixed['score_max'], 'The corrected score was not stored.' );
+			$cell = Grades::for_class( $class, array( $learner ) )['cells']->{ $learner . ':' . $task['id'] };
+			journal_check( 'graded' === $cell['state'] && 5.0 === $cell['score'], 'The Progress book did not follow the correction.' );
+			$trail = array_values( array_filter( Store::events( $again_id ), static fn( $e ) => 'correct' === $e['action'] ) );
+			journal_check( 1 === count( $trail ) && false !== strpos( $trail[0]['note'], 'from 4.5 to 5' ) && false !== strpos( $trail[0]['note'], 'second paragraph' ), 'The correction was not logged with the old and new points.' );
+			Service::correct( $again_id, array( 'idea' => 0, 'care' => 3 ), 'Idea was weaker' );
+			journal_check( 2 === count( array_filter( Store::events( $again_id ), static fn( $e ) => 'correct' === $e['action'] ) ), 'A second correction replaced the history.' );
+			$staff_view = array_column( Service::queue( 'approved' )['posts'], null, 'id' )[ $again_id ] ?? array();
+			journal_check( 2 === count( $staff_view['corrections'] ?? array() ) && false !== strpos( $staff_view['corrections'][1]['note'], 'Idea was weaker' ), 'Staff do not see the correction history.' );
+			wp_set_current_user( $learner );
+			journal_check( 403 === journal_refused( static fn() => Service::correct( $again_id, array( 'idea' => 2, 'care' => 3 ), 'Mine' ) ), 'A learner corrected their own score.' );
+			wp_set_current_user( $teacher );
+			Service::correct( $again_id, array( 'idea' => 2, 'care' => 2.5 ), 'Back to the first mark' );
 			// Editing the prompt's rubric afterwards does not change the mark that was given.
 			$bigger          = $rubric;
 			$bigger[1]['points'] = 10;

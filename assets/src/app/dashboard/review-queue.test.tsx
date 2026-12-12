@@ -418,5 +418,83 @@ describe( 'ReviewQueue', () => {
 				screen.queryByRole( 'button', { name: 'Approve' } )
 			).not.toBeInTheDocument();
 		} );
+
+		it( 'corrects an approved score with a reason and keeps the post approved', async () => {
+			const user = userEvent.setup();
+			const approved = {
+				...post( 8, 'Done' ),
+				status: 'approved',
+				status_label: 'Approved',
+				rubric,
+				scores: { idea: 2, care: 2.5 },
+				score: 4.5,
+				score_max: 5,
+				corrections: [
+					{
+						by: 'Ms Dorj',
+						at: '2026-12-01T10:00:00+00:00',
+						note: 'Score corrected from 4 to 4.5 of 5. Reason: Typo',
+					},
+				],
+			};
+			mocked.coreApi.mockImplementation( ( path: string ) => {
+				if ( path.startsWith( '/journal/review' ) ) {
+					return Promise.resolve( {
+						posts: [ approved ],
+						classes: [ { id: 3, name: 'Grade 3 Science' } ],
+						waiting: 0,
+					} );
+				}
+				return Promise.resolve( {
+					...approved,
+					scores: { idea: 2, care: 3 },
+					score: 5,
+				} );
+			} );
+			render( <ReviewQueue /> );
+			expect(
+				await screen.findByText( '1 score correction' )
+			).toBeInTheDocument();
+			await user.click(
+				screen.getByRole( 'button', { name: 'Correct score' } )
+			);
+			// Starts from the points already given; saving needs a reason.
+			expect( screen.getByLabelText( /Care/ ) ).toHaveDisplayValue(
+				'2.5'
+			);
+			const save = screen.getByRole( 'button', {
+				name: 'Save correction',
+			} );
+			expect( save ).toBeDisabled();
+			const care = screen.getByLabelText( /Care/ );
+			await user.clear( care );
+			await user.type( care, '3' );
+			await user.type(
+				screen.getByLabelText( /Why is the score changing/ ),
+				'Counted the second paragraph'
+			);
+			await user.click( save );
+			expect( mocked.coreApi ).toHaveBeenCalledWith(
+				'/journal/posts/8/correct',
+				expect.objectContaining( {
+					method: 'POST',
+					body: JSON.stringify( {
+						scores: { idea: 2, care: 3 },
+						reason: 'Counted the second paragraph',
+					} ),
+				} )
+			);
+			expect(
+				await screen.findByText( 'Rubric score: 5 of 5' )
+			).toBeInTheDocument();
+		} );
+
+		it( 'offers no correction on work that is not approved', async () => {
+			render( <ReviewQueue /> );
+			await screen.findByText( 'Graded work' );
+			expect(
+				screen.queryByRole( 'button', { name: 'Correct score' } )
+			).not.toBeInTheDocument();
+		} );
 	} );
 } );

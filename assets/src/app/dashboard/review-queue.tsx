@@ -5,7 +5,7 @@ import {
 	useRef,
 	useState,
 } from '@wordpress/element';
-import { __, sprintf } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { Alert } from '../../ui/Alert';
 import { Badge } from '../../ui/Badge';
 import { Button } from '../../ui/Button';
@@ -64,6 +64,8 @@ export interface JournalPost {
 	scores?: Record< string, number >;
 	score?: number;
 	score_max?: number;
+	/** Every score correction on this post, oldest first (staff only). */
+	corrections?: { by: string; at: string; note: string }[];
 	student?: { id: number; name: string };
 	/** The teacher's voice note, once the post has been reviewed. */
 	feedback?: { kind: 'audio'; url: string } | null;
@@ -278,6 +280,8 @@ export function ReviewQueue() {
 	const [ busy, setBusy ] = useState( 0 );
 	const [ replying, setReplying ] = useState( 0 );
 	const [ comment, setComment ] = useState( '' );
+	const [ correcting, setCorrecting ] = useState( 0 );
+	const [ reason, setReason ] = useState( '' );
 	const [ voice, setVoice ] = useState< Record< number, Recording > >( {} );
 	const [ scoring, setScoring ] = useState< Record< number, RubricScores > >(
 		{}
@@ -391,6 +395,71 @@ export function ReviewQueue() {
 							)
 				)
 			)
+			.catch( ( failure: Error ) => {
+				setError( failure.message );
+				setBusy( 0 );
+			} );
+	}
+
+	/**
+	 * Open the correction form for an approved post, starting from the points already given.
+	 *
+	 * @param post Approved post with a rubric score.
+	 */
+	function startCorrecting( post: JournalPost ) {
+		setCorrecting( post.id );
+		setReason( '' );
+		setScoring( ( current ) => ( {
+			...current,
+			[ post.id ]: Object.fromEntries(
+				Object.entries( post.scores || {} ).map( ( [ id, points ] ) => [
+					id,
+					String( points ),
+				] )
+			),
+		} ) );
+	}
+
+	/**
+	 * Save a corrected score. The post stays approved and the old score and the reason go to its history.
+	 *
+	 * @param post Approved post.
+	 */
+	function correct( post: JournalPost ) {
+		setBusy( post.id );
+		setError( '' );
+		void coreApi< JournalPost >( `/journal/posts/${ post.id }/correct`, {
+			method: 'POST',
+			body: JSON.stringify( {
+				scores: pointsOf( scoring[ post.id ] ),
+				reason: reason.trim(),
+			} ),
+		} )
+			.then( ( saved ) => {
+				setQueue( ( current ) =>
+					current
+						? {
+								...current,
+								posts: current.posts.map( ( row ) =>
+									row.id === post.id ? saved : row
+								),
+							}
+						: current
+				);
+				setNotice(
+					sprintf(
+						/* translators: %s: learner name. */
+						__(
+							'Score corrected for %s. The change is in the post history.',
+							'ohmylms'
+						),
+						post.student?.name || ''
+					)
+				);
+				setCorrecting( 0 );
+				setReason( '' );
+				setBusy( 0 );
+			} )
 			.catch( ( failure: Error ) => {
 				setError( failure.message );
 				setBusy( 0 );
@@ -574,6 +643,149 @@ export function ReviewQueue() {
 											formatMarks( post.score_max )
 										) }
 									</p>
+								) }
+								{ ( post.corrections?.length ?? 0 ) > 0 && (
+									<details className="oml-review-history">
+										<summary>
+											{ sprintf(
+												/* translators: %d: number of score corrections. */
+												_n(
+													'%d score correction',
+													'%d score corrections',
+													post.corrections?.length ??
+														0,
+													'ohmylms'
+												),
+												post.corrections?.length ?? 0
+											) }
+										</summary>
+										<ul>
+											{ post.corrections?.map(
+												( entry, index ) => (
+													<li key={ index }>
+														{ entry.note }{ ' ' }
+														<span className="oml-dash-note">
+															{ entry.by }
+															{ entry.at &&
+																` · ${ new Date(
+																	entry.at
+																).toLocaleDateString() }` }
+														</span>
+													</li>
+												)
+											) }
+										</ul>
+									</details>
+								) }
+								{ post.status === 'approved' &&
+									post.score_max !== undefined &&
+									( post.rubric?.length ?? 0 ) > 0 &&
+									correcting !== post.id && (
+										<div className="oml-dash-actions">
+											<Button
+												variant="secondary"
+												disabled={ busy > 0 }
+												onClick={ () =>
+													startCorrecting( post )
+												}
+											>
+												{ __(
+													'Correct score',
+													'ohmylms'
+												) }
+											</Button>
+										</div>
+									) }
+								{ correcting === post.id && (
+									<form
+										className="oml-review-reply"
+										onSubmit={ ( event ) => {
+											event.preventDefault();
+											correct( post );
+										} }
+									>
+										<fieldset
+											className="oml-review-rubric"
+											disabled={ busy > 0 }
+										>
+											<legend>
+												{ __(
+													'Correct the score',
+													'ohmylms'
+												) }
+											</legend>
+											<CriterionScores
+												rubric={
+													marksOf( post ).rubric
+												}
+												scores={
+													scoring[ post.id ] || {}
+												}
+												onChange={ ( id, value ) =>
+													setScoring(
+														( current ) => ( {
+															...current,
+															[ post.id ]: {
+																...( current[
+																	post.id
+																] || {} ),
+																[ id ]: value,
+															},
+														} )
+													)
+												}
+											/>
+											<p role="status">
+												{ scoreSummary(
+													marksOf( post )
+												) }
+											</p>
+										</fieldset>
+										<Textarea
+											label={ __(
+												'Why is the score changing?',
+												'ohmylms'
+											) }
+											value={ reason }
+											maxLength={ 1000 }
+											rows={ 2 }
+											required
+											onChange={ ( event ) =>
+												setReason( event.target.value )
+											}
+										/>
+										<p className="oml-dash-note">
+											{ __(
+												'The learner and family see the new score. The old score and your reason stay in the post history.',
+												'ohmylms'
+											) }
+										</p>
+										<div className="oml-dash-actions">
+											<Button
+												type="submit"
+												variant="primary"
+												loading={ busy === post.id }
+												disabled={
+													busy > 0 ||
+													! reason.trim() ||
+													! ready( post )
+												}
+											>
+												{ __(
+													'Save correction',
+													'ohmylms'
+												) }
+											</Button>
+											<Button
+												variant="tertiary"
+												onClick={ () =>
+													setCorrecting( 0 )
+												}
+											>
+												{ __( 'Cancel', 'ohmylms' ) }
+											</Button>
+										</div>
+									</form>
 								) }
 								{ post.status === 'submitted' &&
 									replying !== post.id &&
