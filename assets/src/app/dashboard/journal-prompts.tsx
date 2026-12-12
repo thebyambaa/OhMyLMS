@@ -42,7 +42,7 @@ export interface JournalPrompt {
 	choice: boolean;
 	/** Marking rubric; empty when the prompt has none. */
 	rubric: RubricCriterion[];
-	/** Marked with the rubric and shown in the Progress book; needs a rubric. */
+	/** Marked with the rubric and shown in the Gradebook; needs a rubric. */
 	graded?: boolean;
 	/** Total points of the rubric. */
 	max_marks?: number;
@@ -382,7 +382,7 @@ export function JournalPrompts() {
 						<div>
 							<Checkbox
 								label={ __(
-									'Graded: show the score in the Progress book',
+									'Graded: show the score in the Gradebook',
 									'ohmylms'
 								) }
 								checked={ graded }
@@ -392,7 +392,7 @@ export function JournalPrompts() {
 							/>
 							<p className="oml-dash-note">
 								{ __(
-									'The rubric total is the maximum. It is shown in the class Work view as a journal task and is not added to any course total. Leave this off for a reflection that is not marked.',
+									'The rubric total is the maximum. It is shown in the class Gradebook as a journal task and is not added to any course total. Leave this off for a reflection that is not marked.',
 									'ohmylms'
 								) }
 							</p>
