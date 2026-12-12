@@ -370,6 +370,28 @@
 	margin-top: 0;
 }
 
+/* "Who needs a check?": a card under the skills table, with room between each list of names and its heading. */
+.ohmylms-app .ohmylms-gradebook-coverage__drill {
+	margin-top: var(--oml-space-4);
+	padding: var(--oml-space-3) var(--oml-space-4);
+	border: 1px solid var(--oml-border);
+	border-radius: var(--oml-radius-card);
+}
+
+.ohmylms-app .ohmylms-gradebook-coverage__drill h4 {
+	margin: var(--oml-space-4) 0 var(--oml-space-1);
+}
+
+.ohmylms-app .ohmylms-gradebook-coverage__drill h4:first-child {
+	margin-top: 0;
+}
+
+.ohmylms-app .ohmylms-gradebook-coverage__drill p {
+	margin: 0;
+	line-height: 1.6;
+	overflow-wrap: anywhere;
+}
+
 /* The gradebook of one class, school or course, opened from its Studio list. Loaded with the embed only. */
 .oml-dash-gradebook__head {
 	display: flex;
@@ -522,4 +544,4 @@
 }
 
 
-/*# sourceMappingURL=admin-app-dashboard-gradebook-embed.6ba155b5dff0.css.map*/
+/*# sourceMappingURL=admin-app-dashboard-gradebook-embed.fbdafc94084b.css.map*/
