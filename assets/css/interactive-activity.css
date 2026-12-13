@@ -135,6 +135,16 @@ code.ohmylms-activity-field {
 	max-width: 640px;
 }
 
+/*
+ * extended-questions.css also styles .ohmylms-activity and centres its children, which would
+ * shrink an activity to fit its content and resize it as the learner moves things.
+ */
+.ohmylms-activity > .ohmylms-activity-host,
+.ohmylms-activity > .ohmylms-activity-kit,
+.ohmylms-activity > .ohmylms-activity-layout {
+	width: 100%;
+}
+
 .ohmylms-activity-kit.is-geometry,
 .ohmylms-activity-kit.is-chart {
 	max-width: 720px;
