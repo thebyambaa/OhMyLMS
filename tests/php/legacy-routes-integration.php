@@ -388,7 +388,6 @@ try {
 	ok(
 		array(
 			array( 'Dashboard', OHMYLMS_SLUG ),
-			array( 'Studio', 'ohmylms-studio' ),
 			array( 'Courses', 'ohmylms-content' ),
 			array( 'Curriculum', 'ohmylms-curriculum' ),
 			array( 'People', 'ohmylms-accounts' ),
@@ -396,15 +395,16 @@ try {
 			array( 'Engagement', 'ohmylms-engagement' ),
 			array( 'Commerce', 'ohmylms-commerce' ),
 			array( 'Add-ons', 'ohmylms-addons' ),
+			array( 'Studio', 'ohmylms-studio' ),
 			array( 'Settings', 'ohmylms-settings' ),
 		) === $entries,
-		'menu: Studio, then Courses, and the other pages, Dashboard first: ' . wp_json_encode( $entries )
+		'menu: Courses first after Dashboard, Studio before Settings: ' . wp_json_encode( $entries )
 	);
 	// The one menu adds Questions beside Courses and lists Curriculum as Skills; nothing is left out.
 	$registered_submenu = $GLOBALS['submenu'];
 	AdminNavigation::arrange_menu();
 	$slugs    = array_column( $GLOBALS['submenu'][ OHMYLMS_SLUG ], 2 );
-	$expected = array( OHMYLMS_SLUG, 'ohmylms-studio', 'ohmylms-content', 'admin.php?page=ohmylms-content&tab=question-bank', 'admin.php?page=ohmylms-curriculum&tab=tools', 'ohmylms-accounts', 'ohmylms-gradebook', 'ohmylms-engagement', 'ohmylms-commerce', 'ohmylms-addons', 'ohmylms-settings' );
+	$expected = array( OHMYLMS_SLUG, 'ohmylms-content', 'admin.php?page=ohmylms-content&tab=question-bank', 'admin.php?page=ohmylms-curriculum&tab=tools', 'ohmylms-accounts', 'ohmylms-gradebook', 'ohmylms-engagement', 'ohmylms-commerce', 'ohmylms-addons', 'ohmylms-studio', 'ohmylms-settings' );
 	ok( $expected === $slugs, 'fixed menu: every page, with Questions and Skills: ' . wp_json_encode( $slugs ) );
 	$GLOBALS['submenu'] = $registered_submenu;
 	foreach ( array( 'toplevel_page_ohmylms', 'ohmylms_page_ohmylms-content', 'ohmylms_page_ohmylms-gradebook', 'ohmylms_page_ohmylms-curriculum', 'ohmylms_page_ohmylms-accounts', 'ohmylms_page_ohmylms-commerce', 'ohmylms_page_ohmylms-engagement', 'ohmylms_page_ohmylms-settings' ) as $hook ) {

@@ -1305,28 +1305,16 @@ final class AdminNavigation {
 			$group = $groups[ $id ];
 			add_submenu_page( OHMYLMS_SLUG, $group['label'], $group['label'], self::page_capability( $id ), $group['page'], $render );
 		}
-		// After Dashboard, so WordPress does not insert a second parent link ahead of it.
+		// Before Settings: the first entry is what the OhMyLMS menu itself opens, and that is Courses.
 		if ( class_exists( \OhMyLMS\Student\StudioWorkspace::class ) && \OhMyLMS\Student\StudioWorkspace::available() ) {
 			$studio = add_submenu_page( OHMYLMS_SLUG, __( 'Studio', 'ohmylms' ), __( 'Studio', 'ohmylms' ), self::page_capability( 'dashboard' ), 'ohmylms-studio', '__return_null' );
 			if ( $studio ) {
 				add_action( 'load-' . $studio, array( __CLASS__, 'open_studio' ) );
-				$items = $submenu[ OHMYLMS_SLUG ];
-				$last  = array_key_last( $items );
-				$entry = $items[ $last ];
-				unset( $items[ $last ] );
-				$rebuilt = array();
-				$placed  = false;
-				foreach ( $items as $item ) {
-					$rebuilt[] = $item;
-					if ( ! $placed && OHMYLMS_SLUG === ( $item[2] ?? '' ) ) {
-						$rebuilt[] = $entry;
-						$placed    = true;
-					}
-				}
-				if ( ! $placed ) {
-					array_unshift( $rebuilt, $entry );
-				}
-				$submenu[ OHMYLMS_SLUG ] = $rebuilt; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Places Studio under Dashboard.
+				$items = array_values( $submenu[ OHMYLMS_SLUG ] );
+				$entry = array_pop( $items );
+				$at    = array_search( self::page_slug( 'settings' ), array_column( $items, 2 ), true );
+				array_splice( $items, false === $at ? count( $items ) : $at, 0, array( $entry ) );
+				$submenu[ OHMYLMS_SLUG ] = $items; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Places Studio before Settings.
 			}
 		}
 		if ( '' === $badge ) {
