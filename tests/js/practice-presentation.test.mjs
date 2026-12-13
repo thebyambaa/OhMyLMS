@@ -10,7 +10,8 @@ function fixture(
 	remembered = null,
 	extra = {},
 	answerResult = null,
-	client = {}
+	client = {},
+	data = {}
 ) {
 	let focus;
 	class Element {
@@ -80,7 +81,7 @@ function fixture(
 	const stage = new Element( 'div' );
 	const events = [];
 	const root = {
-		dataset: { course: '7', skill: '9', items: '3' },
+		dataset: { course: '7', skill: '9', items: '3', ...data },
 		querySelector: () => stage,
 		dispatchEvent: ( event ) => events.push( event ),
 	};
@@ -130,9 +131,9 @@ function fixture(
 				},
 			},
 		},
-		localStorage: { getItem: () => null },
-		sessionStorage: {
-			getItem: () => stored,
+		localStorage: {
+			getItem: ( key ) =>
+				key === 'ohmylms-practice-sound' ? null : stored,
 			setItem: ( key, value ) => {
 				stored = value;
 			},
@@ -482,4 +483,38 @@ test( 'a finished practice lists how each skill level changed', async () => {
 		list.children.map( ( item ) => item.attributes.class ),
 		[ 'is-up', 'is-same' ]
 	);
+} );
+
+test( 'the practice page opens on a question and sends the only learning context', async () => {
+	const f = fixture(
+		false,
+		null,
+		{},
+		null,
+		{},
+		{ autostart: '1', focus: '1', origin: 'practice:0:9:0:abc' }
+	);
+	await settle();
+	assert.equal(
+		f.requests[ 0 ].url,
+		'/api/practice/sessions?oml_origin=practice%3A0%3A9%3A0%3Aabc'
+	);
+	assert.equal( f.button( 'Start' ), undefined );
+	const controls = f
+		.all()
+		.find(
+			( node ) => node.attributes.class === 'ohmylms-practice-controls'
+		);
+	assert.equal(
+		controls.children[ 0 ].attributes.class,
+		'ohmylms-practice-dots'
+	);
+} );
+
+test( 'the practice page goes back to the unfinished question instead of starting again', async () => {
+	const f = fixture( false, 'session-a', {}, null, {}, { autostart: '1' } );
+	await settle();
+	assert.equal( f.requests.length, 1 );
+	assert.equal( f.requests[ 0 ].options.method, 'GET' );
+	assert.ok( f.button( 'Check' ) );
 } );

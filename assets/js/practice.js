@@ -26,10 +26,10 @@
 	function remembered( value ) {
 		try {
 			if ( arguments.length ) {
-				if ( value ) sessionStorage.setItem( storageKey, value );
-				else sessionStorage.removeItem( storageKey );
+				if ( value ) localStorage.setItem( storageKey, value );
+				else localStorage.removeItem( storageKey );
 			}
-			return sessionStorage.getItem( storageKey );
+			return localStorage.getItem( storageKey );
 		} catch ( error ) {
 			return null;
 		}
@@ -605,7 +605,7 @@
 		} );
 		var check = el( 'button', {
 			type: 'submit',
-			class: 'ohmylms-button',
+			class: 'ohmylms-button ohmylms-practice-check',
 			text: i18n.check,
 		} );
 		controls.appendChild( check );
@@ -725,6 +725,9 @@
 		form.appendChild( verdict );
 		form.appendChild( feedback );
 		form.appendChild( controls );
+		// On the practice page the progress dots sit beside the check button.
+		var focused = !! root.dataset.focus;
+		if ( focused && ! lesson ) controls.insertBefore( dots, check );
 		form.addEventListener( 'submit', function ( event ) {
 			event.preventDefault();
 			if ( check.disabled ) return;
@@ -830,7 +833,7 @@
 						);
 					var next = el( 'button', {
 						type: 'button',
-						class: 'ohmylms-button',
+						class: 'ohmylms-button ohmylms-practice-next',
 						text: lesson ? i18n.continue || i18n.next : i18n.next,
 					} );
 					next.addEventListener( 'click', function () {
@@ -878,14 +881,16 @@
 					return;
 				start();
 			} );
-			stage.appendChild(
-				el( 'div', { class: 'ohmylms-practice-bar' }, [
-					dots,
-					restart,
-				] )
-			);
+			if ( ! focused )
+				stage.appendChild(
+					el( 'div', { class: 'ohmylms-practice-bar' }, [
+						dots,
+						restart,
+					] )
+				);
 		}
 		stage.appendChild( form );
+		if ( focused && ! lesson ) stage.appendChild( restart );
 		if ( window.ohmylmsTypeset ) window.ohmylmsTypeset( stage );
 		progress.focus();
 	}
@@ -1243,7 +1248,13 @@
 						item_limit: Number( root.dataset.items ) || 15,
 					} );
 				}
-				return request( 'practice/sessions', {
+				// The signed context travels with the request that creates the session.
+				var origin = root.dataset.origin
+					? ( config.root.indexOf( '?' ) > -1 ? '&' : '?' ) +
+						'oml_origin=' +
+						encodeURIComponent( root.dataset.origin )
+					: '';
+				return request( 'practice/sessions' + origin, {
 					term_id: Number( root.dataset.skill ),
 					item_limit: Number( root.dataset.items ) || 10,
 					course_id: Number( root.dataset.course ) || 0,
@@ -1254,6 +1265,35 @@
 			.catch( function ( error ) {
 				stage.textContent = error.message || i18n.empty;
 			} );
+	}
+
+	function load( uuid ) {
+		var ready = window.ohmylmsGuestToken
+			? window.ohmylmsGuestToken()
+			: Promise.resolve( null );
+		return ready.then( function ( guest ) {
+			token = guest;
+			return request( 'practice/sessions/' + uuid, null, 'GET' );
+		} );
+	}
+
+	// The practice page opens on a question: the unfinished one, or a new session.
+	if ( root.dataset.autostart ) {
+		if ( ! remembered() ) {
+			start();
+			return;
+		}
+		stage.textContent = '…';
+		load( remembered() )
+			.then( function ( state ) {
+				if ( state.status === 'active' && state.current ) show( state );
+				else start();
+			} )
+			.catch( function () {
+				remembered( null );
+				start();
+			} );
+		return;
 	}
 
 	var button = el( 'button', {
@@ -1271,18 +1311,7 @@
 		} );
 		resume.addEventListener( 'click', function () {
 			resume.disabled = true;
-			var ready = window.ohmylmsGuestToken
-				? window.ohmylmsGuestToken()
-				: Promise.resolve( null );
-			ready
-				.then( function ( guest ) {
-					token = guest;
-					return request(
-						'practice/sessions/' + remembered(),
-						null,
-						'GET'
-					);
-				} )
+			load( remembered() )
 				.then( show )
 				.catch( function ( error ) {
 					remembered( null );

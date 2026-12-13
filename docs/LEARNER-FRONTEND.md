@@ -12,6 +12,14 @@ file and no jQuery, so Chrome, Elementor, Bricks, blocks, previews, the hub and 
 still enqueue it and receive `ohmylms_frontend_params` (only `ajax_url` since 1.2.22, see
 [Removed in 1.2.22](#removed-in-1222)).
 
+## The practice page
+
+A signed-in learner's practice page opens on a question, with no theme header or footer (guests keep both): it goes back to
+the unfinished session this browser remembers, or starts one. The learning context is filled in when home
+learning is the only choice (`Provenance::only_choice()`); a learner who also has a school assignment picks
+first and then presses **Start practice**. Guests, "view as" and the `[ohmylms_practice]` shortcode keep the
+Start button, so opening a page never records an attempt for them.
+
 ## Page addresses
 
 With pretty permalinks, `Student\PageUrls` gives practice and exams readable addresses:

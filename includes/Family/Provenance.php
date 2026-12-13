@@ -268,6 +268,45 @@ final class Provenance {
 	}
 
 	/**
+	 * The signed practice context to use without asking, when home learning is the only choice.
+	 *
+	 * @param int $course Course ID.
+	 * @param int $content Skill ID.
+	 * @return string Empty when there is nothing to pick, or the learner has to choose.
+	 */
+	public static function only_choice( $course, $content ) {
+		if ( ! self::undecided( $course, $content ) || self::distributions( $course, 0 ) ) {
+			return '';
+		}
+		return self::token( 'practice', $course, $content );
+	}
+
+	/**
+	 * Whether the learner still has to choose between home learning and a school assignment.
+	 *
+	 * @param int $course Course ID.
+	 * @param int $content Skill ID.
+	 * @return bool
+	 */
+	public static function must_choose( $course, $content ) {
+		return self::undecided( $course, $content ) && (bool) self::distributions( $course, 0 );
+	}
+
+	/**
+	 * Whether this learner records a practice context and none is selected yet.
+	 *
+	 * @param int $course Course ID.
+	 * @param int $content Skill ID.
+	 * @return bool
+	 */
+	private static function undecided( $course, $content ) {
+		if ( ! Schema::enabled() || ! is_user_logged_in() || \OhMyLMS\Schools\ViewAs::session() ) {
+			return false;
+		}
+		return 'unknown' === self::resolve( self::incoming(), 'practice', $course, $content )['origin'];
+	}
+
+	/**
 	 * Show an explicit choice on the existing activity page before starting work.
 	 *
 	 * @param int    $course Course ID.

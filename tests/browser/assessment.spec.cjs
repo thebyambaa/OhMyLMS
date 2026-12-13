@@ -148,7 +148,6 @@ test('learner practises the skill until the session ends', async ({ page }) => {
   const errors = trackErrors(page);
   await login(page, user('learner').login, user('learner').password);
   await page.goto(`/?ohmylms_practice=${state.skill}`);
-  await page.getByRole('button', { name: 'Start practice' }).click();
   const finished = /Practice complete|every available practice question/;
   for (let step = 0; step < 6; step++) {
     // Wait for the runner to show either the next question or the end of the session.

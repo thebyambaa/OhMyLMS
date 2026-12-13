@@ -1090,3 +1090,80 @@
 .ohmylms-inline-check .quiz-checkbox-radio-options label:has(input:checked) {
 	border-color: var(--oml-primary);
 }
+
+/* The practice page: the question is the page, with no theme header around it. */
+.ohmylms-practice-page {
+	box-sizing: border-box;
+	max-width: 720px;
+	margin: 0 auto;
+	padding: var(--oml-space-5) var(--oml-space-4);
+}
+
+.ohmylms-practice-head {
+	display: flex;
+	align-items: center;
+	gap: var(--oml-space-3);
+}
+
+.ohmylms-practice-focus .ohmylms-practice-head h2 {
+	margin: 0;
+	color: var(--oml-muted);
+	font-size: var(--oml-font-size-sm);
+	font-weight: var(--oml-weight-strong);
+}
+
+.ohmylms-practice-close {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: var(--oml-radius-control);
+	color: var(--oml-muted);
+	font-size: 28px;
+	line-height: 1;
+	text-decoration: none;
+}
+
+.ohmylms-practice-close:hover {
+	background: var(--oml-primary-soft);
+}
+
+.ohmylms-practice-close:focus-visible {
+	outline: 2px solid var(--oml-focus);
+	outline-offset: 2px;
+}
+
+/* The count stays for screen readers; the dots say the same to everyone else. */
+.ohmylms-practice-focus .ohmylms-practice-progress {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.ohmylms-practice-focus .ohmylms-practice-controls {
+	align-items: center;
+	justify-content: flex-end;
+}
+
+.ohmylms-practice-focus .ohmylms-practice-controls .ohmylms-practice-dots {
+	margin-inline-end: auto;
+}
+
+/* Skip sits beside the main button, which is always last. */
+.ohmylms-practice-focus .ohmylms-practice-controls .ohmylms-practice-skip {
+	margin-inline-start: 0;
+}
+
+.ohmylms-practice-focus .ohmylms-practice-controls .ohmylms-practice-check,
+.ohmylms-practice-focus .ohmylms-practice-controls .ohmylms-practice-next {
+	order: 1;
+}
+
+/* The answer box stays inside the card on a phone. */
+.ohmylms-practice.ohmylms-practice-focus .ohmylms-text-input {
+	box-sizing: border-box;
+}

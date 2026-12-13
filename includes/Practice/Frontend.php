@@ -700,9 +700,10 @@ final class Frontend {
 	 * Render an entry without creating an attempt or disclosing question data.
 	 *
 	 * @param array $attributes Shortcode attributes.
+	 * @param mixed $focused True on the practice page itself, which opens straight on a question.
 	 * @return string Escaped practice markup.
 	 */
-	public static function practice( $attributes ) {
+	public static function practice( $attributes, $focused = false ) {
 		if ( ! self::enabled() ) {
 			return ''; }
 		$attributes = shortcode_atts(
@@ -723,16 +724,32 @@ final class Frontend {
 		$guidance_html = is_array( $guidance ) ? \OhMyLMS\Student\PracticeGuidance::render( $guidance ) : '';
 		self::runner_assets();
 		$practice_available = Presentation::available( $term->term_id, (int) $attributes['course'], (int) $attributes['items'] );
+		// WordPress passes a string as the second shortcode argument, so only a real true counts.
+		$focused = true === $focused;
+		$course  = (int) $attributes['course'];
+		$origin  = \OhMyLMS\Family\Provenance::only_choice( $course, $term->term_id );
+		// Guests and "view as" never start a session just by opening the page.
+		$autostart = $focused && is_user_logged_in() && ! \OhMyLMS\Schools\ViewAs::session() && ! \OhMyLMS\Family\Provenance::must_choose( $course, $term->term_id );
+		$home      = $focused && is_user_logged_in() ? \OhMyLMS\Student\Hub::base_url() : '';
 		ob_start();
+		if ( '' === $origin ) {
+			\OhMyLMS\Family\Provenance::render( $course, $term->term_id, 'practice' );
+		}
 		?>
-		<?php \OhMyLMS\Family\Provenance::render( (int) $attributes['course'], $term->term_id, 'practice' ); ?>
-		<section class="ohmylms-practice" data-style="<?php echo esc_attr( 'lesson' === $attributes['style'] ? 'lesson' : 'standard' ); ?>" data-skill="<?php echo esc_attr( $term->term_id ); ?>" data-course="<?php echo esc_attr( (int) $attributes['course'] ); ?>" data-items="<?php echo esc_attr( (int) $attributes['items'] ); ?>">
-			<h2><?php /* translators: %s: skill name. */ echo esc_html( sprintf( __( 'Practice: %s', 'ohmylms' ), $term->name ) ); ?></h2>
+		<section class="ohmylms-practice<?php echo $focused ? ' ohmylms-practice-focus' : ''; ?>"<?php echo $focused ? ' data-focus="1"' : ''; ?><?php echo $autostart ? ' data-autostart="1"' : ''; ?> data-origin="<?php echo esc_attr( $origin ); ?>" data-style="<?php echo esc_attr( 'lesson' === $attributes['style'] ? 'lesson' : 'standard' ); ?>" data-skill="<?php echo esc_attr( $term->term_id ); ?>" data-course="<?php echo esc_attr( (int) $attributes['course'] ); ?>" data-items="<?php echo esc_attr( (int) $attributes['items'] ); ?>">
+			<div class="ohmylms-practice-head">
+				<?php if ( $home && ! $course ) : ?>
+					<a class="ohmylms-practice-close" href="<?php echo esc_url( $home ); ?>" aria-label="<?php esc_attr_e( 'Back to dashboard', 'ohmylms' ); ?>"><span aria-hidden="true">&times;</span></a>
+				<?php endif; ?>
+				<h2><?php /* translators: %s: skill name. */ echo esc_html( sprintf( __( 'Practice: %s', 'ohmylms' ), $term->name ) ); ?></h2>
+			</div>
+			<?php if ( ! $autostart ) : ?>
 			<p class="ohmylms-practice-entry"><?php /* translators: %d: maximum questions in a new session from the current authorized pool. */ echo esc_html( sprintf( _n( 'Up to %d question in a new session.', 'Up to %d questions in a new session.', $practice_available, 'ohmylms' ), $practice_available ) ); ?> <?php esc_html_e( 'Check each answer for feedback. You can leave and resume on this device; unanswered work is not submitted.', 'ohmylms' ); ?>
 			<?php
 			if ( 'lesson' === $attributes['style'] ) :
 				?>
 				<?php esc_html_e( 'Missed questions may return for review.', 'ohmylms' ); ?><?php endif; ?></p>
+			<?php endif; ?>
 			<noscript><p><?php esc_html_e( 'Enable JavaScript to start or resume practice.', 'ohmylms' ); ?></p></noscript>
 			<?php
 			if ( ! is_user_logged_in() ) {
@@ -762,7 +779,7 @@ final class Frontend {
 		if ( isset( $_GET['items'] ) ) {
 			$args['items'] = absint( $_GET['items'] ); }
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
-		$html = self::practice( $args );
+		$html = self::practice( $args, is_user_logged_in() );
 		if ( '' === $html ) {
 			// No such skill: say so instead of showing the front page.
 			global $wp_query;
@@ -785,10 +802,20 @@ final class Frontend {
 			);
 			exit;
 		}
+		if ( is_user_logged_in() ) {
+			// No theme header or footer: the question is the page.
+			ohmylms_get_template(
+				'student-hub/activity-page.php',
+				array(
+					'activity_shell' => '',
+					'activity_html'  => '<main class="ohmylms-container ohmylms-practice-page">' . $html . '</main>',
+				)
+			);
+			exit;
+		}
+		// A guest keeps the site's header, which is their way back and to sign in.
 		get_header();
-		$home = \OhMyLMS\Student\Hub::base_url();
-		$back = is_user_logged_in() && $home ? '<p class="ohmylms-back"><a href="' . esc_url( $home ) . '">' . esc_html__( 'Back to dashboard', 'ohmylms' ) . '</a></p>' : '';
-		echo '<main class="ohmylms-container" style="max-width:780px;margin:40px auto;padding:0 16px">' . $back . $html . '</main>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped practice renderer above.
+		echo '<main class="ohmylms-container" style="max-width:780px;margin:40px auto;padding:0 16px">' . $html . '</main>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped practice renderer above.
 		get_footer();
 		exit;
 	}
