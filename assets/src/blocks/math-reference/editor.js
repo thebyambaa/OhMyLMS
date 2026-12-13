@@ -1,7 +1,8 @@
 /* global wp, ohmylmsMathReferences */
 ( function () {
-	const { RichTextToolbarButton } = wp.blockEditor;
-	const { Button, ComboboxControl, Modal } = wp.components;
+	const { BlockControls } = wp.blockEditor;
+	const { Button, ComboboxControl, Modal, ToolbarButton, ToolbarGroup } =
+		wp.components;
 	const { createElement: el, Fragment, useEffect, useState } = wp.element;
 	const { __ } = wp.i18n;
 	const {
@@ -476,18 +477,43 @@
 		return el(
 			Fragment,
 			null,
-			el( RichTextToolbarButton, {
-				icon: 'book',
-				title: __( 'Glossary term', 'ohmylms' ),
-				isActive,
-				onClick() {
-					setSelected(
-						getActiveFormat( value, name )?.attributes
-							?.referenceId || ''
-					);
-					setOpen( true );
-				},
-			} ),
+			// In the toolbar itself, not under More: one click to link, and one to edit the term.
+			el(
+				BlockControls,
+				{ group: 'inline' },
+				el(
+					ToolbarGroup,
+					null,
+					el( ToolbarButton, {
+						icon: 'book',
+						label: __( 'Glossary term', 'ohmylms' ),
+						isPressed: isActive,
+						onClick() {
+							setSelected(
+								getActiveFormat( value, name )?.attributes
+									?.referenceId || ''
+							);
+							setOpen( true );
+						},
+					} ),
+					isActive &&
+						PluginSidebar &&
+						el(
+							ToolbarButton,
+							{
+								icon: 'edit',
+								label: __( 'Edit term', 'ohmylms' ),
+								onClick() {
+									openTerm(
+										getActiveFormat( value, name )
+											?.attributes?.referenceId
+									);
+								},
+							},
+							__( 'Edit term', 'ohmylms' )
+						)
+				)
+			),
 			open &&
 				el(
 					Modal,
@@ -538,24 +564,6 @@
 									},
 									__( 'Apply link', 'ohmylms' )
 								),
-								isActive &&
-									PluginSidebar &&
-									el(
-										Button,
-										{
-											variant: 'secondary',
-											onClick() {
-												setOpen( false );
-												openTerm(
-													getActiveFormat(
-														value,
-														name
-													)?.attributes?.referenceId
-												);
-											},
-										},
-										__( 'Edit term', 'ohmylms' )
-									),
 								isActive &&
 									el(
 										Button,

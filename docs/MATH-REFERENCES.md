@@ -25,9 +25,9 @@ Creating a term needs permission to edit pages, and publishing needs permission 
 
 ## Link from selected words
 
-1. Select the words, then open **More → Glossary term** in the formatting toolbar.
+1. Select the words, then click **Glossary term** (the book) in the block toolbar.
 2. Search for a published term and choose **Apply link**.
-3. To change a link, place the cursor in it and reopen **Glossary term**: pick another term, **Edit term**, or **Remove term link**.
+3. With the cursor in a linked word, **Edit term** in the toolbar opens the term in the side panel. To change the link, click the book and pick another term or **Remove term link**.
 
 Draft, private, and password-protected entries are excluded from previews. In a browser without popover support, the link goes directly to the full entry.
 
