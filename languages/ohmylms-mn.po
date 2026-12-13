@@ -74723,3 +74723,63 @@ msgstr "Одоо байгаа OhMyLMS богино шалгалтыг хичээ
 
 #~ msgid "Also move learners who are enrolled and have not completed the course to this version"
 #~ msgstr "Мөн бүртгэлтэй боловч сургалтаа дуусгаагүй сурагчдыг энэ хувилбар руу шилжүүлэх"
+
+#: includes/Blocks/InteractiveActivityBlock.php
+#: assets/dist/admin/interactive-activity-block.js
+msgid "Word sort"
+msgstr "Үг ангилах"
+
+#: includes/Blocks/InteractiveActivityBlock.php
+#: assets/dist/admin/interactive-activity-block.js
+msgid "Words"
+msgstr "Үгс"
+
+#: includes/Blocks/InteractiveActivityBlock.php
+#: assets/dist/admin/interactive-activity-block.js
+msgid "Put the chosen word in {group}"
+msgstr "Сонгосон үгийг «{group}» хэсэгт тавих"
+
+#: includes/Blocks/InteractiveActivityBlock.php
+#: assets/dist/admin/interactive-activity-block.js
+msgid "Put the chosen word back"
+msgstr "Сонгосон үгийг буцаах"
+
+#: includes/Blocks/InteractiveActivityBlock.php
+#: assets/dist/admin/interactive-activity-block.js
+msgid "Sentence builder"
+msgstr "Өгүүлбэр зохиох"
+
+#: includes/Blocks/InteractiveActivityBlock.php
+#: assets/dist/admin/interactive-activity-block.js
+msgid "Your sentence"
+msgstr "Таны өгүүлбэр"
+
+#: includes/Blocks/InteractiveActivityBlock.php
+#: assets/dist/admin/interactive-activity-block.js
+msgid "Match pairs"
+msgstr "Хос холбох"
+
+#: includes/Blocks/InteractiveActivityBlock.php
+#: assets/dist/admin/interactive-activity-block.js
+msgid "Matches"
+msgstr "Хос"
+
+#: includes/Blocks/InteractiveActivityBlock.php
+#: assets/dist/admin/interactive-activity-block.js
+msgid "Not yet"
+msgstr "Хараахан биш"
+
+#: includes/Blocks/InteractiveActivityBlock.php
+#: assets/dist/admin/interactive-activity-block.js
+msgid "{n} of {total} correct"
+msgstr "{total}-ийн {n} зөв"
+
+#: includes/Blocks/InteractiveActivityBlock.php
+#: assets/dist/admin/interactive-activity-block.js
+msgid "All correct. Well done!"
+msgstr "Бүгд зөв. Маш сайн!"
+
+#: includes/Blocks/InteractiveActivityBlock.php
+#: assets/dist/admin/interactive-activity-block.js
+msgid "Chosen: {item}"
+msgstr "Сонгосон: {item}"
