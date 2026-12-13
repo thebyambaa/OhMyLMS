@@ -541,6 +541,7 @@
 			"version": 1,
 			"prompt": "",
 			"sentence": "The cat sat on the mat.",
+			"alternatives": [],
 			"mode": "practice"
 		}
 	},
@@ -549,12 +550,14 @@
 		"input": {
 			"prompt": "Order <u>these</u>",
 			"sentence": "  Би   монгол\tхүн <b>байна</b>. ",
+			"alternatives": [],
 			"mode": "explore"
 		},
 		"expected": {
 			"version": 1,
 			"prompt": "Order these",
 			"sentence": "Би монгол хүн байна.",
+			"alternatives": [],
 			"mode": "explore"
 		}
 	},
@@ -567,6 +570,7 @@
 			"version": 1,
 			"prompt": "",
 			"sentence": "The cat sat on the mat.",
+			"alternatives": [],
 			"mode": "practice"
 		}
 	},
@@ -579,6 +583,29 @@
 			"version": 1,
 			"prompt": "",
 			"sentence": "a b c d e f g h i j k l m n o p",
+			"alternatives": [],
+			"mode": "practice"
+		}
+	},
+	{
+		"activity": "sentence-builder",
+		"input": {
+			"sentence": "Би өглөө цай уудаг.",
+			"alternatives": [
+				"Өглөө  би <b>цай</b> уудаг.",
+				"Би өглөө кофе уудаг.",
+				"Би өглөө цай уудаг.",
+				"өглөө би цай уудаг.",
+				7
+			]
+		},
+		"expected": {
+			"version": 1,
+			"prompt": "",
+			"sentence": "Би өглөө цай уудаг.",
+			"alternatives": [
+				"Өглөө би цай уудаг."
+			],
 			"mode": "practice"
 		}
 	},

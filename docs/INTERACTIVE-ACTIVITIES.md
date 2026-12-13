@@ -12,7 +12,7 @@ The **OhMyLMS Interactive Activity** block (`ohmylms/interactive-activity`) hold
 | `chart` | Edits the numbers of a small table and watches a bar, line or pie chart and its total, mean, median, mode and range. |
 | `geometry` | Drags the corners of a triangle, four-sided shape, circle or angle and sees lengths, angles, perimeter and area. |
 | `word-sort` | Chooses a word and puts it in a group (or drags it): nouns and verbs, singular and plural, any sorting task. Two to four groups of up to eight words. |
-| `sentence-builder` | Taps word tiles to build a sentence in order. Up to 16 words. |
+| `sentence-builder` | Taps word tiles to build a sentence in order. Up to 16 words. Authors can list up to five other correct orders of the same words; capital letters do not matter in those. |
 | `match-pairs` | Joins each word on the left with its partner on the right: opposites, translations, word and meaning. Two to eight pairs. |
 
 The author picks the type in the block sidebar. Choosing another type starts that type's default settings.

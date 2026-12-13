@@ -33,7 +33,31 @@ export function mountSentenceBuilder( container, raw, options = {} ) {
 			} );
 			root.append( prompt, answer, bank, actions, status );
 
-			const tile = ( item, position ) => {
+			// The accepted order closest to what was built: the sentence itself, then the others.
+			const closest = () => {
+				const orders = [
+					{ words: ctx.config.sentence.split( ' ' ), exact: true },
+					...( ctx.config.alternatives || [] ).map( ( line ) => ( {
+						words: line.toLowerCase().split( ' ' ),
+						exact: false,
+					} ) ),
+				];
+				const marked = orders.map( ( { words, exact } ) =>
+					built.map( ( id, position ) => {
+						const word = tiles[ id ].text;
+						return (
+							words[ position ] ===
+							( exact ? word : word.toLowerCase() )
+						);
+					} )
+				);
+				const score = ( marks ) => marks.filter( Boolean ).length;
+				return marked.reduce( ( best, marks ) =>
+					score( marks ) > score( best ) ? marks : best
+				);
+			};
+
+			const tile = ( item, position, marks ) => {
 				const button = html(
 					doc,
 					'button',
@@ -42,9 +66,7 @@ export function mountSentenceBuilder( container, raw, options = {} ) {
 					item.text
 				);
 				if ( checked && position !== undefined ) {
-					const right =
-						ctx.config.sentence.split( ' ' )[ position ] ===
-						item.text;
+					const right = marks[ position ];
 					button.classList.add( right ? 'is-correct' : 'is-wrong' );
 					button.append(
 						html(
@@ -67,9 +89,10 @@ export function mountSentenceBuilder( container, raw, options = {} ) {
 				const total = ctx.config.sentence.split( ' ' ).length;
 				prompt.textContent = ctx.config.prompt;
 				prompt.hidden = ! ctx.config.prompt;
+				const marks = checked ? closest() : [];
 				answer.replaceChildren(
 					...built.map( ( id, position ) => {
-						const button = tile( tiles[ id ], position );
+						const button = tile( tiles[ id ], position, marks );
 						button.addEventListener( 'click', () => {
 							built = built.filter( ( other ) => other !== id );
 							checked = false;
@@ -133,11 +156,7 @@ export function mountSentenceBuilder( container, raw, options = {} ) {
 				} );
 				actions.append( undo, again );
 				if ( checked ) {
-					const expected = ctx.config.sentence.split( ' ' );
-					const correct = built.filter(
-						( id, position ) =>
-							tiles[ id ].text === expected[ position ]
-					).length;
+					const correct = marks.filter( Boolean ).length;
 					status.textContent =
 						correct === total
 							? labels.allCorrect

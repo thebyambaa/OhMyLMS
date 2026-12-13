@@ -91,6 +91,34 @@ test( 'sentence builder: tiles go up in order, tapping one takes it back', () =>
 	window.close();
 } );
 
+test( 'sentence builder accepts another listed order, whatever its capitals', () => {
+	const { window, host: root } = host();
+	mountSentenceBuilder( root, {
+		...defaultConfig( 'sentence-builder' ),
+		sentence: 'Би өглөө цай уудаг.',
+		alternatives: [ 'Өглөө би цай уудаг.' ],
+	} );
+	const build = ( words ) =>
+		words.forEach( ( word ) =>
+			[
+				...root.querySelectorAll(
+					'.ohmylms-lang-bank:not(.is-sentence) button'
+				),
+			]
+				.find( ( node ) => node.textContent === word )
+				.click()
+		);
+	build( [ 'өглөө', 'Би', 'цай', 'уудаг.' ] );
+	click( root, 'Check' );
+	assert.equal( status( root ), 'All correct. Well done!' );
+	click( root, 'Start over' );
+	// Marked against the closest order: only the last two words are out of place.
+	build( [ 'өглөө', 'Би', 'уудаг.', 'цай' ] );
+	click( root, 'Check' );
+	assert.equal( status( root ), '2 of 4 correct' );
+	window.close();
+} );
+
 test( 'sentence builder marks the tiles in the wrong place', () => {
 	const { window, host: root } = host();
 	mountSentenceBuilder( root, defaultConfig( 'sentence-builder' ) );

@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array('ohmylms-jsxgraph', 'ohmylms-mathlive'), 'version' => 'acef03abaadbacbbd2ad');
+<?php return array('dependencies' => array('ohmylms-jsxgraph', 'ohmylms-mathlive'), 'version' => '17dd822bf00c3ad954e9');

@@ -233,6 +233,35 @@ final class InteractiveActivityBlock {
 	}
 
 	/**
+	 * Up to five other accepted word orders of a sentence. Each uses the same words, capitals aside.
+	 *
+	 * @param mixed  $input    Stored lines.
+	 * @param string $sentence The normalised sentence.
+	 * @return string[]
+	 */
+	private static function other_orders( $input, $sentence ) {
+		$bag    = static function ( $value ) {
+			$words = explode( ' ', mb_strtolower( $value ) );
+			sort( $words, SORT_STRING );
+			return implode( ' ', $words );
+		};
+		$seen   = array( mb_strtolower( $sentence ) );
+		$orders = array();
+		foreach ( is_array( $input ) ? $input : array() as $line ) {
+			$words = array();
+			foreach ( array_slice( preg_split( '/\s+/u', self::plain( $line, 400 ), -1, PREG_SPLIT_NO_EMPTY ), 0, 16 ) as $word ) {
+				$words[] = mb_substr( $word, 0, 24 );
+			}
+			$other = implode( ' ', $words );
+			if ( count( $orders ) < 5 && ! in_array( mb_strtolower( $other ), $seen, true ) && $bag( $other ) === $bag( $sentence ) ) {
+				$seen[]   = mb_strtolower( $other );
+				$orders[] = $other;
+			}
+		}
+		return $orders;
+	}
+
+	/**
 	 * Apply the contract of an activity other than the function graph; mirrors
 	 * assets/src/blocks/interactive-activity/activities.mjs (tests/fixtures/interactive-activity-contract.json).
 	 *
@@ -351,11 +380,13 @@ final class InteractiveActivityBlock {
 				foreach ( array_slice( preg_split( '/\s+/u', self::plain( $input['sentence'] ?? null, 400 ), -1, PREG_SPLIT_NO_EMPTY ), 0, 16 ) as $word ) {
 					$words[] = mb_substr( $word, 0, 24 );
 				}
+				$sentence = count( $words ) >= 2 ? implode( ' ', $words ) : self::DEFAULT_SENTENCE;
 				return array(
-					'version'  => self::VERSION,
-					'prompt'   => self::plain( $input['prompt'] ?? null, 120 ),
-					'sentence' => count( $words ) >= 2 ? implode( ' ', $words ) : self::DEFAULT_SENTENCE,
-					'mode'     => self::choice( $input['mode'] ?? null, self::LANGUAGE_MODES, 'practice' ),
+					'version'      => self::VERSION,
+					'prompt'       => self::plain( $input['prompt'] ?? null, 120 ),
+					'sentence'     => $sentence,
+					'alternatives' => self::other_orders( $input['alternatives'] ?? null, $sentence ),
+					'mode'         => self::choice( $input['mode'] ?? null, self::LANGUAGE_MODES, 'practice' ),
 				);
 			case 'match-pairs':
 				$pairs = array();

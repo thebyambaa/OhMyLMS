@@ -32,6 +32,7 @@ export const LANGUAGE_MODES = [ 'explore', 'practice' ];
 export const MAX_GROUPS = 4;
 export const MAX_GROUP_WORDS = 8;
 export const MAX_SENTENCE_WORDS = 16;
+export const MAX_SENTENCE_ORDERS = 5;
 export const MAX_PAIRS = 8;
 
 /** Unit symbol to size in the quantity's base unit (metre, kilogram, second, litre). */
@@ -138,6 +139,7 @@ export const DEFAULTS = {
 		version: ACTIVITY_VERSION,
 		prompt: 'Put the words in order to make a sentence.',
 		sentence: 'The cat sat on the mat.',
+		alternatives: [],
 		mode: 'practice',
 	},
 	'match-pairs': {
@@ -335,18 +337,40 @@ export function normalizeActivity( type, input ) {
 			};
 		}
 		case 'sentence-builder': {
-			const words = text( source.sentence, 400 )
-				.split( /\s+/ )
-				.filter( Boolean )
-				.slice( 0, MAX_SENTENCE_WORDS )
-				.map( ( word ) => word.slice( 0, 24 ) );
+			const split = ( value ) =>
+				text( value, 400 )
+					.split( /\s+/ )
+					.filter( Boolean )
+					.slice( 0, MAX_SENTENCE_WORDS )
+					.map( ( word ) => word.slice( 0, 24 ) );
+			const words = split( source.sentence );
+			const sentence =
+				words.length >= 2
+					? words.join( ' ' )
+					: DEFAULTS[ 'sentence-builder' ].sentence;
+			// Another order must use the same words; a reordered sentence moves its capital letter.
+			const bag = ( value ) =>
+				value.toLowerCase().split( ' ' ).sort().join( ' ' );
+			const seen = [ sentence.toLowerCase() ];
+			const alternatives = [];
+			for ( const line of Array.isArray( source.alternatives )
+				? source.alternatives
+				: [] ) {
+				const other = split( line ).join( ' ' );
+				if (
+					alternatives.length < MAX_SENTENCE_ORDERS &&
+					! seen.includes( other.toLowerCase() ) &&
+					bag( other ) === bag( sentence )
+				) {
+					seen.push( other.toLowerCase() );
+					alternatives.push( other );
+				}
+			}
 			return {
 				version: ACTIVITY_VERSION,
 				prompt: text( source.prompt, 120 ),
-				sentence:
-					words.length >= 2
-						? words.join( ' ' )
-						: DEFAULTS[ 'sentence-builder' ].sentence,
+				sentence,
+				alternatives,
 				mode: choice( source.mode, LANGUAGE_MODES, 'practice' ),
 			};
 		}

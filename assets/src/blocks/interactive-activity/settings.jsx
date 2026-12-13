@@ -74,7 +74,11 @@ function CommitText( { label, help, value, onCommit, multiline } ) {
 			help={ help }
 			value={ draft }
 			onChange={ setDraft }
-			onBlur={ () => onCommit( draft ) }
+			onBlur={ () => {
+				// Show what was saved: text the contract rejects must not linger in the field.
+				setDraft( value );
+				onCommit( draft );
+			} }
 		/>
 	);
 }
@@ -451,6 +455,18 @@ export function ActivitySettings( { activity, config, save } ) {
 						) }
 						value={ config.sentence }
 						onCommit={ ( sentence ) => set( { sentence } ) }
+					/>
+					<CommitText
+						multiline
+						label={ __( 'Other correct orders', 'ohmylms' ) }
+						help={ __(
+							'Optional, one per line, up to five. Use the same words; capital letters do not matter.',
+							'ohmylms'
+						) }
+						value={ ( config.alternatives || [] ).join( '\n' ) }
+						onCommit={ ( value ) =>
+							set( { alternatives: value.split( '\n' ) } )
+						}
 					/>
 					{ languageMode( config, set ) }
 				</PanelBody>
