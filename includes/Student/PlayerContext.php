@@ -148,6 +148,32 @@ final class PlayerContext {
 	}
 
 	/**
+	 * Where the standalone shell's back link goes: the editor for someone who can edit the lesson, the
+	 * learner's Home for other signed-in people, and the site's front page for visitors.
+	 *
+	 * @return array{url:string,label:string}
+	 */
+	private static function standalone_exit() {
+		$edit = get_edit_post_link( get_the_ID(), 'raw' );
+		if ( $edit ) {
+			return array(
+				'url'   => $edit,
+				'label' => __( 'Edit lesson', 'ohmylms' ),
+			);
+		}
+		if ( is_user_logged_in() ) {
+			return array(
+				'url'   => Hub::url(),
+				'label' => __( 'Back to Home', 'ohmylms' ),
+			);
+		}
+		return array(
+			'url'   => home_url( '/' ),
+			'label' => __( 'Back to site', 'ohmylms' ),
+		);
+	}
+
+	/**
 	 * Open the same shell without a course outline.
 	 *
 	 * Used after the access gate has passed for content that no course program places for this
@@ -159,10 +185,11 @@ final class PlayerContext {
 		wp_enqueue_style( 'ohmylms-player-context', plugins_url( 'assets/css/player-context.css', OHMYLMS_FILE ), array(), (string) filemtime( OHMYLMS_DIR . '/assets/css/player-context.css' ) );
 		self::$active     = true;
 		self::$navigation = array();
+		$exit             = self::standalone_exit();
 		?>
 		<div class="oml-player" data-theme="light">
 			<header class="oml-player-context">
-				<a class="oml-player-exit" href="<?php echo esc_url( home_url( '/' ) ); ?>">&larr; <?php esc_html_e( 'Back to site', 'ohmylms' ); ?></a>
+				<a class="oml-player-exit" href="<?php echo esc_url( $exit['url'] ); ?>">&larr; <?php echo esc_html( $exit['label'] ); ?></a>
 				<span class="oml-player-course"><?php echo esc_html( get_the_title() ); ?></span>
 				<a class="oml-player-skip" href="#oml-player-main"><?php esc_html_e( 'Skip to activity', 'ohmylms' ); ?></a>
 			</header>

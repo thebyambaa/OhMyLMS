@@ -74982,3 +74982,7 @@ msgstr "Ноорог хадгалах"
 #: assets/src/blocks/math-reference/editor.js
 msgid "Open full editor"
 msgstr "Бүтэн засварлагчийг нээх"
+
+#: includes/Student/PlayerContext.php
+msgid "Back to Home"
+msgstr "Нүүр рүү буцах"
