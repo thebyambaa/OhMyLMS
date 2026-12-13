@@ -85,3 +85,69 @@ test( 'pages with a body keep observing it for added questions', async () => {
 	);
 	dom.window.close();
 } );
+
+test( 'numbered steps keep their lines and refuse more steps than there are', async () => {
+	const { dom, errors } = await load(
+		`<!doctype html><body><div data-ohmylms-interactive="build-expression" data-tile-layout="steps" data-step-count="2" data-field-name="a[]">
+		<div class="ohmylms-build-answer"></div><div class="ohmylms-build-bank">
+		<button type="button" class="ohmylms-tile" data-tile="first">first</button>
+		<button type="button" class="ohmylms-tile" data-tile="second">second</button>
+		<button type="button" class="ohmylms-tile" data-tile="wrong">wrong</button>
+		</div></div></body>`,
+		false
+	);
+	const { document } = dom.window;
+	const bank = ( text ) =>
+		document.querySelector( `.ohmylms-build-bank [data-tile="${ text }"]` );
+	const sent = () =>
+		[ ...document.querySelectorAll( 'input[data-tile-answer]' ) ].map(
+			( input ) => input.value
+		);
+	assert.equal( document.querySelectorAll( '.ohmylms-step-gap' ).length, 2 );
+	bank( 'second' ).click();
+	bank( 'first' ).click();
+	bank( 'wrong' ).click();
+	assert.deepEqual( sent(), [ 'second', 'first' ] );
+	assert.equal( bank( 'wrong' ).hidden, false );
+	// Taking the first line back leaves it empty, and the next tap fills it.
+	document.querySelector( '.ohmylms-build-answer button' ).click();
+	assert.equal( document.querySelectorAll( '.ohmylms-step-gap' ).length, 1 );
+	bank( 'wrong' ).click();
+	assert.deepEqual( sent(), [ 'wrong', 'first' ] );
+	assert.deepEqual( errors, [] );
+	dom.window.close();
+} );
+
+test( 'choice buttons fill the boxes and set the menus that are submitted', async () => {
+	const menu = ( id ) =>
+		`<select class="ohmylms-inline-select" data-answer-key="${ id }"><option value="">…</option><option value="&lt;">&lt;</option><option value="=">=</option><option value="&gt;">&gt;</option></select>`;
+	const { dom, errors } = await load(
+		`<!doctype html><body><div data-ohmylms-interactive="dropdown-blanks" data-choice-style="buttons"><p>2 ${ menu(
+			1
+		) } 3 ${ menu( 2 ) } 1</p></div></body>`,
+		false
+	);
+	const { document } = dom.window;
+	const selects = [ ...document.querySelectorAll( 'select' ) ];
+	const boxes = () =>
+		[ ...document.querySelectorAll( '.ohmylms-choice-box' ) ].map(
+			( box ) => box.textContent
+		);
+	const key = ( text ) =>
+		[ ...document.querySelectorAll( '.ohmylms-choice-key' ) ].find(
+			( button ) => button.textContent === text
+		);
+	let changes = 0;
+	document.body.addEventListener( 'change', () => changes++ );
+	assert.deepEqual( boxes(), [ '?', '?' ] );
+	key( '<' ).click();
+	key( '>' ).click();
+	assert.deepEqual( boxes(), [ '<', '>' ] );
+	assert.deepEqual(
+		selects.map( ( select ) => select.value ),
+		[ '<', '>' ]
+	);
+	assert.equal( changes, 2 );
+	assert.deepEqual( errors, [] );
+	dom.window.close();
+} );

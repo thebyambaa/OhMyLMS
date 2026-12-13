@@ -74807,3 +74807,52 @@ msgstr "Хасах тэмдэг"
 #: includes/Assessment/Interactive.php includes/Quiz/PlayerTemplates.php
 msgid "Next box"
 msgstr "Дараагийн нүд"
+
+#: includes/Extensions/QuestionTypes.php
+#: templates/single-lesson/quiz-loop/build-expression.php
+msgid "How learners choose"
+msgstr "Сурагч хэрхэн сонгох"
+
+#: includes/Extensions/QuestionTypes.php
+#: templates/single-lesson/quiz-loop/build-expression.php
+msgid "From a menu"
+msgstr "Цэснээс"
+
+#: includes/Extensions/QuestionTypes.php
+#: templates/single-lesson/quiz-loop/build-expression.php
+msgid "With big buttons, such as < = >"
+msgstr "Том товчлуураар, жишээ нь < = >"
+
+#: includes/Extensions/QuestionTypes.php
+#: templates/single-lesson/quiz-loop/build-expression.php
+msgid "Choose how learners pick an answer."
+msgstr "Сурагч хариултаа хэрхэн сонгохыг сонгоно уу."
+
+#: includes/Extensions/QuestionTypes.php
+#: templates/single-lesson/quiz-loop/build-expression.php
+msgid "Answer layout"
+msgstr "Хариултын байрлал"
+
+#: includes/Extensions/QuestionTypes.php
+#: templates/single-lesson/quiz-loop/build-expression.php
+msgid "Tiles in a row"
+msgstr "Хавтангуудыг нэг эгнээнд"
+
+#: includes/Extensions/QuestionTypes.php
+#: templates/single-lesson/quiz-loop/build-expression.php
+msgid "Numbered steps, one under another"
+msgstr "Дугаарласан алхмуудыг доош нь дараалуулан"
+
+#: includes/Extensions/QuestionTypes.php
+#: templates/single-lesson/quiz-loop/build-expression.php
+msgid "Choose how the answer is laid out."
+msgstr "Хариулт хэрхэн байрлахыг сонгоно уу."
+
+#: includes/Extensions/QuestionTypes.php
+#: templates/single-lesson/quiz-loop/build-expression.php
+msgid ""
+"Tap the steps in the right order. Some may not be needed. Tap a placed step "
+"to take it back."
+msgstr ""
+"Алхмуудыг зөв дарааллаар нь дарна уу. Зарим нь хэрэггүй байж болно. "
+"Байрлуулсан алхмыг дарж буцаана."

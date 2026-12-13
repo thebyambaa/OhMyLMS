@@ -22,7 +22,7 @@ foreach ( (array) ( $settings['slots'] ?? array() ) as $slot ) {
 }
 Interactive::enqueue();
 ?>
-<div class="ohmylms-interactive ohmylms-dropdown-blanks" data-ohmylms-interactive="dropdown-blanks">
+<div class="ohmylms-interactive ohmylms-dropdown-blanks" data-ohmylms-interactive="dropdown-blanks" data-choice-style="<?php echo 'buttons' === ( $settings['choice_style'] ?? '' ) ? 'buttons' : 'menu'; ?>">
 	<p class="ohmylms-dropdown-sentence">
 		<?php
 		Interactive::render_marked(

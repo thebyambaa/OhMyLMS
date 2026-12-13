@@ -118,9 +118,11 @@ final class Interactive {
 				$view['slots'] = array();
 				foreach ( (array) ( $settings['slots'] ?? array() ) as $slot ) {
 					$id              = preg_replace( '/[^a-z0-9_-]/i', '', (string) ( $slot['id'] ?? '' ) );
+					$choices         = array_values( array_map( 'strval', (array) ( $slot['choices'] ?? array() ) ) );
 					$view['slots'][] = array(
 						'id'       => $id,
-						'choices'  => self::shuffled( array_values( array_map( 'strval', (array) ( $slot['choices'] ?? array() ) ) ), $seed . '|' . $id ),
+						// Big buttons keep the author's order: < = > reads left to right.
+						'choices'  => 'buttons' === ( $settings['choice_style'] ?? '' ) ? $choices : self::shuffled( $choices, $seed . '|' . $id ),
 						'multiple' => ! empty( $slot['multiple'] ),
 					);
 				}
@@ -179,6 +181,10 @@ final class Interactive {
 			case 'build-expression':
 				$view['tiles'] = self::shuffled( self::tiles( $settings ), $seed );
 				$view['form']  = self::form( $settings['form'] ?? 'any' );
+				// Numbered steps show one empty line per step; the count alone, never the order.
+				if ( 'steps' === ( $settings['tile_layout'] ?? '' ) ) {
+					$view['step_count'] = count( (array) ( $settings['correct'] ?? array() ) );
+				}
 				break;
 			case 'expression':
 				$view['form'] = self::form( $settings['form'] ?? 'any' );

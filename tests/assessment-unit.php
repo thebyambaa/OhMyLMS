@@ -89,6 +89,12 @@ check(abs(I::grade('dropdown-blanks', ['1' => 'positive', '2' => 'falls'], $drop
 check(!I::grade('dropdown-blanks', ['1' => 'zigzag', '2' => 'rises'], $dropdown)['correct'], 'a value outside the choices is rejected');
 check(!I::grade('dropdown-blanks', [], $dropdown)['correct'], 'empty answer is wrong, not an error');
 check(I::validate_settings('dropdown-blanks', ['text' => 'No markers', 'slots' => []]) !== true, 'sentence needs markers');
+$compare = ['choice_style' => 'buttons', 'text' => '4 {1} 32', 'slots' => [['id' => '1', 'choices' => ['<', '=', '>'], 'answer' => '<']]];
+check(I::validate_settings('dropdown-blanks', $compare) === true && I::grade('dropdown-blanks', ['1' => '<'], $compare)['correct'] && !I::grade('dropdown-blanks', ['1' => '>'], $compare)['correct'], 'comparison signs are graded as written');
+check(I::public_view('dropdown-blanks', $compare, 'seed')['slots'][0]['choices'] === ['<', '=', '>'], 'button choices keep the order the author wrote');
+$ordered = ['tile_layout' => 'steps', 'correct' => ['first step', 'second step'], 'distractors' => ['wrong step']];
+$view = I::public_view('build-expression', $ordered, 'seed');
+check($view['step_count'] === 2 && count($view['tiles']) === 3 && !isset(I::public_view('build-expression', ['correct' => ['a', 'b']], 'seed')['step_count']), 'numbered steps publish how many lines there are, only when asked');
 $bad = $dropdown; $bad['slots'][0]['answer'] = 'sideways';
 check(I::validate_settings('dropdown-blanks', $bad) !== true, 'answer must be a choice');
 $bad = $dropdown; $bad['slots'][0]['choices'] = ['same', 'Same'];

@@ -292,6 +292,11 @@
 		bank.setAttribute( 'role', 'group' );
 		tiles.forEach( function ( tile ) { tile.button.removeAttribute( 'role' ); } );
 		var placed = [];
+		// Numbered steps: a fixed number of lines, and a taken-back step leaves its own line empty.
+		var steps =
+			root.getAttribute( 'data-tile-layout' ) === 'steps'
+				? Number( root.getAttribute( 'data-step-count' ) ) || 0
+				: 0;
 		var clear = root.querySelector( '.ohmylms-build-clear' );
 		if ( clear ) {
 			clear.addEventListener( 'click', function () {
@@ -308,46 +313,150 @@
 					input.parentNode.removeChild( input );
 				}
 			);
-			placed.forEach( function ( tile ) {
-				var button = el( 'button', {
-					type: 'button',
-					class: 'ohmylms-tile is-placed',
-					text: tile.text === ' ' ? '␣' : tile.text,
-				} );
-				button.addEventListener( 'click', function () {
-					placed.splice( placed.indexOf( tile ), 1 );
-					sync();
-				} );
-				answer.appendChild( button );
-				root.appendChild(
-					el( 'input', {
-						type: 'hidden',
-						name: name,
-						value: tile.text,
-						'data-tile-answer': '1',
-						'data-question-id':
-							root.getAttribute( 'data-question-id' ),
-					} )
-				);
-			} );
+			for ( var line = 0; line < ( steps || placed.length ); line++ ) {
+				addLine( placed[ line ], line );
+			}
 			tiles.forEach( function ( tile ) {
 				tile.button.hidden = placed.indexOf( tile ) !== -1;
 			} );
 			if ( clear ) {
-				clear.hidden = ! placed.length;
+				clear.hidden = ! placed.some( Boolean );
 			}
 			if ( ! silent ) {
 				changed( root );
 			}
 		}
 
+		function addLine( tile, line ) {
+			if ( ! tile ) {
+				answer.appendChild(
+					el( 'span', {
+						class: 'ohmylms-step-gap',
+						'data-step': line + 1,
+					} )
+				);
+				return;
+			}
+			var button = el( 'button', {
+				type: 'button',
+				class: 'ohmylms-tile is-placed',
+				text: tile.text === ' ' ? '␣' : tile.text,
+				'data-step': steps ? line + 1 : null,
+			} );
+			button.addEventListener( 'click', function () {
+				if ( steps ) {
+					placed[ line ] = null;
+				} else {
+					placed.splice( line, 1 );
+				}
+				sync();
+			} );
+			answer.appendChild( button );
+			root.appendChild(
+				el( 'input', {
+					type: 'hidden',
+					name: name,
+					value: tile.text,
+					'data-tile-answer': '1',
+					'data-question-id':
+						root.getAttribute( 'data-question-id' ),
+				} )
+			);
+		}
+
 		tiles.forEach( function ( tile ) {
 			tile.button.addEventListener( 'click', function () {
-				placed.push( tile );
+				if ( steps ) {
+					var free = 0;
+					while ( placed[ free ] ) {
+						free++;
+					}
+					if ( free >= steps ) {
+						return;
+					}
+					placed[ free ] = tile;
+				} else {
+					placed.push( tile );
+				}
 				sync();
 			} );
 		} );
 		sync( true );
+	}
+
+	/* ---------- Choice buttons ---------- */
+
+	/** Each menu becomes a box in the sentence, filled from one row of big buttons. */
+	function enhanceChoices( root ) {
+		var selects = Array.prototype.filter.call(
+			root.querySelectorAll( 'select.ohmylms-inline-select' ),
+			function ( select ) {
+				return ! select.multiple;
+			}
+		);
+		if ( ! selects.length ) {
+			return;
+		}
+		var row = el( 'div', { class: 'ohmylms-choice-row', role: 'group' } );
+		var active = 0;
+		var boxes = selects.map( function ( select, index ) {
+			var box = el( 'button', {
+				type: 'button',
+				class: 'ohmylms-choice-box',
+				'aria-label': select.getAttribute( 'aria-label' ),
+			} );
+			box.addEventListener( 'click', function () {
+				active = index;
+				draw();
+			} );
+			select.hidden = true;
+			select.parentNode.insertBefore( box, select.nextSibling );
+			// A restored draft sets the menu; the box follows it.
+			select.addEventListener( 'change', draw );
+			return box;
+		} );
+
+		function draw() {
+			boxes.forEach( function ( box, index ) {
+				box.textContent = selects[ index ].value || '?';
+				box.classList.toggle( 'is-filled', !! selects[ index ].value );
+				box.classList.toggle(
+					'is-active',
+					boxes.length > 1 && index === active
+				);
+			} );
+			var select = selects[ active ];
+			row.textContent = '';
+			Array.prototype.forEach.call( select.options, function ( option ) {
+				if ( ! option.value ) {
+					return;
+				}
+				var key = el( 'button', {
+					type: 'button',
+					class: 'ohmylms-choice-key',
+					'aria-pressed': String( select.value === option.value ),
+					text: option.value,
+				} );
+				key.addEventListener( 'click', function () {
+					if ( select.disabled ) {
+						return;
+					}
+					select.value = option.value;
+					// Move on to the next empty box, if there is one.
+					var next = selects.findIndex( function ( other ) {
+						return ! other.value;
+					} );
+					if ( next !== -1 ) {
+						active = next;
+					}
+					changed( select );
+				} );
+				row.appendChild( key );
+			} );
+		}
+
+		root.appendChild( row );
+		draw();
 	}
 
 	/* ---------- Math expression keys ---------- */
@@ -470,6 +579,11 @@
 				enhanceCategorize( root );
 			} else if ( type === 'build-expression' ) {
 				enhanceBuild( root );
+			} else if (
+				type === 'dropdown-blanks' &&
+				root.getAttribute( 'data-choice-style' ) === 'buttons'
+			) {
+				enhanceChoices( root );
 			} else if ( widgets[ type ] ) {
 				var config = {};
 				try {
@@ -553,6 +667,9 @@
 					: null;
 			} );
 			root.appendChild( sentence );
+			if ( settings.choice_style === 'buttons' ) {
+				root.setAttribute( 'data-choice-style', 'buttons' );
+			}
 		} else if ( type === 'multi-blank' ) {
 			var fields = settings.fields || {};
 			var field = function ( id ) {
@@ -670,6 +787,10 @@
 			}
 		} else if ( type === 'build-expression' ) {
 			root.setAttribute( 'data-field-name', 'tiles[]' );
+			if ( settings.tile_layout === 'steps' ) {
+				root.setAttribute( 'data-tile-layout', 'steps' );
+				root.setAttribute( 'data-step-count', settings.step_count );
+			}
 			root.appendChild(
 				el( 'div', {
 					class: 'ohmylms-build-answer',

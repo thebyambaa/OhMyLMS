@@ -205,7 +205,7 @@ final class QuestionTypes {
 					'public_settings'   => array(),
 					'public_view'       => static function ( array $settings, $seed = '' ) use ( $type ) {
 						return \OhMyLMS\Assessment\Interactive::public_view( $type, $settings, $seed ); },
-					'variant_settings'  => in_array( $type, \OhMyLMS\Assessment\Visual::ACTIVITY_ANSWERS, true ) ? array( 'answer_source' => self::answer_source_variant() ) : array(),
+					'variant_settings'  => self::interactive_variants( $type ),
 					'editor'            => array( 'format' => 'ohmylms-settings' ),
 					'validate_settings' => static function ( array $settings ) use ( $type ) {
 						return \OhMyLMS\Assessment\Interactive::validate_settings( $type, $settings ); },
@@ -229,6 +229,47 @@ final class QuestionTypes {
 			);
 		}
 	}
+	/**
+	 * The presentation choices of one of the built-in interactive types.
+	 *
+	 * @param string $type Question type.
+	 * @return array Variant declarations for the registry.
+	 */
+	private static function interactive_variants( $type ) {
+		if ( in_array( $type, \OhMyLMS\Assessment\Visual::ACTIVITY_ANSWERS, true ) ) {
+			return array( 'answer_source' => self::answer_source_variant() );
+		}
+		if ( 'dropdown-blanks' === $type ) {
+			return array(
+				'choice_style' => array(
+					'choices' => array( 'menu', 'buttons' ),
+					'default' => 'menu',
+					'label'   => __( 'How learners choose', 'ohmylms' ),
+					'labels'  => array(
+						'menu'    => __( 'From a menu', 'ohmylms' ),
+						'buttons' => __( 'With big buttons, such as < = >', 'ohmylms' ),
+					),
+					'message' => __( 'Choose how learners pick an answer.', 'ohmylms' ),
+				),
+			);
+		}
+		if ( 'build-expression' === $type ) {
+			return array(
+				'tile_layout' => array(
+					'choices' => array( 'row', 'steps' ),
+					'default' => 'row',
+					'label'   => __( 'Answer layout', 'ohmylms' ),
+					'labels'  => array(
+						'row'   => __( 'Tiles in a row', 'ohmylms' ),
+						'steps' => __( 'Numbered steps, one under another', 'ohmylms' ),
+					),
+					'message' => __( 'Choose how the answer is laid out.', 'ohmylms' ),
+				),
+			);
+		}
+		return array();
+	}
+
 	/**
 	 * Where a visual question takes its answer from: its own widget, or the Interactive Activity it sits under.
 	 *

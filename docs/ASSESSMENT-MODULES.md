@@ -62,6 +62,8 @@ For a new built-in authoring component, add its factory to the appropriate modul
 | `multi-blank` | Fills `{a}` boxes in a sentence or table cells; numeric boxes use tolerance and fractions | `blank id => text` | `blanks` |
 | `build-expression` | Taps tiles from a bank into the answer row | ordered list of tile texts | `correct`, `distractors`, `alternatives` |
 
+Two of them have a second look, chosen with a [variant setting](#variant-settings). `choice_style: buttons` on `dropdown-blanks` shows each marker as a box filled from one row of big buttons, in the order the author wrote the choices; comparing two numbers is the text `4 {1} 32` with the choices `<`, `=`, `>`. `tile_layout: steps` on `build-expression` lays the answer out as numbered lines, one per correct tile, so solution steps can be put in order with wrong steps (`distractors`) mixed in.
+
 Grading is whole-question by default, with per-item results returned for feedback; `partial_credit` (not on `build-expression`) awards the share of correct items. A type with answer keys inside public structures declares `public_view( $settings, $seed )` in its definition; `QuestionSnapshot::student_view()` merges it, and the templates call `Interactive::learner_settings()` so raw settings can never leak a key. List order (items, choices, tiles) is shuffled with a stable seed.
 
 Player: `assets/js/interactive-controls.js` upgrades the native controls and also exposes `window.OhMyLMSInteractive.render/collect/enhance` for the practice runner. Editor: `question-editor/InteractiveEditors.jsx` with pure helpers in `interactiveModel.mjs`; add a type there, in `questionBlocks.mjs`, in `Interactive::TYPES` and in a `templates/single-lesson/quiz-loop/<type>.php`.

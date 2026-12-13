@@ -825,3 +825,105 @@ fieldset.ohmylms-interactive-row {
 .ohmylms-ht-color-4 { --oml-option-color: var(--oml-secondary); }
 
 .ohmylms-ht-color-5 { --oml-option-color: var(--oml-heading); }
+
+/* Numbered steps: one line per step, the bank below. */
+.ohmylms-build-expression[data-tile-layout="steps"] .ohmylms-build-answer {
+	flex-direction: column;
+	align-items: stretch;
+	border: 0;
+	padding: 0;
+	background: none;
+}
+
+.ohmylms-build-expression[data-tile-layout="steps"] .ohmylms-build-answer > * {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 48px;
+	width: 100%;
+	margin: 0;
+	padding: 8px 12px;
+	border: 2px solid var(--oml-border);
+	border-radius: 12px;
+	text-align: left;
+}
+
+.ohmylms-build-expression[data-tile-layout="steps"] .ohmylms-build-answer > *::before {
+	content: attr(data-step);
+	flex: none;
+	min-width: 26px;
+	border-radius: 6px;
+	background: color-mix(in srgb, var(--oml-primary) 8%, var(--oml-surface));
+	color: var(--oml-text);
+	font-size: 13px;
+	line-height: 26px;
+	text-align: center;
+}
+
+.ohmylms-build-expression[data-tile-layout="steps"] .ohmylms-step-gap {
+	border-style: dashed;
+}
+
+/* Choice buttons: a box in the sentence and one row of big keys under it. */
+.ohmylms-dropdown-blanks[data-choice-style="buttons"] select[hidden] {
+	display: none;
+}
+
+.ohmylms-dropdown-blanks .ohmylms-choice-box {
+	min-width: 52px;
+	height: 52px;
+	vertical-align: middle;
+	margin: 0 8px;
+	padding: 4px 12px;
+	border: 2px dashed var(--oml-primary);
+	border-radius: 24px;
+	background: var(--oml-surface);
+	color: var(--oml-text);
+	font: inherit;
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.ohmylms-dropdown-blanks .ohmylms-choice-box.is-filled {
+	border-style: solid;
+}
+
+.ohmylms-dropdown-blanks .ohmylms-choice-box.is-active {
+	background: color-mix(in srgb, var(--oml-primary) 8%, var(--oml-surface));
+}
+
+.ohmylms-dropdown-blanks .ohmylms-choice-row {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 10px;
+}
+
+.ohmylms-dropdown-blanks .ohmylms-choice-key {
+	min-width: 64px;
+	min-height: 52px;
+	margin: 0;
+	padding: 6px 16px;
+	border: 1px solid var(--oml-border);
+	border-bottom-width: 3px;
+	border-radius: 12px;
+	background: var(--oml-surface);
+	color: var(--oml-text);
+	font: inherit;
+	font-size: 22px;
+	font-weight: 600;
+	cursor: pointer;
+	touch-action: manipulation;
+}
+
+.ohmylms-dropdown-blanks .ohmylms-choice-key[aria-pressed="true"] {
+	border-color: var(--oml-primary);
+	background: color-mix(in srgb, var(--oml-primary) 8%, var(--oml-surface));
+}
+
+.ohmylms-dropdown-blanks :is(.ohmylms-choice-box, .ohmylms-choice-key):focus-visible {
+	outline: 3px solid var(--oml-primary);
+	outline-offset: 2px;
+}
