@@ -479,7 +479,9 @@ final class Sessions {
 			}
 		}
 		if ( 'complete' === $session['status'] && ( $state['ended'] ?? '' ) === 'exhausted' ) {
-			$state['notice'] = __( 'You have answered every available practice question for this skill. Ask your teacher for more, or come back later for a review.', 'ohmylms' );
+			$state['notice'] = $state['skipped']
+				? __( 'There are no more new questions for this skill. Practice again to try the ones you skipped.', 'ohmylms' )
+				: __( 'You have answered every available practice question for this skill. Ask your teacher for more, or come back later for a review.', 'ohmylms' );
 		}
 		if ( 'complete' === $session['status'] && (int) $session['student_id'] ) {
 			// What this practice did to the skill's level: the evidence is written first so it is included.

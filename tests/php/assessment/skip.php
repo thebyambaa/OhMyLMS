@@ -74,6 +74,15 @@ ok($state['can_skip'] === false, 'A finished session still offers Skip');
 ok($events($session_id) === 3, 'Grade events do not match the three answered questions');
 ok(status_of($act($state['uuid'], 'skip', ['item_id' => $skipped_id])) === 409, 'Skipped in a finished session');
 
+// ---- Skipping every question does not claim they were answered ----
+$none = call('POST', 'practice/sessions', ['term_id' => $skip_skill, 'item_limit' => 3])->get_data();
+for ($n = 0; $n < 10 && $none['status'] === 'active' && $none['can_skip']; $n++) {
+    $none = $act($none['uuid'], 'skip', ['item_id' => $none['current']['item_id']])->get_data()['session'];
+}
+if ($none['status'] === 'complete' && $none['ended'] === 'exhausted') {
+    ok(strpos($none['notice'], 'skipped') !== false, 'A skipped-out session claims every question was answered: ' . $none['notice']);
+}
+
 // ---- Skipping cannot cycle the whole pool ----
 $cycle = call('POST', 'practice/sessions', ['term_id' => $skip_skill, 'item_limit' => 3])->get_data();
 $skips = 0;

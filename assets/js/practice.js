@@ -754,6 +754,8 @@
 					}
 					verdict.className = 'ohmylms-practice-verdict';
 					verdict.textContent = '';
+					// A graded question can no longer be skipped.
+					if ( skip ) skip.remove();
 					feedback.className =
 						'ohmylms-practice-feedback ' +
 						( result.correct ? 'is-correct' : 'is-wrong' );
@@ -1094,7 +1096,9 @@
 						state.planned_right,
 						state.planned_answered
 					)
-				: format( i18n.done, state.correct, state.answered ),
+				: state.answered
+					? format( i18n.done, state.correct, state.answered )
+					: i18n.doneNone,
 		} );
 		stage.appendChild( summary );
 		if ( state.levels && state.levels.length ) {

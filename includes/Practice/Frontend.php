@@ -652,6 +652,7 @@ final class Frontend {
 						'checked'           => __( 'Answers checked', 'ohmylms' ),
 						/* translators: 1: correct, 2: answered */
 						'done'              => __( 'Practice complete: %1$d of %2$d correct.', 'ohmylms' ),
+						'doneNone'          => __( 'Practice ended. You did not answer a question.', 'ohmylms' ),
 						'empty'             => __( 'There are no practice questions for this skill yet.', 'ohmylms' ),
 						'again'             => __( 'Practice again', 'ohmylms' ),
 						'continue'          => __( 'Continue', 'ohmylms' ),

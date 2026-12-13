@@ -125,6 +125,7 @@ function fixture(
 					progress: 'Question %1$d of %2$d',
 					correct: 'Correct',
 					done: '%1$d of %2$d',
+					doneNone: 'Nothing answered',
 					again: 'Again',
 				},
 			},
@@ -317,6 +318,28 @@ test( 'progress dots follow the server results and Skip replaces the question wi
 	assert.equal(
 		f.requests.filter( ( r ) => r.url.endsWith( '/answer' ) ).length,
 		0
+	);
+} );
+
+test( 'Skip goes away once an answer is graded, and an unanswered session says so', async () => {
+	const f = fixture( false, null, { can_skip: true } );
+	f.button( 'Start' ).events.click();
+	await settle();
+	assert.ok( f.button( 'Skip' ) );
+	f.all()
+		.find( ( node ) => node.tag === 'form' )
+		.events.submit( { preventDefault() {} } );
+	await settle();
+	assert.equal( f.button( 'Skip' ), undefined );
+
+	const skippedOnly = fixture( false, null, {
+		status: 'complete',
+		current: null,
+	} );
+	skippedOnly.button( 'Start' ).events.click();
+	await settle();
+	assert.ok(
+		skippedOnly.all().find( ( node ) => node.text === 'Nothing answered' )
 	);
 } );
 
