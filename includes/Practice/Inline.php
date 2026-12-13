@@ -298,10 +298,11 @@ final class Inline {
 	 * Enqueue for Inline.
 	 */
 	private static function enqueue() {
-		if ( wp_script_is( 'ohmylms-inline-check', 'enqueued' ) ) {
-			return; }
-		wp_enqueue_script( 'ohmylms-inline-check', plugins_url( 'assets/js/inline-check.js', OHMYLMS_FILE ), array(), OHMYLMS_VERSION, true );
-		wp_localize_script( 'ohmylms-inline-check', 'ohmylmsInlineCheck', self::client_config() );
+		// Signed-in pages already load the script alone (Frontend::claim_assets), so it must not guard the styles.
+		if ( ! wp_script_is( 'ohmylms-inline-check', 'enqueued' ) ) {
+			wp_enqueue_script( 'ohmylms-inline-check', plugins_url( 'assets/js/inline-check.js', OHMYLMS_FILE ), array(), OHMYLMS_VERSION, true );
+			wp_localize_script( 'ohmylms-inline-check', 'ohmylmsInlineCheck', self::client_config() );
+		}
 		wp_enqueue_style( 'ohmylms-quiz-a11y', plugins_url( 'assets/css/quiz-a11y.css', OHMYLMS_FILE ), array(), OHMYLMS_VERSION );
 		wp_enqueue_style( 'ohmylms-practice', plugins_url( 'assets/css/practice.css', OHMYLMS_FILE ), array(), OHMYLMS_VERSION );
 	}

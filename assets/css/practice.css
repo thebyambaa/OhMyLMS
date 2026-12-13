@@ -1056,3 +1056,44 @@
 	outline: 2px solid var(--oml-focus);
 	outline-offset: 2px;
 }
+
+/* Choice circles. The quiz stylesheet that draws them only reaches the quiz form. */
+.ohmylms-inline-check .quiz-checkbox-radio-options .option-box {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: var(--oml-space-2);
+}
+
+.ohmylms-inline-check .quiz-checkbox-radio-options .checked-check {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 18px;
+	height: 18px;
+	border: 2px solid var(--oml-muted);
+	border-radius: 4px;
+}
+
+.ohmylms-inline-check .quiz-checkbox-radio-options.type-radio .checked-check {
+	border-radius: 50%;
+}
+
+.ohmylms-inline-check .quiz-checkbox-radio-options .checked-check svg {
+	opacity: 0;
+}
+
+.ohmylms-inline-check .quiz-checkbox-radio-options input:checked + .option-box .checked-check {
+	border-color: var(--oml-primary);
+	background: var(--oml-primary);
+}
+
+.ohmylms-inline-check .quiz-checkbox-radio-options input:checked + .option-box .checked-check svg {
+	opacity: 1;
+}
+
+.ohmylms-inline-check .quiz-checkbox-radio-options label:has(input:checked) {
+	border-color: var(--oml-primary);
+}
