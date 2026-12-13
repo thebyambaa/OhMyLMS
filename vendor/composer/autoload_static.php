@@ -1042,6 +1042,7 @@ class ComposerStaticInitOhMyLMSCore
         'OhMyLMS\\Quiz\\Review' => __DIR__ . '/../..' . '/includes/Quiz/Review.php',
         'OhMyLMS\\Quiz\\Submission' => __DIR__ . '/../..' . '/includes/Quiz/Submission.php',
         'OhMyLMS\\References\\MathReferences' => __DIR__ . '/../..' . '/includes/References/MathReferences.php',
+        'OhMyLMS\\References\\Rest\\GlossaryController' => __DIR__ . '/../..' . '/includes/References/Rest/GlossaryController.php',
         'OhMyLMS\\Rest\\Api' => __DIR__ . '/../..' . '/includes/Rest/Api.php',
         'OhMyLMS\\Rest\\V1\\AIController' => __DIR__ . '/../..' . '/includes/Rest/V1/AIController.php',
         'OhMyLMS\\Rest\\V1\\AccountHubClassWorkController' => __DIR__ . '/../..' . '/includes/Rest/V1/AccountHubClassWorkController.php',

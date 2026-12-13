@@ -57,7 +57,7 @@ This folder is the single source of truth for how the plugin is built, extended,
 | [SKILL-TRANSLATIONS.md](SKILL-TRANSLATIONS.md) | Skill languages |
 | [SUBJECT-BROWSING.md](SUBJECT-BROWSING.md) | Subjects and course browsing |
 | [SUBJECT-PROFILES.md](SUBJECT-PROFILES.md) | Subject profiles |
-| [MATH-REFERENCES.md](MATH-REFERENCES.md) | Reusable math reference entries and inline previews |
+| [MATH-REFERENCES.md](MATH-REFERENCES.md) | Glossary of terms, formulas and people, with [[ linking in lessons |
 | [PROTECTED-DOWNLOADS.md](PROTECTED-DOWNLOADS.md) | Private storage for documents and ZIP archives |
 | [MEMBERSHIP-COURSES.md](MEMBERSHIP-COURSES.md) | Membership course selection |
 | [BLOCK-CLEANUP.md](BLOCK-CLEANUP.md) | Retired editor blocks and compatibility shims |

@@ -13055,6 +13055,7 @@ msgstr "Таван минут тутамд"
 #: assets/dist/admin/chunks/admin-app-integrations.d61a103b8d6b.js:1
 #: assets/dist/admin/chunks/admin-app-settings.084135acf516.js:1
 #: assets/dist/admin/chunks/admin-app-setup.24df05aa9c2a.js:1
+#: assets/src/blocks/math-reference/editor.js
 msgid "Saving…"
 msgstr "Хадгалж байна…"
 
@@ -27327,6 +27328,7 @@ msgstr "Өдөр бүрийн төлөвлөгөө авахын тулд шал�
 
 #: includes/Practice/Frontend.php:151
 #: assets/dist/admin/chunks/4856.754cc7fb5199.js:1
+#: assets/src/blocks/math-reference/editor.js
 msgid "Update"
 msgstr "Шинэчлэх"
 
@@ -30279,6 +30281,7 @@ msgstr "%s-ийн хуулбар"
 #: assets/dist/admin/chunks/admin-app-sessions.5c14b8a58393.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ExamsPage.jsx:1516
+#: assets/src/blocks/math-reference/editor.js
 msgid "Draft"
 msgstr "Ноорог"
 
@@ -48886,6 +48889,7 @@ msgstr "Нийтлэлийг цуцлах"
 #: assets/dist/admin/chunks/admin-app-bundles.6df00c6b708a.js:1
 #: assets/dist/admin/chunks/admin-app-courses.1266504bd98a.js:1
 #: assets/dist/admin/chunks/admin-app-exams.819e47ae4bcd.js:1
+#: assets/src/blocks/math-reference/editor.js
 msgid "Publish"
 msgstr "Нийтлэх"
 
@@ -61059,6 +61063,7 @@ msgstr[0] "%d асуулт олдлоо."
 msgstr[1] "%d асуулт олдлоо."
 
 #: assets/dist/admin/chunks/admin-app-questions.e724a507622b.js:1
+#: assets/src/blocks/math-reference/editor.js
 msgid "Used in"
 msgstr "Ашигласан газар"
 
@@ -62452,6 +62457,7 @@ msgid "Keys for this mode"
 msgstr "Энэ горимын түлхүүрүүд"
 
 #: assets/dist/admin/chunks/admin-app-settings-checkout.b0e9c7d36787.js:1
+#: assets/src/blocks/math-reference/editor.js
 msgid "Saved"
 msgstr "Хадгалсан"
 
@@ -74890,3 +74896,89 @@ msgstr "%s дасгал хийсэн"
 #: includes/Student/ProfileHome.php templates/student-hub/home.php
 msgid "Choose something to learn"
 msgstr "Сурах зүйлээ сонгоорой"
+
+#: includes/References/MathReferences.php
+msgid "Glossary"
+msgstr "Нэр томьёоны толь"
+
+#: assets/src/blocks/math-reference/editor.js
+msgid "Glossary term"
+msgstr "Нэр томьёо"
+
+#: includes/References/MathReferences.php
+msgid "Add term"
+msgstr "Нэр томьёо нэмэх"
+
+#: assets/src/blocks/math-reference/editor.js
+msgid "Edit term"
+msgstr "Нэр томьёо засах"
+
+#: includes/References/MathReferences.php
+msgid "Term details"
+msgstr "Нэр томьёоны мэдээлэл"
+
+#: assets/src/blocks/math-reference/editor.js
+msgid "Term"
+msgstr "Нэр томьёо"
+
+#: includes/References/MathReferences.php
+msgid "Person"
+msgstr "Хүн"
+
+#: includes/References/MathReferences.php
+msgid ""
+"Use the Excerpt for the short preview. Add a featured image to show a "
+"portrait for a person."
+msgstr ""
+"Товч тайлбарт Excerpt талбарыг ашиглана. Хүний зургийг харуулах бол онцлох "
+"зураг нэмнэ."
+
+#: includes/References/MathReferences.php
+msgid "Read full entry"
+msgstr "Бүтэн тайлбарыг унших"
+
+#: assets/src/blocks/math-reference/editor.js
+msgid "Search published terms"
+msgstr "Нийтэлсэн нэр томьёо хайх"
+
+#: assets/src/blocks/math-reference/editor.js
+msgid "Publish a glossary term to link it here."
+msgstr "Энд холбохын тулд нэр томьёо нийтэлнэ үү."
+
+#: assets/src/blocks/math-reference/editor.js
+msgid "Remove term link"
+msgstr "Нэр томьёоны холбоосыг арилгах"
+
+#: assets/src/blocks/math-reference/editor.js
+msgid "Link a glossary term"
+msgstr "Нэр томьёо холбох"
+
+#: assets/src/blocks/math-reference/editor.js
+#, php-format
+msgid "Create \"%s\""
+msgstr "\"%s\" үүсгэх"
+
+#: assets/src/blocks/math-reference/editor.js
+msgid "Type [[ in the lesson to link a term or create one."
+msgstr ""
+"Нэр томьёо холбох эсвэл шинээр үүсгэхийн тулд хичээл дотроо [[ гэж бичнэ үү."
+
+#: assets/src/blocks/math-reference/editor.js
+msgid "Meaning"
+msgstr "Тайлбар"
+
+#: assets/src/blocks/math-reference/editor.js
+msgid "Students see this when they select the word."
+msgstr "Суралцагч үг дээр дарахад үүнийг харна."
+
+#: assets/src/blocks/math-reference/editor.js
+msgid "Draft: students see plain text until you publish it."
+msgstr "Ноорог: нийтлэх хүртэл суралцагчид энгийн текст харна."
+
+#: assets/src/blocks/math-reference/editor.js
+msgid "Save draft"
+msgstr "Ноорог хадгалах"
+
+#: assets/src/blocks/math-reference/editor.js
+msgid "Open full editor"
+msgstr "Бүтэн засварлагчийг нээх"

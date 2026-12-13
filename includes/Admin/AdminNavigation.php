@@ -166,11 +166,11 @@ final class AdminNavigation {
 					),
 					// WordPress post types listed inside this page, so every Teaching tab shares one address.
 					'math-references' => array(
-						'label'      => __( 'Math references', 'ohmylms' ),
+						'label'      => __( 'Glossary', 'ohmylms' ),
 						'capability' => 'edit_pages',
 						'sections'   => array(
 							'' => array(
-								'label'  => __( 'Math references', 'ohmylms' ),
+								'label'  => __( 'Glossary', 'ohmylms' ),
 								'render' => array( TeachingList::class, 'math_references' ),
 							),
 						),
@@ -1359,7 +1359,7 @@ final class AdminNavigation {
 	public static function teaching_post_type_tabs() {
 		return array(
 			'math-references' => array(
-				'label'      => __( 'Math references', 'ohmylms' ),
+				'label'      => __( 'Glossary', 'ohmylms' ),
 				'post_type'  => 'ohmylms-reference',
 				'capability' => 'edit_pages',
 			),

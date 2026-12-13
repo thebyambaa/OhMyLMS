@@ -1,26 +1,33 @@
-# Math References
+# Glossary
 
-Use Math References for reusable formulas, definitions, and mathematician profiles. Inline links in lessons and posts open a preview card that leads to the full reference.
+The Glossary holds reusable terms, formulas and people for any subject. A linked word in a lesson or post opens a preview card that leads to the full entry. In code the entries are still the `ohmylms-reference` post type, so existing links keep working.
 
-## Create a reference
+## Link or create a term while writing a lesson
 
-1. In WordPress admin, go to **OhMyLMS → Math References → Add Math Reference**.
-2. Add a title and write the full explanation in the editor. Add a short **Excerpt** for the card. When the excerpt is empty, the card takes a short plain-text summary from the entry.
-3. In **Reference details**, choose **Formula**, **Definition**, or **Mathematician**.
-   - For a formula, enter the expression in **Equation in LaTeX (formulas)**, for example <code>x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}</code>. The card and full entry display the formula. With MathLive disabled, they display the LaTeX as text.
-   - For a definition, write a concise meaning in the excerpt and use the full entry for examples.
-   - For a mathematician, set a **Featured image** to show a portrait on the card.
-4. Optionally enter a **Source URL**. It appears as **Reference source** on the full entry. Publish the entry with public visibility so it appears in the picker.
+1. In the lesson editor, type `[[` and start typing the name.
+2. Choose a term from the list and press Enter. In lessons, `[[` suggests glossary terms instead of WordPress's page links; the link button still finds pages.
+3. If there is no such term, choose **Create "name"**. It is saved as a draft, linked, and opened in the **Glossary term** side panel.
+4. Write the **Meaning** and choose **Publish**. Until the term is published, students see plain text.
 
-## Link from a lesson or post
+**Used in** lists the content that links the term, taken from what has been saved. It appears in the side panel and in the term's own editor.
 
-1. In Gutenberg, select the word or phrase you want to link.
-2. In the text formatting toolbar, open **More → Math Reference**, search for the published entry, select it, and choose **Apply link**.
-3. Preview or open the published lesson or post. Click the linked text to check the preview. Choose **Read full reference** to open the full entry.
-4. To update the link, place the cursor in the linked text and reopen **Math Reference**. Select another entry or choose **Remove reference link**.
+Creating a term needs permission to edit pages, and publishing needs permission to publish pages.
 
-You can reuse the same entry in multiple lessons and posts. Changes to the published entry appear in its linked previews. In a browser without popover support, the link goes directly to the full entry. Draft, private, and password-protected entries are excluded from inline previews.
+## Write a full entry
 
-If the picker returns no results, check that the reference is published with public visibility, then search for its title.
+1. In WordPress admin, go to **OhMyLMS → Courses → Glossary → Add term**.
+2. Add a title and write the full explanation in the editor. The **Excerpt** is the meaning shown on the card. When it is empty, the card takes a short plain-text summary from the entry.
+3. In **Term details**, choose **Term**, **Formula**, or **Person**.
+   - For a formula, enter the expression in **Equation in LaTeX (formulas)**, for example <code>x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}</code>. With MathLive disabled, it is shown as text.
+   - For a person, set a **Featured image** to show a portrait on the card.
+4. Optionally enter a **Source URL**. It appears as **Source** on the full entry.
+
+## Link from selected words
+
+1. Select the words, then open **More → Glossary term** in the formatting toolbar.
+2. Search for a published term and choose **Apply link**.
+3. To change a link, place the cursor in it and reopen **Glossary term**: pick another term, **Edit term**, or **Remove term link**.
+
+Draft, private, and password-protected entries are excluded from previews. In a browser without popover support, the link goes directly to the full entry.
 
 See [MathLive](MATHLIVE.md) for equation rendering.

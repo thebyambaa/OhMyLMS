@@ -964,6 +964,7 @@ return array(
     'OhMyLMS\\Quiz\\Review' => $baseDir . '/includes/Quiz/Review.php',
     'OhMyLMS\\Quiz\\Submission' => $baseDir . '/includes/Quiz/Submission.php',
     'OhMyLMS\\References\\MathReferences' => $baseDir . '/includes/References/MathReferences.php',
+    'OhMyLMS\\References\\Rest\\GlossaryController' => $baseDir . '/includes/References/Rest/GlossaryController.php',
     'OhMyLMS\\Rest\\Api' => $baseDir . '/includes/Rest/Api.php',
     'OhMyLMS\\Rest\\V1\\AIController' => $baseDir . '/includes/Rest/V1/AIController.php',
     'OhMyLMS\\Rest\\V1\\AccountHubClassWorkController' => $baseDir . '/includes/Rest/V1/AccountHubClassWorkController.php',

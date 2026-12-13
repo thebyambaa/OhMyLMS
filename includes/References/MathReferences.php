@@ -33,10 +33,10 @@ final class MathReferences {
 			self::POST_TYPE,
 			array(
 				'labels'          => array(
-					'name'          => __( 'Math References', 'ohmylms' ),
-					'singular_name' => __( 'Math Reference', 'ohmylms' ),
-					'add_new_item'  => __( 'Add Math Reference', 'ohmylms' ),
-					'edit_item'     => __( 'Edit Math Reference', 'ohmylms' ),
+					'name'          => __( 'Glossary', 'ohmylms' ),
+					'singular_name' => __( 'Glossary term', 'ohmylms' ),
+					'add_new_item'  => __( 'Add term', 'ohmylms' ),
+					'edit_item'     => __( 'Edit term', 'ohmylms' ),
 				),
 				'public'          => true,
 				'show_in_rest'    => true,
@@ -51,7 +51,7 @@ final class MathReferences {
 
 	/** Register the settings form next to the editor. */
 	public static function add_meta_box(): void {
-		add_meta_box( 'ohmylms-reference-settings', __( 'Reference details', 'ohmylms' ), array( __CLASS__, 'meta_box' ), self::POST_TYPE, 'side' );
+		add_meta_box( 'ohmylms-reference-settings', __( 'Term details', 'ohmylms' ), array( __CLASS__, 'meta_box' ), self::POST_TYPE, 'side' );
 	}
 
 	/**
@@ -63,7 +63,7 @@ final class MathReferences {
 		$meta = self::metadata( $post->ID );
 		wp_nonce_field( self::META_KEY . $post->ID, '_ohmylms_reference_nonce' );
 		?>
-		<p><label for="ohmylms-reference-kind"><?php esc_html_e( 'Reference type', 'ohmylms' ); ?></label><br>
+		<p><label for="ohmylms-reference-kind"><?php esc_html_e( 'Type', 'ohmylms' ); ?></label><br>
 			<select id="ohmylms-reference-kind" name="ohmylms_reference_kind">
 				<?php foreach ( self::kinds() as $key => $label ) : ?>
 					<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $meta['kind'], $key ); ?>><?php echo esc_html( $label ); ?></option>
@@ -76,8 +76,45 @@ final class MathReferences {
 		<p><label for="ohmylms-reference-source"><?php esc_html_e( 'Source URL', 'ohmylms' ); ?></label><br>
 			<input class="widefat" id="ohmylms-reference-source" name="ohmylms_reference_source" type="url" value="<?php echo esc_attr( $meta['source'] ); ?>">
 		</p>
-		<p><?php esc_html_e( 'Use the Excerpt for the short preview. Add a featured image to show a portrait for a mathematician.', 'ohmylms' ); ?></p>
+		<p><?php esc_html_e( 'Use the Excerpt for the short preview. Add a featured image to show a portrait for a person.', 'ohmylms' ); ?></p>
 		<?php
+		$used = self::used_in( $post->ID );
+		if ( $used ) {
+			echo '<p><strong>' . esc_html__( 'Used in', 'ohmylms' ) . '</strong></p><ul>';
+			foreach ( $used as $item ) {
+				echo '<li><a href="' . esc_url( $item['url'] ) . '">' . esc_html( $item['title'] ) . '</a></li>';
+			}
+			echo '</ul>';
+		}
+	}
+
+	/**
+	 * Content the current user can edit that links this term. Read from the saved content, so it needs
+	 * no index and covers links made before this list existed.
+	 *
+	 * @param int $id Term post ID.
+	 * @return array<int,array{title:string,url:string}>
+	 */
+	public static function used_in( int $id ): array {
+		global $wpdb;
+		$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Editor-only lookup that must reflect the latest save.
+			$wpdb->prepare(
+				"SELECT ID, post_title FROM %i WHERE post_status NOT IN ('trash','auto-draft','inherit') AND post_content LIKE %s ORDER BY post_title LIMIT 50",
+				$wpdb->posts,
+				'%' . $wpdb->esc_like( 'data-ohmylms-reference="' . $id . '"' ) . '%'
+			),
+			ARRAY_A
+		);
+		$used = array();
+		foreach ( (array) $rows as $row ) {
+			if ( current_user_can( 'edit_post', (int) $row['ID'] ) ) {
+				$used[] = array(
+					'title' => '' !== $row['post_title'] ? $row['post_title'] : __( '(no title)', 'ohmylms' ),
+					'url'   => (string) get_edit_post_link( (int) $row['ID'], 'raw' ),
+				);
+			}
+		}
+		return $used;
 	}
 
 	/**
@@ -106,13 +143,20 @@ final class MathReferences {
 		);
 	}
 
-	/** Provide a toolbar reference picker in Gutenberg. */
+	/** Glossary linking in Gutenberg: the toolbar picker, `[[` suggestions and the term side panel. */
 	public static function editor_assets(): void {
+		$deps   = array( 'wp-api-fetch', 'wp-block-editor', 'wp-components', 'wp-data', 'wp-element', 'wp-hooks', 'wp-html-entities', 'wp-i18n', 'wp-rich-text' );
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		// The side panel belongs to the post editor; the widgets and site editors must not load wp-editor.
+		if ( $screen && 'post' === $screen->base ) {
+			array_push( $deps, 'wp-editor', 'wp-plugins' );
+		}
+		$file = OHMYLMS_DIR . '/assets/src/blocks/math-reference/editor.js';
 		wp_enqueue_script(
 			'ohmylms-reference-editor',
 			plugins_url( 'assets/src/blocks/math-reference/editor.js', OHMYLMS_FILE ),
-			array( 'wp-block-editor', 'wp-components', 'wp-element', 'wp-i18n', 'wp-rich-text' ),
-			OHMYLMS_VERSION,
+			$deps,
+			(string) filemtime( $file ),
 			true
 		);
 		wp_set_script_translations( 'ohmylms-reference-editor', 'ohmylms' );
@@ -137,7 +181,16 @@ final class MathReferences {
 			);
 		}
 
-		wp_localize_script( 'ohmylms-reference-editor', 'ohmylmsMathReferences', array( 'options' => $options ) );
+		wp_localize_script(
+			'ohmylms-reference-editor',
+			'ohmylmsMathReferences',
+			array(
+				'options'    => $options,
+				'canCreate'  => current_user_can( 'edit_pages' ),
+				'canPublish' => current_user_can( 'publish_pages' ),
+				'editUrl'    => admin_url( 'post.php' ),
+			)
+		);
 	}
 
 	/** Register the interaction without loading it on unrelated pages. */
@@ -222,7 +275,7 @@ final class MathReferences {
 			. '<button type="button" class="ohmylms-reference-close" aria-label="' . esc_attr__( 'Close preview', 'ohmylms' ) . '">&times;</button></div>'
 			. '<div id="' . esc_attr( $key . '-title' ) . '" class="ohmylms-reference-card-title">' . esc_html( $post->post_title ) . '</div>'
 			. $portrait . self::equation( $meta ) . ( $summary ? '<p>' . esc_html( $summary ) . '</p>' : '' )
-			. '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Read full reference', 'ohmylms' ) . '</a></div></template>';
+			. '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Read full entry', 'ohmylms' ) . '</a></div></template>';
 	}
 
 	/**
@@ -234,7 +287,7 @@ final class MathReferences {
 	private static function reference_details( \WP_Post $post ): string {
 		$meta = self::metadata( $post->ID );
 		return '<p>' . esc_html( self::kinds()[ $meta['kind'] ] ) . '</p>' . self::equation( $meta )
-			. ( $meta['source'] ? '<p><a href="' . esc_url( $meta['source'] ) . '">' . esc_html__( 'Reference source', 'ohmylms' ) . '</a></p>' : '' );
+			. ( $meta['source'] ? '<p><a href="' . esc_url( $meta['source'] ) . '">' . esc_html__( 'Source', 'ohmylms' ) . '</a></p>' : '' );
 	}
 
 	/**
@@ -302,8 +355,8 @@ final class MathReferences {
 	private static function kinds(): array {
 		return array(
 			'formula'       => __( 'Formula', 'ohmylms' ),
-			'definition'    => __( 'Definition', 'ohmylms' ),
-			'mathematician' => __( 'Mathematician', 'ohmylms' ),
+			'definition'    => __( 'Term', 'ohmylms' ),
+			'mathematician' => __( 'Person', 'ohmylms' ),
 		);
 	}
 }

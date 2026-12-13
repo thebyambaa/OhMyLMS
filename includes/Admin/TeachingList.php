@@ -21,7 +21,7 @@ final class TeachingList {
 	 * Math references tab.
 	 */
 	public static function math_references() {
-		self::render( 'ohmylms-reference', __( 'Add math reference', 'ohmylms' ) );
+		self::render( 'ohmylms-reference', __( 'Add term', 'ohmylms' ) );
 	}
 
 	/**
