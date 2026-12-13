@@ -22,6 +22,10 @@ Old addresses (`page=ohmylms#/…`, `page=ohmylms-app#/…`) keep working ([LEGA
   (`#ohmylms-admin-sections`) and the mount point `#ohmylms-app-root` with `data-page`, `data-tab` and
   `data-section`. An unknown or hidden tab falls back to the group's first tab, a missing section to the tab's
   default.
+- **One menu, nothing hidden.** Everybody gets the same sidebar (`AdminNavigation::arrange_menu()`): each
+  page they may open, plus Questions (the question bank tab) beside Courses, and Curriculum listed as Skills.
+  Every tab a person may open shows in its row. There is no simple/full switch and no tab that appears only
+  while it is open; a tab is absent only when the person may not open it or its feature is off.
 - **Addresses.** Each `FeatureDefinition` names its `group`, `tab` and optionally `section`, `view` and
   `params` (route parameters carried under another address name). `routing/address.ts` is the only place in
   the app that knows the address format: `toAddress()` turns an internal route into

@@ -136,11 +136,9 @@ final class AdminNavigation {
 					),
 					'lessons'       => array(
 						'label' => __( 'Lessons', 'ohmylms' ),
-						'nav'   => false,
 					),
 					'quizzes'       => array(
 						'label'      => __( 'Quizzes', 'ohmylms' ),
-						'nav'        => false,
 						'capability' => 'edit_posts',
 						'sections'   => array(
 							''        => __( 'All quizzes', 'ohmylms' ),
@@ -149,17 +147,14 @@ final class AdminNavigation {
 					),
 					'exams'         => array(
 						'label'      => __( 'Exams', 'ohmylms' ),
-						'nav'        => false,
 						'capability' => 'edit_posts',
 					),
 					'assignments'   => array(
 						'label'      => __( 'Assignments', 'ohmylms' ),
-						'nav'        => false,
 						'capability' => 'edit_posts',
 					),
 					'question-bank' => array(
 						'label'      => __( 'Question bank', 'ohmylms' ),
-						'nav'        => false,
 						'capability' => 'edit_posts',
 						'sections'   => array(
 							''              => __( 'Questions', 'ohmylms' ),
@@ -378,7 +373,6 @@ final class AdminNavigation {
 					'label'           => (string) ( $tab['label'] ?? $tab_id ),
 					'capability'      => (string) ( $tab['capability'] ?? self::CAPABILITY ),
 					'flag'            => (string) ( $tab['flag'] ?? '' ),
-					'nav'             => false !== ( $tab['nav'] ?? true ),
 					'sections'        => $sections,
 					'default_section' => is_array( $default ) || $default instanceof \Closure ? $default : (string) $default,
 				);
@@ -1352,14 +1346,14 @@ final class AdminNavigation {
 	}
 
 	/**
-	 * Sidebar order of the pages, role-first: teaching work, grades, curriculum, people, then engagement,
+	 * Sidebar order of the pages, role-first: teaching work, skills, people, progress, then engagement,
 	 * commerce, add-ons and settings. Groups not listed keep their place after the listed ones.
 	 *
 	 * @param string[] $ids Group ids in table order.
 	 * @return string[]
 	 */
 	public static function menu_order( array $ids ) {
-		$order = array( 'dashboard', 'content', 'gradebook', 'curriculum', 'accounts', 'engagement', 'commerce', 'addons', 'settings' );
+		$order = array( 'dashboard', 'content', 'curriculum', 'accounts', 'gradebook', 'engagement', 'commerce', 'addons', 'settings' );
 		$known = array_values( array_intersect( $order, $ids ) );
 		return array_merge( $known, array_values( array_diff( $ids, $order ) ) );
 	}
@@ -1421,65 +1415,39 @@ final class AdminNavigation {
 	}
 
 	/**
-	 * User meta holding a person's choice between the simple and the full admin menu.
+	 * The one menu everybody sees: nothing to switch and nothing that appears only while it is open (on
+	 * `admin_head`, after the pages are registered). Questions gets its own entry beside Courses, and the
+	 * Curriculum page is listed as Skills, opening its skill library with the Curriculum tab beside it.
 	 */
-	const MENU_MODE_META = 'ohmylms_admin_menu_mode';
-
-	/**
-	 * Query argument and nonce action of the menu switch.
-	 */
-	const MENU_MODE_ACTION = 'ohmylms_menu_mode';
-
-	/**
-	 * Pages the simple menu keeps: Courses (the landing page), Gradebook, People and Settings. The other pages
-	 * stay registered and open by address; they show in the menu only while open, or with the full menu.
-	 */
-	const SIMPLE_MENU_GROUPS = array( 'dashboard', 'content', 'gradebook', 'accounts', 'settings' );
-
-	/**
-	 * Tabs the simple menu leaves out of a page's tab row (group => tab ids), unless one of them is open.
-	 */
-	const SIMPLE_HIDDEN_TABS = array(
-		'accounts' => array( 'users', 'cohorts' ),
-	);
-
-	/**
-	 * The admin menu a person sees: `simple` (the default) or `full`.
-	 *
-	 * @return string
-	 */
-	public static function menu_mode() {
-		$saved = is_user_logged_in() ? get_user_meta( get_current_user_id(), self::MENU_MODE_META, true ) : '';
-		$mode  = 'full' === $saved ? 'full' : 'simple';
-		/**
-		 * Filters the admin menu mode, `simple` or `full`.
-		 *
-		 * @param string $mode Mode chosen by the current person; `simple` unless they chose the full menu.
-		 */
-		return 'full' === apply_filters( 'ohmylms_admin_menu_mode', $mode ) ? 'full' : 'simple';
-	}
-
-	/**
-	 * Groups the simple menu lists for the current request: the core pages, the page being viewed, Commerce
-	 * while orders wait for someone, and whatever the filter adds.
-	 *
-	 * @return string[] Group ids.
-	 */
-	public static function simple_menu_groups() {
-		$groups = self::SIMPLE_MENU_GROUPS;
-		$here   = self::current()['group'];
-		if ( self::page_slug( $here ) === self::requested_page() ) {
-			$groups[] = $here;
+	public static function arrange_menu() {
+		global $submenu, $submenu_file;
+		if ( empty( $submenu[ OHMYLMS_SLUG ] ) ) {
+			return;
 		}
-		if ( (int) get_option( Menu::UNCHECKED_ORDERS_OPTION, 0 ) > 0 ) {
-			$groups[] = 'commerce';
+		$content    = self::page_slug( 'content' );
+		$curriculum = self::page_slug( 'curriculum' );
+		$questions  = 'admin.php?page=' . $content . '&tab=question-bank';
+		$skills     = 'admin.php?page=' . $curriculum . '&tab=tools';
+		$current    = self::requested_page() ? self::current() : null;
+		$items      = array();
+		foreach ( $submenu[ OHMYLMS_SLUG ] as $item ) {
+			$slug = $item[2] ?? '';
+			if ( $curriculum === $slug && isset( self::visible_tabs( 'curriculum' )['tools'] ) ) {
+				$item[0] = __( 'Skills', 'ohmylms' );
+				$item[2] = $skills;
+				if ( $current && 'curriculum' === $current['group'] ) {
+					$submenu_file = $skills; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Highlights the renamed entry.
+				}
+			}
+			$items[] = $item;
+			if ( $content === $slug && isset( self::visible_tabs( 'content' )['question-bank'] ) ) {
+				$items[] = array( __( 'Questions', 'ohmylms' ), self::page_capability( 'content' ), $questions );
+				if ( $current && 'content' === $current['group'] && 'question-bank' === $current['tab'] ) {
+					$submenu_file = $questions; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Highlights the Questions entry.
+				}
+			}
 		}
-		/**
-		 * Filters the pages the simple admin menu lists.
-		 *
-		 * @param string[] $groups Group ids.
-		 */
-		return array_values( array_unique( array_map( 'strval', (array) apply_filters( 'ohmylms_simple_menu_groups', $groups ) ) ) );
+		$submenu[ OHMYLMS_SLUG ] = $items; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- The fixed OhMyLMS menu.
 	}
 
 	/**
@@ -1490,68 +1458,6 @@ final class AdminNavigation {
 	private static function requested_page() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Navigation only.
 		return isset( $_GET['page'] ) && is_string( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
-	}
-
-	/**
-	 * Address that switches the current person to the other menu.
-	 *
-	 * @param string $mode Mode to switch to, `simple` or `full`.
-	 * @return string
-	 */
-	public static function menu_mode_url( $mode ) {
-		return wp_nonce_url( add_query_arg( self::MENU_MODE_ACTION, 'full' === $mode ? 'full' : 'simple', admin_url( 'admin.php' ) ), self::MENU_MODE_ACTION );
-	}
-
-	/**
-	 * Save a person's choice of menu and return them to the page they came from (on `admin_init`).
-	 */
-	public static function switch_menu_mode() {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Verified below.
-		$requested = isset( $_GET[ self::MENU_MODE_ACTION ] ) && is_string( $_GET[ self::MENU_MODE_ACTION ] ) ? sanitize_key( wp_unslash( $_GET[ self::MENU_MODE_ACTION ] ) ) : '';
-		if ( ! in_array( $requested, array( 'simple', 'full' ), true ) || ! is_user_logged_in() ) {
-			return;
-		}
-		check_admin_referer( self::MENU_MODE_ACTION );
-		update_user_meta( get_current_user_id(), self::MENU_MODE_META, $requested );
-		$back = wp_get_referer();
-		wp_safe_redirect( $back ? $back : admin_url( 'admin.php?page=' . self::page_slug( 'content' ) ) );
-		exit;
-	}
-
-	/**
-	 * Cut the sidebar down to the simple menu and add the switch between the two menus (on `admin_head`, after
-	 * the pages are registered, so every page still opens by its address).
-	 */
-	public static function simplify_menu() {
-		global $submenu;
-		if ( empty( $submenu[ OHMYLMS_SLUG ] ) ) {
-			return;
-		}
-		$simple = 'simple' === self::menu_mode();
-		if ( $simple ) {
-			$keep  = array_map( array( __CLASS__, 'page_slug' ), self::simple_menu_groups() );
-			$other = array_diff( array_column( self::groups(), 'page' ), $keep );
-			foreach ( $submenu[ OHMYLMS_SLUG ] as $index => $item ) {
-				if ( in_array( $item[2] ?? '', $other, true ) ) {
-					unset( $submenu[ OHMYLMS_SLUG ][ $index ] ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Simple admin menu.
-				}
-			}
-		}
-		$submenu[ OHMYLMS_SLUG ][] = array( // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Menu switch.
-			$simple ? __( 'Show all menus', 'ohmylms' ) : __( 'Simple menu', 'ohmylms' ),
-			'read',
-			self::menu_mode_url( $simple ? 'full' : 'simple' ),
-		);
-	}
-
-	/**
-	 * Tab ids the simple menu leaves out of the row of tabs of a page, other than the open one.
-	 *
-	 * @param string $group Group id.
-	 * @return string[]
-	 */
-	private static function simple_hidden_tabs( $group ) {
-		return 'simple' === self::menu_mode() ? (array) ( self::SIMPLE_HIDDEN_TABS[ $group ] ?? array() ) : array();
 	}
 
 	/**
@@ -1639,16 +1545,6 @@ final class AdminNavigation {
 	private static function render_tabs( array $current, array $tabs ) {
 		$group  = self::groups()[ $current['group'] ];
 		$layout = 'engagement' === $current['group'] ? ' oml-engagement-tabs' : '';
-		// Tabs marked `nav => false` (lessons, quizzes, exams, assignments, question bank) are opened from the
-		// course builder and stay reachable by URL; they show in the row only while one of them is open.
-		$hidden = self::simple_hidden_tabs( $current['group'] );
-		$tabs   = array_filter(
-			$tabs,
-			static function ( $tab, $id ) use ( $current, $hidden ) {
-				return $id === $current['tab'] || ( $tab['nav'] && ! in_array( $id, $hidden, true ) );
-			},
-			ARRAY_FILTER_USE_BOTH
-		);
 		?>
 		<nav class="nav-tab-wrapper wp-clearfix<?php echo esc_attr( $layout ); ?>" id="<?php echo esc_attr( self::TABS_ID ); ?>" aria-label="<?php echo esc_attr( $group['label'] ); ?>">
 			<?php foreach ( $tabs as $id => $tab ) : ?>

@@ -390,9 +390,9 @@ try {
 			array( 'Dashboard', OHMYLMS_SLUG ),
 			array( 'Studio', 'ohmylms-studio' ),
 			array( 'Courses', 'ohmylms-content' ),
-			array( 'Progress book', 'ohmylms-gradebook' ),
 			array( 'Curriculum', 'ohmylms-curriculum' ),
 			array( 'People', 'ohmylms-accounts' ),
+			array( 'Progress book', 'ohmylms-gradebook' ),
 			array( 'Engagement', 'ohmylms-engagement' ),
 			array( 'Commerce', 'ohmylms-commerce' ),
 			array( 'Add-ons', 'ohmylms-addons' ),
@@ -400,23 +400,12 @@ try {
 		) === $entries,
 		'menu: Studio, then Courses, and the other pages, Dashboard first: ' . wp_json_encode( $entries )
 	);
-	// The simple menu lists the core pages and a switch to the full menu; the full menu keeps every page.
+	// The one menu adds Questions beside Courses and lists Curriculum as Skills; nothing is left out.
 	$registered_submenu = $GLOBALS['submenu'];
-	AdminNavigation::simplify_menu();
-	$simple_slugs = array_column( $GLOBALS['submenu'][ OHMYLMS_SLUG ], 2 );
-	ok( array() === array_intersect( array( 'ohmylms-curriculum', 'ohmylms-engagement', 'ohmylms-addons' ), $simple_slugs ), 'simple menu: Curriculum, Engagement and Add-ons are not listed' );
-	ok( array() === array_diff( array( 'ohmylms-content', 'ohmylms-gradebook', 'ohmylms-accounts', 'ohmylms-settings' ), $simple_slugs ), 'simple menu: Courses, Gradebook, People and Settings stay listed' );
-	ok( false !== strpos( (string) end( $simple_slugs ), AdminNavigation::MENU_MODE_ACTION . '=full' ), 'simple menu: the last entry switches to the full menu' );
-	$GLOBALS['submenu'] = $registered_submenu;
-	$full_menu          = static function () {
-		return 'full';
-	};
-	add_filter( 'ohmylms_admin_menu_mode', $full_menu );
-	AdminNavigation::simplify_menu();
-	$full_slugs = array_column( $GLOBALS['submenu'][ OHMYLMS_SLUG ], 2 );
-	remove_filter( 'ohmylms_admin_menu_mode', $full_menu );
-	ok( array() === array_diff( array_column( $registered_submenu[ OHMYLMS_SLUG ], 2 ), $full_slugs ), 'full menu: every registered page stays listed' );
-	ok( false !== strpos( (string) end( $full_slugs ), AdminNavigation::MENU_MODE_ACTION . '=simple' ), 'full menu: the last entry switches back to the simple menu' );
+	AdminNavigation::arrange_menu();
+	$slugs    = array_column( $GLOBALS['submenu'][ OHMYLMS_SLUG ], 2 );
+	$expected = array( OHMYLMS_SLUG, 'ohmylms-studio', 'ohmylms-content', 'admin.php?page=ohmylms-content&tab=question-bank', 'admin.php?page=ohmylms-curriculum&tab=tools', 'ohmylms-accounts', 'ohmylms-gradebook', 'ohmylms-engagement', 'ohmylms-commerce', 'ohmylms-addons', 'ohmylms-settings' );
+	ok( $expected === $slugs, 'fixed menu: every page, with Questions and Skills: ' . wp_json_encode( $slugs ) );
 	$GLOBALS['submenu'] = $registered_submenu;
 	foreach ( array( 'toplevel_page_ohmylms', 'ohmylms_page_ohmylms-content', 'ohmylms_page_ohmylms-gradebook', 'ohmylms_page_ohmylms-curriculum', 'ohmylms_page_ohmylms-accounts', 'ohmylms_page_ohmylms-commerce', 'ohmylms_page_ohmylms-engagement', 'ohmylms_page_ohmylms-settings' ) as $hook ) {
 		ok( isset( $GLOBALS['_registered_pages'][ $hook ] ) && false !== has_action( $hook, array( AdminNavigation::class, 'render' ) ), 'menu: ' . $hook . ' renders the page' );
