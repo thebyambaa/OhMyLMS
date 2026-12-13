@@ -381,5 +381,298 @@
 			"snap": true,
 			"showMeasures": true
 		}
+	},
+	{
+		"activity": "word-sort",
+		"input": {},
+		"expected": {
+			"version": 1,
+			"prompt": "",
+			"groups": [
+				{
+					"name": "Nouns",
+					"words": [
+						"dog",
+						"table",
+						"river"
+					]
+				},
+				{
+					"name": "Verbs",
+					"words": [
+						"run",
+						"jump",
+						"sing"
+					]
+				}
+			],
+			"mode": "practice"
+		}
+	},
+	{
+		"activity": "word-sort",
+		"input": {
+			"prompt": "<b>Sort</b> them",
+			"mode": "explore",
+			"groups": [
+				{
+					"name": " Fruit ",
+					"words": [
+						"apple",
+						" <i>pear</i> ",
+						"",
+						5
+					]
+				},
+				{
+					"name": "",
+					"words": [
+						"car"
+					]
+				},
+				{
+					"name": "Empty",
+					"words": []
+				},
+				{
+					"name": "Third",
+					"words": [
+						"a",
+						"b",
+						"c",
+						"d",
+						"e",
+						"f",
+						"g",
+						"h",
+						"i",
+						"j"
+					]
+				},
+				{
+					"name": "Fourth",
+					"words": [
+						"x"
+					]
+				},
+				{
+					"name": "Fifth",
+					"words": [
+						"y"
+					]
+				}
+			]
+		},
+		"expected": {
+			"version": 1,
+			"prompt": "Sort them",
+			"groups": [
+				{
+					"name": "Fruit",
+					"words": [
+						"apple",
+						"pear"
+					]
+				},
+				{
+					"name": "Group 2",
+					"words": [
+						"car"
+					]
+				},
+				{
+					"name": "Third",
+					"words": [
+						"a",
+						"b",
+						"c",
+						"d",
+						"e",
+						"f",
+						"g",
+						"h"
+					]
+				}
+			],
+			"mode": "explore"
+		}
+	},
+	{
+		"activity": "word-sort",
+		"input": {
+			"groups": [
+				{
+					"name": "Only",
+					"words": [
+						"one"
+					]
+				}
+			],
+			"mode": "quiz"
+		},
+		"expected": {
+			"version": 1,
+			"prompt": "",
+			"groups": [
+				{
+					"name": "Nouns",
+					"words": [
+						"dog",
+						"table",
+						"river"
+					]
+				},
+				{
+					"name": "Verbs",
+					"words": [
+						"run",
+						"jump",
+						"sing"
+					]
+				}
+			],
+			"mode": "practice"
+		}
+	},
+	{
+		"activity": "sentence-builder",
+		"input": {},
+		"expected": {
+			"version": 1,
+			"prompt": "",
+			"sentence": "The cat sat on the mat.",
+			"mode": "practice"
+		}
+	},
+	{
+		"activity": "sentence-builder",
+		"input": {
+			"prompt": "Order <u>these</u>",
+			"sentence": "  Би   монгол\tхүн <b>байна</b>. ",
+			"mode": "explore"
+		},
+		"expected": {
+			"version": 1,
+			"prompt": "Order these",
+			"sentence": "Би монгол хүн байна.",
+			"mode": "explore"
+		}
+	},
+	{
+		"activity": "sentence-builder",
+		"input": {
+			"sentence": "one"
+		},
+		"expected": {
+			"version": 1,
+			"prompt": "",
+			"sentence": "The cat sat on the mat.",
+			"mode": "practice"
+		}
+	},
+	{
+		"activity": "sentence-builder",
+		"input": {
+			"sentence": "a b c d e f g h i j k l m n o p q r s t"
+		},
+		"expected": {
+			"version": 1,
+			"prompt": "",
+			"sentence": "a b c d e f g h i j k l m n o p",
+			"mode": "practice"
+		}
+	},
+	{
+		"activity": "match-pairs",
+		"input": {},
+		"expected": {
+			"version": 1,
+			"prompt": "",
+			"pairs": [
+				{
+					"left": "hot",
+					"right": "cold"
+				},
+				{
+					"left": "up",
+					"right": "down"
+				},
+				{
+					"left": "happy",
+					"right": "sad"
+				}
+			],
+			"mode": "practice"
+		}
+	},
+	{
+		"activity": "match-pairs",
+		"input": {
+			"prompt": "Match",
+			"mode": "explore",
+			"pairs": [
+				{
+					"left": " cat ",
+					"right": "муур"
+				},
+				{
+					"left": "dog",
+					"right": ""
+				},
+				{
+					"left": "<b>bird</b>",
+					"right": "шувуу"
+				},
+				"bad",
+				{
+					"left": "fish"
+				}
+			]
+		},
+		"expected": {
+			"version": 1,
+			"prompt": "Match",
+			"pairs": [
+				{
+					"left": "cat",
+					"right": "муур"
+				},
+				{
+					"left": "bird",
+					"right": "шувуу"
+				}
+			],
+			"mode": "explore"
+		}
+	},
+	{
+		"activity": "match-pairs",
+		"input": {
+			"pairs": [
+				{
+					"left": "a",
+					"right": "b"
+				}
+			]
+		},
+		"expected": {
+			"version": 1,
+			"prompt": "",
+			"pairs": [
+				{
+					"left": "hot",
+					"right": "cold"
+				},
+				{
+					"left": "up",
+					"right": "down"
+				},
+				{
+					"left": "happy",
+					"right": "sad"
+				}
+			],
+			"mode": "practice"
+		}
 	}
 ]

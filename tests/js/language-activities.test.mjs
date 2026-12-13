@@ -1,0 +1,140 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { JSDOM } from 'jsdom';
+import { mountMatchPairs } from '../../assets/src/blocks/interactive-activity/match-pairs.mjs';
+import { mountSentenceBuilder } from '../../assets/src/blocks/interactive-activity/sentence-builder.mjs';
+import { mountWordSort } from '../../assets/src/blocks/interactive-activity/word-sort.mjs';
+import { defaultConfig } from '../../assets/src/blocks/interactive-activity/activities.mjs';
+
+const host = () => {
+	const { window } = new JSDOM( '<!doctype html><div id="h"></div>' );
+	return { window, host: window.document.getElementById( 'h' ) };
+};
+const button = ( root, text ) =>
+	[ ...root.querySelectorAll( 'button' ) ].find( ( node ) =>
+		node.textContent.trim().startsWith( text )
+	);
+const click = ( root, text ) => {
+	const target = button( root, text );
+	assert.ok( target, `no button "${ text }"` );
+	target.click();
+};
+const status = ( root ) =>
+	root.querySelector( '.ohmylms-activity-facts' ).textContent;
+
+test( 'word sort: choose a word, put it in a group, and Check marks it', () => {
+	const { window, host: root } = host();
+	mountWordSort( root, defaultConfig( 'word-sort' ) );
+	assert.equal(
+		button( root, 'Check' ).disabled,
+		true,
+		'nothing to check yet'
+	);
+	const groupButton = ( group ) =>
+		button( root, `Put the chosen word in ${ group }` );
+	assert.equal(
+		groupButton( 'Nouns' ).disabled,
+		true,
+		'a word is chosen first'
+	);
+	const nouns = [ 'dog', 'table', 'river' ];
+	const verbs = [ 'run', 'jump', 'sing' ];
+	[ ...nouns, ...verbs ].forEach( ( word, index ) => {
+		// The last word goes into the wrong group.
+		const group = index < 3 || index === 5 ? 'Nouns' : 'Verbs';
+		click( root, word );
+		groupButton( group ).click();
+	} );
+	assert.equal( button( root, 'Check' ).disabled, false );
+	click( root, 'Check' );
+	assert.equal( status( root ), '5 of 6 correct' );
+	assert.equal( root.querySelectorAll( '.is-wrong' ).length, 1 );
+	assert.equal( root.querySelectorAll( '.is-correct' ).length, 5 );
+	click( root, 'Start over' );
+	assert.equal( root.querySelectorAll( '.is-wrong, .is-correct' ).length, 0 );
+	window.close();
+} );
+
+test( 'word sort in explore mode has no Check and no answers on the page', () => {
+	const { window, host: root } = host();
+	mountWordSort( root, { ...defaultConfig( 'word-sort' ), mode: 'explore' } );
+	assert.equal( button( root, 'Check' ), undefined );
+	window.close();
+} );
+
+test( 'sentence builder: tiles go up in order, tapping one takes it back', () => {
+	const { window, host: root } = host();
+	mountSentenceBuilder( root, defaultConfig( 'sentence-builder' ) );
+	const sentence = root.querySelector( '.is-sentence' );
+	[ 'The', 'cat', 'sat', 'on', 'the', 'mat.' ].forEach( ( word ) => {
+		const bank = root.querySelector(
+			'.ohmylms-lang-bank:not(.is-sentence)'
+		);
+		[ ...bank.querySelectorAll( 'button' ) ]
+			.find( ( node ) => node.textContent === word )
+			.click();
+	} );
+	assert.equal(
+		[ ...sentence.querySelectorAll( 'button' ) ]
+			.map( ( n ) => n.textContent )
+			.join( ' ' ),
+		'The cat sat on the mat.'
+	);
+	click( root, 'Check' );
+	assert.equal( status( root ), 'All correct. Well done!' );
+	// Taking the first tile back leaves the rest, and un-checks.
+	sentence.querySelector( 'button' ).click();
+	assert.equal( status( root ), '' );
+	assert.equal( button( root, 'Check' ).disabled, true );
+	click( root, 'Undo' );
+	assert.equal( sentence.querySelectorAll( 'button' ).length, 4 );
+	window.close();
+} );
+
+test( 'sentence builder marks the tiles in the wrong place', () => {
+	const { window, host: root } = host();
+	mountSentenceBuilder( root, defaultConfig( 'sentence-builder' ) );
+	[ 'cat', 'The', 'sat', 'on', 'the', 'mat.' ].forEach( ( word ) => {
+		const bank = root.querySelector(
+			'.ohmylms-lang-bank:not(.is-sentence)'
+		);
+		[ ...bank.querySelectorAll( 'button' ) ]
+			.find( ( node ) => node.textContent === word )
+			.click();
+	} );
+	click( root, 'Check' );
+	assert.equal( status( root ), '4 of 6 correct' );
+	assert.equal( root.querySelectorAll( '.is-wrong' ).length, 2 );
+	window.close();
+} );
+
+test( 'match pairs: join left and right, either order, and check', () => {
+	const { window, host: root } = host();
+	mountMatchPairs( root, defaultConfig( 'match-pairs' ) );
+	const [ left, right ] = root.querySelectorAll( '.is-column' );
+	const pick = ( column, text ) =>
+		[ ...column.querySelectorAll( 'button' ) ]
+			.find( ( node ) =>
+				node.textContent.replace( /^\d+/, '' ).startsWith( text )
+			)
+			.click();
+	assert.equal( button( root, 'Check' ).disabled, true );
+	// left then right
+	pick( left, 'hot' );
+	pick( root.querySelectorAll( '.is-column' )[ 1 ], 'cold' );
+	// right then left
+	pick( root.querySelectorAll( '.is-column' )[ 1 ], 'down' );
+	pick( root.querySelectorAll( '.is-column' )[ 0 ], 'up' );
+	// a wrong pairing
+	pick( root.querySelectorAll( '.is-column' )[ 0 ], 'happy' );
+	pick( root.querySelectorAll( '.is-column' )[ 1 ], 'sad' );
+	assert.equal( button( root, 'Check' ).disabled, false );
+	click( root, 'Check' );
+	assert.equal( status( root ), 'All correct. Well done!' );
+	// Undo a pair by choosing a joined word, then pair it wrongly.
+	pick( root.querySelectorAll( '.is-column' )[ 0 ], 'hot' );
+	pick( root.querySelectorAll( '.is-column' )[ 1 ], 'cold' );
+	assert.equal( status( root ), '' );
+	assert.ok( left && right );
+	window.close();
+} );

@@ -16,6 +16,9 @@ export const TYPES = [
 	'converter',
 	'chart',
 	'geometry',
+	'word-sort',
+	'sentence-builder',
+	'match-pairs',
 ];
 export const MAX_POINTS = 4;
 export const MAX_PARTS = 24;
@@ -24,6 +27,12 @@ export const CLOCK_SNAPS = [ 1, 5, 15 ];
 export const CHART_KINDS = [ 'bar', 'pie', 'line' ];
 export const SHAPES = [ 'triangle', 'quadrilateral', 'circle', 'angle' ];
 export const FRACTION_SHAPES = [ 'bar', 'circle' ];
+/** Language activities: `explore` lets learners move things freely, `practice` adds a Check button. */
+export const LANGUAGE_MODES = [ 'explore', 'practice' ];
+export const MAX_GROUPS = 4;
+export const MAX_GROUP_WORDS = 8;
+export const MAX_SENTENCE_WORDS = 16;
+export const MAX_PAIRS = 8;
 
 /** Unit symbol to size in the quantity's base unit (metre, kilogram, second, litre). */
 export const UNITS = {
@@ -115,6 +124,31 @@ export const DEFAULTS = {
 		shape: 'triangle',
 		snap: true,
 		showMeasures: true,
+	},
+	'word-sort': {
+		version: ACTIVITY_VERSION,
+		prompt: 'Sort the words into the right group.',
+		groups: [
+			{ name: 'Nouns', words: [ 'dog', 'table', 'river' ] },
+			{ name: 'Verbs', words: [ 'run', 'jump', 'sing' ] },
+		],
+		mode: 'practice',
+	},
+	'sentence-builder': {
+		version: ACTIVITY_VERSION,
+		prompt: 'Put the words in order to make a sentence.',
+		sentence: 'The cat sat on the mat.',
+		mode: 'practice',
+	},
+	'match-pairs': {
+		version: ACTIVITY_VERSION,
+		prompt: 'Match each word with its opposite.',
+		pairs: [
+			{ left: 'hot', right: 'cold' },
+			{ left: 'up', right: 'down' },
+			{ left: 'happy', right: 'sad' },
+		],
+		mode: 'practice',
 	},
 };
 
@@ -274,6 +308,64 @@ export function normalizeActivity( type, input ) {
 				snap: source.snap !== false,
 				showMeasures: source.showMeasures !== false,
 			};
+		case 'word-sort': {
+			const groups = (
+				Array.isArray( source.groups ) ? source.groups : []
+			)
+				.slice( 0, MAX_GROUPS )
+				.map( ( group ) => ( {
+					name: text( group?.name, 30 ).trim(),
+					words: ( Array.isArray( group?.words ) ? group.words : [] )
+						.slice( 0, MAX_GROUP_WORDS )
+						.map( ( word ) => text( word, 30 ).trim() )
+						.filter( Boolean ),
+				} ) )
+				.filter( ( group ) => group.words.length );
+			return {
+				version: ACTIVITY_VERSION,
+				prompt: text( source.prompt, 120 ),
+				groups: ( groups.length >= 2
+					? groups
+					: DEFAULTS[ 'word-sort' ].groups
+				).map( ( group, index ) => ( {
+					...group,
+					name: group.name || `Group ${ index + 1 }`,
+				} ) ),
+				mode: choice( source.mode, LANGUAGE_MODES, 'practice' ),
+			};
+		}
+		case 'sentence-builder': {
+			const words = text( source.sentence, 400 )
+				.split( /\s+/ )
+				.filter( Boolean )
+				.slice( 0, MAX_SENTENCE_WORDS )
+				.map( ( word ) => word.slice( 0, 24 ) );
+			return {
+				version: ACTIVITY_VERSION,
+				prompt: text( source.prompt, 120 ),
+				sentence:
+					words.length >= 2
+						? words.join( ' ' )
+						: DEFAULTS[ 'sentence-builder' ].sentence,
+				mode: choice( source.mode, LANGUAGE_MODES, 'practice' ),
+			};
+		}
+		case 'match-pairs': {
+			const pairs = ( Array.isArray( source.pairs ) ? source.pairs : [] )
+				.slice( 0, MAX_PAIRS )
+				.map( ( pair ) => ( {
+					left: text( pair?.left, 30 ).trim(),
+					right: text( pair?.right, 30 ).trim(),
+				} ) )
+				.filter( ( pair ) => pair.left && pair.right );
+			return {
+				version: ACTIVITY_VERSION,
+				prompt: text( source.prompt, 120 ),
+				pairs:
+					pairs.length >= 2 ? pairs : DEFAULTS[ 'match-pairs' ].pairs,
+				mode: choice( source.mode, LANGUAGE_MODES, 'practice' ),
+			};
+		}
 		default:
 			return normalizeConfig( source );
 	}

@@ -282,6 +282,134 @@ code.ohmylms-activity-field {
 .ohmylms-activity-group > .ohmylms-activity-content {
 	margin-top: 1rem;
 }
+
 .ohmylms-activity-content > * + * {
 	margin-top: 1rem;
+}
+
+/* Language activities: word sort, sentence builder, match pairs. */
+.ohmylms-lang-prompt {
+	margin: 0;
+	font-weight: 600;
+}
+
+.ohmylms-lang-bank {
+	display: flex;
+	flex-wrap: wrap;
+	align-content: flex-start;
+	gap: 8px;
+	min-height: 44px;
+	padding: 8px;
+	border: 1px dashed #cbd5e1;
+	border-radius: 8px;
+}
+
+.ohmylms-lang-bank > h4 {
+	flex: 0 0 100%;
+	margin: 0;
+	font-size: 0.9em;
+}
+
+.ohmylms-lang-group > h4 {
+	margin: 0;
+	font-size: 0.9em;
+}
+
+.ohmylms-lang-bank.is-sentence {
+	min-height: 52px;
+	border-style: solid;
+}
+
+.ohmylms-lang-bank.is-column {
+	flex-direction: column;
+	flex: 1 1 0;
+}
+
+.ohmylms-lang-columns {
+	display: flex;
+	gap: 16px;
+}
+
+.ohmylms-lang-groups {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 12px;
+}
+
+.ohmylms-lang-group {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 8px;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+}
+
+.ohmylms-lang-word {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 6px 12px;
+	border: 1px solid #94a3b8;
+	border-radius: 999px;
+	background: #fff;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+.ohmylms-lang-word[aria-pressed="true"] {
+	border-color: #2563eb;
+	box-shadow: 0 0 0 2px #bfdbfe;
+}
+
+.ohmylms-lang-word.is-correct {
+	border-color: #15803d;
+	background: #f0fdf4;
+}
+
+.ohmylms-lang-word.is-wrong {
+	border-color: #b91c1c;
+	background: #fef2f2;
+}
+
+.ohmylms-lang-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 1.4em;
+	height: 1.4em;
+	border-radius: 50%;
+	background: #2563eb;
+	color: #fff;
+	font-size: 0.8em;
+}
+
+.ohmylms-lang-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.ohmylms-lang-button,
+.ohmylms-lang-put {
+	padding: 6px 14px;
+	border: 1px solid #2563eb;
+	border-radius: 6px;
+	background: #2563eb;
+	color: #fff;
+	font: inherit;
+	cursor: pointer;
+}
+
+.ohmylms-lang-button.is-secondary,
+.ohmylms-lang-put {
+	background: #fff;
+	color: #1e3a8a;
+}
+
+.ohmylms-lang-button:disabled,
+.ohmylms-lang-put:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
 }

@@ -39,7 +39,56 @@ export const LABELS = {
 	radius: 'Radius',
 	circumference: 'Circumference',
 	noArea: 'The sides cross, so there is no single area.',
+	wordSort: 'Word sort',
+	wordBank: 'Words',
+	placeHere: 'Put the chosen word in {group}',
+	backToBank: 'Put the chosen word back',
+	sentence: 'Sentence builder',
+	yourSentence: 'Your sentence',
+	matchPairs: 'Match pairs',
+	matchWith: 'Matches',
+	check: 'Check',
+	startOver: 'Start over',
+	undo: 'Undo',
+	correct: 'Correct',
+	incorrect: 'Not yet',
+	score: '{n} of {total} correct',
+	allCorrect: 'All correct. Well done!',
+	chosen: 'Chosen: {item}',
 };
+
+/**
+ * @param {string} template Text with {name} placeholders.
+ * @param {Object} values   Replacement for each name.
+ * @return {string} The text with the values in place.
+ */
+export function fill( template, values ) {
+	return String( template ).replace( /\{(\w+)\}/g, ( match, name ) =>
+		name in values ? String( values[ name ] ) : match
+	);
+}
+
+/**
+ * @param {Array}   list  Items.
+ * @param {boolean} moved Whether the result must differ from the given order (when it can).
+ * @return {Array} A shuffled copy.
+ */
+export function shuffled( list, moved = true ) {
+	const copy = [ ...list ];
+	for ( let attempt = 0; attempt < 8; attempt++ ) {
+		for ( let i = copy.length - 1; i > 0; i-- ) {
+			const j = Math.floor( Math.random() * ( i + 1 ) );
+			[ copy[ i ], copy[ j ] ] = [ copy[ j ], copy[ i ] ];
+		}
+		if (
+			! moved ||
+			copy.some( ( item, index ) => item !== list[ index ] )
+		) {
+			break;
+		}
+	}
+	return copy;
+}
 
 const SVG = 'http://www.w3.org/2000/svg';
 let counter = 0;

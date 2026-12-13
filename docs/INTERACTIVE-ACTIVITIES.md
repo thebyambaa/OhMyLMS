@@ -11,8 +11,20 @@ The **OhMyLMS Interactive Activity** block (`ohmylms/interactive-activity`) hold
 | `converter` | Types an amount and converts it between units of length, mass, time or volume. |
 | `chart` | Edits the numbers of a small table and watches a bar, line or pie chart and its total, mean, median, mode and range. |
 | `geometry` | Drags the corners of a triangle, four-sided shape, circle or angle and sees lengths, angles, perimeter and area. |
+| `word-sort` | Chooses a word and puts it in a group (or drags it): nouns and verbs, singular and plural, any sorting task. Two to four groups of up to eight words. |
+| `sentence-builder` | Taps word tiles to build a sentence in order. Up to 16 words. |
+| `match-pairs` | Joins each word on the left with its partner on the right: opposites, translations, word and meaning. Two to eight pairs. |
 
 The author picks the type in the block sidebar. Choosing another type starts that type's default settings.
+
+### Language activities: explore and practice
+
+`word-sort`, `sentence-builder` and `match-pairs` have a **mode**:
+
+- **Explore** has no Check button and no feedback; learners just move words around.
+- **Practice** adds a **Check** button that marks every word or pair and shows how many are right.
+
+Practice needs the answer key, so the correct groups, sentence or pairs are part of the block's configuration and are sent to the page. A learner who looks at the page source can read them. That is fine for practice. For marks, place a question block under the activity instead: its key stays on the server (see [Questions under an activity](#questions-under-an-activity)). Text is plain: tags are stripped, and Cyrillic and other scripts work as any other text. The text is the author's, so only the interface words (Check, Start over, and so on) are translated.
 
 ## Configuration contract
 

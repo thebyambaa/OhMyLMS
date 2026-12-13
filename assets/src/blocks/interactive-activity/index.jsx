@@ -71,6 +71,22 @@ function labels() {
 		radius: __( 'Radius', 'ohmylms' ),
 		circumference: __( 'Circumference', 'ohmylms' ),
 		noArea: __( 'The sides cross, so there is no single area.', 'ohmylms' ),
+		wordSort: __( 'Word sort', 'ohmylms' ),
+		wordBank: __( 'Words', 'ohmylms' ),
+		placeHere: __( 'Put the chosen word in {group}', 'ohmylms' ),
+		backToBank: __( 'Put the chosen word back', 'ohmylms' ),
+		sentence: __( 'Sentence builder', 'ohmylms' ),
+		yourSentence: __( 'Your sentence', 'ohmylms' ),
+		matchPairs: __( 'Match pairs', 'ohmylms' ),
+		matchWith: __( 'Matches', 'ohmylms' ),
+		check: __( 'Check', 'ohmylms' ),
+		startOver: __( 'Start over', 'ohmylms' ),
+		undo: __( 'Undo', 'ohmylms' ),
+		correct: __( 'Correct', 'ohmylms' ),
+		incorrect: __( 'Not yet', 'ohmylms' ),
+		score: __( '{n} of {total} correct', 'ohmylms' ),
+		allCorrect: __( 'All correct. Well done!', 'ohmylms' ),
+		chosen: __( 'Chosen: {item}', 'ohmylms' ),
 	};
 }
 
@@ -84,6 +100,12 @@ function activityChoices() {
 		{ value: 'converter', label: __( 'Unit converter', 'ohmylms' ) },
 		{ value: 'chart', label: __( 'Chart', 'ohmylms' ) },
 		{ value: 'geometry', label: __( 'Geometry', 'ohmylms' ) },
+		{ value: 'word-sort', label: __( 'Word sort', 'ohmylms' ) },
+		{
+			value: 'sentence-builder',
+			label: __( 'Sentence builder', 'ohmylms' ),
+		},
+		{ value: 'match-pairs', label: __( 'Match pairs', 'ohmylms' ) },
 	];
 }
 

@@ -4,8 +4,8 @@
 	"title": "OhMyLMS Interactive Activity",
 	"category": "widgets",
 	"icon": "chart-line",
-	"description": "A try-and-learn activity: graph equations, drag points on a number line, shade fractions, set a clock, convert units, build a chart or move a shape.",
-	"keywords": [ "graph", "function", "math", "jsxgraph", "interactive", "number line", "fraction", "clock", "units", "chart", "geometry" ],
+	"description": "A try-and-learn activity: graph equations, drag points on a number line, shade fractions, set a clock, convert units, build a chart, move a shape, sort words, build a sentence or match pairs.",
+	"keywords": [ "graph", "function", "math", "jsxgraph", "interactive", "number line", "fraction", "clock", "units", "chart", "geometry", "language", "words", "sentence", "matching", "sort" ],
 	"textdomain": "ohmylms",
 	"attributes": {
 		"activity": { "type": "string", "default": "function-graph" },

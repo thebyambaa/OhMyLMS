@@ -15,8 +15,9 @@ final class InteractiveActivityBlock {
 	const MAX_FUNCTIONS   = 12;
 	const MAX_PARAMS      = 6;
 	const COLORS          = array( '#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2' );
-	const ACTIVITIES      = array( 'function-graph', 'number-line', 'fractions', 'clock', 'converter', 'chart', 'geometry' );
+	const ACTIVITIES      = array( 'function-graph', 'number-line', 'fractions', 'clock', 'converter', 'chart', 'geometry', 'word-sort', 'sentence-builder', 'match-pairs' );
 	const CLOCK_SNAPS     = array( 1, 5, 15 );
+	const LANGUAGE_MODES  = array( 'explore', 'practice' );
 	const CHART_KINDS     = array( 'bar', 'pie', 'line' );
 	const SHAPES          = array( 'triangle', 'quadrilateral', 'circle', 'angle' );
 	const FRACTION_SHAPES = array( 'bar', 'circle' );
@@ -45,6 +46,31 @@ final class InteractiveActivityBlock {
 		array(
 			'label' => 'Green',
 			'value' => 3,
+		),
+	);
+	const DEFAULT_SORT_GROUPS = array(
+		array(
+			'name'  => 'Nouns',
+			'words' => array( 'dog', 'table', 'river' ),
+		),
+		array(
+			'name'  => 'Verbs',
+			'words' => array( 'run', 'jump', 'sing' ),
+		),
+	);
+	const DEFAULT_SENTENCE    = 'The cat sat on the mat.';
+	const DEFAULT_PAIRS       = array(
+		array(
+			'left'  => 'hot',
+			'right' => 'cold',
+		),
+		array(
+			'left'  => 'up',
+			'right' => 'down',
+		),
+		array(
+			'left'  => 'happy',
+			'right' => 'sad',
 		),
 	);
 
@@ -292,6 +318,64 @@ final class InteractiveActivityBlock {
 					'snap'         => false !== ( $input['snap'] ?? true ),
 					'showMeasures' => false !== ( $input['showMeasures'] ?? true ),
 				);
+			case 'word-sort':
+				$groups = array();
+				foreach ( array_slice( is_array( $input['groups'] ?? null ) ? $input['groups'] : array(), 0, 4 ) as $group ) {
+					$group = is_array( $group ) ? $group : array();
+					$words = array();
+					foreach ( array_slice( is_array( $group['words'] ?? null ) ? $group['words'] : array(), 0, 8 ) as $word ) {
+						$word = trim( self::plain( $word, 30 ) );
+						if ( '' !== $word ) {
+							$words[] = $word;
+						}
+					}
+					if ( $words ) {
+						$groups[] = array(
+							'name'  => trim( self::plain( $group['name'] ?? null, 30 ) ),
+							'words' => $words,
+						);
+					}
+				}
+				$groups = count( $groups ) >= 2 ? $groups : self::DEFAULT_SORT_GROUPS;
+				foreach ( $groups as $index => $group ) {
+					$groups[ $index ]['name'] = '' !== $group['name'] ? $group['name'] : 'Group ' . ( $index + 1 );
+				}
+				return array(
+					'version' => self::VERSION,
+					'prompt'  => self::plain( $input['prompt'] ?? null, 120 ),
+					'groups'  => $groups,
+					'mode'    => self::choice( $input['mode'] ?? null, self::LANGUAGE_MODES, 'practice' ),
+				);
+			case 'sentence-builder':
+				$words = array();
+				foreach ( array_slice( preg_split( '/\s+/u', self::plain( $input['sentence'] ?? null, 400 ), -1, PREG_SPLIT_NO_EMPTY ), 0, 16 ) as $word ) {
+					$words[] = mb_substr( $word, 0, 24 );
+				}
+				return array(
+					'version'  => self::VERSION,
+					'prompt'   => self::plain( $input['prompt'] ?? null, 120 ),
+					'sentence' => count( $words ) >= 2 ? implode( ' ', $words ) : self::DEFAULT_SENTENCE,
+					'mode'     => self::choice( $input['mode'] ?? null, self::LANGUAGE_MODES, 'practice' ),
+				);
+			case 'match-pairs':
+				$pairs = array();
+				foreach ( array_slice( is_array( $input['pairs'] ?? null ) ? $input['pairs'] : array(), 0, 8 ) as $pair ) {
+					$pair  = is_array( $pair ) ? $pair : array();
+					$left  = trim( self::plain( $pair['left'] ?? null, 30 ) );
+					$right = trim( self::plain( $pair['right'] ?? null, 30 ) );
+					if ( '' !== $left && '' !== $right ) {
+						$pairs[] = array(
+							'left'  => $left,
+							'right' => $right,
+						);
+					}
+				}
+				return array(
+					'version' => self::VERSION,
+					'prompt'  => self::plain( $input['prompt'] ?? null, 120 ),
+					'pairs'   => count( $pairs ) >= 2 ? $pairs : self::DEFAULT_PAIRS,
+					'mode'    => self::choice( $input['mode'] ?? null, self::LANGUAGE_MODES, 'practice' ),
+				);
 			default:
 				return self::sanitize_config( $input );
 		}
@@ -349,6 +433,22 @@ final class InteractiveActivityBlock {
 			'radius'        => __( 'Radius', 'ohmylms' ),
 			'circumference' => __( 'Circumference', 'ohmylms' ),
 			'noArea'        => __( 'The sides cross, so there is no single area.', 'ohmylms' ),
+			'wordSort'      => __( 'Word sort', 'ohmylms' ),
+			'wordBank'      => __( 'Words', 'ohmylms' ),
+			'placeHere'     => __( 'Put the chosen word in {group}', 'ohmylms' ),
+			'backToBank'    => __( 'Put the chosen word back', 'ohmylms' ),
+			'sentence'      => __( 'Sentence builder', 'ohmylms' ),
+			'yourSentence'  => __( 'Your sentence', 'ohmylms' ),
+			'matchPairs'    => __( 'Match pairs', 'ohmylms' ),
+			'matchWith'     => __( 'Matches', 'ohmylms' ),
+			'check'         => __( 'Check', 'ohmylms' ),
+			'startOver'     => __( 'Start over', 'ohmylms' ),
+			'undo'          => __( 'Undo', 'ohmylms' ),
+			'correct'       => __( 'Correct', 'ohmylms' ),
+			'incorrect'     => __( 'Not yet', 'ohmylms' ),
+			'score'         => __( '{n} of {total} correct', 'ohmylms' ),
+			'allCorrect'    => __( 'All correct. Well done!', 'ohmylms' ),
+			'chosen'        => __( 'Chosen: {item}', 'ohmylms' ),
 		);
 	}
 

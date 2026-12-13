@@ -13,7 +13,11 @@ import {
 	CHART_KINDS,
 	CLOCK_SNAPS,
 	FRACTION_SHAPES,
+	LANGUAGE_MODES,
+	MAX_GROUP_WORDS,
+	MAX_GROUPS,
 	MAX_ITEMS,
+	MAX_PAIRS,
 	MAX_PARTS,
 	MAX_POINTS,
 	SHAPES,
@@ -80,6 +84,38 @@ const options = ( values, labels = {} ) =>
 		value: String( value ),
 		label: labels[ value ] || String( value ),
 	} ) );
+
+/**
+ * The explore or practice choice every language activity has.
+ *
+ * @param {Object}                config Normalized configuration.
+ * @param {function(Object):void} set    Save changes.
+ * @return {Element} Control.
+ */
+function languageMode( config, set ) {
+	return (
+		<SelectControl
+			label={ __( 'Mode', 'ohmylms' ) }
+			help={
+				config.mode === 'practice'
+					? __(
+							'Practice has a Check button. The answers are part of the page, so use a question block for marks.',
+							'ohmylms'
+						)
+					: __(
+							'Explore has no answers and no checking; learners just move things around.',
+							'ohmylms'
+						)
+			}
+			value={ config.mode }
+			options={ options( LANGUAGE_MODES, {
+				explore: __( 'Explore', 'ohmylms' ),
+				practice: __( 'Practice with a Check button', 'ohmylms' ),
+			} ) }
+			onChange={ ( mode ) => set( { mode } ) }
+		/>
+	);
+}
 
 /**
  * The sidebar panels of every activity other than the function graph.
@@ -349,6 +385,120 @@ export function ActivitySettings( { activity, config, save } ) {
 						'showMeasures',
 						__( 'Show lengths, angles and area', 'ohmylms' )
 					) }
+				</PanelBody>
+			);
+			break;
+		case 'word-sort':
+			panel = (
+				<PanelBody title={ __( 'Word sort', 'ohmylms' ) }>
+					<CommitText
+						label={ __( 'Instruction', 'ohmylms' ) }
+						value={ config.prompt }
+						onCommit={ ( prompt ) => set( { prompt } ) }
+					/>
+					<CommitText
+						multiline
+						label={ __( 'Groups and words', 'ohmylms' ) }
+						help={ __(
+							'One group per line: its name, a colon, then its words separated by commas. Two groups at least.',
+							'ohmylms'
+						) }
+						value={ config.groups
+							.map(
+								( group ) =>
+									`${ group.name }: ${ group.words.join( ', ' ) }`
+							)
+							.join( '\n' ) }
+						onCommit={ ( data ) =>
+							set( {
+								groups: data
+									.split( '\n' )
+									.filter( ( line ) => line.trim() )
+									.slice( 0, MAX_GROUPS )
+									.map( ( line ) => {
+										const cut = line.indexOf( ':' );
+										return {
+											name:
+												cut < 0
+													? ''
+													: line.slice( 0, cut ),
+											words: line
+												.slice( cut + 1 )
+												.split( ',' )
+												.slice( 0, MAX_GROUP_WORDS ),
+										};
+									} ),
+							} )
+						}
+					/>
+					{ languageMode( config, set ) }
+				</PanelBody>
+			);
+			break;
+		case 'sentence-builder':
+			panel = (
+				<PanelBody title={ __( 'Sentence builder', 'ohmylms' ) }>
+					<CommitText
+						label={ __( 'Instruction', 'ohmylms' ) }
+						value={ config.prompt }
+						onCommit={ ( prompt ) => set( { prompt } ) }
+					/>
+					<CommitText
+						label={ __( 'Correct sentence', 'ohmylms' ) }
+						help={ __(
+							'Learners get its words mixed up. Up to 16 words.',
+							'ohmylms'
+						) }
+						value={ config.sentence }
+						onCommit={ ( sentence ) => set( { sentence } ) }
+					/>
+					{ languageMode( config, set ) }
+				</PanelBody>
+			);
+			break;
+		case 'match-pairs':
+			panel = (
+				<PanelBody title={ __( 'Match pairs', 'ohmylms' ) }>
+					<CommitText
+						label={ __( 'Instruction', 'ohmylms' ) }
+						value={ config.prompt }
+						onCommit={ ( prompt ) => set( { prompt } ) }
+					/>
+					<CommitText
+						multiline
+						label={ __( 'Pairs', 'ohmylms' ) }
+						help={ __(
+							'One pair per line: the left word, an equals sign, then its partner. Two pairs at least.',
+							'ohmylms'
+						) }
+						value={ config.pairs
+							.map(
+								( pair ) => `${ pair.left } = ${ pair.right }`
+							)
+							.join( '\n' ) }
+						onCommit={ ( data ) =>
+							set( {
+								pairs: data
+									.split( '\n' )
+									.filter( ( line ) => line.trim() )
+									.slice( 0, MAX_PAIRS )
+									.map( ( line ) => {
+										const cut = line.indexOf( '=' );
+										return {
+											left:
+												cut < 0
+													? line
+													: line.slice( 0, cut ),
+											right:
+												cut < 0
+													? ''
+													: line.slice( cut + 1 ),
+										};
+									} ),
+							} )
+						}
+					/>
+					{ languageMode( config, set ) }
 				</PanelBody>
 			);
 			break;

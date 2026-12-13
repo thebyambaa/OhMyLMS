@@ -4,7 +4,10 @@ import { mountConverter } from './converter.mjs';
 import { mountFractions } from './fractions.mjs';
 import { mountFunctionGraph } from './function-graph.mjs';
 import { mountGeometry } from './geometry.mjs';
+import { mountMatchPairs } from './match-pairs.mjs';
 import { mountNumberLine } from './number-line.mjs';
+import { mountSentenceBuilder } from './sentence-builder.mjs';
+import { mountWordSort } from './word-sort.mjs';
 
 /**
  * Every activity type the page and the editor can mount. A new type registers here, in
@@ -19,4 +22,7 @@ export const MOUNTERS = {
 	converter: mountConverter,
 	chart: mountChart,
 	geometry: mountGeometry,
+	'word-sort': mountWordSort,
+	'sentence-builder': mountSentenceBuilder,
+	'match-pairs': mountMatchPairs,
 };
