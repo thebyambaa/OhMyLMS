@@ -74860,3 +74860,33 @@ msgstr ""
 #: includes/Exams/Player.php includes/Practice/Frontend.php
 msgid "Back to dashboard"
 msgstr "Хяналтын самбар руу буцах"
+
+#: includes/Student/ProfileHome.php templates/student-hub/home.php
+#, php-format
+msgid "Hi, %s"
+msgstr "Сайн байна уу, %s"
+
+#: includes/Student/ProfileHome.php templates/student-hub/home.php
+msgid "Start"
+msgstr "Эхлэх"
+
+#: includes/Student/ProfileHome.php templates/student-hub/home.php
+msgid "See my skills"
+msgstr "Миний чадваруудыг харах"
+
+#: includes/Student/ProfileHome.php templates/student-hub/home.php
+msgid "All assignments"
+msgstr "Бүх даалгавар"
+
+#: includes/Student/ProfileHome.php templates/student-hub/home.php
+msgid "See all badges"
+msgstr "Бүх тэмдгийг харах"
+
+#: includes/Student/ProfileHome.php templates/student-hub/home.php
+#, php-format
+msgid "%s exercises done"
+msgstr "%s дасгал хийсэн"
+
+#: includes/Student/ProfileHome.php templates/student-hub/home.php
+msgid "Choose something to learn"
+msgstr "Сурах зүйлээ сонгоорой"

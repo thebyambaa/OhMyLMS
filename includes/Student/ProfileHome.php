@@ -69,6 +69,114 @@ final class ProfileHome {
 	}
 
 	/**
+	 * The one thing to do next: an assignment that is nearly due, else the suggested skill, else any
+	 * open assignment, else an unfinished course, else the course catalog.
+	 *
+	 * @param int   $user_id Learner.
+	 * @param array $profile From gather().
+	 * @return array{title:string,note:string,url:string,action:string}
+	 */
+	public static function up_next( $user_id, array $profile ) {
+		$open = array();
+		foreach ( $profile['assignments']['items'] as $item ) {
+			if ( '' !== $item['url'] ) {
+				$open[] = $item;
+			}
+		}
+		$assignment = static function ( array $item ) {
+			return array(
+				'title'  => $item['title'],
+				/* translators: %s: due date. */
+				'note'   => trim( $item['context'] . ( $item['due'] ? ' · ' . sprintf( __( 'Due %s', 'ohmylms' ), $item['due'] ) : '' ), ' ·' ),
+				'url'    => $item['url'],
+				'action' => __( 'Start', 'ohmylms' ),
+			);
+		};
+		foreach ( $open as $item ) {
+			if ( $item['soon'] ) {
+				return $assignment( $item );
+			}
+		}
+		if ( \OhMyLMS\Practice\Frontend::enabled() ) {
+			try {
+				$guidance = Snapshot::guidance( $user_id, 5 );
+			} catch ( \Throwable $error ) {
+				$guidance = array();
+			}
+			foreach ( $guidance['next_steps'] ?? array() as $step ) {
+				if ( ! empty( $step['practice_id'] ) ) {
+					return array(
+						'title'  => (string) $step['skill']['name'],
+						'note'   => (string) $step['message'],
+						'url'    => PageUrls::practice( $step['practice_id'] ),
+						'action' => __( 'Start', 'ohmylms' ),
+					);
+				}
+			}
+		}
+		if ( $open ) {
+			return $assignment( $open[0] );
+		}
+		foreach ( $profile['courses'] as $course ) {
+			if ( (int) $course['percent'] < 100 ) {
+				return array(
+					'title'  => $course['name'],
+					/* translators: %s: completion percentage. */
+					'note'   => sprintf( __( '%s%% complete', 'ohmylms' ), (int) $course['percent'] ),
+					'url'    => $course['url'],
+					'action' => __( 'Continue', 'ohmylms' ),
+				);
+			}
+		}
+		return array(
+			'title'  => __( 'Choose something to learn', 'ohmylms' ),
+			'note'   => '',
+			'url'    => Hub::catalog_url(),
+			'action' => __( 'Explore courses', 'ohmylms' ),
+		);
+	}
+
+	/**
+	 * The skills last worked on, each with how many of the four level steps are reached.
+	 *
+	 * @param int $user_id Learner.
+	 * @param int $limit   How many.
+	 * @return array[]
+	 */
+	public static function recent_skills( $user_id, $limit = 6 ) {
+		if ( ! \OhMyLMS\Practice\Frontend::enabled() ) {
+			return array();
+		}
+		try {
+			$rows = Snapshot::skills( $user_id );
+		} catch ( \Throwable $error ) {
+			return array();
+		}
+		usort(
+			$rows,
+			static function ( $left, $right ) {
+				return strcmp( (string) $right['last_evidence_at'], (string) $left['last_evidence_at'] );
+			}
+		);
+		$steps  = array(
+			'attempted'  => 1,
+			'familiar'   => 2,
+			'proficient' => 3,
+			'mastered'   => 4,
+		);
+		$skills = array();
+		foreach ( array_slice( $rows, 0, $limit ) as $row ) {
+			$skills[] = array(
+				'name'  => $row['name'],
+				'url'   => PageUrls::practice( $row['id'] ),
+				'label' => $row['level_label'],
+				'steps' => $steps[ $row['level'] ] ?? 0,
+			);
+		}
+		return $skills;
+	}
+
+	/**
 	 * Save up to five earned badges for the showcase.
 	 */
 	public static function save_showcase() {

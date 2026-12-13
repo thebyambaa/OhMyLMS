@@ -16,6 +16,13 @@ workspace (classes, people, reports, gradebook). They have their own documents:
 [SCHOOL-FAMILY-SETUP.md](SCHOOL-FAMILY-SETUP.md) and [learner-experience/](learner-experience/). The learner
 sections are My learning, My progress, Browse subjects, Classes, Achievements, History, Membership and Settings.
 
+**Home** (`templates/student-hub/home.php`, `Student\ProfileHome`) shows one **Up next** action
+(`up_next()`: an assignment due within two days, else the suggested skill, any open assignment, an
+unfinished course, or the course catalog), then the six skills last worked on with their level
+(`recent_skills()`), open assignments, four courses and the badge showcase. Streak, points, level and
+exercises done are one line under the greeting. The full lists stay at `profile_tab=courses`,
+`assignments`, `badges` and `settings`.
+
 **My progress** (`hub_section=skills`; the section id is unchanged, and a site that saved the old default name
 "My skills" follows the new one) opens with a snapshot from `Student\MyProgress::snapshot()`: skills mastered,
 proficient and still practising with how many were worked on this week, the one **next step** (its lesson, else
@@ -24,7 +31,7 @@ signed-in learner's own records, and no evidence shows as "not started", never a
 for context; it does not change a skill level. Below the snapshot, the full skills page lists every skill the learner has worked on with its level and the
 evidence behind it, suggested next steps, readiness for each syllabus, placement tests and a Practice
 button per skill (`Practice\Frontend::skills()`). Saved navigation from before version 5 gains it after My
-learning. The Progress card on Home counts the skills started and links to it.
+learning. Home links to it from **My skills**.
 
 **Signing in.** Signed-out visitors see a chooser (Learner, Parent, Teacher) with an inline sign-in form that
 posts to `wp-login.php` and returns to the hub (`Student\LoginExperience`), a sign-up form for each role, and

@@ -1,6 +1,6 @@
 <?php
 /**
- * Learner profile home: full-width Khan-style band, stats, courses and assignments.
+ * Learner home: the next thing to do, then skills, assignments and courses.
  *
  * Override in yourtheme/ohmylms/student-hub/home.php.
  *
@@ -8,35 +8,12 @@
  */
 
 use OhMyLMS\Student\Hub;
-use OhMyLMS\Student\ParentWorkspace;
 use OhMyLMS\Student\ProfileHome;
-use OhMyLMS\Student\SchoolWorkspace;
-use OhMyLMS\Student\TeacherWorkspace;
 
 defined( 'ABSPATH' ) || exit;
 
-$profile      = ProfileHome::gather( $user->ID );
-$profile_tab  = ProfileHome::tab();
-$joined       = $user->user_registered ? date_i18n( 'M Y', strtotime( $user->user_registered ) ) : '';
-$profile_tabs = array(
-	'progress'    => __( 'Progress', 'ohmylms' ),
-	'courses'     => __( 'Courses', 'ohmylms' ),
-	'assignments' => __( 'Assignments', 'ohmylms' ),
-	'badges'      => __( 'Badges', 'ohmylms' ),
-	'settings'    => __( 'Settings', 'ohmylms' ),
-);
-$roles        = array(
-	array( 'learner', __( 'Learner', 'ohmylms' ), Hub::url() ),
-);
-if ( TeacherWorkspace::available() ) {
-	$roles[] = array( 'teacher', __( 'Teacher', 'ohmylms' ), TeacherWorkspace::url() );
-}
-if ( ParentWorkspace::available() ) {
-	$roles[] = array( 'parent', __( 'Parent', 'ohmylms' ), ParentWorkspace::url() );
-}
-if ( SchoolWorkspace::available() ) {
-	$roles[] = array( 'school', __( 'School', 'ohmylms' ), SchoolWorkspace::url() );
-}
+$profile     = ProfileHome::gather( $user->ID );
+$profile_tab = ProfileHome::tab();
 $levels = array(
 	'attempted'  => __( 'Attempted', 'ohmylms' ),
 	'familiar'   => __( 'Familiar', 'ohmylms' ),
@@ -125,106 +102,11 @@ $assignment_list = static function ( array $items, $empty_message ) {
 	echo '</ul>';
 };
 ?>
-<div class="oml-profile">
-	<header class="oml-profile-band">
-		<div class="oml-profile-wrap oml-profile-band-row">
-			<div class="oml-profile-avatar"><?php echo get_avatar( $user->ID, 88, '', $user->display_name, array( 'class' => 'oml-profile-avatar-img' ) ); ?></div>
-			<div class="oml-profile-who">
-				<h1><?php echo esc_html( $user->display_name ); ?></h1>
-				<p>
-					<?php
-					echo esc_html( '@' . $user->user_login );
-					if ( $joined ) {
-						echo ' · ' . esc_html(
-							sprintf(
-								/* translators: %s: month and year the account was created. */
-								__( 'Joined %s', 'ohmylms' ),
-								$joined
-							)
-						);
-					}
-					?>
-				</p>
-			</div>
-			<?php \OhMyLMS\Design\Mascot::render( 'profile' ); ?>
-			<div class="oml-profile-actions">
-				<?php if ( count( $roles ) > 1 ) : ?>
-					<div class="oml-profile-roles" role="group" aria-label="<?php esc_attr_e( 'View as', 'ohmylms' ); ?>">
-						<?php foreach ( $roles as $profile_role ) : ?>
-							<a href="<?php echo esc_url( $profile_role[2] ); ?>" <?php echo 'learner' === $profile_role[0] ? 'aria-current="page"' : ''; ?>><?php echo esc_html( $profile_role[1] ); ?></a>
-						<?php endforeach; ?>
-					</div>
-				<?php endif; ?>
-				<a class="oml-profile-edit" href="<?php echo esc_url( Hub::url( 'account', 'account' ) ); ?>"><?php esc_html_e( 'Edit profile', 'ohmylms' ); ?></a>
-			</div>
-		</div>
-		<div class="oml-profile-wrap">
-			<div class="oml-profile-pills">
-				<?php if ( $profile['streak']['available'] ) : ?>
-					<span class="oml-profile-pill"><?php echo esc_html( sprintf( /* translators: %d: days in the current learning streak. */ _n( '%d day streak', '%d days streak', (int) $profile['streak']['days'], 'ohmylms' ), (int) $profile['streak']['days'] ) ); ?></span>
-				<?php endif; ?>
-				<?php if ( $profile['points']['available'] ) : ?>
-					<span class="oml-profile-pill">
-						<?php
-						echo esc_html(
-							sprintf(
-								/* translators: %s: point total. */
-								__( '%s energy points', 'ohmylms' ),
-								number_format_i18n( (int) $profile['points']['total'] )
-							)
-						);
-						?>
-					</span>
-				<?php endif; ?>
-			</div>
-			<?php if ( $profile['level']['available'] ) : ?>
-				<div class="oml-profile-level">
-					<div class="oml-profile-level-label">
-						<span><?php echo esc_html( $profile['level']['name'] ); ?></span>
-						<span>
-							<?php
-							echo esc_html(
-								sprintf(
-									/* translators: 1: current points or XP, 2: points or XP required for the next step. */
-									__( '%1$s / %2$s', 'ohmylms' ),
-									number_format_i18n( (int) $profile['level']['current'] ),
-									number_format_i18n( (int) $profile['level']['goal'] )
-								)
-							);
-							echo 'xp' === $profile['level']['mode'] ? ' ' . esc_html__( 'XP', 'ohmylms' ) : '';
-							?>
-						</span>
-					</div>
-					<div class="oml-profile-mbar" role="progressbar" aria-valuenow="<?php echo esc_attr( (int) $profile['level']['percent'] ); ?>" aria-valuemin="0" aria-valuemax="100" aria-label="<?php echo esc_attr( $profile['level']['name'] ); ?>">
-						<span class="is-level" style="width:<?php echo esc_attr( (int) $profile['level']['percent'] ); ?>%"></span>
-					</div>
-					<?php if ( 'xp' === $profile['level']['mode'] && isset( $profile['level']['total'] ) ) : ?>
-						<p class="oml-profile-note">
-							<?php
-							echo esc_html(
-								sprintf(
-									/* translators: %s: lifetime XP. */
-									__( '%s XP in total. Levels are turned off, so this bar is today’s XP against your goal.', 'ohmylms' ),
-									number_format_i18n( (int) $profile['level']['total'] )
-								)
-							);
-							?>
-						</p>
-					<?php endif; ?>
-				</div>
-			<?php else : ?>
-				<p class="oml-profile-note"><?php echo esc_html( $profile['level']['note'] ); ?></p>
-			<?php endif; ?>
-		</div>
-	</header>
-
-	<div class="oml-profile-tabs oml-profile-wrap" role="tablist" aria-label="<?php esc_attr_e( 'Profile', 'ohmylms' ); ?>">
-		<?php foreach ( $profile_tabs as $key => $label ) : ?>
-			<a role="tab" href="<?php echo esc_url( add_query_arg( 'profile_tab', $key, Hub::url() ) ); ?>" aria-selected="<?php echo $profile_tab === $key ? 'true' : 'false'; ?>"><?php echo esc_html( $label ); ?></a>
-		<?php endforeach; ?>
-	</div>
-
+<div class="oml-profile oml-home">
 	<div class="oml-profile-wrap">
+		<?php if ( 'progress' !== $profile_tab ) : ?>
+			<p><a class="oml-profile-text-button" href="<?php echo esc_url( Hub::url() ); ?>">&larr; <?php esc_html_e( 'Home', 'ohmylms' ); ?></a></p>
+		<?php endif; ?>
 		<?php if ( 'courses' === $profile_tab ) : ?>
 			<h2><?php esc_html_e( 'My courses', 'ohmylms' ); ?></h2>
 			<?php if ( ! $profile['courses'] ) : ?>
@@ -294,120 +176,117 @@ $assignment_list = static function ( array $items, $empty_message ) {
 			ohmylms_get_template( 'student-hub/settings.php', compact( 'view', 'teacher_mode', 'parent_mode', 'school_mode' ) );
 			?>
 		<?php else : ?>
-			<div class="oml-profile-stats">
-				<section class="oml-profile-card">
-					<p class="oml-profile-note"><?php esc_html_e( 'Minutes learned this week', 'ohmylms' ); ?></p>
-					<p><?php echo esc_html( $profile['minutes']['note'] ); ?></p>
-				</section>
-				<section class="oml-profile-card">
-					<p class="oml-profile-note"><?php esc_html_e( 'Skills proficient / mastered', 'ohmylms' ); ?></p>
-					<?php if ( empty( $profile['skills']['available'] ) ) : ?>
-						<p><?php echo esc_html( $profile['skills']['note'] ); ?></p>
-					<?php else : ?>
-						<p class="oml-profile-stat"><?php echo esc_html( (int) $profile['skills']['proficient'] . ' / ' . (int) $profile['skills']['mastered'] ); ?></p>
-						<?php if ( ! $profile['skills']['total'] && ! $profile['skills']['started'] ) : ?>
-							<p class="oml-profile-note"><?php esc_html_e( 'No skills are proficient or mastered yet.', 'ohmylms' ); ?></p>
-						<?php elseif ( ! $profile['skills']['total'] ) : ?>
-							<p class="oml-profile-note">
-								<?php
-								echo esc_html(
-									sprintf(
-										/* translators: %d: number of skills the learner has worked on. */
-										_n( '%d skill started', '%d skills started', (int) $profile['skills']['started'], 'ohmylms' ),
-										(int) $profile['skills']['started']
-									)
-								);
-								?>
-							</p>
-						<?php else : ?>
-							<p class="oml-profile-note">
-								<?php
-								echo esc_html(
-									sprintf(
-										/* translators: %d: skills practised at proficient or mastered this week. */
-										_n( '%d this week', '%d this week', (int) $profile['skills']['week'], 'ohmylms' ),
-										(int) $profile['skills']['week']
-									)
-								);
-								?>
-							</p>
-						<?php endif; ?>
-						<?php if ( $profile['skills']['started'] ) : ?>
-							<p><a href="<?php echo esc_url( \OhMyLMS\Student\Hub::url( 'skills' ) ); ?>"><?php esc_html_e( 'See my skills', 'ohmylms' ); ?></a></p>
-						<?php endif; ?>
-					<?php endif; ?>
-				</section>
-				<section class="oml-profile-card">
-					<p class="oml-profile-note"><?php esc_html_e( 'Exercises done', 'ohmylms' ); ?></p>
-					<?php if ( empty( $profile['exercises']['available'] ) ) : ?>
-						<p><?php echo esc_html( $profile['exercises']['note'] ); ?></p>
-					<?php else : ?>
-						<p class="oml-profile-stat"><?php echo esc_html( number_format_i18n( (int) $profile['exercises']['total'] ) ); ?></p>
-						<p class="oml-profile-note">
-							<?php
-							echo esc_html(
-								sprintf(
-									/* translators: %d: finished quizzes and practice sessions this week. */
-									_n( '%d this week', '%d this week', (int) $profile['exercises']['week'], 'ohmylms' ),
-									(int) $profile['exercises']['week']
-								)
-							);
-							?>
-						</p>
-					<?php endif; ?>
-				</section>
-			</div>
-			<div class="oml-profile-cols">
+			<?php
+			$up_next = ProfileHome::up_next( $user->ID, $profile );
+			$skills  = ProfileHome::recent_skills( $user->ID );
+			$facts   = array();
+			if ( $profile['streak']['available'] ) {
+				/* translators: %d: days in the current learning streak. */
+				$facts[] = sprintf( _n( '%d day streak', '%d days streak', (int) $profile['streak']['days'], 'ohmylms' ), (int) $profile['streak']['days'] );
+			}
+			if ( $profile['points']['available'] ) {
+				/* translators: %s: point total. */
+				$facts[] = sprintf( __( '%s energy points', 'ohmylms' ), number_format_i18n( (int) $profile['points']['total'] ) );
+			}
+			if ( $profile['level']['available'] ) {
+				$facts[] = $profile['level']['name'] . ' ' . number_format_i18n( (int) $profile['level']['current'] ) . ' / ' . number_format_i18n( (int) $profile['level']['goal'] );
+			}
+			if ( ! empty( $profile['exercises']['available'] ) ) {
+				/* translators: %s: finished quizzes and practice sessions. */
+				$facts[] = sprintf( __( '%s exercises done', 'ohmylms' ), number_format_i18n( (int) $profile['exercises']['total'] ) );
+			}
+			?>
+			<header class="oml-home-head">
+				<?php \OhMyLMS\Design\Mascot::render( 'profile' ); ?>
 				<div>
-					<section class="oml-profile-card">
-						<div class="oml-profile-card-head">
-							<h2><?php esc_html_e( 'Badge showcase', 'ohmylms' ); ?></h2>
-							<a class="oml-profile-text-button" href="<?php echo esc_url( add_query_arg( 'profile_tab', 'badges', Hub::url() ) ); ?>"><?php esc_html_e( 'See all badges', 'ohmylms' ); ?></a>
-						</div>
-						<?php if ( ! $profile['badges']['showcase'] ) : ?>
-							<div class="oml-profile-empty">
-								<?php \OhMyLMS\Design\Mascot::render( 'empty' ); ?>
-								<p><?php echo esc_html( $profile['badges']['note'] ? $profile['badges']['note'] : __( 'No badges to show yet.', 'ohmylms' ) ); ?></p>
-							</div>
-						<?php else : ?>
-							<ul class="oml-profile-showcase">
-								<?php foreach ( $profile['badges']['showcase'] as $badge ) : ?>
-									<li>
-										<span class="oml-profile-badge-icon">
-											<?php if ( '' !== $badge['image'] ) : ?>
-												<img src="<?php echo esc_url( $badge['image'] ); ?>" alt="" width="48" height="48">
-											<?php endif; ?>
-										</span>
-										<?php echo esc_html( $badge['name'] ); ?>
-									</li>
-								<?php endforeach; ?>
-							</ul>
-						<?php endif; ?>
-					</section>
-					<section>
-						<h2><?php esc_html_e( 'My courses', 'ohmylms' ); ?></h2>
-						<?php if ( ! $profile['courses'] ) : ?>
-							<div class="oml-profile-empty">
-								<?php \OhMyLMS\Design\Mascot::render( 'empty' ); ?>
-								<p><?php esc_html_e( 'You have not enrolled in any courses yet.', 'ohmylms' ); ?></p>
-								<a class="oml-hub-button" href="<?php echo esc_url( Hub::catalog_url() ); ?>"><?php esc_html_e( 'Explore courses', 'ohmylms' ); ?></a>
-							</div>
-						<?php else : ?>
-							<div class="oml-profile-courses">
-								<?php foreach ( array_slice( $profile['courses'], 0, 4 ) as $course ) : ?>
-									<?php $course_card( $course ); ?>
-								<?php endforeach; ?>
-							</div>
-						<?php endif; ?>
-					</section>
+					<h2><?php /* translators: %s: learner's name. */ echo esc_html( sprintf( __( 'Hi, %s', 'ohmylms' ), $user->display_name ) ); ?></h2>
+					<?php if ( $facts ) : ?>
+						<p class="oml-profile-note"><?php echo esc_html( implode( ' · ', $facts ) ); ?></p>
+					<?php endif; ?>
 				</div>
-				<aside>
-					<section class="oml-profile-card" aria-labelledby="oml-profile-up-next">
-						<h2 id="oml-profile-up-next"><?php esc_html_e( 'Up next', 'ohmylms' ); ?></h2>
-						<?php $assignment_list( array_slice( $profile['assignments']['items'], 0, 6 ), $profile['assignments']['note'] ); ?>
-					</section>
-				</aside>
-			</div>
+			</header>
+
+			<section class="oml-profile-card oml-home-next" aria-labelledby="oml-home-next">
+				<div>
+					<p class="oml-profile-note"><?php esc_html_e( 'Up next', 'ohmylms' ); ?></p>
+					<h2 id="oml-home-next"><?php echo esc_html( $up_next['title'] ); ?></h2>
+					<?php if ( $up_next['note'] ) : ?>
+						<p class="oml-profile-note"><?php echo esc_html( $up_next['note'] ); ?></p>
+					<?php endif; ?>
+				</div>
+				<a class="oml-hub-button" href="<?php echo esc_url( $up_next['url'] ); ?>"><?php echo esc_html( $up_next['action'] ); ?></a>
+			</section>
+
+			<?php if ( $skills ) : ?>
+				<section class="oml-profile-card" aria-labelledby="oml-home-skills">
+					<div class="oml-profile-card-head">
+						<h2 id="oml-home-skills"><?php esc_html_e( 'My skills', 'ohmylms' ); ?></h2>
+						<a class="oml-profile-text-button" href="<?php echo esc_url( Hub::url( 'skills' ) ); ?>"><?php esc_html_e( 'See my skills', 'ohmylms' ); ?></a>
+					</div>
+					<ul class="oml-home-skills">
+						<?php foreach ( $skills as $skill ) : ?>
+							<li>
+								<a href="<?php echo esc_url( $skill['url'] ); ?>"><?php echo esc_html( $skill['name'] ); ?></a>
+								<span class="oml-home-level">
+									<span class="oml-home-dots" aria-hidden="true">
+										<?php for ( $step = 1; $step <= 4; $step++ ) : ?>
+											<i<?php echo $step <= $skill['steps'] ? ' class="is-on"' : ''; ?>></i>
+										<?php endfor; ?>
+									</span>
+									<?php echo esc_html( $skill['label'] ); ?>
+								</span>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				</section>
+			<?php endif; ?>
+
+			<?php if ( $profile['assignments']['items'] ) : ?>
+				<section class="oml-profile-card" aria-labelledby="oml-home-assignments">
+					<div class="oml-profile-card-head">
+						<h2 id="oml-home-assignments"><?php esc_html_e( 'Assignments', 'ohmylms' ); ?></h2>
+						<a class="oml-profile-text-button" href="<?php echo esc_url( add_query_arg( 'profile_tab', 'assignments', Hub::url() ) ); ?>"><?php esc_html_e( 'All assignments', 'ohmylms' ); ?></a>
+					</div>
+					<?php $assignment_list( array_slice( $profile['assignments']['items'], 0, 6 ), $profile['assignments']['note'] ); ?>
+				</section>
+			<?php endif; ?>
+
+			<?php if ( $profile['courses'] ) : ?>
+				<section aria-labelledby="oml-home-courses">
+					<div class="oml-profile-card-head">
+						<h2 id="oml-home-courses"><?php esc_html_e( 'My courses', 'ohmylms' ); ?></h2>
+						<a class="oml-profile-text-button" href="<?php echo esc_url( add_query_arg( 'profile_tab', 'courses', Hub::url() ) ); ?>"><?php esc_html_e( 'All courses', 'ohmylms' ); ?></a>
+					</div>
+					<div class="oml-profile-courses">
+						<?php foreach ( array_slice( $profile['courses'], 0, 4 ) as $course ) : ?>
+							<?php $course_card( $course ); ?>
+						<?php endforeach; ?>
+					</div>
+				</section>
+			<?php endif; ?>
+
+			<?php if ( $profile['badges']['available'] ) : ?>
+				<section class="oml-profile-card" aria-labelledby="oml-home-badges">
+					<div class="oml-profile-card-head">
+						<h2 id="oml-home-badges"><?php esc_html_e( 'Badges', 'ohmylms' ); ?></h2>
+						<a class="oml-profile-text-button" href="<?php echo esc_url( add_query_arg( 'profile_tab', 'badges', Hub::url() ) ); ?>"><?php esc_html_e( 'See all badges', 'ohmylms' ); ?></a>
+					</div>
+					<?php if ( $profile['badges']['showcase'] ) : ?>
+						<ul class="oml-profile-showcase">
+							<?php foreach ( $profile['badges']['showcase'] as $badge ) : ?>
+								<li>
+									<span class="oml-profile-badge-icon">
+										<?php if ( '' !== $badge['image'] ) : ?>
+											<img src="<?php echo esc_url( $badge['image'] ); ?>" alt="" width="48" height="48">
+										<?php endif; ?>
+									</span>
+									<?php echo esc_html( $badge['name'] ); ?>
+								</li>
+							<?php endforeach; ?>
+						</ul>
+					<?php endif; ?>
+				</section>
+			<?php endif; ?>
 		<?php endif; ?>
 	</div>
 </div>
