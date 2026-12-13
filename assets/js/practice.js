@@ -408,6 +408,7 @@
 		var bar = el( 'div', {
 			class: 'ohmylms-lesson-bar',
 			role: 'progressbar',
+			'aria-label': i18n.checked || i18n.progress,
 			'aria-valuemin': '0',
 			'aria-valuemax': String( total ),
 			'aria-valuenow': String( state.answered ),
@@ -855,16 +856,8 @@
 				);
 		}
 		stage.appendChild( progress );
-		if ( lesson ) {
-			stage.appendChild(
-				el( 'progress', {
-					class: 'ohmylms-practice-meter',
-					max: Math.max( state.item_limit, state.answered, 1 ),
-					value: state.answered,
-					'aria-label': i18n.checked || i18n.progress,
-				} )
-			);
-		} else {
+		// The lesson style has its own segmented bar in the header.
+		if ( ! lesson ) {
 			dots.setAttribute(
 				'aria-label',
 				format( i18n.problems || 'Do %d problems', state.item_limit )
