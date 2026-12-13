@@ -73,6 +73,7 @@ as_user($student);
 $started = call('POST', 'practice/sessions', ['term_id' => $solve, 'item_limit' => 10]);
 ok(status_of($started) === 201, 'Practice start failed: ' . wp_json_encode($started->get_data()));
 $state = $started->get_data();
+ok($state['item_limit'] === 6, 'Session limit exceeds the question pool: ' . $state['item_limit']);
 $seen = [];
 $guard = 0;
 while ($state['status'] === 'active' && $state['current'] && $guard++ < 12) {

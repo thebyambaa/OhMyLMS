@@ -45,11 +45,14 @@ final class Sessions {
 			return $access; }
 		if ( ! $term_id || ! term_exists( $term_id, Taxonomy::NAME ) ) {
 			return new \WP_Error( 'ohmylms_skill_missing', __( 'Skill not found.', 'ohmylms' ), array( 'status' => 404 ) ); }
-		if ( ! \OhMyLMS\Learning\PracticeAccessPolicy::pool( Selector::pool( $term_id ), $owner, $term_id, (int) ( $options['course_id'] ?? 0 ) ) ) {
+		$pool = \OhMyLMS\Learning\PracticeAccessPolicy::pool( Selector::pool( $term_id ), $owner, $term_id, (int) ( $options['course_id'] ?? 0 ) );
+		if ( ! $pool ) {
 			return new \WP_Error( 'ohmylms_practice_empty', __( 'There are no approved practice questions for this skill yet.', 'ohmylms' ), array( 'status' => 409 ) );
 		}
-		$limit   = max( 3, min( 30, (int) ( $options['item_limit'] ?? 10 ) ) );
-		$session = array(
+		// A small pool gets a shorter session, so the progress dots never promise questions that do not exist.
+		$requested = max( 3, min( 30, (int) ( $options['item_limit'] ?? 10 ) ) );
+		$limit     = Presentation::count( $pool, $requested );
+		$session   = array(
 			'uuid'       => wp_generate_uuid4(),
 			'student_id' => (int) ( $owner['student_id'] ?? 0 ),
 			'guest_id'   => (int) ( $owner['guest_id'] ?? 0 ),
@@ -57,7 +60,7 @@ final class Sessions {
 			'term_id'    => $term_id,
 			'course_id'  => (int) ( $options['course_id'] ?? 0 ),
 			// "lesson" is the fast-feedback style: staged questions and replay of misses.
-			'policy'     => wp_json_encode( array( 'band' => 'standard' ) + ( ( $options['style'] ?? '' ) === 'lesson' ? array( 'style' => 'lesson' ) : array() ) ),
+			'policy'     => wp_json_encode( array( 'band' => 'standard' ) + ( ( $options['style'] ?? '' ) === 'lesson' ? array( 'style' => 'lesson' ) : array() ) + ( $limit < $requested ? array( 'short' => true ) : array() ) ),
 			'status'     => 'active',
 			'item_limit' => $limit,
 			'started_at' => current_time( 'mysql', true ),
@@ -129,6 +132,8 @@ final class Sessions {
 		$policy  = is_array( $session['policy'] ) ? $session['policy'] : json_decode( $session['policy'], true );
 		$policy  = $policy ? $policy : array();
 		$lesson  = ( $policy['style'] ?? '' ) === 'lesson';
+		// Reaching the end of a shortened session means every available question was asked.
+		$ended   = empty( $policy['short'] ) ? 'limit' : 'exhausted';
 		$planned = count(
 			array_filter(
 				$items,
@@ -140,11 +145,11 @@ final class Sessions {
 		if ( $lesson && $planned >= (int) $session['item_limit'] ) {
 			// The planned questions are done: every miss comes back once (new numbers for a template).
 			$replay = self::next_replay( $items, (int) $session['item_limit'] );
-			return $replay ? self::add_item( (int) $session['id'], (int) $replay['version_id'], count( $items ) + 1, null, array( 'replay_of' => (int) $replay['id'] ) ) : self::complete( $session, 'limit' );
+			return $replay ? self::add_item( (int) $session['id'], (int) $replay['version_id'], count( $items ) + 1, null, array( 'replay_of' => (int) $replay['id'] ) ) : self::complete( $session, $ended );
 		}
 		// A skipped question is replaced, so it does not use up one of the learner's problems.
 		if ( ! $lesson && self::counted( $items ) >= (int) $session['item_limit'] ) {
-			return self::complete( $session, 'limit' ); }
+			return self::complete( $session, $ended ); }
 		$band = Selector::band(
 			$policy['band'] ?? 'standard',
 			array_values(
