@@ -176,6 +176,7 @@ final class MathReferences {
 			$meta      = self::metadata( $post->ID );
 			$options[] = array(
 				'value' => (string) $post->ID,
+				'title' => $post->post_title,
 				'label' => $post->post_title . ' · ' . self::kinds()[ $meta['kind'] ],
 				'url'   => get_permalink( $post ),
 			);

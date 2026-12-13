@@ -4,8 +4,13 @@
 	const { Button, ComboboxControl, Modal } = wp.components;
 	const { createElement: el, Fragment, useEffect, useState } = wp.element;
 	const { __ } = wp.i18n;
-	const { applyFormat, getActiveFormat, registerFormatType, removeFormat } =
-		wp.richText;
+	const {
+		applyFormat,
+		getActiveFormat,
+		insert,
+		registerFormatType,
+		removeFormat,
+	} = wp.richText;
 	const name = 'ohmylms/math-reference';
 	const { addFilter } = wp.hooks;
 	const apiFetch = wp.apiFetch;
@@ -120,6 +125,81 @@
 			},
 			label
 		);
+
+	const sameName = ( a, b ) => a.toLowerCase() === b.toLowerCase();
+
+	/**
+	 * Link the term already called this, or create it. For [[name]] typed out in full.
+	 *
+	 * @param {string} title Name typed between the brackets.
+	 * @param {string} token Placeholder id in the text.
+	 */
+	function findOrCreate( title, token ) {
+		apiFetch( {
+			path:
+				REST +
+				'?context=edit&status=publish,draft&per_page=100&search=' +
+				encodeURIComponent( title ),
+		} )
+			.then( ( terms ) => {
+				const term = terms.find( ( item ) =>
+					sameName( titleOf( item ), title )
+				);
+				if ( ! term ) {
+					createTerm( title, token );
+					return;
+				}
+				fillBlocks(
+					wp.data.select( 'core/block-editor' ).getBlocks(),
+					token,
+					String( term.id )
+				);
+			} )
+			.catch( () => createTerm( title, token ) );
+	}
+
+	/**
+	 * Turn [[name]] into a term link as soon as the second ] is typed in a lesson.
+	 *
+	 * @param {Object} value Rich text value.
+	 * @return {Object} The value, with the brackets replaced by a link.
+	 */
+	function closeBrackets( value ) {
+		const { start, text } = value;
+		if (
+			text.slice( start - 2, start ) !== ']]' ||
+			wp.data.select( 'core/editor' )?.getCurrentPostType() !==
+				'ohmylms-lesson'
+		) {
+			return value;
+		}
+		const open = text.lastIndexOf( '[[', start - 2 );
+		const title = text.slice( open + 2, start - 2 ).trim();
+		if ( open < 0 || ! title || /[[\]\n]/.test( title ) ) {
+			return value;
+		}
+		const { options, canCreate } = ohmylmsMathReferences;
+		const known = options.find( ( item ) =>
+			sameName( decodeEntities( item.title ), title )
+		);
+		if ( ! known && ! canCreate ) {
+			return value;
+		}
+		let id = known?.value;
+		if ( ! id ) {
+			id = 'new-' + Math.random().toString( 36 ).slice( 2 );
+			findOrCreate( title, id );
+		}
+		return applyFormat(
+			insert( value, title, open, start ),
+			{
+				type: name,
+				attributes: { href: known?.url || '#', referenceId: id },
+			},
+			open,
+			open + title.length
+		);
+	}
 
 	// Type [[ to link a term, or to make it on the spot.
 	const completer = {
@@ -511,5 +591,6 @@
 			referenceId: 'data-ohmylms-reference',
 		},
 		edit: Edit,
+		__unstableInputRule: closeBrackets,
 	} );
 } )();

@@ -6,6 +6,7 @@ The Glossary holds reusable terms, formulas and people for any subject. A linked
 
 1. In the lesson editor, type `[[` and start typing the name.
 2. Choose a term from the list and press Enter. In lessons, `[[` suggests glossary terms instead of WordPress's page links; the link button still finds pages.
+   Typing the closing `]]` does the same without the list: it links the term with that name (ignoring capitals), or creates a draft when there is none. Pasted `[[name]]` text is left as it is.
 3. If there is no such term, choose **Create "name"**. It is saved as a draft, linked, and opened in the **Glossary term** side panel.
 4. Write the **Meaning** and choose **Publish**. Until the term is published, students see plain text.
 
