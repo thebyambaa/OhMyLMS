@@ -152,7 +152,7 @@ $browse     = \OhMyLMS\Student\Hub::catalog_url();
 							)
 						);
 						?>
-						</p><a class="oml-dashboard-button" href="<?php echo esc_url( add_query_arg( 'ohmylms_practice', $skill['id'], home_url( '/' ) ) ); ?>"><?php esc_html_e( 'Practice skill', 'ohmylms' ); ?></a></article><?php } ?></div>
+						</p><a class="oml-dashboard-button" href="<?php echo esc_url( \OhMyLMS\Student\PageUrls::practice( $skill['id'] ) ); ?>"><?php esc_html_e( 'Practice skill', 'ohmylms' ); ?></a></article><?php } ?></div>
 				</div>
 				<div role="tabpanel" id="oml-panel-recommendations" aria-labelledby="oml-tab-recommendations" tabindex="0" hidden>
 					<?php
@@ -168,7 +168,7 @@ $browse     = \OhMyLMS\Student\Hub::catalog_url();
 						<?php
 						foreach ( $suggestion['lessons'] as $lesson ) {
 							?>
-	<a class="oml-dashboard-text-link" href="<?php echo esc_url( $lesson['url'] ); ?>"><?php echo esc_html( $lesson['title'] ); ?></a><?php } ?></div><a class="oml-dashboard-button" href="<?php echo esc_url( add_query_arg( 'ohmylms_practice', $suggestion['skill']['id'], home_url( '/' ) ) ); ?>"><?php esc_html_e( 'Practice', 'ohmylms' ); ?></a></article><?php } ?>
+	<a class="oml-dashboard-text-link" href="<?php echo esc_url( $lesson['url'] ); ?>"><?php echo esc_html( $lesson['title'] ); ?></a><?php } ?></div><a class="oml-dashboard-button" href="<?php echo esc_url( \OhMyLMS\Student\PageUrls::practice( $suggestion['skill']['id'] ) ); ?>"><?php esc_html_e( 'Practice', 'ohmylms' ); ?></a></article><?php } ?>
 				</div>
 			</div>
 		</section>
@@ -309,7 +309,7 @@ $browse     = \OhMyLMS\Student\Hub::catalog_url();
 		<?php
 		foreach ( $dashboard['skills'] as $skill ) {
 			?>
-		<li><a href="<?php echo esc_url( add_query_arg( 'ohmylms_practice', $skill['id'], home_url( '/' ) ) ); ?>"><?php echo esc_html( $skill['name'] ); ?></a><span><?php echo esc_html( $skill['level_label'] ); ?></span></li><?php } ?></ul></details><?php } ?>
+		<li><a href="<?php echo esc_url( \OhMyLMS\Student\PageUrls::practice( $skill['id'] ) ); ?>"><?php echo esc_html( $skill['name'] ); ?></a><span><?php echo esc_html( $skill['level_label'] ); ?></span></li><?php } ?></ul></details><?php } ?>
 	<?php
 	if ( ohmylms_is_pro() ) {
 		$memberships = $student->get_enrolled_memberships(); if ( $memberships ) {

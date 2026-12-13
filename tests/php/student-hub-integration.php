@@ -293,7 +293,7 @@ try {
 		array( 'message' => 'Try again.', 'skill' => array( 'id' => 5, 'name' => 'Fractions' ), 'lessons' => array() ),
 		time() - DAY_IN_SECONDS
 	);
-	ohmylms_hub_check( 1 === $hub_snapshot['counts']['mastered'] && 1 === $hub_snapshot['counts']['proficient'] && 1 === $hub_snapshot['counts']['practising'] && 3 === $hub_snapshot['started'] && 1 === $hub_snapshot['week'] && 'Fractions' === $hub_snapshot['next']['skill'] && str_contains( $hub_snapshot['next']['url'], 'ohmylms_practice=5' ) && null === \OhMyLMS\Student\MyProgress::next_step( null ), 'My progress counts or next step are wrong.' );
+	ohmylms_hub_check( 1 === $hub_snapshot['counts']['mastered'] && 1 === $hub_snapshot['counts']['proficient'] && 1 === $hub_snapshot['counts']['practising'] && 3 === $hub_snapshot['started'] && 1 === $hub_snapshot['week'] && 'Fractions' === $hub_snapshot['next']['skill'] && $hub_snapshot['next']['url'] === \OhMyLMS\Student\PageUrls::practice( 5 ) && null === \OhMyLMS\Student\MyProgress::next_step( null ), 'My progress counts or next step are wrong.' );
 	// Learning update: skills split into learning and went well, only unfinished future work is next, and nothing shared says so plainly.
 	$hub_update = \OhMyLMS\Student\LearningUpdate::compose(
 		array( 'Fractions' => 'familiar', 'Decimals' => 'mastered', 'Ratios' => 'attempted', 'Angles' => 'not-started' ),

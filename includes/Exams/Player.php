@@ -10,6 +10,7 @@ namespace OhMyLMS\Exams;
 use OhMyLMS\ExamImport\Documents;
 use OhMyLMS\ExamImport\Jobs;
 use OhMyLMS\Quiz\Submission;
+use OhMyLMS\Student\Hub;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -30,7 +31,7 @@ final class Player {
 	 * @return string URL.
 	 */
 	public static function url( $id ) {
-		return add_query_arg( 'ohmylms_exam', (int) $id, home_url( '/' ) );
+		return \OhMyLMS\Student\PageUrls::exam( $id );
 	}
 
 	/**
@@ -41,7 +42,8 @@ final class Player {
 	 */
 	private static function query_id( $key ) {
 		if ( ! isset( $_GET[ $key ] ) || ! is_scalar( $_GET[ $key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only navigation.
-			return 0;
+			// A readable address (/exam/<slug>/) carries the ID as a query variable instead.
+			return 'ohmylms_exam' === $key ? absint( get_query_var( $key ) ) : 0;
 		}
 		return absint( wp_unslash( $_GET[ $key ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- POST start verifies a separate nonce.
 	}
@@ -333,6 +335,11 @@ final class Player {
 		<html <?php language_attributes(); ?>>
 		<head><meta charset="<?php bloginfo( 'charset' ); ?>"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title><?php echo esc_html( get_the_title( $id ) ); ?></title><?php wp_head(); ?></head>
 		<body <?php body_class( 'ohmylms-page ohmylms-exam-player' ); ?>><main class="ohmylms-exam-shell<?php echo $attempt ? ' is-attempting' : ''; ?>">
+		<?php
+		if ( ! $attempt ) {
+			echo '<p class="ohmylms-back"><a href="' . esc_url( Hub::base_url() ? Hub::base_url() : home_url( '/' ) ) . '">' . esc_html__( 'Back to dashboard', 'ohmylms' ) . '</a></p>';
+		}
+		?>
 		<header><p><?php esc_html_e( 'Exam', 'ohmylms' ); ?></p><h1><?php echo esc_html( get_the_title( $id ) ); ?></h1><p>
 		<?php
 		/* translators: 1: exam duration in minutes, 2: total marks. */

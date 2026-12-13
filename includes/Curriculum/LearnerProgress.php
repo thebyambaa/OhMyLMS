@@ -135,17 +135,11 @@ final class LearnerProgress {
 		$pool  = Selector::pool( (int) $term_id );
 		$url   = null;
 		if ( PracticeAccessPolicy::pool( $pool, $owner, (int) $term_id, 0 ) ) {
-			$url = add_query_arg( 'ohmylms_practice', (int) $term_id, home_url( '/' ) );
+			$url = \OhMyLMS\Student\PageUrls::practice( $term_id );
 		} else {
 			foreach ( $enrolled_courses as $course_id ) {
 				if ( PracticeAccessPolicy::check( $owner, (int) $term_id, (int) $course_id ) === true && PracticeAccessPolicy::pool( $pool, $owner, (int) $term_id, (int) $course_id ) ) {
-					$url = add_query_arg(
-						array(
-							'ohmylms_practice' => (int) $term_id,
-							'learning_course'  => (int) $course_id,
-						),
-						home_url( '/' )
-					);
+					$url = \OhMyLMS\Student\PageUrls::practice( $term_id, array( 'learning_course' => (int) $course_id ) );
 					break;
 				}
 			}

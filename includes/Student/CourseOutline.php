@@ -294,13 +294,7 @@ final class CourseOutline {
 				'score'     => $entry ? $entry['score'] : null,
 				'complete'  => $entry && Levels::is_proficient( $entry['key'] ),
 				'required'  => ! empty( $item['required'] ),
-				'url'       => $enrolled ? add_query_arg(
-					array(
-						'ohmylms_practice' => $content,
-						'learning_course'  => $course->get_id(),
-					),
-					home_url( '/' )
-				) : self::enroll_url( $course->get_id() ),
+				'url'       => $enrolled ? PageUrls::practice( $content, array( 'learning_course' => $course->get_id() ) ) : self::enroll_url( $course->get_id() ),
 			);
 		}
 		if ( 'publish' !== get_post_status( $content ) ) {

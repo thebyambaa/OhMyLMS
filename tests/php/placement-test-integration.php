@@ -120,7 +120,7 @@ try {
 	$result = $state['placement']['result'];
 	$areas  = array_column( $result['domains'], null, 'domain' );
 	ok( 9 === $areas['algebra']['grade'] && 'Grade 9' === $areas['algebra']['grade_label'] && 4 === $areas['algebra']['known'] && 0 === $areas['geometry']['grade'] && '' === $areas['geometry']['grade_label'], 'working grades: ' . wp_json_encode( $result['domains'] ) );
-	ok( 4 === $result['known'] && 5 === $result['total'] && array( $g7 ) === array_column( $result['start'], 'id' ) && false !== strpos( $result['start'][0]['practice_url'], 'ohmylms_practice=' . $g7 ), 'start with what is not known yet: ' . wp_json_encode( $result['start'] ) );
+	ok( 4 === $result['known'] && 5 === $result['total'] && array( $g7 ) === array_column( $result['start'], 'id' ) && $result['start'][0]['practice_url'] === \OhMyLMS\Student\PageUrls::practice( $g7 ), 'start with what is not known yet: ' . wp_json_encode( $result['start'] ) );
 	ok( array() === $state['recommendations'] && empty( $state['reward'] ), 'no practice suggestions or rewards on a placement' );
 
 	// ---- Evidence: only what was answered ----

@@ -467,7 +467,7 @@ try {
 			);
 			$reasons  = array_column( $released['skipped'], 'reason', 'id' );
 			ok( array( $a1 ) === $released['released'] && 'awaiting_marking' === $reasons[ $a2 ] && 'in_progress' === $reasons[ $a3 ] && 'not_found' === $reasons[999999999] && 1 === $released['notified'] && 0 === $released['remaining'], 'only the marked attempt is released: ' . wp_json_encode( $released ) );
-			ok( 1 === count( $mails ) && $tag . '_l1@example.invalid' === $mails[0]['to'] && false !== strpos( $mails[0]['subject'], $tag . ' exam' ) && false === strpos( $mails[0]['message'], '4' . ' / ' ) && false !== strpos( $mails[0]['message'], 'ohmylms_exam=' . $exam ), 'one notification to the learner, linking to the exam, without marks' );
+			ok( 1 === count( $mails ) && $tag . '_l1@example.invalid' === $mails[0]['to'] && false !== strpos( $mails[0]['subject'], $tag . ' exam' ) && false === strpos( $mails[0]['message'], '4' . ' / ' ) && false !== strpos( $mails[0]['message'], \OhMyLMS\Exams\Player::url( $exam ) ), 'one notification to the learner, linking to the exam, without marks' );
 			ok( true === AssessmentSettings::feedback_visible( $a1 ) && false === AssessmentSettings::feedback_visible( $a2 ), 'released attempt visible, others still held' );
 			ok( ! in_array( $a1, Results::held( array( $a1, $a2 ) ), true ) && in_array( $a2, Results::held( array( $a1, $a2 ) ), true ), 'Results::held() follows the release' );
 			$changed = array();

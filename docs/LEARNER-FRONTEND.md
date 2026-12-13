@@ -12,6 +12,24 @@ file and no jQuery, so Chrome, Elementor, Bricks, blocks, previews, the hub and 
 still enqueue it and receive `ohmylms_frontend_params` (only `ajax_url` since 1.2.22, see
 [Removed in 1.2.22](#removed-in-1222)).
 
+## Page addresses
+
+With pretty permalinks, `Student\PageUrls` gives practice and exams readable addresses:
+
+| Page | Address | Also works (and is the only form with plain permalinks) |
+|---|---|---|
+| Practice a skill | `/practice/<skill-name>-<term ID>/` | `?ohmylms_practice=<term ID>` |
+| Exam | `/exam/<exam-slug>/` | `?ohmylms_exam=<post ID>` |
+
+Build links with `PageUrls::practice()` and `PageUrls::exam()` (`Exams\Player::url()` uses it), never by
+hand. The pages still read `ohmylms_practice` and `ohmylms_exam` as IDs: `parse_request` turns the slug
+into them, and an unknown exam or skill is "not found". The number at the end of a practice address picks
+the skill, so a renamed skill keeps its old links; skill slugs are not used (copied skills have generated
+ones, and names repeat across syllabuses). An old address on the front page redirects (302)
+to the readable one, keeping other arguments such as `learning_course`; a signed-out exam address is not
+redirected, so the exam's title is not shown before sign-in. The `ohmylms_practice_base` and
+`ohmylms_exam_base` filters change the first segment when a site's own page already uses the word.
+
 ## How learner scripts are served
 
 Since L7, `Assets\FrontendAssets::LEARNER_SCRIPTS` is empty. `ohmylms-frontend` is registered with

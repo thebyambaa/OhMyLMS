@@ -52,6 +52,7 @@ final class Hub {
 		}
 		LegacyPages::init();
 		LegacyLessonLinks::init();
+		PageUrls::init();
 		TeacherActions::init();
 		ProfileHome::init();
 		ParentActions::init();

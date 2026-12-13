@@ -74856,3 +74856,7 @@ msgid ""
 msgstr ""
 "Алхмуудыг зөв дарааллаар нь дарна уу. Зарим нь хэрэггүй байж болно. "
 "Байрлуулсан алхмыг дарж буцаана."
+
+#: includes/Exams/Player.php includes/Practice/Frontend.php
+msgid "Back to dashboard"
+msgstr "Хяналтын самбар руу буцах"

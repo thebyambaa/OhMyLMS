@@ -187,13 +187,7 @@ final class CompletionPolicy {
 			);
 			$outcome['credit']       = $credits[ $outcome['term_id'] ] ?? null;
 			$outcome['met']          = array_search( $outcome['state']['level'], Mastery::LEVELS, true ) >= array_search( $outcome['target'], Mastery::LEVELS, true );
-			$outcome['practice_url'] = add_query_arg(
-				array(
-					'ohmylms_practice' => $outcome['term_id'],
-					'learning_course'  => $course_id,
-				),
-				home_url( '/' )
-			);
+			$outcome['practice_url'] = \OhMyLMS\Student\PageUrls::practice( $outcome['term_id'], array( 'learning_course' => $course_id ) );
 		}
 		unset( $outcome );
 		return $result + array(

@@ -278,7 +278,7 @@ final class Placement {
 				'id'           => (int) $skill,
 				'name'         => Taxonomy::plain( $term->name ),
 				'practice_id'  => $terms ? (int) $terms[0] : 0,
-				'practice_url' => $terms ? add_query_arg( 'ohmylms_practice', (int) $terms[0], home_url( '/' ) ) : '',
+				'practice_url' => $terms ? \OhMyLMS\Student\PageUrls::practice( $terms[0] ) : '',
 			);
 		}
 		return array(

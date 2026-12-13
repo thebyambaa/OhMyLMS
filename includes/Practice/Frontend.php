@@ -257,7 +257,7 @@ final class Frontend {
 								__( 'Practice', 'ohmylms' ),
 								array(
 									'variant' => 'primary',
-									'href'    => add_query_arg( 'ohmylms_practice', $skill['id'], home_url( '/' ) ),
+									'href'    => \OhMyLMS\Student\PageUrls::practice( $skill['id'] ),
 									'class'   => 'ohmylms-button',
 								)
 							);
@@ -389,7 +389,7 @@ final class Frontend {
 			return '';
 		}
 		$practice = static function ( $id ) {
-			return add_query_arg( 'ohmylms_practice', (int) $id, home_url( '/' ) );
+			return \OhMyLMS\Student\PageUrls::practice( $id );
 		};
 		$date     = static function ( $value ) {
 			return wp_date( get_option( 'date_format' ), strtotime( $value . ' UTC' ) );
@@ -745,10 +745,11 @@ final class Frontend {
 		return ob_get_clean();
 	}
 
-	/** Minimal standalone practice page for ?ohmylms_practice=SKILL_ID links. */
+	/** Minimal standalone practice page for /practice/<skill>/ and ?ohmylms_practice=SKILL_ID links. */
 	public static function practice_page() {
-		$skill = (int) get_query_var( 'ohmylms_practice' );
-		if ( ! $skill || ! self::enabled() ) {
+		$requested = (string) get_query_var( 'ohmylms_practice' );
+		$skill     = (int) $requested;
+		if ( '' === $requested || ! self::enabled() ) {
 			return; }
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Sanitized, read-only view choices; practice session writes require API authorization.
 		$course = isset( $_GET['learning_course'] ) ? absint( $_GET['learning_course'] ) : 0;
@@ -763,7 +764,13 @@ final class Frontend {
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 		$html = self::practice( $args );
 		if ( '' === $html ) {
-			return; }
+			// No such skill: say so instead of showing the front page.
+			global $wp_query;
+			$wp_query->set_404();
+			status_header( 404 );
+			nocache_headers();
+			return;
+		}
 		ob_start();
 		$focused = \OhMyLMS\Student\PlayerContext::open_practice( $course, $skill );
 		$shell   = ob_get_clean();
@@ -779,7 +786,9 @@ final class Frontend {
 			exit;
 		}
 		get_header();
-		echo '<main class="ohmylms-container" style="max-width:780px;margin:40px auto;padding:0 16px">' . $html . '</main>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped practice renderer above.
+		$home = \OhMyLMS\Student\Hub::base_url();
+		$back = is_user_logged_in() && $home ? '<p class="ohmylms-back"><a href="' . esc_url( $home ) . '">' . esc_html__( 'Back to dashboard', 'ohmylms' ) . '</a></p>' : '';
+		echo '<main class="ohmylms-container" style="max-width:780px;margin:40px auto;padding:0 16px">' . $back . $html . '</main>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped practice renderer above.
 		get_footer();
 		exit;
 	}

@@ -98,7 +98,7 @@ final class MyProgress {
 		return array(
 			'message' => (string) ( $step['message'] ?? '' ),
 			'skill'   => (string) $step['skill']['name'],
-			'url'     => '' !== $lesson ? (string) $lesson : add_query_arg( 'ohmylms_practice', (int) $step['skill']['id'], home_url( '/' ) ),
+			'url'     => '' !== $lesson ? (string) $lesson : PageUrls::practice( $step['skill']['id'] ),
 			'label'   => '' !== $lesson ? __( 'Open the lesson', 'ohmylms' ) : __( 'Practise this skill', 'ohmylms' ),
 		);
 	}
