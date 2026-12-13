@@ -368,6 +368,7 @@ final class Interactive {
 			return; }
 		self::register_assets();
 		MathLive::enqueue_loader();
+		self::enqueue_number_pad();
 		wp_enqueue_script( 'ohmylms-interactive' );
 		wp_enqueue_script( 'ohmylms-interactive-visual' );
 		wp_enqueue_script( 'ohmylms-puzzle-loader', plugins_url( 'assets/js/puzzle-loader.js', OHMYLMS_FILE ), array( 'ohmylms-interactive', 'wp-i18n' ), max( filemtime( OHMYLMS_DIR . '/assets/js/puzzle-loader.js' ), filemtime( OHMYLMS_DIR . '/assets/interactivity/puzzles.mjs' ) ), true );
@@ -379,6 +380,25 @@ final class Interactive {
 		wp_enqueue_style( 'ohmylms-extended-questions', plugins_url( 'assets/css/extended-questions.css', OHMYLMS_FILE ), array( 'ohmylms-interactive' ), filemtime( OHMYLMS_DIR . '/assets/css/extended-questions.css' ) );
 		wp_enqueue_style( 'ohmylms-diagram-labels', plugins_url( 'assets/css/diagram-labels.css', OHMYLMS_FILE ), array( 'ohmylms-extended-questions' ), filemtime( OHMYLMS_DIR . '/assets/css/diagram-labels.css' ) );
 		wp_enqueue_style( 'ohmylms-interactive' );
+	}
+
+	/** On-screen number keys under numeric answer fields. */
+	public static function enqueue_number_pad() {
+		if ( ! function_exists( 'wp_enqueue_script' ) || wp_script_is( 'ohmylms-number-pad', 'enqueued' ) ) {
+			return;
+		}
+		wp_enqueue_script( 'ohmylms-number-pad', plugins_url( 'assets/js/number-pad.js', OHMYLMS_FILE ), array(), (string) filemtime( OHMYLMS_DIR . '/assets/js/number-pad.js' ), true );
+		wp_localize_script(
+			'ohmylms-number-pad',
+			'ohmylmsNumberPad',
+			array(
+				'label' => __( 'Number keys', 'ohmylms' ),
+				'erase' => __( 'Delete', 'ohmylms' ),
+				'minus' => __( 'Minus', 'ohmylms' ),
+				'next'  => __( 'Next box', 'ohmylms' ),
+			)
+		);
+		wp_enqueue_style( 'ohmylms-number-pad', plugins_url( 'assets/css/number-pad.css', OHMYLMS_FILE ), array(), (string) filemtime( OHMYLMS_DIR . '/assets/css/number-pad.css' ) );
 	}
 
 	/** Registered once so the practice runner can depend on the controls. */

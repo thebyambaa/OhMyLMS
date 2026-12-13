@@ -13,6 +13,7 @@ use OhMyLMS\Assessment\Interactive;
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+Interactive::enqueue_number_pad();
 $settings = Interactive::learner_settings( 'multi-blank', $question );
 $fields   = (array) ( $settings['fields'] ?? array() );
 $input    = static function ( $id ) use ( $fields, $attempt, $question ) {

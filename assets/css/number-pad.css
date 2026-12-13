@@ -1,0 +1,58 @@
+/* On-screen number keys (assets/js/number-pad.js). */
+.ohmylms-number-pad {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 8px;
+	max-width: 320px;
+	margin: 12px auto;
+}
+
+.ohmylms-number-pad .ohmylms-pad-key {
+	min-height: 48px;
+	margin: 0;
+	padding: 4px;
+	border: 1px solid #d8dee8;
+	border-bottom-width: 3px;
+	border-radius: 12px;
+	background: #fff;
+	color: #111827;
+	font: inherit;
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 1.2;
+	cursor: pointer;
+	touch-action: manipulation;
+}
+
+.ohmylms-number-pad .ohmylms-pad-key:hover {
+	border-color: #2563eb;
+	background: #f3f7ff;
+	color: #111827;
+}
+
+.ohmylms-number-pad .ohmylms-pad-key:active {
+	background: #dbe8ff;
+}
+
+.ohmylms-number-pad .ohmylms-pad-key:focus-visible {
+	outline: 3px solid #2563eb;
+	outline-offset: 2px;
+}
+
+.ohmylms-number-pad .is-minus {
+	color: #2563eb;
+}
+
+.ohmylms-number-pad .is-zero {
+	grid-column: span 3;
+}
+
+.ohmylms-number-pad .is-next {
+	grid-column: 1 / -1;
+	color: #2563eb;
+	font-size: 15px;
+}
+
+.ohmylms-number-pad .is-next[hidden] {
+	display: none;
+}

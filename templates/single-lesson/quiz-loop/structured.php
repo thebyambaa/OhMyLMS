@@ -12,6 +12,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+\OhMyLMS\Assessment\Interactive::enqueue_number_pad();
 $parts = isset( $question['settings']['parts'] ) && is_array( $question['settings']['parts'] ) ? $question['settings']['parts'] : array();
 ?>
 <div class="ohmylms-structured-question">

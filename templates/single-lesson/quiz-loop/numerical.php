@@ -11,6 +11,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+\OhMyLMS\Assessment\Interactive::enqueue_number_pad();
 $unit     = isset( $question['settings']['unit'] ) ? (string) $question['settings']['unit'] : '';
 $field_id = 'ohmylms-numerical-' . (int) $attempt['id'] . '-' . (int) $question['id'];
 ?>

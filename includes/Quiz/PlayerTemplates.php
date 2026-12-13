@@ -21,6 +21,11 @@ final class PlayerTemplates {
 	const BOOK_STYLE = 'ohmylms-player-book';
 
 	/**
+	 * Stylesheet handle of the Answer card design.
+	 */
+	const CARD_STYLE = 'ohmylms-player-card';
+
+	/**
 	 * Return safe presentation definitions, including extension registrations.
 	 *
 	 * @return array
@@ -31,6 +36,11 @@ final class PlayerTemplates {
 				'label'       => __( 'Exam book', 'ohmylms' ),
 				'description' => __( 'A calm page like a printed practice book: numbered questions and lettered answer cards. The default design.', 'ohmylms' ),
 				'stylesheet'  => self::BOOK_STYLE,
+			),
+			'card'    => array(
+				'label'       => __( 'Answer card', 'ohmylms' ),
+				'description' => __( 'Each question on its own white card, with large rounded answers and a wide blue submit button.', 'ohmylms' ),
+				'stylesheet'  => self::CARD_STYLE,
 			),
 			'playful' => array(
 				'label'       => __( 'Playful', 'ohmylms' ),
@@ -104,6 +114,7 @@ final class PlayerTemplates {
 	public static function enqueue( $template ) {
 		wp_enqueue_style( 'ohmylms-player-templates', plugins_url( 'assets/css/quiz-player-templates.css', OHMYLMS_FILE ), array( 'ohmylms-frontend' ), (string) filemtime( OHMYLMS_DIR . '/assets/css/quiz-player-templates.css' ) );
 		wp_register_style( self::BOOK_STYLE, plugins_url( 'assets/css/quiz-player-book.css', OHMYLMS_FILE ), array( 'ohmylms-player-templates' ), (string) filemtime( OHMYLMS_DIR . '/assets/css/quiz-player-book.css' ) );
+		wp_register_style( self::CARD_STYLE, plugins_url( 'assets/css/quiz-player-card.css', OHMYLMS_FILE ), array( 'ohmylms-player-templates' ), (string) filemtime( OHMYLMS_DIR . '/assets/css/quiz-player-card.css' ) );
 		$definition = self::all()[ self::resolve( $template ) ];
 		if ( ! empty( $definition['stylesheet'] ) ) {
 			wp_enqueue_style( $definition['stylesheet'] );

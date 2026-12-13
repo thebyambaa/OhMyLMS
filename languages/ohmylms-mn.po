@@ -74783,3 +74783,27 @@ msgstr "Бүгд зөв. Маш сайн!"
 #: assets/dist/admin/interactive-activity-block.js
 msgid "Chosen: {item}"
 msgstr "Сонгосон: {item}"
+
+#: includes/Assessment/Interactive.php includes/Quiz/PlayerTemplates.php
+msgid "Answer card"
+msgstr "Хариултын карт"
+
+#: includes/Assessment/Interactive.php includes/Quiz/PlayerTemplates.php
+msgid ""
+"Each question on its own white card, with large rounded answers and a wide "
+"blue submit button."
+msgstr ""
+"Асуулт бүр тусдаа цагаан карт дээр, том дугуй булантай хариултууд, өргөн "
+"цэнхэр илгээх товчтой."
+
+#: includes/Assessment/Interactive.php includes/Quiz/PlayerTemplates.php
+msgid "Number keys"
+msgstr "Тооны товчлуур"
+
+#: includes/Assessment/Interactive.php includes/Quiz/PlayerTemplates.php
+msgid "Minus"
+msgstr "Хасах тэмдэг"
+
+#: includes/Assessment/Interactive.php includes/Quiz/PlayerTemplates.php
+msgid "Next box"
+msgstr "Дараагийн нүд"

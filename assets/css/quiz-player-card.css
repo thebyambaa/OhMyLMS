@@ -1,0 +1,92 @@
+/*
+ * Answer card: one white card per question on a pale blue wash, large rounded answers that turn
+ * blue when picked, roomy write-in fields and a wide blue submit button.
+ */
+/* stylelint-disable color-no-hex -- Template palette: this player design defines its own colors. */
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz.ohmylms-player-template-card {
+	--card-ink: #111827;
+	--card-muted: #5b6474;
+	--card-line: #dde3ee;
+	--card-wash: #eef4fd;
+	--card-blue: #2563eb;
+	--card-blue-soft: #edf3ff;
+	--card-paper: #fff;
+	--player-stage: transparent;
+	--player-canvas: var(--card-wash);
+	--player-toolbar: var(--card-paper);
+	--player-toolbar-text: var(--card-ink);
+	--player-grid: none;
+	--player-card-gradient: none;
+	--player-prompt: transparent;
+	--player-text: var(--card-ink);
+	--player-accent: var(--card-blue);
+	--player-answer-1: var(--card-paper);
+	--player-answer-2: var(--card-paper);
+	--player-answer-3: var(--card-paper);
+	--player-answer-4: var(--card-paper);
+}
+/* stylelint-enable color-no-hex */
+
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz.ohmylms-player-template-card .ohmylms-quiz-form .ohmylms-quiz-box {
+	padding: 24px;
+	border: 1px solid var(--card-line);
+	border-radius: 18px;
+	background: var(--card-paper);
+	box-shadow: 0 6px 24px rgb(17 24 39 / 6%);
+}
+
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz.ohmylms-player-template-card .ohmylms-quiz-form .quiz-checkbox-radio-options .option-box {
+	min-height: 52px;
+	border: 2px solid var(--card-line);
+	border-radius: 14px;
+	background: var(--card-paper);
+	color: var(--card-ink);
+}
+
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz.ohmylms-player-template-card .ohmylms-quiz-form .single-option input:checked + .option-box {
+	border-color: var(--card-blue);
+	background: var(--card-blue-soft);
+}
+
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz.ohmylms-player-template-card .ohmylms-quiz-form :is(.ohmylms-text-input, .answer-type-text textarea) {
+	min-height: 52px;
+	padding: 12px 16px;
+	border: 2px solid var(--card-line);
+	border-radius: 14px;
+	background: var(--card-paper);
+	color: var(--card-ink);
+	font-size: 17px;
+}
+
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz.ohmylms-player-template-card .ohmylms-quiz-form :is(.ohmylms-text-input, .answer-type-text textarea):focus {
+	border-color: var(--card-blue);
+	outline: 3px solid var(--card-blue-soft);
+}
+
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz.ohmylms-player-template-card :is(.reorder-option, .matching-reorder-option, .matching-option, .matching-definition) {
+	border: 2px solid var(--card-line);
+	border-radius: 14px;
+	background: var(--card-paper);
+	color: var(--card-ink);
+}
+
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz.ohmylms-player-template-card :is(.reorder-option, .matching-reorder-option, .matching-option):is(:hover, :focus-visible) {
+	border-color: var(--card-blue);
+}
+
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz.ohmylms-player-template-card .ohmylms-button.quiz-submit {
+	min-height: 52px;
+	border: 0;
+	border-radius: 14px;
+	background: var(--card-blue);
+	color: var(--card-paper);
+	font-weight: 700;
+}
+
+/* The prompt sits on the card itself, not in a frame of its own. */
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz.ohmylms-player-template-card .ohmylms-quiz-form .ohmylms-quiz-box .question-box {
+	min-height: 0;
+	padding: 8px 0 16px;
+	border: 0;
+	background: transparent;
+}

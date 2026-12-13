@@ -45,7 +45,7 @@ function player_template_check( $condition, $message ) {
 	++$checks;
 }
 
-player_template_check( array( 'book', 'playful', 'classic', 'paper', 'focus' ) === array_column( PlayerTemplates::choices(), 'value' ), 'Built-in choices' );
+player_template_check( array( 'book', 'card', 'playful', 'classic', 'paper', 'focus' ) === array_column( PlayerTemplates::choices(), 'value' ), 'Built-in choices' );
 player_template_check( 'book' === PlayerTemplates::DEFAULT_TEMPLATE && 'book' === PlayerTemplates::resolve( null ), 'Exam book is the default design' );
 player_template_check( 'classic' === PlayerTemplates::resolve( 'classic' ), 'A quiz that chose Classic keeps it' );
 foreach ( array( '../../evil', '<script>', array(), null, 7, 'missing' ) as $unsafe ) {
