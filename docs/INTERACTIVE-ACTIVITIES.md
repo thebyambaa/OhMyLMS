@@ -26,6 +26,8 @@ The author picks the type in the block sidebar. Choosing another type starts tha
 
 Practice needs the answer key, so the correct groups, sentence or pairs are part of the block's configuration and are sent to the page. A learner who looks at the page source can read them. That is fine for practice. For marks, place a question block under the activity instead: its key stays on the server (see [Questions under an activity](#questions-under-an-activity)). Text is plain: tags are stripped, and Cyrillic and other scripts work as any other text. The text is the author's, so only the interface words (Check, Start over, and so on) are translated.
 
+In the editor, a list too short to use (fewer than two rows, groups, pairs or words) is not saved: the previous one stays and a warning says why.
+
 ## Configuration contract
 
 Each type stores a small versioned `config` object in the block attributes. Only numbers, switches and a few allowed words are kept; every value is clamped, and text is stripped of tags.

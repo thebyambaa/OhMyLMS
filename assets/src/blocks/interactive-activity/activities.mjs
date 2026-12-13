@@ -214,6 +214,53 @@ function text( value, max ) {
 		: '';
 }
 
+const sentenceWords = ( value ) =>
+	text( value, 400 )
+		.split( /\s+/ )
+		.filter( Boolean )
+		.slice( 0, MAX_SENTENCE_WORDS )
+		.map( ( word ) => word.slice( 0, 24 ) );
+
+/** The usable entries of each list a configuration is made of. */
+const LISTS = {
+	chart: ( source ) =>
+		( Array.isArray( source.items ) ? source.items : [] )
+			.slice( 0, MAX_ITEMS )
+			.map( ( item ) => ( {
+				label: text( item?.label, 40 ),
+				value: limit( item?.value, 0, 0, 1e6 ),
+			} ) ),
+	'word-sort': ( source ) =>
+		( Array.isArray( source.groups ) ? source.groups : [] )
+			.slice( 0, MAX_GROUPS )
+			.map( ( group ) => ( {
+				name: text( group?.name, 30 ).trim(),
+				words: ( Array.isArray( group?.words ) ? group.words : [] )
+					.slice( 0, MAX_GROUP_WORDS )
+					.map( ( word ) => text( word, 30 ).trim() )
+					.filter( Boolean ),
+			} ) )
+			.filter( ( group ) => group.words.length ),
+	'sentence-builder': ( source ) => sentenceWords( source.sentence ),
+	'match-pairs': ( source ) =>
+		( Array.isArray( source.pairs ) ? source.pairs : [] )
+			.slice( 0, MAX_PAIRS )
+			.map( ( pair ) => ( {
+				left: text( pair?.left, 30 ).trim(),
+				right: text( pair?.right, 30 ).trim(),
+			} ) )
+			.filter( ( pair ) => pair.left && pair.right ),
+};
+
+/**
+ * @param {string} type  Activity type.
+ * @param {Object} input Configuration.
+ * @return {boolean} Whether its list is too short to keep, so that the sample would replace it.
+ */
+export function tooShort( type, input ) {
+	return !! LISTS[ type ] && LISTS[ type ]( input ).length < 2;
+}
+
 /**
  * Normalize untrusted attribute data for one activity.
  *
@@ -289,12 +336,7 @@ export function normalizeActivity( type, input ) {
 			};
 		}
 		case 'chart': {
-			const items = ( Array.isArray( source.items ) ? source.items : [] )
-				.slice( 0, MAX_ITEMS )
-				.map( ( item ) => ( {
-					label: text( item?.label, 40 ),
-					value: limit( item?.value, 0, 0, 1e6 ),
-				} ) );
+			const items = LISTS.chart( source );
 			return {
 				version: ACTIVITY_VERSION,
 				kind: choice( source.kind, CHART_KINDS, 'bar' ),
@@ -311,18 +353,7 @@ export function normalizeActivity( type, input ) {
 				showMeasures: source.showMeasures !== false,
 			};
 		case 'word-sort': {
-			const groups = (
-				Array.isArray( source.groups ) ? source.groups : []
-			)
-				.slice( 0, MAX_GROUPS )
-				.map( ( group ) => ( {
-					name: text( group?.name, 30 ).trim(),
-					words: ( Array.isArray( group?.words ) ? group.words : [] )
-						.slice( 0, MAX_GROUP_WORDS )
-						.map( ( word ) => text( word, 30 ).trim() )
-						.filter( Boolean ),
-				} ) )
-				.filter( ( group ) => group.words.length );
+			const groups = LISTS[ 'word-sort' ]( source );
 			return {
 				version: ACTIVITY_VERSION,
 				prompt: text( source.prompt, 120 ),
@@ -337,13 +368,7 @@ export function normalizeActivity( type, input ) {
 			};
 		}
 		case 'sentence-builder': {
-			const split = ( value ) =>
-				text( value, 400 )
-					.split( /\s+/ )
-					.filter( Boolean )
-					.slice( 0, MAX_SENTENCE_WORDS )
-					.map( ( word ) => word.slice( 0, 24 ) );
-			const words = split( source.sentence );
+			const words = LISTS[ 'sentence-builder' ]( source );
 			const sentence =
 				words.length >= 2
 					? words.join( ' ' )
@@ -356,7 +381,7 @@ export function normalizeActivity( type, input ) {
 			for ( const line of Array.isArray( source.alternatives )
 				? source.alternatives
 				: [] ) {
-				const other = split( line ).join( ' ' );
+				const other = sentenceWords( line ).join( ' ' );
 				if (
 					alternatives.length < MAX_SENTENCE_ORDERS &&
 					! seen.includes( other.toLowerCase() ) &&
@@ -375,13 +400,7 @@ export function normalizeActivity( type, input ) {
 			};
 		}
 		case 'match-pairs': {
-			const pairs = ( Array.isArray( source.pairs ) ? source.pairs : [] )
-				.slice( 0, MAX_PAIRS )
-				.map( ( pair ) => ( {
-					left: text( pair?.left, 30 ).trim(),
-					right: text( pair?.right, 30 ).trim(),
-				} ) )
-				.filter( ( pair ) => pair.left && pair.right );
+			const pairs = LISTS[ 'match-pairs' ]( source );
 			return {
 				version: ACTIVITY_VERSION,
 				prompt: text( source.prompt, 120 ),

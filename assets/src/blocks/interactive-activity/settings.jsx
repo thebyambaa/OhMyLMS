@@ -2,6 +2,7 @@
 import { createElement, useEffect, useState } from '@wordpress/element';
 import { InspectorControls } from '@wordpress/block-editor';
 import {
+	Notice,
 	PanelBody,
 	SelectControl,
 	TextControl,
@@ -23,6 +24,7 @@ import {
 	SHAPES,
 	UNITS,
 	normalizeActivity,
+	tooShort,
 } from './activities.mjs';
 
 /**
@@ -56,30 +58,42 @@ function NumberField( { label, value, onChange, min, max } ) {
 /**
  * Text that is saved when the author leaves the field, so a half-typed list is never rewritten.
  *
- * @param {Object}                props           Field properties.
- * @param {string}                props.label     Field label.
- * @param {string}                props.help      Help text.
- * @param {string}                props.value     Saved text.
- * @param {function(string):void} props.onCommit  Save the text.
- * @param {boolean}               props.multiline Use a textarea.
+ * @param {Object}                              props           Field properties.
+ * @param {string}                              props.label     Field label.
+ * @param {string}                              props.help      Help text.
+ * @param {string}                              props.value     Saved text.
+ * @param {function(string):(string|undefined)} props.onCommit  Save the text. A returned string says why it was not.
+ * @param {boolean}                             props.multiline Use a textarea.
  * @return {Element} Control.
  */
 function CommitText( { label, help, value, onCommit, multiline } ) {
 	const [ draft, setDraft ] = useState( value );
 	useEffect( () => setDraft( value ), [ value ] );
+	const [ warning, setWarning ] = useState( '' );
 	const Control = multiline ? TextareaControl : TextControl;
 	return (
-		<Control
-			label={ label }
-			help={ help }
-			value={ draft }
-			onChange={ setDraft }
-			onBlur={ () => {
-				// Show what was saved: text the contract rejects must not linger in the field.
-				setDraft( value );
-				onCommit( draft );
-			} }
-		/>
+		<>
+			<Control
+				label={ label }
+				help={ help }
+				value={ draft }
+				onChange={ ( text ) => {
+					setWarning( '' );
+					setDraft( text );
+				} }
+				onBlur={ () => {
+					// Show what was saved: text the contract rejects must not linger in the field.
+					setDraft( value );
+					const reply = onCommit( draft );
+					setWarning( typeof reply === 'string' ? reply : '' );
+				} }
+			/>
+			{ warning && (
+				<Notice status="warning" isDismissible={ false }>
+					{ warning }
+				</Notice>
+			) }
+		</>
 	);
 }
 
@@ -140,6 +154,13 @@ export function ActivitySettings( { activity, config, save } ) {
 			onChange={ ( value ) => set( { [ key ]: value } ) }
 		/>
 	);
+	// A list too short to use would be replaced by the sample: keep what the author had.
+	const setList = ( changes, warning ) => {
+		if ( tooShort( activity, { ...config, ...changes } ) ) {
+			return warning;
+		}
+		set( changes );
+	};
 	let panel = null;
 	switch ( activity ) {
 		case 'number-line':
@@ -339,25 +360,34 @@ export function ActivitySettings( { activity, config, save } ) {
 							)
 							.join( '\n' ) }
 						onCommit={ ( data ) =>
-							set( {
-								items: data
-									.split( '\n' )
-									.filter( ( line ) => line.trim() )
-									.slice( 0, MAX_ITEMS )
-									.map( ( line ) => {
-										const cut = line.lastIndexOf( ',' );
-										return cut < 0
-											? { label: line.trim(), value: 0 }
-											: {
-													label: line
-														.slice( 0, cut )
-														.trim(),
-													value: line
-														.slice( cut + 1 )
-														.trim(),
-												};
-									} ),
-							} )
+							setList(
+								{
+									items: data
+										.split( '\n' )
+										.filter( ( line ) => line.trim() )
+										.slice( 0, MAX_ITEMS )
+										.map( ( line ) => {
+											const cut = line.lastIndexOf( ',' );
+											return cut < 0
+												? {
+														label: line.trim(),
+														value: 0,
+													}
+												: {
+														label: line
+															.slice( 0, cut )
+															.trim(),
+														value: line
+															.slice( cut + 1 )
+															.trim(),
+													};
+										} ),
+								},
+								__(
+									'Not saved: the data needs at least two rows. Your previous rows are back.',
+									'ohmylms'
+								)
+							)
 						}
 					/>
 					{ toggle(
@@ -414,25 +444,34 @@ export function ActivitySettings( { activity, config, save } ) {
 							)
 							.join( '\n' ) }
 						onCommit={ ( data ) =>
-							set( {
-								groups: data
-									.split( '\n' )
-									.filter( ( line ) => line.trim() )
-									.slice( 0, MAX_GROUPS )
-									.map( ( line ) => {
-										const cut = line.indexOf( ':' );
-										return {
-											name:
-												cut < 0
-													? ''
-													: line.slice( 0, cut ),
-											words: line
-												.slice( cut + 1 )
-												.split( ',' )
-												.slice( 0, MAX_GROUP_WORDS ),
-										};
-									} ),
-							} )
+							setList(
+								{
+									groups: data
+										.split( '\n' )
+										.filter( ( line ) => line.trim() )
+										.slice( 0, MAX_GROUPS )
+										.map( ( line ) => {
+											const cut = line.indexOf( ':' );
+											return {
+												name:
+													cut < 0
+														? ''
+														: line.slice( 0, cut ),
+												words: line
+													.slice( cut + 1 )
+													.split( ',' )
+													.slice(
+														0,
+														MAX_GROUP_WORDS
+													),
+											};
+										} ),
+								},
+								__(
+									'Not saved: at least two groups with words are needed. Your previous groups are back.',
+									'ohmylms'
+								)
+							)
 						}
 					/>
 					{ languageMode( config, set ) }
@@ -454,7 +493,15 @@ export function ActivitySettings( { activity, config, save } ) {
 							'ohmylms'
 						) }
 						value={ config.sentence }
-						onCommit={ ( sentence ) => set( { sentence } ) }
+						onCommit={ ( sentence ) =>
+							setList(
+								{ sentence },
+								__(
+									'Not saved: the sentence needs at least two words. Your previous sentence is back.',
+									'ohmylms'
+								)
+							)
+						}
 					/>
 					<CommitText
 						multiline
@@ -493,25 +540,31 @@ export function ActivitySettings( { activity, config, save } ) {
 							)
 							.join( '\n' ) }
 						onCommit={ ( data ) =>
-							set( {
-								pairs: data
-									.split( '\n' )
-									.filter( ( line ) => line.trim() )
-									.slice( 0, MAX_PAIRS )
-									.map( ( line ) => {
-										const cut = line.indexOf( '=' );
-										return {
-											left:
-												cut < 0
-													? line
-													: line.slice( 0, cut ),
-											right:
-												cut < 0
-													? ''
-													: line.slice( cut + 1 ),
-										};
-									} ),
-							} )
+							setList(
+								{
+									pairs: data
+										.split( '\n' )
+										.filter( ( line ) => line.trim() )
+										.slice( 0, MAX_PAIRS )
+										.map( ( line ) => {
+											const cut = line.indexOf( '=' );
+											return {
+												left:
+													cut < 0
+														? line
+														: line.slice( 0, cut ),
+												right:
+													cut < 0
+														? ''
+														: line.slice( cut + 1 ),
+											};
+										} ),
+								},
+								__(
+									'Not saved: at least two complete pairs are needed. Your previous pairs are back.',
+									'ohmylms'
+								)
+							)
 						}
 					/>
 					{ languageMode( config, set ) }
@@ -521,5 +574,5 @@ export function ActivitySettings( { activity, config, save } ) {
 		default:
 			return null;
 	}
-	return <InspectorControls>{ panel }</InspectorControls>;
+	return <InspectorControls key={ activity }>{ panel }</InspectorControls>;
 }

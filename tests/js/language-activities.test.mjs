@@ -4,7 +4,10 @@ import { JSDOM } from 'jsdom';
 import { mountMatchPairs } from '../../assets/src/blocks/interactive-activity/match-pairs.mjs';
 import { mountSentenceBuilder } from '../../assets/src/blocks/interactive-activity/sentence-builder.mjs';
 import { mountWordSort } from '../../assets/src/blocks/interactive-activity/word-sort.mjs';
-import { defaultConfig } from '../../assets/src/blocks/interactive-activity/activities.mjs';
+import {
+	defaultConfig,
+	tooShort,
+} from '../../assets/src/blocks/interactive-activity/activities.mjs';
 
 const host = () => {
 	const { window } = new JSDOM( '<!doctype html><div id="h"></div>' );
@@ -165,4 +168,28 @@ test( 'match pairs: join left and right, either order, and check', () => {
 	assert.equal( status( root ), '' );
 	assert.ok( left && right );
 	window.close();
+} );
+
+test( 'a list too short to keep is reported, so the settings can leave the old one', () => {
+	const pair = { left: 'a', right: 'b' };
+	const group = { name: 'A', words: [ 'x' ] };
+	const row = { label: 'a', value: 1 };
+	for ( const [ type, short, enough ] of [
+		[
+			'match-pairs',
+			{ pairs: [ pair, { left: 'c' } ] },
+			{ pairs: [ pair, pair ] },
+		],
+		[
+			'word-sort',
+			{ groups: [ group, { name: 'B' } ] },
+			{ groups: [ group, group ] },
+		],
+		[ 'sentence-builder', { sentence: ' one ' }, { sentence: 'one two' } ],
+		[ 'chart', { items: [ row ] }, { items: [ row, row ] } ],
+	] ) {
+		assert.equal( tooShort( type, short ), true, type );
+		assert.equal( tooShort( type, enough ), false, type );
+	}
+	assert.equal( tooShort( 'clock', {} ), false );
 } );
