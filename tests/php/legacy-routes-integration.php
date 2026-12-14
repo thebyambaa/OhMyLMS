@@ -645,6 +645,7 @@ try {
 	ok( false !== strpos( $history_html, 'data-also="ai-runs" href="' . esc_url( address_url( 'page=ohmylms-curriculum&tab=tools&section=provenance' ) ) . '" class="nav-tab nav-tab-active"' ), 'skills page: the old AI history address marks Review' );
 	$addons_html = render_page( array( 'page' => 'ohmylms-addons' ) );
 	ok( false !== strpos( $addons_html, '<h1 class="wp-heading-inline">Settings</h1>' ) && false !== strpos( $addons_html, 'data-tab="settings" href="' . esc_url( address_url( 'page=ohmylms-settings&tab=settings' ) ) . '"' ) && false !== strpos( $addons_html, 'class="nav-tab nav-tab-active" aria-current="page">Add-ons</a>' ), 'add-ons page: the Settings tabs lead back, with Add-ons current' );
+	ok( false === strpos( $settings_html, 'data-tab="setup"' ) && false === strpos( $addons_html, 'data-tab="setup"' ), 'settings and add-ons pages: the setup guide has no tab' );
 	ok( false !== strpos( $settings_html, 'class="oml-section-more"' ) && false !== strpos( $settings_html, 'data-section="migration"' ), 'settings page: rarely changed sections sit under More' );
 	ok( false !== strpos( $content_html, 'href="' . esc_url( address_url( 'page=ohmylms-content&tab=courses' ) ) . '" class="nav-tab nav-tab-active" aria-current="page">Courses</a>' ), 'page: Courses is the active tab' );
 	ok( false !== strpos( $content_html, 'href="' . esc_url( address_url( 'page=ohmylms-content&tab=courses&section=overview' ) ) . '" data-section="overview"' ), 'page: Overview is a section link with its existing URL' );

@@ -1570,6 +1570,10 @@ final class AdminNavigation {
 			}
 			unset( $tabs['question-bank'] );
 		}
+		// The setup guide is run once; it keeps its address but has no tab.
+		if ( 'settings' === $current['group'] ) {
+			unset( $tabs['setup'] );
+		}
 		if ( 'settings' === $current['group'] && self::can_open( 'addons' ) ) {
 			$tabs['addons'] = array(
 				'label' => __( 'Add-ons', 'ohmylms' ),
@@ -1579,7 +1583,7 @@ final class AdminNavigation {
 		// Add-ons has its own page address; it shows the Settings row so there is a way back.
 		if ( 'addons' === $current['group'] && self::can_open( 'settings' ) ) {
 			$row = array();
-			foreach ( self::visible_tabs( 'settings' ) as $id => $tab ) {
+			foreach ( array_diff_key( self::visible_tabs( 'settings' ), array( 'setup' => true ) ) as $id => $tab ) {
 				$row[ $id ] = $tab + array(
 					'url'    => self::tab_url( 'settings', $id ),
 					'active' => false,
