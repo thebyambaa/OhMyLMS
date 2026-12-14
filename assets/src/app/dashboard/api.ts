@@ -1,3 +1,5 @@
+import { parseBootstrap } from '../bootstrap/config';
+
 export interface DashboardBoot {
 	rest: string;
 	nonce: string;
@@ -20,6 +22,26 @@ export function boot(): DashboardBoot {
 		throw new Error( 'Dashboard bootstrap is missing.' );
 	}
 	return value;
+}
+
+/**
+ * Where to send requests and the nonce to send with them. The Studio hands these over in its own bootstrap;
+ * the review queue also runs on the wp-admin progress book, which only has the admin app's.
+ */
+function connection(): Pick< DashboardBoot, 'rest' | 'nonce' > {
+	const globals = window as unknown as {
+		ohmylmsDashboard?: DashboardBoot;
+		ohmylmsApp?: unknown;
+	};
+	const admin = globals.ohmylmsDashboard
+		? null
+		: parseBootstrap( globals.ohmylmsApp );
+	return admin
+		? {
+				rest: `${ admin.restRoot }ohmylms/v1/front-dashboard`,
+				nonce: admin.restNonce,
+			}
+		: boot();
 }
 
 /**
@@ -49,11 +71,11 @@ async function request< T >(
 	path: string,
 	options: RequestInit
 ): Promise< T > {
-	const root = boot();
+	const { nonce } = connection();
 	const response = await fetch( endpoint( path, base ), {
 		...options,
 		headers: {
-			'X-WP-Nonce': root.nonce,
+			'X-WP-Nonce': nonce,
 			...( options.body instanceof FormData
 				? {}
 				: { 'Content-Type': 'application/json' } ),
@@ -86,7 +108,7 @@ async function request< T >(
  * @param options Fetch options.
  */
 export function api< T >( path: string, options: RequestInit = {} ) {
-	return request< T >( boot().rest, path, options );
+	return request< T >( connection().rest, path, options );
 }
 
 /**
@@ -98,7 +120,7 @@ export function api< T >( path: string, options: RequestInit = {} ) {
  */
 export function coreApi< T >( path: string, options: RequestInit = {} ) {
 	return request< T >(
-		boot().rest.replace( '/front-dashboard', '' ),
+		connection().rest.replace( '/front-dashboard', '' ),
 		path,
 		options
 	);
