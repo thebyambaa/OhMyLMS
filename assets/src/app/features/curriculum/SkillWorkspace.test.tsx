@@ -116,7 +116,7 @@ beforeEach( () => {
 	vi.mocked( api.savePlacement ).mockReset();
 } );
 
-describe( 'Skill workspace', () => {
+describe( 'Skill tools', () => {
 	it( 'is a Content Hub › Skills section, also opened by the former comparison tab', async () => {
 		vi.mocked( api.readQueue ).mockResolvedValue( {
 			items: [],
@@ -126,7 +126,7 @@ describe( 'Skill workspace', () => {
 		} );
 		open( '/content-hub/curriculum/compare?tab=provenance' );
 		expect(
-			await screen.findByRole( 'heading', { name: 'Skill workspace' } )
+			await screen.findByRole( 'heading', { name: 'Skill tools' } )
 		).toBeInTheDocument();
 		expect(
 			screen.queryByRole( 'navigation', { name: 'Comparison sections' } )

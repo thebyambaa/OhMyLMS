@@ -216,35 +216,6 @@ p.ohmylms-title-actions .page-title-action:first-child {
 	margin-inline-start: 0;
 }
 
-.subsubsub.oml-engagement-sections {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--oml-space-1);
-	float: none;
-	margin: var(--oml-space-3) 0 0;
-}
-
-.oml-engagement-sections li {
-	margin: 0;
-}
-
-.oml-engagement-sections a {
-	display: block;
-	padding: var(--oml-space-1) var(--oml-space-3);
-	border-radius: var(--oml-radius-control);
-	color: var(--oml-text);
-}
-
-.oml-engagement-sections a:hover,
-.oml-engagement-sections a[aria-current="page"] {
-	background: var(--oml-surface);
-	color: var(--oml-primary);
-}
-
-.oml-engagement-sections + br {
-	display: none;
-}
-
 .oml-engagement-toolbar,
 .oml-engagement-search {
 	display: flex;

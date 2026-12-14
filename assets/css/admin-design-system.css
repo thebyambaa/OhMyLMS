@@ -727,7 +727,7 @@ html body.block-editor-page.is-fullscreen-mode #wpadminbar {
  * ---- App shell ----
  * The plugin's own pages (.ohmylms-admin-page) read as one application: a header row with the
  * page title on the left and its actions on the right, underlined tabs, section and status
- * filters as pills, and lists inside a card. The markup stays WordPress's (h1, .nav-tab-wrapper,
+ * filters as quiet text links, and lists inside a card. The markup stays WordPress's (h1, .nav-tab-wrapper,
  * .subsubsub, .wp-list-table).
  */
 body.oml-ds-branded .ohmylms-admin-page {
@@ -828,14 +828,18 @@ body.oml-ds-branded .ohmylms-admin-page > .nav-tab-wrapper .nav-tab-active:hover
 	font-weight: 600;
 }
 
-/* Sections and status filters: pills. The font size hides WordPress's "|" separators. */
+/*
+ * Sections and status filters: quiet text links, the current one in the brand color with a short
+ * underline. Navigation never uses pills or boxes (docs/DESIGN-LANGUAGE.md, rule 6). The font size
+ * hides WordPress's "|" separators.
+ */
 body.oml-ds-branded .ohmylms-admin-page .subsubsub {
 	color: transparent;
 	display: flex;
 	flex-wrap: wrap;
 	float: none;
 	font-size: 0;
-	gap: var(--oml-space-2);
+	gap: var(--oml-space-1) var(--oml-space-4);
 	margin: 0;
 	padding: 0;
 }
@@ -845,31 +849,46 @@ body.oml-ds-branded .ohmylms-admin-page .subsubsub li {
 	margin: 0;
 }
 
-body.oml-ds-branded .ohmylms-admin-page .subsubsub a {
-	background: var(--oml-surface);
-	border: 1px solid var(--oml-border);
-	border-radius: 999px;
-	color: var(--oml-text);
+body.oml-ds-branded .ohmylms-admin-page .subsubsub a,
+body.oml-ds-branded .ohmylms-admin-page .oml-section-nav a,
+body.oml-ds-branded .ohmylms-admin-page .oml-section-nav summary {
+	border-bottom: 2px solid transparent;
+	color: var(--oml-muted);
 	font-size: var(--oml-font-size-sm);
 	font-weight: 500;
 	line-height: var(--oml-line-normal);
-	padding: var(--oml-space-1) var(--oml-space-3);
+	padding: var(--oml-space-1) 0;
 	text-decoration: none;
 	transition:
-		background-color var(--oml-motion-fast),
 		border-color var(--oml-motion-fast),
 		color var(--oml-motion-fast);
 }
 
-body.oml-ds-branded .ohmylms-admin-page .subsubsub a:hover {
-	border-color: var(--oml-secondary);
-	color: var(--oml-primary);
+body.oml-ds-branded .ohmylms-admin-page .oml-section-nav a,
+body.oml-ds-branded .ohmylms-admin-page .oml-section-nav summary {
+	display: block;
 }
 
-body.oml-ds-branded .ohmylms-admin-page .subsubsub a.current {
-	background: var(--oml-primary-soft);
-	border-color: transparent;
+body.oml-ds-branded .ohmylms-admin-page .oml-section-nav summary {
+	cursor: pointer;
+	list-style: none;
+}
+
+body.oml-ds-branded .ohmylms-admin-page .oml-section-more a.current {
 	color: var(--oml-primary);
+	font-weight: 600;
+}
+
+body.oml-ds-branded .ohmylms-admin-page .subsubsub a:hover,
+body.oml-ds-branded .ohmylms-admin-page .oml-section-nav a:hover,
+body.oml-ds-branded .ohmylms-admin-page .oml-section-nav summary:hover {
+	color: var(--oml-heading);
+}
+
+body.oml-ds-branded .ohmylms-admin-page .subsubsub a.current,
+body.oml-ds-branded .ohmylms-admin-page .oml-section-nav > li > a.current {
+	border-bottom-color: var(--oml-primary);
+	color: var(--oml-heading);
 	font-weight: 600;
 }
 
@@ -877,6 +896,62 @@ body.oml-ds-branded .ohmylms-admin-page .subsubsub .count {
 	color: inherit;
 	font-weight: 400;
 	opacity: 0.75;
+}
+
+/* Section row under the tabs: the everyday sections, then the rest under "More". */
+body.oml-ds-branded .ohmylms-admin-page > .oml-section-nav {
+	align-items: flex-start;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--oml-space-1) var(--oml-space-4);
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+body.oml-ds-branded .ohmylms-admin-page .oml-section-nav li {
+	margin: 0;
+}
+
+body.oml-ds-branded .ohmylms-admin-page .oml-section-nav summary::-webkit-details-marker {
+	display: none;
+}
+
+body.oml-ds-branded .ohmylms-admin-page .oml-section-nav summary::after {
+	content: " \25BE";
+}
+
+body.oml-ds-branded .ohmylms-admin-page .oml-section-more {
+	position: relative;
+}
+
+body.oml-ds-branded .ohmylms-admin-page .oml-section-more ul {
+	background: var(--oml-surface);
+	border: 1px solid var(--oml-border);
+	border-radius: var(--oml-radius-control);
+	box-shadow: var(--oml-shadow-md);
+	list-style: none;
+	margin: var(--oml-space-1) 0 0;
+	min-width: 220px;
+	padding: var(--oml-space-2) var(--oml-space-3);
+	position: absolute;
+	z-index: var(--oml-z-dropdown, 100);
+}
+
+body.oml-ds-branded .ohmylms-admin-page .oml-section-nav a:focus-visible,
+body.oml-ds-branded .ohmylms-admin-page .oml-section-nav summary:focus-visible {
+	outline: 2px solid var(--oml-focus, var(--oml-primary));
+	outline-offset: 2px;
+}
+
+/* Field labels in sentence case: WordPress components print them in capitals. */
+body.oml-ds-branded .ohmylms-admin-page .components-base-control__label,
+body.oml-ds-branded .ohmylms-admin-page .components-input-control__label {
+	color: var(--oml-heading);
+	font-size: var(--oml-font-size-sm);
+	font-weight: 500;
+	letter-spacing: 0;
+	text-transform: none;
 }
 
 /* Lists: one card holding the filters, the toolbar and the table. */
@@ -913,14 +988,12 @@ body.oml-ds-branded .ohmylms-app .ohmylms-list-table .wp-list-table {
 }
 
 body.oml-ds-branded .ohmylms-app .ohmylms-list-table .wp-list-table thead :is(th, td) {
-	background: var(--oml-subtle);
+	background: none;
 	color: var(--oml-muted);
-	font-size: var(--oml-font-size-xs);
+	font-size: var(--oml-font-size-sm);
 	font-weight: 600;
-	letter-spacing: 0.04em;
 	padding-bottom: var(--oml-space-2);
 	padding-top: var(--oml-space-2);
-	text-transform: uppercase;
 }
 
 body.oml-ds-branded .ohmylms-app .ohmylms-list-table .wp-list-table thead a {
@@ -1019,76 +1092,6 @@ body.oml-ds-branded .ohmylms-app .ohmylms-dashboard-widget .postbox-header .hndl
 	color: var(--oml-heading);
 	font-size: var(--oml-font-size-md);
 	font-weight: 600;
-}
-
-/* Curriculum: everyday skill tasks, with specialist tools tucked away. */
-#ohmylms-admin-sections.oml-skill-navigation {
-	display: flex;
-	align-items: flex-start;
-	flex-wrap: wrap;
-	gap: 8px;
-	margin: 16px 0;
-	padding: 0;
-	list-style: none;
-}
-
-#ohmylms-admin-sections.oml-skill-navigation > li {
-	margin: 0;
-}
-
-#ohmylms-admin-sections.oml-skill-navigation a,
-#ohmylms-admin-sections.oml-skill-navigation summary {
-	display: block;
-	padding: 8px 12px;
-	border: 1px solid transparent;
-	border-radius: 4px;
-	font-size: 13px;
-	line-height: 20px;
-	text-decoration: none;
-}
-
-#ohmylms-admin-sections.oml-skill-navigation a.current {
-	background: var(--oml-surface);
-	border-color: var(--oml-border);
-	color: var(--oml-text);
-	font-weight: 600;
-}
-
-#ohmylms-admin-sections.oml-skill-navigation summary {
-	display: list-item;
-	cursor: pointer;
-	color: var(--oml-muted);
-}
-
-#ohmylms-admin-sections .oml-skill-advanced {
-	position: relative;
-}
-
-#ohmylms-admin-sections .oml-skill-advanced ul {
-	position: absolute;
-	z-index: 20;
-	min-width: 190px;
-	margin: 4px 0 0;
-	padding: 6px;
-	border: 1px solid var(--oml-border);
-	border-radius: 6px;
-	background: var(--oml-surface);
-	list-style: none;
-}
-
-#ohmylms-admin-sections .oml-skill-advanced li {
-	margin: 0;
-}
-
-#ohmylms-admin-sections.oml-skill-navigation a:hover,
-#ohmylms-admin-sections.oml-skill-navigation summary:hover {
-	background: var(--oml-subtle);
-}
-
-#ohmylms-admin-sections.oml-skill-navigation a:focus-visible,
-#ohmylms-admin-sections.oml-skill-navigation summary:focus-visible {
-	outline: 2px solid var(--oml-primary);
-	outline-offset: 2px;
 }
 
 /* Payment gateway settings. */

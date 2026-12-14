@@ -121,7 +121,7 @@ function Courses( { source }: { source: string } ) {
 						},
 						{
 							id: 'migration',
-							label: __( 'Migration', 'ohmylms' ),
+							label: __( 'Import from another LMS', 'ohmylms' ),
 							render: ( course ) =>
 								null === course.migrated_to ? (
 									<Button
@@ -219,7 +219,7 @@ function Migration() {
 
 	return (
 		<>
-			<h3>{ __( 'Migration', 'ohmylms' ) }</h3>
+			<h3>{ __( 'Import from another LMS', 'ohmylms' ) }</h3>
 			<p>
 				{ __(
 					'Copy courses from another LMS plugin. Each course becomes a new draft; the source plugin must be active.',

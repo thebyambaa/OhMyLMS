@@ -54,9 +54,9 @@ function dripLabel( type: Drip[ 'type' ] ): string {
 		case 'specific-date':
 			return __( 'On a date', 'ohmylms' );
 		case 'cohort-start':
-			return __( 'When the cohort starts', 'ohmylms' );
+			return __( 'When the group starts', 'ohmylms' );
 		case 'cohort-from-x-days':
-			return __( 'Days after the cohort starts', 'ohmylms' );
+			return __( 'Days after the group starts', 'ohmylms' );
 		default:
 			return __( 'Days after enrolment', 'ohmylms' );
 	}

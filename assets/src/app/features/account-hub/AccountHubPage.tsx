@@ -26,7 +26,7 @@ const LABELS: Record< TabId, string > = {
 	classes: __( 'Classes', 'ohmylms' ),
 	teachers: __( 'Teachers', 'ohmylms' ),
 	parents: __( 'Parents', 'ohmylms' ),
-	users: __( 'All accounts', 'ohmylms' ),
+	users: __( 'Everyone', 'ohmylms' ),
 };
 
 const PANELS: Record< TabId, ComponentType > = {

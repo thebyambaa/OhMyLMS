@@ -25,6 +25,44 @@ were not rerun during this status review.
    `--oml-on-primary`, progress bars carry `role="progressbar"` and a label, disabled controls use the
    muted tokens.
 
+## Admin screens: plain and minimal
+
+The admin is for teachers and course authors, not developers. Every admin screen answers three questions
+at a glance: where am I, what is this for, and what do I do next. These rules apply to every screen in
+`includes/Admin/AdminNavigation.php` and `assets/src/app`:
+
+1. **Say it the way a teacher would.** Everyday words, no internal names, symbols (×) or abbreviations.
+   Use the glossary below for new labels.
+2. **The title is what you clicked.** A page heading repeats its menu entry (`AdminNavigation::page_title()`).
+3. **One main action per screen.** The first title action is the filled button; others are secondary.
+4. **At most seven choices in a row.** Rarely used sections go under "More"
+   (`AdminNavigation::folded_sections()`).
+5. **Advanced things wait until asked.** Developer and admin-only tools sit behind the fold.
+6. **One tab style, one level each.** Tabs are underlined words; sections and status filters are quiet text
+   links with the current one underlined. No pills or boxes for navigation.
+7. **One sentence of help** in muted text under the title.
+8. **Empty means "start here":** say what will appear and offer the one button that adds the first item.
+9. **Less ink:** sentence-case column headings and field labels, few borders, one accent color.
+10. **Safe defaults, words over codes.**
+
+Labels change; stored names do not. Post types, REST routes, hooks, page slugs, tab and section ids and
+saved settings keep their names, so only on-screen text and translations change.
+
+| Avoid | Use |
+| --- | --- |
+| Progress book | Progress |
+| Work, Course × Students, Roster × Assignments, Student transcript, Org roll-up | Grades: By course, By class, By student, School summary |
+| Curriculum (as the Skills page title), Skill library, Assessments (skills) | Skills, All skills, Skill checks |
+| Skill connections, Skill organization, Source review, Advanced tools | Where skills are used, Arrange skills, Check sources, More tools |
+| Question bank, Import review | Questions, Review imports |
+| Cohort, All accounts, Roster | Group, Everyone, Class list or Students |
+| Engagement, Gamification, XP and mastery, Automations, Sessions | Rewards, Points and badges, Experience points, Automatic actions, Live classes |
+| Commerce, Payment gateways | Sales, Payment methods |
+| Design system, Hub icons, Permalinks, Migration, At-risk learners, Course archive, Setup | Colors and style, Student home icons, Web addresses, Import from another LMS, Students who need help, Course list page, Setup guide |
+
+Kept because teachers already use them: Syllabus, Mastery, Portfolio, Letter grades. Webhooks stays for
+developers, under Settings.
+
 ## Color roles
 
 | Role | Tokens | Use for |

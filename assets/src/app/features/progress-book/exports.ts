@@ -20,7 +20,7 @@ export function courseCsv( grid: CourseGrid ): string {
 			__( 'Learner', 'ohmylms' ),
 			__( 'Enrolment status', 'ohmylms' ),
 			__( 'Source', 'ohmylms' ),
-			__( 'Rosters', 'ohmylms' ),
+			__( 'Classes', 'ohmylms' ),
 			__( 'Total %', 'ohmylms' ),
 			__( 'Letter', 'ohmylms' ),
 			__( 'Computed total %', 'ohmylms' ),

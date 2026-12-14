@@ -150,7 +150,7 @@ export function AtRiskForm( {
 
 	return (
 		<FormFrame
-			title={ __( 'At-risk learners', 'ohmylms' ) }
+			title={ __( 'Students who need help', 'ohmylms' ) }
 			description={ __(
 				'Rules that flag learners in the dashboard’s At-risk learners widget. A learner is high risk when two or more rules match or one reaches its high-risk threshold, and on watch when one rule matches.',
 				'ohmylms'

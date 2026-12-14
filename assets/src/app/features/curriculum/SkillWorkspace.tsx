@@ -31,7 +31,7 @@ export default function SkillWorkspace() {
 		) ?? 'mappings';
 	return (
 		<>
-			<h2>{ __( 'Skill workspace', 'ohmylms' ) }</h2>
+			<h2>{ __( 'Skill tools', 'ohmylms' ) }</h2>
 			<Section section={ section } />
 		</>
 	);

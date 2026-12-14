@@ -31,7 +31,7 @@ export function PermalinkForm( {
 	const draft = state.draft;
 	return (
 		<FormFrame
-			title={ __( 'Permalinks', 'ohmylms' ) }
+			title={ __( 'Web addresses', 'ohmylms' ) }
 			description={ __(
 				'URL bases of courses and their content. Use lower-case letters, numbers, hyphens and underscores; separate parts with a slash.',
 				'ohmylms'

@@ -56,7 +56,7 @@ beforeEach( () => {
 describe( 'cohorts panel', () => {
 	it( 'is a Commerce tab with its own list, also opened by the former Memberships panel address', async () => {
 		show( '/memberships?panel=cohorts' );
-		const table = await screen.findByRole( 'table', { name: 'Cohorts' } );
+		const table = await screen.findByRole( 'table', { name: 'Groups' } );
 		expect(
 			within( table ).getByText( 'Spring batch' )
 		).toBeInTheDocument();
@@ -70,15 +70,13 @@ describe( 'cohorts panel', () => {
 	it( 'validates a new cohort before sending anything', async () => {
 		const user = userEvent.setup();
 		show( '/cohorts' );
-		await screen.findByRole( 'table', { name: 'Cohorts' } );
-		await user.click(
-			screen.getByRole( 'button', { name: 'Add cohort' } )
-		);
+		await screen.findByRole( 'table', { name: 'Groups' } );
+		await user.click( screen.getByRole( 'button', { name: 'Add group' } ) );
 		const dialog = await screen.findByRole( 'dialog', {
-			name: 'Add cohort',
+			name: 'Add group',
 		} );
 		await user.click(
-			within( dialog ).getByRole( 'button', { name: 'Create cohort' } )
+			within( dialog ).getByRole( 'button', { name: 'Create group' } )
 		);
 		expect(
 			within( dialog ).getByText( 'Enter the start date.' )
@@ -98,7 +96,7 @@ describe( 'cohorts panel', () => {
 		// The former address keeps the rest of its query.
 		show( '/memberships?panel=cohorts&cohort=5' );
 		const table = await screen.findByRole( 'table', {
-			name: 'Cohort members',
+			name: 'Group members',
 		} );
 		expect(
 			within( table ).getByText( 'Ada Lovelace' )
@@ -107,7 +105,7 @@ describe( 'cohorts panel', () => {
 		expect( api.getCohort ).toHaveBeenCalledWith( 5, expect.anything() );
 		await user.click(
 			within( table ).getByRole( 'button', {
-				name: 'Remove Ada Lovelace from the cohort',
+				name: 'Remove Ada Lovelace from the group',
 			} )
 		);
 		const dialog = await screen.findByRole( 'dialog', {

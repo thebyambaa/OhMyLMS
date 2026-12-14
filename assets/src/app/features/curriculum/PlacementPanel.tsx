@@ -54,9 +54,7 @@ export function PlacementPanel() {
 	const request = useRequest( load );
 	return (
 		<section aria-labelledby="oml-ws-placement">
-			<h3 id="oml-ws-placement">
-				{ __( 'Skill organization', 'ohmylms' ) }
-			</h3>
+			<h3 id="oml-ws-placement">{ __( 'Arrange skills', 'ohmylms' ) }</h3>
 			<p>
 				{ __(
 					'Place each shared skill in a domain (strand) and the levels it is learned at. The skill map, AI matching and guidance read these placements.',

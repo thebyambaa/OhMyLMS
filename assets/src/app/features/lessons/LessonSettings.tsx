@@ -15,8 +15,8 @@ import { DRIP_TYPES, type Drip, type Lesson, type MediaField } from './model';
 const DRIP_LABELS: Record< Drip[ 'type' ], () => string > = {
 	'enrollment-from-x-days': () => __( 'Days after enrollment', 'ohmylms' ),
 	'specific-date': () => __( 'On a specific date', 'ohmylms' ),
-	'cohort-start': () => __( 'At cohort start', 'ohmylms' ),
-	'cohort-from-x-days': () => __( 'Days after cohort start', 'ohmylms' ),
+	'cohort-start': () => __( 'When the group starts', 'ohmylms' ),
+	'cohort-from-x-days': () => __( 'Days after the group starts', 'ohmylms' ),
 };
 
 /**

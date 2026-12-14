@@ -111,8 +111,8 @@ export function CohortForm( {
 		<Modal
 			title={
 				cohort
-					? __( 'Edit cohort', 'ohmylms' )
-					: __( 'Add cohort', 'ohmylms' )
+					? __( 'Edit group', 'ohmylms' )
+					: __( 'Add group', 'ohmylms' )
 			}
 			onRequestClose={ () => ! operation.busy && onClose() }
 			shouldCloseOnClickOutside={ false }
@@ -237,7 +237,7 @@ export function CohortForm( {
 					'enrollmentEnd',
 					'enrollment_end',
 					__( 'Enrolment deadline (optional)', 'ohmylms' ),
-					__( 'After this date the cohort takes no one.', 'ohmylms' )
+					__( 'After this date the group takes no one.', 'ohmylms' )
 				) }
 				<TextControl
 					__nextHasNoMarginBottom
@@ -296,8 +296,8 @@ export function CohortForm( {
 					disabled={ operation.busy }
 				>
 					{ cohort
-						? __( 'Save cohort', 'ohmylms' )
-						: __( 'Create cohort', 'ohmylms' ) }
+						? __( 'Save group', 'ohmylms' )
+						: __( 'Create group', 'ohmylms' ) }
 				</Button>{ ' ' }
 				<Button
 					variant="tertiary"

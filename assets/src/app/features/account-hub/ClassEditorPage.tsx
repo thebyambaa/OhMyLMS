@@ -324,8 +324,8 @@ function Members( {
 	const archived = 'archived' === item.status;
 
 	return (
-		<section aria-label={ __( 'Class roster', 'ohmylms' ) }>
-			<h3>{ __( 'Roster', 'ohmylms' ) }</h3>
+		<section aria-label={ __( 'Class list', 'ohmylms' ) }>
+			<h3>{ __( 'Students', 'ohmylms' ) }</h3>
 			{ operation.error && (
 				<Notice status="error" isDismissible={ false }>
 					{ operation.error }
@@ -335,12 +335,12 @@ function Members( {
 				loading={ request.loading }
 				error={ request.error }
 				total={ data.total }
-				loadingText={ __( 'Loading roster…', 'ohmylms' ) }
+				loadingText={ __( 'Loading the class list…', 'ohmylms' ) }
 				emptyText={ __( 'Nobody is in this class yet.', 'ohmylms' ) }
 				onRetry={ request.retry }
 			>
 				<ListTable
-					caption={ __( 'Class roster', 'ohmylms' ) }
+					caption={ __( 'Class list', 'ohmylms' ) }
 					rows={ data.items }
 					rowKey={ ( member ) => member.id }
 					busy={ operation.busy }
@@ -436,7 +436,7 @@ function AddMembers( {
 			</p>
 			<form
 				role="search"
-				aria-label={ __( 'Search the school roster', 'ohmylms' ) }
+				aria-label={ __( 'Search students in this school', 'ohmylms' ) }
 				onSubmit={ ( event ) => {
 					event.preventDefault();
 					setQuery( text.trim() );
@@ -457,7 +457,7 @@ function AddMembers( {
 					onChange={ setText }
 				/>
 				<Button type="submit" variant="secondary">
-					{ __( 'Search roster', 'ohmylms' ) }
+					{ __( 'Search students', 'ohmylms' ) }
 				</Button>
 			</form>
 			{ operation.error && (
@@ -472,7 +472,7 @@ function AddMembers( {
 			) }
 			{ results.data &&
 				( results.data.items.length ? (
-					<ul aria-label={ __( 'Roster matches', 'ohmylms' ) }>
+					<ul aria-label={ __( 'Matching students', 'ohmylms' ) }>
 						{ results.data.items.map( ( person ) => (
 							<li key={ person.id }>
 								{ person.display_name }{ ' ' }

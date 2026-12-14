@@ -370,7 +370,7 @@ describe( 'XP and mastery tab', () => {
 		expect( screen.getByRole( 'tab', { name: 'Streaks' } ) ).toHaveFocus();
 		await user.keyboard( '{ArrowRight}' );
 		expect(
-			screen.getByRole( 'tab', { name: 'XP and mastery' } )
+			screen.getByRole( 'tab', { name: 'Experience points' } )
 		).toHaveAttribute( 'aria-selected', 'true' );
 		expect(
 			await screen.findByRole( 'form', { name: 'Mastery model' } )

@@ -132,7 +132,7 @@ export function PaymentGatewaysForm( {
 		>
 			<header>
 				<h2 id="oml-payment-heading">
-					{ __( 'Payment gateways', 'ohmylms' ) }
+					{ __( 'Payment methods', 'ohmylms' ) }
 				</h2>
 				<p>
 					{ __(

@@ -8,7 +8,7 @@ import type { FeatureDefinition } from '../types';
  */
 export const gamification: FeatureDefinition = {
 	id: 'gamification',
-	title: __( 'Gamification', 'ohmylms' ),
+	title: __( 'Points and badges', 'ohmylms' ),
 	path: '/gamification',
 	group: 'engagement',
 	tab: 'gamification',

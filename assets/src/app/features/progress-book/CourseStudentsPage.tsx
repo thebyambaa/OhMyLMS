@@ -190,8 +190,8 @@ export default function CourseStudentsPage() {
 				},
 				{
 					key: 'rosters',
-					label: __( 'Rosters', 'ohmylms' ),
-					header: __( 'Rosters', 'ohmylms' ),
+					label: __( 'Classes', 'ohmylms' ),
+					header: __( 'Classes', 'ohmylms' ),
 				},
 				{
 					key: 'total',
@@ -415,7 +415,7 @@ export default function CourseStudentsPage() {
 								</option>
 								{ data && data.classes.length > 0 && (
 									<optgroup
-										label={ __( 'One roster', 'ohmylms' ) }
+										label={ __( 'One class', 'ohmylms' ) }
 									>
 										{ data.classes.map( ( item ) => (
 											<option

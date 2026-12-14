@@ -214,7 +214,7 @@ export function DesignSystemForm( {
 
 	return (
 		<FormFrame
-			title={ __( 'Design system', 'ohmylms' ) }
+			title={ __( 'Colors and style', 'ohmylms' ) }
 			description={ __(
 				'Colours, button roundness and spacing of OhMyLMS screens. The WordPress preset keeps admin screens in each user’s WordPress admin colour scheme; the other presets brand admin screens too. The palette always brands learner pages.',
 				'ohmylms'

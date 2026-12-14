@@ -146,7 +146,7 @@ export function areaLabel( id: AreaId ): string {
 		lessons: __( 'Lessons', 'ohmylms' ),
 		quizzes: __( 'Quizzes', 'ohmylms' ),
 		exams: __( 'Exams', 'ohmylms' ),
-		'question-bank': __( 'Question bank', 'ohmylms' ),
+		'question-bank': __( 'Questions', 'ohmylms' ),
 		assignments: __( 'Assignments', 'ohmylms' ),
 		skills: __( 'Skills', 'ohmylms' ),
 		curriculum: __( 'Curriculum', 'ohmylms' ),

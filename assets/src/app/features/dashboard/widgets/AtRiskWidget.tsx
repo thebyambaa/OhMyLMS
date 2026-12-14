@@ -148,7 +148,7 @@ export default function AtRiskWidget( { context }: DashboardWidgetProps ) {
 	return (
 		<WidgetCard
 			id="at-risk"
-			title={ __( 'At-risk learners', 'ohmylms' ) }
+			title={ __( 'Students who need help', 'ohmylms' ) }
 			meta={ meta }
 			loading={ request.loading }
 			error={ request.error }

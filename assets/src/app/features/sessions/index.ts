@@ -5,7 +5,7 @@ import type { FeatureDefinition } from '../types';
 /** Live session list at `#/sessions`. */
 export const sessions: FeatureDefinition = {
 	id: 'sessions',
-	title: __( 'Sessions', 'ohmylms' ),
+	title: __( 'Live classes', 'ohmylms' ),
 	path: '/sessions',
 	group: 'engagement',
 	tab: 'sessions',

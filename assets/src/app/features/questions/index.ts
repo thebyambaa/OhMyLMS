@@ -5,7 +5,7 @@ import type { FeatureDefinition } from '../types';
 /** Question bank list at `#/content-hub/question-bank`. */
 export const questions: FeatureDefinition = {
 	id: 'questions',
-	title: __( 'Question bank', 'ohmylms' ),
+	title: __( 'Questions', 'ohmylms' ),
 	path: '/content-hub/question-bank',
 	group: 'content',
 	tab: 'question-bank',

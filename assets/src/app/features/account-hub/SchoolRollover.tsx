@@ -400,7 +400,7 @@ export function SchoolRollover( {
 										{ __( 'Students', 'ohmylms' ) }
 									</th>
 									<th scope="col" className="num">
-										{ __( 'Roster enrolments', 'ohmylms' ) }
+										{ __( 'Class enrolments', 'ohmylms' ) }
 									</th>
 								</tr>
 							</thead>

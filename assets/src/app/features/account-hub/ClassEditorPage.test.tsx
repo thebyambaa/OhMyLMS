@@ -88,7 +88,7 @@ describe( 'ClassEditorPage', () => {
 			screen.getByRole( 'link', { name: '← North School' } )
 		).toHaveAttribute( 'href', '/account-hub/schools/3' );
 		const table = await screen.findByRole( 'table', {
-			name: 'Class roster',
+			name: 'Class list',
 		} );
 		const rows = within( table ).getAllByRole( 'row' );
 		expect( within( rows[ 1 ]! ).getByText( 'Teacher' ) ).toBeVisible();
@@ -121,7 +121,7 @@ describe( 'ClassEditorPage', () => {
 		const user = userEvent.setup();
 		renderEditor();
 		const search = await screen.findByRole( 'search', {
-			name: 'Search the school roster',
+			name: 'Search students in this school',
 		} );
 		await user.selectOptions(
 			within( search ).getByRole( 'combobox', { name: 'Add as' } ),
@@ -132,7 +132,7 @@ describe( 'ClassEditorPage', () => {
 			'Bo'
 		);
 		await user.click(
-			within( search ).getByRole( 'button', { name: 'Search roster' } )
+			within( search ).getByRole( 'button', { name: 'Search students' } )
 		);
 		await user.click(
 			await screen.findByRole( 'button', {
@@ -169,7 +169,7 @@ describe( 'ClassEditorPage', () => {
 		const user = userEvent.setup();
 		renderEditor();
 		await user.click(
-			await screen.findByRole( 'button', { name: 'Search roster' } )
+			await screen.findByRole( 'button', { name: 'Search students' } )
 		);
 		await user.click(
 			await screen.findByRole( 'button', {
@@ -244,7 +244,9 @@ describe( 'ClassEditorPage', () => {
 			screen.getByRole( 'textbox', { name: 'Class name' } )
 		).toBeDisabled();
 		expect(
-			screen.queryByRole( 'search', { name: 'Search the school roster' } )
+			screen.queryByRole( 'search', {
+				name: 'Search students in this school',
+			} )
 		).toBeNull();
 		await user.click(
 			screen.getByRole( 'button', { name: 'Restore class' } )

@@ -47,10 +47,10 @@ describe( 'All accounts tab', () => {
 	it( 'lists accounts with roles and offers edit only where the server allows', async () => {
 		renderTab();
 		expect(
-			screen.getByRole( 'tab', { name: 'All accounts' } )
+			screen.getByRole( 'tab', { name: 'Everyone' } )
 		).toHaveAttribute( 'aria-selected', 'true' );
 		const table = await screen.findByRole( 'table', {
-			name: 'All accounts',
+			name: 'Everyone',
 		} );
 		const rows = within( table ).getAllByRole( 'row' );
 		expect(
@@ -77,7 +77,7 @@ describe( 'All accounts tab', () => {
 	it( 'filters and searches from the first page', async () => {
 		const user = userEvent.setup();
 		renderTab();
-		await screen.findByRole( 'table', { name: 'All accounts' } );
+		await screen.findByRole( 'table', { name: 'Everyone' } );
 		await waitFor( () =>
 			expect(
 				screen.getByRole( 'link', { name: 'Teacher' } )
@@ -122,7 +122,7 @@ describe( 'All accounts tab', () => {
 		} );
 		const user = userEvent.setup();
 		renderTab();
-		await screen.findByRole( 'table', { name: 'All accounts' } );
+		await screen.findByRole( 'table', { name: 'Everyone' } );
 		await user.click(
 			await screen.findByRole( 'button', { name: 'Add account' } )
 		);
@@ -175,7 +175,7 @@ describe( 'All accounts tab', () => {
 			can_create: false,
 		} );
 		renderTab();
-		await screen.findByRole( 'table', { name: 'All accounts' } );
+		await screen.findByRole( 'table', { name: 'Everyone' } );
 		await waitFor( () =>
 			expect( api.getAccountOptions ).toHaveBeenCalled()
 		);
@@ -290,7 +290,7 @@ describe( 'All accounts tab', () => {
 		).toBeVisible();
 		await user.click( screen.getByRole( 'button', { name: 'Try again' } ) );
 		expect(
-			await screen.findByRole( 'table', { name: 'All accounts' } )
+			await screen.findByRole( 'table', { name: 'Everyone' } )
 		).toBeVisible();
 	} );
 } );

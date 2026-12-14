@@ -35,7 +35,7 @@ function kindLabel( kind: string ) {
 	return (
 		{
 			syllabus: __( 'Syllabus analysis', 'ohmylms' ),
-			placement: __( 'Skill organization', 'ohmylms' ),
+			placement: __( 'Arrange skills', 'ohmylms' ),
 			links: __( 'Prerequisites and links', 'ohmylms' ),
 			course: __( 'Course content', 'ohmylms' ),
 			new_skill: __( 'New shared skill', 'ohmylms' ),

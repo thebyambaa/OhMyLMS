@@ -154,7 +154,7 @@ describe( 'Payment gateways tab', () => {
 		await user.type( title, 'Pay by card' );
 		await user.type( secret, 'sk_test_new' );
 		expect(
-			screen.getByRole( 'tab', { name: 'Payment gateways (unsaved)' } )
+			screen.getByRole( 'tab', { name: 'Payment methods (unsaved)' } )
 		).toBeInTheDocument();
 		vi.mocked( gateways.saveGateway ).mockResolvedValue( {
 			gateway: {
@@ -304,7 +304,7 @@ describe( 'Design system tab', () => {
 		const user = userEvent.setup();
 		renderTab( 'design-system' );
 		const form = await screen.findByRole( 'form', {
-			name: 'Design system',
+			name: 'Colors and style',
 		} );
 		expect( within( form ).getByLabelText( 'Preset' ) ).toHaveValue(
 			'wordpress'
@@ -350,7 +350,7 @@ describe( 'Design system tab', () => {
 		const user = userEvent.setup();
 		renderTab( 'design-system' );
 		const form = await screen.findByRole( 'form', {
-			name: 'Design system',
+			name: 'Colors and style',
 		} );
 		const link = within( form ).getByLabelText( 'Link' );
 		await user.clear( link );
@@ -381,7 +381,7 @@ describe( 'Design system tab', () => {
 		const user = userEvent.setup();
 		renderTab( 'design-system' );
 		const form = await screen.findByRole( 'form', {
-			name: 'Design system',
+			name: 'Colors and style',
 		} );
 		await user.click(
 			within( form ).getByRole( 'checkbox', {
@@ -410,7 +410,9 @@ describe( 'Hub icons tab', () => {
 		const media = mockMediaFrame();
 		onTestFinished( media.restore );
 		renderTab( 'hub-icons' );
-		const form = await screen.findByRole( 'form', { name: 'Hub icons' } );
+		const form = await screen.findByRole( 'form', {
+			name: 'Student home icons',
+		} );
 		await user.click(
 			within( form ).getByRole( 'button', {
 				name: 'Choose an image for Lesson',

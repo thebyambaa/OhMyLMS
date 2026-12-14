@@ -9,7 +9,7 @@ import type { FeatureDefinition } from '../types';
  */
 export const setup: FeatureDefinition = {
 	id: 'setup',
-	title: __( 'Setup', 'ohmylms' ),
+	title: __( 'Setup guide', 'ohmylms' ),
 	path: '/setup',
 	group: 'settings',
 	tab: 'setup',

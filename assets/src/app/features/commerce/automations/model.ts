@@ -415,7 +415,7 @@ export function validateRule(
 			errors[ key( 'course_id' ) ] = __( 'Choose a course.', 'ohmylms' );
 		}
 		if ( 'add_to_cohort' === action.type && ! action.cohort_id ) {
-			errors[ key( 'cohort_id' ) ] = __( 'Choose a cohort.', 'ohmylms' );
+			errors[ key( 'cohort_id' ) ] = __( 'Choose a group.', 'ohmylms' );
 		}
 		if ( 'grant_membership' === action.type && ! action.membership_id ) {
 			errors[ key( 'membership_id' ) ] = __(

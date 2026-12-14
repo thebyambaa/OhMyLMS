@@ -39,7 +39,7 @@ export const orderDetail: FeatureDefinition = {
 /** Account Hub › Cohorts at `#/cohorts` (`cohort=<id>` opens one); formerly Commerce › Cohorts and `/memberships?panel=cohorts`. */
 export const cohorts: FeatureDefinition = {
 	id: 'cohorts',
-	title: __( 'Cohorts', 'ohmylms' ),
+	title: __( 'Groups', 'ohmylms' ),
 	path: '/cohorts',
 	group: 'accounts',
 	tab: 'cohorts',
@@ -55,7 +55,7 @@ export const cohorts: FeatureDefinition = {
 /** Engagement › Automations at `#/automations` (`rule=`, `show=log`); formerly Commerce › Automations and `/memberships?panel=automations`. */
 export const automations: FeatureDefinition = {
 	id: 'automations',
-	title: __( 'Automations', 'ohmylms' ),
+	title: __( 'Automatic actions', 'ohmylms' ),
 	path: '/automations',
 	group: 'engagement',
 	tab: 'automations',

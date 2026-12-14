@@ -40,7 +40,7 @@ const LABELS: Record< TabId, string > = {
 	levels: __( 'Levels', 'ohmylms' ),
 	badges: __( 'Badges', 'ohmylms' ),
 	streaks: __( 'Streaks', 'ohmylms' ),
-	xp: __( 'XP and mastery', 'ohmylms' ),
+	xp: __( 'Experience points', 'ohmylms' ),
 	leaderboard: __( 'Leaderboard', 'ohmylms' ),
 	rewards: __( 'Rewards', 'ohmylms' ),
 };

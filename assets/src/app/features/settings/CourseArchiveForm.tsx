@@ -64,7 +64,7 @@ export function CourseArchiveForm( {
 
 	return (
 		<FormFrame
-			title={ __( 'Course archive', 'ohmylms' ) }
+			title={ __( 'Course list page', 'ohmylms' ) }
 			description={ __(
 				'Layout of the course archive page and the default look of course list blocks and widgets.',
 				'ohmylms'

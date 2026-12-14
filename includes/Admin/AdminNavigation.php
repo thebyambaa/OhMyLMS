@@ -105,15 +105,15 @@ final class AdminNavigation {
 			'general'             => __( 'General', 'ohmylms' ),
 			'branding'            => __( 'Branding', 'ohmylms' ),
 			'account-and-privacy' => __( 'Account and privacy', 'ohmylms' ),
-			'permalink'           => __( 'Permalinks', 'ohmylms' ),
+			'permalink'           => __( 'Web addresses', 'ohmylms' ),
 			'advanced'            => __( 'Advanced', 'ohmylms' ),
-			'design-system'       => __( 'Design system', 'ohmylms' ),
+			'design-system'       => __( 'Colors and style', 'ohmylms' ),
 			'fonts'               => __( 'Fonts', 'ohmylms' ),
-			'course-archive'      => __( 'Course archive', 'ohmylms' ),
+			'course-archive'      => __( 'Course list page', 'ohmylms' ),
 			'quiz-design'         => __( 'Quiz design', 'ohmylms' ),
-			'hub-icons'           => __( 'Hub icons', 'ohmylms' ),
-			'migration'           => __( 'Migration', 'ohmylms' ),
-			'at-risk'             => __( 'At-risk learners', 'ohmylms' ),
+			'hub-icons'           => __( 'Student home icons', 'ohmylms' ),
+			'migration'           => __( 'Import from another LMS', 'ohmylms' ),
+			'at-risk'             => __( 'Students who need help', 'ohmylms' ),
 			'grade-scale'         => __( 'Letter grades', 'ohmylms' ),
 		);
 		$groups            = array(
@@ -154,12 +154,12 @@ final class AdminNavigation {
 						'capability' => 'edit_posts',
 					),
 					'question-bank' => array(
-						'label'      => __( 'Question bank', 'ohmylms' ),
+						'label'      => __( 'Questions', 'ohmylms' ),
 						'capability' => 'edit_posts',
 						'sections'   => array(
-							''              => __( 'Questions', 'ohmylms' ),
+							''              => __( 'All questions', 'ohmylms' ),
 							'import-review' => array(
-								'label'  => __( 'Import review', 'ohmylms' ),
+								'label'  => __( 'Review imports', 'ohmylms' ),
 								'render' => array( ImportPage::class, 'render' ),
 							),
 						),
@@ -189,7 +189,7 @@ final class AdminNavigation {
 			),
 			'progress-book'  => array(
 				'page'  => 'ohmylms-progress-book',
-				'label' => __( 'Progress book', 'ohmylms' ),
+				'label' => __( 'Progress', 'ohmylms' ),
 				'tabs'  => array(
 					// Skills, Work and Portfolio: what learners can do, what was assigned and reviewed, and the work
 					// that shows their thinking.
@@ -198,13 +198,13 @@ final class AdminNavigation {
 						'capability' => \OhMyLMS\ProgressBook\Access::CAPABILITY,
 					),
 					'work'      => array(
-						'label'      => __( 'Work', 'ohmylms' ),
+						'label'      => __( 'Grades', 'ohmylms' ),
 						'capability' => \OhMyLMS\ProgressBook\Access::CAPABILITY,
 						'sections'   => array(
-							''        => __( 'Course × Students', 'ohmylms' ),
-							'roster'  => __( 'Roster × Assignments', 'ohmylms' ),
-							'student' => __( 'Student transcript', 'ohmylms' ),
-							'rollup'  => __( 'Org roll-up', 'ohmylms' ),
+							''        => __( 'By course', 'ohmylms' ),
+							'roster'  => __( 'By class', 'ohmylms' ),
+							'student' => __( 'By student', 'ohmylms' ),
+							'rollup'  => __( 'School summary', 'ohmylms' ),
 						),
 					),
 					'portfolio' => array(
@@ -215,21 +215,21 @@ final class AdminNavigation {
 			),
 			'curriculum' => array(
 				'page'  => 'ohmylms-curriculum',
-				'label' => __( 'Curriculum', 'ohmylms' ),
+				'label' => __( 'Skills', 'ohmylms' ),
 				'tabs'  => array(
 					'workspace' => array( 'label' => __( 'Curriculum', 'ohmylms' ) ),
 					'tools'     => array(
 						'label'      => __( 'Skills', 'ohmylms' ),
 						'capability' => 'edit_posts',
 						'sections'   => array(
-							''            => __( 'Skill library', 'ohmylms' ),
+							''            => __( 'All skills', 'ohmylms' ),
 							// School staff open the read-only map too; its learner overlays are scoped server-side.
 							'skill-map'   => array(
 								'label'      => __( 'Skill map', 'ohmylms' ),
 								'capability' => \OhMyLMS\Dashboard\Access::CAPABILITY,
 							),
 							'assessments' => array(
-								'label'  => __( 'Assessments', 'ohmylms' ),
+								'label'  => __( 'Skill checks', 'ohmylms' ),
 								'render' => array( SkillAssessmentPage::class, 'render' ),
 							),
 							'ai-runs'     => array(
@@ -238,15 +238,15 @@ final class AdminNavigation {
 							),
 							// The skill workspace, whose endpoints need the curriculum administrator.
 							'mappings'    => array(
-								'label'      => __( 'Skill connections', 'ohmylms' ),
+								'label'      => __( 'Where skills are used', 'ohmylms' ),
 								'capability' => self::CAPABILITY,
 							),
 							'placement'   => array(
-								'label'      => __( 'Skill organization', 'ohmylms' ),
+								'label'      => __( 'Arrange skills', 'ohmylms' ),
 								'capability' => self::CAPABILITY,
 							),
 							'provenance'  => array(
-								'label'      => __( 'Source review', 'ohmylms' ),
+								'label'      => __( 'Check sources', 'ohmylms' ),
 								'capability' => self::CAPABILITY,
 							),
 							'subjects'    => array(
@@ -266,13 +266,13 @@ final class AdminNavigation {
 					'classes'  => array( 'label' => __( 'Classes', 'ohmylms' ) ),
 					'teachers' => array( 'label' => __( 'Teachers', 'ohmylms' ) ),
 					'parents'  => array( 'label' => __( 'Parents', 'ohmylms' ) ),
-					'users'    => array( 'label' => __( 'All accounts', 'ohmylms' ) ),
-					'cohorts'  => array( 'label' => __( 'Cohorts', 'ohmylms' ) ),
+					'users'    => array( 'label' => __( 'Everyone', 'ohmylms' ) ),
+					'cohorts'  => array( 'label' => __( 'Groups', 'ohmylms' ) ),
 				),
 			),
 			'commerce'   => array(
 				'page'  => 'ohmylms-commerce',
-				'label' => __( 'Commerce', 'ohmylms' ),
+				'label' => __( 'Sales', 'ohmylms' ),
 				'tabs'  => array(
 					'earnings'      => array( 'label' => __( 'Earnings', 'ohmylms' ) ),
 					'orders'        => array( 'label' => __( 'Orders', 'ohmylms' ) ),
@@ -284,7 +284,7 @@ final class AdminNavigation {
 						'sections'        => array(
 							'currency'         => __( 'Currency', 'ohmylms' ),
 							'tax'              => __( 'Tax', 'ohmylms' ),
-							'payment-gateways' => __( 'Payment gateways', 'ohmylms' ),
+							'payment-gateways' => __( 'Payment methods', 'ohmylms' ),
 						),
 						'default_section' => 'currency',
 					),
@@ -292,16 +292,16 @@ final class AdminNavigation {
 			),
 			'engagement' => array(
 				'page'  => 'ohmylms-engagement',
-				'label' => __( 'Engagement', 'ohmylms' ),
+				'label' => __( 'Rewards', 'ohmylms' ),
 				'tabs'  => array(
 					'gamification' => array(
-						'label'           => __( 'Gamification', 'ohmylms' ),
+						'label'           => __( 'Points and badges', 'ohmylms' ),
 						'sections'        => array(
 							'points'      => __( 'Points', 'ohmylms' ),
 							'levels'      => __( 'Levels', 'ohmylms' ),
 							'badges'      => __( 'Badges', 'ohmylms' ),
 							'streaks'     => __( 'Streaks', 'ohmylms' ),
-							'xp'          => __( 'XP and mastery', 'ohmylms' ),
+							'xp'          => __( 'Experience points', 'ohmylms' ),
 							'leaderboard' => __( 'Leaderboard', 'ohmylms' ),
 							'rewards'     => __( 'Rewards', 'ohmylms' ),
 						),
@@ -316,9 +316,9 @@ final class AdminNavigation {
 							'issued-certificates' => __( 'Issued certificates', 'ohmylms' ),
 						),
 					),
-					'automations'  => array( 'label' => __( 'Automations', 'ohmylms' ) ),
+					'automations'  => array( 'label' => __( 'Automatic actions', 'ohmylms' ) ),
 					'sessions'     => array(
-						'label'      => __( 'Sessions', 'ohmylms' ),
+						'label'      => __( 'Live classes', 'ohmylms' ),
 						'capability' => 'edit_posts',
 						'flag'       => 'ohmylms_show_sessions_menu',
 					),
@@ -345,7 +345,7 @@ final class AdminNavigation {
 						'label' => __( 'Webhooks', 'ohmylms' ),
 						'flag'  => 'ohmylms_should_enable_webhooks',
 					),
-					'setup'    => array( 'label' => __( 'Setup', 'ohmylms' ) ),
+					'setup'    => array( 'label' => __( 'Setup guide', 'ohmylms' ) ),
 				),
 			),
 		);
@@ -1401,8 +1401,9 @@ final class AdminNavigation {
 
 	/**
 	 * The one menu everybody sees: nothing to switch and nothing that appears only while it is open (on
-	 * `admin_head`, after the pages are registered). Questions gets its own entry beside Courses, and the
-	 * Curriculum page is listed as Skills, opening its skill library with the Curriculum tab beside it.
+	 * `admin_head`, after the pages are registered). Questions gets its own entry beside Courses, the
+	 * Curriculum page is listed as Skills, opening its skill library with the Curriculum tab beside it, and
+	 * Add-ons is reached from a Settings tab instead of an entry of its own.
 	 */
 	public static function arrange_menu() {
 		global $submenu, $submenu_file;
@@ -1415,8 +1416,15 @@ final class AdminNavigation {
 		$skills     = 'admin.php?page=' . $curriculum . '&tab=tools';
 		$current    = self::requested_page() ? self::current() : null;
 		$items      = array();
+		$addons     = self::page_slug( 'addons' );
+		if ( $current && 'addons' === $current['group'] ) {
+			$submenu_file = self::page_slug( 'settings' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Add-ons is a Settings tab.
+		}
 		foreach ( $submenu[ OHMYLMS_SLUG ] as $item ) {
 			$slug = $item[2] ?? '';
+			if ( $addons === $slug ) {
+				continue;
+			}
 			if ( $curriculum === $slug && isset( self::visible_tabs( 'curriculum' )['tools'] ) ) {
 				$item[0] = __( 'Skills', 'ohmylms' );
 				$item[2] = $skills;
@@ -1463,7 +1471,13 @@ final class AdminNavigation {
 						'tab'     => $id,
 						'section' => '',
 					),
-					self::visible_tabs( 'content' )
+					self::tab_row(
+						array(
+							'group' => 'content',
+							'tab'   => $id,
+						),
+						self::visible_tabs( 'content' )
+					)
 				);
 				echo '</div>';
 				return;
@@ -1483,11 +1497,11 @@ final class AdminNavigation {
 		if ( ! self::can_open( $current['group'] ) ) {
 			wp_die( esc_html__( 'Sorry, you are not allowed to access this page.', 'ohmylms' ), '', array( 'response' => 403 ) );
 		}
-		$group = self::groups()[ $current['group'] ];
-		$tabs  = self::visible_tabs( $current['group'] );
+		$tabs     = self::visible_tabs( $current['group'] );
+		$tab_list = self::tab_row( $current, $tabs );
 		?>
 		<div class="wrap ohmylms-admin-page ohmylms-admin-page--<?php echo esc_attr( $current['group'] ); ?>">
-			<h1 class="wp-heading-inline"><?php echo esc_html( $group['label'] ); ?></h1>
+			<h1 class="wp-heading-inline"><?php echo esc_html( self::page_title( $current ) ); ?></h1>
 			<?php if ( 'dashboard' === $current['group'] ) : ?>
 				<a class="page-title-action" href="<?php echo esc_url( self::HELP_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'Help & Feedback', 'ohmylms' ); ?></a>
 			<?php endif; ?>
@@ -1495,8 +1509,8 @@ final class AdminNavigation {
 				<span id="<?php echo esc_attr( self::TITLE_ACTIONS_ID ); ?>" class="ohmylms-title-actions"></span>
 			<?php endif; ?>
 			<hr class="wp-header-end">
-			<?php if ( $tabs ) : ?>
-				<?php self::render_tabs( $current, $tabs ); ?>
+			<?php if ( $tab_list ) : ?>
+				<?php self::render_tabs( $current, $tab_list ); ?>
 			<?php endif; ?>
 			<?php if ( isset( $tabs[ $current['tab'] ] ) && count( $tabs[ $current['tab'] ]['sections'] ) > 1 ) : ?>
 				<?php self::render_sections( $current, $tabs[ $current['tab'] ] ); ?>
@@ -1522,22 +1536,59 @@ final class AdminNavigation {
 	}
 
 	/**
+	 * Heading of a page: the name of the menu entry that opened it. Questions has its own menu entry on
+	 * the Courses page, so its tab is titled Questions.
+	 *
+	 * @param array $current Current place.
+	 * @return string
+	 */
+	public static function page_title( array $current ) {
+		if ( 'content' === $current['group'] && 'question-bank' === $current['tab'] ) {
+			return __( 'Questions', 'ohmylms' );
+		}
+		return self::groups()[ $current['group'] ]['label'] ?? '';
+	}
+
+	/**
+	 * Tabs shown in the row under the heading. Questions has its own menu entry, so it leaves the Courses
+	 * row and shows no course tabs itself. Settings links Add-ons, which has no menu entry of its own.
+	 *
+	 * @param array $current Current place.
+	 * @param array $tabs    Visible tabs.
+	 * @return array<string, array> Tab id => tab with `label` and optionally `url`.
+	 */
+	public static function tab_row( array $current, array $tabs ) {
+		if ( 'content' === $current['group'] ) {
+			if ( 'question-bank' === $current['tab'] ) {
+				return array();
+			}
+			unset( $tabs['question-bank'] );
+		}
+		if ( 'settings' === $current['group'] && self::can_open( 'addons' ) ) {
+			$tabs['addons'] = array(
+				'label' => __( 'Add-ons', 'ohmylms' ),
+				'url'   => admin_url( 'admin.php?page=' . self::page_slug( 'addons' ) ),
+			);
+		}
+		return $tabs;
+	}
+
+	/**
 	 * Print the tab row.
 	 *
 	 * @param array $current Current place.
 	 * @param array $tabs    Visible tabs.
 	 */
 	private static function render_tabs( array $current, array $tabs ) {
-		$group  = self::groups()[ $current['group'] ];
 		$layout = 'engagement' === $current['group'] ? ' oml-engagement-tabs' : '';
 		?>
-		<nav class="nav-tab-wrapper wp-clearfix<?php echo esc_attr( $layout ); ?>" id="<?php echo esc_attr( self::TABS_ID ); ?>" aria-label="<?php echo esc_attr( $group['label'] ); ?>">
+		<nav class="nav-tab-wrapper wp-clearfix<?php echo esc_attr( $layout ); ?>" id="<?php echo esc_attr( self::TABS_ID ); ?>" aria-label="<?php echo esc_attr( self::page_title( $current ) ); ?>">
 			<?php foreach ( $tabs as $id => $tab ) : ?>
 				<?php $active = $id === $current['tab']; ?>
 				<?php if ( 'addons' === $current['group'] && 'integrations' === $id && $active ) : ?>
 					<span id="ohmylms-addon-categories"></span>
 				<?php else : ?>
-					<a data-tab="<?php echo esc_attr( $id ); ?>" href="<?php echo esc_url( self::tab_url( $current['group'], $id ) ); ?>" class="nav-tab<?php echo $active ? ' nav-tab-active' : ''; ?>"<?php echo $active ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $tab['label'] ); ?></a>
+					<a data-tab="<?php echo esc_attr( $id ); ?>" href="<?php echo esc_url( $tab['url'] ?? self::tab_url( $current['group'], $id ) ); ?>" class="nav-tab<?php echo $active ? ' nav-tab-active' : ''; ?>"<?php echo $active ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $tab['label'] ); ?></a>
 				<?php endif; ?>
 			<?php endforeach; ?>
 		</nav>
@@ -1545,58 +1596,62 @@ final class AdminNavigation {
 	}
 
 	/**
-	 * Print the section links of a tab.
+	 * Sections kept behind a "More" fold, by group and tab: specialist or rarely changed screens, so the
+	 * first row stays short. Their addresses and capability checks are unchanged.
+	 *
+	 * @return array<string, string[]> `group/tab` => section ids.
+	 */
+	public static function folded_sections() {
+		return array(
+			'curriculum/tools'  => array( 'ai-runs', 'mappings', 'placement', 'provenance', 'subjects' ),
+			'settings/settings' => array( 'fonts', 'course-archive', 'quiz-design', 'hub-icons', 'permalink', 'migration', 'advanced' ),
+		);
+	}
+
+	/**
+	 * Print the section links of a tab: one quiet row of links, with the folded sections under "More".
 	 *
 	 * @param array $current Current place.
 	 * @param array $tab     Current tab.
 	 */
 	private static function render_sections( array $current, array $tab ) {
-		if ( 'curriculum' === $current['group'] && 'tools' === $current['tab'] ) {
-			self::render_skill_navigation( $current, $tab );
-			return;
-		}
-		$last       = array_key_last( $tab['sections'] );
-		$engagement = 'engagement' === $current['group'];
+		$key      = $current['group'] . '/' . $current['tab'];
+		$fold_ids = self::folded_sections()[ $key ] ?? array();
+		$folded   = array_intersect_key( $tab['sections'], array_flip( $fold_ids ) );
+		$everyday = array_diff_key( $tab['sections'], $folded );
+		$label    = 'curriculum/tools' === $key ? __( 'More tools', 'ohmylms' ) : __( 'More', 'ohmylms' );
 		?>
-		<ul class="subsubsub<?php echo $engagement ? ' oml-engagement-sections' : ''; ?>" id="<?php echo esc_attr( self::SECTIONS_ID ); ?>" data-default-section="<?php echo esc_attr( self::default_section( $tab ) ); ?>">
-			<?php foreach ( $tab['sections'] as $id => $section ) : ?>
-				<?php $active = (string) $id === $current['section']; ?>
-				<li class="<?php echo esc_attr( '' === (string) $id ? 'all' : $id ); ?>"><a href="<?php echo esc_url( self::tab_url( $current['group'], $current['tab'], (string) $id ) ); ?>" data-section="<?php echo esc_attr( $id ); ?>"<?php echo $active ? ' class="current" aria-current="page"' : ''; ?>><?php echo esc_html( $section['label'] ); ?></a><?php echo $engagement || $id === $last ? '' : ' |'; ?></li>
-			<?php endforeach; ?>
-		</ul>
-		<br class="clear">
-		<?php
-	}
-
-	/**
-	 * Keep everyday skill navigation separate from specialist maintenance tools.
-	 * Existing URLs and capability-filtered sections remain intact.
-	 *
-	 * @param array $current Current place.
-	 * @param array $tab Capability-filtered tab.
-	 */
-	private static function render_skill_navigation( array $current, array $tab ) {
-		$advanced_ids = array( 'ai-runs', 'mappings', 'placement', 'provenance', 'subjects' );
-		$advanced     = array_intersect_key( $tab['sections'], array_flip( $advanced_ids ) );
-		$everyday     = array_diff_key( $tab['sections'], $advanced );
-		?>
-		<ul class="oml-skill-navigation" id="<?php echo esc_attr( self::SECTIONS_ID ); ?>" data-default-section="">
+		<ul class="oml-section-nav" id="<?php echo esc_attr( self::SECTIONS_ID ); ?>" data-default-section="<?php echo esc_attr( self::default_section( $tab ) ); ?>">
 			<?php foreach ( $everyday as $id => $section ) : ?>
-				<li><a href="<?php echo esc_url( self::tab_url( 'curriculum', 'tools', (string) $id ) ); ?>" data-section="<?php echo esc_attr( $id ); ?>"<?php echo (string) $id === $current['section'] ? ' class="current" aria-current="page"' : ''; ?>><?php echo esc_html( $section['label'] ); ?></a></li>
+				<li><?php self::render_section_link( $current, (string) $id, $section ); ?></li>
 			<?php endforeach; ?>
-			<?php if ( $advanced ) : ?>
-				<li class="oml-skill-advanced">
-					<details <?php echo isset( $advanced[ $current['section'] ] ) ? 'open' : ''; ?>>
-						<summary><?php esc_html_e( 'Advanced tools', 'ohmylms' ); ?></summary>
+			<?php if ( $folded ) : ?>
+				<li class="oml-section-more">
+					<details <?php echo isset( $folded[ $current['section'] ] ) ? 'open' : ''; ?>>
+						<summary><?php echo esc_html( $label ); ?></summary>
 						<ul>
-							<?php foreach ( $advanced as $id => $section ) : ?>
-								<li><a href="<?php echo esc_url( self::tab_url( 'curriculum', 'tools', (string) $id ) ); ?>" data-section="<?php echo esc_attr( $id ); ?>"<?php echo $id === $current['section'] ? ' class="current" aria-current="page"' : ''; ?>><?php echo esc_html( $section['label'] ); ?></a></li>
+							<?php foreach ( $folded as $id => $section ) : ?>
+								<li><?php self::render_section_link( $current, (string) $id, $section ); ?></li>
 							<?php endforeach; ?>
 						</ul>
 					</details>
 				</li>
 			<?php endif; ?>
 		</ul>
+		<?php
+	}
+
+	/**
+	 * Print one section link.
+	 *
+	 * @param array  $current Current place.
+	 * @param string $id      Section id.
+	 * @param array  $section Section.
+	 */
+	private static function render_section_link( array $current, $id, array $section ) {
+		$active = $id === $current['section'];
+		?>
+		<a href="<?php echo esc_url( self::tab_url( $current['group'], $current['tab'], $id ) ); ?>" data-section="<?php echo esc_attr( $id ); ?>"<?php echo $active ? ' class="current" aria-current="page"' : ''; ?>><?php echo esc_html( $section['label'] ); ?></a>
 		<?php
 	}
 

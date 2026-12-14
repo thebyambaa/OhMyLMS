@@ -35,7 +35,7 @@ function contentLibrary(): readonly { path: string; label: string }[] {
 		{ path: '/assignments', label: __( 'Assignments', 'ohmylms' ) },
 		{
 			path: '/content-hub/question-bank',
-			label: __( 'Question bank', 'ohmylms' ),
+			label: __( 'Questions', 'ohmylms' ),
 		},
 	];
 }

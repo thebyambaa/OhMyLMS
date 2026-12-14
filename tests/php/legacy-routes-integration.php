@@ -389,23 +389,23 @@ try {
 		array(
 			array( 'Dashboard', OHMYLMS_SLUG ),
 			array( 'Courses', 'ohmylms-content' ),
-			array( 'Curriculum', 'ohmylms-curriculum' ),
+			array( 'Skills', 'ohmylms-curriculum' ),
 			array( 'People', 'ohmylms-accounts' ),
-			array( 'Progress book', 'ohmylms-progress-book' ),
-			array( 'Engagement', 'ohmylms-engagement' ),
-			array( 'Commerce', 'ohmylms-commerce' ),
+			array( 'Progress', 'ohmylms-progress-book' ),
+			array( 'Rewards', 'ohmylms-engagement' ),
+			array( 'Sales', 'ohmylms-commerce' ),
 			array( 'Add-ons', 'ohmylms-addons' ),
 			array( 'Studio', 'ohmylms-studio' ),
 			array( 'Settings', 'ohmylms-settings' ),
 		) === $entries,
 		'menu: Courses first after Dashboard, Studio before Settings: ' . wp_json_encode( $entries )
 	);
-	// The one menu adds Questions beside Courses and lists Curriculum as Skills; nothing is left out.
+	// The one menu adds Questions beside Courses and opens Skills on its skill library; Add-ons is a Settings tab.
 	$registered_submenu = $GLOBALS['submenu'];
 	AdminNavigation::arrange_menu();
 	$slugs    = array_column( $GLOBALS['submenu'][ OHMYLMS_SLUG ], 2 );
-	$expected = array( OHMYLMS_SLUG, 'ohmylms-content', 'admin.php?page=ohmylms-content&tab=question-bank', 'admin.php?page=ohmylms-curriculum&tab=tools', 'ohmylms-accounts', 'ohmylms-progress-book', 'ohmylms-engagement', 'ohmylms-commerce', 'ohmylms-addons', 'ohmylms-studio', 'ohmylms-settings' );
-	ok( $expected === $slugs, 'fixed menu: every page, with Questions and Skills: ' . wp_json_encode( $slugs ) );
+	$expected = array( OHMYLMS_SLUG, 'ohmylms-content', 'admin.php?page=ohmylms-content&tab=question-bank', 'admin.php?page=ohmylms-curriculum&tab=tools', 'ohmylms-accounts', 'ohmylms-progress-book', 'ohmylms-engagement', 'ohmylms-commerce', 'ohmylms-studio', 'ohmylms-settings' );
+	ok( $expected === $slugs, 'fixed menu: every page but Add-ons, with Questions and Skills: ' . wp_json_encode( $slugs ) );
 	$GLOBALS['submenu'] = $registered_submenu;
 	foreach ( array( 'toplevel_page_ohmylms', 'ohmylms_page_ohmylms-content', 'ohmylms_page_ohmylms-progress-book', 'ohmylms_page_ohmylms-curriculum', 'ohmylms_page_ohmylms-accounts', 'ohmylms_page_ohmylms-commerce', 'ohmylms_page_ohmylms-engagement', 'ohmylms_page_ohmylms-settings' ) as $hook ) {
 		ok( isset( $GLOBALS['_registered_pages'][ $hook ] ) && false !== has_action( $hook, array( AdminNavigation::class, 'render' ) ), 'menu: ' . $hook . ' renders the page' );
@@ -617,12 +617,23 @@ try {
 	);
 	ok( false !== strpos( $content_html, '<h1 class="wp-heading-inline">Courses</h1>' ) && false !== strpos( $content_html, '<hr class="wp-header-end">' ), 'page: heading' );
 	ok( false !== strpos( $content_html, 'class="nav-tab-wrapper wp-clearfix" id="' . AdminNavigation::TABS_ID . '"' ), 'page: tab row' );
-	ok( 3 === preg_match_all( '/class="nav-tab(?: nav-tab-active)?"/', $content_html ), 'page: Courses shows Courses, Math references and Downloads; content tabs open from the course builder' );
+	ok( 7 === preg_match_all( '/class="nav-tab(?: nav-tab-active)?"/', $content_html ), 'page: Courses shows Courses, Lessons, Quizzes, Exams, Assignments, Glossary and Downloads' );
+	ok( false === strpos( $content_html, 'data-tab="question-bank"' ), 'page: Questions has its own menu entry, so it leaves the Courses tab row' );
+	$questions_html = render_page(
+		array(
+			'page' => 'ohmylms-content',
+			'tab'  => 'question-bank',
+		)
+	);
+	ok( false !== strpos( $questions_html, '<h1 class="wp-heading-inline">Questions</h1>' ) && false === strpos( $questions_html, 'nav-tab-wrapper' ), 'questions page: titled Questions, with no course tabs' );
+	$settings_html = render_page( array( 'page' => 'ohmylms-settings' ) );
+	ok( false !== strpos( $settings_html, 'data-tab="addons" href="' . esc_url( admin_url( 'admin.php?page=ohmylms-addons' ) ) . '"' ), 'settings page: Add-ons is a tab of Settings' );
+	ok( false !== strpos( $settings_html, 'class="oml-section-more"' ) && false !== strpos( $settings_html, 'data-section="migration"' ), 'settings page: rarely changed sections sit under More' );
 	ok( false !== strpos( $content_html, 'href="' . esc_url( address_url( 'page=ohmylms-content&tab=courses' ) ) . '" class="nav-tab nav-tab-active" aria-current="page">Courses</a>' ), 'page: Courses is the active tab' );
 	ok( false !== strpos( $content_html, 'href="' . esc_url( address_url( 'page=ohmylms-content&tab=courses&section=overview' ) ) . '" data-section="overview"' ), 'page: Overview is a section link with its existing URL' );
 	ok( false === strpos( $content_html, '<a data-tab="progress-book" href="' ), 'page: Progress book has moved out of Courses' );
 	$progress_book_html = render_page( array( 'page' => 'ohmylms-progress-book' ) );
-	ok( false !== strpos( $progress_book_html, '<h1 class="wp-heading-inline">Progress book</h1>' ), 'progress book page: heading' );
+	ok( false !== strpos( $progress_book_html, '<h1 class="wp-heading-inline">Progress</h1>' ), 'progress book page: heading' );
 	ok( 3 === preg_match_all( '/class="nav-tab(?: nav-tab-active)?"/', $progress_book_html ), 'progress book page: Skills, Work and Portfolio are the tabs' );
 	ok( false !== strpos( $progress_book_html, 'data-page="ohmylms-progress-book" data-tab="skills" data-section=""' ), 'progress book page: the sidebar address opens Skills' );
 	ok( array( 'skills', 'work', 'portfolio' ) === array_keys( AdminNavigation::groups()['progress-book']['tabs'] ) && ! isset( AdminNavigation::groups()['progress-book']['tabs']['work']['sections']['mastery'] ), 'progress book: Skills, Work and Portfolio, with mastery as the Skills screen' );
@@ -633,7 +644,7 @@ try {
 		)
 	);
 	ok( false !== strpos( $bank_html, '<h1 class="wp-heading-inline">Courses</h1>' ), 'bank page: heading' );
-	ok( 4 === preg_match_all( '/class="nav-tab(?: nav-tab-active)?"/', $bank_html ), 'bank page: the tab row plus the open content tab' );
+	ok( 7 === preg_match_all( '/class="nav-tab(?: nav-tab-active)?"/', $bank_html ), 'bank page: the same Courses tab row' );
 	ok( false !== strpos( $bank_html, 'href="' . esc_url( address_url( 'page=ohmylms-content&tab=lessons' ) ) . '" class="nav-tab nav-tab-active" aria-current="page">Lessons</a>' ), 'bank page: the current tab is a real, marked link' );
 	ok( false !== strpos( $bank_html, 'id="' . AdminNavigation::MOUNT_ID . '" class="ohmylms-app" data-page="ohmylms-content" data-tab="lessons" data-section=""' ), 'bank page: the mount point carries the place' );
 	ok( 1 === preg_match( '#</h1>\s*<span id="' . AdminNavigation::TITLE_ACTIONS_ID . '" class="ohmylms-title-actions"></span>\s*<hr class="wp-header-end">#', $content_html ), 'page: the screen actions slot follows the heading' );

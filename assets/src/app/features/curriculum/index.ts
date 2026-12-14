@@ -70,7 +70,7 @@ const skillWorkspace = lazy(
 );
 export const skillWorkspaceMappings: FeatureDefinition = {
 	id: 'skill-workspace-mappings',
-	title: __( 'Skill connections', 'ohmylms' ),
+	title: __( 'Where skills are used', 'ohmylms' ),
 	path: '/content-hub/skills/mappings',
 	group: 'curriculum',
 	tab: 'tools',
@@ -92,7 +92,7 @@ export const skillWorkspaceAiRuns: FeatureDefinition = {
 };
 export const skillWorkspacePlacement: FeatureDefinition = {
 	id: 'skill-workspace-placement',
-	title: __( 'Skill organization', 'ohmylms' ),
+	title: __( 'Arrange skills', 'ohmylms' ),
 	path: '/content-hub/skills/placement',
 	group: 'curriculum',
 	tab: 'tools',
@@ -103,7 +103,7 @@ export const skillWorkspacePlacement: FeatureDefinition = {
 };
 export const skillWorkspaceProvenance: FeatureDefinition = {
 	id: 'skill-workspace-provenance',
-	title: __( 'Source review', 'ohmylms' ),
+	title: __( 'Check sources', 'ohmylms' ),
 	path: '/content-hub/skills/provenance',
 	group: 'curriculum',
 	tab: 'tools',

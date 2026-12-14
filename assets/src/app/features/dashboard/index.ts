@@ -63,7 +63,7 @@ export const courseReport: FeatureDefinition = {
 /** Roster of one course at `#/reports/courses/<id>/students`: enrol by e-mail, bulk unenrol, reminders. */
 export const courseRoster: FeatureDefinition = {
 	id: 'course-roster',
-	title: __( 'Course roster', 'ohmylms' ),
+	title: __( 'Course students', 'ohmylms' ),
 	path: '/reports/courses/:id/students',
 	group: 'content',
 	tab: 'courses',

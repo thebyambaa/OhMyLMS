@@ -104,7 +104,7 @@ describe( 'SchoolRosterPage', () => {
 		renderRoster();
 		expect(
 			await screen.findByRole( 'heading', {
-				name: 'North School: roster',
+				name: 'North School: students',
 			} )
 		).toBeVisible();
 		const invitations = await screen.findByRole( 'table', {
@@ -131,7 +131,7 @@ describe( 'SchoolRosterPage', () => {
 		vi.mocked( roster.createInvitation ).mockResolvedValue( link );
 		renderRoster();
 		const form = within(
-			await screen.findByRole( 'form', { name: 'Invite to the roster' } )
+			await screen.findByRole( 'form', { name: 'Invite students' } )
 		);
 		await user.type( form.getByLabelText( 'Email' ), 'nope' );
 		await user.click(

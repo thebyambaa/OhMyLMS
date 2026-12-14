@@ -35,7 +35,7 @@ export const builtInWidgets: readonly DashboardWidgetDefinition[] = [
 	},
 	{
 		id: 'at-risk',
-		title: __( 'At-risk learners', 'ohmylms' ),
+		title: __( 'Students who need help', 'ohmylms' ),
 		order: 40,
 		size: 'narrow',
 		component: lazy(

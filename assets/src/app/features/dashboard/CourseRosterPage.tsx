@@ -393,7 +393,7 @@ export default function CourseRosterPage() {
 					</Link>
 				) }
 			</p>
-			<h2>{ __( 'Course roster', 'ohmylms' ) }</h2>
+			<h2>{ __( 'Course students', 'ohmylms' ) }</h2>
 			{ null === courseId ? (
 				<Notice status="error" isDismissible={ false }>
 					{ __( 'That is not a valid course.', 'ohmylms' ) }

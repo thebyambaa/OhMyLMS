@@ -96,7 +96,7 @@ export function HubIconsForm( {
 
 	return (
 		<FormFrame
-			title={ __( 'Hub icons', 'ohmylms' ) }
+			title={ __( 'Student home icons', 'ohmylms' ) }
 			description={ __(
 				'Images from the media library that replace the learner hub’s activity icons and rail logo.',
 				'ohmylms'

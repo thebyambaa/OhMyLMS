@@ -8,7 +8,7 @@ const CAPABILITY = 'ohmylms_view_progress_book';
 /** Content Hub › Progress book: Course × Students (the tab's own screen). */
 export const progressBook: FeatureDefinition = {
 	id: 'progress-book',
-	title: __( 'Progress book', 'ohmylms' ),
+	title: __( 'Progress', 'ohmylms' ),
 	path: '/content-hub/progress-book',
 	group: 'progress-book',
 	tab: 'work',
@@ -24,7 +24,7 @@ export const progressBook: FeatureDefinition = {
 /** Progress book › Roster × Assignments (`&section=roster`). */
 export const progressBookRoster: FeatureDefinition = {
 	id: 'progress-book-roster',
-	title: __( 'Roster × Assignments', 'ohmylms' ),
+	title: __( 'By class', 'ohmylms' ),
 	path: '/content-hub/progress-book/roster',
 	group: 'progress-book',
 	tab: 'work',
@@ -42,7 +42,7 @@ export const progressBookRoster: FeatureDefinition = {
 /** Progress book › Student transcript (`&section=student`). */
 export const progressBookStudent: FeatureDefinition = {
 	id: 'progress-book-student',
-	title: __( 'Student transcript', 'ohmylms' ),
+	title: __( 'By student', 'ohmylms' ),
 	path: '/content-hub/progress-book/student',
 	group: 'progress-book',
 	tab: 'work',
@@ -77,7 +77,7 @@ export const progressBookMastery: FeatureDefinition = {
 /** Progress book › Org roll-up (`&section=rollup`). */
 export const progressBookRollup: FeatureDefinition = {
 	id: 'progress-book-rollup',
-	title: __( 'Org roll-up', 'ohmylms' ),
+	title: __( 'School summary', 'ohmylms' ),
 	path: '/content-hub/progress-book/rollup',
 	group: 'progress-book',
 	tab: 'work',

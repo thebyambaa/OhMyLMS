@@ -67,7 +67,7 @@ export default function CohortsPanel() {
 		);
 		if ( done ) {
 			setDialog( null );
-			setMessage( __( 'Cohort deleted.', 'ohmylms' ) );
+			setMessage( __( 'Group deleted.', 'ohmylms' ) );
 			request.reload();
 		}
 	};
@@ -81,7 +81,7 @@ export default function CohortsPanel() {
 						setDialog( { kind: 'create' } );
 					} }
 				>
-					{ __( 'Add cohort', 'ohmylms' ) }
+					{ __( 'Add group', 'ohmylms' ) }
 				</PageTitleAction>
 			</PageTitleActions>
 			<p>
@@ -104,17 +104,17 @@ export default function CohortsPanel() {
 				</Notice>
 			) }
 			{ ! data && ! request.error && (
-				<p role="status">{ __( 'Loading cohorts…', 'ohmylms' ) }</p>
+				<p role="status">{ __( 'Loading groups…', 'ohmylms' ) }</p>
 			) }
 			{ data && (
 				<ListTable< Cohort >
-					caption={ __( 'Cohorts', 'ohmylms' ) }
-					heading={ __( 'Cohorts list', 'ohmylms' ) }
-					formLabel={ __( 'Search cohorts', 'ohmylms' ) }
+					caption={ __( 'Groups', 'ohmylms' ) }
+					heading={ __( 'Groups list', 'ohmylms' ) }
+					formLabel={ __( 'Search groups', 'ohmylms' ) }
 					busy={ request.loading }
 					rows={ data.items }
 					rowKey={ ( cohort ) => cohort.id }
-					emptyMessage={ __( 'No cohorts found.', 'ohmylms' ) }
+					emptyMessage={ __( 'No groups found.', 'ohmylms' ) }
 					views={ statusViews(
 						[
 							{ value: 'any', label: __( 'All', 'ohmylms' ) },
@@ -133,7 +133,7 @@ export default function CohortsPanel() {
 						( value ) => list.href( { status: value } )
 					) }
 					search={ {
-						label: __( 'Search cohorts', 'ohmylms' ),
+						label: __( 'Search groups', 'ohmylms' ),
 						submitLabel: __( 'Search', 'ohmylms' ),
 						value: term,
 						onChange: setTerm,
@@ -159,7 +159,7 @@ export default function CohortsPanel() {
 					columns={ [
 						{
 							id: 'title',
-							label: __( 'Cohort', 'ohmylms' ),
+							label: __( 'Group', 'ohmylms' ),
 							primary: true,
 							render: ( cohort ) => (
 								<strong>
@@ -279,7 +279,7 @@ export default function CohortsPanel() {
 			) }
 			{ 'delete' === dialog?.kind && (
 				<Modal
-					title={ __( 'Delete cohort', 'ohmylms' ) }
+					title={ __( 'Delete group', 'ohmylms' ) }
 					onRequestClose={ () =>
 						! operation.busy && setDialog( null )
 					}
@@ -307,7 +307,7 @@ export default function CohortsPanel() {
 						disabled={ operation.busy }
 						onClick={ () => void remove( dialog.cohort ) }
 					>
-						{ __( 'Delete cohort', 'ohmylms' ) }
+						{ __( 'Delete group', 'ohmylms' ) }
 					</Button>{ ' ' }
 					<Button
 						variant="tertiary"

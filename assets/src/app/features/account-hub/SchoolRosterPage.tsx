@@ -96,7 +96,7 @@ function Roster( { school }: { school: SchoolDetail } ) {
 			<h2>
 				{ sprintf(
 					/* translators: %s: school name. */
-					__( '%s: roster', 'ohmylms' ),
+					__( '%s: students', 'ohmylms' ),
 					school.name
 				) }
 			</h2>
@@ -241,7 +241,7 @@ function Invitations( { schoolId }: { schoolId: number } ) {
 			) }
 			<form
 				noValidate
-				aria-label={ __( 'Invite to the roster', 'ohmylms' ) }
+				aria-label={ __( 'Invite students', 'ohmylms' ) }
 				onSubmit={ ( event ) => {
 					event.preventDefault();
 					submit();

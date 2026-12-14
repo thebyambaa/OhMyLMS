@@ -89,7 +89,7 @@ export function UsersTab() {
 				</Notice>
 			) }
 			<HubListTable
-				caption={ __( 'All accounts', 'ohmylms' ) }
+				caption={ __( 'Everyone', 'ohmylms' ) }
 				searchLabel={ __( 'Search accounts', 'ohmylms' ) }
 				list={ list }
 				loadingText={ __( 'Loading accounts…', 'ohmylms' ) }

@@ -175,7 +175,7 @@ export default function RosterPage() {
 							/>
 							{ ! lock.classId && (
 								<ListTableSelect
-									label={ __( 'Roster', 'ohmylms' ) }
+									label={ __( 'Class', 'ohmylms' ) }
 									value={ String( query.classId ) }
 									options={ [
 										...( query.classId
@@ -231,7 +231,7 @@ export default function RosterPage() {
 				loading={ roster.loading && ! data }
 				error={ roster.error }
 				retry={ roster.reload }
-				label={ __( 'Loading the roster…', 'ohmylms' ) }
+				label={ __( 'Loading the class list…', 'ohmylms' ) }
 			/>
 			{ data && (
 				<>

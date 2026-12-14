@@ -71,7 +71,7 @@ export function invalidCohortResponse(): ApiError {
 	return new ApiError( {
 		code: 'invalid_response',
 		status: 502,
-		message: __( 'The server returned invalid cohort data.', 'ohmylms' ),
+		message: __( 'The server returned invalid group data.', 'ohmylms' ),
 	} );
 }
 

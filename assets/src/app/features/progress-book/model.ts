@@ -400,15 +400,15 @@ export const LEGEND_SOURCES = [
 export function sectionLabel( section: Section ): string {
 	switch ( section ) {
 		case 'course':
-			return __( 'Course × Students', 'ohmylms' );
+			return __( 'By course', 'ohmylms' );
 		case 'roster':
-			return __( 'Roster × Assignments', 'ohmylms' );
+			return __( 'By class', 'ohmylms' );
 		case 'student':
-			return __( 'Student transcript', 'ohmylms' );
+			return __( 'By student', 'ohmylms' );
 		case 'mastery':
 			return __( 'Skill mastery', 'ohmylms' );
 		case 'rollup':
-			return __( 'Org roll-up', 'ohmylms' );
+			return __( 'School summary', 'ohmylms' );
 	}
 }
 

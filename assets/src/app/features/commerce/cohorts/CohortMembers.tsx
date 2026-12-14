@@ -76,7 +76,7 @@ export function CohortMembers( {
 					onBack();
 				} }
 			>
-				{ __( 'Back to cohorts', 'ohmylms' ) }
+				{ __( 'Back to groups', 'ohmylms' ) }
 			</a>
 		</p>
 	);
@@ -94,7 +94,7 @@ export function CohortMembers( {
 		return (
 			<>
 				{ back }
-				<p role="status">{ __( 'Loading cohort…', 'ohmylms' ) }</p>
+				<p role="status">{ __( 'Loading group…', 'ohmylms' ) }</p>
 			</>
 		);
 	}
@@ -145,7 +145,7 @@ export function CohortMembers( {
 					result.added
 				);
 				if ( result.full ) {
-					note += ` ${ __( 'The cohort is full.', 'ohmylms' ) }`;
+					note += ` ${ __( 'The group is full.', 'ohmylms' ) }`;
 				}
 			}
 		} );
@@ -214,7 +214,7 @@ export function CohortMembers( {
 							accessibleWhenDisabled
 							onClick={ () => void add() }
 						>
-							{ __( 'Add to cohort', 'ohmylms' ) }
+							{ __( 'Add to group', 'ohmylms' ) }
 						</Button>{ ' ' }
 						<Button
 							variant="tertiary"
@@ -239,7 +239,7 @@ export function CohortMembers( {
 			) }
 			{ members.data && (
 				<ListTable< CohortMember >
-					caption={ __( 'Cohort members', 'ohmylms' ) }
+					caption={ __( 'Group members', 'ohmylms' ) }
 					rows={ members.data.items }
 					rowKey={ ( member ) => member.user_id }
 					busy={ members.loading }
@@ -281,7 +281,7 @@ export function CohortMembers( {
 							destructive: true,
 							ariaLabel: sprintf(
 								/* translators: %s: learner name. */
-								__( 'Remove %s from the cohort', 'ohmylms' ),
+								__( 'Remove %s from the group', 'ohmylms' ),
 								member.name
 							),
 							onClick: () => {
