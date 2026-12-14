@@ -304,7 +304,7 @@ function OverlaySummary( { overlay }: { overlay: SkillOverlay } ) {
 						) }` }
 				</p>
 			) }
-			{ ( links.transcript || links.report || links.gradebook ) && (
+			{ ( links.transcript || links.report || links.progress_book ) && (
 				<p className="ohmylms-skill-overlay__links">
 					{ links.transcript && (
 						<Link to={ links.transcript }>
@@ -316,10 +316,10 @@ function OverlaySummary( { overlay }: { overlay: SkillOverlay } ) {
 							{ __( 'Open the student report', 'ohmylms' ) }
 						</Link>
 					) }
-					{ links.gradebook && (
-						<Link to={ links.gradebook }>
+					{ links.progress_book && (
+						<Link to={ links.progress_book }>
 							{ __(
-								'Open skill mastery in the gradebook',
+								'Open skill mastery in the progress book',
 								'ohmylms'
 							) }
 						</Link>

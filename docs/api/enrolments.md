@@ -1,6 +1,6 @@
 # Enrolments: storage, sources and the `ohmylms_enrolments` table
 
-The enrolment data model (`ohmylms_enrolments`) that the gradebook and
+The enrolment data model (`ohmylms_enrolments`) that the progress book and
 build on. There is no new REST route. Server code is in `includes/Student/`: `Enrollments` (the service that
 owns every write and the shared reads), `EnrolmentMirror` (legacy row → new row), `EnrolmentMigration`
 (batched fill, revert, watchdog) and `EnrolmentSchema` (the table). Tests:
@@ -18,10 +18,10 @@ owns every write and the shared reads), `EnrolmentMirror` (legacy row → new ro
 | `ohmylms_user_membership` | Membership grants: `membership_id` (plan post), `order_id`, `subscription_id` (0 = none), `status`, `start_date`, `end_date` (free-sale expiry). Course access through a plan is still an enrolment row with `membership_id` set, kept in step by `Membership\CourseSelection::sync()`. |
 | Subscriptions | `ohmylms-subscription` posts with `_membership_id`; orders carry `_subscription_id` / `_subscription_renewal_id` meta. Subscription status changes do not touch enrolment rows. |
 | Orders | `ohmylms-order` posts; `_order_total` (0 for free checkout, which is how free courses are self-enrolled). |
-| Classes (rosters) | Account Hub tables `ohmylms_classes`, `class_memberships` (role `student`/`teacher`), plus the gradebook link tables `course_classes` (course × class, `created_at` GMT) and `course_class_students` (who a class sync included). `gradebook_overrides` holds per-cell manual scores. |
+| Classes (rosters) | Account Hub tables `ohmylms_classes`, `class_memberships` (role `student`/`teacher`), plus the progress book link tables `course_classes` (course × class, `created_at` GMT) and `course_class_students` (who a class sync included). `progress_book_overrides` holds per-cell manual scores. |
 | Meta and options | User meta `_is_ohmylms_student`, `_is_ohmylms_user`, `_ohmylms_banned_student` (blocked flag), `_ohmylms_membership_free_sales` (free grant expiry); course meta `_ohmylms_exam_wrapper` (standalone exam course), `_ohmylms_migration_source` (MasterStudy import). Option `ohmylms_allow_admin_to_enroll`. |
 | Seats | No storage. The only "seat" in the code is a course capacity setting; nothing sells or assigns seats yet. |
-| Grades | `ohmylms_quiz_attempts` (+ answers), `ohmylms_assignment_attempts`, Assessment `grade_events`, `gradebook_overrides`. Not changed here. |
+| Grades | `ohmylms_quiz_attempts` (+ answers), `ohmylms_assignment_attempts`, Assessment `grade_events`, `progress_book_overrides`. Not changed here. |
 
 ### Sources and their writers
 
@@ -31,7 +31,7 @@ owns every write and the shared reads), `EnrolmentMirror` (legacy row → new ro
 | Purchase (membership, subscription) | `Checkout` (row with `membership_id`), `Membership\CourseSelection::sync()` (insert/update per plan course, adopts old checkout rows) |
 | Self (free) | Free checkout orders (`_order_total` 0), `Membership\FreeSale` grants, standalone exam start (`Exams\Player::start()`) |
 | Manual | `Rest\V1\CourseController` (enrol, enrol by e-mail, unenrol), `Student\Enrollments::enroll_manually()` (students API) |
-| Roster | `Schools\Gradebook::attach()` with `enroll` (class sync) |
+| Roster | `Schools\ProgressBook::attach()` with `enroll` (class sync) |
 | Import | `Migrations\TutorLMS`, `LearnDash`, `MasterStudy` |
 | Status changes | `Student\Directory::set_blocked()`, refunds (`OrderRefundStore`), `MembershipStore::cancel_enrollment()`, `StudentStore` (completion, order status, delete by order), `Ajax` (completion date, drop course), `Learning\CompletionPolicy::award()`, `Quiz\Submission` (preview reset reopens a course), `FreeSale` expiry, `Hooks\CommonHook` (course, order, membership and user deletion) |
 
@@ -43,7 +43,7 @@ owns every write and the shared reads), `EnrolmentMirror` (legacy row → new ro
 About 55 files read `ohmylms_user_enrollment`, almost all with `status = 'enrolled'` or `IN ('enrolled','banned')`
 and many joining `ohmylms_user_progress` on its `id`. Switched to `Enrollments` in this change: the students API
 (list, lookup, counts), the student report, `CourseController` enrolled counts, `LearningController` report,
-`SessionsController` attendees, `SkillReportController` course scope and `Schools\Gradebook` (students and the
+`SessionsController` attendees, `SkillReportController` course scope and `Schools\ProgressBook` (students and the
 grade check). Still direct (they keep working because the legacy table stays authoritative): `Student\Directory`
 list SQL, `Analytics\Repository` and `Analytics\Reminders` (dashboard workstream), `DataStores\StudentStore` /
 `CourseStore`, `Data\Student`, emails, webhooks, xAPI, WP Fusion, automations, drip content, cohorts and Zoom
@@ -164,7 +164,7 @@ Each returns the same shape from either table; `id` is always the legacy row ID.
 | `count_by_course()`, `count_in_course()` | `CourseController` (course lists, single course), `LearningController` |
 | `course_user_ids()` | `LearningController` report (paged), `SkillReportController` (distinct) |
 | `course_roster()` | `SessionsController` attendees |
-| `listed_students()`, `is_listed()` | `Schools\Gradebook` |
+| `listed_students()`, `is_listed()` | `Schools\ProgressBook` |
 | `rows_in_course()`, `legacy_status()` | write-side checks (always legacy) |
 
 ## Verification (31 October 2026, 800.local)
@@ -178,16 +178,16 @@ Each returns the same shape from either table; `id` is always the legacy row ID.
   again; watchdog; schema down and up with legacy writes still working.
 - Existing suites, before and after, same check counts: courses 284, students 135, student report 67, commerce
   210, memberships 174, subscriptions 189, Account Hub 227, roster 89, users 88, exams 137, sessions 49,
-  gradebook, free-sale and class-gradebook units. (Later in the day the concurrent removal of the legacy
+  progress book, free-sale and class-progress-book units. (Later in the day the concurrent removal of the legacy
   `SessionController` broke the sessions suite's two legacy-route checks; the other 47, attendees included,
   pass. `membership-selection-unit` fails before and after on a missing `MembershipController` method; its
-  enrolment part passes.) The students, student report, courses, roster and gradebook
+  enrolment part passes.) The students, student report, courses, roster and progress book
   suites also pass with reads on the new table (`students-rest-integration.php` now writes its fixtures through
   the service).
 - Real data: 3 legacy rows → 3 projections (2 `self/order` free checkouts, 1 `self/exam`), 0 missing, 0 orphans,
   0 mismatches, identical per-course and per-student counts; the down step removed the same 3.
 
-## What the gradebook can rely on
+## What the progress book can rely on
 
 - Every enrolment written by the plugin has a row in `ohmylms_enrolments` with its source, reference and author;
   after the migration every legacy row has one (`legacy_id`), so progress, attempts and awards join through

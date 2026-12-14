@@ -22,7 +22,7 @@ Each file below documents an OhMyLMS REST API namespace/resource (`ohmylms/v1/*`
 | [enrolments.md](enrolments.md) | Enrolments: storage, sources and `ohmylms_enrolments` |
 | [exams.md](exams.md) | Exams (`ohmylms/v1/exams/library`, `ohmylms/v1/exam-imports/jobs`) |
 | [gamification.md](gamification.md) | Gamification (`ohmylms/v1/gamification`) |
-| [gradebook.md](gradebook.md) | Gradebook (`ohmylms/v1/gradebook/*`, `ohmylms/v1/settings/grade-scale`) |
+| [progress-book.md](progress-book.md) | Progress book (`ohmylms/v1/progress-book/*`, `ohmylms/v1/settings/grade-scale`) |
 | [integrations.md](integrations.md) | Integrations (`ohmylms/v1/integrations`) |
 | [lesson-authoring.md](lesson-authoring.md) | Typed lesson authoring |
 | [memberships.md](memberships.md) | Memberships (`ohmylms/v1/memberships`) |

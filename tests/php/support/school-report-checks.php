@@ -265,9 +265,9 @@ function ohmylms_school_report_checks() {
 		}
 		$first_page  = SchoolReports::submissions( $school, $class );
 		$second_page = SchoolReports::submissions( $school, $class, 2 );
-		$check( 100 === count( $first_page['rows'] ) && $first_page['more'], 'Gradebook truncates the first page.' );
-		$check( 2 === count( $second_page['rows'] ) && ! $second_page['more'], 'Gradebook loses the final page.' );
-		$check( ! array_intersect( array_column( $first_page['rows'], 'id' ), array_column( $second_page['rows'], 'id' ) ), 'Gradebook pages overlap.' );
+		$check( 100 === count( $first_page['rows'] ) && $first_page['more'], 'Progress book truncates the first page.' );
+		$check( 2 === count( $second_page['rows'] ) && ! $second_page['more'], 'Progress book loses the final page.' );
+		$check( ! array_intersect( array_column( $first_page['rows'], 'id' ), array_column( $second_page['rows'], 'id' ) ), 'Progress book pages overlap.' );
 		$denied(
 			static function () use ( $fixture, $school ) {
 				SchoolReports::work( $school, $fixture['classes'][1] );

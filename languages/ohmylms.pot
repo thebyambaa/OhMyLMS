@@ -318,7 +318,7 @@ msgstr ""
 #: templates/student-hub/school-reports.php:68
 #: templates/student-hub/teacher.php:30
 #: assets/dist/admin/admin-app.js:2
-msgid "Gradebook"
+msgid "Progress book"
 msgstr ""
 
 #: includes/Admin/AdminNavigation.php:165
@@ -682,7 +682,7 @@ msgstr ""
 #: templates/student-hub/workspace.php:86
 #: assets/dist/admin/admin-app.js:2
 #: assets/dist/admin/chunks/admin-app-courses.1266504bd98a.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #: assets/dist/admin/chunks/admin-app-integrations.d61a103b8d6b.js:1
 #: assets/dist/admin/chunks/admin-app-lessons.3fc12db023d5.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.b501cf9b0a06.js:1
@@ -1058,7 +1058,7 @@ msgstr ""
 #: templates/admin/skill-assessments.php:91
 #: templates/checkout/review-order.php:22
 #: templates/student-hub/course.php:140
-#: templates/student-hub/school-gradebook.php:52
+#: templates/student-hub/school-progress-book.php:52
 #: templates/student-hub/skill-matrix.php:23
 #: assets/blocks/js/buy-now.js:88
 #: assets/dist/admin/admin-app.js:2
@@ -13934,7 +13934,7 @@ msgid "Grid letters must match the placed words. Generate the grid again."
 msgstr ""
 
 #: includes/Assignment/Comments.php:179
-#: includes/Gradebook/Overrides.php:354
+#: includes/Progress book/Overrides.php:354
 #: includes/Rest/V1/AssignmentsController.php:1354
 msgid "Deleted user"
 msgstr ""
@@ -16524,7 +16524,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-dashboard-overview.fe32da76a221.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard.ab60aa81cb8a.js:1
 #: assets/dist/admin/chunks/admin-app-exams.819e47ae4bcd.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #: assets/dist/admin/chunks/admin-app-integrations.d61a103b8d6b.js:1
 #: assets/dist/admin/chunks/admin-app-lessons.3fc12db023d5.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.e9271621316f.js:1
@@ -18797,7 +18797,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/Dashboard/Widgets/AtRiskSettings.php:161
-#: includes/Gradebook/ScaleSettings.php:173
+#: includes/Progress book/ScaleSettings.php:173
 #: includes/Rest/V1/IntegrationsController.php:486
 #: includes/Settings/DesignSettings.php:302
 #: includes/Settings/PaymentGatewaySettings.php:299
@@ -18806,7 +18806,7 @@ msgid "Send a JSON object of settings."
 msgstr ""
 
 #: includes/Dashboard/Widgets/AtRiskSettings.php:167
-#: includes/Gradebook/ScaleSettings.php:179
+#: includes/Progress book/ScaleSettings.php:179
 #: includes/Settings/DesignSettings.php:308
 #: includes/Settings/PaymentGatewaySettings.php:326
 #: includes/Settings/SettingsService.php:191
@@ -18814,7 +18814,7 @@ msgid "Unknown setting(s) in the request."
 msgstr ""
 
 #: includes/Dashboard/Widgets/AtRiskSettings.php:170
-#: includes/Gradebook/ScaleSettings.php:182
+#: includes/Progress book/ScaleSettings.php:182
 #: includes/Integrations/IntegrationSettings.php:287
 #: includes/Settings/DesignSettings.php:311
 #: includes/Settings/PaymentGatewaySettings.php:305
@@ -18824,18 +18824,18 @@ msgid "Unknown setting."
 msgstr ""
 
 #: includes/Dashboard/Widgets/AtRiskSettings.php:180
-#: includes/Gradebook/ScaleSettings.php:190
+#: includes/Progress book/ScaleSettings.php:190
 msgid "Must be true or false."
 msgstr ""
 
 #: includes/Dashboard/Widgets/AtRiskSettings.php:181
-#: includes/Gradebook/ScaleSettings.php:190
+#: includes/Progress book/ScaleSettings.php:190
 msgid "Must be a whole number."
 msgstr ""
 
 #. translators: %s: comma-separated field names.
 #: includes/Dashboard/Widgets/AtRiskSettings.php:188
-#: includes/Gradebook/ScaleSettings.php:197
+#: includes/Progress book/ScaleSettings.php:197
 #: includes/Settings/DesignSettings.php:331
 #: includes/Settings/SettingsService.php:158
 #, php-format
@@ -18844,7 +18844,7 @@ msgstr ""
 
 #. translators: 1: smallest value, 2: largest value.
 #: includes/Dashboard/Widgets/AtRiskSettings.php:201
-#: includes/Gradebook/ScaleSettings.php:209
+#: includes/Progress book/ScaleSettings.php:209
 #: assets/dist/admin/chunks/admin-app-settings.084135acf516.js:1
 #, php-format,js-format
 msgid "Enter a number from %1$d to %2$d."
@@ -18856,7 +18856,7 @@ msgid "The high-risk threshold cannot be below the rule’s threshold."
 msgstr ""
 
 #: includes/Dashboard/Widgets/AtRiskSettings.php:216
-#: includes/Gradebook/ScaleSettings.php:220
+#: includes/Progress book/ScaleSettings.php:220
 #: includes/Integrations/IntegrationSettings.php:316
 #: includes/Settings/DesignSettings.php:365
 #: includes/Settings/PaymentGatewaySettings.php:415
@@ -18865,7 +18865,7 @@ msgid "Some settings are not valid."
 msgstr ""
 
 #: includes/Dashboard/Widgets/AtRiskSettings.php:246
-#: includes/Gradebook/ScaleSettings.php:250
+#: includes/Progress book/ScaleSettings.php:250
 #: includes/Settings/DesignSettings.php:409
 #: includes/Settings/PaymentGatewaySettings.php:477
 #: includes/Settings/SettingsService.php:427
@@ -19880,7 +19880,7 @@ msgstr ""
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
 #: assets/dist/admin/chunks/admin-app-account-hub-roster.32bed9c21fce.js:1
 #: assets/dist/admin/chunks/admin-app-automations.63346f024e64.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 #: assets/dist/admin/chunks/admin-app-questions.e724a507622b.js:1
 #: assets/dist/admin/chunks/admin-app-webhooks.7f4bc2e990fa.js:1
 msgid "Result"
@@ -21486,7 +21486,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-account-hub-report.4a57f034d681.js:1
 #: assets/dist/admin/chunks/admin-app-account-hub-rollover.01941c95659f.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-mastery.80d662142d85.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/paper/PaperBlockViews.jsx:55
 msgid "Class"
@@ -22192,7 +22192,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-dashboard.ab60aa81cb8a.js:1
 #: assets/dist/admin/chunks/admin-app-exams.819e47ae4bcd.js:1
 #: assets/dist/admin/chunks/admin-app-gamification.1ad32f8df072.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #: assets/dist/admin/chunks/admin-app-integrations.d61a103b8d6b.js:1
 #: assets/dist/admin/chunks/admin-app-lessons.3fc12db023d5.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.e9271621316f.js:1
@@ -22326,7 +22326,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-curriculum-compare.d99c72ae701e.js:1
 #: assets/dist/admin/chunks/admin-app-curriculum-subjects.46642b69199b.js:1
 #: assets/dist/admin/chunks/admin-app-exams.819e47ae4bcd.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.e9271621316f.js:1
 #: assets/dist/admin/chunks/admin-app-question-editors.c16f655ac6f3.js:1
 #: assets/dist/admin/chunks/admin-app-questions.e724a507622b.js:1
@@ -23379,220 +23379,220 @@ msgstr ""
 msgid "Payment processed successfully."
 msgstr ""
 
-#: includes/Gradebook/Access.php:75
-msgid "Sorry, you are not allowed to view the gradebook."
+#: includes/Progress book/Access.php:75
+msgid "Sorry, you are not allowed to view the progress book."
 msgstr ""
 
-#: includes/Gradebook/Access.php:160
+#: includes/Progress book/Access.php:160
 msgid "This course is not in the selected school or class."
 msgstr ""
 
-#: includes/Gradebook/Access.php:169
+#: includes/Progress book/Access.php:169
 msgid "This learner is not in the selected school or class."
 msgstr ""
 
-#: includes/Gradebook/Access.php:178
+#: includes/Progress book/Access.php:178
 msgid "This class is not in the selected school or class."
 msgstr ""
 
-#: includes/Gradebook/Access.php:187
+#: includes/Progress book/Access.php:187
 msgid "Sorry, you are not allowed to change this."
 msgstr ""
 
-#: includes/Gradebook/GradeMath.php:216
+#: includes/Progress book/GradeMath.php:216
 msgid "Send the weights as an object of category => percentage."
 msgstr ""
 
 #. translators: %d: most categories.
-#: includes/Gradebook/GradeMath.php:220
+#: includes/Progress book/GradeMath.php:220
 #, php-format
 msgid "Use at most %d categories."
 msgstr ""
 
-#: includes/Gradebook/GradeMath.php:227
+#: includes/Progress book/GradeMath.php:227
 msgid "Category names use lowercase letters, digits, hyphens and underscores (at most 40)."
 msgstr ""
 
-#: includes/Gradebook/GradeMath.php:230
+#: includes/Progress book/GradeMath.php:230
 msgid "Each weight must be a number."
 msgstr ""
 
-#: includes/Gradebook/GradeMath.php:234
+#: includes/Progress book/GradeMath.php:234
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
 msgid "Each weight is a percentage from 0 to 100 with at most two decimals."
 msgstr ""
 
 #. translators: %s: the sum of the weights.
-#: includes/Gradebook/GradeMath.php:241
+#: includes/Progress book/GradeMath.php:241
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
 #, php-format,js-format
 msgid "The weights add up to %s%%; they must add up to 100%%."
 msgstr ""
 
-#: includes/Gradebook/Items.php:140
-#: includes/Gradebook/Items.php:201
-#: includes/Gradebook/Weights.php:68
-msgid "The gradebook could not be saved."
+#: includes/Progress book/Items.php:140
+#: includes/Progress book/Items.php:201
+#: includes/Progress book/Weights.php:68
+msgid "The progress book could not be saved."
 msgstr ""
 
-#: includes/Gradebook/Items.php:144
-#: includes/Gradebook/Overrides.php:225
+#: includes/Progress book/Items.php:144
+#: includes/Progress book/Overrides.php:225
 msgid "This item is not a graded item of the course."
 msgstr ""
 
-#: includes/Gradebook/Items.php:149
+#: includes/Progress book/Items.php:149
 msgid "Use lowercase letters, digits, hyphens and underscores (at most 40)."
 msgstr ""
 
-#: includes/Gradebook/Items.php:153
+#: includes/Progress book/Items.php:153
 msgid "Enter a maximum above 0 and at most 100000, or leave it empty."
 msgstr ""
 
-#: includes/Gradebook/Items.php:157
+#: includes/Progress book/Items.php:157
 msgid "Choose all learners, some classes or individual learners."
 msgstr ""
 
-#: includes/Gradebook/Items.php:163
+#: includes/Progress book/Items.php:163
 msgid "Choose one or more classes linked to this course."
 msgstr ""
 
-#: includes/Gradebook/Items.php:172
+#: includes/Progress book/Items.php:172
 #: assets/dist/admin/chunks/9834.591bac0e28ea.js:1
 msgid "Enter a valid date and time."
 msgstr ""
 
-#: includes/Gradebook/Items.php:178
+#: includes/Progress book/Items.php:178
 msgid "Some item settings are not valid."
 msgstr ""
 
-#: includes/Gradebook/Overrides.php:46
+#: includes/Progress book/Overrides.php:46
 msgid "Choose override, excuse or revert."
 msgstr ""
 
-#: includes/Gradebook/Overrides.php:55
+#: includes/Progress book/Overrides.php:55
 msgid "This item is not assigned to this learner, so it cannot be graded."
 msgstr ""
 
 #. translators: %d: most characters.
-#: includes/Gradebook/Overrides.php:60
+#: includes/Progress book/Overrides.php:60
 #, php-format
 msgid "Keep the reason under %d characters."
 msgstr ""
 
-#: includes/Gradebook/Overrides.php:63
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: includes/Progress book/Overrides.php:63
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Give a reason for the change."
 msgstr ""
 
 #. translators: %s: the maximum score.
-#: includes/Gradebook/Overrides.php:71
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: includes/Progress book/Overrides.php:71
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, php-format,js-format
 msgid "Enter a score from 0 to %s."
 msgstr ""
 
-#: includes/Gradebook/Overrides.php:76
+#: includes/Progress book/Overrides.php:76
 msgid "Reverted to the computed score."
 msgstr ""
 
-#: includes/Gradebook/Overrides.php:95
+#: includes/Progress book/Overrides.php:95
 msgid "This cell has no manual change to revert."
 msgstr ""
 
-#: includes/Gradebook/Overrides.php:216
+#: includes/Progress book/Overrides.php:216
 msgid "This learner is not enrolled in the course."
 msgstr ""
 
-#: includes/Gradebook/Overrides.php:370
+#: includes/Progress book/Overrides.php:370
 msgid "Someone changed this grade since you opened it. Review the current grade and try again."
 msgstr ""
 
-#: includes/Gradebook/Overrides.php:402
+#: includes/Progress book/Overrides.php:402
 msgid "The grade could not be saved. Please try again."
 msgstr ""
 
-#: includes/Gradebook/Rest/GradebookController.php:84
+#: includes/Progress book/Rest/ProgressBookController.php:84
 msgid "all, individuals or class:<id>."
 msgstr ""
 
-#: includes/Gradebook/Rest/GradebookController.php:89
-#: includes/Gradebook/Rest/GradebookController.php:134
-#: includes/Gradebook/Rest/GradebookController.php:153
+#: includes/Progress book/Rest/ProgressBookController.php:89
+#: includes/Progress book/Rest/ProgressBookController.php:134
+#: includes/Progress book/Rest/ProgressBookController.php:153
 msgid "Learner name contains."
 msgstr ""
 
-#: includes/Gradebook/Rest/GradebookController.php:95
+#: includes/Progress book/Rest/ProgressBookController.php:95
 msgid "Item category."
 msgstr ""
 
-#: includes/Gradebook/Rest/GradebookController.php:181
+#: includes/Progress book/Rest/ProgressBookController.php:181
 msgid "Why the grade changes."
 msgstr ""
 
-#: includes/Gradebook/Rest/GradebookController.php:183
+#: includes/Progress book/Rest/ProgressBookController.php:183
 msgid "Version of the cell the change is based on (0 when it had no manual change)."
 msgstr ""
 
-#: includes/Gradebook/Rest/GradebookController.php:349
-msgid "This gradebook is too large to show at once. Pick a school or class."
+#: includes/Progress book/Rest/ProgressBookController.php:349
+msgid "This progress book is too large to show at once. Pick a school or class."
 msgstr ""
 
-#: includes/Gradebook/Rest/GradebookController.php:352
-msgid "The gradebook could not be loaded."
+#: includes/Progress book/Rest/ProgressBookController.php:352
+msgid "The progress book could not be loaded."
 msgstr ""
 
-#: includes/Gradebook/Rest/GradebookController.php:775
+#: includes/Progress book/Rest/ProgressBookController.php:775
 msgid "This saved view does not exist."
 msgstr ""
 
-#: includes/Gradebook/SavedViews.php:53
+#: includes/Progress book/SavedViews.php:53
 msgid "Name the view (at most 80 characters)."
 msgstr ""
 
-#: includes/Gradebook/SavedViews.php:56
-msgid "Unknown gradebook view."
+#: includes/Progress book/SavedViews.php:56
+msgid "Unknown progress book view."
 msgstr ""
 
-#: includes/Gradebook/SavedViews.php:59
+#: includes/Progress book/SavedViews.php:59
 msgid "The view has too many filters."
 msgstr ""
 
-#: includes/Gradebook/SavedViews.php:78
+#: includes/Progress book/SavedViews.php:78
 msgid "You have 50 saved views; delete one first."
 msgstr ""
 
 #. translators: 1: a letter such as B, 2: the letter above it such as A.
-#: includes/Gradebook/ScaleSettings.php:157
+#: includes/Progress book/ScaleSettings.php:157
 #: assets/dist/admin/chunks/admin-app-settings.084135acf516.js:1
 #, php-format,js-format
 msgid "%1$s must start below %2$s."
 msgstr ""
 
-#: includes/Gradebook/Views.php:252
-#: assets/dist/admin/chunks/admin-app-gradebook-mastery.5654e4141290.js:1
+#: includes/Progress book/Views.php:252
+#: assets/dist/admin/chunks/admin-app-progress-book-mastery.5654e4141290.js:1
 msgid "Choose a course, or a school or class, to compare skills."
 msgstr ""
 
-#: includes/Gradebook/Views.php:393
+#: includes/Progress book/Views.php:393
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 msgid "Independent classes"
 msgstr ""
 
-#: includes/Gradebook/Views.php:468
+#: includes/Progress book/Views.php:468
 msgid "Individual learners (no class)"
 msgstr ""
 
-#: includes/Gradebook/Weights.php:75
+#: includes/Progress book/Weights.php:75
 msgid "This class is not linked to the course."
 msgstr ""
 
-#: includes/Gradebook/Weights.php:86
-#: includes/Gradebook/Weights.php:122
+#: includes/Progress book/Weights.php:86
+#: includes/Progress book/Weights.php:122
 msgid "Someone changed these weights since you opened them. Reload to see the current weights."
 msgstr ""
 
@@ -23925,10 +23925,10 @@ msgstr ""
 
 #: includes/Install.php:519
 #: includes/Rest/V1/AccountHubUsersController.php:552
-#: includes/Student/SchoolGradebook.php:227
+#: includes/Student/SchoolProgressBook.php:227
 #: templates/emails/instructor-assignment-submitted.php:61
 #: templates/emails/instructor-quiz-submitted.php:60
-#: templates/student-hub/school-gradebook.php:66
+#: templates/student-hub/school-progress-book.php:66
 #: templates/student-hub/school.php:160
 #: templates/student-hub/skill-matrix.php:47
 #: templates/student-hub/teacher-class.php:121
@@ -25320,7 +25320,7 @@ msgid "Score %1$s · Pass %2$s%%"
 msgstr ""
 
 #: includes/Learning/Frontend.php:283
-#: templates/student-hub/school-gradebook.php:78
+#: templates/student-hub/school-progress-book.php:78
 #: assets/dist/admin/chunks/admin-app-account-hub-class.b1d5538863e4.js:1
 msgid "Not graded"
 msgstr ""
@@ -26516,7 +26516,7 @@ msgstr ""
 
 #: includes/PostTypes/CoursePostType.php:129
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #: assets/dist/admin/chunks/admin-app-integrations.d61a103b8d6b.js:1
 #: assets/dist/admin/chunks/admin-app-settings.084135acf516.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.50a86a111d2e.js:1
@@ -30561,8 +30561,8 @@ msgid "The course could not be duplicated."
 msgstr ""
 
 #: includes/Rest/V1/CourseController.php:910
-#: includes/Student/SchoolGradebook.php:159
-#: includes/Student/SchoolGradebook.php:162
+#: includes/Student/SchoolProgressBook.php:159
+#: includes/Student/SchoolProgressBook.php:162
 #: assets/dist/admin/chunks/admin-app-courses.1266504bd98a.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.78310596ab08.js:1
 msgid "Pending review"
@@ -33737,8 +33737,8 @@ msgstr ""
 msgid "Invitation accepted. Open My classes to see your class."
 msgstr ""
 
-#: includes/Schools/Gradebook.php:395
-msgid "Changed in the class gradebook."
+#: includes/Schools/Progress book.php:395
+msgid "Changed in the class progress book."
 msgstr ""
 
 #: includes/Schools/RosterImport.php:62
@@ -33801,9 +33801,9 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-account-hub.6761a9dde929.js:1
 #: assets/dist/admin/chunks/admin-app-assignments.10b401af5797.js:1
 #: assets/dist/admin/chunks/admin-app-automations.63346f024e64.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.c9e1accffa72.js:1
 msgid "Grade"
 msgstr ""
@@ -33814,7 +33814,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-curriculum-map.9afbf5c63161.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-course-health.bb0f36f85cf4.js:1
 #: assets/dist/admin/chunks/admin-app-gamification.1ad32f8df072.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.b501cf9b0a06.js:1
 msgid "Learners"
 msgstr ""
@@ -33891,7 +33891,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-dashboard-mastery.80d662142d85.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-review-sets.ff819866ac28.js:1
 #: assets/dist/admin/chunks/admin-app-exams.819e47ae4bcd.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 msgid "Learner"
 msgstr ""
 
@@ -34946,9 +34946,9 @@ msgstr ""
 
 #: includes/Student/Hub.php:94
 #: templates/student-hub/history.php:56
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "History"
 msgstr ""
 
@@ -35046,7 +35046,7 @@ msgstr ""
 #: includes/Student/Hub.php:835
 #: templates/student-hub/teacher.php:29
 #: assets/dist/admin/chunks/admin-app-account-hub-class.b1d5538863e4.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
 msgid "Roster"
 msgstr ""
 
@@ -35374,19 +35374,19 @@ msgstr ""
 msgid "Parent link removed."
 msgstr ""
 
-#: includes/Student/SchoolGradebook.php:157
+#: includes/Student/SchoolProgressBook.php:157
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
 #: assets/dist/admin/chunks/admin-app-lessons.3fc12db023d5.js:1
 #: assets/dist/admin/chunks/admin-app-settings-checkout.b0e9c7d36787.js:1
 msgid "Missing"
 msgstr ""
 
-#: includes/Student/SchoolGradebook.php:158
+#: includes/Student/SchoolProgressBook.php:158
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
 msgid "Not assigned"
 msgstr ""
 
-#: includes/Student/SchoolGradebook.php:160
+#: includes/Student/SchoolProgressBook.php:160
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
 #: assets/dist/admin/chunks/5092.bd45db865fa4.js:1
 #: assets/dist/admin/chunks/admin-app-assignments.10b401af5797.js:1
@@ -35394,27 +35394,27 @@ msgstr ""
 msgid "Graded"
 msgstr ""
 
-#: includes/Student/SchoolGradebook.php:212
+#: includes/Student/SchoolProgressBook.php:212
 msgid "Invalid request."
 msgstr ""
 
-#: includes/Student/SchoolGradebook.php:219
-msgid "This gradebook is not available."
+#: includes/Student/SchoolProgressBook.php:219
+msgid "This progress book is not available."
 msgstr ""
 
-#: includes/Student/SchoolGradebook.php:227
+#: includes/Student/SchoolProgressBook.php:227
 msgid "Student ID"
 msgstr ""
 
-#: includes/Student/SchoolGradebook.php:230
+#: includes/Student/SchoolProgressBook.php:230
 msgid "Earned points"
 msgstr ""
 
-#: includes/Student/SchoolGradebook.php:230
+#: includes/Student/SchoolProgressBook.php:230
 msgid "Possible points"
 msgstr ""
 
-#: includes/Student/SchoolGradebook.php:230
+#: includes/Student/SchoolProgressBook.php:230
 msgid "Percent"
 msgstr ""
 
@@ -36298,18 +36298,18 @@ msgstr ""
 #: templates/profile/membership-details.php:67
 #: templates/profile/transactions-history.php:37
 #: templates/student-hub/membership.php:41
-#: templates/student-hub/school-gradebook.php:70
+#: templates/student-hub/school-progress-book.php:70
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
 #: assets/dist/admin/chunks/admin-app-commerce.ee946ca4cd1b.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard.ab60aa81cb8a.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Total"
 msgstr ""
 
 #: includes/Utility/profile-functions.php:246
 #: assets/dist/admin/chunks/admin-app-exams.819e47ae4bcd.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #: assets/dist/admin/chunks/admin-app-lessons.3fc12db023d5.js:1
 #: assets/dist/admin/chunks/admin-app-questions.e724a507622b.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.c9e1accffa72.js:1
@@ -40355,7 +40355,7 @@ msgstr ""
 #: templates/profile/invoice-details.php:61
 #: templates/profile/membership-details.php:55
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 #: assets/interactivity/extended-questions.js:1779
 msgid "Item"
 msgstr ""
@@ -42106,9 +42106,9 @@ msgstr ""
 
 #. translators: 1: points awarded, 2: points available
 #: templates/single-lesson/quiz-review.php:272
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, php-format,js-format
 msgid "%1$s / %2$s"
 msgstr ""
@@ -43352,52 +43352,52 @@ msgstr ""
 msgid "Your school created this account for you. Choose a password to finish."
 msgstr ""
 
-#: templates/student-hub/school-gradebook.php:22
+#: templates/student-hub/school-progress-book.php:22
 #: templates/student-hub/teacher-report.php:15
-msgid "This class gradebook is not available."
+msgid "This class progress book is not available."
 msgstr ""
 
-#: templates/student-hub/school-gradebook.php:26
-msgid "Assign a course or activity to this class to start its gradebook."
+#: templates/student-hub/school-progress-book.php:26
+msgid "Assign a course or activity to this class to start its progress book."
 msgstr ""
 
-#: templates/student-hub/school-gradebook.php:34
+#: templates/student-hub/school-progress-book.php:34
 msgid "This course is not available in this class."
 msgstr ""
 
-#: templates/student-hub/school-gradebook.php:45
-msgid "Only assigned work for current class students is shown. Latest graded attempts count toward totals; missing work and pending retakes do not replace a grade. Totals use earned points divided by possible points for graded work. Manual course gradebook overrides are separate."
+#: templates/student-hub/school-progress-book.php:45
+msgid "Only assigned work for current class students is shown. Latest graded attempts count toward totals; missing work and pending retakes do not replace a grade. Totals use earned points divided by possible points for graded work. Manual course progress book overrides are separate."
 msgstr ""
 
-#: templates/student-hub/school-gradebook.php:58
+#: templates/student-hub/school-progress-book.php:58
 msgid "Show course"
 msgstr ""
 
-#: templates/student-hub/school-gradebook.php:61
+#: templates/student-hub/school-progress-book.php:61
 msgid "No distributed assessments or current students on this page."
 msgstr ""
 
-#: templates/student-hub/school-gradebook.php:63
-msgid "Scrollable gradebook"
+#: templates/student-hub/school-progress-book.php:63
+msgid "Scrollable progress book"
 msgstr ""
 
-#: templates/student-hub/school-gradebook.php:65
+#: templates/student-hub/school-progress-book.php:65
 msgid "Class assessment grades"
 msgstr ""
 
-#: templates/student-hub/school-gradebook.php:85
-msgid "Gradebook pages"
+#: templates/student-hub/school-progress-book.php:85
+msgid "Progress book pages"
 msgstr ""
 
-#: templates/student-hub/school-gradebook.php:89
+#: templates/student-hub/school-progress-book.php:89
 msgid "Previous students"
 msgstr ""
 
-#: templates/student-hub/school-gradebook.php:93
+#: templates/student-hub/school-progress-book.php:93
 msgid "Next students"
 msgstr ""
 
-#: templates/student-hub/school-gradebook.php:98
+#: templates/student-hub/school-progress-book.php:98
 msgid "Download full class CSV"
 msgstr ""
 
@@ -43454,7 +43454,7 @@ msgid "Assigned work"
 msgstr ""
 
 #: templates/student-hub/school-reports.php:71
-msgid "Gradebook views"
+msgid "Progress book views"
 msgstr ""
 
 #: templates/student-hub/school-reports.php:72
@@ -43502,9 +43502,9 @@ msgstr ""
 #: templates/student-hub/school-reports.php:115
 #: assets/dist/admin/chunks/admin-app-account-hub-class.b1d5538863e4.js:1
 #: assets/dist/admin/chunks/admin-app-assignments.10b401af5797.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Save grade"
 msgstr ""
 
@@ -43517,7 +43517,7 @@ msgid "No skill report is available. Skills may be disabled or this roster page 
 msgstr ""
 
 #: templates/student-hub/school-reports.php:153
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 #: assets/dist/admin/chunks/admin-app-students.3dd32a1636a4.js:1
 msgid "No skill evidence yet."
 msgstr ""
@@ -43611,7 +43611,7 @@ msgstr ""
 #: assets/dist/admin/admin-app.js:2
 #: assets/dist/admin/chunks/admin-app-account-hub-parents.a69ab6d84036.js:1
 #: assets/dist/admin/chunks/admin-app-account-hub.6761a9dde929.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 msgid "School"
 msgstr ""
 
@@ -44103,7 +44103,7 @@ msgstr ""
 
 #: templates/student-hub/skill-compare.php:29
 #: templates/student-hub/skill-matrix.php:83
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Class average"
 msgstr ""
 
@@ -44296,7 +44296,7 @@ msgid "A class is a student roster. Students keep their own course access and le
 msgstr ""
 
 #: templates/student-hub/teacher-report.php:18
-msgid "Class gradebook"
+msgid "Class progress book"
 msgstr ""
 
 #: templates/student-hub/teacher-report.php:28
@@ -45669,8 +45669,8 @@ msgstr ""
 
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
 #: assets/dist/admin/chunks/admin-app-exams.819e47ae4bcd.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-mastery.5654e4141290.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-mastery.5654e4141290.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #: assets/dist/admin/chunks/admin-app-questions.e724a507622b.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.78310596ab08.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.50a86a111d2e.js:1
@@ -45680,7 +45680,7 @@ msgid "Source"
 msgstr ""
 
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Rosters"
 msgstr ""
 
@@ -45709,7 +45709,7 @@ msgid "not enrolled"
 msgstr ""
 
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 #: assets/dist/admin/chunks/admin-app-students.3dd32a1636a4.js:1
 msgid "Enrolments"
 msgstr ""
@@ -45729,7 +45729,7 @@ msgid "Waiting for grading"
 msgstr ""
 
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.b501cf9b0a06.js:1
 msgid "To grade"
 msgstr ""
@@ -45739,9 +45739,9 @@ msgid "Not submitted"
 msgstr ""
 
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Excused"
 msgstr ""
 
@@ -45759,7 +45759,7 @@ msgid "excused"
 msgstr ""
 
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
 msgid "Not enrolled in this course"
 msgstr ""
 
@@ -48367,9 +48367,9 @@ msgid "A paused rule never runs."
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-automations.63346f024e64.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.78310596ab08.js:1
 msgid "When"
 msgstr ""
@@ -49932,9 +49932,9 @@ msgid "Give the learner back %d points? The order becomes refunded and the learn
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-commerce.ee946ca4cd1b.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.78310596ab08.js:1
 msgid "Reason"
 msgstr ""
@@ -51780,7 +51780,7 @@ msgid "Open the student report"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-curriculum-map.9afbf5c63161.js:1
-msgid "Open skill mastery in the gradebook"
+msgid "Open skill mastery in the progress book"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-curriculum-map.9afbf5c63161.js:1
@@ -51805,9 +51805,9 @@ msgid "Showing your selection"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-curriculum-map.9afbf5c63161.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Change"
 msgstr ""
 
@@ -52234,7 +52234,7 @@ msgid "This item is a syllabus"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-curriculum.06e9c1445ec4.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Save item"
 msgstr ""
 
@@ -55493,503 +55493,503 @@ msgstr ""
 msgid "Open certificates"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-mastery.5654e4141290.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
-msgid "Loading the gradebook…"
+#: assets/dist/admin/chunks/admin-app-progress-book-mastery.5654e4141290.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
+msgid "Loading the progress book…"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-mastery.5654e4141290.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-mastery.5654e4141290.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Audience"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-mastery.5654e4141290.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-mastery.5654e4141290.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "All enrolled"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-mastery.5654e4141290.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-mastery.5654e4141290.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Individuals only (no roster)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-mastery.5654e4141290.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-mastery.5654e4141290.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "One roster"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-mastery.5654e4141290.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-mastery.5654e4141290.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Search learners"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-mastery.5654e4141290.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-mastery.5654e4141290.js:1
 msgid "Loading skill mastery…"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-mastery.5654e4141290.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-mastery.5654e4141290.js:1
 msgid "Skill mastery of learners"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-mastery.5654e4141290.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-mastery.5654e4141290.js:1
 #, js-format
 msgid "Learners (%d)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-mastery.5654e4141290.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-mastery.5654e4141290.js:1
 msgid "No skill evidence for these learners yet."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 msgid "Individual learners"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 msgid "Loading the roll-up…"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 msgid "Only the first 60 classes are summarised. Pick a school to see the rest."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 msgid "Schools, classes and individual learners"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 msgid "School, class or group"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 msgid "Average total"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 msgid "With missing work"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 msgid "Open roster"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 msgid "No schools or classes yet."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 msgid "Averages are over each learner’s weighted course totals in the courses linked to the class. “Individual learners” are enrolled learners in no class."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Computed"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Overrode"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Reverted"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Imported"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #: assets/dist/admin/chunks/admin-app-students.3dd32a1636a4.js:1
 #, js-format
 msgid "%1$s / %2$s (%3$s)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Reverted to the computed grade."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Saved. The total is recalculated."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.c9e1accffa72.js:1
 #, js-format
 msgid "%1$s — %2$s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Loading the grade…"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
 msgid "out of %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Someone changed this grade while you had it open. The current grade is shown below; check it before changing it again."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Grade summary"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
-msgid "In the gradebook"
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
+msgid "In the progress book"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "(set manually)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
 msgid "Reason: %1$s — %2$s, %3$s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Course total"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
 msgid "(computed without manual grades: %s)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "This item is not assigned to this learner, so there is nothing to grade."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
 msgid "Score (0 to %s)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Reason (required, kept in the history)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Excuse"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Revert to computed"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Changes to this grade, newest first"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Who"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "No manual changes yet."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
 #, js-format
 msgid "%s total"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
 #, js-format
 msgid "total · average %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
 msgid "Total %1$s %2$s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
 msgid "Choose a class"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
 msgid "There are no classes in this school or class."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
 msgid "Loading the roster…"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
 #, js-format
 msgid "%1$s · %2$s · %3$d learners · %4$d courses linked to the class"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
 msgid "independent class"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
 msgid "This roster is large; only the first courses and learners are shown. Export or open one course for the rest."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
 #, js-format
 msgid "Grades of %s across its courses"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
 msgid "Member"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
 msgid "No courses are linked to this class yet, or it has no learners."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
 msgid "· not enrolled in that course — enrolled but not assigned"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 msgid "Find a learner"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.5c14b8a58393.js:1
 #: assets/dist/admin/chunks/admin-app-students.3dd32a1636a4.js:1
 msgid "Find"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 msgid "Choose a learner"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 msgid "Loading the transcript…"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 msgid "Choose a learner to see their transcript."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 #, js-format
 msgid "%s — transcript"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 msgid "No enrolments in this school or class."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 #, js-format
 msgid "Weights (class override): %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 #, js-format
 msgid "Weights (course): %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 #, js-format
 msgid "computed without manual grades: %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 #, js-format
 msgid "Items of %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #: assets/dist/admin/chunks/admin-app-questions.e724a507622b.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.c9e1accffa72.js:1
 msgid "Type"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Module"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 msgid "Skill mastery (follows the learner across courses)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Maximum marks"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Assigned to"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Everyone enrolled"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Some classes"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Individual learners (in no class of the course)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Due (site time)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "After the due date, work that was never submitted shows as missing. Without a due date it stays “not submitted”."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Someone changed these weights while you were editing. Close this dialog to load the current weights."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Course (default)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
 msgid "Override for %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Category weights"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Each category’s score is its points earned over points possible; the total is the weighted mean of the categories that have graded work. Weights add up to 100."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Weights for"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Weight (%)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
 msgid "Weight of %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "new category"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Add category"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Save weights"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Use total points"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Remove override"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "individuals"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "some classes"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
 msgid "due %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
-msgid "Gradebook settings of %s"
+msgid "Progress book settings of %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
 msgid "Total %1$s %2$s; computed without manual grades %3$s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Class weight override"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "(class weights)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
 msgid "computed %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
 msgid "%d missing"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.b501cf9b0a06.js:1
 #, js-format
 msgid "%d to grade"
@@ -55997,103 +55997,103 @@ msgid_plural "%d to grade"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "All statuses"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Has missing work"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Has work to grade"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Has manual grades"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Has excused work"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Enrolment active"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Enrolment completed"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Enrolment suspended"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #: assets/dist/admin/chunks/admin-app-questions.e724a507622b.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.c9e1accffa72.js:1
 msgid "All types"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "All modules"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "There are no courses in this school or class yet."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Loading grades…"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
 msgid "Weighting for %1$s (per course): %2$s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
 msgid "%1$s override: %2$s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "a class"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Edit weights"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Missing work counts as zero; work to grade, not yet due, not assigned and excused work does not count."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Missing work does not count; only graded work counts."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
 msgid "Grades for %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
 msgid "Learner (%d)"
 msgid_plural "Learners (%d)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "This course has no published quizzes, exams or assignments to grade."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "No learners match these filters."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Use the arrow keys to move between cells; Enter opens a grade."
 msgstr ""
 
@@ -62738,7 +62738,7 @@ msgid "Change your language"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-settings.084135acf516.js:1
-msgid "One scale for the whole site. The gradebook shows the letter next to every course total; percentages are always shown too."
+msgid "One scale for the whole site. The progress book shows the letter next to every course total; percentages are always shown too."
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-settings.084135acf516.js:1

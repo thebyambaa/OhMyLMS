@@ -42,7 +42,7 @@ A value: `all`, `school:<id>` or `class:<id>`. It says what is counted, never wh
 | `type()`, `id()`, `label()`, `school_id()` | `all|school|class`, numeric id (0 for all), display name, the school (itself, a class's school, or 0) |
 | `is_all()`, `includes_commerce()` | true only for `all` |
 | `key()` / `cache_key()` | `all`, `school:3`, `class:9` (stable; the cache key does not depend on the user) |
-| `learner_ids()` | `int[]` (sorted): a school's active student members; a class roster (`Schools\Gradebook::roster()`). **`null` for `all`** (unrestricted) |
+| `learner_ids()` | `int[]` (sorted): a school's active student members; a class roster (`Schools\ProgressBook::roster()`). **`null` for `all`** (unrestricted) |
 | `course_ids()` | `int[]`: courses the learners are enrolled in plus courses linked to the class (or the school's classes, `course_classes`), trashed courses excluded. **`null` for `all`** |
 | `learner_condition( $column, &$args )`, `course_condition( $column, &$args )` | SQL fragment for `WHERE … AND <fragment>`: `col IN (%d,…)` with values appended to `$args`, `1 = 1` for `all`, `1 = 0` for an empty scope |
 | `Scope::in_condition( $column, ?int[] $ids, &$args )` | the same for any id list |

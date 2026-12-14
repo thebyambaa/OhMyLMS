@@ -357,7 +357,7 @@ try {
 			sort( $held );
 			$all_attempts = array( $a1, $a2, $a3 );
 			sort( $all_attempts );
-			ok( $all_attempts === $held, 'Results::held() lists every attempt learners may not see (gradebooks use it)' );
+			ok( $all_attempts === $held, 'Results::held() lists every attempt learners may not see (progress books use it)' );
 			$changed = array();
 			add_action(
 				'ohmylms_exam_results_changed',

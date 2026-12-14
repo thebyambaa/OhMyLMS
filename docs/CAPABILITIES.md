@@ -20,9 +20,9 @@ Detail lives in the maintained documents linked from [README.md](README.md); kee
 | Audience | Where | What they can do |
 | --- | --- | --- |
 | Learner | `[ohmylms_student_hub]` | Library, My learning, classes, achievements, history, settings, membership, practice with mastery levels, journal |
-| Teacher | `hub_role=teacher` | Own classes and roster, invitations, archive/restore, class skill reports, gradebook, **assign library work with a due date, edit and archive it** |
+| Teacher | `hub_role=teacher` | Own classes and roster, invitations, archive/restore, class skill reports, progress book, **assign library work with a due date, edit and archive it** |
 | Parent | `hub_role=parent` | School-linked children (work overview and released quiz scores), home-learning children (managed accounts, reports) |
-| School staff | `hub_role=school` | Overview, classes and years, people, parent links, invitations, CSV roster import, settings, recovery links, previewed year rollover, reports and gradebook |
+| School staff | `hub_role=school` | Overview, classes and years, people, parent links, invitations, CSV roster import, settings, recovery links, previewed year rollover, reports and progress book |
 | Administrator | wp-admin | Content, settings, Account Hub, analytics, integrations |
 
 ## Learning and content
@@ -68,7 +68,7 @@ Detail lives in the maintained documents linked from [README.md](README.md); kee
     button link and on/off switch are edited under Emails as "Family Results Shared"
     (`student_family_results_shared`; tags `{student_name}`, `{guardian_name}`, `{quiz_names}`); the
     `ohmylms_family_release_email_enabled` filter can also switch it off.
-- Gradebook: quiz and written-assignment matrix, weighted totals, submission review, CSV export, grade events.
+- Progress book: quiz and written-assignment matrix, weighted totals, submission review, CSV export, grade events.
 
 ## Integrations and platform
 
@@ -95,9 +95,9 @@ Part 2, journal prompts as assignments (grading is optional per prompt):
 - A teacher's "New journal prompt" form (title, instructions, optional maximum score, class, due date) creates the
   prompt and an assignment row (`kind = 'journal'`, `prompt_id`) with recipients.
 - The student is done on submit. A prompt with no maximum score is reflection only: comments and approval, no score,
-  no gradebook column. A graded prompt gets its score on review.
+  no progress book column. A graded prompt gets its score on review.
 
-Part 3, journal scores in the school gradebook:
+Part 3, journal scores in the school progress book:
 
 - A column per graded journal prompt (approved score over maximum; pending while submitted, missing when not posted),
   included in totals, and a grade event on review.

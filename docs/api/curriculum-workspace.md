@@ -53,7 +53,7 @@ subject profiles, the skill workspace) stays with curriculum administrators.
 
 **Navigation.** The Curriculum page (`ohmylms-curriculum`) holds the Curriculum workspace tab, which stays `manage_options`, and
 the Tools tab, whose `skill-map` section carries the staff capability `ohmylms_view_dashboard`. `AdminNavigation::visible_tabs()` shows school staff a site tab
-through its staff sections only, so a teacher's Content Hub has Gradebook and the Curriculum page has a Tools tab holding
+through its staff sections only, so a teacher's Content Hub has Progress book and the Curriculum page has a Tools tab holding
 just **Skill map** (its default section; other `&section=` values fall back to it). The app feature
 `curriculum-skill-map` requires `ohmylms_view_dashboard`; the other curriculum features keep
 `manage_options`.
@@ -91,10 +91,10 @@ carry `Cache-Control: private, no-store`.
   for administrators). `percent` is the average of the counted learners with learners without
   evidence as 0, exactly as a heatmap cell; at most 1000 learners are counted (`counted` < `learners`).
 - **Links** (app routes, or null when the user cannot open them): `transcript`
-  (`/content-hub/gradebook/student?scope=…&learner=…`, in `all` for site administrators or the first
-  scope holding the learner, for users who may open the Gradebook), `report`
-  (`/students/<id>/report`, site administrators) and, for groups, `gradebook`
-  (`/content-hub/gradebook/mastery?scope=…`).
+  (`/content-hub/progress-book/student?scope=…&learner=…`, in `all` for site administrators or the first
+  scope holding the learner, for users who may open the Progress book), `report`
+  (`/students/<id>/report`, site administrators) and, for groups, `progress-book`
+  (`/content-hub/progress-book/mastery?scope=…`).
 - No e-mail addresses or logins are returned; administrators' learner search also matches e-mail.
 
 The screen: a "Show learner mastery" toggle (nothing is requested until it is on), a search for
@@ -102,7 +102,7 @@ classes, schools and learners, then each skill shows a patterned swatch (solid, 
 hatching, dashed outline, as on the heatmap) and its level and percentage in text; each domain
 shows how many of its skills are Proficient or above; the legend counts skills per level; the
 selected skill gives the learner's level or the group's learners per level; links open the
-transcript, student report or gradebook mastery. The chosen target is in the address
+transcript, student report or progress book mastery. The chosen target is in the address
 (`&overlay=learner:12`). School administrators and teachers open the same screen; their targets and
 learners are those of their scopes.
 

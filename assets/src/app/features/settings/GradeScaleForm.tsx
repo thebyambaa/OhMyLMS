@@ -15,7 +15,7 @@ import {
 import { useResource } from './useResource';
 
 /**
- * Letter grades tab (`/settings/grade-scale`): the one site-wide A–F scale the gradebook uses, and whether
+ * Letter grades tab (`/settings/grade-scale`): the one site-wide A–F scale the progress book uses, and whether
  * missing work counts as zero. Percentages are always shown next to letters.
  *
  * @param props         Component props.
@@ -53,7 +53,7 @@ export function GradeScaleForm( {
 		<FormFrame
 			title={ __( 'Letter grades', 'ohmylms' ) }
 			description={ __(
-				'One scale for the whole site. The gradebook shows the letter next to every course total; percentages are always shown too.',
+				'One scale for the whole site. The progress book shows the letter next to every course total; percentages are always shown too.',
 				'ohmylms'
 			) }
 			state={ state }

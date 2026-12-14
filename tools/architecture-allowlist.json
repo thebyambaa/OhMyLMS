@@ -22,7 +22,7 @@
 	],
 	"rawSpacing": [
 		{
-			"file": "assets/src/app/features/gradebook/gradebook.css",
+			"file": "assets/src/app/features/progress-book/progress-book.css",
 			"value": "999px",
 			"reason": "Enrollment-source chips are pills. 999px stays fully round on every radius preset; --oml-radius-button is 2px on the WordPress preset, and there is no separate pill token."
 		}

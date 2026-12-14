@@ -30,10 +30,10 @@ final class Bootstrap {
 	}
 
 	/**
-	 * Register the view-as and course gradebook routes.
+	 * Register the view-as and course progress book routes.
 	 */
 	public static function register_routes() {
 		( new Rest\ViewAsController() )->register_routes();
-		( new Rest\CourseGradebookController() )->register_routes();
+		( new Rest\CourseProgressBookController() )->register_routes();
 	}
 }

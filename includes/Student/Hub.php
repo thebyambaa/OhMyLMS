@@ -898,12 +898,12 @@ final class Hub {
 					'message' => __( 'The school workspace is not available for this account.', 'ohmylms' ),
 				);
 			}
-			$config['tabs']                       = array( 'school-overview', 'school-classes', 'school-reports', 'school-gradebook', 'school-people', 'school-invites', 'school-settings', 'account' );
+			$config['tabs']                       = array( 'school-overview', 'school-classes', 'school-reports', 'school-progress-book', 'school-people', 'school-invites', 'school-settings', 'account' );
 			$config['title']                      = __( 'School workspace', 'ohmylms' );
 			$config['labels']['school-overview']  = __( 'Overview', 'ohmylms' );
 			$config['labels']['school-classes']   = __( 'Classes', 'ohmylms' );
 			$config['labels']['school-reports']   = __( 'Reports', 'ohmylms' );
-			$config['labels']['school-gradebook'] = __( 'Gradebook', 'ohmylms' );
+			$config['labels']['school-progress-book'] = __( 'Progress book', 'ohmylms' );
 			$config['labels']['school-people']    = __( 'People', 'ohmylms' );
 			$config['labels']['school-invites']   = __( 'Invitations', 'ohmylms' );
 			$config['labels']['school-settings']  = __( 'School settings', 'ohmylms' );
@@ -937,7 +937,7 @@ final class Hub {
 			$config['labels']['classes']        = __( 'My classes', 'ohmylms' );
 			$config['labels']['work']           = __( 'Assignments', 'ohmylms' );
 			$config['labels']['roster']         = __( 'Roster', 'ohmylms' );
-			$config['labels']['progress']       = __( 'Gradebook', 'ohmylms' );
+			$config['labels']['progress']       = __( 'Progress book', 'ohmylms' );
 			$config['labels']['skills']         = __( 'Skills', 'ohmylms' );
 			$config['labels']['class-settings'] = __( 'Class settings', 'ohmylms' );
 			$section                            = in_array( get_query_var( 'hub_section' ), $config['tabs'], true ) ? get_query_var( 'hub_section' ) : 'classes';

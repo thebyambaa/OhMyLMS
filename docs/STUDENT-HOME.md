@@ -12,7 +12,7 @@ the shortcode in another page retains that page's theme template.
 The one page serves several workspaces, chosen with `hub_role` and shown through **Switch role** to accounts
 that are eligible: the learner workspace described here (the default), the Teacher workspace (independent
 classes, roster, reports), the Parent workspace (school-linked and home-learning children) and the School
-workspace (classes, people, reports, gradebook). They have their own documents:
+workspace (classes, people, reports, progress book). They have their own documents:
 [SCHOOL-FAMILY-SETUP.md](SCHOOL-FAMILY-SETUP.md) and [learner-experience/](learner-experience/). The learner
 sections are My learning, My progress, Browse subjects, Classes, Achievements, History, Membership and Settings.
 
@@ -121,10 +121,10 @@ described above. The integration fixture has 30 direct-database/local-file warni
 The full repository standards command still fails on existing violations outside
 this change; no baseline or broad suppression was added.
 
-### Teacher class gradebook
+### Teacher class progress book
 
-The teacher workspace's existing progress address now displays Gradebook. Choose a class and an explicitly distributed course to see students against quiz/assignment columns, earned/possible points, percentage totals, and Missing / Pending review / Not assigned states. Pending retakes do not replace an existing graded result; ungraded work is omitted from totals, while real zero scores count. Skill progress has its own **Skills** tab (`hub_section=skills`): a students × skills grid in the skill-matrix colours, built only from quizzes assigned to the class in the chosen period (7, 30 or 90 days) and judged by the same level policy as the student’s own levels (`Performance\Engine::scoped()`). Home learning, independent learning and overall skill levels stay out, as before. Full class CSV uses a teacher-specific nonce and rechecks current class access on each page.
+The teacher workspace's existing progress address now displays Progress book. Choose a class and an explicitly distributed course to see students against quiz/assignment columns, earned/possible points, percentage totals, and Missing / Pending review / Not assigned states. Pending retakes do not replace an existing graded result; ungraded work is omitted from totals, while real zero scores count. Skill progress has its own **Skills** tab (`hub_section=skills`): a students × skills grid in the skill-matrix colours, built only from quizzes assigned to the class in the chosen period (7, 30 or 90 days) and judged by the same level policy as the student’s own levels (`Performance\Engine::scoped()`). Home learning, independent learning and overall skill levels stay out, as before. Full class CSV uses a teacher-specific nonce and rechecks current class access on each page.
 
-Teacher reads use the current active classroom relationship, including independent classes with school_id=0. School reads retain their existing school-admin authorization and active school-student requirement. Only distributed courses, assessments and current recipients enter the matrix. The course builder no longer opens the platform gradebook; its existing API and course-list access remain compatible. Manual platform overrides remain separate from assessment grades.
+Teacher reads use the current active classroom relationship, including independent classes with school_id=0. School reads retain their existing school-admin authorization and active school-student requirement. Only distributed courses, assessments and current recipients enter the matrix. The course builder no longer opens the platform progress book; its existing API and course-list access remain compatible. Manual platform overrides remain separate from assessment grades.
 
-Checks: `php tests/php/class-gradebook-unit.php`, source/ESLint/PHPCS checks and production build. Teacher authorization cases were added to the guarded `teacher-class-integration.php` suite, which requires disposable database credentials.
+Checks: `php tests/php/class-progress-book-unit.php`, source/ESLint/PHPCS checks and production build. Teacher authorization cases were added to the guarded `teacher-class-integration.php` suite, which requires disposable database credentials.

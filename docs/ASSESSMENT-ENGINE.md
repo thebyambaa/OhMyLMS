@@ -12,13 +12,13 @@ quiz and question editors in [question-block-editor.md](question-block-editor.md
 [Exams REST API](api/exams.md) and [EXAM-IMPORT-JOBS.md](EXAM-IMPORT-JOBS.md).
 
 The engine extends the existing quiz/question post types, React editors, question
-type registry, submission/review entry points and gradebook. There is no second
+type registry, submission/review entry points and progress book. There is no second
 quiz engine. Every response-producing surface — quizzes, exams, skill practice and
 inline lesson checks — shares one chain:
 
 **question version → grading contract → grade event → evidence outbox → skill evidence → skill state → recommendations**
 
-Grades and skill levels stay separate: gradebook overrides are never skill evidence,
+Grades and skill levels stay separate: progress book overrides are never skill evidence,
 and practice or inline checks never touch course completion.
 
 ## Ticket map
@@ -42,7 +42,7 @@ and practice or inline checks never touch course completion.
 
 All new tables are additive sidecars (`Assessment\Schema`, version option
 `ohmylms_assessment_schema`). Existing attempt IDs and answer rows stay the
-compatibility anchor; the gradebook keeps reading `ohmylms_quiz_attempts_answers`,
+compatibility anchor; the progress book keeps reading `ohmylms_quiz_attempts_answers`,
 whose `question_marks` are frozen per attempt.
 
 | Table | Purpose |
@@ -186,7 +186,7 @@ The admin pages and editor panels are SDK extensions and need `OHMYLMS_SOURCE_AS
 1. Back up the database. On a staging copy run
    `php tools/assessment-rehearsal.php /path/to/wordpress` (inventory and checksums),
    then `--run`. It migrates and verifies that question links, option IDs and content,
-   attempt totals/statuses, gradebook totals and overrides are unchanged; exit code 0 means
+   attempt totals/statuses, progress book totals and overrides are unchanged; exit code 0 means
    unchanged. It refuses production unless `--i-have-a-backup` is given.
 2. Deploy; the schema installs on `init` and the question backfill runs in WP-Cron batches
    (`GET/POST /assessment/migration` shows and drives it). Active legacy attempts finish on
@@ -203,9 +203,9 @@ Roll back with the switches, not by reinstalling older plugin code. The rollback
 
 - Engine off: new attempts start on the legacy engine; an attempt already started on the
   versioned engine still resumes, submits, grades from its frozen items and reports; no other
-  attempt or gradebook total changes.
+  attempt or progress book total changes.
 - Pre-assessment code (`ebe2cc5`) on the migrated data keeps the decimal columns and reads
-  identical gradebook totals and attempts, and opens versioned attempt reports. It grades a new
+  identical progress book totals and attempts, and opens versioned attempt reports. It grades a new
   attempt but then crashes on the completion event (`EngagementHook::lesson_completed` receives
   one argument), a bug in that code fixed on this branch, so lesson/quiz completion would break.
 - Forward again: the new code reads everything written meanwhile and new attempts use the
@@ -221,7 +221,7 @@ npm run test:app
 ```
 
 Latest run: 306 integration checks (phases above plus `completion`), 49 unit checks, `php tests/unit.php`,
-all existing PHP suites passing (extensions 60, gradebook, schools, students, WordPress API 27,
+all existing PHP suites passing (extensions 60, progress book, schools, students, WordPress API 27,
 account blocks 44, leaderboard, view-as, membership 15, QPay 59). `npm run check` passes
 (JavaScript 94/94 including source parity) and `npm run test:reproducible` passes.
 
@@ -264,7 +264,7 @@ performance report.
   those copies. Replacing a file in place produces a new version on the next save; files outside
   uploads or over 25 MB keep their live URL. Frozen copies are never deleted automatically.
 - Exams: a section can start a new page; the paper is then split into pages even when the quiz
-  shows all questions on one page. The gradebook maximum for unattempted quizzes is the
+  shows all questions on one page. The progress book maximum for unattempted quizzes is the
   published revision's total.
 - Structured questions: teachers can mark each part in the grading screen (sent as
   `part_marks`) or enter a whole-question mark (automatic parts keep their scores, the rest goes

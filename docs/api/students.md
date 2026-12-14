@@ -189,7 +189,7 @@ Item progress: completed items are counted from `ohmylms_user_progress` (`text`,
 ## Hooks
 
 Kept: `ohmylms_manual_student_enrollment( $user_id, $course_id )` fires after a successful enrol
-(also fired by `CourseController` and the gradebook). `ohmylms_rest_v1_controllers` still registers
+(also fired by `CourseController` and the progress book). `ohmylms_rest_v1_controllers` still registers
 both controllers.
 
 New: `ohmylms_student_unenrolled( $user_id, $course_id )` (it was listened to by the WP Fusion

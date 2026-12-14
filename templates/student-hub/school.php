@@ -84,7 +84,7 @@ $school_page = max( 1, absint( get_query_var( 'current_page', 1 ) ) );
 			</nav>
 		</section>
 
-	<?php elseif ( in_array( $section, array( 'school-reports', 'school-gradebook' ), true ) ) : ?>
+	<?php elseif ( in_array( $section, array( 'school-reports', 'school-progress-book' ), true ) ) : ?>
 		<?php ohmylms_get_template( 'student-hub/school-reports.php', compact( 'school', 'school_id', 'school_post', 'school_page', 'section' ) ); ?>
 	<?php elseif ( 'school-classes' === $section ) : ?>
 		<?php

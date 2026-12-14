@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * A course is open to every signed-in student unless its author switched "Free access for all students" off
  * in the course's Basics. The first time a student opens such a course they are enrolled (source `self`),
- * so progress, the gradebook and the student's course list work as for any other enrolment.
+ * so progress, the progress book and the student's course list work as for any other enrolment.
  *
  * Nothing is granted when the student's enrolment was ended on purpose (a row exists in another status),
  * the student is blocked, or the course has its own entry rules: a password or a limited number of seats.

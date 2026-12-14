@@ -7,7 +7,7 @@
 
 use OhMyLMS\Schools\Schema;
 use OhMyLMS\Schools\Service;
-use OhMyLMS\Student\SchoolGradebook;
+use OhMyLMS\Student\SchoolProgressBook;
 
 defined( 'ABSPATH' ) || exit;
 require_once __DIR__ . '/school-report-checks.php';
@@ -77,8 +77,8 @@ function ohmylms_school_matrix_checks() {
 				'content_type' => 'quiz',
 			)
 		);
-		$matrix = SchoolGradebook::read( $school, $class_id, $course );
-		$check( 1 === count( $matrix['items'] ), 'Undistributed assessment became a gradebook column.' );
+		$matrix = SchoolProgressBook::read( $school, $class_id, $course );
+		$check( 1 === count( $matrix['items'] ), 'Undistributed assessment became a progress book column.' );
 		$check( 'pending' === $matrix['students'][0]['cells'][ $assignment ]['status'] && null === $matrix['students'][0]['total']['percent'], 'Pending submission became a grade.' );
 		$work         = Service::create_assignment(
 			$class_id,
@@ -132,10 +132,10 @@ function ohmylms_school_matrix_checks() {
 			),
 			array( 'id' => $fixture['attempt'] )
 		);
-		$matrix = SchoolGradebook::read( $school, $class_id, $course );
+		$matrix = SchoolProgressBook::read( $school, $class_id, $course );
 		$cells  = $matrix['students'][0]['cells'];
 		$check( 4.0 === $cells[ $quiz ]['score'] && 10.0 === $cells[ $quiz ]['max'], 'Pending retake hid a grade or earned points became maximum points.' );
-		$check( 76.36 === $matrix['students'][0]['total']['percent'], 'Weighted gradebook total is incorrect.' );
+		$check( 76.36 === $matrix['students'][0]['total']['percent'], 'Weighted progress book total is incorrect.' );
 		$export_columns = array_values(
 			array_filter(
 				$matrix['items'],
@@ -144,12 +144,12 @@ function ohmylms_school_matrix_checks() {
 				}
 			)
 		);
-		$export_row     = SchoolGradebook::csv_row( $matrix['students'][0], $export_columns );
+		$export_row     = SchoolProgressBook::csv_row( $matrix['students'][0], $export_columns );
 		$check( 6 === count( $export_row ) && 80.0 === (float) $export_row[3] && 100.0 === (float) $export_row[4] && 80.0 === (float) $export_row[5], 'Columns added during export changed the header or totals.' );
 		$missing_student = $matrix['students'][0];
 		unset( $missing_student['cells'][ $assignment ] );
-		$removed_row = SchoolGradebook::csv_row( $missing_student, $export_columns );
-		$check( SchoolGradebook::status( 'not-assigned' ) === $removed_row[2] && '' === $removed_row[5], 'Removing a column during export shifted its cells or retained stale grades.' );
+		$removed_row = SchoolProgressBook::csv_row( $missing_student, $export_columns );
+		$check( SchoolProgressBook::status( 'not-assigned' ) === $removed_row[2] && '' === $removed_row[5], 'Removing a column during export shifted its cells or retained stale grades.' );
 		Service::update(
 			'assignment_attempts',
 			array(
@@ -158,7 +158,7 @@ function ohmylms_school_matrix_checks() {
 			),
 			array( 'id' => $fixture['attempt'] )
 		);
-		$check( 0.0 === SchoolGradebook::read( $school, $class_id, $course )['students'][0]['cells'][ $assignment ]['score'], 'A real zero was excluded.' );
+		$check( 0.0 === SchoolProgressBook::read( $school, $class_id, $course )['students'][0]['cells'][ $assignment ]['score'], 'A real zero was excluded.' );
 		$wpdb->delete(
 			Schema::table( 'assignment_recipients' ),
 			array(
@@ -166,9 +166,9 @@ function ohmylms_school_matrix_checks() {
 				'student_user_id' => $student,
 			)
 		);
-		$check( 'not-assigned' === SchoolGradebook::read( $school, $class_id, $course )['students'][0]['cells'][ $quiz ]['status'], 'Unassigned personal quiz history leaked.' );
+		$check( 'not-assigned' === SchoolProgressBook::read( $school, $class_id, $course )['students'][0]['cells'][ $quiz ]['status'], 'Unassigned personal quiz history leaked.' );
 		Service::update( 'assignment_attempts', array( 'start_date' => get_date_from_gmt( '2000-01-01 00:00:00' ) ), array( 'id' => $fixture['attempt'] ) );
-		$check( 'missing' === SchoolGradebook::read( $school, $class_id, $course )['students'][0]['cells'][ $assignment ]['status'], 'Pre-assignment work leaked.' );
+		$check( 'missing' === SchoolProgressBook::read( $school, $class_id, $course )['students'][0]['cells'][ $assignment ]['status'], 'Pre-assignment work leaked.' );
 		Service::create_assignment(
 			$class_id,
 			array(
@@ -177,7 +177,7 @@ function ohmylms_school_matrix_checks() {
 				'prior_completion' => 1,
 			)
 		);
-		$check( 'graded' === SchoolGradebook::read( $school, $class_id, $course )['students'][0]['cells'][ $quiz ]['status'], 'Whole-course distribution did not include course assessments.' );
+		$check( 'graded' === SchoolProgressBook::read( $school, $class_id, $course )['students'][0]['cells'][ $quiz ]['status'], 'Whole-course distribution did not include course assessments.' );
 		for ( $index = 0; $index < 50; ++$index ) {
 			$id = wp_insert_user(
 				array(
@@ -206,8 +206,8 @@ function ohmylms_school_matrix_checks() {
 				)
 			);
 		}
-		$first = SchoolGradebook::read( $school, $class_id, $course );
-		$last  = SchoolGradebook::read( $school, $class_id, $course, 2 );
+		$first = SchoolProgressBook::read( $school, $class_id, $course );
+		$last  = SchoolProgressBook::read( $school, $class_id, $course, 2 );
 		$check( 50 === count( $first['students'] ) && $first['more'] && 1 === count( $last['students'] ) && ! $last['more'], 'Roster pagination truncates or duplicates students.' );
 		$check( ! array_intersect( array_column( $first['students'], 'id' ), array_column( $last['students'], 'id' ) ), 'Roster pages overlap.' );
 		Service::membership(
@@ -219,16 +219,16 @@ function ohmylms_school_matrix_checks() {
 			),
 			false
 		);
-		$check( ! in_array( $student, array_map( 'intval', array_column( SchoolGradebook::read( $school, $class_id, $course )['students'], 'id' ) ), true ), 'Removed student remains in gradebook.' );
+		$check( ! in_array( $student, array_map( 'intval', array_column( SchoolProgressBook::read( $school, $class_id, $course )['students'], 'id' ) ), true ), 'Removed student remains in progress book.' );
 		wp_set_current_user( $fixture['users'][1] );
 		try {
-			SchoolGradebook::read( $school, $class_id, $course );
-			$check( false, 'Cross-school gradebook access succeeded.' );
+			SchoolProgressBook::read( $school, $class_id, $course );
+			$check( false, 'Cross-school progress book access succeeded.' );
 		} catch ( RuntimeException $error ) {
 			$check( 403 === $error->getCode(), 'Expected cross-school denial.' ); }
 		foreach ( array( '=HYPERLINK("bad")', '  +1', '@SUM(A1)', "\t-1" ) as $formula ) {
-			$check( "'" === substr( SchoolGradebook::csv_value( $formula ), 0, 1 ), 'CSV formula injection was not neutralized.' ); }
-		$check( 'Learner' === SchoolGradebook::csv_value( 'Learner' ), 'Ordinary CSV text changed.' );
+			$check( "'" === substr( SchoolProgressBook::csv_value( $formula ), 0, 1 ), 'CSV formula injection was not neutralized.' ); }
+		$check( 'Learner' === SchoolProgressBook::csv_value( 'Learner' ), 'Ordinary CSV text changed.' );
 		return $count;
 	} finally {
 		if ( ! empty( $quiz ) ) {

@@ -435,7 +435,7 @@ every call (`return` only inside a View as session); the View as banner uses `re
 
 ## Not in this slice
 
-Gradebook is rebuilt separately. The hub School workspace keeps its own server-rendered forms
+Progress book is rebuilt separately. The hub School workspace keeps its own server-rendered forms
 (`Student\SchoolActions`); its rollover shares `Schools\Rollover` (above) but has no grade map, so promoting
 grades stays in the Account Hub rollover. Adding students to an independent class stays the teacher's invitation
 link. The CSV import does not place people in classes.

@@ -2,7 +2,7 @@ import { useEffect, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import { api, boot } from './api';
 import { Field } from './field';
-import { canOpenGradebook, GradebookPanel } from './gradebook-panel';
+import { canOpenProgressBook, ProgressBookPanel } from './progress-book-panel';
 
 /**
  * Three-step class wizard. The school’s current year is used when none is chosen.
@@ -41,7 +41,7 @@ export function Classes( { school }: { school: number } ) {
 	}, [ school, message ] );
 	if ( book ) {
 		return (
-			<GradebookPanel
+			<ProgressBookPanel
 				level="class"
 				id={ book.id }
 				title={ book.name }
@@ -176,7 +176,7 @@ export function Classes( { school }: { school: number } ) {
 					{ rows.map( ( row ) => (
 						<li key={ row.id }>
 							{ row.name } — { row.cells.join( ', ' ) }
-							{ canOpenGradebook() && (
+							{ canOpenProgressBook() && (
 								<>
 									{ ' ' }
 									<button
@@ -189,7 +189,7 @@ export function Classes( { school }: { school: number } ) {
 											} )
 										}
 									>
-										{ __( 'Gradebook', 'ohmylms' ) }
+										{ __( 'Progress book', 'ohmylms' ) }
 									</button>
 								</>
 							) }

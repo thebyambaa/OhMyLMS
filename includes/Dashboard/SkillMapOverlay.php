@@ -256,14 +256,14 @@ final class SkillMapOverlay {
 			),
 			'skills' => $rows,
 			'links'  => array(
-				'transcript' => null !== $scope && self::can_open_gradebook( $user_id ) ? '/content-hub/gradebook/student?' . http_build_query(
+				'transcript' => null !== $scope && self::can_open_progress_book( $user_id ) ? '/content-hub/progress-book/student?' . http_build_query(
 					array(
 						'scope'   => $scope,
 						'learner' => $learner,
 					)
 				) : null,
 				'report'     => user_can( $user_id, Access::SITE_CAPABILITY ) ? '/students/' . $learner . '/report' : null,
-				'gradebook'  => null,
+				'progress_book'  => null,
 			),
 		);
 	}
@@ -317,7 +317,7 @@ final class SkillMapOverlay {
 			'links'  => array(
 				'transcript' => null,
 				'report'     => null,
-				'gradebook'  => self::can_open_gradebook( $user_id ) ? '/content-hub/gradebook/mastery?' . http_build_query( array( 'scope' => $scope->key() ) ) : null,
+				'progress_book'  => self::can_open_progress_book( $user_id ) ? '/content-hub/progress-book/mastery?' . http_build_query( array( 'scope' => $scope->key() ) ) : null,
 			),
 		);
 	}
@@ -340,12 +340,12 @@ final class SkillMapOverlay {
 	}
 
 	/**
-	 * Whether the user may open the Gradebook.
+	 * Whether the user may open the Progress book.
 	 *
 	 * @param int $user_id User.
 	 * @return bool
 	 */
-	private static function can_open_gradebook( $user_id ) {
-		return user_can( (int) $user_id, \OhMyLMS\Gradebook\Access::CAPABILITY );
+	private static function can_open_progress_book( $user_id ) {
+		return user_can( (int) $user_id, \OhMyLMS\ProgressBook\Access::CAPABILITY );
 	}
 }

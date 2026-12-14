@@ -8,7 +8,7 @@ import CoursesPage from './CoursesPage';
 
 vi.mock( '../../bootstrap/BootstrapContext', () => ( {
 	useBootstrap: () => ( {
-		user: { capabilities: { ohmylms_view_gradebook: true } },
+		user: { capabilities: { ohmylms_view_progress_book: true } },
 	} ),
 } ) );
 
@@ -82,8 +82,8 @@ describe( 'CoursesPage', () => {
 			first.getByRole( 'link', { name: /^View course/ } )
 		).toHaveAttribute( 'href', summary.permalink );
 		expect(
-			first.getByRole( 'link', { name: 'View gradebook' } )
-		).toHaveAttribute( 'href', '/content-hub/gradebook?course=7' );
+			first.getByRole( 'link', { name: 'View progress book' } )
+		).toHaveAttribute( 'href', '/content-hub/progress-book?course=7' );
 		for ( const gone of [ 'Level', 'Author', 'Students', 'Price' ] ) {
 			expect(
 				screen.queryByRole( 'columnheader', { name: gone } )

@@ -9,7 +9,7 @@
  *   php tools/assessment-rollback-rehearsal.php /path/to/wordpress forward      # new code again
  *
  * The WordPress bootstrap decides which code and switch apply; this script only checks the
- * expected behavior of each step and compares gradebook totals and attempts across steps.
+ * expected behavior of each step and compares progress book totals and attempts across steps.
  * Prints JSON; exit code 0 = every check passed. Works with old code (no new classes needed
  * in old-code).
  */
@@ -39,11 +39,11 @@ $rest = static function ($method, $path, $data = []) {
     if ($data) { $request->set_header('Content-Type', 'application/json'); $request->set_body(wp_json_encode($data)); }
     return rest_do_request($request);
 };
-/** Gradebook totals for every course and every attempt row, readable by old and new code. */
+/** Progress book totals for every course and every attempt row, readable by old and new code. */
 $snapshot = static function () use ($wpdb, $p) {
     $books = [];
     foreach ($wpdb->get_col($wpdb->prepare("SELECT ID FROM {$wpdb->posts} WHERE post_type=%s AND post_status<>'trash' ORDER BY ID", OHMYLMS_COURSE_CPT)) as $course) {
-        $book = \OhMyLMS\Schools\Gradebook::read((int) $course);
+        $book = \OhMyLMS\Schools\ProgressBook::read((int) $course);
         $rows = [];
         foreach (array_merge($book['students'], ...array_column($book['classes'], 'students')) as $student) {
             $rows[(int) $student['id']] = [round((float) ($student['total']['score'] ?? 0), 4), round((float) ($student['total']['max'] ?? 0), 4)];
@@ -53,7 +53,7 @@ $snapshot = static function () use ($wpdb, $p) {
     }
     $attempts = [];
     foreach ($wpdb->get_results("SELECT id, total, status FROM {$p}ohmylms_quiz_attempts ORDER BY id", ARRAY_A) as $row) { $attempts[(int) $row['id']] = [round((float) $row['total'], 4), $row['status']]; }
-    return ['gradebook' => $books, 'attempts' => $attempts];
+    return ['progress-book' => $books, 'attempts' => $attempts];
 };
 /** Compare two snapshots, ignoring the given attempts and courses (expected to change). */
 $compare = static function ($before, $after, $ignore_attempts = [], $ignore_courses = []) {
@@ -61,8 +61,8 @@ $compare = static function ($before, $after, $ignore_attempts = [], $ignore_cour
     foreach ($before['attempts'] as $id => $row) {
         if (!in_array($id, $ignore_attempts, true) && ($after['attempts'][$id] ?? null) != $row) { $changed[] = "attempt $id"; }
     }
-    foreach ($before['gradebook'] as $course => $rows) {
-        if (!in_array($course, $ignore_courses, true) && ($after['gradebook'][$course] ?? null) != $rows) { $changed[] = "gradebook course $course"; }
+    foreach ($before['progress-book'] as $course => $rows) {
+        if (!in_array($course, $ignore_courses, true) && ($after['progress-book'][$course] ?? null) != $rows) { $changed[] = "progress book course $course"; }
     }
     return $changed;
 };
@@ -139,7 +139,7 @@ try {
             $check($column('ohmylms_quiz_attempts', 'total') === 'decimal', 'decimal score columns kept (old code did not revert them)');
             $after = $snapshot();
             $changed = $compare($state['snapshots']['engine-off'], $after);
-            $check(!$changed, 'old code reads the same gradebook totals and attempts', $changed);
+            $check(!$changed, 'old code reads the same progress book totals and attempts', $changed);
             // Old code reports the versioned attempt from its compatibility answer rows.
             $report_response = $rest('GET', "quiz/{$state['quiz']}/report/{$state['inflight_attempt']}");
             $check($report_response->get_status() === 200, 'old code opens the versioned attempt report', $report_response->get_data());

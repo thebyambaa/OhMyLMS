@@ -1023,7 +1023,7 @@
 	color: var(--oml-danger);
 }
 
-.ohmylms-student-hub .oml-hub-gradebook-scroll {
+.ohmylms-student-hub .oml-hub-progress-book-scroll {
 	max-width: 100%;
 	overflow-x: auto;
 	margin: 20px 0;
@@ -1033,7 +1033,7 @@
 	min-width: 0;
 }
 
-.ohmylms-student-hub .oml-hub-gradebook-table {
+.ohmylms-student-hub .oml-hub-progress-book-table {
 	width: 100%;
 	border-collapse: collapse;
 }
@@ -1535,14 +1535,14 @@
 	font-weight: 700;
 }
 
-.ohmylms-student-hub .oml-hub-gradebook-table th {
+.ohmylms-student-hub .oml-hub-progress-book-table th {
 	padding: 12px;
 	border: 1px solid var(--hub-border);
 	text-align: left;
 	vertical-align: top;
 }
 
-.ohmylms-student-hub .oml-hub-gradebook-table td {
+.ohmylms-student-hub .oml-hub-progress-book-table td {
 	padding: 12px;
 	border: 1px solid var(--hub-border);
 	text-align: left;

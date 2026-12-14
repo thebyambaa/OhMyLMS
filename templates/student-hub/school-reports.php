@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 
 $report_class_id = absint( get_query_var( 'hub_class', 0 ) );
 $report_url      = SchoolWorkspace::url( $section, '', $school_id );
-$report_grading  = 'school-gradebook' === $section;
+$report_grading  = 'school-progress-book' === $section;
 $report_class    = null;
 try {
 	if ( $report_class_id ) {
@@ -32,7 +32,7 @@ try {
 }
 ?>
 <section class="oml-hub-card oml-hub-settings-card oml-hub-school-reports">
-	<h2><?php echo esc_html( $report_grading ? __( 'Gradebook', 'ohmylms' ) : __( 'School reports', 'ohmylms' ) ); ?></h2>
+	<h2><?php echo esc_html( $report_grading ? __( 'Progress book', 'ohmylms' ) : __( 'School reports', 'ohmylms' ) ); ?></h2>
 	<?php if ( ! $report_class ) : ?>
 		<?php
 		$report_rows = SchoolReports::overview( $school_id, $school_page );
@@ -72,10 +72,10 @@ try {
 			);
 			?>
 			<a class="oml-hub-pill" href="<?php echo esc_url( $ohmylms_href ); ?>"><?php esc_html_e( 'Skills', 'ohmylms' ); ?></a>
-			<a class="oml-hub-pill" href="<?php echo esc_url( add_query_arg( 'hub_class', $report_class_id, SchoolWorkspace::url( 'school-gradebook', '', $school_id ) ) ); ?>"><?php esc_html_e( 'Gradebook', 'ohmylms' ); ?></a>
+			<a class="oml-hub-pill" href="<?php echo esc_url( add_query_arg( 'hub_class', $report_class_id, SchoolWorkspace::url( 'school-progress-book', '', $school_id ) ) ); ?>"><?php esc_html_e( 'Progress book', 'ohmylms' ); ?></a>
 		</nav>
 		<?php if ( $report_grading ) : ?>
-			<nav class="oml-hub-subnav" aria-label="<?php esc_attr_e( 'Gradebook views', 'ohmylms' ); ?>">
+			<nav class="oml-hub-subnav" aria-label="<?php esc_attr_e( 'Progress book views', 'ohmylms' ); ?>">
 				<a class="oml-hub-pill" href="<?php echo esc_url( $report_url ); ?>"><?php esc_html_e( 'Course matrix', 'ohmylms' ); ?></a>
 				<a class="oml-hub-pill" href="<?php echo esc_url( add_query_arg( 'hub_type', 'submissions', $report_url ) ); ?>"><?php esc_html_e( 'Review submissions', 'ohmylms' ); ?></a>
 			</nav>
@@ -83,7 +83,7 @@ try {
 				<?php
 				$report_more = false;
 				ohmylms_get_template(
-					'student-hub/school-gradebook.php',
+					'student-hub/school-progress-book.php',
 					array(
 						'school_id' => $school_id,
 						'class_id'  => $report_class_id,
@@ -113,7 +113,7 @@ try {
 						<p><a href="<?php echo esc_url( $submission['file_url'] ); ?>"><?php esc_html_e( 'Download submitted file', 'ohmylms' ); ?></a></p>
 					<?php endif; ?>
 					<form method="post" action="<?php echo esc_url( $school_post ); ?>">
-						<?php SchoolActions::fields( 'grade_submission', $school_id, 'school-gradebook' ); ?>
+						<?php SchoolActions::fields( 'grade_submission', $school_id, 'school-progress-book' ); ?>
 						<input type="hidden" name="class_id" value="<?php echo esc_attr( $report_class_id ); ?>">
 						<input type="hidden" name="learning_id" value="<?php echo esc_attr( $submission['learning_id'] ); ?>">
 						<input type="hidden" name="attempt_id" value="<?php echo esc_attr( $submission['id'] ); ?>">

@@ -14,7 +14,7 @@ The same plugin includes all school and family features. No Pro/free split appli
 | Who | Where | What |
 | --- | --- | --- |
 | Platform administrator | **OhMyLMS → Account Hub** (`#/accounthub`) with the tabs Home, Students, Teachers, Parents, All accounts, Classes and Schools | Directories with search and pagination, school and class editors, hub settings (Home tab: "Customize the learner home"), one-click previews as a student, teacher, parent or school administrator, and the View as dialog |
-| School administrator and staff | Hub **School workspace** | Overview, Classes, Reports, Gradebook, People, Invitations, School settings, and account settings |
+| School administrator and staff | Hub **School workspace** | Overview, Classes, Reports, Progress book, People, Invitations, School settings, and account settings |
 | Teacher | Hub **Teacher workspace** | My classes (active and archived), Assignments, Roster, Reports, Class settings, Library, account |
 | Parent | Hub **Parent workspace** | Children from a school and home-learning children (the `family` section) |
 | Learner | Hub learner workspace | Library, My learning, Classes, Achievements, History, Membership, Settings |
@@ -119,8 +119,8 @@ Where it happens today:
   through the REST route `POST ohmylms/v1/account-hub/classes/{id}/assignments` (platform and school
   administrators). The hub does not have a create-assignment form for teachers yet; confirm this gap before
   relying on teachers to assign work from the hub.
-- **Gradebook** (School workspace) shows quiz and assignment grades per student with weighted totals and a full
-  class CSV download. Manual grade overrides stay in the platform Account Hub course gradebook and are separate
+- **Progress book** (School workspace) shows quiz and assignment grades per student with weighted totals and a full
+  class CSV download. Manual grade overrides stay in the platform Account Hub course progress book and are separate
   from school assessment grades.
 
 ## Rosters, reporting and school years

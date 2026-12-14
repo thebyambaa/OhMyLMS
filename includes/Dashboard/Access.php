@@ -102,7 +102,7 @@ final class Access {
 		if ( OHMYLMS_SLUG === $page ) {
 			return ! self::can_view( (int) $user->ID );
 		}
-		// Other OhMyLMS pages open when one of their staff tabs (for example the Gradebook) is visible.
+		// Other OhMyLMS pages open when one of their staff tabs (for example the Progress book) is visible.
 		$group = \OhMyLMS\Admin\AdminNavigation::group_of_page( $page );
 		if ( null === $group || get_current_user_id() !== (int) $user->ID ) {
 			return $hub_only;

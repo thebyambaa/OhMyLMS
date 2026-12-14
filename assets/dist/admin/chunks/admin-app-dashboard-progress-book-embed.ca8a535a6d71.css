@@ -1,0 +1,547 @@
+/*
+ * Progress book screens. Colours come from --wp-admin-theme-color and the --oml-* tokens; every cell state
+ * also differs in text (and the manual mark), so nothing depends on colour alone.
+ */
+
+.ohmylms-app .ohmylms-progress-book-filters {
+	height: auto;
+}
+
+.ohmylms-app .ohmylms-progress-book-filters .actions {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--oml-space-2);
+}
+
+.ohmylms-app .ohmylms-progress-book-filters select {
+	max-width: 18rem;
+}
+
+/* One row height for every filter, and the search box sits with them instead of floating over the next row. */
+.ohmylms-app .ohmylms-progress-book-filters :is(select, input[type="search"]) {
+	min-height: 40px;
+}
+
+.ohmylms-app .ohmylms-progress-book-filters .search-box {
+	align-items: center;
+	clear: both;
+	display: flex;
+	flex-wrap: wrap;
+	float: none;
+	gap: var(--oml-space-2);
+	height: auto;
+	margin: var(--oml-space-2) 0 0;
+}
+
+.ohmylms-app .ohmylms-progress-book-filters .search-box input[type="search"] {
+	min-width: 16rem;
+}
+
+.ohmylms-app .ohmylms-progress-book-actions {
+	align-items: center;
+	clear: both;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--oml-space-2);
+	margin: var(--oml-space-2) 0;
+}
+
+.ohmylms-app .ohmylms-progress-book-actions__name {
+	align-items: center;
+	display: inline-flex;
+	gap: var(--oml-space-1);
+}
+
+.ohmylms-app .ohmylms-progress-book-actions__notice {
+	flex-basis: 100%;
+	margin: 0;
+}
+
+.ohmylms-app .ohmylms-progress-book-inline {
+	align-items: center;
+	display: inline-flex;
+	gap: var(--oml-space-1);
+}
+
+.ohmylms-app .ohmylms-progress-book-muted,
+.ohmylms-app .ohmylms-progress-book-grid__meta {
+	color: var(--oml-muted);
+}
+
+.ohmylms-app .ohmylms-progress-book-weighting {
+	font-size: 12px;
+	margin: var(--oml-space-1) 0;
+}
+
+/* The "Edit weights" link follows the sentence with a gap, not touching its last word. */
+.ohmylms-app .ohmylms-progress-book-weighting .components-button.is-link {
+	margin-inline-start: var(--oml-space-1);
+	vertical-align: baseline;
+}
+
+.ohmylms-app .ohmylms-progress-book-override {
+	background: var(--oml-warning-soft);
+	border: 1px solid var(--oml-warning);
+	border-radius: var(--oml-radius-control);
+	margin-inline-start: var(--oml-space-2);
+	padding: 0 var(--oml-space-1);
+}
+
+.ohmylms-app .ohmylms-progress-book-legend {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	font-size: 12px;
+	gap: var(--oml-space-1) var(--oml-space-2);
+	margin: var(--oml-space-1) 0 var(--oml-space-2);
+}
+
+.ohmylms-app .ohmylms-progress-book-source,
+.ohmylms-app .ohmylms-progress-book-chip,
+.ohmylms-app .ohmylms-progress-book-swatch {
+	border: 1px solid var(--oml-border);
+	border-radius: var(--oml-radius-control);
+	display: inline-block;
+	font-size: 11px;
+	line-height: 1.6;
+	margin: 1px 2px 1px 0;
+	padding: 0 var(--oml-space-2);
+	white-space: nowrap;
+}
+
+.ohmylms-app .ohmylms-progress-book-source {
+	/* Pill. No radius token stays fully round on the WordPress preset (button radius 2px). */
+	border-radius: 999px;
+}
+
+.ohmylms-app .ohmylms-progress-book-source.is-purchase {
+	background: var(--oml-success-soft, var(--oml-surface));
+	border-color: var(--oml-success);
+}
+
+.ohmylms-app .ohmylms-progress-book-source.is-roster {
+	background: var(--oml-primary-soft);
+	border-color: var(--wp-admin-theme-color);
+}
+
+.ohmylms-app .ohmylms-progress-book-source.is-seat {
+	background: var(--oml-danger-soft);
+	border-color: var(--oml-danger);
+}
+
+.ohmylms-app .ohmylms-progress-book-chip {
+	border-color: var(--wp-admin-theme-color);
+	color: var(--wp-admin-theme-color);
+	text-decoration: none;
+}
+
+.ohmylms-app .ohmylms-progress-book-scroll {
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+.ohmylms-app .ohmylms-progress-book-grid {
+	border-collapse: separate;
+	border-spacing: 0;
+	width: auto;
+}
+
+.ohmylms-app .ohmylms-progress-book-grid th,
+.ohmylms-app .ohmylms-progress-book-grid td {
+	border-bottom: 1px solid var(--oml-border);
+	padding: var(--oml-space-1) var(--oml-space-2);
+	vertical-align: middle;
+}
+
+.ohmylms-app .ohmylms-progress-book-grid thead th {
+	font-size: 12px;
+	min-width: 96px;
+	vertical-align: bottom;
+}
+
+.ohmylms-app .ohmylms-progress-book-grid__title,
+.ohmylms-app .ohmylms-progress-book-grid__meta {
+	display: block;
+}
+
+.ohmylms-app .ohmylms-progress-book-grid__meta {
+	font-size: 11px;
+	font-weight: 400;
+}
+
+.ohmylms-app .ohmylms-progress-book-grid__rowheader,
+.ohmylms-app .ohmylms-progress-book-grid__corner {
+	background: var(--oml-surface);
+	inset-inline-start: 0;
+	min-width: 12rem;
+	position: sticky;
+	text-align: start;
+	z-index: 1;
+}
+
+.ohmylms-app .ohmylms-progress-book-grid [data-row]:focus {
+	outline: 2px solid var(--wp-admin-theme-color);
+	outline-offset: -2px;
+}
+
+.ohmylms-app .ohmylms-progress-book-grid .is-activatable {
+	cursor: pointer;
+}
+
+.ohmylms-app .ohmylms-progress-book-grid__total {
+	white-space: nowrap;
+}
+
+.ohmylms-app .ohmylms-progress-book-grid__summary th,
+.ohmylms-app .ohmylms-progress-book-grid__summary td {
+	border-top: 2px solid var(--oml-border);
+}
+
+.ohmylms-app .ohmylms-progress-book-grid tr.is-suspended .row-title {
+	text-decoration: line-through;
+}
+
+/* Cell states: text differs for each; fills add a quick visual scan. */
+.ohmylms-app .ohmylms-progress-book-cell {
+	text-align: center;
+}
+
+.ohmylms-app .ohmylms-progress-book-cell.is-high,
+.ohmylms-app .ohmylms-progress-book-swatch.is-high {
+	background: color-mix(in srgb, var(--oml-success) 30%, var(--oml-surface));
+}
+
+.ohmylms-app .ohmylms-progress-book-cell.is-good {
+	background: color-mix(in srgb, var(--oml-success) 15%, var(--oml-surface));
+}
+
+.ohmylms-app .ohmylms-progress-book-cell.is-fair {
+	background: var(--oml-warning-soft);
+}
+
+.ohmylms-app .ohmylms-progress-book-cell.is-low {
+	background: var(--oml-danger-soft);
+}
+
+.ohmylms-app .ohmylms-progress-book-cell.is-missing,
+.ohmylms-app .ohmylms-progress-book-swatch.is-missing {
+	background: var(--oml-danger-soft);
+	color: var(--oml-danger-text, var(--oml-text));
+	font-weight: 600;
+}
+
+.ohmylms-app .ohmylms-progress-book-cell.is-pending,
+.ohmylms-app .ohmylms-progress-book-swatch.is-pending {
+	background: var(--oml-warning-soft);
+	font-style: italic;
+}
+
+.ohmylms-app .ohmylms-progress-book-cell.is-none,
+.ohmylms-app .ohmylms-progress-book-swatch.is-none {
+	color: var(--oml-muted);
+}
+
+.ohmylms-app .ohmylms-progress-book-cell.is-excused,
+.ohmylms-app .ohmylms-progress-book-swatch.is-excused {
+	background: var(--oml-surface);
+	border: 1px dashed var(--oml-border);
+	color: var(--oml-muted);
+}
+
+.ohmylms-app .ohmylms-progress-book-cell.is-not-assigned,
+.ohmylms-app .ohmylms-progress-book-swatch.is-not-assigned,
+.ohmylms-app .ohmylms-progress-book-cell.is-not-enrolled {
+	background: repeating-linear-gradient(
+		45deg,
+		var(--oml-surface) 0 4px,
+		var(--oml-background) 4px 8px
+	);
+	color: var(--oml-muted);
+}
+
+.ohmylms-app .ohmylms-progress-book-cell.is-overridden,
+.ohmylms-app .ohmylms-progress-book-swatch.is-overridden {
+	box-shadow: inset 0 0 0 2px var(--wp-admin-theme-color);
+}
+
+.ohmylms-app .ohmylms-progress-book-cell__mark {
+	font-size: 10px;
+	margin-inline-start: 2px;
+}
+
+/* Mastery levels: text names every level; fills follow the dashboard heatmap. */
+.ohmylms-app .ohmylms-progress-book-mastery {
+	text-align: center;
+}
+
+.ohmylms-app .ohmylms-progress-book-mastery.is-mastered {
+	background: color-mix(
+		in srgb,
+		var(--wp-admin-theme-color) 45%,
+		var(--oml-surface)
+	);
+}
+
+.ohmylms-app .ohmylms-progress-book-mastery.is-proficient {
+	background: color-mix(
+		in srgb,
+		var(--wp-admin-theme-color) 28%,
+		var(--oml-surface)
+	);
+}
+
+.ohmylms-app .ohmylms-progress-book-mastery.is-familiar {
+	background: color-mix(
+		in srgb,
+		var(--wp-admin-theme-color) 14%,
+		var(--oml-surface)
+	);
+}
+
+.ohmylms-app .ohmylms-progress-book-mastery.is-attempted {
+	background: var(--oml-warning-soft);
+}
+
+.ohmylms-app .ohmylms-progress-book-mastery.is-not-started {
+	color: var(--oml-muted);
+}
+
+.ohmylms-app .ohmylms-progress-book-skills {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.ohmylms-app .ohmylms-progress-book-skills li {
+	align-items: center;
+	display: flex;
+	gap: var(--oml-space-2);
+	margin: var(--oml-space-1) 0;
+}
+
+.ohmylms-app .ohmylms-progress-book-skills__name {
+	min-width: 12rem;
+}
+
+.ohmylms-app .ohmylms-progress-book-skills .ohmylms-progress-book-bar.oml-progress {
+	flex: 0 0 200px;
+	width: 200px;
+}
+
+.ohmylms-app .ohmylms-progress-book-bar.is-attempted .oml-progress-bar {
+	background: var(--oml-warning);
+}
+
+.ohmylms-app .ohmylms-progress-book-rollup__name.is-depth-1 {
+	padding-inline-start: var(--oml-space-6);
+}
+
+.ohmylms-app .ohmylms-progress-book-rollup__name.is-depth-2,
+.ohmylms-app .ohmylms-progress-book-rollup__name.is-depth-3 {
+	/* 56px at a 16px root: halfway between space-7 (48px) and space-8 (64px). */
+	padding-inline-start: 3.5rem;
+}
+
+.ohmylms-progress-book-dialog__form {
+	display: grid;
+	gap: var(--oml-space-2, 8px);
+	margin: var(--oml-space-3, 12px) 0;
+}
+
+.ohmylms-progress-book-dialog__buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--oml-space-2, 8px);
+	margin-top: var(--oml-space-2, 8px);
+}
+
+.ohmylms-progress-book-radio {
+	display: block;
+	margin: 2px 0;
+}
+
+.ohmylms-progress-book-radio.is-nested {
+	margin-inline-start: var(--oml-space-5);
+}
+
+.ohmylms-progress-book-error {
+	color: var(--oml-danger-text, var(--oml-danger));
+	margin-top: 0;
+}
+
+/* "Who needs a check?": a card under the skills table, with room between each list of names and its heading. */
+.ohmylms-app .ohmylms-progress-book-coverage__drill {
+	margin-top: var(--oml-space-4);
+	padding: var(--oml-space-3) var(--oml-space-4);
+	border: 1px solid var(--oml-border);
+	border-radius: var(--oml-radius-card);
+}
+
+.ohmylms-app .ohmylms-progress-book-coverage__drill h4 {
+	margin: var(--oml-space-4) 0 var(--oml-space-1);
+}
+
+.ohmylms-app .ohmylms-progress-book-coverage__drill h4:first-child {
+	margin-top: 0;
+}
+
+.ohmylms-app .ohmylms-progress-book-coverage__drill p {
+	margin: 0;
+	line-height: 1.6;
+	overflow-wrap: anywhere;
+}
+
+/* The progress book of one class, school or course, opened from its Studio list. Loaded with the embed only. */
+.oml-dash-progress_book__head {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	margin-bottom: 0.75rem;
+}
+
+.oml-dash-progress_book__head h2 {
+	margin: 0;
+}
+
+.oml-dash-progress_book__tabs {
+	display: flex;
+	gap: 0.5rem;
+	margin: 0 0 0.75rem;
+}
+
+.oml-dash-progress_book__tabs .oml-dash-btn {
+	text-decoration: none;
+}
+
+/* The progress book screens use the WordPress list-table classes, which the front end does not load. */
+.oml-dash-progress-book .screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.oml-dash-progress-book .tablenav {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	margin: 0 0 0.5rem;
+}
+
+.oml-dash-progress-book .tablenav .actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.oml-dash-progress-book .tablenav .clear {
+	display: none;
+}
+
+/* Tables, buttons and fields of the embedded progress book: the same look as the admin's branded tables. */
+.oml-dash-progress-book {
+	--wp-admin-theme-color: var(--oml-primary);
+}
+
+.oml-dash-progress-book .widefat {
+	width: 100%;
+	background: var(--oml-surface);
+	border: 1px solid var(--oml-border);
+	border-radius: var(--oml-radius-card);
+	border-collapse: separate;
+	border-spacing: 0;
+	overflow: hidden;
+}
+
+.oml-dash-progress-book .ohmylms-progress-book-grid {
+	width: auto;
+}
+
+.oml-dash-progress-book .widefat th,
+.oml-dash-progress-book .widefat td {
+	padding: var(--oml-space-2) var(--oml-space-3);
+	border-bottom: 1px solid var(--oml-border);
+	color: var(--oml-text);
+	text-align: start;
+	vertical-align: middle;
+}
+
+.oml-dash-progress-book .widefat thead th {
+	background: var(--oml-subtle);
+	color: var(--oml-heading);
+	font-weight: var(--oml-weight-strong, 600);
+}
+
+.oml-dash-progress-book .widefat.striped > tbody > :nth-child(odd) {
+	background-color: var(--oml-subtle);
+}
+
+.oml-dash-progress-book .widefat tr:last-child td {
+	border-bottom: 0;
+}
+
+.oml-dash-progress-book .widefat .num {
+	text-align: end;
+	font-variant-numeric: tabular-nums;
+}
+
+.oml-dash-progress-book .button {
+	display: inline-flex;
+	align-items: center;
+	min-height: 32px;
+	padding: 0 0.75rem;
+	border: 1px solid var(--oml-border);
+	border-radius: var(--oml-radius-button, 8px);
+	background: var(--oml-surface);
+	color: var(--oml-heading);
+	font: inherit;
+	font-size: var(--oml-font-size-sm, 13px);
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.oml-dash-progress-book .button:hover {
+	border-color: var(--oml-primary);
+	color: var(--oml-primary);
+}
+
+.oml-dash-progress-book :is(select, input[type="search"], input[type="text"]) {
+	min-height: 36px;
+	padding: 0 0.6rem;
+	border: 1px solid var(--oml-border);
+	border-radius: var(--oml-radius-control);
+	background: var(--oml-surface);
+	color: var(--oml-text);
+	font: inherit;
+}
+
+/* The search field sits in a row with its button, not stretched across the page. */
+.oml-dash-progress-book .search-box {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.oml-dash-progress-book .search-box input[type="search"] {
+	flex: 0 1 18rem;
+}
+
+.oml-dash-progress-book .search-box .button {
+	width: auto;
+}
+
+.oml-dash-progress-book .description {
+	color: var(--oml-muted);
+	font-size: var(--oml-font-size-sm, 13px);
+}
+
+
+/*# sourceMappingURL=admin-app-dashboard-progress-book-embed.ca8a535a6d71.css.map*/

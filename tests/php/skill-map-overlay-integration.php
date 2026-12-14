@@ -203,8 +203,8 @@ try {
 		'counts per level over the map, highest first: ' . wp_json_encode( $o['counts'] )
 	);
 	ok( array( 'mastered', 'proficient', 'familiar', 'attempted', 'not-started' ) === array_column( $o['levels'], 'id' ) && 95 === $o['levels'][0]['min'], 'the heatmap legend' );
-	ok( '/students/' . $l[1] . '/report' === $o['links']['report'] && null === $o['links']['gradebook'], 'administrators get the student report link' );
-	ok( '/content-hub/gradebook/student?scope=all&learner=' . $l[1] === $o['links']['transcript'], 'and the transcript in the all scope: ' . $o['links']['transcript'] );
+	ok( '/students/' . $l[1] . '/report' === $o['links']['report'] && null === $o['links']['progress_book'], 'administrators get the student report link' );
+	ok( '/content-hub/progress-book/student?scope=all&learner=' . $l[1] === $o['links']['transcript'], 'and the transcript in the all scope: ' . $o['links']['transcript'] );
 	$json = wp_json_encode( $o );
 	ok( false === strpos( $json, '@example.test' ) && false === strpos( $json, $tag . '_l1' ), 'no e-mails or logins' );
 	$l3 = get_as(
@@ -277,7 +277,7 @@ try {
 		) === $c['counts'],
 		'class counts over the map'
 	);
-	ok( '/content-hub/gradebook/mastery?scope=class%3A' . $fx['class_a1'] === $c['links']['gradebook'] && null === $c['links']['report'] && null === $c['links']['transcript'], 'class link to the gradebook mastery view: ' . wp_json_encode( $c['links'] ) );
+	ok( '/content-hub/progress-book/mastery?scope=class%3A' . $fx['class_a1'] === $c['links']['progress_book'] && null === $c['links']['report'] && null === $c['links']['transcript'], 'class link to the progress book mastery view: ' . wp_json_encode( $c['links'] ) );
 	$school = get_as(
 		$fx['admin'],
 		'/skill-map/overlay',
@@ -306,7 +306,7 @@ try {
 	// ---- School administrator: their school only ----
 	$sa_one = get_as( $fx['sa'], '/skill-map/overlay', $learner_one );
 	ok( 200 === $sa_one[0] && 'mastered' === skill_row( $sa_one[1], $s1 )['level'], 'a school administrator sees a learner of their school' );
-	ok( null === $sa_one[1]['links']['report'] && '/content-hub/gradebook/student?scope=' . rawurlencode( $sa ) . '&learner=' . $l[1] === $sa_one[1]['links']['transcript'], 'no report link; transcript in their school scope: ' . wp_json_encode( $sa_one[1]['links'] ) );
+	ok( null === $sa_one[1]['links']['report'] && '/content-hub/progress-book/student?scope=' . rawurlencode( $sa ) . '&learner=' . $l[1] === $sa_one[1]['links']['transcript'], 'no report link; transcript in their school scope: ' . wp_json_encode( $sa_one[1]['links'] ) );
 	ok(
 		200 === get_as(
 			$fx['sa'],
@@ -349,7 +349,7 @@ try {
 
 	// ---- Teacher: their class only ----
 	$t1 = get_as( $fx['teacher'], '/skill-map/overlay', $learner_one );
-	ok( 200 === $t1[0] && '/content-hub/gradebook/student?scope=' . rawurlencode( $a1 ) . '&learner=' . $l[1] === $t1[1]['links']['transcript'], 'a teacher sees a learner of their class, with the transcript in that class' );
+	ok( 200 === $t1[0] && '/content-hub/progress-book/student?scope=' . rawurlencode( $a1 ) . '&learner=' . $l[1] === $t1[1]['links']['transcript'], 'a teacher sees a learner of their class, with the transcript in that class' );
 	$tc = get_as(
 		$fx['teacher'],
 		'/skill-map/overlay',
@@ -402,7 +402,7 @@ try {
 		)
 	);
 	ok( 200 === $cur[0] && 'attempted' === skill_row( $cur[1], $s1 )['level'], 'a curriculum administrator sees any learner: ' . wp_json_encode( $cur[1] ) );
-	ok( null === $cur[1]['links']['report'] && null === $cur[1]['links']['transcript'], 'without report or gradebook links they cannot open' );
+	ok( null === $cur[1]['links']['report'] && null === $cur[1]['links']['transcript'], 'without report or progress book links they cannot open' );
 	$cur_targets = get_as( $l[16], '/skill-map/overlay/targets', array( 'search' => 'L11 ' . $tag ) );
 	ok( 200 === $cur_targets[0] && array() === $cur_targets[1]['groups'] && array( $l[11] ) === array_column( $cur_targets[1]['learners'], 'id' ), 'and finds any learner, with no groups' );
 	remove_filter( 'ohmylms_can_manage_curriculum', $curriculum );

@@ -70,7 +70,7 @@ describe( 'skill map overlay model', () => {
 				...raw,
 				links: {
 					...raw.links,
-					transcript: '/content-hub/gradebook/student?x=<b>',
+					transcript: '/content-hub/progress-book/student?x=<b>',
 				},
 			} ),
 		];

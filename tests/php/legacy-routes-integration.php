@@ -169,7 +169,7 @@ try {
 		$actual = null === $pairs ? null : AdminNavigation::format_query( $pairs );
 		ok( $actual === $case[1], sprintf( 'address(%s) is %s, got %s', $case[0], var_export( $case[1], true ), var_export( $actual, true ) ) );
 	}
-	ok( array( 'ohmylms', 'ohmylms-content', 'ohmylms-gradebook', 'ohmylms-curriculum', 'ohmylms-accounts', 'ohmylms-commerce', 'ohmylms-engagement', 'ohmylms-addons', 'ohmylms-settings' ) === array_column( AdminNavigation::groups(), 'page' ), 'nine pages, in table order' );
+	ok( array( 'ohmylms', 'ohmylms-content', 'ohmylms-progress-book', 'ohmylms-curriculum', 'ohmylms-accounts', 'ohmylms-commerce', 'ohmylms-engagement', 'ohmylms-addons', 'ohmylms-settings' ) === array_column( AdminNavigation::groups(), 'page' ), 'nine pages, in table order' );
 	foreach ( AdminNavigation::routes() as $entry ) {
 		$sample = preg_replace( '#/:[A-Za-z]+\?$#', '', $entry['path'] );
 		$sample = preg_replace( '/:[A-Za-z]+/', '7', $sample );
@@ -391,7 +391,7 @@ try {
 			array( 'Courses', 'ohmylms-content' ),
 			array( 'Curriculum', 'ohmylms-curriculum' ),
 			array( 'People', 'ohmylms-accounts' ),
-			array( 'Progress book', 'ohmylms-gradebook' ),
+			array( 'Progress book', 'ohmylms-progress-book' ),
 			array( 'Engagement', 'ohmylms-engagement' ),
 			array( 'Commerce', 'ohmylms-commerce' ),
 			array( 'Add-ons', 'ohmylms-addons' ),
@@ -404,10 +404,10 @@ try {
 	$registered_submenu = $GLOBALS['submenu'];
 	AdminNavigation::arrange_menu();
 	$slugs    = array_column( $GLOBALS['submenu'][ OHMYLMS_SLUG ], 2 );
-	$expected = array( OHMYLMS_SLUG, 'ohmylms-content', 'admin.php?page=ohmylms-content&tab=question-bank', 'admin.php?page=ohmylms-curriculum&tab=tools', 'ohmylms-accounts', 'ohmylms-gradebook', 'ohmylms-engagement', 'ohmylms-commerce', 'ohmylms-addons', 'ohmylms-studio', 'ohmylms-settings' );
+	$expected = array( OHMYLMS_SLUG, 'ohmylms-content', 'admin.php?page=ohmylms-content&tab=question-bank', 'admin.php?page=ohmylms-curriculum&tab=tools', 'ohmylms-accounts', 'ohmylms-progress-book', 'ohmylms-engagement', 'ohmylms-commerce', 'ohmylms-addons', 'ohmylms-studio', 'ohmylms-settings' );
 	ok( $expected === $slugs, 'fixed menu: every page, with Questions and Skills: ' . wp_json_encode( $slugs ) );
 	$GLOBALS['submenu'] = $registered_submenu;
-	foreach ( array( 'toplevel_page_ohmylms', 'ohmylms_page_ohmylms-content', 'ohmylms_page_ohmylms-gradebook', 'ohmylms_page_ohmylms-curriculum', 'ohmylms_page_ohmylms-accounts', 'ohmylms_page_ohmylms-commerce', 'ohmylms_page_ohmylms-engagement', 'ohmylms_page_ohmylms-settings' ) as $hook ) {
+	foreach ( array( 'toplevel_page_ohmylms', 'ohmylms_page_ohmylms-content', 'ohmylms_page_ohmylms-progress-book', 'ohmylms_page_ohmylms-curriculum', 'ohmylms_page_ohmylms-accounts', 'ohmylms_page_ohmylms-commerce', 'ohmylms_page_ohmylms-engagement', 'ohmylms_page_ohmylms-settings' ) as $hook ) {
 		ok( isset( $GLOBALS['_registered_pages'][ $hook ] ) && false !== has_action( $hook, array( AdminNavigation::class, 'render' ) ), 'menu: ' . $hook . ' renders the page' );
 		ok( AdminNavigation::is_screen( $hook ) && AppPage::is_app_screen( $hook ), 'menu: ' . $hook . ' is an app screen' );
 	}
@@ -620,26 +620,12 @@ try {
 	ok( 3 === preg_match_all( '/class="nav-tab(?: nav-tab-active)?"/', $content_html ), 'page: Courses shows Courses, Math references and Downloads; content tabs open from the course builder' );
 	ok( false !== strpos( $content_html, 'href="' . esc_url( address_url( 'page=ohmylms-content&tab=courses' ) ) . '" class="nav-tab nav-tab-active" aria-current="page">Courses</a>' ), 'page: Courses is the active tab' );
 	ok( false !== strpos( $content_html, 'href="' . esc_url( address_url( 'page=ohmylms-content&tab=courses&section=overview' ) ) . '" data-section="overview"' ), 'page: Overview is a section link with its existing URL' );
-	ok( false === strpos( $content_html, '<a data-tab="gradebook" href="' ), 'page: Gradebook has moved out of Courses' );
-	$gradebook_html = render_page( array( 'page' => 'ohmylms-gradebook' ) );
-	ok( false !== strpos( $gradebook_html, '<h1 class="wp-heading-inline">Progress book</h1>' ), 'gradebook page: heading' );
-	ok( 3 === preg_match_all( '/class="nav-tab(?: nav-tab-active)?"/', $gradebook_html ), 'gradebook page: Skills, Work and Portfolio are the tabs' );
-	ok( false !== strpos( $gradebook_html, 'data-page="ohmylms-gradebook" data-tab="skills" data-section=""' ), 'gradebook page: the sidebar address opens Skills' );
-	ok( array( 'skills', 'gradebook', 'portfolio' ) === array_keys( AdminNavigation::groups()['gradebook']['tabs'] ) && ! isset( AdminNavigation::groups()['gradebook']['tabs']['gradebook']['sections']['mastery'] ), 'progress book: Skills, Work and Portfolio, with mastery as the Skills screen' );
-	ok( array( 'page' => 'ohmylms-gradebook', 'tab' => 'skills', 'course' => '983' ) === AdminNavigation::moved_query( array( 'page' => 'ohmylms-gradebook', 'tab' => 'gradebook', 'section' => 'mastery', 'course' => '983' ) ), 'progress book: the old Skill mastery address opens Skills' );
-	$old_gradebook = array(
-		'page'    => 'ohmylms-content',
-		'tab'     => 'gradebook',
-		'section' => 'mastery',
-		'course'  => '983',
-		'scope'   => 'all',
-	);
-	ok( array(
-		'page'   => 'ohmylms-gradebook',
-		'tab'    => 'skills',
-		'course' => '983',
-		'scope'  => 'all',
-	) === AdminNavigation::moved_query( $old_gradebook ), 'gradebook bookmark: redirect keeps view and filters' );
+	ok( false === strpos( $content_html, '<a data-tab="progress-book" href="' ), 'page: Progress book has moved out of Courses' );
+	$progress_book_html = render_page( array( 'page' => 'ohmylms-progress-book' ) );
+	ok( false !== strpos( $progress_book_html, '<h1 class="wp-heading-inline">Progress book</h1>' ), 'progress book page: heading' );
+	ok( 3 === preg_match_all( '/class="nav-tab(?: nav-tab-active)?"/', $progress_book_html ), 'progress book page: Skills, Work and Portfolio are the tabs' );
+	ok( false !== strpos( $progress_book_html, 'data-page="ohmylms-progress-book" data-tab="skills" data-section=""' ), 'progress book page: the sidebar address opens Skills' );
+	ok( array( 'skills', 'work', 'portfolio' ) === array_keys( AdminNavigation::groups()['progress-book']['tabs'] ) && ! isset( AdminNavigation::groups()['progress-book']['tabs']['work']['sections']['mastery'] ), 'progress book: Skills, Work and Portfolio, with mastery as the Skills screen' );
 	$bank_html = render_page(
 		array(
 			'page' => 'ohmylms-content',

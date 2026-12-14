@@ -24,10 +24,10 @@ const Content = lazy( () =>
 		/* webpackChunkName: "admin-app-dashboard-content" */ './content'
 	).then( ( mod ) => ( { default: mod.Content } ) )
 );
-const Gradebook = lazy( () =>
+const ProgressBook = lazy( () =>
 	import(
-		/* webpackChunkName: "admin-app-dashboard-gradebook" */ './gradebook'
-	).then( ( mod ) => ( { default: mod.Gradebook } ) )
+		/* webpackChunkName: "admin-app-dashboard-progress-book" */ './progress-book'
+	).then( ( mod ) => ( { default: mod.ProgressBook } ) )
 );
 const ReviewQueue = lazy( () =>
 	import(
@@ -115,7 +115,7 @@ function NavIcon( { name }: { name: string } ) {
 			</svg>
 		);
 	}
-	if ( name === 'gradebook' ) {
+	if ( name === 'progress-book' ) {
 		return (
 			<svg { ...common }>
 				<path d="M5 4h14v16H5z" />
@@ -159,7 +159,7 @@ const PAGES: Array< [ string, string ] > = [
 	[ 'content', 'content' ],
 	[ 'classes', 'classes' ],
 	[ 'people', 'people' ],
-	[ 'gradebook', 'gradebook' ],
+	[ 'progress-book', 'progress-book' ],
 	[ 'review', 'review' ],
 	[ 'reports', 'reports' ],
 	[ 'schools', 'schools' ],
@@ -173,7 +173,7 @@ const LABELS: Record< string, string > = {
 	classes: __( 'Classes', 'ohmylms' ),
 	people: __( 'People', 'ohmylms' ),
 	content: __( 'Content', 'ohmylms' ),
-	gradebook: __( 'Gradebook', 'ohmylms' ),
+	'progress-book': __( 'Progress book', 'ohmylms' ),
 	review: __( 'Review', 'ohmylms' ),
 	reports: __( 'Reports', 'ohmylms' ),
 	commerce: __( 'Commerce', 'ohmylms' ),
@@ -257,7 +257,7 @@ export function App() {
 				<People school={ school } view={ peopleView } />
 			) }
 			{ section === 'content' && <Content /> }
-			{ section === 'gradebook' && <Gradebook onOpen={ go } /> }
+			{ section === 'progress-book' && <ProgressBook onOpen={ go } /> }
 			{ section === 'review' && <ReviewQueue /> }
 			{ section === 'reports' && <Reports /> }
 			{ section === 'commerce' && <Commerce /> }

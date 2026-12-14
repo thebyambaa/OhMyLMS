@@ -6,7 +6,7 @@
  *   php tools/assessment-rehearsal.php /path/to/wordpress --run      # migrate, then verify nothing changed
  *
  * Verifies that question links, option IDs and content, attempt totals and statuses,
- * gradebook totals and gradebook overrides are identical before and after the migration.
+ * progress book totals and progress book overrides are identical before and after the migration.
  * Refuses to run outside local/staging environments unless --i-have-a-backup is passed.
  * Prints a JSON report; exit code 0 = unchanged, 1 = differences, 2 = refused.
  */
@@ -31,19 +31,19 @@ function rehearsal_snapshot() {
         // Totals compared numerically so a column type change (bigint -> decimal) is not a difference.
         'attempts' => $hash(array_map(static function ($row) { return [(int) $row[0], round((float) $row[1], 4), $row[2]]; }, $wpdb->get_results("SELECT id, total, status FROM {$p}ohmylms_quiz_attempts ORDER BY id", ARRAY_N))),
         'answers' => $hash(array_map(static function ($row) { return [(int) $row[0], round((float) $row[1], 4), round((float) $row[2], 4), (int) $row[3]]; }, $wpdb->get_results("SELECT id, question_marks, achive_mark, is_correct FROM {$p}ohmylms_quiz_attempts_answers ORDER BY id", ARRAY_N))),
-        'gradebook' => [],
+        'progress-book' => [],
         'overrides' => '',
     ];
-    if (class_exists('\OhMyLMS\Schools\Gradebook') && $wpdb->get_var("SHOW TABLES LIKE '{$p}ohmylms_gradebook_overrides'")) {
-        $snapshot['overrides'] = $hash($wpdb->get_results("SELECT course_id, content_id, user_id, score, max_score FROM {$p}ohmylms_gradebook_overrides ORDER BY id", ARRAY_N));
+    if (class_exists('\OhMyLMS\Schools\ProgressBook') && $wpdb->get_var("SHOW TABLES LIKE '{$p}ohmylms_progress_book_overrides'")) {
+        $snapshot['overrides'] = $hash($wpdb->get_results("SELECT course_id, content_id, user_id, score, max_score FROM {$p}ohmylms_progress_book_overrides ORDER BY id", ARRAY_N));
         foreach ($wpdb->get_col($wpdb->prepare("SELECT ID FROM {$wpdb->posts} WHERE post_type=%s AND post_status<>'trash'", OHMYLMS_COURSE_CPT)) as $course) {
-            $book = \OhMyLMS\Schools\Gradebook::read((int) $course);
+            $book = \OhMyLMS\Schools\ProgressBook::read((int) $course);
             $rows = [];
             foreach (array_merge($book['students'], ...array_column($book['classes'], 'students')) as $student) {
                 $rows[(int) $student['id']] = [round((float) ($student['total']['score'] ?? 0), 4), round((float) ($student['total']['max'] ?? 0), 4)];
             }
             ksort($rows);
-            $snapshot['gradebook'][(int) $course] = $hash($rows);
+            $snapshot['progress-book'][(int) $course] = $hash($rows);
         }
     }
     return $snapshot;

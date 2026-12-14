@@ -64,9 +64,9 @@ export function rawLearnerOverlay() {
 		total: 4,
 		levels,
 		links: {
-			transcript: '/content-hub/gradebook/student?scope=all&learner=12',
+			transcript: '/content-hub/progress-book/student?scope=all&learner=12',
 			report: '/students/12/report',
-			gradebook: null as string | null,
+			progress_book: null as string | null,
 		},
 		limits: { learners: 1000 },
 	};
@@ -110,7 +110,7 @@ export function rawClassOverlay() {
 		links: {
 			transcript: null,
 			report: null,
-			gradebook: '/content-hub/gradebook/mastery?scope=class%3A9',
+			progress_book: '/content-hub/progress-book/mastery?scope=class%3A9',
 		},
 	};
 }

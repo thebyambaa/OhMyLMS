@@ -1,13 +1,13 @@
 import type { ComponentType, Element } from '@wordpress/element';
 
 /**
- * The nine WordPress admin pages of OhMyLMS (includes/Admin/AdminNavigation.php): Dashboard, Teaching, Gradebook,
+ * The nine WordPress admin pages of OhMyLMS (includes/Admin/AdminNavigation.php): Dashboard, Teaching, Progress book,
  * Curriculum, People, Commerce, Engagement, Add-ons and Settings.
  */
 export type AdminGroup =
 	| 'dashboard'
 	| 'content'
-	| 'gradebook'
+	| 'progress-book'
 	| 'curriculum'
 	| 'accounts'
 	| 'commerce'

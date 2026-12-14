@@ -8,10 +8,10 @@
 namespace OhMyLMS\Family;
 
 use OhMyLMS\Assessment\AssessmentSettings;
-use OhMyLMS\Gradebook\ExamRelease;
-use OhMyLMS\Schools\Gradebook;
+use OhMyLMS\ProgressBook\ExamRelease;
+use OhMyLMS\Schools\ProgressBook;
 use OhMyLMS\Schools\Schema;
-use OhMyLMS\Student\SchoolGradebook;
+use OhMyLMS\Student\SchoolProgressBook;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -44,7 +44,7 @@ final class Results {
 		$out = array();
 		foreach ( $courses as $course_id => $scope_rows ) {
 			$course_title = (string) get_the_title( $course_id );
-			foreach ( Gradebook::items( $course_id ) as $item ) {
+			foreach ( ProgressBook::items( $course_id ) as $item ) {
 				if ( 'quiz' !== $item['type'] || 'practice' === AssessmentSettings::get( (int) $item['id'] )['kind'] ) {
 					continue;
 				}
@@ -61,7 +61,7 @@ final class Results {
 				if ( ! $scope ) {
 					continue;
 				}
-				$cell = SchoolGradebook::cell( $item, $scope, self::attempts( $course_id, $item['id'], $student ) );
+				$cell = SchoolProgressBook::cell( $item, $scope, self::attempts( $course_id, $item['id'], $student ) );
 				if ( 'graded' !== $cell['status'] || ! \OhMyLMS\Assessment\AssessmentSettings::feedback_visible( (int) $cell['attempt_id'] ) ) {
 					continue;
 				}

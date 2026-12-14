@@ -545,7 +545,7 @@ try {
 	$response = call_api( 'DELETE', '/students/' . $u[4] . '/enrollments/' . $imported );
 	ok( 200 === $response->get_status() && null === projection( $id ), 'student unenrol removes the projection' );
 
-	// Roster sync through the gradebook records the class.
+	// Roster sync through the progress book records the class.
 	\OhMyLMS\Schools\Service::insert(
 		'class_memberships',
 		array(
@@ -556,12 +556,12 @@ try {
 			'joined_at' => gmdate( 'Y-m-d H:i:s' ),
 		)
 	);
-	$synced = \OhMyLMS\Schools\Gradebook::attach( $exam, $class, true );
+	$synced = \OhMyLMS\Schools\ProgressBook::attach( $exam, $class, true );
 	ok( 1 === $synced['enrolled'], 'class sync enrols the roster' );
 	$id = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM %i WHERE user_id=%d AND course_id=%d', $legacy, $u[9], $exam ) );
 	$p  = projection( $id );
 	ok( 'roster' === $p['source'] && 'class' === $p['source_type'] && $class === (int) $p['source_ref'] && $class === (int) $p['class_id'], 'roster sync records class source' );
-	ok( in_array( $u[9], wp_list_pluck( \OhMyLMS\Schools\Gradebook::read( $exam )['classes'][0]['students'], 'id' ), true ), 'gradebook reads the enrolment from the new table' );
+	ok( in_array( $u[9], wp_list_pluck( \OhMyLMS\Schools\ProgressBook::read( $exam )['classes'][0]['students'], 'id' ), true ), 'progress book reads the enrolment from the new table' );
 
 	// Seat, import and membership origins.
 	ok(

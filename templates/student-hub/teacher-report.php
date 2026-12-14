@@ -9,17 +9,17 @@ use OhMyLMS\Student\TeacherWorkspace;
 
 defined( 'ABSPATH' ) || exit;
 
-$gradebook_class = \OhMyLMS\Schools\Access::classroom( $teacher_class, true );
-if ( ! $gradebook_class || ! TeacherWorkspace::available() ) {
+$progress_book_class = \OhMyLMS\Schools\Access::classroom( $teacher_class, true );
+if ( ! $progress_book_class || ! TeacherWorkspace::available() ) {
 	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Ui::alert() escapes the message.
-	echo \OhMyLMS\Design\Ui::alert( __( 'This class gradebook is not available.', 'ohmylms' ), array( 'tone' => 'danger' ) );
+	echo \OhMyLMS\Design\Ui::alert( __( 'This class progress book is not available.', 'ohmylms' ), array( 'tone' => 'danger' ) );
 	return;
 }
-echo '<h3>' . esc_html__( 'Class gradebook', 'ohmylms' ) . '</h3>';
+echo '<h3>' . esc_html__( 'Class progress book', 'ohmylms' ) . '</h3>';
 ohmylms_get_template(
-	'student-hub/school-gradebook.php',
+	'student-hub/school-progress-book.php',
 	array(
-		'school_id'      => (int) $gradebook_class['school_id'],
+		'school_id'      => (int) $progress_book_class['school_id'],
 		'class_id'       => $teacher_class,
 		'page'           => $teacher_page,
 		'matrix_teacher' => true,

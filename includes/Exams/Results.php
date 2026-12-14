@@ -346,7 +346,7 @@ final class Results {
 	private static function changed( $exam_id ) {
 		/**
 		 * Fires after a release, undo, policy change or scheduled release changed which results of an exam
-		 * learners may see. Cached views of exam scores (the gradebook) are recomputed.
+		 * learners may see. Cached views of exam scores (the progress book) are recomputed.
 		 *
 		 * @param int $exam_id Exam ID.
 		 */

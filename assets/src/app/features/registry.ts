@@ -41,13 +41,13 @@ import { examEditor, examImportReview, exams } from './exams';
 import { extensionPages } from './extensions';
 import { gamification } from './gamification';
 import {
-	gradebook,
-	gradebookMastery,
-	gradebookPortfolio,
-	gradebookRollup,
-	gradebookRoster,
-	gradebookStudent,
-} from './gradebook';
+	progressBook,
+	progressBookMastery,
+	progressBookPortfolio,
+	progressBookRollup,
+	progressBookRoster,
+	progressBookStudent,
+} from './progress-book';
 import { integrations } from './integrations';
 import { lessons, lessonEditor } from './lessons';
 import { membershipEditor, memberships } from './memberships';
@@ -95,12 +95,12 @@ export const features: readonly FeatureDefinition[] = [
 	assignmentEditor,
 	assignmentSubmissions,
 	assignmentGrading,
-	gradebook,
-	gradebookRoster,
-	gradebookStudent,
-	gradebookMastery,
-	gradebookRollup,
-	gradebookPortfolio,
+	progressBook,
+	progressBookRoster,
+	progressBookStudent,
+	progressBookMastery,
+	progressBookRollup,
+	progressBookPortfolio,
 	exams,
 	examImportReview,
 	examEditor,

@@ -34,8 +34,8 @@ final class Front {
 			return;
 		}
 		\OhMyLMS\Design\Ui::enqueue();
-		// The gradebook inside the Studio uses the WordPress dialogs and notices.
-		if ( current_user_can( \OhMyLMS\Gradebook\Access::CAPABILITY ) ) {
+		// The progress book inside the Studio uses the WordPress dialogs and notices.
+		if ( current_user_can( \OhMyLMS\ProgressBook\Access::CAPABILITY ) ) {
 			wp_enqueue_style( 'wp-components' );
 		}
 		$directory = defined( 'OHMYLMS_SOURCE_ASSETS' ) && OHMYLMS_SOURCE_ASSETS ? 'build/sdk' : 'assets/dist/admin';
@@ -116,7 +116,7 @@ final class Front {
 			}
 		}
 		$teacher = $owner || $admin || $classes || ( $schema && Access::teacher() );
-		$grade   = user_can( $user, 'ohmylms_view_gradebook' );
+		$grade   = user_can( $user, 'ohmylms_view_progress_book' );
 		$nav     = array();
 		if ( $owner || $admin || $teacher || $editor ) {
 			$nav[] = 'home';
@@ -135,7 +135,7 @@ final class Front {
 			$nav[] = 'content';
 		}
 		if ( $grade ) {
-			$nav[] = 'gradebook';
+			$nav[] = 'progress-book';
 		}
 		// Journal review: class teachers, school administrators and the site owner.
 		if ( ( $owner || $admin || $classes ) && \OhMyLMS\Journal\Schema::enabled() ) {
@@ -199,7 +199,7 @@ final class Front {
 			'section'   => sanitize_key( $section ),
 			'waiting'   => in_array( 'review', $scope['nav'], true ) ? \OhMyLMS\Journal\Service::waiting() : 0,
 			'links'     => array(
-				'gradebook' => AdminNavigation::url( '/content-hub/gradebook' ),
+				'progressBook' => AdminNavigation::url( '/content-hub/progress-book' ),
 				'courses'   => admin_url( 'admin.php?page=ohmylms-content&tab=courses' ),
 				'lessons'   => admin_url( 'admin.php?page=ohmylms-bank&tab=lessons' ),
 				'quizzes'   => admin_url( 'admin.php?page=ohmylms-bank&tab=quizzes' ),

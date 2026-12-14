@@ -1,7 +1,7 @@
 import { useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { boot } from './api';
-import { canOpenGradebook, GradebookPanel } from './gradebook-panel';
+import { canOpenProgressBook, ProgressBookPanel } from './progress-book-panel';
 
 /** Schools the owner can see. School admins only have their own school in the picker. */
 export function Schools() {
@@ -11,7 +11,7 @@ export function Schools() {
 	);
 	if ( book ) {
 		return (
-			<GradebookPanel
+			<ProgressBookPanel
 				level="school"
 				id={ book.id }
 				title={ book.name }
@@ -27,7 +27,7 @@ export function Schools() {
 					{ schools.map( ( school ) => (
 						<li key={ school.id }>
 							{ school.name }
-							{ canOpenGradebook() && (
+							{ canOpenProgressBook() && (
 								<>
 									{ ' ' }
 									<button
@@ -40,7 +40,7 @@ export function Schools() {
 											} )
 										}
 									>
-										{ __( 'Gradebook', 'ohmylms' ) }
+										{ __( 'Progress book', 'ohmylms' ) }
 									</button>
 								</>
 							) }

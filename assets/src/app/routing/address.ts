@@ -16,7 +16,7 @@ import type {
 export const GROUP_PAGES: Readonly< Record< AdminGroup, string > > = {
 	dashboard: 'ohmylms',
 	content: 'ohmylms-content',
-	gradebook: 'ohmylms-gradebook',
+	'progress-book': 'ohmylms-progress-book',
 	curriculum: 'ohmylms-curriculum',
 	accounts: 'ohmylms-accounts',
 	commerce: 'ohmylms-commerce',

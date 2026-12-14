@@ -113,7 +113,7 @@ did until 2 November 2026:
 | --- | --- |
 | `course-carousel-integration` | A tagged published course, created by the suite and deleted when it exits. |
 | `extension-host-assets-integration` | Defines `OHMYLMS_SOURCE_ASSETS` for its own process (first definition wins over `wp-config.php`): source mode against `build/sdk`, then shipped mode in a child process. CI builds `build/sdk`; without it only shipped mode runs, and with `CI` set the suite fails. |
-| `gradebook-rest-integration` | Its tagged roster, purchase and self enrolments; it reads them from the migrated `ohmylms_enrolments` table (`ohmylms_enrolments_read_new`), because a new install has not run the enrolment migration. |
+| `progress-book-rest-integration` | Its tagged roster, purchase and self enrolments; it reads them from the migrated `ohmylms_enrolments` table (`ohmylms_enrolments_read_new`), because a new install has not run the enrolment migration. |
 | `lesson-settings-integration` | A tagged teaching syllabus with a unit, a group and three objectives, removed in `finally`. |
 | `questions-rest-integration` | Add-on types are checked with a question type registered for the run; the `graded-reader` check runs only when `ohmylms-graded-reader` is active and otherwise prints that it did not run. |
 | `skill-workspace-rest-integration` | Its fixture subject gets the built-in Mathematics profile (domains such as algebra) through an option filter for the request, whatever the site's default profile. |
@@ -400,7 +400,7 @@ includes/Rest/V1/NewController.php uses $wpdb on 2 lines (budget 0); move the qu
 ```
 
 Budgets only go down. Do not raise one to make a change pass; the budgets list only files above 0. No file
-has one any more: the last two (`Gradebook\Rest\GradebookController` 7, `ZoomWebhookController` 4) went to 0
+has one any more: the last two (`ProgressBook\Rest\ProgressBookController` 7, `ZoomWebhookController` 4) went to 0
 on 1 November 2026, so every controller now has a budget of 0.
 Tests: `tests/js/architecture-controller-persistence.test.mjs` (fixture trees in a temporary folder), run
 by `npm test`.
@@ -530,7 +530,7 @@ still printed (`~ allowed: …`) with their reason.
 For `recoveredRuntime`, `from` is the app file and `to` is the first file it imports on the chain;
 both appear in the failure message. For `cycles`, `files` lists every file in the cycle.
 
-`value` on a `rawSpacing` entry is the px length (`6px`, `999px`), compared case-insensitively, and it covers every use of that length in the file. `rawColours` allows one help-text example. `rawSpacing` allows the gradebook enrollment-source pill (`999px`).
+`value` on a `rawSpacing` entry is the px length (`6px`, `999px`), compared case-insensitively, and it covers every use of that length in the file. `rawColours` allows one help-text example. `rawSpacing` allows the progress book enrollment-source pill (`999px`).
 
 `restControllers` entries are `{ "file": "includes/…/File.php", "reason": "…" }`, matched by the exact path
 from the plugin root; one entry covers every call in that file. It lists one file: the packaged QPay gateway

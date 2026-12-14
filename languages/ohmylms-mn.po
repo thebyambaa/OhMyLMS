@@ -320,8 +320,8 @@ msgstr "Даалгаврууд"
 #: templates/student-hub/school-reports.php:68
 #: templates/student-hub/teacher.php:30
 #: assets/dist/admin/admin-app.js:2
-msgid "Gradebook"
-msgstr "Дүнгийн хуудас"
+msgid "Progress book"
+msgstr "Ахицын дэвтэр"
 
 #: includes/Admin/AdminNavigation.php:165
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
@@ -684,7 +684,7 @@ msgstr "И-мэйлүүд"
 #: templates/student-hub/workspace.php:86
 #: assets/dist/admin/admin-app.js:2
 #: assets/dist/admin/chunks/admin-app-courses.1266504bd98a.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #: assets/dist/admin/chunks/admin-app-integrations.d61a103b8d6b.js:1
 #: assets/dist/admin/chunks/admin-app-lessons.3fc12db023d5.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.b501cf9b0a06.js:1
@@ -1060,7 +1060,7 @@ msgstr "Байнгын холбоосын тохиргоо"
 #: templates/admin/skill-assessments.php:91
 #: templates/checkout/review-order.php:22
 #: templates/student-hub/course.php:140
-#: templates/student-hub/school-gradebook.php:52
+#: templates/student-hub/school-progress-book.php:52
 #: templates/student-hub/skill-matrix.php:23
 #: assets/blocks/js/buy-now.js:88
 #: assets/dist/admin/admin-app.js:2
@@ -13986,7 +13986,7 @@ msgid "Grid letters must match the placed words. Generate the grid again."
 msgstr "Торын үсгүүд байршуулсан үгстэй таарах ёстой. Торыг дахин үүсгэнэ үү."
 
 #: includes/Assignment/Comments.php:179
-#: includes/Gradebook/Overrides.php:354
+#: includes/Progress book/Overrides.php:354
 #: includes/Rest/V1/AssignmentsController.php:1354
 msgid "Deleted user"
 msgstr "Устгагдсан хэрэглэгч"
@@ -16576,7 +16576,7 @@ msgstr "Түвшин"
 #: assets/dist/admin/chunks/admin-app-dashboard-overview.fe32da76a221.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard.ab60aa81cb8a.js:1
 #: assets/dist/admin/chunks/admin-app-exams.819e47ae4bcd.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #: assets/dist/admin/chunks/admin-app-integrations.d61a103b8d6b.js:1
 #: assets/dist/admin/chunks/admin-app-lessons.3fc12db023d5.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.e9271621316f.js:1
@@ -18858,7 +18858,7 @@ msgstr[0] "%s хугацаа хэтэрсэн зүйл"
 msgstr[1] "%s хугацаа хэтэрсэн зүйл"
 
 #: includes/Dashboard/Widgets/AtRiskSettings.php:161
-#: includes/Gradebook/ScaleSettings.php:173
+#: includes/Progress book/ScaleSettings.php:173
 #: includes/Rest/V1/IntegrationsController.php:486
 #: includes/Settings/DesignSettings.php:302
 #: includes/Settings/PaymentGatewaySettings.php:299
@@ -18867,7 +18867,7 @@ msgid "Send a JSON object of settings."
 msgstr "Тохиргоог JSON объект хэлбэрээр илгээнэ үү."
 
 #: includes/Dashboard/Widgets/AtRiskSettings.php:167
-#: includes/Gradebook/ScaleSettings.php:179
+#: includes/Progress book/ScaleSettings.php:179
 #: includes/Settings/DesignSettings.php:308
 #: includes/Settings/PaymentGatewaySettings.php:326
 #: includes/Settings/SettingsService.php:191
@@ -18875,7 +18875,7 @@ msgid "Unknown setting(s) in the request."
 msgstr "Хүсэлтэд үл мэдэгдэх тохиргоо байна."
 
 #: includes/Dashboard/Widgets/AtRiskSettings.php:170
-#: includes/Gradebook/ScaleSettings.php:182
+#: includes/Progress book/ScaleSettings.php:182
 #: includes/Integrations/IntegrationSettings.php:287
 #: includes/Settings/DesignSettings.php:311
 #: includes/Settings/PaymentGatewaySettings.php:305
@@ -18885,18 +18885,18 @@ msgid "Unknown setting."
 msgstr "Үл мэдэгдэх тохиргоо."
 
 #: includes/Dashboard/Widgets/AtRiskSettings.php:180
-#: includes/Gradebook/ScaleSettings.php:190
+#: includes/Progress book/ScaleSettings.php:190
 msgid "Must be true or false."
 msgstr "true эсвэл false байх ёстой."
 
 #: includes/Dashboard/Widgets/AtRiskSettings.php:181
-#: includes/Gradebook/ScaleSettings.php:190
+#: includes/Progress book/ScaleSettings.php:190
 msgid "Must be a whole number."
 msgstr "Бүхэл тоо байх ёстой."
 
 #. translators: %s: comma-separated field names.
 #: includes/Dashboard/Widgets/AtRiskSettings.php:188
-#: includes/Gradebook/ScaleSettings.php:197
+#: includes/Progress book/ScaleSettings.php:197
 #: includes/Settings/DesignSettings.php:331
 #: includes/Settings/SettingsService.php:158
 #, php-format
@@ -18905,7 +18905,7 @@ msgstr "Буруу параметр: %s"
 
 #. translators: 1: smallest value, 2: largest value.
 #: includes/Dashboard/Widgets/AtRiskSettings.php:201
-#: includes/Gradebook/ScaleSettings.php:209
+#: includes/Progress book/ScaleSettings.php:209
 #: assets/dist/admin/chunks/admin-app-settings.084135acf516.js:1
 #, php-format, js-format
 msgid "Enter a number from %1$d to %2$d."
@@ -18917,7 +18917,7 @@ msgid "The high-risk threshold cannot be below the rule’s threshold."
 msgstr "Өндөр эрсдэлийн босго дүрмийн босгоос бага байж болохгүй."
 
 #: includes/Dashboard/Widgets/AtRiskSettings.php:216
-#: includes/Gradebook/ScaleSettings.php:220
+#: includes/Progress book/ScaleSettings.php:220
 #: includes/Integrations/IntegrationSettings.php:316
 #: includes/Settings/DesignSettings.php:365
 #: includes/Settings/PaymentGatewaySettings.php:415
@@ -18926,7 +18926,7 @@ msgid "Some settings are not valid."
 msgstr "Зарим тохиргоо буруу байна."
 
 #: includes/Dashboard/Widgets/AtRiskSettings.php:246
-#: includes/Gradebook/ScaleSettings.php:250
+#: includes/Progress book/ScaleSettings.php:250
 #: includes/Settings/DesignSettings.php:409
 #: includes/Settings/PaymentGatewaySettings.php:477
 #: includes/Settings/SettingsService.php:427
@@ -19941,7 +19941,7 @@ msgstr "Үр дүн нь гарсан шалгалтын гарчиг."
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
 #: assets/dist/admin/chunks/admin-app-account-hub-roster.32bed9c21fce.js:1
 #: assets/dist/admin/chunks/admin-app-automations.63346f024e64.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 #: assets/dist/admin/chunks/admin-app-questions.e724a507622b.js:1
 #: assets/dist/admin/chunks/admin-app-webhooks.7f4bc2e990fa.js:1
 msgid "Result"
@@ -21569,7 +21569,7 @@ msgstr "Нэр"
 #: assets/dist/admin/chunks/admin-app-account-hub-report.4a57f034d681.js:1
 #: assets/dist/admin/chunks/admin-app-account-hub-rollover.01941c95659f.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-mastery.80d662142d85.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/paper/PaperBlockViews.jsx:55
 msgid "Class"
@@ -22275,7 +22275,7 @@ msgstr "Баталгаажуулах"
 #: assets/dist/admin/chunks/admin-app-dashboard.ab60aa81cb8a.js:1
 #: assets/dist/admin/chunks/admin-app-exams.819e47ae4bcd.js:1
 #: assets/dist/admin/chunks/admin-app-gamification.1ad32f8df072.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #: assets/dist/admin/chunks/admin-app-integrations.d61a103b8d6b.js:1
 #: assets/dist/admin/chunks/admin-app-lessons.3fc12db023d5.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.e9271621316f.js:1
@@ -22409,7 +22409,7 @@ msgstr "Файлыг хаслаа."
 #: assets/dist/admin/chunks/admin-app-curriculum-compare.d99c72ae701e.js:1
 #: assets/dist/admin/chunks/admin-app-curriculum-subjects.46642b69199b.js:1
 #: assets/dist/admin/chunks/admin-app-exams.819e47ae4bcd.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.e9271621316f.js:1
 #: assets/dist/admin/chunks/admin-app-question-editors.c16f655ac6f3.js:1
 #: assets/dist/admin/chunks/admin-app-questions.e724a507622b.js:1
@@ -23472,220 +23472,220 @@ msgstr "Нэмэлт саналын PayPal захиалга үүсгэж чад�
 msgid "Payment processed successfully."
 msgstr "Төлбөр амжилттай боловсруулагдлаа."
 
-#: includes/Gradebook/Access.php:75
-msgid "Sorry, you are not allowed to view the gradebook."
-msgstr "Уучлаарай, та дүнгийн хуудсыг харах эрхгүй."
+#: includes/Progress book/Access.php:75
+msgid "Sorry, you are not allowed to view the progress book."
+msgstr "Уучлаарай, та ахицын дэвтрийг харах эрхгүй."
 
-#: includes/Gradebook/Access.php:160
+#: includes/Progress book/Access.php:160
 msgid "This course is not in the selected school or class."
 msgstr "Энэ сургалт сонгосон сургууль эсвэл ангид хамаарахгүй."
 
-#: includes/Gradebook/Access.php:169
+#: includes/Progress book/Access.php:169
 msgid "This learner is not in the selected school or class."
 msgstr "Энэ сурагч сонгосон сургууль эсвэл ангид хамаарахгүй."
 
-#: includes/Gradebook/Access.php:178
+#: includes/Progress book/Access.php:178
 msgid "This class is not in the selected school or class."
 msgstr "Энэ анги сонгосон сургууль эсвэл ангид хамаарахгүй."
 
-#: includes/Gradebook/Access.php:187
+#: includes/Progress book/Access.php:187
 msgid "Sorry, you are not allowed to change this."
 msgstr "Уучлаарай, та үүнийг өөрчлөх эрхгүй."
 
-#: includes/Gradebook/GradeMath.php:216
+#: includes/Progress book/GradeMath.php:216
 msgid "Send the weights as an object of category => percentage."
 msgstr "Жинг ангилал => хувь хэлбэрийн объект болгон илгээнэ үү."
 
 #. translators: %d: most categories.
-#: includes/Gradebook/GradeMath.php:220
+#: includes/Progress book/GradeMath.php:220
 #, php-format
 msgid "Use at most %d categories."
 msgstr "Дээд тал нь %d ангилал ашиглана уу."
 
-#: includes/Gradebook/GradeMath.php:227
+#: includes/Progress book/GradeMath.php:227
 msgid "Category names use lowercase letters, digits, hyphens and underscores (at most 40)."
 msgstr "Ангиллын нэрэнд жижиг латин үсэг, цифр, зураас, доогуур зураас ашиглана (дээд тал нь 40)."
 
-#: includes/Gradebook/GradeMath.php:230
+#: includes/Progress book/GradeMath.php:230
 msgid "Each weight must be a number."
 msgstr "Жин бүр тоо байх ёстой."
 
-#: includes/Gradebook/GradeMath.php:234
+#: includes/Progress book/GradeMath.php:234
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
 msgid "Each weight is a percentage from 0 to 100 with at most two decimals."
 msgstr "Жин бүр 0-ээс 100 хүртэлх хувь байх ба аравтын бутархай нь хоёроос илүүгүй оронтой байна."
 
 #. translators: %s: the sum of the weights.
-#: includes/Gradebook/GradeMath.php:241
+#: includes/Progress book/GradeMath.php:241
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
 #, php-format, js-format
 msgid "The weights add up to %s%%; they must add up to 100%%."
 msgstr "Жингийн нийлбэр %s%% байна; нийлбэр нь 100%% байх ёстой."
 
-#: includes/Gradebook/Items.php:140
-#: includes/Gradebook/Items.php:201
-#: includes/Gradebook/Weights.php:68
-msgid "The gradebook could not be saved."
-msgstr "Дүнгийн хуудсыг хадгалж чадсангүй."
+#: includes/Progress book/Items.php:140
+#: includes/Progress book/Items.php:201
+#: includes/Progress book/Weights.php:68
+msgid "The progress book could not be saved."
+msgstr "Ахицын дэвтрийг хадгалж чадсангүй."
 
-#: includes/Gradebook/Items.php:144
-#: includes/Gradebook/Overrides.php:225
+#: includes/Progress book/Items.php:144
+#: includes/Progress book/Overrides.php:225
 msgid "This item is not a graded item of the course."
 msgstr "Энэ зүйл сургалтын дүгнэгдэх зүйл биш байна."
 
-#: includes/Gradebook/Items.php:149
+#: includes/Progress book/Items.php:149
 msgid "Use lowercase letters, digits, hyphens and underscores (at most 40)."
 msgstr "Жижиг латин үсэг, цифр, зураас, доогуур зураас ашиглана уу (дээд тал нь 40)."
 
-#: includes/Gradebook/Items.php:153
+#: includes/Progress book/Items.php:153
 msgid "Enter a maximum above 0 and at most 100000, or leave it empty."
 msgstr "0-ээс их, 100000-аас ихгүй дээд утга оруулна уу, эсвэл хоосон үлдээнэ үү."
 
-#: includes/Gradebook/Items.php:157
+#: includes/Progress book/Items.php:157
 msgid "Choose all learners, some classes or individual learners."
 msgstr "Бүх сурагч, зарим анги эсвэл тодорхой сурагчдыг сонгоно уу."
 
-#: includes/Gradebook/Items.php:163
+#: includes/Progress book/Items.php:163
 msgid "Choose one or more classes linked to this course."
 msgstr "Энэ сургалттай холбогдсон нэг буюу хэд хэдэн анги сонгоно уу."
 
-#: includes/Gradebook/Items.php:172
+#: includes/Progress book/Items.php:172
 #: assets/dist/admin/chunks/9834.591bac0e28ea.js:1
 msgid "Enter a valid date and time."
 msgstr "Зөв огноо, цаг оруулна уу."
 
-#: includes/Gradebook/Items.php:178
+#: includes/Progress book/Items.php:178
 msgid "Some item settings are not valid."
 msgstr "Зарим зүйлийн тохиргоо буруу байна."
 
-#: includes/Gradebook/Overrides.php:46
+#: includes/Progress book/Overrides.php:46
 msgid "Choose override, excuse or revert."
 msgstr "Дарж бичих, чөлөөлөх эсвэл буцаахыг сонгоно уу."
 
-#: includes/Gradebook/Overrides.php:55
+#: includes/Progress book/Overrides.php:55
 msgid "This item is not assigned to this learner, so it cannot be graded."
 msgstr "Энэ зүйлийг энэ сурагчид оноогоогүй тул дүгнэх боломжгүй."
 
 #. translators: %d: most characters.
-#: includes/Gradebook/Overrides.php:60
+#: includes/Progress book/Overrides.php:60
 #, php-format
 msgid "Keep the reason under %d characters."
 msgstr "Шалтгааныг %d тэмдэгтээс богино бичнэ үү."
 
-#: includes/Gradebook/Overrides.php:63
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: includes/Progress book/Overrides.php:63
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Give a reason for the change."
 msgstr "Өөрчлөлтийн шалтгааныг бичнэ үү."
 
 #. translators: %s: the maximum score.
-#: includes/Gradebook/Overrides.php:71
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: includes/Progress book/Overrides.php:71
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, php-format, js-format
 msgid "Enter a score from 0 to %s."
 msgstr "0-ээс %s хүртэлх оноо оруулна уу."
 
-#: includes/Gradebook/Overrides.php:76
+#: includes/Progress book/Overrides.php:76
 msgid "Reverted to the computed score."
 msgstr "Тооцоолсон оноо руу буцаалаа."
 
-#: includes/Gradebook/Overrides.php:95
+#: includes/Progress book/Overrides.php:95
 msgid "This cell has no manual change to revert."
 msgstr "Энэ нүдэнд буцаах гар өөрчлөлт алга."
 
-#: includes/Gradebook/Overrides.php:216
+#: includes/Progress book/Overrides.php:216
 msgid "This learner is not enrolled in the course."
 msgstr "Энэ сурагч сургалтад бүртгэлгүй байна."
 
-#: includes/Gradebook/Overrides.php:370
+#: includes/Progress book/Overrides.php:370
 msgid "Someone changed this grade since you opened it. Review the current grade and try again."
 msgstr "Таныг нээснээс хойш энэ дүнг өөр хэн нэгэн өөрчилсөн байна. Одоогийн дүнг хянаад дахин оролдоно уу."
 
-#: includes/Gradebook/Overrides.php:402
+#: includes/Progress book/Overrides.php:402
 msgid "The grade could not be saved. Please try again."
 msgstr "Дүнг хадгалж чадсангүй. Дахин оролдоно уу."
 
-#: includes/Gradebook/Rest/GradebookController.php:84
+#: includes/Progress book/Rest/ProgressBookController.php:84
 msgid "all, individuals or class:<id>."
 msgstr "all, individuals эсвэл class:<id>."
 
-#: includes/Gradebook/Rest/GradebookController.php:89
-#: includes/Gradebook/Rest/GradebookController.php:134
-#: includes/Gradebook/Rest/GradebookController.php:153
+#: includes/Progress book/Rest/ProgressBookController.php:89
+#: includes/Progress book/Rest/ProgressBookController.php:134
+#: includes/Progress book/Rest/ProgressBookController.php:153
 msgid "Learner name contains."
 msgstr "Сурагчийн нэрэнд агуулагдах."
 
-#: includes/Gradebook/Rest/GradebookController.php:95
+#: includes/Progress book/Rest/ProgressBookController.php:95
 msgid "Item category."
 msgstr "Зүйлийн ангилал."
 
-#: includes/Gradebook/Rest/GradebookController.php:181
+#: includes/Progress book/Rest/ProgressBookController.php:181
 msgid "Why the grade changes."
 msgstr "Дүн өөрчлөгдөх шалтгаан."
 
-#: includes/Gradebook/Rest/GradebookController.php:183
+#: includes/Progress book/Rest/ProgressBookController.php:183
 msgid "Version of the cell the change is based on (0 when it had no manual change)."
 msgstr "Өөрчлөлтийн суурь болсон нүдний хувилбар (гар өөрчлөлтгүй бол 0)."
 
-#: includes/Gradebook/Rest/GradebookController.php:349
-msgid "This gradebook is too large to show at once. Pick a school or class."
-msgstr "Энэ дүнгийн хуудас нэг дор харуулахад хэт том байна. Сургууль эсвэл анги сонгоно уу."
+#: includes/Progress book/Rest/ProgressBookController.php:349
+msgid "This progress book is too large to show at once. Pick a school or class."
+msgstr "Энэ ахицын дэвтэр нэг дор харуулахад хэт том байна. Сургууль эсвэл анги сонгоно уу."
 
-#: includes/Gradebook/Rest/GradebookController.php:352
-msgid "The gradebook could not be loaded."
-msgstr "Дүнгийн хуудсыг ачаалж чадсангүй."
+#: includes/Progress book/Rest/ProgressBookController.php:352
+msgid "The progress book could not be loaded."
+msgstr "Ахицын дэвтрийг ачаалж чадсангүй."
 
-#: includes/Gradebook/Rest/GradebookController.php:775
+#: includes/Progress book/Rest/ProgressBookController.php:775
 msgid "This saved view does not exist."
 msgstr "Энэ хадгалсан харагдац байхгүй байна."
 
-#: includes/Gradebook/SavedViews.php:53
+#: includes/Progress book/SavedViews.php:53
 msgid "Name the view (at most 80 characters)."
 msgstr "Харагдацад нэр өгнө үү (дээд тал нь 80 тэмдэгт)."
 
-#: includes/Gradebook/SavedViews.php:56
-msgid "Unknown gradebook view."
-msgstr "Дүнгийн хуудасны үл мэдэгдэх харагдац."
+#: includes/Progress book/SavedViews.php:56
+msgid "Unknown progress book view."
+msgstr "Ахицын дэвтрийн үл мэдэгдэх харагдац."
 
-#: includes/Gradebook/SavedViews.php:59
+#: includes/Progress book/SavedViews.php:59
 msgid "The view has too many filters."
 msgstr "Харагдац хэт олон шүүлтүүртэй байна."
 
-#: includes/Gradebook/SavedViews.php:78
+#: includes/Progress book/SavedViews.php:78
 msgid "You have 50 saved views; delete one first."
 msgstr "Танд 50 хадгалсан харагдац байна; эхлээд нэгийг нь устгана уу."
 
 #. translators: 1: a letter such as B, 2: the letter above it such as A.
-#: includes/Gradebook/ScaleSettings.php:157
+#: includes/Progress book/ScaleSettings.php:157
 #: assets/dist/admin/chunks/admin-app-settings.084135acf516.js:1
 #, php-format, js-format
 msgid "%1$s must start below %2$s."
 msgstr "%1$s нь %2$s-аас доор эхлэх ёстой."
 
-#: includes/Gradebook/Views.php:252
-#: assets/dist/admin/chunks/admin-app-gradebook-mastery.5654e4141290.js:1
+#: includes/Progress book/Views.php:252
+#: assets/dist/admin/chunks/admin-app-progress-book-mastery.5654e4141290.js:1
 msgid "Choose a course, or a school or class, to compare skills."
 msgstr "Ур чадваруудыг харьцуулахын тулд сургалт, эсвэл сургууль, анги сонгоно уу."
 
-#: includes/Gradebook/Views.php:393
+#: includes/Progress book/Views.php:393
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 msgid "Independent classes"
 msgstr "Бие даасан ангиуд"
 
-#: includes/Gradebook/Views.php:468
+#: includes/Progress book/Views.php:468
 msgid "Individual learners (no class)"
 msgstr "Тусдаа сурагчид (ангигүй)"
 
-#: includes/Gradebook/Weights.php:75
+#: includes/Progress book/Weights.php:75
 msgid "This class is not linked to the course."
 msgstr "Энэ анги сургалттай холбогдоогүй байна."
 
-#: includes/Gradebook/Weights.php:86
-#: includes/Gradebook/Weights.php:122
+#: includes/Progress book/Weights.php:86
+#: includes/Progress book/Weights.php:122
 msgid "Someone changed these weights since you opened them. Reload to see the current weights."
 msgstr "Таныг нээснээс хойш эдгээр жинг өөр хэн нэгэн өөрчилсөн байна. Одоогийн жинг харахын тулд дахин ачаална уу."
 
@@ -24018,10 +24018,10 @@ msgstr "Даалгавар үүсгэж чадсангүй: %s"
 
 #: includes/Install.php:519
 #: includes/Rest/V1/AccountHubUsersController.php:552
-#: includes/Student/SchoolGradebook.php:227
+#: includes/Student/SchoolProgressBook.php:227
 #: templates/emails/instructor-assignment-submitted.php:61
 #: templates/emails/instructor-quiz-submitted.php:60
-#: templates/student-hub/school-gradebook.php:66
+#: templates/student-hub/school-progress-book.php:66
 #: templates/student-hub/school.php:160
 #: templates/student-hub/skill-matrix.php:47
 #: templates/student-hub/teacher-class.php:121
@@ -25424,7 +25424,7 @@ msgid "Score %1$s · Pass %2$s%%"
 msgstr "Оноо %1$s · Тэнцэх %2$s%%"
 
 #: includes/Learning/Frontend.php:283
-#: templates/student-hub/school-gradebook.php:78
+#: templates/student-hub/school-progress-book.php:78
 #: assets/dist/admin/chunks/admin-app-account-hub-class.b1d5538863e4.js:1
 msgid "Not graded"
 msgstr "Дүгнээгүй"
@@ -26644,7 +26644,7 @@ msgstr "Сургалтын ангиллууд"
 
 #: includes/PostTypes/CoursePostType.php:129
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #: assets/dist/admin/chunks/admin-app-integrations.d61a103b8d6b.js:1
 #: assets/dist/admin/chunks/admin-app-settings.084135acf516.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.50a86a111d2e.js:1
@@ -30697,8 +30697,8 @@ msgid "The course could not be duplicated."
 msgstr "Сургалтыг хувилж чадсангүй."
 
 #: includes/Rest/V1/CourseController.php:910
-#: includes/Student/SchoolGradebook.php:159
-#: includes/Student/SchoolGradebook.php:162
+#: includes/Student/SchoolProgressBook.php:159
+#: includes/Student/SchoolProgressBook.php:162
 #: assets/dist/admin/chunks/admin-app-courses.1266504bd98a.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.78310596ab08.js:1
 msgid "Pending review"
@@ -33907,9 +33907,9 @@ msgstr "Сурагчийн зөв и-мэйл хаяг оруулна уу."
 msgid "Invitation accepted. Open My classes to see your class."
 msgstr "Урилгыг хүлээн авлаа. Ангиа харахын тулд Миний ангиудыг нээнэ үү."
 
-#: includes/Schools/Gradebook.php:395
-msgid "Changed in the class gradebook."
-msgstr "Ангийн дүнгийн хуудсанд өөрчилсөн."
+#: includes/Schools/Progress book.php:395
+msgid "Changed in the class progress book."
+msgstr "Ангийн ахицын дэвтэрт өөрчилсөн."
 
 #: includes/Schools/RosterImport.php:62
 msgid "This row has more cells than the header."
@@ -33971,9 +33971,9 @@ msgstr "Энэ мөрийг хадгалж чадсангүй. Үүнд юу ч 
 #: assets/dist/admin/chunks/admin-app-account-hub.6761a9dde929.js:1
 #: assets/dist/admin/chunks/admin-app-assignments.10b401af5797.js:1
 #: assets/dist/admin/chunks/admin-app-automations.63346f024e64.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.c9e1accffa72.js:1
 msgid "Grade"
 msgstr "Анги түвшин"
@@ -33984,7 +33984,7 @@ msgstr "Анги түвшин"
 #: assets/dist/admin/chunks/admin-app-curriculum-map.9afbf5c63161.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-course-health.bb0f36f85cf4.js:1
 #: assets/dist/admin/chunks/admin-app-gamification.1ad32f8df072.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.b501cf9b0a06.js:1
 msgid "Learners"
 msgstr "Сурагчид"
@@ -34061,7 +34061,7 @@ msgstr "Энэ урилгыг 48 цагийн дотор нээнэ үү: %s"
 #: assets/dist/admin/chunks/admin-app-dashboard-mastery.80d662142d85.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-review-sets.ff819866ac28.js:1
 #: assets/dist/admin/chunks/admin-app-exams.819e47ae4bcd.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 msgid "Learner"
 msgstr "Сурагч"
 
@@ -35119,9 +35119,9 @@ msgstr "Амжилтууд"
 
 #: includes/Student/Hub.php:94
 #: templates/student-hub/history.php:56
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "History"
 msgstr "Түүх"
 
@@ -35219,7 +35219,7 @@ msgstr "Багшийн ажлын орчин"
 #: includes/Student/Hub.php:835
 #: templates/student-hub/teacher.php:29
 #: assets/dist/admin/chunks/admin-app-account-hub-class.b1d5538863e4.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
 msgid "Roster"
 msgstr "Ангийн бүртгэл"
 
@@ -35549,19 +35549,19 @@ msgstr "Нууц урилга үүслээ. Энэ холбоосыг 48 цаг�
 msgid "Parent link removed."
 msgstr "Эцэг эхийн холбоосыг устгалаа."
 
-#: includes/Student/SchoolGradebook.php:157
+#: includes/Student/SchoolProgressBook.php:157
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
 #: assets/dist/admin/chunks/admin-app-lessons.3fc12db023d5.js:1
 #: assets/dist/admin/chunks/admin-app-settings-checkout.b0e9c7d36787.js:1
 msgid "Missing"
 msgstr "Дутуу"
 
-#: includes/Student/SchoolGradebook.php:158
+#: includes/Student/SchoolProgressBook.php:158
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
 msgid "Not assigned"
 msgstr "Хуваарилаагүй"
 
-#: includes/Student/SchoolGradebook.php:160
+#: includes/Student/SchoolProgressBook.php:160
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
 #: assets/dist/admin/chunks/5092.bd45db865fa4.js:1
 #: assets/dist/admin/chunks/admin-app-assignments.10b401af5797.js:1
@@ -35569,27 +35569,27 @@ msgstr "Хуваарилаагүй"
 msgid "Graded"
 msgstr "Дүгнэсэн"
 
-#: includes/Student/SchoolGradebook.php:212
+#: includes/Student/SchoolProgressBook.php:212
 msgid "Invalid request."
 msgstr "Буруу хүсэлт."
 
-#: includes/Student/SchoolGradebook.php:219
-msgid "This gradebook is not available."
-msgstr "Энэ дүнгийн хуудас боломжгүй байна."
+#: includes/Student/SchoolProgressBook.php:219
+msgid "This progress book is not available."
+msgstr "Энэ ахицын дэвтэр боломжгүй байна."
 
-#: includes/Student/SchoolGradebook.php:227
+#: includes/Student/SchoolProgressBook.php:227
 msgid "Student ID"
 msgstr "Сурагчийн ID"
 
-#: includes/Student/SchoolGradebook.php:230
+#: includes/Student/SchoolProgressBook.php:230
 msgid "Earned points"
 msgstr "Авсан оноо"
 
-#: includes/Student/SchoolGradebook.php:230
+#: includes/Student/SchoolProgressBook.php:230
 msgid "Possible points"
 msgstr "Авч болох оноо"
 
-#: includes/Student/SchoolGradebook.php:230
+#: includes/Student/SchoolProgressBook.php:230
 msgid "Percent"
 msgstr "Хувь"
 
@@ -36476,18 +36476,18 @@ msgstr "Захиалга"
 #: templates/profile/membership-details.php:67
 #: templates/profile/transactions-history.php:37
 #: templates/student-hub/membership.php:41
-#: templates/student-hub/school-gradebook.php:70
+#: templates/student-hub/school-progress-book.php:70
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
 #: assets/dist/admin/chunks/admin-app-commerce.ee946ca4cd1b.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard.ab60aa81cb8a.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Total"
 msgstr "Нийт"
 
 #: includes/Utility/profile-functions.php:246
 #: assets/dist/admin/chunks/admin-app-exams.819e47ae4bcd.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #: assets/dist/admin/chunks/admin-app-lessons.3fc12db023d5.js:1
 #: assets/dist/admin/chunks/admin-app-questions.e724a507622b.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.c9e1accffa72.js:1
@@ -40540,7 +40540,7 @@ msgstr "Шуудангийн код"
 #: templates/profile/invoice-details.php:61
 #: templates/profile/membership-details.php:55
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 #: assets/interactivity/extended-questions.js:1779
 msgid "Item"
 msgstr "Зүйл"
@@ -42291,9 +42291,9 @@ msgstr "Хэрхэн дүгнэсэн"
 
 #. translators: 1: points awarded, 2: points available
 #: templates/single-lesson/quiz-review.php:272
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, php-format, js-format
 msgid "%1$s / %2$s"
 msgstr "%1$s / %2$s"
@@ -43538,52 +43538,52 @@ msgstr "Ур чадварын ахицыг шинэчлэх"
 msgid "Your school created this account for you. Choose a password to finish."
 msgstr "Таны сургууль энэ бүртгэлийг танд зориулж үүсгэсэн. Дуусгахын тулд нууц үг сонгоно уу."
 
-#: templates/student-hub/school-gradebook.php:22
+#: templates/student-hub/school-progress-book.php:22
 #: templates/student-hub/teacher-report.php:15
-msgid "This class gradebook is not available."
-msgstr "Энэ ангийн дүнгийн хуудас боломжгүй байна."
+msgid "This class progress book is not available."
+msgstr "Энэ ангийн ахицын дэвтэр боломжгүй байна."
 
-#: templates/student-hub/school-gradebook.php:26
-msgid "Assign a course or activity to this class to start its gradebook."
-msgstr "Дүнгийн хуудсыг эхлүүлэхийн тулд энэ ангид сургалт эсвэл үйл ажиллагаа оноо."
+#: templates/student-hub/school-progress-book.php:26
+msgid "Assign a course or activity to this class to start its progress book."
+msgstr "Ахицын дэвтрийг эхлүүлэхийн тулд энэ ангид сургалт эсвэл үйл ажиллагаа оноо."
 
-#: templates/student-hub/school-gradebook.php:34
+#: templates/student-hub/school-progress-book.php:34
 msgid "This course is not available in this class."
 msgstr "Энэ сургалт энэ ангид боломжгүй байна."
 
-#: templates/student-hub/school-gradebook.php:45
-msgid "Only assigned work for current class students is shown. Latest graded attempts count toward totals; missing work and pending retakes do not replace a grade. Totals use earned points divided by possible points for graded work. Manual course gradebook overrides are separate."
-msgstr "Зөвхөн ангийн одоогийн сурагчдад оноосон ажлыг харуулна. Хамгийн сүүлд дүгнэсэн оролдлогууд нийт дүнд тооцогдоно; дутуу ажил болон хүлээгдэж буй дахин өгөлт нь дүнг орлохгүй. Нийт дүн нь дүгнэсэн ажлын авсан оноог авч болох оноонд хувааж гаргана. Сургалтын дүнгийн хуудсыг гараар өөрчилсөн нь тусдаа."
+#: templates/student-hub/school-progress-book.php:45
+msgid "Only assigned work for current class students is shown. Latest graded attempts count toward totals; missing work and pending retakes do not replace a grade. Totals use earned points divided by possible points for graded work. Manual course progress book overrides are separate."
+msgstr "Зөвхөн ангийн одоогийн сурагчдад оноосон ажлыг харуулна. Хамгийн сүүлд дүгнэсэн оролдлогууд нийт дүнд тооцогдоно; дутуу ажил болон хүлээгдэж буй дахин өгөлт нь дүнг орлохгүй. Нийт дүн нь дүгнэсэн ажлын авсан оноог авч болох оноонд хувааж гаргана. Сургалтын ахицын дэвтрийг гараар өөрчилсөн нь тусдаа."
 
-#: templates/student-hub/school-gradebook.php:58
+#: templates/student-hub/school-progress-book.php:58
 msgid "Show course"
 msgstr "Сургалт харуулах"
 
-#: templates/student-hub/school-gradebook.php:61
+#: templates/student-hub/school-progress-book.php:61
 msgid "No distributed assessments or current students on this page."
 msgstr "Энэ хуудсанд хуваарилсан үнэлгээ эсвэл одоогийн сурагч алга."
 
-#: templates/student-hub/school-gradebook.php:63
-msgid "Scrollable gradebook"
-msgstr "Гүйлгэдэг дүнгийн хуудас"
+#: templates/student-hub/school-progress-book.php:63
+msgid "Scrollable progress book"
+msgstr "Гүйлгэдэг ахицын дэвтэр"
 
-#: templates/student-hub/school-gradebook.php:65
+#: templates/student-hub/school-progress-book.php:65
 msgid "Class assessment grades"
 msgstr "Ангийн үнэлгээний дүнгүүд"
 
-#: templates/student-hub/school-gradebook.php:85
-msgid "Gradebook pages"
-msgstr "Дүнгийн хуудасны хуудсууд"
+#: templates/student-hub/school-progress-book.php:85
+msgid "Progress book pages"
+msgstr "Ахицын дэвтрийн хуудсууд"
 
-#: templates/student-hub/school-gradebook.php:89
+#: templates/student-hub/school-progress-book.php:89
 msgid "Previous students"
 msgstr "Өмнөх сурагчид"
 
-#: templates/student-hub/school-gradebook.php:93
+#: templates/student-hub/school-progress-book.php:93
 msgid "Next students"
 msgstr "Дараагийн сурагчид"
 
-#: templates/student-hub/school-gradebook.php:98
+#: templates/student-hub/school-progress-book.php:98
 msgid "Download full class CSV"
 msgstr "Ангийн бүрэн CSV татах"
 
@@ -43640,8 +43640,8 @@ msgid "Assigned work"
 msgstr "Оноосон ажил"
 
 #: templates/student-hub/school-reports.php:71
-msgid "Gradebook views"
-msgstr "Дүнгийн хуудасны харагдацууд"
+msgid "Progress book views"
+msgstr "Ахицын дэвтрийн харагдацууд"
 
 #: templates/student-hub/school-reports.php:72
 msgid "Course matrix"
@@ -43688,9 +43688,9 @@ msgstr "Илгээсэн файлыг татах"
 #: templates/student-hub/school-reports.php:115
 #: assets/dist/admin/chunks/admin-app-account-hub-class.b1d5538863e4.js:1
 #: assets/dist/admin/chunks/admin-app-assignments.10b401af5797.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Save grade"
 msgstr "Дүн хадгалах"
 
@@ -43703,7 +43703,7 @@ msgid "No skill report is available. Skills may be disabled or this roster page 
 msgstr "Ур чадварын тайлан алга. Ур чадвар унтраастай эсвэл энэ ангийн хуудас хоосон байж болзошгүй."
 
 #: templates/student-hub/school-reports.php:153
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 #: assets/dist/admin/chunks/admin-app-students.3dd32a1636a4.js:1
 msgid "No skill evidence yet."
 msgstr "Ур чадварын нотолгоо хараахан алга."
@@ -43797,7 +43797,7 @@ msgstr "Та идэвхтэй сургуулийн администратор б
 #: assets/dist/admin/admin-app.js:2
 #: assets/dist/admin/chunks/admin-app-account-hub-parents.a69ab6d84036.js:1
 #: assets/dist/admin/chunks/admin-app-account-hub.6761a9dde929.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 msgid "School"
 msgstr "Сургууль"
 
@@ -44289,7 +44289,7 @@ msgstr "Таны хүүхдүүдийн ур чадварын түвшин"
 
 #: templates/student-hub/skill-compare.php:29
 #: templates/student-hub/skill-matrix.php:83
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Class average"
 msgstr "Ангийн дундаж"
 
@@ -44482,8 +44482,8 @@ msgid "A class is a student roster. Students keep their own course access and le
 msgstr "Анги бол сурагчдын бүртгэл юм. Сурагчид өөрсдийн сургалтад хандах эрх болон суралцах бүртгэлээ хадгална."
 
 #: templates/student-hub/teacher-report.php:18
-msgid "Class gradebook"
-msgstr "Ангийн дүнгийн хуудас"
+msgid "Class progress book"
+msgstr "Ангийн ахицын дэвтэр"
 
 #: templates/student-hub/teacher-report.php:28
 #: assets/dist/admin/chunks/admin-app-students.3dd32a1636a4.js:1
@@ -45855,8 +45855,8 @@ msgstr "Бүртгэлийн төлөв"
 
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
 #: assets/dist/admin/chunks/admin-app-exams.819e47ae4bcd.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-mastery.5654e4141290.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-mastery.5654e4141290.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #: assets/dist/admin/chunks/admin-app-questions.e724a507622b.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.78310596ab08.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.50a86a111d2e.js:1
@@ -45866,7 +45866,7 @@ msgid "Source"
 msgstr "Эх сурвалж"
 
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Rosters"
 msgstr "Жагсаалтууд"
 
@@ -45895,7 +45895,7 @@ msgid "not enrolled"
 msgstr "бүртгэлгүй"
 
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 #: assets/dist/admin/chunks/admin-app-students.3dd32a1636a4.js:1
 msgid "Enrolments"
 msgstr "Бүртгэлүүд"
@@ -45915,7 +45915,7 @@ msgid "Waiting for grading"
 msgstr "Дүгнэхийг хүлээж байна"
 
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.b501cf9b0a06.js:1
 msgid "To grade"
 msgstr "Дүгнэх"
@@ -45925,9 +45925,9 @@ msgid "Not submitted"
 msgstr "Илгээгээгүй"
 
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Excused"
 msgstr "Чөлөөлөгдсөн"
 
@@ -45945,7 +45945,7 @@ msgid "excused"
 msgstr "чөлөөлөгдсөн"
 
 #: assets/dist/admin/chunks/353.09d87f316b33.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
 msgid "Not enrolled in this course"
 msgstr "Энэ сургалтад бүртгэлгүй"
 
@@ -48570,9 +48570,9 @@ msgid "A paused rule never runs."
 msgstr "Түр зогсоосон дүрэм хэзээ ч ажиллахгүй."
 
 #: assets/dist/admin/chunks/admin-app-automations.63346f024e64.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.78310596ab08.js:1
 msgid "When"
 msgstr "Хэзээ"
@@ -50136,9 +50136,9 @@ msgid "Give the learner back %d points? The order becomes refunded and the learn
 msgstr "Сурагчид %d оноог буцааж өгөх үү? Захиалга буцаан олгогдсон болж, сурагч түүний сургалтуудад хандах эрхээ алдана. Үүнийг буцаах боломжгүй."
 
 #: assets/dist/admin/chunks/admin-app-commerce.ee946ca4cd1b.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.78310596ab08.js:1
 msgid "Reason"
 msgstr "Шалтгаан"
@@ -52058,8 +52058,8 @@ msgstr "Сурагчийн тайланг нээх"
 
 #: assets/dist/admin/chunks/admin-app-curriculum-map.9afbf5c63161.js:1
 #, fuzzy
-msgid "Open skill mastery in the gradebook"
-msgstr "Ур чадварын эзэмшилтийг дүнгийн хуудсанд нээх"
+msgid "Open skill mastery in the progress book"
+msgstr "Ур чадварын эзэмшилтийг ахицын дэвтэрт нээх"
 
 #: assets/dist/admin/chunks/admin-app-curriculum-map.9afbf5c63161.js:1
 #, fuzzy
@@ -52095,9 +52095,9 @@ msgid "Showing your selection"
 msgstr "Таны сонголтыг харуулж байна"
 
 #: assets/dist/admin/chunks/admin-app-curriculum-map.9afbf5c63161.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Change"
 msgstr "Өөрчлөх"
 
@@ -52532,7 +52532,7 @@ msgid "This item is a syllabus"
 msgstr "Энэ зүйл бол хичээлийн хөтөлбөр"
 
 #: assets/dist/admin/chunks/admin-app-curriculum.06e9c1445ec4.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Save item"
 msgstr "Зүйл хадгалах"
 
@@ -55852,503 +55852,503 @@ msgstr "Гэрчилгээг тусдаа дэлгэц дээр удирдана
 msgid "Open certificates"
 msgstr "Гэрчилгээг нээх"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-mastery.5654e4141290.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
-msgid "Loading the gradebook…"
-msgstr "Дүнгийн хуудсыг ачаалж байна…"
+#: assets/dist/admin/chunks/admin-app-progress-book-mastery.5654e4141290.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
+msgid "Loading the progress book…"
+msgstr "Ахицын дэвтрийг ачаалж байна…"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-mastery.5654e4141290.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-mastery.5654e4141290.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Audience"
 msgstr "Хамрах сурагчид"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-mastery.5654e4141290.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-mastery.5654e4141290.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "All enrolled"
 msgstr "Бүх элссэн"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-mastery.5654e4141290.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-mastery.5654e4141290.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Individuals only (no roster)"
 msgstr "Зөвхөн хувь хүмүүс (ангийн бүртгэлгүй)"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-mastery.5654e4141290.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-mastery.5654e4141290.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "One roster"
 msgstr "Нэг ангийн бүртгэл"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-mastery.5654e4141290.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-mastery.5654e4141290.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Search learners"
 msgstr "Сурагч хайх"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-mastery.5654e4141290.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-mastery.5654e4141290.js:1
 msgid "Loading skill mastery…"
 msgstr "Ур чадварын эзэмшилтийг ачаалж байна…"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-mastery.5654e4141290.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-mastery.5654e4141290.js:1
 msgid "Skill mastery of learners"
 msgstr "Сурагчдын ур чадварын эзэмшилт"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-mastery.5654e4141290.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-mastery.5654e4141290.js:1
 #, js-format
 msgid "Learners (%d)"
 msgstr "Сурагчид (%d)"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-mastery.5654e4141290.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-mastery.5654e4141290.js:1
 msgid "No skill evidence for these learners yet."
 msgstr "Эдгээр сурагчид ур чадварын нотолгоо хараахан алга."
 
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 msgid "Individual learners"
 msgstr "Бие даасан сурагчид"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 msgid "Loading the roll-up…"
 msgstr "Нэгтгэлийг ачаалж байна…"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 msgid "Only the first 60 classes are summarised. Pick a school to see the rest."
 msgstr "Зөвхөн эхний 60 ангийг нэгтгэв. Үлдсэнийг харахын тулд сургууль сонгоно уу."
 
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 msgid "Schools, classes and individual learners"
 msgstr "Сургууль, анги болон бие даасан сурагчид"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 msgid "School, class or group"
 msgstr "Сургууль, анги эсвэл бүлэг"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 msgid "Average total"
 msgstr "Дундаж нийт"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 msgid "With missing work"
 msgstr "Дутуу ажилтай"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 msgid "Open roster"
 msgstr "Ангийн бүртгэл нээх"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 msgid "No schools or classes yet."
 msgstr "Сургууль эсвэл анги одоогоор алга."
 
-#: assets/dist/admin/chunks/admin-app-gradebook-rollup.459beb9f48b6.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-rollup.459beb9f48b6.js:1
 msgid "Averages are over each learner’s weighted course totals in the courses linked to the class. “Individual learners” are enrolled learners in no class."
 msgstr "Дунджийг ангитай холбогдсон сургалтууд дахь сурагч бүрийн жигнэсэн нийт дүнгээр тооцно. “Бие даасан сурагчид” гэдэг нь ямар ч ангид ороогүй элссэн сурагчид."
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Computed"
 msgstr "Тооцоолсон"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Overrode"
 msgstr "Дарж бичсэн"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Reverted"
 msgstr "Буцаасан"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Imported"
 msgstr "Импортолсон"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #: assets/dist/admin/chunks/admin-app-students.3dd32a1636a4.js:1
 #, js-format
 msgid "%1$s / %2$s (%3$s)"
 msgstr "%1$s / %2$s (%3$s)"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Reverted to the computed grade."
 msgstr "Тооцоолсон дүн рүү буцаалаа."
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Saved. The total is recalculated."
 msgstr "Хадгалагдлаа. Нийт дүнг дахин тооцооллоо."
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.c9e1accffa72.js:1
 #, js-format
 msgid "%1$s — %2$s"
 msgstr "%1$s — %2$s"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Loading the grade…"
 msgstr "Дүнг ачаалж байна…"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
 msgid "out of %s"
 msgstr "%s-аас"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Someone changed this grade while you had it open. The current grade is shown below; check it before changing it again."
 msgstr "Таныг нээж байх хооронд хэн нэгэн энэ дүнг өөрчилсөн байна. Одоогийн дүн доор харагдаж байна; дахин өөрчлөхөөс өмнө шалгана уу."
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Grade summary"
 msgstr "Дүнгийн хураангуй"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
-msgid "In the gradebook"
-msgstr "Дүнгийн хуудсанд"
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
+msgid "In the progress book"
+msgstr "Ахицын дэвтэрт"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "(set manually)"
 msgstr "(гараар тохируулсан)"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
 msgid "Reason: %1$s — %2$s, %3$s"
 msgstr "Шалтгаан: %1$s — %2$s, %3$s"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Course total"
 msgstr "Сургалтын нийт дүн"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
 msgid "(computed without manual grades: %s)"
 msgstr "(гараар оруулсан дүнгүй тооцоолсон: %s)"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "This item is not assigned to this learner, so there is nothing to grade."
 msgstr "Энэ зүйл энэ сурагчид оноогдоогүй тул дүгнэх зүйл алга."
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
 msgid "Score (0 to %s)"
 msgstr "Оноо (0-%s)"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Reason (required, kept in the history)"
 msgstr "Шалтгаан (заавал, түүхэнд хадгалагдана)"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Excuse"
 msgstr "Чөлөөлөх"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Revert to computed"
 msgstr "Тооцоолсон дүн рүү буцаах"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Changes to this grade, newest first"
 msgstr "Энэ дүнгийн өөрчлөлтүүд, шинэ нь эхэндээ"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Who"
 msgstr "Хэн"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "No manual changes yet."
 msgstr "Гараар өөрчилсөн зүйл одоогоор алга."
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
 #, js-format
 msgid "%s total"
 msgstr "Нийт %s"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
 #, js-format
 msgid "total · average %s"
 msgstr "нийт · дундаж %s"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
 msgid "Total %1$s %2$s"
 msgstr "Нийт %1$s %2$s"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
 msgid "Choose a class"
 msgstr "Анги сонгох"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
 msgid "There are no classes in this school or class."
 msgstr "Энэ сургууль эсвэл ангид анги алга."
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
 msgid "Loading the roster…"
 msgstr "Ангийн бүртгэлийг ачаалж байна…"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
 #, js-format
 msgid "%1$s · %2$s · %3$d learners · %4$d courses linked to the class"
 msgstr "%1$s · %2$s · %3$d сурагч · ангитай холбогдсон %4$d сургалт"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
 msgid "independent class"
 msgstr "бие даасан анги"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
 msgid "This roster is large; only the first courses and learners are shown. Export or open one course for the rest."
 msgstr "Энэ ангийн бүртгэл том тул зөвхөн эхний сургалт, сурагчдыг харуулав. Үлдсэнийг харахын тулд экспортлох эсвэл нэг сургалтыг нээнэ үү."
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
 #, js-format
 msgid "Grades of %s across its courses"
 msgstr "%s-ийн сургалтууд дахь дүнгүүд"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
 msgid "Member"
 msgstr "Гишүүн"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
 msgid "No courses are linked to this class yet, or it has no learners."
 msgstr "Энэ ангид одоогоор сургалт холбогдоогүй, эсвэл сурагчгүй байна."
 
-#: assets/dist/admin/chunks/admin-app-gradebook-roster.7d9023465352.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-roster.7d9023465352.js:1
 msgid "· not enrolled in that course — enrolled but not assigned"
 msgstr "· тухайн сургалтад элсээгүй — элссэн боловч оноогоогүй"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 msgid "Find a learner"
 msgstr "Сурагч хайх"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.5c14b8a58393.js:1
 #: assets/dist/admin/chunks/admin-app-students.3dd32a1636a4.js:1
 msgid "Find"
 msgstr "Хайх"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 msgid "Choose a learner"
 msgstr "Сурагч сонгох"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 msgid "Loading the transcript…"
 msgstr "Дүнгийн хуулбарыг ачаалж байна…"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 msgid "Choose a learner to see their transcript."
 msgstr "Дүнгийн хуулбарыг харахын тулд сурагч сонгоно уу."
 
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 #, js-format
 msgid "%s — transcript"
 msgstr "%s — дүнгийн хуулбар"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 msgid "No enrolments in this school or class."
 msgstr "Энэ сургууль эсвэл ангид элсэлт алга."
 
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 #, js-format
 msgid "Weights (class override): %s"
 msgstr "Жин (ангийн тусгай тохиргоо): %s"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 #, js-format
 msgid "Weights (course): %s"
 msgstr "Жин (сургалт): %s"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 #, js-format
 msgid "computed without manual grades: %s"
 msgstr "гараар оруулсан дүнгүйгээр тооцоолсон: %s"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 #, js-format
 msgid "Items of %s"
 msgstr "%s-ийн зүйлс"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #: assets/dist/admin/chunks/admin-app-questions.e724a507622b.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.c9e1accffa72.js:1
 msgid "Type"
 msgstr "Төрөл"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Module"
 msgstr "Модуль"
 
-#: assets/dist/admin/chunks/admin-app-gradebook-student.1ef838a5f664.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book-student.1ef838a5f664.js:1
 msgid "Skill mastery (follows the learner across courses)"
 msgstr "Ур чадварын эзэмшилт (сургалт дамжин сурагчийг дагана)"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Maximum marks"
 msgstr "Дээд оноо"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Assigned to"
 msgstr "Оноосон"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Everyone enrolled"
 msgstr "Бүртгэлтэй бүх хүн"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Some classes"
 msgstr "Зарим анги"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Individual learners (in no class of the course)"
 msgstr "Бие даасан сурагчид (сургалтын аль ч ангид ороогүй)"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Due (site time)"
 msgstr "Эцсийн хугацаа (сайтын цагаар)"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "After the due date, work that was never submitted shows as missing. Without a due date it stays “not submitted”."
 msgstr "Эцсийн хугацаа өнгөрсний дараа илгээгээгүй ажил дутуу гэж харагдана. Эцсийн хугацаа байхгүй бол “илгээгээгүй” хэвээр үлдэнэ."
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Someone changed these weights while you were editing. Close this dialog to load the current weights."
 msgstr "Таныг засварлаж байх хооронд өөр хэн нэгэн эдгээр жинг өөрчилсөн байна. Одоогийн жинг ачаалахын тулд энэ цонхыг хаана уу."
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Course (default)"
 msgstr "Сургалт (анхдагч)"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
 msgid "Override for %s"
 msgstr "%s-ийн тусгай тохиргоо"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Category weights"
 msgstr "Ангиллын жин"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Each category’s score is its points earned over points possible; the total is the weighted mean of the categories that have graded work. Weights add up to 100."
 msgstr "Ангилал бүрийн оноо нь авсан оноог авч болох оноонд харьцуулсан харьцаа юм; нийт дүн нь дүгнэсэн ажилтай ангиллуудын жигнэсэн дундаж юм. Жингийн нийлбэр 100 байна."
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Weights for"
 msgstr "Жин:"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Weight (%)"
 msgstr "Жин (%)"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
 msgid "Weight of %s"
 msgstr "%s-ийн жин"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "new category"
 msgstr "шинэ ангилал"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Add category"
 msgstr "Ангилал нэмэх"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Save weights"
 msgstr "Жин хадгалах"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Use total points"
 msgstr "Нийт оноог ашиглах"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Remove override"
 msgstr "Тусгай тохиргоог хасах"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "individuals"
 msgstr "бие даасан сурагчид"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "some classes"
 msgstr "зарим анги"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
 msgid "due %s"
 msgstr "эцсийн хугацаа %s"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
-msgid "Gradebook settings of %s"
-msgstr "%s-ийн дүнгийн хуудасны тохиргоо"
+msgid "Progress book settings of %s"
+msgstr "%s-ийн ахицын дэвтрийн тохиргоо"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
 msgid "Total %1$s %2$s; computed without manual grades %3$s"
 msgstr "Нийт %1$s %2$s; гараар оруулсан дүнгүйгээр тооцоолсон %3$s"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Class weight override"
 msgstr "Ангийн жингийн тусгай тохиргоо"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "(class weights)"
 msgstr "(ангийн жин)"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
 msgid "computed %s"
 msgstr "тооцоолсон %s"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
 msgid "%d missing"
 msgstr "%d дутуу"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.b501cf9b0a06.js:1
 #, js-format
 msgid "%d to grade"
@@ -56356,103 +56356,103 @@ msgid_plural "%d to grade"
 msgstr[0] "Дүгнэх %d"
 msgstr[1] "Дүгнэх %d"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "All statuses"
 msgstr "Бүх төлөв"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Has missing work"
 msgstr "Дутуу ажилтай"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Has work to grade"
 msgstr "Дүгнэх ажилтай"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Has manual grades"
 msgstr "Гараар оруулсан дүнтэй"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Has excused work"
 msgstr "Чөлөөлөгдсөн ажилтай"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Enrolment active"
 msgstr "Бүртгэл идэвхтэй"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Enrolment completed"
 msgstr "Бүртгэл дууссан"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Enrolment suspended"
 msgstr "Бүртгэл түдгэлзсэн"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #: assets/dist/admin/chunks/admin-app-questions.e724a507622b.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.c9e1accffa72.js:1
 msgid "All types"
 msgstr "Бүх төрөл"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "All modules"
 msgstr "Бүх модуль"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "There are no courses in this school or class yet."
 msgstr "Энэ сургууль эсвэл ангид одоогоор сургалт алга."
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Loading grades…"
 msgstr "Дүнг ачаалж байна…"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
 msgid "Weighting for %1$s (per course): %2$s"
 msgstr "%1$s-ийн жинлэлт (сургалт тус бүрээр): %2$s"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
 msgid "%1$s override: %2$s"
 msgstr "%1$s тусгай тохиргоо: %2$s"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "a class"
 msgstr "анги"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Edit weights"
 msgstr "Жин засах"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Missing work counts as zero; work to grade, not yet due, not assigned and excused work does not count."
 msgstr "Дутуу ажлыг тэг гэж тооцно; дүгнэх, эцсийн хугацаа болоогүй, оноогоогүй болон чөлөөлөгдсөн ажлыг тооцохгүй."
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Missing work does not count; only graded work counts."
 msgstr "Дутуу ажлыг тооцохгүй; зөвхөн дүгнэсэн ажлыг тооцно."
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
 msgid "Grades for %s"
 msgstr "%s-ийн дүн"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 #, js-format
 msgid "Learner (%d)"
 msgid_plural "Learners (%d)"
 msgstr[0] "Сурагч (%d)"
 msgstr[1] "Сурагчид (%d)"
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "This course has no published quizzes, exams or assignments to grade."
 msgstr "Энэ сургалтад дүгнэх нийтлэгдсэн богино шалгалт, шалгалт эсвэл даалгавар алга."
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "No learners match these filters."
 msgstr "Эдгээр шүүлтүүрт тохирох сурагч алга."
 
-#: assets/dist/admin/chunks/admin-app-gradebook.99b6f155f34a.js:1
+#: assets/dist/admin/chunks/admin-app-progress-book.99b6f155f34a.js:1
 msgid "Use the arrow keys to move between cells; Enter opens a grade."
 msgstr "Нүднүүдийн хооронд шилжихийн тулд сум товчийг ашиглана уу; Enter дарахад дүн нээгдэнэ."
 
@@ -63288,8 +63288,8 @@ msgid "Change your language"
 msgstr "Хэлээ солих"
 
 #: assets/dist/admin/chunks/admin-app-settings.084135acf516.js:1
-msgid "One scale for the whole site. The gradebook shows the letter next to every course total; percentages are always shown too."
-msgstr "Бүх сайтад нэг шатлал. Дүнгийн хуудас сургалт бүрийн нийт дүнгийн хажууд үсгэн үнэлгээг харуулна; хувь мөн үргэлж харагдана."
+msgid "One scale for the whole site. The progress book shows the letter next to every course total; percentages are always shown too."
+msgstr "Бүх сайтад нэг шатлал. Ахицын дэвтэр сургалт бүрийн нийт дүнгийн хажууд үсгэн үнэлгээг харуулна; хувь мөн үргэлж харагдана."
 
 #: assets/dist/admin/chunks/admin-app-settings.084135acf516.js:1
 msgid "Lowest percentage for each letter"
@@ -69844,7 +69844,7 @@ msgstr "Одоо байгаа OhMyLMS богино шалгалтыг хичээ
 #~ msgid "Your school will link your account to your child. If you received an invitation, open its link while signed in. Your account stays private until a link is approved."
 #~ msgstr "Таны сургууль бүртгэлийг тань хүүхэдтэй тань холбоно. Урилга хүлээн авсан бол нэвтэрсэн байхдаа холбоосыг нээнэ үү. Холбоос зөвшөөрөгдөх хүртэл таны бүртгэл нууц байна."
 
-#~ msgid "Only work distributed to current school and class students is shown. Latest graded attempts count toward totals; missing work and pending retakes do not replace a grade. Totals use earned points divided by possible points for graded work. Manual course gradebook overrides are separate."
+#~ msgid "Only work distributed to current school and class students is shown. Latest graded attempts count toward totals; missing work and pending retakes do not replace a grade. Totals use earned points divided by possible points for graded work. Manual course progress book overrides are separate."
 #~ msgstr "Зөвхөн сургууль болон ангийн одоогийн сурагчдад хуваарилсан ажлыг харуулна. Сүүлийн дүгнэсэн оролдлого нийт дүнд тооцогдоно; дутуу ажил болон хүлээгдэж буй дахин оролдлого дүнг орлохгүй. Нийт дүнг дүгнэсэн ажлын авсан оноог авч болох онооноос хуваан гаргана. Сургалтын дүнгийн хуудасны гараар хийсэн өөрчлөлт тусдаа."
 
 #~ msgid "Sign in to continue"
@@ -73157,7 +73157,7 @@ msgstr "Одоо байгаа OhMyLMS богино шалгалтыг хичээ
 #~ msgid "Courses /"
 #~ msgstr "Сургалтууд /"
 
-#~ msgid "Gradebook / Add class"
+#~ msgid "Progress book / Add class"
 #~ msgstr "Дүнгийн хуудас / Анги нэмэх"
 
 #~ msgid "Enroll a Student"

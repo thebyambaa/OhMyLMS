@@ -84,7 +84,7 @@ What remains in PHP, by cause:
 ### Direct database queries (scoped rule exception)
 
 `phpcs.xml.dist` excludes `WordPress.DB.DirectDatabaseQuery.DirectQuery` and `.NoCaching` under `includes/`, `packages/` and
-`modules/`. The plugin owns custom tables (enrolments, attempts, curriculum, gradebook) that WordPress has no API for, so `$wpdb`
+`modules/`. The plugin owns custom tables (enrolments, attempts, curriculum, progress book) that WordPress has no API for, so `$wpdb`
 is its data layer and per-query object caching does not apply. Prepared-SQL, escaping and nonce sniffs stay enabled. A new
 direct query outside those folders is still reported.
 

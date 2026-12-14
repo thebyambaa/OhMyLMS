@@ -28,7 +28,7 @@ $teacher_titles  = array(
 	'classes'        => __( 'My classes', 'ohmylms' ),
 	'work'           => __( 'Assignments', 'ohmylms' ),
 	'roster'         => __( 'Roster', 'ohmylms' ),
-	'progress'       => __( 'Gradebook', 'ohmylms' ),
+	'progress'       => __( 'Progress book', 'ohmylms' ),
 	'skills'         => __( 'Skills', 'ohmylms' ),
 	'class-settings' => __( 'Class settings', 'ohmylms' ),
 );

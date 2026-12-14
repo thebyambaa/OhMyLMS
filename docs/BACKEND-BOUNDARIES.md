@@ -69,7 +69,7 @@ remain usable while the feature owner handles the operation.
 - School submission listings and scope checks retain their tenant-scoped read joins between school
   assignments/recipients, active memberships and assignment attempts. They are reporting/authorization
   read models, not an alternate assignment grading writer. Scope is rechecked for individual results.
-- Analytics and gradebook repositories intentionally aggregate multiple domains. Their reporting joins
+- Analytics and progress book repositories intentionally aggregate multiple domains. Their reporting joins
   are read-model contracts; underlying domain writes continue through owning services.
 - Existing `Data`, `DataStores`, factory and global helper APIs remain compatibility interfaces. Their
   names and registration are preserved rather than replacing all callers during this pass.
@@ -108,7 +108,7 @@ The second part of the pass moved the remaining 15 files, including the advisory
 calls 28 → 0, lines 53 → 0. The ratchet now also counts the feature controllers (4 files, 34 lines left).
 The third part (1 November 2026) moved `WPFusionTriggersController` 13 → 0 and the e-commerce `OrdersController`
 10 → 0 and removed their budgets.
-The fourth part (1 November 2026) moved `GradebookController` 7 → 0 and `ZoomWebhookController` 4 → 0, so no
+The fourth part (1 November 2026) moved `ProgressBookController` 7 → 0 and `ZoomWebhookController` 4 → 0, so no
 controller has a budget, and put every advisory lock behind `Utility\Lock` (plan step 9).
 
 Status values in the tables: **Separated** (no persistence in the controller), **Partial** (some reads or
@@ -172,7 +172,7 @@ upsell, order completion, refunds, membership sync and cancellation, free-sale e
 course completion, preview reset, blocking, deletion hooks and the three LMS importers. Each writes
 `ohmylms_user_enrollment` as before plus its projection in `ohmylms_enrolments` with the source. Its readers
 (students API, student report, course counts, learning report, session attendees, skill report scope,
-gradebook) read the new table once `EnrolmentMigration` is complete and the legacy table otherwise. The
+progress book) read the new table once `EnrolmentMigration` is complete and the legacy table otherwise. The
 remaining direct readers are listed in enrolments.md; they stay correct because legacy storage stays
 authoritative.
 
@@ -249,7 +249,7 @@ tables 27, `ohmylms_quiz_attempts` 17, `ohmylms_user_progress` 17. Their owners 
 `Quiz\Submission` (attempts). Hooks, e-mails, integrations and migrations should move to those owners
 gradually; migrations and installers may keep raw SQL.
 
-## REST controllers: engagement, extensions, gateways, gradebooks, view-as, integrations, xAPI, dashboard (31 October 2026)
+## REST controllers: engagement, extensions, gateways, progress books, view-as, integrations, xAPI, dashboard (31 October 2026)
 
 Every route of these features is registered by a `WP_REST_Controller` subclass
 (`tools/architecture-rules/rest-controllers.mjs`, allow-list key `restControllers`; none of these files is
@@ -263,9 +263,9 @@ listed). Paths, methods, arguments, permission rules, status and error codes and
 | `extension-settings/<type>/<id>` | `Extensions\Settings::init()` (`permission`, `read`, `save`) | `Extensions\Rest\ExtensionSettingsController` (permission rule, request mapping) | `Settings::supports()`, `stored()`, `update()`, `prepare()` |
 | `tab-preferences/<scope>` | `Extensions\TabPreferences::register_routes()` | `Extensions\Rest\TabPreferencesController` | `TabPreferences::save()`, `read()`, `prepare()` |
 | `paypal-webhook` (public) | `GatewayPaypal::register_webhook_endpoint()` | `Gateways\Paypal\Rest\WebhookController`, built by the gateway with itself | `GatewayPaypal::handle_webhook()` and its signature check |
-| `courses/<id>/gradebook[/classes[/<id>]\|/grades]` | `Schools\Gradebook::register()`, `dispatch()` | `Schools\Rest\CourseGradebookController` (nonce check, dispatch, error mapping) | `Gradebook::read()`, `classes()`, `attach()`, `detach()`, `grade()` |
+| `courses/<id>/progress-book[/classes[/<id>]\|/grades]` | `Schools\ProgressBook::register()`, `dispatch()` | `Schools\Rest\CourseProgressBookController` (nonce check, dispatch, error mapping) | `ProgressBook::read()`, `classes()`, `attach()`, `detach()`, `grade()` |
 | `school/view-as/{options,default,start,return}` | `Schools\ViewAs::register()` | `Schools\Rest\ViewAsController` | `ViewAs::options()`, `default()`, `start()`, `return()`, `session()` |
-| `gradebook/*`, `settings/grade-scale` | `Gradebook\Rest\GradebookController` (no parent) | same class, now `extends WP_REST_Controller` | `Gradebook\*` |
+| `progress-book/*`, `settings/grade-scale` | `ProgressBook\Rest\ProgressBookController` (no parent) | same class, now `extends WP_REST_Controller` | `ProgressBook\*` |
 | `googlemeet/settings/*`, `wpfusion/auth/*`, `wpfusion/triggers/*`, `zoom/settings/credentials`, `zoom/webhook` (public) | the integration controllers (no parent) | same classes, now `extends WP_REST_Controller`; `instance()` kept | integration helpers; the Zoom HMAC check is unchanged |
 | `xapi/settings`, `xapi/settings/<action>` | `XApi\SettingsController` (no parent, static `register_routes()`) | same class, `extends WP_REST_Controller`; `register_routes()` is an instance method, hooked through `XApi\Bootstrap::register_routes()` | `XApi\Settings`, `Processor`, `Outbox` |
 | `dashboard/widgets/mastery-heatmap/learners`, `dashboard/widgets/review-sets/assign` | `Dashboard\Widgets\MasteryController`, `ReviewSetsController` (no parent) | same classes, now `extends WP_REST_Controller` | `MasteryRepository`, `ReviewSetsService` |
@@ -276,9 +276,9 @@ listed). Paths, methods, arguments, permission rules, status and error codes and
 Bootstraps call the controllers: `Extensions\Bootstrap::register_routes()`, `Schools\Bootstrap::register_routes()`
 and `XApi\Bootstrap::register_routes()`, plus `StreakHooks::routes()` and `XpHooks::routes()`. Each one is hooked
 as a static callable, so WordPress de-duplicates it. This matters because `Schools\Bootstrap::init()` runs twice
-(`includes/extensions.php`); a closure there would register every view-as and course gradebook route twice.
+(`includes/extensions.php`); a closure there would register every view-as and course progress book route twice.
 Removed public methods: `Extensions\Settings::permission()`, `read()`, `save()`,
-`TabPreferences::register_routes()`, `Schools\Gradebook::register()`, `dispatch()`, `ViewAs::register()` and
+`TabPreferences::register_routes()`, `Schools\ProgressBook::register()`, `dispatch()`, `ViewAs::register()` and
 `GatewayPaypal::register_webhook_endpoint()`. No other code called them.
 
 At the time `GatewayPaypal` was a global class outside the PSR-4 map and the classmap, so
@@ -292,7 +292,7 @@ Verification: a dump of `rest_get_server()->get_routes()` (path, methods, `__ret
 names, types, defaults and enums) is identical before and after for all 1,040 endpoints. The 70 endpoints
 above match, and so does `/paypal-webhook` with the gateway loaded by hand: GET 405, an unsigned POST 401 and a
 non-PayPal certificate 401, each with the same body. Suites: gamification REST 328, gamification rewards 27,
-gradebook REST 240, gradebook, dashboard mastery 149, integrations REST 179, account-hub schools lifecycle 212,
+progress book REST 240, progress book, dashboard mastery 149, integrations REST 179, account-hub schools lifecycle 212,
 memberships REST 205, checkout extras 52, enrolments migration 309, legacy routes 866 and settings secrets
 pass. The unit runner passes 58 suites, including `xapi-addon-unit` 50, `tab-preferences-unit` and
 `view-as-unit`; those three now load the controller and stub `WP_REST_Controller`. The streak suite needs
@@ -383,7 +383,7 @@ for the feature controllers listed below the table.
 | `MigrationController` | 2 | 0 | `Migrations\Migration::migrated_courses()` (and `SOURCE_META`, which the controller constant now points to) |
 | `Engagement\Rest\GamificationController` | 3 | 0 | `Engagement\Achievements::earned_counts()` |
 
-Feature controllers that still use `$wpdb`, with their budgets: `Gradebook\Rest\GradebookController` 7 and
+Feature controllers that still use `$wpdb`, with their budgets: `ProgressBook\Rest\ProgressBookController` 7 and
 `Integrations\Zoom\…\ZoomWebhookController` 4 (`WPFusionTriggersController` 13 and the e-commerce
 `OrdersController` 10 moved in the third part, below). In all, 141 controller files are counted (96 in
 `includes/Rest/V1`); lines using `$wpdb` went from 90 in 20 files to 34 in 4, then to 11 in 2, then to 0 (fourth
@@ -399,7 +399,7 @@ invitation check that takes the first open row (`Directory::open_guardian_invita
 
 Suites, before and after, same check counts: account-hub 228, roster 89, schools lifecycle 212, users 88,
 assignments 185, assignment delivery 102, quizzes 241, quiz questions authoring 61, quiz reports 47, quiz
-import/export 20, gradebook 240, exams 138, memberships 205, cohorts 65, subscriptions 195, learner journey 22,
+import/export 20, progress book 240, exams 138, memberships 205, cohorts 65, subscriptions 195, learner journey 22,
 setup 184, skill authoring; settings passes (198). The skill report suites need the disposable site; its two
 queries and the class-work outline were compared row by row with the old SQL on `800.local`, and the legacy
 chapter delete was exercised against disposable rows.
@@ -436,7 +436,7 @@ Fourth part (1 November 2026), lines using `$wpdb`, HEAD `9aba2492` → after; b
 
 | Controller | Before | After | Moved to |
 | --- | --- | --- | --- |
-| `Gradebook\Rest\GradebookController` | 7 | 0 | `Gradebook\Repository::picker_courses()` (context picker) and `::search_learners()` (transcript picker); a failed query still reads as no rows |
+| `ProgressBook\Rest\ProgressBookController` | 7 | 0 | `ProgressBook\Repository::picker_courses()` (context picker) and `::search_learners()` (transcript picker); a failed query still reads as no rows |
 | `Integrations\Zoom\Includes\Rest\ZoomWebhookController` | 4 | 0 | `Integrations\Zoom\Includes\Services\RecordingAttachService::attach()` (new: replay pick, session lookup by `_zoom_meeting_data`, attach unless already attached); payload checks, the URL-validation handshake and the HMAC check stay in the controller, unchanged |
 
 Plan step 9: `OhMyLMS\Utility\Lock` is the one place that writes `GET_LOCK`. `with( $name, $timeout, $work,
@@ -462,10 +462,10 @@ private copies are gone), `PointPurchase::refund()` and the e-commerce `Abstract
 Suites, before and after, same check counts: account frontend 146, account-hub 228, roster 89, schools
 lifecycle 212, users 88, at-risk 123, automations 77, cohorts 65, commerce REST 211, course authoring 49, course
 structure 61, courses 284, curriculum compare 77, dashboard mastery 149, enrolments migration 309, exam results
-112, exams 138, gamification 328, gamification rewards 27, gradebook 240, integrations REST 179, learner journey
+112, exams 138, gamification 328, gamification rewards 27, progress book 240, integrations REST 179, learner journey
 57, lesson authoring 79, memberships 205, paper view 67, points purchase 59, question player 33, quiz questions
 authoring 61, quizzes 241, sessions 49, settings 198, skill workspace 122, subscriptions 195, syllabus editor 47,
-taxonomies 122; curriculum workspace, skill authoring and the gradebook suite (`gradebook-integration`) pass
+taxonomies 122; curriculum workspace, skill authoring and the progress book suite (`progress-book-integration`) pass
 with identical output. The unit runner passes 58 suites. New: `tests/php/lock-integration.php` (40 checks:
 names, a second connection seeing the lock, nested takes, release on an exception, busy values, option locks).
 The Zoom webhook has no suite, so a throwaway script sent the same 11 requests before and after (bad payload,

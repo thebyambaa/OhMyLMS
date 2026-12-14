@@ -95,20 +95,20 @@
 			]
 		},
 		{
-			"id": "gradebook",
-			"page": "ohmylms-gradebook",
+			"id": "progress-book",
+			"page": "ohmylms-progress-book",
 			"tabs": [
 				{
 					"id": "skills",
-					"capability": "ohmylms_view_gradebook",
+					"capability": "ohmylms_view_progress_book",
 					"flag": "",
 					"sections": [],
 					"serverSections": [],
 					"defaultSection": ""
 				},
 				{
-					"id": "gradebook",
-					"capability": "ohmylms_view_gradebook",
+					"id": "work",
+					"capability": "ohmylms_view_progress_book",
 					"flag": "",
 					"sections": [
 						"",
@@ -121,7 +121,7 @@
 				},
 				{
 					"id": "portfolio",
-					"capability": "ohmylms_view_gradebook",
+					"capability": "ohmylms_view_progress_book",
 					"flag": "",
 					"sections": [],
 					"serverSections": [],
@@ -590,42 +590,42 @@
 			"view": "submissions"
 		},
 		{
-			"id": "gradebook",
-			"path": "/content-hub/gradebook",
-			"group": "gradebook",
-			"tab": "gradebook"
+			"id": "progress-book",
+			"path": "/content-hub/progress-book",
+			"group": "progress-book",
+			"tab": "work"
 		},
 		{
-			"id": "gradebook-roster",
-			"path": "/content-hub/gradebook/roster",
-			"group": "gradebook",
-			"tab": "gradebook",
+			"id": "progress-book-roster",
+			"path": "/content-hub/progress-book/roster",
+			"group": "progress-book",
+			"tab": "work",
 			"section": "roster"
 		},
 		{
-			"id": "gradebook-student",
-			"path": "/content-hub/gradebook/student",
-			"group": "gradebook",
-			"tab": "gradebook",
+			"id": "progress-book-student",
+			"path": "/content-hub/progress-book/student",
+			"group": "progress-book",
+			"tab": "work",
 			"section": "student"
 		},
 		{
-			"id": "gradebook-mastery",
-			"path": "/content-hub/gradebook/mastery",
-			"group": "gradebook",
+			"id": "progress-book-mastery",
+			"path": "/content-hub/progress-book/mastery",
+			"group": "progress-book",
 			"tab": "skills"
 		},
 		{
-			"id": "gradebook-rollup",
-			"path": "/content-hub/gradebook/rollup",
-			"group": "gradebook",
-			"tab": "gradebook",
+			"id": "progress-book-rollup",
+			"path": "/content-hub/progress-book/rollup",
+			"group": "progress-book",
+			"tab": "work",
 			"section": "rollup"
 		},
 		{
-			"id": "gradebook-portfolio",
-			"path": "/content-hub/gradebook/portfolio",
-			"group": "gradebook",
+			"id": "progress-book-portfolio",
+			"path": "/content-hub/progress-book/portfolio",
+			"group": "progress-book",
 			"tab": "portfolio"
 		},
 		{
@@ -1170,12 +1170,12 @@
 			null
 		],
 		[
-			"/content-hub/gradebook?course=983",
-			"page=ohmylms-gradebook&tab=gradebook&course=983"
+			"/content-hub/progress-book?course=983",
+			"page=ohmylms-progress-book&tab=work&course=983"
 		],
 		[
-			"/content-hub/gradebook/mastery?course=983&scope=all",
-			"page=ohmylms-gradebook&tab=skills&course=983&scope=all"
+			"/content-hub/progress-book/mastery?course=983&scope=all",
+			"page=ohmylms-progress-book&tab=skills&course=983&scope=all"
 		]
 	]
 }

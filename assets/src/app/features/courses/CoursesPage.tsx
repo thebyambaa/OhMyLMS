@@ -182,7 +182,7 @@ type Dialog =
  */
 export default function CoursesPage() {
 	const { user } = useBootstrap();
-	const canViewGradebook = user.capabilities.ohmylms_view_gradebook;
+	const canViewProgressBook = user.capabilities.ohmylms_view_progress_book;
 	const list = useCourses();
 	const navigate = useNavigate();
 	const [ draft, setDraft ] = useState< CourseFilters >( list.filters );
@@ -635,20 +635,20 @@ export default function CoursesPage() {
 											</Link>
 										),
 									},
-									...( canViewGradebook
+									...( canViewProgressBook
 										? [
 												{
-													key: 'gradebook',
+													key: 'progress-book',
 													label: __(
-														'View gradebook',
+														'View progress book',
 														'ohmylms'
 													),
 													render: (
 														<Link
-															to={ `/content-hub/gradebook?course=${ item.id }` }
+															to={ `/content-hub/progress-book?course=${ item.id }` }
 														>
 															{ __(
-																'View gradebook',
+																'View progress book',
 																'ohmylms'
 															) }
 														</Link>

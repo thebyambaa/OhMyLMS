@@ -351,8 +351,8 @@ minimum before sending.
   filter. Crops made before this release were not re-checked; the checks apply when such a row is saved or
   accepted again.
 - Results release: the release email is sent and editable through its stored option but is not listed
-  on the Emails screen (that needs the emails contract and catalogue); the school gradebooks
-  (`Schools\Gradebook`, `Student\SchoolGradebook`) read attempt totals without the release check; a
+  on the Emails screen (that needs the emails contract and catalogue); the school progress books
+  (`Schools\ProgressBook`, `Student\SchoolProgressBook`) read attempt totals without the release check; a
   learner whose written parts are marked after a scheduled date gets the graded email, not the release
   email; an undone release that was already emailed is not "unsent"; scheduled releases need WP-Cron.
 - Figure attestations are now encoded with a fixed float precision; signatures sealed under the server's

@@ -1,5 +1,5 @@
 <?php
-/** Skill course links, guardian/teacher skill views, frozen media, page breaks, gradebook maxima. */
+/** Skill course links, guardian/teacher skill views, frozen media, page breaks, progress book maxima. */
 use OhMyLMS\Assessment\AttemptItems;
 use OhMyLMS\Assessment\RevisionPublisher;
 use OhMyLMS\Assessment\Schema;
@@ -147,13 +147,13 @@ as_user($admin);
 $exam_preview = call('POST', 'quiz/' . $exam . '/preview')->get_data();
 ok(array_column($exam_preview['questions'], 'page') === [1, 1, 2], 'Preview lost page numbers');
 
-// ---- Gradebook maximum without attempts follows the published revision ----
-ok(abs(\OhMyLMS\Schools\Gradebook::items($exam_course)[0]['max'] - 3.0) < 1e-9, 'Gradebook max is not the revision total');
+// ---- Progress book maximum without attempts follows the published revision ----
+ok(abs(\OhMyLMS\Schools\ProgressBook::items($exam_course)[0]['max'] - 3.0) < 1e-9, 'Progress book max is not the revision total');
 ok(status_of(edit_question($q3, ['settings' => ['type' => 'single-choice', 'score' => ['enabled' => true, 'value' => 5]]])) === 200, 'Marks edit failed');
 ok((float) ohmylms_get_quiz($exam)->get_total_marks() === 7.0, 'Live total did not change');
-ok(abs(\OhMyLMS\Schools\Gradebook::items($exam_course)[0]['max'] - 3.0) < 1e-9, 'Unpublished edit changed the gradebook max');
+ok(abs(\OhMyLMS\Schools\ProgressBook::items($exam_course)[0]['max'] - 3.0) < 1e-9, 'Unpublished edit changed the progress book max');
 RevisionPublisher::publish($exam);
-ok(abs(\OhMyLMS\Schools\Gradebook::items($exam_course)[0]['max'] - 7.0) < 1e-9, 'Published revision total not used');
+ok(abs(\OhMyLMS\Schools\ProgressBook::items($exam_course)[0]['max'] - 7.0) < 1e-9, 'Published revision total not used');
 
 // ---- New question written directly in the bank (no quiz) ----
 $writer = make_user('author');

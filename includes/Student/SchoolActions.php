@@ -23,7 +23,7 @@ final class SchoolActions {
 	/** Register the signed-in form handler. */
 	public static function init() {
 		add_action( 'admin_post_' . self::ACTION, array( __CLASS__, 'handle' ) );
-		add_action( 'admin_post_' . SchoolGradebook::EXPORT_ACTION, array( SchoolGradebook::class, 'export' ) );
+		add_action( 'admin_post_' . SchoolProgressBook::EXPORT_ACTION, array( SchoolProgressBook::class, 'export' ) );
 	}
 
 	/**
@@ -178,7 +178,7 @@ final class SchoolActions {
 		check_admin_referer( self::ACTION . '_' . $operation );
 		$school_id = isset( $_POST['school_id'] ) ? absint( $_POST['school_id'] ) : 0;
 		$section   = isset( $_POST['return_section'] ) && is_string( $_POST['return_section'] ) ? sanitize_key( wp_unslash( $_POST['return_section'] ) ) : 'school-overview';
-		$section   = in_array( $section, array( 'school-overview', 'school-classes', 'school-people', 'school-invites', 'school-settings', 'school-gradebook' ), true ) ? $section : 'school-overview';
+		$section   = in_array( $section, array( 'school-overview', 'school-classes', 'school-people', 'school-invites', 'school-settings', 'school-progress-book' ), true ) ? $section : 'school-overview';
 		try {
 			if ( 'POST' !== sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) ) ) {
 				throw new \RuntimeException( 'Invalid request.', 400 );
@@ -204,7 +204,7 @@ final class SchoolActions {
 		if ( 'leave_school' === $operation ) {
 			$return_url = Hub::url( 'account', 'classes' );
 		}
-		if ( 'school-gradebook' === $section ) {
+		if ( 'school-progress-book' === $section ) {
 			$return_url = add_query_arg( 'hub_class', isset( $_POST['class_id'] ) ? absint( $_POST['class_id'] ) : 0, $return_url );
 		}
 		wp_safe_redirect( $return_url );

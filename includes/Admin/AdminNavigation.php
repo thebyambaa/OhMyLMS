@@ -187,19 +187,19 @@ final class AdminNavigation {
 					),
 				),
 			),
-			'gradebook'  => array(
-				'page'  => 'ohmylms-gradebook',
+			'progress-book'  => array(
+				'page'  => 'ohmylms-progress-book',
 				'label' => __( 'Progress book', 'ohmylms' ),
 				'tabs'  => array(
 					// Skills, Work and Portfolio: what learners can do, what was assigned and reviewed, and the work
-					// that shows their thinking. The `gradebook` tab id stays the Work tab so old addresses keep working.
+					// that shows their thinking.
 					'skills'    => array(
 						'label'      => __( 'Skills', 'ohmylms' ),
-						'capability' => \OhMyLMS\Gradebook\Access::CAPABILITY,
+						'capability' => \OhMyLMS\ProgressBook\Access::CAPABILITY,
 					),
-					'gradebook' => array(
+					'work'      => array(
 						'label'      => __( 'Work', 'ohmylms' ),
-						'capability' => \OhMyLMS\Gradebook\Access::CAPABILITY,
+						'capability' => \OhMyLMS\ProgressBook\Access::CAPABILITY,
 						'sections'   => array(
 							''        => __( 'Course × Students', 'ohmylms' ),
 							'roster'  => __( 'Roster × Assignments', 'ohmylms' ),
@@ -209,7 +209,7 @@ final class AdminNavigation {
 					),
 					'portfolio' => array(
 						'label'      => __( 'Portfolio', 'ohmylms' ),
-						'capability' => \OhMyLMS\Gradebook\Access::CAPABILITY,
+						'capability' => \OhMyLMS\ProgressBook\Access::CAPABILITY,
 					),
 				),
 			),
@@ -416,9 +416,9 @@ final class AdminNavigation {
 	 * @return array[] Each with `id`, `path`, `group` and optionally `tab`, `tabs`, `section`, `view`, `params`.
 	 */
 	public static function routes() {
-		$gradebook = array(
-			'group' => 'gradebook',
-			'tab'   => 'gradebook',
+		$progress_book = array(
+			'group' => 'progress-book',
+			'tab'   => 'work',
 		);
 
 		$content  = array( 'group' => 'content' );
@@ -585,35 +585,35 @@ final class AdminNavigation {
 					'view' => 'submissions',
 				),
 			),
-			array( 'gradebook', '/content-hub/gradebook', $gradebook ),
+			array( 'progress-book', '/content-hub/progress-book', $progress_book ),
 			array(
-				'gradebook-roster',
-				'/content-hub/gradebook/roster',
-				$gradebook + array( 'section' => 'roster' ),
+				'progress-book-roster',
+				'/content-hub/progress-book/roster',
+				$progress_book + array( 'section' => 'roster' ),
 			),
 			array(
-				'gradebook-student',
-				'/content-hub/gradebook/student',
-				$gradebook + array( 'section' => 'student' ),
+				'progress-book-student',
+				'/content-hub/progress-book/student',
+				$progress_book + array( 'section' => 'student' ),
 			),
 			array(
-				'gradebook-mastery',
-				'/content-hub/gradebook/mastery',
+				'progress-book-mastery',
+				'/content-hub/progress-book/mastery',
 				array(
-					'group' => 'gradebook',
+					'group' => 'progress-book',
 					'tab'   => 'skills',
 				),
 			),
 			array(
-				'gradebook-rollup',
-				'/content-hub/gradebook/rollup',
-				$gradebook + array( 'section' => 'rollup' ),
+				'progress-book-rollup',
+				'/content-hub/progress-book/rollup',
+				$progress_book + array( 'section' => 'rollup' ),
 			),
 			array(
-				'gradebook-portfolio',
-				'/content-hub/gradebook/portfolio',
+				'progress-book-portfolio',
+				'/content-hub/progress-book/portfolio',
 				array(
-					'group' => 'gradebook',
+					'group' => 'progress-book',
 					'tab'   => 'portfolio',
 				),
 			),
@@ -824,7 +824,7 @@ final class AdminNavigation {
 
 	/**
 	 * Capability a group's page requires. The Dashboard is also open to school administrators and teachers,
-	 * whose endpoints are scoped server-side. Gradebook requires its own staff capability.
+	 * whose endpoints are scoped server-side. Progress book requires its own staff capability.
 	 *
 	 * @param string $group Group id.
 	 * @return string
@@ -833,8 +833,8 @@ final class AdminNavigation {
 		if ( 'dashboard' === $group ) {
 			return \OhMyLMS\Dashboard\Access::CAPABILITY;
 		}
-		if ( 'gradebook' === $group ) {
-			return \OhMyLMS\Gradebook\Access::CAPABILITY;
+		if ( 'progress-book' === $group ) {
+			return \OhMyLMS\ProgressBook\Access::CAPABILITY;
 		}
 		if ( current_user_can( self::CAPABILITY ) ) {
 			return self::CAPABILITY;
@@ -854,7 +854,7 @@ final class AdminNavigation {
 	 * @return string[]
 	 */
 	public static function staff_capabilities() {
-		return array( \OhMyLMS\Dashboard\Access::CAPABILITY, \OhMyLMS\Gradebook\Access::CAPABILITY );
+		return array( \OhMyLMS\Dashboard\Access::CAPABILITY, \OhMyLMS\ProgressBook\Access::CAPABILITY );
 	}
 
 	/**
@@ -966,9 +966,6 @@ final class AdminNavigation {
 	 * (group, tab, section; null keeps the section, false drops it). Every other query parameter is kept.
 	 */
 	const MOVED_PLACES = array(
-		array( array( 'content', 'gradebook', 'mastery' ), array( 'gradebook', 'skills', false ) ),
-		array( array( 'content', 'gradebook', null ), array( 'gradebook', 'gradebook', null ) ),
-		array( array( 'gradebook', 'gradebook', 'mastery' ), array( 'gradebook', 'skills', false ) ),
 		array( array( 'commerce', 'cohorts', null ), array( 'accounts', 'cohorts', false ) ),
 		array( array( 'commerce', 'automations', null ), array( 'engagement', 'automations', false ) ),
 		array( array( 'engagement', 'emails', null ), array( 'settings', 'emails', false ) ),
@@ -996,8 +993,8 @@ final class AdminNavigation {
 	public static function moved_query( array $query ) {
 		// Keep existing dashboard bookmarks working; Courses is now the landing page.
 		if ( self::page_slug( 'dashboard' ) === ( $query['page'] ?? '' ) ) {
-			if ( ! self::can_open( 'content' ) && self::can_open( 'gradebook' ) ) {
-				return array( 'page' => self::page_slug( 'gradebook' ) );
+			if ( ! self::can_open( 'content' ) && self::can_open( 'progress-book' ) ) {
+				return array( 'page' => self::page_slug( 'progress-book' ) );
 			}
 			return array(
 				'page' => self::page_slug( 'content' ),
@@ -1341,7 +1338,7 @@ final class AdminNavigation {
 	 * @return string[]
 	 */
 	public static function menu_order( array $ids ) {
-		$order = array( 'dashboard', 'content', 'curriculum', 'accounts', 'gradebook', 'engagement', 'commerce', 'addons', 'settings' );
+		$order = array( 'dashboard', 'content', 'curriculum', 'accounts', 'progress-book', 'engagement', 'commerce', 'addons', 'settings' );
 		$known = array_values( array_intersect( $order, $ids ) );
 		return array_merge( $known, array_values( array_diff( $ids, $order ) ) );
 	}

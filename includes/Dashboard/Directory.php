@@ -7,7 +7,7 @@
 
 namespace OhMyLMS\Dashboard;
 
-use OhMyLMS\Schools\Gradebook;
+use OhMyLMS\Schools\ProgressBook;
 use OhMyLMS\Schools\Schema;
 
 defined( 'ABSPATH' ) || exit;
@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
  * The rules match `Schools\Access`: only active schools and classes count; a school administrator is an
  * active `school_admin` member; a teacher is an active `teacher` member of the class and, for a school
  * class, an active `teacher` member of that school (an independent class needs the teacher role or a
- * school teacher membership). The class roster is `Schools\Gradebook::roster()`.
+ * school teacher membership). The class roster is `Schools\ProgressBook::roster()`.
  */
 final class Directory {
 
@@ -182,7 +182,7 @@ final class Directory {
 	 */
 	public static function class_learners( $class_id ) {
 		try {
-			$ids = array_values( array_unique( array_map( 'intval', Gradebook::roster( (int) $class_id ) ) ) );
+			$ids = array_values( array_unique( array_map( 'intval', ProgressBook::roster( (int) $class_id ) ) ) );
 		} catch ( \RuntimeException $exception ) {
 			return array();
 		}

@@ -182,7 +182,7 @@
 			"raw": 58600,
 			"gzip": 16600
 		},
-		"chunks/admin-app-dashboard-gradebook.js": {
+		"chunks/admin-app-dashboard-progress-book.js": {
 			"raw": 1200,
 			"gzip": 700
 		},
@@ -294,32 +294,32 @@
 			"raw": 56600,
 			"gzip": 15200
 		},
-		"chunks/admin-app-gradebook-mastery.css": {
-			"raw": 9900,
+		"chunks/admin-app-progress-book-mastery.css": {
+			"raw": 10000,
 			"gzip": 2300
 		},
-		"chunks/admin-app-gradebook-rollup.css": {
-			"raw": 9900,
+		"chunks/admin-app-progress-book-rollup.css": {
+			"raw": 10000,
 			"gzip": 2300
 		},
-		"chunks/admin-app-gradebook-portfolio.js": {
+		"chunks/admin-app-progress-book-portfolio.js": {
 			"raw": 1000,
 			"gzip": 700
 		},
-		"chunks/admin-app-gradebook-rollup.js": {
+		"chunks/admin-app-progress-book-rollup.js": {
 			"raw": 4200,
 			"gzip": 1600
 		},
-		"chunks/admin-app-gradebook-roster.css": {
-			"raw": 9900,
+		"chunks/admin-app-progress-book-roster.css": {
+			"raw": 10000,
 			"gzip": 2300
 		},
-		"chunks/admin-app-gradebook-student.css": {
-			"raw": 9900,
+		"chunks/admin-app-progress-book-student.css": {
+			"raw": 10000,
 			"gzip": 2300
 		},
-		"chunks/admin-app-gradebook.css": {
-			"raw": 9900,
+		"chunks/admin-app-progress-book.css": {
+			"raw": 10000,
 			"gzip": 2300
 		},
 		"chunks/admin-app-integrations.css": {
@@ -402,11 +402,11 @@
 			"raw": 17000,
 			"gzip": 5600
 		},
-		"chunks/admin-app-dashboard-gradebook-embed.css": {
+		"chunks/admin-app-dashboard-progress-book-embed.css": {
 			"raw": 13500,
 			"gzip": 2980
 		},
-		"chunks/admin-app-dashboard-gradebook-embed.js": {
+		"chunks/admin-app-dashboard-progress-book-embed.js": {
 			"raw": 23000,
 			"gzip": 8100
 		}

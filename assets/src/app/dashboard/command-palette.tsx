@@ -14,7 +14,7 @@ const HUB: Record< string, string > = {
 	classes: 'studio-classes',
 	people: 'studio-people',
 	content: 'studio-content',
-	gradebook: 'studio-gradebook',
+	'progress-book': 'studio-progress-book',
 	review: 'studio-review',
 	settings: 'studio-settings',
 	showcase: 'studio-design',
@@ -127,13 +127,13 @@ function destinations(): Hit[] {
 	);
 	add(
 		{
-			id: 'gradebook',
+			id: 'progress-book',
 			label: __( 'Student progress', 'ohmylms' ),
 			hint: __( 'Go', 'ohmylms' ),
-			section: 'gradebook',
+			section: 'progress-book',
 			extra: {},
 		},
-		'gradebook'
+		'progress-book'
 	);
 	add(
 		{

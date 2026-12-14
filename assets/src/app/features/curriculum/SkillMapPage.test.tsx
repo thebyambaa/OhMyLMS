@@ -147,7 +147,7 @@ describe( 'SkillMapPage learner overlay', () => {
 			screen.getByRole( 'link', { name: 'Open the transcript' } )
 		).toHaveAttribute(
 			'href',
-			'/content-hub/gradebook/student?scope=all&learner=12'
+			'/content-hub/progress-book/student?scope=all&learner=12'
 		);
 		expect(
 			screen.getByRole( 'link', { name: 'Open the student report' } )
@@ -183,11 +183,11 @@ describe( 'SkillMapPage learner overlay', () => {
 		).toBeVisible();
 		expect(
 			screen.getByRole( 'link', {
-				name: 'Open skill mastery in the gradebook',
+				name: 'Open skill mastery in the progress book',
 			} )
 		).toHaveAttribute(
 			'href',
-			'/content-hub/gradebook/mastery?scope=class%3A9'
+			'/content-hub/progress-book/mastery?scope=class%3A9'
 		);
 		await user.click( chip( 'Count to ten' ) );
 		expect(

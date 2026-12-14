@@ -1,0 +1,150 @@
+/* The progress book of one class, school or course, opened from its Studio list. Loaded with the embed only. */
+.oml-dash-progress_book__head {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	margin-bottom: 0.75rem;
+}
+
+.oml-dash-progress_book__head h2 {
+	margin: 0;
+}
+
+.oml-dash-progress_book__tabs {
+	display: flex;
+	gap: 0.5rem;
+	margin: 0 0 0.75rem;
+}
+
+.oml-dash-progress_book__tabs .oml-dash-btn {
+	text-decoration: none;
+}
+
+/* The progress book screens use the WordPress list-table classes, which the front end does not load. */
+.oml-dash-progress-book .screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.oml-dash-progress-book .tablenav {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	margin: 0 0 0.5rem;
+}
+
+.oml-dash-progress-book .tablenav .actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.oml-dash-progress-book .tablenav .clear {
+	display: none;
+}
+
+/* Tables, buttons and fields of the embedded progress book: the same look as the admin's branded tables. */
+.oml-dash-progress-book {
+	--wp-admin-theme-color: var(--oml-primary);
+}
+
+.oml-dash-progress-book .widefat {
+	width: 100%;
+	background: var(--oml-surface);
+	border: 1px solid var(--oml-border);
+	border-radius: var(--oml-radius-card);
+	border-collapse: separate;
+	border-spacing: 0;
+	overflow: hidden;
+}
+
+.oml-dash-progress-book .ohmylms-progress-book-grid {
+	width: auto;
+}
+
+.oml-dash-progress-book .widefat th,
+.oml-dash-progress-book .widefat td {
+	padding: var(--oml-space-2) var(--oml-space-3);
+	border-bottom: 1px solid var(--oml-border);
+	color: var(--oml-text);
+	text-align: start;
+	vertical-align: middle;
+}
+
+.oml-dash-progress-book .widefat thead th {
+	background: var(--oml-subtle);
+	color: var(--oml-heading);
+	font-weight: var(--oml-weight-strong, 600);
+}
+
+.oml-dash-progress-book .widefat.striped > tbody > :nth-child(odd) {
+	background-color: var(--oml-subtle);
+}
+
+.oml-dash-progress-book .widefat tr:last-child td {
+	border-bottom: 0;
+}
+
+.oml-dash-progress-book .widefat .num {
+	text-align: end;
+	font-variant-numeric: tabular-nums;
+}
+
+.oml-dash-progress-book .button {
+	display: inline-flex;
+	align-items: center;
+	min-height: 32px;
+	padding: 0 0.75rem;
+	border: 1px solid var(--oml-border);
+	border-radius: var(--oml-radius-button, 8px);
+	background: var(--oml-surface);
+	color: var(--oml-heading);
+	font: inherit;
+	font-size: var(--oml-font-size-sm, 13px);
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.oml-dash-progress-book .button:hover {
+	border-color: var(--oml-primary);
+	color: var(--oml-primary);
+}
+
+.oml-dash-progress-book :is(select, input[type="search"], input[type="text"]) {
+	min-height: 36px;
+	padding: 0 0.6rem;
+	border: 1px solid var(--oml-border);
+	border-radius: var(--oml-radius-control);
+	background: var(--oml-surface);
+	color: var(--oml-text);
+	font: inherit;
+}
+
+/* The search field sits in a row with its button, not stretched across the page. */
+.oml-dash-progress-book .search-box {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.oml-dash-progress-book .search-box input[type="search"] {
+	flex: 0 1 18rem;
+}
+
+.oml-dash-progress-book .search-box .button {
+	width: auto;
+}
+
+.oml-dash-progress-book .description {
+	color: var(--oml-muted);
+	font-size: var(--oml-font-size-sm, 13px);
+}

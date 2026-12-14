@@ -118,10 +118,10 @@ export function Home( {
 			extra: { create: 'class' },
 		} );
 	}
-	if ( nav.includes( 'gradebook' ) ) {
+	if ( nav.includes( 'progress-book' ) ) {
 		tasks.push( {
 			label: __( 'Student progress', 'ohmylms' ),
-			section: 'gradebook',
+			section: 'progress-book',
 			extra: {},
 		} );
 	}

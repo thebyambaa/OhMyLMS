@@ -59,7 +59,7 @@ export interface SkillOverlay {
 	links: {
 		transcript: string | null;
 		report: string | null;
-		gradebook: string | null;
+		progress_book: string | null;
 	};
 	limits: { learners: number };
 }
@@ -80,9 +80,9 @@ export interface OverlayTargets {
 const BASE = '/ohmylms/v1/skill-map/overlay';
 const TARGET = /^(learner|class|school):[1-9]\d{0,18}$/;
 const LINKS = {
-	transcript: /^\/content-hub\/gradebook\/student\?[\w%=&.-]*$/,
+	transcript: /^\/content-hub\/progress-book\/student\?[\w%=&.-]*$/,
 	report: /^\/students\/\d+\/report$/,
-	gradebook: /^\/content-hub\/gradebook\/mastery\?[\w%=&.-]*$/,
+	progress_book: /^\/content-hub\/progress-book\/mastery\?[\w%=&.-]*$/,
 };
 
 /**
@@ -168,7 +168,7 @@ export function parseOverlay( value: unknown ): SkillOverlay {
 		links: {
 			transcript: link( links.transcript, LINKS.transcript ),
 			report: link( links.report, LINKS.report ),
-			gradebook: link( links.gradebook, LINKS.gradebook ),
+			progress_book: link( links.progress_book, LINKS.progress_book ),
 		},
 		limits: { learners: count( record( row.limits ).learners ) },
 	};
