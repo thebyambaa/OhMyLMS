@@ -82,6 +82,9 @@ class NativeQuizController extends NativeLessonController {
 		if ( is_wp_error( $plan ) ) {
 			return $plan;
 		}
+		if ( $post && \OhMyLMS\Exams\Editor::locks_questions( $post->ID, $plan['ids'] ) ) {
+			return new \WP_Error( 'ohmylms_exam_questions_locked', __( 'The questions of an imported exam come from its reviewed paper. Only its sections can change.', 'ohmylms' ), array( 'status' => 409 ) );
+		}
 		$request->set_param( 'content', $plan['content'] );
 		$post_id = $post ? $post->ID : 0;
 		try {

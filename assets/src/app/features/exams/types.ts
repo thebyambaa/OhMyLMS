@@ -100,16 +100,6 @@ export interface ExamDetail extends ExamSummary {
 	};
 }
 
-/** A question the author may add from the bank. */
-export interface BankQuestion {
-	id: number;
-	name: string;
-	type: string;
-	marks: number;
-	approved: boolean;
-	available: boolean;
-}
-
 /** Settings form; numbers stay text until validated. */
 export interface SettingsForm {
 	title: string;
@@ -200,11 +190,6 @@ export interface ResultsLogEntry {
 	actor: { id: number; name: string };
 	at: string;
 }
-
-/** Composition item as sent to the server. */
-export type CompositionInput =
-	| { kind: 'section'; title: string; new_page: boolean }
-	| { kind: 'question'; question_id: number };
 
 // Imports.
 

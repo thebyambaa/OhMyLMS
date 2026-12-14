@@ -6,20 +6,15 @@ import {
 	readFigureSpec,
 	skipReasonLabel,
 	withObjectLabel,
-	addQuestions,
-	compositionMarks,
-	compositionProblem,
 	formFromExam,
 	fromLocalInput,
 	isFormDirty,
 	isWorking,
-	moveItem,
 	parseDryRun,
 	parseExam,
 	parseExamDetail,
 	parseFigure,
 	parseJobDetail,
-	toCompositionInput,
 	toLocalInput,
 	toSettingsInput,
 	validateSettings,
@@ -234,46 +229,6 @@ describe( 'exam model', () => {
 			'2026-11-01T09:30'
 		);
 		expect( fromLocalInput( 'nonsense' ) ).toBe( '' );
-	} );
-	it( 'edits a composition', () => {
-		const items = exam.composition;
-		expect( moveItem( items, 0, -1 ) ).toEqual( items );
-		expect( moveItem( items, 2, -1 ).map( ( item ) => item.kind ) ).toEqual(
-			[ 'section', 'question', 'question' ]
-		);
-		expect( moveItem( items, 0, 1 )[ 1 ] ).toEqual( items[ 0 ] );
-		const added = addQuestions( items, [
-			{
-				id: 101,
-				name: 'dup',
-				type: 'x',
-				marks: 1,
-				approved: true,
-				available: true,
-			},
-			{
-				id: 103,
-				name: 'New',
-				type: 'x',
-				marks: 4,
-				approved: true,
-				available: true,
-			},
-		] );
-		expect( added ).toHaveLength( 4 );
-		expect( compositionMarks( added ) ).toBe( 9 );
-		expect( toCompositionInput( added ) ).toEqual( [
-			{ kind: 'section', title: 'Section A', new_page: false },
-			{ kind: 'question', question_id: 101 },
-			{ kind: 'question', question_id: 102 },
-			{ kind: 'question', question_id: 103 },
-		] );
-		expect( compositionProblem( items ) ).toBeNull();
-		expect(
-			compositionProblem( [
-				{ kind: 'section', title: ' ', new_page: false },
-			] )
-		).toEqual( expect.any( String ) );
 	} );
 	it( 'adds skill references once and knows when to poll', () => {
 		expect( withSkill( '', 5 ) ).toBe( '#5' );

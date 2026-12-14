@@ -126,7 +126,7 @@ export function NativeExamPanel( { data: exam } ) {
 							'ohmylms'
 						)
 					: __(
-							'Write questions in the shared editor and configure duration, results and sections under Exam settings. Save your changes, then publish the exam below.',
+							'Write questions and set up sections here. Save your changes, then publish the exam below.',
 							'ohmylms'
 						) }
 			</p>

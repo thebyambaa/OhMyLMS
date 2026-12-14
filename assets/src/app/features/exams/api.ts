@@ -2,7 +2,6 @@ import { del, get, patch, post, put, request } from '../../lib/api';
 import { getCollection } from '../../lib/api/collection';
 import {
 	invalidResponse,
-	parseBankQuestion,
 	parseDryRun,
 	parseExam,
 	parseExamDetail,
@@ -20,7 +19,6 @@ import {
 import { parseSource } from './sourceModel';
 import type {
 	ApplyInput,
-	CompositionInput,
 	FigureSpec,
 	ImportStart,
 	ProposalDisplay,
@@ -43,9 +41,6 @@ const rowPath = ( id: number, index: number ) => {
 
 /** Rows per page in the exam and import lists. */
 export const PER_PAGE = 20;
-
-/** Rows per page in the question bank picker. */
-export const BANK_PER_PAGE = 10;
 
 /** Filters of the exam list. */
 export interface ExamFilters {
@@ -138,55 +133,6 @@ export async function updateExam(
 	return parseExamDetail(
 		await patch< unknown >( examPath( id ), input, { signal } )
 	);
-}
-
-/**
- * Replace the composition; a stale `revision` answers 409.
- *
- * @param id       Exam ID.
- * @param items    Sections and questions in order.
- * @param revision Revision the edit started from.
- * @param signal   Cancels the request.
- * @return The saved exam.
- */
-export async function saveComposition(
-	id: number,
-	items: CompositionInput[],
-	revision: string,
-	signal?: AbortSignal
-) {
-	return parseExamDetail(
-		await put< unknown >(
-			`${ examPath( id ) }/composition`,
-			{ revision, items },
-			{ signal }
-		)
-	);
-}
-
-/**
- * Questions the author may add to an exam.
- *
- * @param id     Exam ID.
- * @param search Search text.
- * @param page   Page, from 1.
- * @param signal Cancels the request.
- * @return Questions and totals.
- */
-export function searchBank(
-	id: number,
-	search: string,
-	page: number,
-	signal?: AbortSignal
-) {
-	return getCollection( `${ examPath( id ) }/bank`, parseBankQuestion, {
-		signal,
-		query: {
-			page,
-			per_page: BANK_PER_PAGE,
-			...( search ? { search } : {} ),
-		},
-	} );
 }
 
 /**

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T06:46:14+00:00\n"
+"POT-Creation-Date: 2026-12-14T07:26:55+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ohmylms\n"
@@ -64,7 +64,7 @@ msgstr ""
 
 #: includes/Abstracts/SettingsApi.php:813
 #: templates/admin/import-questions.php:45
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Select all"
 msgstr ""
 
@@ -258,7 +258,7 @@ msgstr ""
 #: assets/dist/admin/admin-app.js:2
 #: assets/dist/admin/chunks/admin-app-content-hub-overview.e44f87605937.js:1
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ExamsPage.jsx:494
 msgid "Exams"
@@ -290,7 +290,7 @@ msgstr ""
 #: assets/dist/admin/admin-app.js:2
 #: assets/dist/admin/chunks/admin-app-content-hub-overview.e44f87605937.js:1
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
@@ -355,7 +355,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-content-hub-overview.e44f87605937.js:1
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
 #: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
@@ -404,7 +404,7 @@ msgid "Portfolio"
 msgstr ""
 
 #: includes/Admin/AdminNavigation.php:220
-#: includes/Admin/AdminNavigation.php:1616
+#: includes/Admin/AdminNavigation.php:1634
 #: includes/Admin/Commands.php:131
 #: includes/Bricks/Elements/CourseListElement.php:161
 #: includes/Elementor/Widgets/CourseListWidget.php:198
@@ -422,13 +422,13 @@ msgid "Curriculum"
 msgstr ""
 
 #: includes/Admin/AdminNavigation.php:225
-#: includes/Admin/AdminNavigation.php:1615
+#: includes/Admin/AdminNavigation.php:1633
 #: includes/Curriculum/Directory.php:243
 msgid "All skills"
 msgstr ""
 
 #: includes/Admin/AdminNavigation.php:228
-#: includes/Admin/AdminNavigation.php:1617
+#: includes/Admin/AdminNavigation.php:1635
 #: assets/dist/admin/admin-app.js:2
 msgid "Skill map"
 msgstr ""
@@ -560,7 +560,7 @@ msgid "Groups"
 msgstr ""
 
 #: includes/Admin/AdminNavigation.php:275
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "Sales"
 msgstr ""
 
@@ -700,14 +700,15 @@ msgstr ""
 
 #: includes/Admin/AdminNavigation.php:321
 #: assets/dist/admin/admin-app.js:2
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "Live classes"
 msgstr ""
 
 #: includes/Admin/AdminNavigation.php:329
 #: includes/Admin/AdminNavigation.php:331
-#: includes/Admin/AdminNavigation.php:1573
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: includes/Admin/AdminNavigation.php:1579
+#: includes/Admin/AdminNavigation.php:1593
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "Add-ons"
 msgstr ""
 
@@ -724,7 +725,7 @@ msgstr ""
 #: assets/dist/admin/admin-app.js:2
 #: assets/dist/admin/chunks/7045.6dfa48349e68.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
 msgid "Settings"
 msgstr ""
@@ -770,22 +771,22 @@ msgstr ""
 msgid "OhMyLMS needs JavaScript to be enabled."
 msgstr ""
 
-#: includes/Admin/AdminNavigation.php:1618
+#: includes/Admin/AdminNavigation.php:1636
 msgctxt "skills tab: skills waiting for approval"
 msgid "Review"
 msgstr ""
 
-#: includes/Admin/AdminNavigation.php:1619
+#: includes/Admin/AdminNavigation.php:1637
 msgid "Setup"
 msgstr ""
 
 #. translators: %s: number of skills waiting for review.
-#: includes/Admin/AdminNavigation.php:1655
+#: includes/Admin/AdminNavigation.php:1673
 #, php-format
 msgid "Review (%s)"
 msgstr ""
 
-#: includes/Admin/AdminNavigation.php:1688
+#: includes/Admin/AdminNavigation.php:1706
 #: assets/dist/admin/admin-app-dashboard.js:1
 msgid "More"
 msgstr ""
@@ -872,7 +873,7 @@ msgid "Import quiz"
 msgstr ""
 
 #: includes/Admin/Commands.php:153
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ExamsPage.jsx:506
 #: assets/src/features/content-hub/NewExamDialog.jsx:39
@@ -880,7 +881,7 @@ msgid "New exam"
 msgstr ""
 
 #: includes/Admin/Commands.php:154
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Import exam"
 msgstr ""
 
@@ -12473,7 +12474,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-review-prompts.138a4d7b0079.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-lessons.7b257f14885a.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
@@ -12508,8 +12509,8 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-dashboard-content.8df2cd46b57a.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-feature.89f48c013a92.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-overview.62ca3c1adb76.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 #: assets/dist/admin/chunks/admin-app-lessons.7b257f14885a.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
@@ -12527,7 +12528,7 @@ msgstr ""
 #: includes/Admin/TeachingList.php:69
 #: templates/admin/import-questions.php:18
 #: assets/dist/admin/chunks/admin-app-content-hub-overview.e44f87605937.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Updated"
 msgstr ""
@@ -12540,7 +12541,7 @@ msgstr ""
 #: includes/References/MathReferences.php:112
 #: assets/dist/admin/chunks/admin-app-certificates.86bf5cbefcb0.js:1
 #: assets/dist/admin/chunks/admin-app-content-hub-overview.e44f87605937.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 msgid "(no title)"
 msgstr ""
@@ -12552,7 +12553,7 @@ msgstr ""
 #: assets/dist/admin/chunks/8170.c7d4fb9d759a.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-showcase.2afca9fb9c83.js:1
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-gamification.1bc919d41a2c.js:1
 msgid "Save changes"
 msgstr ""
@@ -13134,7 +13135,7 @@ msgstr ""
 
 #: includes/Assessment/AssessmentSettings.php:95
 #: includes/Quiz/QuizSettings.php:195
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "The closing time must be after the opening time."
 msgstr ""
 
@@ -13181,7 +13182,7 @@ msgstr ""
 #: includes/Assessment/Delivery.php:50
 #: assets/dist/admin/chunks/8170.c7d4fb9d759a.js:1
 #: assets/dist/admin/chunks/admin-app-gamification.1bc919d41a2c.js:1
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 #: assets/dist/admin/chunks/admin-app-setup.979c35efb3a7.js:1
 #: assets/js/journal.js:566
 #: assets/src/blocks/math-reference/editor.js:309
@@ -13410,7 +13411,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-certificates.86bf5cbefcb0.js:1
 #: assets/dist/admin/chunks/admin-app-cohorts.c9be711e77d0.js:1
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-gamification.1bc919d41a2c.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
@@ -17163,7 +17164,7 @@ msgid "US Letter (279.4 x 215.9 mm)"
 msgstr ""
 
 #: includes/Certificates/Template.php:94
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/paper/PaperCanvas.jsx:706
 msgid "Serif"
@@ -17324,7 +17325,7 @@ msgstr ""
 #: includes/SetupWizard/SetupService.php:104
 #: assets/dist/admin/chunks/5706.cbd3d3c9ca68.js:1
 #: assets/dist/admin/chunks/8170.c7d4fb9d759a.js:1
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "This field is required."
 msgstr ""
 
@@ -17339,7 +17340,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
 #: assets/dist/admin/chunks/admin-app-cohorts.c9be711e77d0.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, php-format,js-format
 msgid "Enter a title of 1 to %d characters."
@@ -17899,7 +17900,7 @@ msgstr ""
 #: includes/Curriculum/Directory.php:242
 #: includes/Skills/Taxonomy.php:36
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
 msgid "Search skills"
@@ -19806,7 +19807,7 @@ msgstr ""
 #: templates/student-hub/teacher-work.php:78
 #: templates/student-hub/teacher.php:118
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
 #: assets/interactivity/question-player.js:393
 msgid "Previous"
@@ -19829,7 +19830,7 @@ msgstr ""
 #: templates/student-hub/teacher.php:122
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-classes.b5e846fd1450.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
 #: assets/interactivity/question-player.js:396
 msgid "Next"
@@ -22005,8 +22006,8 @@ msgstr ""
 
 #: includes/Exams/Composer.php:43
 #: includes/Exams/Composer.php:149
-#: includes/Exams/Editor.php:263
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: includes/Exams/Editor.php:279
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "This exam is published and can no longer be edited."
 msgstr ""
 
@@ -22016,7 +22017,7 @@ msgstr ""
 
 #. translators: %d: question ID.
 #: includes/Exams/Composer.php:52
-#: includes/Exams/Editor.php:414
+#: includes/Exams/Editor.php:430
 #, php-format
 msgid "Question %d is unavailable to you."
 msgstr ""
@@ -22070,48 +22071,49 @@ msgstr ""
 msgid "inline check"
 msgstr ""
 
-#: includes/Exams/Editor.php:255
+#: includes/Exams/Editor.php:271
 #: includes/Rest/V1/ExamsController.php:746
 msgid "This exam was changed somewhere else. Reload it before saving."
 msgstr ""
 
-#: includes/Exams/Editor.php:276
+#: includes/Exams/Editor.php:292
 msgid "The exam could not be saved. Nothing was changed."
 msgstr ""
 
-#: includes/Exams/Editor.php:295
+#: includes/Exams/Editor.php:311
 #: includes/Rest/V1/ExamsController.php:609
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Enter a title of 1 to 190 characters."
 msgstr ""
 
-#: includes/Exams/Editor.php:301
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: includes/Exams/Editor.php:317
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Enter a duration from 1 to 1440 minutes."
 msgstr ""
 
-#: includes/Exams/Editor.php:377
+#: includes/Exams/Editor.php:393
 msgid "Give every section a title of 1 to 190 characters."
 msgstr ""
 
-#: includes/Exams/Editor.php:389
+#: includes/Exams/Editor.php:405
 msgid "Each item must be a section or a question."
 msgstr ""
 
-#: includes/Exams/Editor.php:392
+#: includes/Exams/Editor.php:408
 msgid "A question can appear only once in an exam."
 msgstr ""
 
-#: includes/Exams/Editor.php:400
+#: includes/Exams/Editor.php:416
 msgid "An exam holds at most 200 questions and 50 sections."
 msgstr ""
 
-#: includes/Exams/Editor.php:409
+#: includes/Exams/Editor.php:425
+#: includes/Learning/NativeQuizController.php:86
 msgid "The questions of an imported exam come from its reviewed paper. Only its sections can change."
 msgstr ""
 
 #. translators: %d: question ID.
-#: includes/Exams/Editor.php:419
+#: includes/Exams/Editor.php:435
 #, php-format
 msgid "Question %d is shared but not approved yet, so it cannot be used."
 msgstr ""
@@ -22470,7 +22472,7 @@ msgid "Your teacher will release the results. You will get an email when they ar
 msgstr ""
 
 #: includes/Exams/Player.php:201
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Results pending"
 msgstr ""
 
@@ -22512,7 +22514,7 @@ msgstr ""
 #: assets/dist/admin/chunks/5523.37fddbf1b1df.js:1
 #: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-progress-book-embed.cec3b5193f5c.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ExamsPage.jsx:127
 #: assets/src/features/content-hub/ImportDialog.jsx:46
@@ -22987,9 +22989,9 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-dashboard-feature.89f48c013a92.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-progress-book-embed.cec3b5193f5c.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-review-prompts.138a4d7b0079.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-gamification.1bc919d41a2c.js:1
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 #: assets/dist/admin/chunks/admin-app-lessons.7b257f14885a.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
@@ -23123,7 +23125,6 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-curriculum-subjects.42d6eb673fe8.js:1
 #: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-review-prompts.138a4d7b0079.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
@@ -24986,7 +24987,7 @@ msgid "Use at most %d characters."
 msgstr ""
 
 #: includes/Integrations/IntegrationSettings.php:369
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "Use printable characters without spaces."
 msgstr ""
 
@@ -25760,7 +25761,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-content-hub-overview.e44f87605937.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-content.8df2cd46b57a.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
@@ -25772,7 +25773,7 @@ msgid "Draft"
 msgstr ""
 
 #: includes/Journal/Service.php:1096
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Waiting for review"
 msgstr ""
 
@@ -26532,7 +26533,7 @@ msgid "Complete"
 msgstr ""
 
 #: includes/Learning/Frontend.php:287
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "Unavailable"
 msgstr ""
 
@@ -26853,7 +26854,7 @@ msgstr ""
 msgid "You cannot create quizzes."
 msgstr ""
 
-#: includes/Learning/NativeQuizController.php:111
+#: includes/Learning/NativeQuizController.php:114
 msgid "The quiz could not be saved. Your block changes remain in the editor."
 msgstr ""
 
@@ -28798,9 +28799,9 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-dashboard-feature.89f48c013a92.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-progress-book-embed.cec3b5193f5c.js:1
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-gamification.1bc919d41a2c.js:1
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
@@ -28870,7 +28871,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-account-hub-report.c9a2506c6480.js:1
 #: assets/dist/admin/chunks/admin-app-cohorts.c9be711e77d0.js:1
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, php-format,js-format
 msgid "%1$d of %2$d"
 msgstr ""
@@ -30576,7 +30577,7 @@ msgid "Dark question stage and colorful answer cards."
 msgstr ""
 
 #: includes/Quiz/PlayerTemplates.php:54
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ExamsPage.jsx:1504
 msgid "Paper"
@@ -30703,7 +30704,7 @@ msgstr ""
 #: assets/dist/admin/chunks/7045.6dfa48349e68.js:1
 #: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
 #: assets/dist/admin/chunks/9320.ac4094de14f1.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
@@ -31837,7 +31838,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-content-hub-overview.e44f87605937.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-content.8df2cd46b57a.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
@@ -34608,7 +34609,6 @@ msgid "The new order must list every question of the quiz exactly once. Reload t
 msgstr ""
 
 #: includes/Rest/V1/QuizQuestionsController.php:724
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
 msgid "Give every section a title."
 msgstr ""
 
@@ -35619,7 +35619,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-cohorts.c9be711e77d0.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-mastery.91e782f826c2.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-review-sets.ae15fa5c3dd2.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Learner"
 msgstr ""
 
@@ -36839,7 +36839,7 @@ msgstr ""
 #: includes/Student/Hub.php:1035
 #: includes/Student/Hub.php:1062
 #: templates/student-hub/settings.php:160
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "Connections"
 msgstr ""
 
@@ -38274,7 +38274,7 @@ msgstr ""
 #: assets/dist/admin/chunks/6245.17064882fe32.js:1
 #: assets/dist/admin/chunks/7045.6dfa48349e68.js:1
 #: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-progress-book-rollup.879303d29f32.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
@@ -38925,8 +38925,8 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-cohorts.c9be711e77d0.js:1
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
@@ -39113,7 +39113,7 @@ msgid "Send statements"
 msgstr ""
 
 #: includes/XApi/AdminPage.php:134
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 #: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Enabled"
 msgstr ""
@@ -39192,8 +39192,8 @@ msgstr ""
 
 #: includes/XApi/AdminPage.php:161
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "Save settings"
 msgstr ""
 
@@ -41367,7 +41367,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-content-hub-overview.e44f87605937.js:1
 #: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
 #: assets/dist/admin/chunks/admin-app-webhooks.f6a4a0022e16.js:1
@@ -41420,13 +41420,13 @@ msgid "Import the valid rows even if other rows have errors"
 msgstr ""
 
 #: templates/admin/import-questions.php:159
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Check rows"
 msgstr ""
 
 #: templates/admin/import-questions.php:160
 #: assets/dist/admin/chunks/admin-app-dashboard-classes.b5e846fd1450.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ExamsPage.jsx:513
@@ -41591,7 +41591,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-dashboard-feature.89f48c013a92.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-people.13c165f27e97.js:1
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
@@ -41794,7 +41794,7 @@ msgid "Confirm Password"
 msgstr ""
 
 #: templates/checkout/review-order.php:100
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-ui.75b3f147bd5a.js:1
 #: assets/src/ui/ListTable.jsx:802
 msgid "Apply"
@@ -42299,7 +42299,7 @@ msgstr ""
 
 #: templates/profile/billing-information.php:82
 #: assets/dist/admin/chunks/admin-app-cohorts.c9be711e77d0.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
 #: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
@@ -42507,7 +42507,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-curriculum-subjects.42d6eb673fe8.js:1
 #: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-gamification.1bc919d41a2c.js:1
 #: assets/dist/admin/chunks/admin-app-lessons.7b257f14885a.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
@@ -43871,7 +43871,6 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-certificates.86bf5cbefcb0.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-review-prompts.138a4d7b0079.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-showcase.2afca9fb9c83.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
@@ -43891,7 +43890,6 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-certificates.86bf5cbefcb0.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-review-prompts.138a4d7b0079.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-showcase.2afca9fb9c83.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
@@ -43957,7 +43955,7 @@ msgstr ""
 #: templates/student-hub/school-reports.php:120
 #: assets/dist/admin/chunks/admin-app-account-hub-class.3c09dd48ab1c.js:1
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
@@ -44648,7 +44646,7 @@ msgid "%s asked to connect to your account for home learning. They will see that
 msgstr ""
 
 #: templates/student-hub/family-invite.php:32
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Accept"
 msgstr ""
@@ -47933,7 +47931,7 @@ msgid "New class"
 msgstr ""
 
 #: assets/dist/admin/admin-app-dashboard.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Create"
 msgstr ""
 
@@ -48150,7 +48148,7 @@ msgstr ""
 
 #: assets/dist/admin/admin-app.js:2
 #: assets/dist/admin/chunks/admin-app-account-hub-roster.21247d41f640.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
 msgid "Import review"
 msgstr ""
@@ -48185,7 +48183,7 @@ msgid "Quiz attempts"
 msgstr ""
 
 #: assets/dist/admin/admin-app.js:2
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ExamsPage.jsx:1512
@@ -49103,7 +49101,7 @@ msgstr ""
 #: assets/dist/admin/chunks/6245.17064882fe32.js:1
 #: assets/dist/admin/chunks/6939.0a73f824e3b3.js:1
 #: assets/dist/admin/chunks/9320.ac4094de14f1.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/question-editor/TemplatePanel.jsx:231
 msgid "Letter"
@@ -49660,7 +49658,7 @@ msgstr ""
 
 #: assets/dist/admin/chunks/5706.cbd3d3c9ca68.js:1
 #: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "No skills found."
 msgstr ""
 
@@ -50290,7 +50288,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-certificates.86bf5cbefcb0.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-gamification.1bc919d41a2c.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
@@ -50339,7 +50337,7 @@ msgstr ""
 
 #. translators: 1: row number, 2: problems.
 #: assets/dist/admin/chunks/8170.c7d4fb9d759a.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ImportDialog.jsx:132
 #, js-format
@@ -50470,7 +50468,7 @@ msgid "Record video"
 msgstr ""
 
 #: assets/dist/admin/chunks/9519.512501123171.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Choose a file"
 msgstr ""
 
@@ -51566,7 +51564,7 @@ msgid "Recipient"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-account-hub-roster.21247d41f640.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Accepted"
 msgstr ""
@@ -52045,7 +52043,7 @@ msgid "You have unsaved settings. Close and discard them?"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-addon-settings.36168e09dde2.js:1
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 #, js-format
 msgid "%s settings"
 msgstr ""
@@ -52072,7 +52070,7 @@ msgid "Done"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "On a date"
 msgstr ""
 
@@ -52178,7 +52176,6 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
 #: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Searching…"
 msgstr ""
@@ -52237,7 +52234,7 @@ msgid "Find a lesson, quiz or assignment"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Release"
 msgstr ""
 
@@ -52304,14 +52301,14 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
 #: assets/dist/admin/chunks/admin-app-certificates.86bf5cbefcb0.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 msgid "You have unsaved changes."
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Reload the latest version"
 msgstr ""
 
@@ -52424,7 +52421,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-certificates.86bf5cbefcb0.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 msgid "Discard unsaved changes?"
@@ -52441,7 +52438,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
 #: assets/dist/admin/chunks/admin-app-curriculum-subjects.42d6eb673fe8.js:1
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
@@ -52596,7 +52593,7 @@ msgid "Submission by %s"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "Submitted"
@@ -52854,7 +52851,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-automations.6bce45f226dc.js:1
 #: assets/dist/admin/chunks/admin-app-certificates.86bf5cbefcb0.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-content.8df2cd46b57a.js:1
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "Any status"
 msgstr ""
 
@@ -53099,7 +53096,7 @@ msgid "Page size"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-certificates.86bf5cbefcb0.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/paper/PaperCanvas.jsx:702
 msgid "Font"
@@ -53680,7 +53677,7 @@ msgid "Plan purchase"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-cohorts.c9be711e77d0.js:1
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "Automation"
 msgstr ""
 
@@ -53803,7 +53800,7 @@ msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-showcase.2afca9fb9c83.js:1
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 #: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Disabled"
 msgstr ""
@@ -54841,7 +54838,7 @@ msgstr ""
 
 #. translators: %s: row title.
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-ui.75b3f147bd5a.js:1
 #: assets/src/ui/ListTable.jsx:670
 #, js-format
@@ -55500,7 +55497,7 @@ msgid "Course editor sections"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/src/blocks/math-reference/editor.js:376
 msgid "Publish"
 msgstr ""
@@ -58464,7 +58461,7 @@ msgid "Sender and branding"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "Loading settings…"
 msgstr ""
 
@@ -58531,7 +58528,7 @@ msgid "Source paper"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-exams-source.8dbdcfae5496.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Loading the source paper…"
 msgstr ""
 
@@ -58580,33 +58577,33 @@ msgid "Open the mark scheme"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-exams-source.8dbdcfae5496.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Crop"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-exams-source.8dbdcfae5496.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ImportFigures.jsx:243
 msgid "Left (%)"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-exams-source.8dbdcfae5496.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ImportFigures.jsx:244
 msgid "Top (%)"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-exams-source.8dbdcfae5496.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ImportFigures.jsx:245
 msgid "Right (%)"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-exams-source.8dbdcfae5496.js:1
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ImportFigures.jsx:246
 msgid "Bottom (%)"
@@ -58626,356 +58623,285 @@ msgstr ""
 msgid "Add as a new figure of %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "attempt %1$d: %2$s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Loading the log…"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Release log"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "attempt %d"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Nothing has been logged yet."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Results"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Loading results…"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "Released %d attempts."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "Emailed %d learners."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "Not released: %s."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "%d attempts are still pending; release again to continue."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "Undid %d releases."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "Not undone: %s."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "When learners see results"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Show results"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Release on (UTC)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Results a learner has already seen stay visible whatever you choose. Written answers are released once they are marked."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Enter the release date and time (UTC)."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Results policy saved."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Save results policy"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Only people who can publish may change the policy or release results."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "%1$d pending release · %2$d awaiting marking · %3$d released · %4$d seen · %5$d still writing"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "emailed"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Undo release"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "No one has taken this exam yet."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Email learners when their results are released"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "Release selected (%d)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "Undo selected (%d)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "Release all pending (%d)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Hide the release log"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Show the release log"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Exam board"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ExamsPage.jsx:1493
 msgid "Qualification"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ExamsPage.jsx:1500
 msgid "Subject code"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ExamsPage.jsx:1508
 msgid "Variant"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Calculator"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-#: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/question-bank/BankPicker.jsx:101
-msgid "Add questions from the bank"
-msgstr ""
-
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-msgid "Search the question bank"
-msgstr ""
-
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-#: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-msgid "Search questions"
-msgstr ""
-
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-#, js-format
-msgid "%1$s (%2$s marks)"
-msgstr ""
-
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-msgid "Not available: it is shared and not approved, or not allowed in exams."
-msgstr ""
-
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-#: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-msgid "No questions found."
-msgstr ""
-
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-#, js-format
-msgid "Add %d questions"
-msgstr ""
-
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "This exam link is invalid."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Back to exams"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Loading exam…"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "The exam could not be loaded."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Imported paper review"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "Edit exam: %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "%1$d questions, %2$s marks"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Hide settings"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Show settings"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ExamPaperDialog.jsx:198
 msgid "Try exam"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ExamsPage.jsx:1585
 #: assets/src/features/paper/PaperCanvas.jsx:594
 msgid "Print paper"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/paper/PaperCanvas.jsx:597
 msgid "Print answer key"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-msgid "Open the paper editor"
-msgstr ""
-
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Questions and sections"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "Total: %s marks"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-msgid "The questions of an imported exam come from its reviewed paper. You can add and arrange sections."
-msgstr ""
-
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Composition"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-#: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/assessment/PoolsEditor.jsx:192
-msgid "Section title"
-msgstr ""
-
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-#: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/assessment/AssessmentSettingsPanel.jsx:409
-#: assets/src/features/paper/paperBlocks.jsx:457
-msgid "Start on a new page"
-msgstr ""
-
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "%1$s — %2$s marks"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "not approved yet"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "No questions yet."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-msgid "New section"
-msgstr ""
-
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/assessment/AssessmentSettingsPanel.jsx:463
-msgid "Add section"
+#: assets/src/features/content-hub/ExamsPage.jsx:1563
+msgid "Edit questions"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-msgid "Add questions"
-msgstr ""
-
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-msgid "Questions and sections saved."
-msgstr ""
-
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-msgid "Save questions and sections"
-msgstr ""
-
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/learning/NativeQuizSettings.jsx:237
 msgid "Exam settings"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ExamsPage.jsx:1611
 #: assets/src/features/learning/NativeExamPanel.jsx:190
 msgid "Publish exam"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Exam settings saved."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/learning/NativeExamPanel.jsx:134
 msgid "Instructions for learners"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Timing"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ExamsPage.jsx:1464
@@ -58983,178 +58909,178 @@ msgstr ""
 msgid "Duration (minutes)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Opens (UTC)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Closes (UTC)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/assessment/AssessmentSettingsPanel.jsx:353
 msgid "Grace period (seconds)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/learning/NativeQuizSettings.jsx:247
 msgid "Printable paper"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/paper/PaperCanvas.jsx:679
 msgid "Paper size"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/paper/PaperCanvas.jsx:705
 msgid "Sans serif"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/paper/PaperCanvas.jsx:711
 msgid "Question numbers"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/paper/PaperCanvas.jsx:733
 msgid "Versions"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/paper/PaperCanvas.jsx:720
 msgid "Show marks"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/paper/PaperCanvas.jsx:744
 msgid "Page numbers"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Publishing approves the current version of every question and makes them exam-only. Published exams cannot be edited."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/learning/NativeExamPanel.jsx:114
 msgid "Exam published."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/learning/NativeExamPanel.jsx:157
 msgid "Publish anyway"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Your changes to this exam have not been saved."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "Enter a duration from 1 to %d minutes."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ExamsPage.jsx:1460
 #: assets/src/features/content-hub/NewExamDialog.jsx:50
 msgid "Exam title"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "The exam starts as a draft. Add questions and sections in the editor."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Create exam"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Choose a PDF, CSV or JSON file, or paste question rows."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Import an exam"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "A PDF paper is stored privately and extracted for your review. CSV or JSON rows are checked, then saved as question drafts."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "Paper: %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "Mark scheme: %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Add a mark scheme (optional)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Or paste CSV or JSON rows"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Name (optional)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Skip rows with errors"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "%1$d new or changed rows, %2$d with errors."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Upload paper"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Import rows"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Loading exams…"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Exams list"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Search exams"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "No exams found."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "%d exam found."
 msgid_plural "%d exams found."
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ExamsPage.jsx:950
@@ -59164,68 +59090,68 @@ msgstr[1] ""
 msgid "Marks"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Duration"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "%d min"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Imported paper"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Written in OhMyLMS"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Imports"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Loading imports…"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "No imports yet."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Creates"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Reviewed"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ImportFigures.jsx:443
 msgid "JSXGraph reconstruction"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "No reconstruction proposed yet."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Save or discard the changes to this question before working on its reconstruction."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ImportFigures.jsx:436
 msgid "Original crop"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Proposed reconstruction"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/question-editor/DiagramPopup.jsx:314
@@ -59233,125 +59159,125 @@ msgstr ""
 msgid "Labels"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "Label of %1$s %2$s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Labels saved. Accept the proposal to use it."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Save labels"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Configuration (JSON)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Version 1: bounds [left, top, right, bottom] and objects (point, segment, polygon, angle, circle, axes, function). Plain-text labels only; the server rejects anything else."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Proposal saved. Accept it to use it."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Save configuration"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Propose this configuration"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Reconstruction generated. Check it against the original before accepting."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Regenerate with the exam converter"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Generate with the exam converter"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Reconstruction accepted. Approve the figure again."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Accept instead of the original"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Accept beside the original"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Reconstruction rejected. Learners see the original crop."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Reject"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Number (auto-marked)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Text (auto-marked)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Written (teacher-marked)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Find a skill"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/learning/AiSkillConnect.jsx:314
 msgid "Use"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "Question %1$s — %2$s — %3$s marks"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "Show source page %d"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ExamsPage.jsx:765
 msgid "Question stem"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Source page"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Needs the source figure"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Skill codes or #IDs, separated by semicolons."
 msgstr ""
 
 #. translators: %s: question part identifier.
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/learning/QuestionSkillFields.jsx:41
@@ -59362,11 +59288,11 @@ msgstr ""
 msgid "Part %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Prompt"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ExamsPage.jsx:912
@@ -59377,7 +59303,7 @@ msgstr ""
 msgid "Answer type"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
@@ -59386,16 +59312,16 @@ msgstr ""
 msgid "Answer"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 msgid "Accepted answers"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Separate alternatives with a vertical bar (|)."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/question-editor/MathEditors.jsx:423
@@ -59403,427 +59329,422 @@ msgstr ""
 msgid "Marking notes (teachers only)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "Figure %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "The crop is not ready yet."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Choose a crop"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "Page %d crop"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Description for screen readers"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Approve this figure"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Learners see the original crop."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Learners see the accepted JSXGraph reconstruction."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Adjust the crop on the page"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Remove figure"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Add figure"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Review notes"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Enter the source page as a whole number from 1."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "The question needs its stem."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "This import link is invalid."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "The import and its private files were deleted."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Loading import…"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "The import could not be loaded."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "Question %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "The paper"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "Review import: %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "%1$d accepted, %2$d rejected of %3$d"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "Redraw figure %s on the page"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Extraction started."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Extract questions with AI"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "The server is working on this import. This page updates by itself."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Question saved. Accept it when it is right."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Question accepted."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Question rejected."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "Crop requested for figure %s. Save the question to keep it, then approve the figure when the crop is ready."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Crop requested as a new figure. Describe it and save the question, then approve it when the crop is ready."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Figure crops"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "Page %1$d: %2$s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Request a crop"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Page"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Crop requested. It appears here when it is ready."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "Choose a page from 1 to %d and a crop area from 0 to 100 percent, with left before right and top before bottom, at least half a percent wide and high."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Choose a page and a crop area from 0 to 100 percent, with left before right and top before bottom, at least half a percent wide and high."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Request crop"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "%d questions still need a decision."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ExamsPage.jsx:1422
 msgid "Quiz title"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Import applied."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Apply import"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Open the exam"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "%d questions were saved to the question bank as drafts."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Delete import"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Delete this import and its private source files? Questions already saved to the question bank stay."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "The server returned invalid exam data."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "As soon as the learner submits"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/assessment/AssessmentSettingsPanel.jsx:293
 msgid "When I release them"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Still writing"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Awaiting marking"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Released"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Released and seen"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "still writing"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "awaiting marking"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "already released"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "not an attempt of this exam"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "the learner has already seen the results"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "not released"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "released by the policy; change the policy instead"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "could not be saved"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Policy changed"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Release undone"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Learner emailed"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Email failed"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Learner saw the results"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "The configuration is not valid JSON."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "The configuration needs \"version\": 1, four \"bounds\" and a list of \"objects\", each with an \"id\" and a \"type\"."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "generated by the exam converter"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "written by a reviewer"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "generated, then edited"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Proposed"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Accepted, shown beside the original"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Accepted, shown instead of the original"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Rejected"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "Enter a grace period from 0 to %d seconds."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-#, js-format
-msgid "An exam holds at most %d questions."
-msgstr ""
-
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Checking the upload"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Upload check failed"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ExamsPage.jsx:135
 msgid "Ready to extract"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Extracting questions"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Extraction failed"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Saved to the question bank"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Needs review"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "A quiz"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Question bank only"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "An exam"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "Pages are rendered on this server with Imagick (ImageMagick %1$s and Ghostscript, up to %2$d pixels), because Poppler is not set up."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Draw on a page to crop a figure."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "The import scheduler is unavailable, so crops cannot be made."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "Pages are rendered on this server with Poppler %1$s (up to %2$d pixels). Draw on a page to crop a figure."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #, js-format
 msgid "Pages are rendered with Poppler %s, but the import scheduler is unavailable, so crops cannot be made."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "No PDF renderer is configured. Ask your site administrator to install Poppler and set OHMYLMS_PDFTOPPM_BINARY in wp-config.php to the full path of pdftoppm."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "PHP on this server cannot run the PDF renderer because proc_open is disabled. Ask your host to enable it for this site."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "OHMYLMS_PDFTOPPM_BINARY does not point to an executable pdftoppm file. Ask your site administrator to correct the path."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "The private import folder (OHMYLMS_IMPORT_PRIVATE_DIR) is missing, not writable or inside the web root."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "The configured PDF renderer did not answer as pdftoppm. Ask your site administrator to check the Poppler installation."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Until then, pages open in the browser's PDF viewer and figure crops cannot be made."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
+#: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 msgid "Imagick is installed but could not read a test PDF page, so it cannot stand in for Poppler: Ghostscript is missing or the ImageMagick security policy blocks PDF."
 msgstr ""
 
@@ -60445,145 +60366,145 @@ msgstr ""
 msgid "Open certificates"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "The server returned invalid integration data."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "Unknown integration."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "Course enhancements"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "Course engagement"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "CRM"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "Use fewer characters."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "A required secret cannot be removed."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "Fix the highlighted fields and try again."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "Credentials"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 #, js-format
 msgid "A value is stored (%s). Leave this blank to keep it."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "No value is stored yet."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 #, js-format
 msgid "Remove the stored %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "Copy into the provider’s console"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "Google Meet is connected."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "Save the Google Meet client ID and client secret, then connect again."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "Google could not be reached. Try again."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "Google did not return an access token. Check the client ID, client secret and redirect URL, then connect again."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "Try connecting again."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "Google Meet could not be connected."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "All add-ons"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "Add-on types"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "Reload page"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "Reload the page to update the admin menu."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "Loading add-ons."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "Search add-ons"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 #, js-format
 msgid "%d add-on"
 msgid_plural "%d add-ons"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 #, js-format
 msgid "Enable %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 #, js-format
 msgid "%s enabled."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 #, js-format
 msgid "%s disabled."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
 #, js-format
 msgid "Settings for %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "No add-ons match your filters."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 msgid "Clear filters"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
+#: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 #, js-format
 msgid "%s settings saved."
 msgstr ""
@@ -64420,7 +64341,15 @@ msgid "Loading questions…"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
+msgid "Search questions"
+msgstr ""
+
+#: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 msgid "You cannot delete the selected questions."
+msgstr ""
+
+#: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
+msgid "No questions found."
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
@@ -68353,6 +68282,11 @@ msgid "Learners can add functions"
 msgstr ""
 
 #: assets/dist/admin/native-lesson-editor.js:1
+#: assets/src/features/question-bank/BankPicker.jsx:101
+msgid "Add questions from the bank"
+msgstr ""
+
+#: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/question-bank/BankPicker.jsx:129
 msgid "Any skill"
 msgstr ""
@@ -69174,11 +69108,6 @@ msgid "marks"
 msgstr ""
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/content-hub/ExamsPage.jsx:1563
-msgid "Edit questions"
-msgstr ""
-
-#: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ExamsPage.jsx:1574
 msgid "Review paper"
 msgstr ""
@@ -69582,6 +69511,12 @@ msgstr ""
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/paper/paperBlocks.jsx:437
 msgid "Add formulas, tables or images."
+msgstr ""
+
+#: assets/dist/admin/native-lesson-editor.js:1
+#: assets/src/features/assessment/AssessmentSettingsPanel.jsx:409
+#: assets/src/features/paper/paperBlocks.jsx:457
+msgid "Start on a new page"
 msgstr ""
 
 #: assets/dist/admin/native-lesson-editor.js:1
@@ -70163,6 +70098,11 @@ msgid "Each attempt draws different approved questions from the bank. Drawn ques
 msgstr ""
 
 #: assets/dist/admin/native-lesson-editor.js:1
+#: assets/src/features/assessment/PoolsEditor.jsx:192
+msgid "Section title"
+msgstr ""
+
+#: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/assessment/PoolsEditor.jsx:262
 msgid "Marks each"
 msgstr ""
@@ -70284,6 +70224,11 @@ msgstr ""
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/assessment/AssessmentSettingsPanel.jsx:445
 msgid "Remove section"
+msgstr ""
+
+#: assets/dist/admin/native-lesson-editor.js:1
+#: assets/src/features/assessment/AssessmentSettingsPanel.jsx:463
+msgid "Add section"
 msgstr ""
 
 #: assets/dist/admin/native-lesson-editor.js:1
@@ -70702,7 +70647,7 @@ msgstr ""
 
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/learning/NativeExamPanel.jsx:128
-msgid "Write questions in the shared editor and configure duration, results and sections under Exam settings. Save your changes, then publish the exam below."
+msgid "Write questions and set up sections here. Save your changes, then publish the exam below."
 msgstr ""
 
 #: assets/dist/admin/native-lesson-editor.js:1

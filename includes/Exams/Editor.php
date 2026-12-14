@@ -157,7 +157,7 @@ final class Editor {
 			'links'        => array(
 				'player'  => Player::url( $id ),
 				'preview' => (string) \OhMyLMS\Assessment\PreviewPlayer::url( $quiz_id ),
-				'editor'  => ! empty( $data['composed'] ) ? (string) get_edit_post_link( $quiz_id, 'raw' ) : '',
+				'editor'  => (string) get_edit_post_link( $quiz_id, 'raw' ),
 				'paper'   => AccessPolicy::can_edit_quiz( $quiz_id ) ? PrintPaper::url( $quiz_id, 'paper' ) : '',
 				'key'     => AccessPolicy::can_edit_quiz( $quiz_id ) ? PrintPaper::url( $quiz_id, 'key' ) : '',
 			),
@@ -220,6 +220,22 @@ final class Editor {
 			}
 		}
 		return $items;
+	}
+
+	/**
+	 * Whether these questions would change an imported exam, whose questions come from its reviewed paper.
+	 *
+	 * @param int   $quiz_id Quiz ID.
+	 * @param int[] $ids Ordered question IDs about to be saved.
+	 * @return bool
+	 */
+	public static function locks_questions( $quiz_id, array $ids ) {
+		// Composer::exam_for_quiz() knows only exams written here, so read the quiz's exam directly.
+		$data = self::data( (int) get_post_meta( $quiz_id, '_ohmylms_exam_id', true ) );
+		if ( ! $data || ! empty( $data['composed'] ) || (int) $data['quiz_id'] !== (int) $quiz_id ) {
+			return false;
+		}
+		return self::placements( $quiz_id ) !== $ids;
 	}
 
 	/**

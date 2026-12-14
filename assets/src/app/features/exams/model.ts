@@ -2,8 +2,6 @@ import { __, sprintf } from '@wordpress/i18n';
 import { ApiError } from '../../lib/api';
 import {
 	HEADER_FIELDS,
-	type BankQuestion,
-	type CompositionInput,
 	type CompositionItem,
 	type DryRunReport,
 	type DryRunRow,
@@ -275,24 +273,6 @@ export function parseExamDetail( value: unknown ): ExamDetail {
 			can_publish: flag( permissions.can_publish ),
 			can_release: flag( permissions.can_release ),
 		},
-	};
-}
-
-/**
- * Validate a bank question row.
- *
- * @param value Parsed JSON.
- * @return The question.
- */
-export function parseBankQuestion( value: unknown ): BankQuestion {
-	const item = record( value );
-	return {
-		id: positiveId( item.id ),
-		name: text( item.name ),
-		type: text( item.type ),
-		marks: amount( item.marks ),
-		approved: flag( item.approved ),
-		available: flag( item.available ),
 	};
 }
 
@@ -947,124 +927,6 @@ export function toSettingsInput(
 }
 
 // Composition.
-
-/**
- * Request items of a composition.
- *
- * @param items Composition.
- * @return Items as the server accepts them.
- */
-export function toCompositionInput(
-	items: readonly CompositionItem[]
-): CompositionInput[] {
-	return items.map( ( item ) =>
-		'section' === item.kind
-			? {
-					kind: 'section',
-					title: item.title.trim(),
-					new_page: item.new_page,
-				}
-			: { kind: 'question', question_id: item.question_id }
-	);
-}
-
-/**
- * Move an item up or down by one place.
- *
- * @param items  Composition.
- * @param index  Item to move.
- * @param offset -1 (up) or 1 (down).
- * @return A new list; the same list when the move is out of range.
- */
-export function moveItem< T >(
-	items: readonly T[],
-	index: number,
-	offset: -1 | 1
-): T[] {
-	const target = index + offset;
-	if (
-		index < 0 ||
-		index >= items.length ||
-		target < 0 ||
-		target >= items.length
-	) {
-		return [ ...items ];
-	}
-	const next = [ ...items ];
-	const [ moved ] = next.splice( index, 1 );
-	next.splice( target, 0, moved as T );
-	return next;
-}
-
-/**
- * Add bank questions at the end, skipping those already in the exam.
- *
- * @param items     Composition.
- * @param questions Questions to add.
- * @return A new list.
- */
-export function addQuestions(
-	items: readonly CompositionItem[],
-	questions: readonly BankQuestion[]
-): CompositionItem[] {
-	const present = new Set(
-		items.flatMap( ( item ) =>
-			'question' === item.kind ? [ item.question_id ] : []
-		)
-	);
-	return [
-		...items,
-		...questions
-			.filter( ( question ) => ! present.has( question.id ) )
-			.map( ( question ): CompositionItem => ( {
-				kind: 'question',
-				question_id: question.id,
-				name: question.name,
-				type: question.type,
-				marks: question.marks,
-				approved: question.approved,
-				can_edit: true,
-			} ) ),
-	];
-}
-
-/**
- * Problems the server would refuse in a composition.
- *
- * @param items Composition.
- * @return A message, or null when valid.
- */
-export function compositionProblem(
-	items: readonly CompositionItem[]
-): string | null {
-	if (
-		items.some( ( item ) => 'section' === item.kind && ! item.title.trim() )
-	) {
-		return __( 'Give every section a title.', 'ohmylms' );
-	}
-	const questions = items.filter( ( item ) => 'question' === item.kind );
-	if ( questions.length > LIMITS.questions ) {
-		return sprintf(
-			/* translators: %d: largest number of questions. */
-			__( 'An exam holds at most %d questions.', 'ohmylms' ),
-			LIMITS.questions
-		);
-	}
-	return null;
-}
-
-/**
- * Total marks of the questions in a composition.
- *
- * @param items Composition.
- * @return Sum of question marks.
- */
-export function compositionMarks( items: readonly CompositionItem[] ): number {
-	return items.reduce(
-		( sum, item ) => sum + ( 'question' === item.kind ? item.marks : 0 ),
-		0
-	);
-}
 
 /**
  * Add a skill reference to a skill list such as `#12;#40`.

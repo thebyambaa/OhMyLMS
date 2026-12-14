@@ -136,91 +136,19 @@ describe( 'ExamEditorPage', () => {
 		);
 		await waitFor( () => expect( api.getExam ).toHaveBeenCalledTimes( 2 ) );
 	} );
-	it( 'reorders, removes, adds sections and bank questions, then saves the composition', async () => {
-		vi.mocked( api.searchBank ).mockResolvedValue( {
-			items: [
-				{
-					id: 103,
-					name: 'Factorise',
-					type: 'structured',
-					marks: 4,
-					approved: true,
-					available: true,
-				},
-				{
-					id: 104,
-					name: 'Shared draft',
-					type: 'structured',
-					marks: 1,
-					approved: false,
-					available: false,
-				},
-			],
-			total: 2,
-			totalPages: 1,
-		} );
-		vi.mocked( api.saveComposition ).mockImplementation(
-			async ( _id, items ) => ( {
-				...exam,
-				revision: 'c'.repeat( 40 ),
-				composition: exam.composition,
-				question_count: items.length,
-			} )
-		);
-		const user = userEvent.setup();
+	it( 'lists the questions and sends their editing to the block editor', async () => {
 		renderPage();
 		const list = await screen.findByRole( 'list', { name: 'Composition' } );
-		const rows = within( list ).getAllByRole( 'listitem' );
-		await user.click(
-			within( rows[ 2 ]! ).getByRole( 'button', { name: 'Move up' } )
-		);
-		await user.click(
-			within(
-				screen.getByRole( 'list', { name: 'Composition' } )
-			).getAllByRole( 'button', { name: 'Remove' } )[ 2 ]!
-		);
-		await user.click(
-			screen.getByRole( 'button', { name: 'Add section' } )
-		);
-		await user.click(
-			screen.getByRole( 'button', { name: 'Add questions' } )
-		);
-		const picker = await screen.findByRole( 'dialog', {
-			name: 'Add questions from the bank',
-		} );
+		expect( within( list ).getByText( 'Section A' ) ).toBeInTheDocument();
 		expect(
-			await within( picker ).findByRole( 'checkbox', {
-				name: /Shared draft/,
-			} )
-		).toBeDisabled();
-		await user.click(
-			within( picker ).getByRole( 'checkbox', { name: /Factorise/ } )
-		);
-		await user.click(
-			within( picker ).getByRole( 'button', { name: 'Add 1 questions' } )
-		);
-		expect( screen.getByText( 'Total: 7 marks' ) ).toBeInTheDocument();
-		await user.click(
-			screen.getByRole( 'button', {
-				name: 'Save questions and sections',
-			} )
-		);
-		await waitFor( () =>
-			expect( api.saveComposition ).toHaveBeenCalledWith(
-				12,
-				[
-					{ kind: 'section', title: 'Section A', new_page: false },
-					{ kind: 'question', question_id: 102 },
-					{ kind: 'section', title: 'New section', new_page: false },
-					{ kind: 'question', question_id: 103 },
-				],
-				exam.revision,
-				expect.any( AbortSignal )
-			)
-		);
+			screen.getByRole( 'link', { name: 'Edit questions' } )
+		).toHaveAttribute( 'href', exam.links.editor );
 		expect(
-			await screen.findByText( 'Questions and sections saved.', notice )
-		).toBeInTheDocument();
+			within( list ).queryByRole( 'button' )
+		).not.toBeInTheDocument();
+		expect(
+			screen.queryByRole( 'button', { name: 'Add questions' } )
+		).not.toBeInTheDocument();
 	} );
 	it( 'is read only when published', async () => {
 		vi.mocked( api.getExam ).mockResolvedValue( {

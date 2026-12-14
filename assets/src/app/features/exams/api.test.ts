@@ -11,8 +11,6 @@ import {
 	getJob,
 	listExams,
 	publishExam,
-	saveComposition,
-	searchBank,
 	startImport,
 	updateExam,
 	updateRow,
@@ -55,12 +53,6 @@ describe( 'typed exams API', () => {
 				},
 			} )
 		);
-		await searchBank( 12, '', 1 );
-		expect( getCollection ).toHaveBeenLastCalledWith(
-			'/ohmylms/v1/exams/library/12/bank',
-			expect.any( Function ),
-			expect.objectContaining( { query: { page: 1, per_page: 10 } } )
-		);
 	} );
 	it( 'reads, creates, saves and publishes with the revision', async () => {
 		vi.mocked( get ).mockResolvedValue( exam );
@@ -74,19 +66,6 @@ describe( 'typed exams API', () => {
 			expect.anything()
 		);
 		vi.mocked( put ).mockResolvedValue( exam );
-		await saveComposition(
-			12,
-			[ { kind: 'question', question_id: 5 } ],
-			exam.revision
-		);
-		expect( put ).toHaveBeenCalledWith(
-			'/ohmylms/v1/exams/library/12/composition',
-			{
-				revision: exam.revision,
-				items: [ { kind: 'question', question_id: 5 } ],
-			},
-			expect.anything()
-		);
 		await publishExam( 12, exam.revision, true );
 		expect( post ).toHaveBeenLastCalledWith(
 			'/ohmylms/v1/exams/library/12/publish',

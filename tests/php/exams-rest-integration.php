@@ -827,6 +827,9 @@ try {
 				'imported exam sections'
 			);
 			ok( 'section' === $sectioned['composition'][0]['kind'], 'imported exam accepts sections' );
+			ok( '' !== $sectioned['links']['editor'], 'imported exam opens in the block editor' );
+			ok( OhMyLMS\Exams\Editor::locks_questions( $sectioned['quiz_id'], array( $ids[1], $ids[0] ) ), 'the block editor cannot reorder imported questions' );
+			ok( ! OhMyLMS\Exams\Editor::locks_questions( $sectioned['quiz_id'], $ids ), 'the block editor can save an imported exam as it is' );
 			ok_error( call_api( 'DELETE', 'exam-imports/jobs/' . $rows_job['id'] ), 409, 'exam_source_in_use', 'job used by an exam is kept' );
 
 			// PDF review rows: ownership, figures, stale writes, accept/reject and apply.
