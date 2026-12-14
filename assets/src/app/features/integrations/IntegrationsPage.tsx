@@ -6,13 +6,7 @@ import {
 	SelectControl,
 	ToggleControl,
 } from '@wordpress/components';
-import {
-	createPortal,
-	lazy,
-	Suspense,
-	useEffect,
-	useState,
-} from '@wordpress/element';
+import { lazy, Suspense, useEffect, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { useSearchParams } from 'react-router-dom';
 import { useListQuery } from '../../components/listQuery';
@@ -66,22 +60,6 @@ const STATES: ReadonlyArray< {
 	},
 ];
 
-/**
- * The state shown on an add-on card.
- *
- * @param props      Component props.
- * @param props.item Add-on shown on the card.
- */
-function AddonStatus( { item }: { item: Integration } ) {
-	if ( item.enabled ) {
-		return <Badge tone="success">{ __( 'Enabled', 'ohmylms' ) }</Badge>;
-	}
-	if ( item.available ) {
-		return <Badge>{ __( 'Disabled', 'ohmylms' ) }</Badge>;
-	}
-	return <Badge tone="warning">{ __( 'Unavailable', 'ohmylms' ) }</Badge>;
-}
-
 /** Add-on catalogue with addressable category tabs and filters. */
 export default function IntegrationsPage() {
 	const list = useIntegrations();
@@ -129,32 +107,32 @@ export default function IntegrationsPage() {
 		( () => true );
 	const shown = filterIntegrations( list.items, filters ).filter( matches );
 
-	const categorySlot = document.getElementById( 'ohmylms-addon-categories' );
-	const categoryTabs = categories.map( ( { value, label } ) => {
+	const categoryLinks = categories.map( ( { value, label } ) => {
 		const active = value === category;
 		return (
-			<a
-				key={ value }
-				className={ `nav-tab${ active ? ' nav-tab-active' : '' }` }
-				aria-current={ active ? 'page' : undefined }
-				href={ query.href( { category: value } ) }
-				onClick={ ( event ) => {
-					if (
-						0 === event.button &&
-						! (
-							event.metaKey ||
-							event.ctrlKey ||
-							event.shiftKey ||
-							event.altKey
-						)
-					) {
-						event.preventDefault();
-						query.set( { category: value } );
-					}
-				} }
-			>
-				{ value === ALL ? __( 'All add-ons', 'ohmylms' ) : label }
-			</a>
+			<li key={ value }>
+				<a
+					className={ active ? 'current' : undefined }
+					aria-current={ active ? 'page' : undefined }
+					href={ query.href( { category: value } ) }
+					onClick={ ( event ) => {
+						if (
+							0 === event.button &&
+							! (
+								event.metaKey ||
+								event.ctrlKey ||
+								event.shiftKey ||
+								event.altKey
+							)
+						) {
+							event.preventDefault();
+							query.set( { category: value } );
+						}
+					} }
+				>
+					{ value === ALL ? __( 'All add-ons', 'ohmylms' ) : label }
+				</a>
+			</li>
 		);
 	} );
 
@@ -205,18 +183,11 @@ export default function IntegrationsPage() {
 
 	return (
 		<div className="oml-addons">
-			{ ! list.loading &&
-				! list.error &&
-				( categorySlot ? (
-					createPortal( categoryTabs, categorySlot )
-				) : (
-					<nav
-						className="nav-tab-wrapper oml-addon-tabs"
-						aria-label={ __( 'Add-on types', 'ohmylms' ) }
-					>
-						{ categoryTabs }
-					</nav>
-				) ) }
+			{ ! list.loading && ! list.error && (
+				<nav aria-label={ __( 'Add-on types', 'ohmylms' ) }>
+					<ul className="oml-section-nav">{ categoryLinks }</ul>
+				</nav>
+			) }
 			{ auth && (
 				<Notice status={ auth.status } onRemove={ dismissAuth }>
 					{ auth.text }
@@ -317,7 +288,15 @@ export default function IntegrationsPage() {
 												height="36"
 											/>
 										) }
-										<AddonStatus item={ item } />
+										{ ! item.enabled &&
+											! item.available && (
+												<Badge tone="warning">
+													{ __(
+														'Unavailable',
+														'ohmylms'
+													) }
+												</Badge>
+											) }
 									</div>
 									<h2>{ item.label }</h2>
 									{ category === ALL &&

@@ -900,7 +900,7 @@ body.oml-ds-branded .ohmylms-admin-page .subsubsub .count {
 }
 
 /* Section row under the tabs: the everyday sections, then the rest under "More". */
-body.oml-ds-branded .ohmylms-admin-page > .oml-section-nav {
+body.oml-ds-branded .ohmylms-admin-page .oml-section-nav {
 	align-items: flex-start;
 	display: flex;
 	flex-wrap: wrap;

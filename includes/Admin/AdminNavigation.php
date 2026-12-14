@@ -1550,7 +1550,9 @@ final class AdminNavigation {
 		if ( 'content' === $current['group'] && 'question-bank' === $current['tab'] ) {
 			return __( 'Questions', 'ohmylms' );
 		}
-		return self::groups()[ $current['group'] ]['label'] ?? '';
+		// Add-ons is a tab of Settings, so it keeps that heading.
+		$group = 'addons' === $current['group'] && self::can_open( 'settings' ) ? 'settings' : $current['group'];
+		return self::groups()[ $group ]['label'] ?? '';
 	}
 
 	/**
@@ -1574,6 +1576,22 @@ final class AdminNavigation {
 				'url'   => admin_url( 'admin.php?page=' . self::page_slug( 'addons' ) ),
 			);
 		}
+		// Add-ons has its own page address; it shows the Settings row so there is a way back.
+		if ( 'addons' === $current['group'] && self::can_open( 'settings' ) ) {
+			$row = array();
+			foreach ( self::visible_tabs( 'settings' ) as $id => $tab ) {
+				$row[ $id ] = $tab + array(
+					'url'    => self::tab_url( 'settings', $id ),
+					'active' => false,
+				);
+			}
+			$row['addons'] = array(
+				'label'  => __( 'Add-ons', 'ohmylms' ),
+				'url'    => admin_url( 'admin.php?page=' . self::page_slug( 'addons' ) ),
+				'active' => 'integrations' === $current['tab'],
+			);
+			return $row;
+		}
 		return $tabs;
 	}
 
@@ -1588,12 +1606,8 @@ final class AdminNavigation {
 		?>
 		<nav class="nav-tab-wrapper wp-clearfix<?php echo esc_attr( $layout ); ?>" id="<?php echo esc_attr( self::TABS_ID ); ?>" aria-label="<?php echo esc_attr( self::page_title( $current ) ); ?>">
 			<?php foreach ( $tabs as $id => $tab ) : ?>
-				<?php $active = $id === $current['tab']; ?>
-				<?php if ( 'addons' === $current['group'] && 'integrations' === $id && $active ) : ?>
-					<span id="ohmylms-addon-categories"></span>
-				<?php else : ?>
-					<a data-tab="<?php echo esc_attr( $id ); ?>" href="<?php echo esc_url( $tab['url'] ?? self::tab_url( $current['group'], $id ) ); ?>" class="nav-tab<?php echo $active ? ' nav-tab-active' : ''; ?>"<?php echo $active ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $tab['label'] ); ?></a>
-				<?php endif; ?>
+				<?php $active = $tab['active'] ?? $id === $current['tab']; ?>
+				<a data-tab="<?php echo esc_attr( $id ); ?>" href="<?php echo esc_url( $tab['url'] ?? self::tab_url( $current['group'], $id ) ); ?>" class="nav-tab<?php echo $active ? ' nav-tab-active' : ''; ?>"<?php echo $active ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $tab['label'] ); ?></a>
 			<?php endforeach; ?>
 		</nav>
 		<?php
