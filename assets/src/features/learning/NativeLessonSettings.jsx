@@ -362,6 +362,16 @@ function LessonSettings() {
 			openGeneralSidebar( 'edit-post/block' );
 		}
 	}, [ postType, openGeneralSidebar ] );
+	// A lesson has no use for an excerpt; hiding the panel keeps any text already stored.
+	const { removeEditorPanel } =
+		/** @type {{ removeEditorPanel?: ( panel: string ) => void }} */ (
+			/** @type {unknown} */ ( useDispatch( 'core/editor' ) )
+		);
+	useEffect( () => {
+		if ( postType === 'ohmylms-lesson' ) {
+			removeEditorPanel?.( 'post-excerpt' );
+		}
+	}, [ postType, removeEditorPanel ] );
 	const [ prerequisites, setPrerequisites ] = useState(
 		/** @type {ContentOption[]} */ ( [] )
 	);

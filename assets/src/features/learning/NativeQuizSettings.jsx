@@ -60,6 +60,9 @@ function QuizPreviewAction( { exam } ) {
 	useEffect( () => {
 		const host = document.createElement( 'span' );
 		host.className = 'ohmylms-quiz-preview-action';
+		// One row: the header gives an unstyled span no layout, so the two buttons would stack.
+		host.style.cssText =
+			'display:inline-flex;align-items:center;gap:4px;white-space:nowrap';
 		const attach = () => {
 			const header = document.querySelector(
 				'.editor-header__settings, .edit-post-header__settings'

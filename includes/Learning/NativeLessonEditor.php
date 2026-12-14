@@ -37,11 +37,27 @@ final class NativeLessonEditor {
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue' ), 20 );
 		add_action( 'enqueue_block_assets', array( __CLASS__, 'question_block_styles' ) );
 		add_action( 'enqueue_block_editor_assets', array( __CLASS__, 'trim_editor_scripts' ), 99 );
+		add_filter( 'block_editor_settings_all', array( __CLASS__, 'hide_template_choice' ), 10, 2 );
 		// Block scripts are queued by core after the editor assets hook, so trim again just before printing.
 		add_action( 'admin_print_footer_scripts', array( __CLASS__, 'trim_editor_scripts' ), 1 );
 		add_action( 'rest_after_insert_ohmylms-lesson', array( __CLASS__, 'after_save' ), 10, 3 );
 		add_filter( 'ohmylms_rest_prepare_lesson', array( __CLASS__, 'legacy_response' ), 10, 2 );
 		add_filter( 'rest_prepare_ohmylms-lesson', array( __CLASS__, 'blocks_for_editor' ), 10, 3 );
+	}
+
+	/**
+	 * Learners read a lesson in the course player; a theme template picked here would replace it or do nothing.
+	 *
+	 * @param array                   $settings Editor settings.
+	 * @param WP_Block_Editor_Context $context  Editor context.
+	 * @return array
+	 */
+	public static function hide_template_choice( $settings, $context ) {
+		if ( ! empty( $context->post ) && 'ohmylms-lesson' === $context->post->post_type ) {
+			$settings['supportsTemplateMode'] = false;
+			$settings['availableTemplates']   = array();
+		}
+		return $settings;
 	}
 
 	/** Register a reference-only placement using the established inline assessment flow. */

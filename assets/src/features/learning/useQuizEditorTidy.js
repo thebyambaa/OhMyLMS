@@ -13,9 +13,12 @@ const PAPER_BLOCKS = [
 	'ohmylms/paper-formula-sheet',
 ];
 
+const QUESTION_PANEL = 'ohmylms-native-quiz-settings/ohmylms-native-quiz';
+
 /**
- * Keep the quiz editor to what a quiz needs: no Categories or Tags panels, and the printable-paper blocks in
- * the block list only while the paper view is open or the quiz is presented as paper.
+ * Keep the quiz editor to what a quiz needs: no Categories or Tags panels, the question panel opened the
+ * first time, and the printable-paper blocks in the block list only while the paper view is open or the quiz
+ * is presented as paper.
  *
  * @param {boolean} active Whether the open post is a quiz.
  */
@@ -47,6 +50,45 @@ export function useQuizEditorTidy( active ) {
 			removeEditorPanel( 'page-attributes' );
 		}
 	}, [ active, removeEditorPanel ] );
+	// The editor keeps panels closed until someone opens them. Open this one once, so "Add from question
+	// bank" is in view; a teacher who then closes it keeps it closed.
+	const { panelOpen, offered } = useSelect( ( getStore ) => {
+		// The bundled type definitions lack these two selectors.
+		const editor =
+			/** @type {{ isEditorPanelOpened?: ( panel: string ) => boolean }} */ (
+				/** @type {unknown} */ ( getStore( 'core/editor' ) )
+			);
+		const stored =
+			/** @type {{ get?: ( scope: string, name: string ) => boolean }|undefined} */ (
+				/** @type {unknown} */ (
+					/** @type {( name: string ) => unknown} */ ( getStore )(
+						'core/preferences'
+					)
+				)
+			);
+		return {
+			panelOpen: editor.isEditorPanelOpened?.( QUESTION_PANEL ),
+			offered: stored?.get?.( 'ohmylms/editor', 'questionPanelOffered' ),
+		};
+	}, [] );
+	const { toggleEditorPanelOpened } =
+		/** @type {{ toggleEditorPanelOpened?: ( panel: string ) => void }} */ (
+			/** @type {unknown} */ ( useDispatch( 'core/editor' ) )
+		);
+	const preferences =
+		/** @type {{ set?: ( scope: string, name: string, value: boolean ) => void }} */ (
+			/** @type {unknown} */ ( useDispatch( 'core/preferences' ) )
+		);
+	const setPreference = preferences?.set;
+	useEffect( () => {
+		if ( ! active || offered || ! toggleEditorPanelOpened ) {
+			return;
+		}
+		if ( ! panelOpen ) {
+			toggleEditorPanelOpened( QUESTION_PANEL );
+		}
+		setPreference?.( 'ohmylms/editor', 'questionPanelOffered', true );
+	}, [ active, offered, panelOpen, toggleEditorPanelOpened, setPreference ] );
 	const showPaper = Boolean( paperView || paperPresentation );
 	useEffect( () => {
 		if ( active && hideBlockTypes && showBlockTypes ) {
