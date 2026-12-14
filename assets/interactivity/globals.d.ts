@@ -28,6 +28,8 @@ interface Window {
 	registerPaymentGatewayHandler?: ( id: string, handler: unknown ) => void;
 	/** Third-party libraries, loaded on demand. */
 	JXG?: any;
+	/** `assets/js/jsxgraph-loader.js`. */
+	OhMyLMSGraph?: { load: () => Promise< unknown > };
 	YT?: any;
 	onYouTubeIframeAPIReady?: () => void;
 	Stripe?: any;

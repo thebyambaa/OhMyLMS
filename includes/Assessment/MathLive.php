@@ -17,7 +17,7 @@ final class MathLive {
 	public static function init() {
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'configure' ), 12 );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'configure' ), 12 );
-		add_filter( 'ohmylms_template_html', array( __CLASS__, 'content' ) );
+		add_filter( 'ohmylms_template_html', array( __CLASS__, 'template' ), 10, 2 );
 		// Lesson bodies are printed through the_content, not a plugin template.
 		add_filter( 'the_content', array( __CLASS__, 'lesson_content' ), 20 );
 	}
@@ -56,7 +56,7 @@ final class MathLive {
 	public static function configure() {
 		$config = self::config();
 		wp_register_script( 'ohmylms-mathlive', $config['runtime'], array(), '0.111.1', true );
-		wp_register_script( 'ohmylms-mathlive-loader', plugins_url( 'assets/interactivity/math-loader.js', OHMYLMS_FILE ), array(), '0.111.1', true );
+		wp_register_script( 'ohmylms-mathlive-loader', plugins_url( 'assets/interactivity/math-loader.js', OHMYLMS_FILE ), array(), OHMYLMS_VERSION, true );
 		wp_localize_script( 'ohmylms-mathlive-loader', 'ohmylmsMath', $config );
 		wp_add_inline_script( 'ohmylms-mathlive', 'window.ohmylmsMath = ' . wp_json_encode( $config ) . ';', 'before' );
 	}
@@ -83,13 +83,30 @@ final class MathLive {
 	}
 
 	/**
+	 * Watch lesson and quiz templates, which can receive math after the page loads.
+	 *
+	 * @param string $html Existing sanitized template output.
+	 * @param string $name Template name, such as `single-lesson/quiz-form.php`.
+	 * @return string Unchanged template output.
+	 */
+	public static function template( $html, $name = '' ) {
+		if ( 0 === strpos( (string) $name, 'single-lesson' ) ) {
+			self::enqueue_loader();
+		}
+		return self::content( $html );
+	}
+
+	/**
 	 * Load readonly rendering for explicit markers in previews and reviews.
 	 *
 	 * @param string $html Existing sanitized template output.
 	 * @return string Unchanged template output.
 	 */
 	public static function content( $html ) {
-		if ( false !== strpos( $html, '[[ohmylms-math:latex:' ) || preg_match( '/\$\S|\\\\[\[(]/', $html ) ) {
+		// Inline code such as `${value}` is not an equation and must not load the math runtime.
+		$text = preg_replace( '#<(script|style)\b[^>]*>.*?</\1\s*>#is', '', (string) $html );
+		$text = null === $text ? (string) $html : $text;
+		if ( false !== strpos( $text, '[[ohmylms-math:latex:' ) || preg_match( '/\$\S|\\\\[\[(]/', $text ) ) {
 			self::enqueue();
 		}
 		return $html;
@@ -103,6 +120,7 @@ final class MathLive {
 	 */
 	public static function lesson_content( $html ) {
 		if ( ! is_admin() && 'ohmylms-lesson' === get_post_type() ) {
+			self::enqueue_loader();
 			self::content( (string) $html );
 		}
 		return $html;

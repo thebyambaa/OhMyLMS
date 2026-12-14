@@ -511,7 +511,12 @@
 			write();
 		};
 		const start = () => {
-			if ( board || ! window.JXG ) {
+			if ( board ) {
+				return;
+			}
+			if ( ! window.JXG ) {
+				// Typed coordinates keep working if the library cannot be fetched.
+				window.OhMyLMSGraph?.load().then( start, () => {} );
 				return;
 			}
 			board = /** @type {JxgBoard} */ (

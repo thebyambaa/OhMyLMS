@@ -50,6 +50,8 @@ npm run test:reproducible
 
 Installed PHP packages are included; do not clone another e-commerce package over this modified implementation.
 
+`npm run package` writes `ohmylms.zip` from the last commit, without tests, docs, tools, source maps or development configuration (the `export-ignore` lines in `.gitattributes`). `vendor/`, `languages/` and `assets/src` (blocks register from it) are kept whole. Commit the built files first.
+
 PHP integration suites (`node tools/run-php-tests.mjs integration`) load the Local site through `wp-load.php`. Local's MySQL does not
 listen on 3306, so set `OHMYLMS_TEST_DB_PORT` to the port in the site's `my.cnf` (10006 on the 800.local site); without it every suite
 fails with "Error establishing a database connection". The site must be running in Local. Suites that need a disposable site, the sibling
@@ -150,7 +152,7 @@ The original requirements for inline quiz performance data, skills, attempt hist
 
 ## Translations
 
-Mongolian (`mn`) is the only bundled translation. Files in `languages/`: `ohmylms.pot` (template), `ohmylms-mn.po` (source of truth, machine translation that needs a native review), `ohmylms-mn.mo`, one Jed catalog per script handle `ohmylms-mn-<handle>.json` (the first file `wp_set_script_translations( <handle>, 'ohmylms', <plugin>/languages )` looks for; `ohmylms-admin-app` includes every webpack chunk its runtime loads) and `ohmylms-mn-ohmylms.json` (every JavaScript string, the fallback for plugin scripts without a handle file). Spanish, Dutch and Bengali were removed. After a build (chunk names are hashed, so the POT must reference the current bundles), regenerate the template, merge and compile:
+Mongolian (`mn`) is the only bundled translation. Files in `languages/`: `ohmylms.pot` (template), `ohmylms-mn.po` (source of truth, machine translation that needs a native review), `ohmylms-mn.mo`, `ohmylms-mn.l10n.php` (the same strings as the `.mo`; WordPress 6.5+ loads it instead, so regenerate both together), one Jed catalog per script handle `ohmylms-mn-<handle>.json` (the first file `wp_set_script_translations( <handle>, 'ohmylms', <plugin>/languages )` looks for; `ohmylms-admin-app` includes every webpack chunk its runtime loads) and `ohmylms-mn-ohmylms.json` (every JavaScript string, the fallback for plugin scripts without a handle file). Spanish, Dutch and Bengali were removed. After a build (chunk names are hashed, so the POT must reference the current bundles), regenerate the template, merge and compile:
 
 ```sh
 wp i18n make-pot . languages/ohmylms.pot --slug=ohmylms --domain=ohmylms --include="ohmylms.php,includes,assets,templates,packages" --exclude="node_modules,vendor,tests,build" --skip-audit

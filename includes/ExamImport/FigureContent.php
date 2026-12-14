@@ -266,7 +266,7 @@ final class FigureContent {
 	public static function enqueue() {
 		\OhMyLMS\Assessment\Interactive::register_jsxgraph();
 		wp_enqueue_style( 'ohmylms-figures', plugins_url( 'assets/css/import-figures.css', OHMYLMS_FILE ), array( 'ohmylms-jsxgraph' ), (string) filemtime( OHMYLMS_DIR . '/assets/css/import-figures.css' ) );
-		wp_enqueue_script( 'ohmylms-figures', plugins_url( 'assets/js/import-figures.js', OHMYLMS_FILE ), array( 'ohmylms-jsxgraph' ), (string) filemtime( OHMYLMS_DIR . '/assets/js/import-figures.js' ), true );
+		wp_enqueue_script( 'ohmylms-figures', plugins_url( 'assets/js/import-figures.js', OHMYLMS_FILE ), array( 'ohmylms-jsxgraph-loader' ), (string) filemtime( OHMYLMS_DIR . '/assets/js/import-figures.js' ), true );
 	}
 
 	/**

@@ -12,6 +12,7 @@
 		"build:assets": "node tools/build-assets.mjs",
 		"build:sdk": "webpack --config webpack.config.cjs --mode production",
 		"build": "npm run build:assets && npm run build:sdk && node tools/sync-admin-assets.mjs",
+		"package": "git archive --format=zip --prefix=ohmylms/ --output=ohmylms.zip HEAD",
 		"dev": "node tools/dev.mjs",
 		"test": "node --test --test-concurrency=4 tests/js/*.test.mjs",
 		"typecheck": "tsc --noEmit -p assets/src/app/tsconfig.json",

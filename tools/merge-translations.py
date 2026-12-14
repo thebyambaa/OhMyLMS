@@ -12,7 +12,7 @@ string gets the closest old translation (similarity >= 0.6) marked fuzzy with ``
 strings no longer in the POT become ``#~`` obsolete entries, and nothing is machine translated.
 ``--extra`` catalogs only fill entries the main PO leaves untranslated or fuzzy.
 
-``compile`` runs ``wp i18n make-mo`` and ``wp i18n make-json --no-purge --use-map`` on the
+``compile`` runs ``wp i18n make-mo``, ``make-php`` and ``make-json --no-purge --use-map`` on the
 finished (non-fuzzy) entries and names each Jed file after its script handle
 (``ohmylms-<locale>-<handle>.json``), which is the first file
 ``wp_set_script_translations( <handle>, 'ohmylms', <plugin>/languages )`` looks for. Webpack chunks
@@ -315,6 +315,16 @@ def entry_handles():
     return owners
 
 
+def compact_json(data):
+    """A Jed catalog is printed into the page: keep UTF-8, a third of the size of \\uXXXX.
+
+    ``</`` stays escaped so that a translation cannot close the script element it is printed in.
+    """
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace(
+        "</", "<\\/"
+    )
+
+
 def compile_catalogs(locale, wp):
     po = polib.pofile(str(LANGUAGES / f"ohmylms-{locale}.po"), wrapwidth=0)
     owners = entry_handles()
@@ -339,6 +349,12 @@ def compile_catalogs(locale, wp):
         )
         run(f'{wp} i18n make-mo "{finished}" "{scratch}"')
         shutil.copy(scratch / f"ohmylms-{locale}.mo", LANGUAGES / f"ohmylms-{locale}.mo")
+        # WordPress 6.5+ loads this PHP file instead of parsing the .mo, and OPcache keeps it.
+        run(f'{wp} i18n make-php "{finished}" "{scratch}"')
+        shutil.copy(
+            scratch / f"ohmylms-{locale}.l10n.php",
+            LANGUAGES / f"ohmylms-{locale}.l10n.php",
+        )
         (scratch / "map.json").write_text(json.dumps(mapping), encoding="utf-8")
         out = scratch / "json"
         out.mkdir()
@@ -351,8 +367,10 @@ def compile_catalogs(locale, wp):
             produced = out / f"ohmylms-{locale}-{digest}.json"
             destination = LANGUAGES / f"ohmylms-{locale}-{handle}.json"
             if produced.is_file():
-                shutil.copy(produced, destination)
                 data = json.loads(produced.read_text(encoding="utf-8"))
+                destination.write_text(
+                    compact_json(data), encoding="utf-8", newline="\n"
+                )
                 written[handle] = len(data["locale_data"]["messages"]) - 1
             elif destination.is_file():
                 destination.unlink()

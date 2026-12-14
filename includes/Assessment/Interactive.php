@@ -360,10 +360,16 @@ final class Interactive {
 	 * Register the one bundled JSXGraph (script `ohmylms-jsxgraph`, global `JXG`) and its style.
 	 *
 	 * The graphing question and the Function Graph block both draw with it; nothing else carries a copy.
+	 * The block depends on the library itself. Question and figure scripts depend on
+	 * `ohmylms-jsxgraph-loader`, which fetches it only when a graph is drawn.
 	 */
 	public static function register_jsxgraph() {
 		wp_register_script( 'ohmylms-jsxgraph', plugins_url( 'assets/dist/jsxgraph/jsxgraphcore.js', OHMYLMS_FILE ), array(), '1.14.1', true );
 		wp_register_style( 'ohmylms-jsxgraph', plugins_url( 'assets/dist/jsxgraph/jsxgraph.css', OHMYLMS_FILE ), array(), '1.14.1' );
+		if ( ! wp_script_is( 'ohmylms-jsxgraph-loader', 'registered' ) ) {
+			wp_register_script( 'ohmylms-jsxgraph-loader', plugins_url( 'assets/js/jsxgraph-loader.js', OHMYLMS_FILE ), array(), OHMYLMS_VERSION, true );
+			wp_localize_script( 'ohmylms-jsxgraph-loader', 'ohmylmsJsxgraph', array( 'src' => plugins_url( 'assets/dist/jsxgraph/jsxgraphcore.js?ver=1.14.1', OHMYLMS_FILE ) ) );
+		}
 	}
 
 	/**
@@ -381,7 +387,7 @@ final class Interactive {
 		wp_enqueue_style( 'ohmylms-puzzles', plugins_url( 'assets/css/puzzles.css', OHMYLMS_FILE ), array(), filemtime( OHMYLMS_DIR . '/assets/css/puzzles.css' ) );
 		self::register_jsxgraph();
 		wp_enqueue_style( 'ohmylms-jsxgraph' );
-		wp_enqueue_script( 'ohmylms-extended-questions', plugins_url( 'assets/interactivity/extended-questions.js', OHMYLMS_FILE ), array( 'ohmylms-interactive', 'ohmylms-jsxgraph', 'wp-i18n' ), max( filemtime( OHMYLMS_DIR . '/assets/interactivity/extended-questions.js' ), filemtime( OHMYLMS_DIR . '/assets/interactivity/diagram-labels.mjs' ), filemtime( OHMYLMS_DIR . '/assets/interactivity/webm-duration.mjs' ) ), true );
+		wp_enqueue_script( 'ohmylms-extended-questions', plugins_url( 'assets/interactivity/extended-questions.js', OHMYLMS_FILE ), array( 'ohmylms-interactive', 'ohmylms-jsxgraph-loader', 'wp-i18n' ), max( filemtime( OHMYLMS_DIR . '/assets/interactivity/extended-questions.js' ), filemtime( OHMYLMS_DIR . '/assets/interactivity/diagram-labels.mjs' ), filemtime( OHMYLMS_DIR . '/assets/interactivity/webm-duration.mjs' ) ), true );
 		wp_localize_script( 'ohmylms-extended-questions', 'ohmylmsResponseMedia', ResponseMedia::script_data() );
 		wp_enqueue_style( 'ohmylms-extended-questions', plugins_url( 'assets/css/extended-questions.css', OHMYLMS_FILE ), array( 'ohmylms-interactive' ), filemtime( OHMYLMS_DIR . '/assets/css/extended-questions.css' ) );
 		wp_enqueue_style( 'ohmylms-diagram-labels', plugins_url( 'assets/css/diagram-labels.css', OHMYLMS_FILE ), array( 'ohmylms-extended-questions' ), filemtime( OHMYLMS_DIR . '/assets/css/diagram-labels.css' ) );

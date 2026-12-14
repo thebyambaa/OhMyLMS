@@ -144,6 +144,10 @@
 			}
 		}
 		if ( ! window.JXG ) {
+			// Fetch the library only when a figure has something to draw; the original stays until then.
+			if ( document.querySelector( '.ohmylms-import-figure[data-figure-spec]:not([data-figure-spec=""])' ) ) {
+				window.OhMyLMSGraph?.load().then( scan, () => {} );
+			}
 			return;
 		}
 		document.querySelectorAll( '.ohmylms-import-figure[data-figure-spec]' ).forEach( ( figure ) => {
