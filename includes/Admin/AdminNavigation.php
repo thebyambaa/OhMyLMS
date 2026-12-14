@@ -198,7 +198,7 @@ final class AdminNavigation {
 						'capability' => \OhMyLMS\ProgressBook\Access::CAPABILITY,
 					),
 					'work'      => array(
-						'label'      => __( 'Grades', 'ohmylms' ),
+						'label'      => _x( 'Grades', 'progress tab: scores and results', 'ohmylms' ),
 						'capability' => \OhMyLMS\ProgressBook\Access::CAPABILITY,
 						'sections'   => array(
 							''        => __( 'By course', 'ohmylms' ),
