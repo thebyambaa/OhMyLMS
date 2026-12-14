@@ -10,6 +10,7 @@ import {
 	rawTargets,
 } from './skill-map-fixtures';
 import * as overlays from './skill-map-overlay';
+import * as bootstrap from '../../bootstrap/BootstrapContext';
 import SkillMapPage from './SkillMapPage';
 
 vi.mock( './skill-map', async ( original ) => ( {
@@ -58,6 +59,9 @@ const chip = ( name: string ) =>
 
 beforeEach( () => {
 	vi.resetAllMocks();
+	vi.spyOn( bootstrap, 'useBootstrap' ).mockReturnValue( {
+		user: { capabilities: { manage_options: true } },
+	} as unknown as ReturnType< typeof bootstrap.useBootstrap > );
 	vi.mocked( skillMap.readSubjects ).mockResolvedValue( [
 		{ subject: 'Mathematics', skills: 4, syllabuses: [] },
 	] );

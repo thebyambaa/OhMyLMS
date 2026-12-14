@@ -3,6 +3,10 @@ import { useCallback, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { useSearchParams } from 'react-router-dom';
 import { EmptyState } from '../../../ui/EmptyState';
+import {
+	PageTitleAction,
+	PageTitleActions,
+} from '../../layout/PageTitleActions';
 import { useRequest } from '../../hooks/useRequest';
 import { readWorkspace, type CurriculumItem } from './api';
 import { DeleteItemDialog } from './DeleteItemDialog';
@@ -60,6 +64,11 @@ export default function CurriculumWorkspace() {
 			className="oml-cw"
 			aria-label={ __( 'Curriculum', 'ohmylms' ) }
 		>
+			<PageTitleActions>
+				<PageTitleAction to="/content-hub/curriculum/compare">
+					{ __( 'Compare syllabuses', 'ohmylms' ) }
+				</PageTitleAction>
+			</PageTitleActions>
 			{ request.error && (
 				<Notice status="error" isDismissible={ false }>
 					{ request.error }

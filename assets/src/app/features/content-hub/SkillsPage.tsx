@@ -1,7 +1,7 @@
 import { Button, Modal, Notice } from '@wordpress/components';
 import { useEffect, useRef, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
-import { useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ListTable } from '../../../ui/ListTable';
 import { useBootstrap } from '../../bootstrap/BootstrapContext';
 import { useListState } from '../../components/listQuery';
@@ -19,6 +19,7 @@ const NO_FILTERS = { search: '' };
 
 export default function SkillsPage() {
 	const { user } = useBootstrap();
+	const navigate = useNavigate();
 	const list = useListState( NO_FILTERS, { search: 's' } );
 	const { page, setPage } = list;
 	const search = list.filters.search;
@@ -214,6 +215,15 @@ export default function SkillsPage() {
 									setMessage( null );
 									setEditor( { item } );
 								},
+							},
+							user.capabilities.manage_options && {
+								key: 'used',
+								label: __( 'Where used', 'ohmylms' ),
+								disabled: busy || loading,
+								onClick: () =>
+									navigate(
+										`/content-hub/skills/mappings?skill=${ item.id }`
+									),
 							},
 							{
 								key: 'links',

@@ -28,6 +28,21 @@ final class ProvenanceReview {
 	const MAX_REVIEW = 100;
 
 	/**
+	 * How many skills wait for a review decision.
+	 *
+	 * @return int
+	 */
+	public static function pending_count() {
+		return (int) wp_count_terms(
+			array(
+				'taxonomy'   => Taxonomy::NAME,
+				'hide_empty' => false,
+				'meta_query' => array( self::review_clause( 'pending' ) ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- One count on the Skills admin page.
+			)
+		);
+	}
+
+	/**
 	 * Skills in a review state, newest first.
 	 *
 	 * @param array $params review (pending, rejected, approved, all), source, search, page.

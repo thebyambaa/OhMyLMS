@@ -33,7 +33,8 @@ $assessment_form_url = add_query_arg(
 $ticked = $form['skills'];
 ?>
 <div class="ohmylms-admin-section ohmylms-skill-assessments">
-	<h2><?php esc_html_e( 'Skill assessments', 'ohmylms' ); ?></h2>
+	<p><a href="<?php echo esc_url( \OhMyLMS\Admin\AdminNavigation::tab_url( 'content', 'quizzes' ) ); ?>"><?php esc_html_e( '← Quizzes', 'ohmylms' ); ?></a></p>
+	<h2><?php esc_html_e( 'Create quiz from skills', 'ohmylms' ); ?></h2>
 	<p><?php esc_html_e( 'Build a quiz, unit test or course challenge that draws a few approved questions for each skill you choose. Each attempt gets its own questions, and every question keeps its own skill, so results update the learner’s skill levels.', 'ohmylms' ); ?></p>
 
 	<?php if ( $created ) : ?>

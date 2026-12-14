@@ -1,6 +1,16 @@
 # Curriculum
 
-**OhMyLMS > Curriculum** (`admin.php?page=ohmylms-curriculum`) is one place for the curriculum and its skills. It has two tabs.
+**OhMyLMS > Skills** (`admin.php?page=ohmylms-curriculum`) is one place for the curriculum and its skills. It shows one row of links:
+
+| Link | Address | Also holds |
+| --- | --- | --- |
+| All skills | `tab=tools` | **Where used** on each skill (`section=mappings`) |
+| Curriculum | `tab=workspace` | **Compare syllabuses** (`view=compare`) |
+| Skill map | `tab=tools&section=skill-map` | **Arrange skills** (`section=placement`) |
+| Review | `tab=tools&section=provenance` | AI history (`section=ai-runs`); the link shows how many skills wait |
+| Setup | `tab=tools&section=subjects` | Subject profiles |
+
+**Create quiz from skills** (`section=assessments`) is opened from the Quizzes screen. Every earlier address still opens.
 
 ## Curriculum (the workspace)
 
@@ -16,11 +26,9 @@ The open item and pane are in the address (`&item=ID&pane=skills|courses|content
 
 The workspace needs `manage_options`, because its endpoints are the curriculum administrator's. It uses the existing routes: `GET /curriculum/tree`, `POST|PUT|DELETE /curriculum/items`, `GET /curriculum/items/{id}` (the links), `POST|DELETE /curriculum/items/{id}/links`, `GET /curriculum/link-targets`, and `GET|POST /authoring/syllabuses/{id}[/commands]` for groups and skills.
 
-## Tools
+## Permissions
 
-The second tab (`tab=tools`, `edit_posts`) holds the specialist screens, each a section:
-
-Skill library, Skill map, Assessments, AI runs (the four everyday sections, listed first), then Combined mappings, Domain placement, Provenance review, and Subject profiles. Skill map is also open to school staff, read only. Sections that need the curriculum administrator are hidden from other users.
+The workspace needs `manage_options`. The other screens are the `tools` tab (`edit_posts`); those that need the curriculum administrator are hidden from other users. Skill map is also open to school staff, read only.
 
 ## Moved from the Content Hub
 

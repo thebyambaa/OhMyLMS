@@ -595,5 +595,8 @@ export function isSamePlace(
  * @return Section, or `''`.
  */
 export function sectionOf( pairs: readonly QueryPair[] ): string {
-	return first( pairs, 'section' ) ?? '';
+	// Syllabus comparison shares the skill list's section; it is marked as its own screen.
+	return first( pairs, 'view' ) === 'compare'
+		? 'compare'
+		: ( first( pairs, 'section' ) ?? '' );
 }

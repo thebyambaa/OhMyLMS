@@ -104,7 +104,7 @@ export function AiRunsPanel() {
 	}
 	return (
 		<section aria-labelledby="oml-ws-ai">
-			<h3 id="oml-ws-ai">{ __( 'AI history', 'ohmylms' ) }</h3>
+			<h2 id="oml-ws-ai">{ __( 'AI history', 'ohmylms' ) }</h2>
 			<p>
 				{ __(
 					'AI analysis places objectives in domains and levels and suggests mappings and new shared skills. Nothing changes until a person accepts a suggestion. Only curriculum text is sent, through the AI connection in Settings.',

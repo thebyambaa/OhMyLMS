@@ -82,12 +82,17 @@ function markSection( doc: Document, tab: string, section: string ) {
 	const links = Array.from(
 		list.querySelectorAll< HTMLAnchorElement >( 'a[data-section]' )
 	);
+	const matches = ( link: HTMLAnchorElement, id: string ) =>
+		link.dataset.section === id ||
+		( link.dataset.also ?? '' ).split( ' ' ).includes( id );
 	const current =
-		section && links.some( ( link ) => link.dataset.section === section )
+		section && links.some( ( link ) => matches( link, section ) )
 			? section
 			: ( list.dataset.defaultSection ?? '' );
 	links.forEach( ( link ) => {
-		const active = link.dataset.section === current;
+		const active = current
+			? matches( link, current )
+			: link.dataset.section === '';
 		link.classList.toggle(
 			sectionTabs ? 'nav-tab-active' : 'current',
 			active

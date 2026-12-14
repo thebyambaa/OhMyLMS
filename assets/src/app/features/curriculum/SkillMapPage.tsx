@@ -1,6 +1,8 @@
 import { Button, Notice, SelectControl } from '@wordpress/components';
 import { useCallback, useEffect, useMemo, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
+import { Link } from 'react-router-dom';
+import { useBootstrap } from '../../bootstrap/BootstrapContext';
 import { useListQuery } from '../../components/listQuery';
 import { WidefatTable } from '../../components/WidefatTable';
 import { useRequest } from '../../hooks/useRequest';
@@ -61,6 +63,7 @@ const MAP_QUERY = { subject: '', syllabus: '0', overlay: '' };
  * (`&subject=…&syllabus=…&overlay=learner:12`).
  */
 export default function SkillMapPage() {
+	const { user } = useBootstrap();
 	const loadSubjects = useCallback(
 		( signal: AbortSignal ) => readSubjects( signal ),
 		[]
@@ -183,6 +186,22 @@ export default function SkillMapPage() {
 					{ __(
 						'No subject has shared skills or syllabuses yet.',
 						'ohmylms'
+					) }
+				</p>
+			) }
+			{ user.capabilities.manage_options && subjects.data && (
+				<p>
+					{ options.length ? (
+						<Link
+							className="button"
+							to="/content-hub/skills/placement"
+						>
+							{ __( 'Arrange skills', 'ohmylms' ) }
+						</Link>
+					) : (
+						<Link className="button" to="/curriculum">
+							{ __( 'Add skills in Curriculum', 'ohmylms' ) }
+						</Link>
 					) }
 				</p>
 			) }

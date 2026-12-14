@@ -34,9 +34,9 @@ export function MappingsPanel() {
 	const chosen = Number.isSafeInteger( skill ) && skill > 0 ? skill : 0;
 	return (
 		<section aria-labelledby="oml-ws-mappings">
-			<h3 id="oml-ws-mappings">
+			<h2 id="oml-ws-mappings">
 				{ __( 'Where skills are used', 'ohmylms' ) }
-			</h3>
+			</h2>
 			<p>
 				{ __(
 					'Everything one skill is mapped to or used by: syllabus objectives in both directions, combined coverage groups, courses, lessons, quizzes, assignments and questions.',

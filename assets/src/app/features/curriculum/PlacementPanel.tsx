@@ -6,6 +6,7 @@ import {
 } from '@wordpress/components';
 import { useCallback, useEffect, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
+import { Link } from 'react-router-dom';
 import { ListTable } from '../../../ui/ListTable';
 import { useListState } from '../../components/listQuery';
 import { useOperation } from '../../hooks/useOperation';
@@ -54,7 +55,7 @@ export function PlacementPanel() {
 	const request = useRequest( load );
 	return (
 		<section aria-labelledby="oml-ws-placement">
-			<h3 id="oml-ws-placement">{ __( 'Arrange skills', 'ohmylms' ) }</h3>
+			<h2 id="oml-ws-placement">{ __( 'Arrange skills', 'ohmylms' ) }</h2>
 			<p>
 				{ __(
 					'Place each shared skill in a domain (strand) and the levels it is learned at. The skill map, AI matching and guidance read these placements.',
@@ -79,6 +80,13 @@ export function PlacementPanel() {
 				<Notice status="error" isDismissible={ false }>
 					{ subjects.error }
 				</Notice>
+			) }
+			{ subjects.data && ! subjects.data.length && (
+				<p>
+					<Link className="button" to="/curriculum">
+						{ __( 'Add skills in Curriculum', 'ohmylms' ) }
+					</Link>
+				</p>
 			) }
 			{ request.error && (
 				<Notice status="error" isDismissible={ false }>

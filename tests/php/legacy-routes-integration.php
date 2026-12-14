@@ -628,6 +628,21 @@ try {
 	ok( false !== strpos( $questions_html, '<h1 class="wp-heading-inline">Questions</h1>' ) && false === strpos( $questions_html, 'nav-tab-wrapper' ), 'questions page: titled Questions, with no course tabs' );
 	$settings_html = render_page( array( 'page' => 'ohmylms-settings' ) );
 	ok( false !== strpos( $settings_html, 'data-tab="addons" href="' . esc_url( admin_url( 'admin.php?page=ohmylms-addons' ) ) . '"' ), 'settings page: Add-ons is a tab of Settings' );
+	$skills_html = render_page(
+		array(
+			'page' => 'ohmylms-curriculum',
+			'tab'  => 'tools',
+		)
+	);
+	ok( 1 === substr_count( $skills_html, 'nav-tab-wrapper' ) && false === strpos( $skills_html, 'oml-section-nav' ) && 5 === substr_count( $skills_html, 'class="nav-tab' ) - 1, 'skills page: one row of five links, with no second level' );
+	$history_html = render_page(
+		array(
+			'page'    => 'ohmylms-curriculum',
+			'tab'     => 'tools',
+			'section' => 'ai-runs',
+		)
+	);
+	ok( false !== strpos( $history_html, 'data-also="ai-runs" href="' . esc_url( address_url( 'page=ohmylms-curriculum&tab=tools&section=provenance' ) ) . '" class="nav-tab nav-tab-active"' ), 'skills page: the old AI history address marks Review' );
 	ok( false !== strpos( $settings_html, 'class="oml-section-more"' ) && false !== strpos( $settings_html, 'data-section="migration"' ), 'settings page: rarely changed sections sit under More' );
 	ok( false !== strpos( $content_html, 'href="' . esc_url( address_url( 'page=ohmylms-content&tab=courses' ) ) . '" class="nav-tab nav-tab-active" aria-current="page">Courses</a>' ), 'page: Courses is the active tab' );
 	ok( false !== strpos( $content_html, 'href="' . esc_url( address_url( 'page=ohmylms-content&tab=courses&section=overview' ) ) . '" data-section="overview"' ), 'page: Overview is a section link with its existing URL' );
@@ -681,7 +696,7 @@ try {
 			'section' => 'assessments',
 		)
 	);
-	ok( false !== strpos( $assessments_html, 'Skill assessments' ) && false === strpos( $assessments_html, AdminNavigation::MOUNT_ID ) && false === strpos( $assessments_html, AdminNavigation::TITLE_ACTIONS_ID ), 'page: the Assessments section is rendered by the server, without the app' );
+	ok( false !== strpos( $assessments_html, 'Create quiz from skills' ) && false === strpos( $assessments_html, AdminNavigation::MOUNT_ID ) && false === strpos( $assessments_html, AdminNavigation::TITLE_ACTIONS_ID ), 'page: the Assessments section is rendered by the server, without the app' );
 	ok( false !== strpos( $assessments_html, 'name="section" value="assessments"' ) && false === strpos( $assessments_html, 'page=' . \OhMyLMS\Assessment\SkillAssessmentPage::SLUG ), 'page: the Assessments forms stay on the section' );
 	$dashboard_html = render_page( array( 'page' => OHMYLMS_SLUG ) );
 	ok( false !== strpos( $dashboard_html, '<h1 class="wp-heading-inline">Dashboard</h1>' ) && false === strpos( $dashboard_html, 'nav-tab-wrapper' ), 'page: the Dashboard has no tabs' );

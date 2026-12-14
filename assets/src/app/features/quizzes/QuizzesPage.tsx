@@ -41,6 +41,10 @@ type Dialog =
  * `?action=import` the import dialog. Editing opens the block editor, attempts are at
  * `#/quizzes/<id>/attempts`.
  */
+/** The skill quiz builder, a screen the server renders. */
+const SKILL_QUIZ_ADDRESS =
+	'admin.php?page=ohmylms-curriculum&tab=tools&section=assessments';
+
 export default function QuizzesPage() {
 	const list = useQuizzes();
 	const bank = useBankControls( {
@@ -237,7 +241,10 @@ export default function QuizzesPage() {
 					} }
 				>
 					{ __( 'Import quiz', 'ohmylms' ) }
-				</PageTitleAction>
+				</PageTitleAction>{ ' ' }
+				<a className="page-title-action" href={ SKILL_QUIZ_ADDRESS }>
+					{ __( 'Create quiz from skills', 'ohmylms' ) }
+				</a>
 			</PageTitleActions>
 			<p>
 				{ __(

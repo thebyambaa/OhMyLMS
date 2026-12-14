@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OhMyLMS 1.2.22\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ohmylms\n"
-"POT-Creation-Date: 2026-12-14T05:28:07+00:00\n"
+"POT-Creation-Date: 2026-12-14T05:54:38+00:00\n"
 "PO-Revision-Date: 2026-10-16 07:28+0000\n"
 "Last-Translator: Machine translation, needs review by a native speaker\n"
 "Language-Team: Mongolian\n"
@@ -174,15 +174,15 @@ msgstr "Хяналтын самбар"
 #: assets/dist/admin/chunks/admin-app-certificates.86bf5cbefcb0.js:1
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
 #: assets/dist/admin/chunks/admin-app-content-hub-overview.e44f87605937.js:1
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-content.8df2cd46b57a.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-feature.89f48c013a92.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-progress-book-embed.cec3b5193f5c.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "Courses"
 msgstr "Сургалтууд"
@@ -194,7 +194,7 @@ msgstr "Сургалтууд"
 #: assets/dist/admin/chunks/admin-app-certificates.86bf5cbefcb0.js:1
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "All courses"
@@ -211,12 +211,12 @@ msgstr "Тойм"
 #: includes/PostTypes/LessonPostType.php:33
 #: templates/student-hub/history.php:21 assets/dist/admin/admin-app.js:2
 #: assets/dist/admin/chunks/admin-app-content-hub-overview.e44f87605937.js:1
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-content.8df2cd46b57a.js:1
 #: assets/dist/admin/chunks/admin-app-lessons.7b257f14885a.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Lessons"
 msgstr "Хичээлүүд"
 
@@ -225,8 +225,8 @@ msgstr "Хичээлүүд"
 #: templates/student-hub/history.php:22 assets/dist/admin/admin-app.js:2
 #: assets/dist/admin/chunks/admin-app-content-hub-overview.e44f87605937.js:1
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "Quizzes"
 msgstr "Богино шалгалтууд"
@@ -262,22 +262,22 @@ msgstr "Шалгалтууд"
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
 #: assets/dist/admin/chunks/admin-app-content-hub-overview.e44f87605937.js:1
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "Assignments"
 msgstr "Даалгаврууд"
 
 #: includes/Admin/AdminNavigation.php:157
 #: includes/Admin/AdminNavigation.php:1437
-#: includes/Admin/AdminNavigation.php:1547
+#: includes/Admin/AdminNavigation.php:1551
 #: includes/PostTypes/QuestionPostType.php:33
 #: templates/quiz-player/progress.php:18 assets/dist/admin/admin-app.js:2
 #: assets/dist/admin/chunks/admin-app-content-hub-overview.e44f87605937.js:1
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
 #: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/assessment/PoolsEditor.jsx:250
 #: assets/src/features/content-hub/ExamsPage.jsx:129
@@ -317,7 +317,7 @@ msgstr "Татах"
 #: assets/dist/admin/admin-app.js:2
 #: assets/dist/admin/chunks/admin-app-automations.6bce45f226dc.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-feature.89f48c013a92.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "Progress"
 msgstr "Ахиц"
@@ -335,7 +335,7 @@ msgstr "Ахиц"
 #: templates/student-hub/teacher.php:32 assets/dist/admin/admin-app.js:2
 #: assets/dist/admin/chunks/admin-app-content-hub-overview.e44f87605937.js:1
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
@@ -381,7 +381,8 @@ msgstr "Сургуулийн нэгдсэн дүн"
 msgid "Portfolio"
 msgstr ""
 
-#: includes/Admin/AdminNavigation.php:220 includes/Admin/Commands.php:131
+#: includes/Admin/AdminNavigation.php:220
+#: includes/Admin/AdminNavigation.php:1616 includes/Admin/Commands.php:131
 #: includes/Bricks/Elements/CourseListElement.php:161
 #: includes/Elementor/Widgets/CourseListWidget.php:198
 #: includes/Learning/Frontend.php:264
@@ -390,18 +391,20 @@ msgstr ""
 #: templates/filters/filters.php:47 assets/dist/admin/admin-app.js:2
 #: assets/dist/admin/chunks/admin-app-content-hub-overview.e44f87605937.js:1
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/learning/AiSkillConnect.jsx:230
 msgid "Curriculum"
 msgstr "Хөтөлбөр"
 
 #: includes/Admin/AdminNavigation.php:225
+#: includes/Admin/AdminNavigation.php:1615
 #: includes/Curriculum/Directory.php:243
 msgid "All skills"
 msgstr "Бүх ур чадвар"
 
-#: includes/Admin/AdminNavigation.php:228 assets/dist/admin/admin-app.js:2
+#: includes/Admin/AdminNavigation.php:228
+#: includes/Admin/AdminNavigation.php:1617 assets/dist/admin/admin-app.js:2
 msgid "Skill map"
 msgstr "Ур чадварын зураглал"
 
@@ -410,7 +413,7 @@ msgid "Skill checks"
 msgstr "Ур чадварын шалгалт"
 
 #: includes/Admin/AdminNavigation.php:236 assets/dist/admin/admin-app.js:2
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, fuzzy
 #| msgid "History"
 #| msgid_plural ""
@@ -418,17 +421,17 @@ msgid "AI history"
 msgstr "Түүх"
 
 #: includes/Admin/AdminNavigation.php:241 assets/dist/admin/admin-app.js:2
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Where skills are used"
 msgstr "Ур чадвар ашиглагдаж буй газрууд"
 
 #: includes/Admin/AdminNavigation.php:245 assets/dist/admin/admin-app.js:2
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Arrange skills"
 msgstr "Ур чадваруудыг эмхлэх"
 
 #: includes/Admin/AdminNavigation.php:249 assets/dist/admin/admin-app.js:2
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
 msgid "Check sources"
 msgstr "Эх сурвалж шалгах"
 
@@ -659,7 +662,7 @@ msgstr "Шууд хичээлүүд"
 
 #: includes/Admin/AdminNavigation.php:329
 #: includes/Admin/AdminNavigation.php:331
-#: includes/Admin/AdminNavigation.php:1569
+#: includes/Admin/AdminNavigation.php:1573
 #: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
 msgid "Add-ons"
 msgstr "Нэмэлтүүд"
@@ -707,7 +710,7 @@ msgstr "Уучлаарай, танд энэ хуудсанд хандах эрх
 msgid "Help & Feedback"
 msgstr "Тусламж ба санал хүсэлт"
 
-#: includes/Admin/AdminNavigation.php:1525
+#: includes/Admin/AdminNavigation.php:1529
 #, fuzzy
 #| msgid ""
 #| "The OhMyLMS admin app has not been built yet. Run \"npm run build:sdk\" in "
@@ -720,15 +723,35 @@ msgstr ""
 "OhMyLMS админ апп хараахан бүтээгдээгүй байна. Плагины хавтсанд \"npm run "
 "build:sdk\" командыг ажиллуулна уу."
 
-#: includes/Admin/AdminNavigation.php:1530
+#: includes/Admin/AdminNavigation.php:1534
 msgid "OhMyLMS needs JavaScript to be enabled."
 msgstr "OhMyLMS ажиллахад JavaScript идэвхтэй байх шаардлагатай."
 
-#: includes/Admin/AdminNavigation.php:1622
-msgid "More tools"
-msgstr "Бусад хэрэгсэл"
+#: includes/Admin/AdminNavigation.php:1618
+#: includes/Dashboard/FrontSummary.php:404
+#: includes/Dashboard/Widgets/NeedsAttention.php:161
+#: includes/Practice/Frontend.php:136 includes/Practice/Frontend.php:435
+#: includes/Student/StudioWorkspace.php:28 templates/student-hub/home.php:66
+#: assets/dist/admin/admin-app-dashboard.js:1
+#: assets/dist/admin/chunks/admin-app-account-hub-class.3c09dd48ab1c.js:1
+#: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
+msgid "Review"
+msgstr "Үнэлгээ"
 
-#: includes/Admin/AdminNavigation.php:1622
+#: includes/Admin/AdminNavigation.php:1619
+msgid "Setup"
+msgstr "Тохируулга"
+
+#. translators: %s: number of skills waiting for review.
+#: includes/Admin/AdminNavigation.php:1655
+#, php-format
+#| msgid_plural ""
+msgid "Review (%s)"
+msgstr "Хянах (%s)"
+
+#: includes/Admin/AdminNavigation.php:1688
 #: assets/dist/admin/admin-app-dashboard.js:1
 msgid "More"
 msgstr "Бусад"
@@ -808,7 +831,7 @@ msgid "New quiz"
 msgstr "Шинэ богино шалгалт"
 
 #: includes/Admin/Commands.php:152
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Import quiz"
 msgstr "Богино шалгалт импортлох"
 
@@ -12329,17 +12352,17 @@ msgstr ""
 #: packages/e-commerce/includes/Gateways/GatewayOffline.php:65
 #: packages/e-commerce/includes/Gateways/QPay/GatewayQPay.php:75
 #: packages/e-commerce/includes/Gateways/Stripe/GatewayStripeIntents.php:94
-#: templates/admin/skill-assessments.php:162
+#: templates/admin/skill-assessments.php:163
 #: assets/blocks/js/membership-list.js:51
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
 #: assets/dist/admin/chunks/admin-app-cohorts.c9be711e77d0.js:1
 #: assets/dist/admin/chunks/admin-app-content-hub-overview.e44f87605937.js:1
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-review-prompts.138a4d7b0079.js:1
 #: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
 #: assets/dist/admin/chunks/admin-app-lessons.7b257f14885a.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
 #: assets/dist/admin/interactive-activity-block.js:1
 #: assets/src/blocks/interactive-activity/settings.jsx:346
@@ -12364,7 +12387,7 @@ msgstr "Гарчиг"
 #: assets/dist/admin/chunks/admin-app-certificates.86bf5cbefcb0.js:1
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
 #: assets/dist/admin/chunks/admin-app-content-hub-overview.e44f87605937.js:1
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
 #: assets/dist/admin/chunks/admin-app-curriculum-subjects.42d6eb673fe8.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-content.8df2cd46b57a.js:1
@@ -12375,9 +12398,9 @@ msgstr "Гарчиг"
 #: assets/dist/admin/chunks/admin-app-lessons.7b257f14885a.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 #: assets/dist/admin/chunks/admin-app-ui.75b3f147bd5a.js:1
 #: assets/dist/admin/chunks/admin-app-webhooks.f6a4a0022e16.js:1
@@ -12389,7 +12412,7 @@ msgstr "Төлөв"
 #: includes/Admin/TeachingList.php:69 templates/admin/import-questions.php:18
 #: assets/dist/admin/chunks/admin-app-content-hub-overview.e44f87605937.js:1
 #: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Updated"
 msgstr "Шинэчлэгдсэн"
 
@@ -13579,7 +13602,7 @@ msgstr "Богино шалгалт"
 #: templates/student-hub/course.php:49 templates/student-hub/course.php:292
 #: templates/student-hub/player.php:14
 #: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/assessment/AssessmentSettingsPanel.jsx:247
@@ -13936,7 +13959,6 @@ msgid "Course challenge"
 msgstr "Сургалтын сорилт"
 
 #: includes/Assessment/SkillAssessmentPage.php:32
-#: templates/admin/skill-assessments.php:36
 msgid "Skill assessments"
 msgstr "Ур чадварын үнэлгээ"
 
@@ -15462,7 +15484,7 @@ msgstr "Одоо худалдан авах товч"
 #: includes/PostTypes/CoursePostType.php:60
 #: includes/QuestionBank/Organisation.php:76
 #: includes/WPBakery/Elements/BuyNowElement.php:71
-#: templates/admin/skill-assessments.php:91
+#: templates/admin/skill-assessments.php:92
 #: templates/checkout/review-order.php:22 templates/student-hub/course.php:151
 #: templates/student-hub/school-progress-book.php:54
 #: templates/student-hub/skill-matrix.php:23 assets/blocks/js/buy-now.js:88
@@ -15485,7 +15507,7 @@ msgstr "Одоо худалдан авах товч"
 #: assets/dist/admin/chunks/admin-app-dashboard-overview.62ca3c1adb76.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-progress-book-embed.cec3b5193f5c.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
 #: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
@@ -15760,7 +15782,7 @@ msgstr "Текстийн чимэглэл"
 #: assets/blocks/js/checkout.js:268 assets/blocks/js/checkout.js:275
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
 #: assets/dist/admin/chunks/admin-app-curriculum-compare.860ac955f230.js:1
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
 #: assets/src/runtimes/blocks/js/checkout.js:624
 #: assets/src/runtimes/blocks/js/checkout.js:637
@@ -16853,7 +16875,7 @@ msgstr "Санал болгох товч"
 #: templates/profile/membership.php:44 templates/profile/membership.php:372
 #: assets/blocks/js/offer-button.js:48
 #: assets/dist/admin/chunks/admin-app-automations.6bce45f226dc.js:1
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/src/runtimes/blocks/js/offer-button.js:92
 msgid "Action"
 msgstr "Үйлдэл"
@@ -17454,7 +17476,7 @@ msgstr "Бүлгийн сургалт эсвэл төлөвлөгөөг өөрч
 #: assets/dist/admin/chunks/admin-app-cohorts.c9be711e77d0.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
 #: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, php-format, js-format
 msgid "Enter a title of 1 to %d characters."
 msgstr "1-%d тэмдэгттэй гарчиг оруулна уу."
@@ -17815,8 +17837,8 @@ msgstr "Энэ сангийн ур чадвар боломжгүй болсон.
 #: includes/Rest/V1/SkillController.php:598
 #: includes/Rest/V1/SkillController.php:676
 #: includes/Rest/V1/SkillController.php:740 includes/Skills/Provenance.php:175
-#: includes/Skills/ProvenanceReview.php:176
-#: includes/Skills/ProvenanceReview.php:226 includes/Skills/SkillEditor.php:29
+#: includes/Skills/ProvenanceReview.php:191
+#: includes/Skills/ProvenanceReview.php:241 includes/Skills/SkillEditor.php:29
 #: includes/Skills/SkillQuizzes.php:203 includes/Skills/SkillWriter.php:97
 #: includes/Skills/SkillWriter.php:122
 msgid "Skill not found."
@@ -17930,7 +17952,7 @@ msgstr "Сургалтын гарчгийг 200 тэмдэгтэд багтаа�
 
 #: includes/Curriculum/CourseFromSyllabus.php:190
 #: includes/Utility/Terminology.php:79
-#: templates/admin/skill-assessments.php:98
+#: templates/admin/skill-assessments.php:99
 #: templates/student-hub/skill-matrix.php:31
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:1
@@ -18047,7 +18069,7 @@ msgstr ""
 "Урьдчилан харах · Нийтлэгдээгүй өөрчлөлтийг зөвхөн администраторууд харна."
 
 #: includes/Curriculum/Directory.php:197
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Syllabuses"
 msgstr "Хичээлийн хөтөлбөрүүд"
 
@@ -18079,7 +18101,7 @@ msgstr "Дасгал одоогоор боломжгүй байна."
 #: includes/Curriculum/Directory.php:242 includes/Skills/Taxonomy.php:36
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
 #: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
 msgid "Search skills"
 msgstr "Ур чадвар хайх"
@@ -18227,7 +18249,7 @@ msgstr "Дасгал шаардлагатай"
 #: assets/dist/admin/chunks/9834.d1a9a9cefda8.js:1
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-feature.89f48c013a92.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "In progress"
 msgstr "Үргэлжилж байна"
@@ -19127,7 +19149,7 @@ msgstr "OhMyLMS систем"
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "Student"
@@ -19175,7 +19197,7 @@ msgstr "Анги"
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
 #: assets/dist/admin/chunks/admin-app-automations.6bce45f226dc.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-classes.b5e846fd1450.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Grade"
 msgstr "Анги түвшин"
 
@@ -19269,18 +19291,6 @@ msgid "%d invitation has been pending for more than 48 hours."
 msgid_plural "%d invitations have been pending for more than 48 hours."
 msgstr[0] ""
 msgstr[1] ""
-
-#: includes/Dashboard/FrontSummary.php:404
-#: includes/Dashboard/Widgets/NeedsAttention.php:161
-#: includes/Practice/Frontend.php:136 includes/Practice/Frontend.php:435
-#: includes/Student/StudioWorkspace.php:28 templates/student-hub/home.php:66
-#: assets/dist/admin/admin-app-dashboard.js:1
-#: assets/dist/admin/chunks/admin-app-account-hub-class.3c09dd48ab1c.js:1
-#: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
-msgid "Review"
-msgstr "Үнэлгээ"
 
 #: includes/Dashboard/FrontSummary.php:488
 msgid ""
@@ -20107,7 +20117,7 @@ msgstr "Даалгаврын амжилт"
 #: assets/dist/admin/chunks/admin-app-automations.6bce45f226dc.js:1
 #: assets/dist/admin/chunks/admin-app-cohorts.c9be711e77d0.js:1
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 #: assets/dist/admin/chunks/admin-app-webhooks.f6a4a0022e16.js:1
 msgid "Active"
@@ -20399,7 +20409,7 @@ msgstr "Тохиргоо объект байх ёстой."
 #: assets/dist/admin/chunks/admin-app-curriculum-subjects.42d6eb673fe8.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-home.69e0d6648582.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-webhooks.f6a4a0022e16.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/learning/AiSkillConnect.jsx:504
@@ -21219,7 +21229,7 @@ msgstr "1-р бүлгийн богино шалгалт"
 #: templates/single-lesson/quiz-review.php:54
 #: assets/dist/admin/chunks/9836.dccd4288af17.js:1
 #: assets/dist/admin/chunks/admin-app-automations.6bce45f226dc.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "Passed"
 msgstr "Тэнцсэн"
@@ -22951,10 +22961,10 @@ msgstr "Хуудас таслал"
 #: assets/dist/admin/chunks/admin-app-certificates.86bf5cbefcb0.js:1
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
 #: assets/dist/admin/chunks/admin-app-content-bank.e21c046d544e.js:1
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/chunks/admin-app-curriculum-compare.860ac955f230.js:1
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-feature.89f48c013a92.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-home.69e0d6648582.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
@@ -23139,7 +23149,7 @@ msgid "The squares form one connected shape."
 msgstr "Нүднүүд нэг холбоотой дүрс үүсгэнэ."
 
 #: includes/Exams/PaperRenderer.php:901
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/paper/PaperVisualViews.jsx:621
 msgid "Answer:"
@@ -23710,7 +23720,7 @@ msgid "The server took too long to answer. Please try again."
 msgstr "Сервер хэт удаан хариулсан. Дахин оролдоно уу."
 
 #: includes/Extensions/Chrome.php:141
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/chunks/admin-app-curriculum-subjects.42d6eb673fe8.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-feature.89f48c013a92.js:1
 msgid "Confirm"
@@ -23735,11 +23745,11 @@ msgstr "Баталгаажуулах"
 #: assets/dist/admin/chunks/admin-app-certificates.86bf5cbefcb0.js:1
 #: assets/dist/admin/chunks/admin-app-cohorts.c9be711e77d0.js:1
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
 #: assets/dist/admin/chunks/admin-app-curriculum-compare.860ac955f230.js:1
 #: assets/dist/admin/chunks/admin-app-curriculum-subjects.42d6eb673fe8.js:1
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-feature.89f48c013a92.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-progress-book-embed.cec3b5193f5c.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-review-prompts.138a4d7b0079.js:1
@@ -23749,10 +23759,10 @@ msgstr "Баталгаажуулах"
 #: assets/dist/admin/chunks/admin-app-lessons.7b257f14885a.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
 #: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 #: assets/dist/admin/chunks/admin-app-webhooks.f6a4a0022e16.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
@@ -23838,7 +23848,7 @@ msgstr "Дууссан гэж тэмдэглэх"
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-feature.89f48c013a92.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "Completed"
 msgstr "Дууссан"
@@ -23866,16 +23876,16 @@ msgstr "Файлыг хаслаа."
 #: assets/dist/admin/chunks/admin-app-automations.6bce45f226dc.js:1
 #: assets/dist/admin/chunks/admin-app-certificates.86bf5cbefcb0.js:1
 #: assets/dist/admin/chunks/admin-app-cohorts.c9be711e77d0.js:1
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/chunks/admin-app-curriculum-compare.860ac955f230.js:1
 #: assets/dist/admin/chunks/admin-app-curriculum-subjects.42d6eb673fe8.js:1
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-review-prompts.138a4d7b0079.js:1
 #: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/assessment/AssessmentSettingsPanel.jsx:654
 #: assets/src/features/learning/LessonChoiceBlock.jsx:410
@@ -24388,9 +24398,9 @@ msgstr ""
 
 #: includes/Gateways/AuthorizeNet/GatewayAuthorizenet.php:114
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #: assets/dist/admin/chunks/admin-app-gamification.1bc919d41a2c.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
@@ -26642,7 +26652,7 @@ msgstr "Сануулга илгээх сурагчийн хэрэглэгчий�
 #. translators: 1: points earned, 2: points possible.
 #: includes/Journal/Service.php:295
 #: assets/dist/admin/chunks/9949.f8d723258702.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, fuzzy, php-format, js-format
 #| msgid "Score: %1$s of %2$s"
 #| msgid_plural ""
@@ -26817,7 +26827,7 @@ msgstr "1-%d тэмдэгттэй сэтгэгдэл бичнэ үү."
 #: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/blocks/math-reference/editor.js:241
@@ -26834,7 +26844,7 @@ msgstr "Хяналт хүлээж буй"
 #: assets/dist/admin/chunks/5706.cbd3d3c9ca68.js:1
 #: assets/dist/admin/chunks/9949.f8d723258702.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ExamPaperDialog.jsx:307
 #: assets/src/features/question-bank/BankPicker.jsx:161
@@ -26881,7 +26891,7 @@ msgstr "Видео"
 
 #: includes/Journal/Service.php:1113 templates/student-hub/journal.php:186
 #: assets/dist/admin/chunks/9949.f8d723258702.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Note"
 msgstr "Тэмдэглэл"
 
@@ -27710,7 +27720,7 @@ msgstr "Дүгнээгүй"
 
 #: includes/Learning/Frontend.php:327 includes/Practice/Frontend.php:223
 #: includes/Schools/SchoolReport.php:253 includes/Skills/Taxonomy.php:33
-#: templates/admin/skill-assessments.php:137
+#: templates/admin/skill-assessments.php:138
 #: templates/student-hub/family-report.php:75
 #: templates/student-hub/skill-compare.php:25
 #: assets/dist/admin/chunks/2177.3035e9c2bfbf.js:1
@@ -27721,7 +27731,7 @@ msgstr "Дүгнээгүй"
 #: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
 #: assets/dist/admin/chunks/9320.ac4094de14f1.js:1
 #: assets/dist/admin/chunks/admin-app-account-hub-report.c9a2506c6480.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
@@ -30105,11 +30115,11 @@ msgstr "Алгасах"
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
 #: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
 #: assets/dist/admin/chunks/admin-app-setup.979c35efb3a7.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 #: assets/dist/admin/chunks/admin-app-webhooks.f6a4a0022e16.js:1
 msgid "Try again"
@@ -31593,7 +31603,7 @@ msgid "Line %d: mark at least one correct option."
 msgstr "%d дүгээр мөр: дор хаяж нэг зөв сонголтыг тэмдэглэнэ үү."
 
 #: includes/Quiz/Exchange/Document.php:66
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "The file is larger than 10 MB."
 msgstr "Файл 10 MB-аас том байна."
 
@@ -31732,7 +31742,7 @@ msgstr "\"%s\" нь http:// эсвэл https://-ээр эхэлсэн вэб х�
 
 #. translators: 1: question number, 2: message
 #: includes/Quiz/Exchange/Document.php:564
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, php-format, js-format
 msgid "Question %1$d: %2$s"
 msgstr "%1$d дугаар асуулт: %2$s"
@@ -32230,7 +32240,7 @@ msgstr "Бүтэн тайлбарыг унших"
 #: assets/dist/admin/chunks/9320.ac4094de14f1.js:1
 #: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/learning/NativeQuestionDetails.jsx:280
@@ -32853,7 +32863,7 @@ msgstr "Багш"
 #: templates/student-hub/workspace.php:131
 #: templates/student-hub/workspace.php:138
 #: assets/dist/admin/chunks/admin-app-account-hub-roster.21247d41f640.js:1
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "Parent"
 msgstr "Эцэг эх"
 
@@ -33476,7 +33486,7 @@ msgstr "%s-ийн хуулбар"
 #: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ExamsPage.jsx:1551
@@ -33936,7 +33946,7 @@ msgstr "Сургалтыг хувилж чадсангүй."
 #: includes/Student/SchoolProgressBook.php:161
 #: includes/Student/SchoolProgressBook.php:164
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Pending review"
 msgstr "Хянахыг хүлээж байна"
 
@@ -35340,7 +35350,7 @@ msgid "This activity cannot be marked complete here."
 msgstr "Энэ үйл ажиллагааг энд дууссан гэж тэмдэглэх боломжгүй."
 
 #: includes/Rest/V1/LessonAuthoringController.php:159
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Choose a syllabus."
 msgstr "Сургалтын хөтөлбөр сонгоно уу."
 
@@ -37625,7 +37635,7 @@ msgstr "Энэ мөрийг хадгалж чадсангүй. Үүнд юу ч 
 #: assets/dist/admin/chunks/6939.0a73f824e3b3.js:1
 #: assets/dist/admin/chunks/9320.ac4094de14f1.js:1
 #: assets/dist/admin/chunks/admin-app-account-hub-report.c9a2506c6480.js:1
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-course-health.ecf121a65945.js:1
 #: assets/dist/admin/chunks/admin-app-gamification.1bc919d41a2c.js:1
 #: assets/dist/admin/chunks/admin-app-progress-book-rollup.879303d29f32.js:1
@@ -37665,8 +37675,8 @@ msgstr "Бүх сургууль"
 #: includes/Schools/SchoolReport.php:253
 #: assets/dist/admin/chunks/admin-app-certificates.86bf5cbefcb0.js:1
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
 msgid "Code"
 msgstr "Код"
@@ -38408,12 +38418,12 @@ msgid "Approve or reject the skill."
 msgstr "Ур чадварыг батлах эсвэл татгалзана уу."
 
 #. translators: %d: most skills.
-#: includes/Skills/ProvenanceReview.php:214
+#: includes/Skills/ProvenanceReview.php:229
 #, php-format
 msgid "Review between 1 and %d skills at a time."
 msgstr "Нэг удаад 1-ээс %d ур чадвар хянана уу."
 
-#: includes/Skills/ProvenanceReview.php:233
+#: includes/Skills/ProvenanceReview.php:248
 msgid "Someone reviewed this skill after you loaded it."
 msgstr "Таныг ачаалсны дараа өөр хүн энэ ур чадварыг хянасан байна."
 
@@ -38622,13 +38632,13 @@ msgstr ""
 "болсон байна."
 
 #: includes/Skills/Taxonomy.php:34
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 msgid "Add skill"
 msgstr "Ур чадвар нэмэх"
 
 #: includes/Skills/Taxonomy.php:35
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
 msgid "Edit skill"
 msgstr "Ур чадвар засах"
@@ -40553,7 +40563,7 @@ msgstr "Захиалга"
 #: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
 #: assets/dist/admin/chunks/admin-app-progress-book-rollup.879303d29f32.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "Actions"
 msgstr "Үйлдлүүд"
@@ -40865,8 +40875,8 @@ msgstr "Товчийн арын өнгө"
 #: includes/WPBakery/Elements/OfferButtonElement.php:148
 #: includes/WPBakery/Elements/OfferButtonElement.php:156
 #: includes/WPBakery/Elements/OfferButtonElement.php:164
-#: templates/admin/skill-assessments.php:166
-#: templates/admin/skill-assessments.php:169
+#: templates/admin/skill-assessments.php:167
+#: templates/admin/skill-assessments.php:170
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/paper/paperBlocks.jsx:377
 msgid "Style"
@@ -41215,8 +41225,8 @@ msgstr "Нууцлалын текстийн үсгийн хэмжээ"
 #: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "All"
 msgstr "Бүгд"
@@ -41592,7 +41602,7 @@ msgstr "Үйл явдал"
 
 #: includes/XApi/AdminPage.php:233
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Attempts"
 msgstr "Оролдлогууд"
 
@@ -42802,7 +42812,7 @@ msgstr "Шинэ %s"
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
 #: assets/dist/admin/chunks/admin-app-gamification.1bc919d41a2c.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-webhooks.f6a4a0022e16.js:1
 #, php-format, js-format
 msgid "Edit %s"
@@ -43801,7 +43811,7 @@ msgstr "Өөрчлөлтгүй"
 #: templates/admin/import-questions.php:17
 #: assets/dist/admin/chunks/admin-app-account-hub-roster.21247d41f640.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Created"
 msgstr "Үүсгэсэн"
 
@@ -43898,7 +43908,7 @@ msgstr "Мөр"
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
 #: assets/dist/admin/chunks/admin-app-certificates.86bf5cbefcb0.js:1
 #: assets/dist/admin/chunks/admin-app-content-hub-overview.e44f87605937.js:1
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
 #: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
@@ -43962,7 +43972,7 @@ msgstr "Мөрүүдийг шалгах"
 #: templates/admin/import-questions.php:160
 #: assets/dist/admin/chunks/admin-app-dashboard-classes.b5e846fd1450.js:1
 #: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ExamsPage.jsx:513
 #: assets/src/features/content-hub/ImportDialog.jsx:373
@@ -44035,7 +44045,18 @@ msgstr ""
 msgid "(a media library image ID or URL) are optional."
 msgstr "(медиа сангийн зургийн ID эсвэл URL) нь заавал биш."
 
+#: templates/admin/skill-assessments.php:36
+#| msgid_plural ""
+msgid "← Quizzes"
+msgstr "← Богино шалгалт"
+
 #: templates/admin/skill-assessments.php:37
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#| msgid_plural ""
+msgid "Create quiz from skills"
+msgstr "Ур чадвараас шалгалт үүсгэх"
+
+#: templates/admin/skill-assessments.php:38
 msgid ""
 "Build a quiz, unit test or course challenge that draws a few approved "
 "questions for each skill you choose. Each attempt gets its own questions, "
@@ -44049,26 +44070,26 @@ msgstr ""
 
 #. translators: 1: assessment title, 2: number of questions, 3: number of
 #. skills
-#: templates/admin/skill-assessments.php:44
+#: templates/admin/skill-assessments.php:45
 #, php-format
 msgid "“%1$s” was created with %2$d questions for %3$d skills."
 msgstr "“%1$s”-г %3$d ур чадварт %2$d асуулттайгаар үүсгэлээ."
 
-#: templates/admin/skill-assessments.php:46
+#: templates/admin/skill-assessments.php:47
 msgid "It is published."
 msgstr "Нийтлэгдсэн."
 
-#: templates/admin/skill-assessments.php:46
+#: templates/admin/skill-assessments.php:47
 msgid "It is a draft: publish it from the quiz editor when you are ready."
 msgstr ""
 "Энэ нь ноорог: бэлэн болмогц богино шалгалтын засварлагчаас нийтэлнэ үү."
 
-#: templates/admin/skill-assessments.php:47
+#: templates/admin/skill-assessments.php:48
 msgid "Open it"
 msgstr "Нээх"
 
 #. translators: %d: number of assessments
-#: templates/admin/skill-assessments.php:58
+#: templates/admin/skill-assessments.php:59
 #, php-format
 msgid "%d assessment was created."
 msgid_plural "%d assessments were created."
@@ -44076,33 +44097,33 @@ msgstr[0] "%d үнэлгээ үүслээ."
 msgstr[1] "%d үнэлгээ үүслээ."
 
 #. translators: 1: questions, 2: skills
-#: templates/admin/skill-assessments.php:64
+#: templates/admin/skill-assessments.php:65
 #, php-format
 msgid "%1$d questions for %2$d skills"
 msgstr "%2$d ур чадварт %1$d асуулт"
 
 #. translators: 1: questions, 2: skills
-#: templates/admin/skill-assessments.php:64
+#: templates/admin/skill-assessments.php:65
 msgid "published"
 msgstr "нийтлэгдсэн"
 
 #. translators: 1: questions, 2: skills
-#: templates/admin/skill-assessments.php:64
+#: templates/admin/skill-assessments.php:65
 #: assets/dist/admin/chunks/5706.cbd3d3c9ca68.js:1
 msgid "draft"
 msgstr "ноорог"
 
-#: templates/admin/skill-assessments.php:69
+#: templates/admin/skill-assessments.php:70
 msgid "Skipped:"
 msgstr "Алгассан:"
 
 #. translators: %s: skill names
-#: templates/admin/skill-assessments.php:77
+#: templates/admin/skill-assessments.php:78
 #, php-format
 msgid "Left out for lack of approved questions: %s."
 msgstr "Батлагдсан асуулт хүрэлцээгүй тул орхисон: %s."
 
-#: templates/admin/skill-assessments.php:80
+#: templates/admin/skill-assessments.php:81
 msgid ""
 "This course uses a learning program. Learners see the new assessments only "
 "after you add them to the program in the course’s learning program editor."
@@ -44110,24 +44131,24 @@ msgstr ""
 "Энэ сургалт суралцах хөтөлбөр ашигладаг. Шинэ үнэлгээнүүдийг сургалтын "
 "суралцах хөтөлбөрийн засварлагчид нэмсний дараа л сурагчид харна."
 
-#: templates/admin/skill-assessments.php:85
+#: templates/admin/skill-assessments.php:86
 msgid "1. Choose a unit (optional)"
 msgstr "1. Бүлэг сонгох (заавал биш)"
 
-#: templates/admin/skill-assessments.php:93
+#: templates/admin/skill-assessments.php:94
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
 msgid "No course"
 msgstr "Сургалтгүй"
 
-#: templates/admin/skill-assessments.php:100
+#: templates/admin/skill-assessments.php:101
 msgid "No unit"
 msgstr "Бүлэггүй"
 
-#: templates/admin/skill-assessments.php:105
+#: templates/admin/skill-assessments.php:106
 msgid "Load"
 msgstr "Ачаалах"
 
-#: templates/admin/skill-assessments.php:107
+#: templates/admin/skill-assessments.php:108
 msgid ""
 "Pick a course first, load it, then pick one of its units and load again to "
 "see the skills it teaches."
@@ -44135,15 +44156,15 @@ msgstr ""
 "Эхлээд сургалт сонгоод ачаална уу, дараа нь түүний бүлгүүдийн нэгийг сонгоод"
 " заадаг ур чадваруудыг нь харахын тулд дахин ачаална уу."
 
-#: templates/admin/skill-assessments.php:108
+#: templates/admin/skill-assessments.php:109
 msgid "2. Find more skills (optional)"
 msgstr "2. Өөр ур чадвар хайх (заавал биш)"
 
-#: templates/admin/skill-assessments.php:110
+#: templates/admin/skill-assessments.php:111
 msgid "Search skills by name or code"
 msgstr "Ур чадварыг нэр эсвэл кодоор хайх"
 
-#: templates/admin/skill-assessments.php:112
+#: templates/admin/skill-assessments.php:113
 #: templates/filters/course-search.php:23 templates/student-hub/library.php:68
 #: templates/student-hub/school.php:183
 #: templates/student-hub/teacher-class.php:52
@@ -44155,7 +44176,7 @@ msgstr "Ур чадварыг нэр эсвэл кодоор хайх"
 #: assets/dist/admin/chunks/admin-app-certificates.86bf5cbefcb0.js:1
 #: assets/dist/admin/chunks/admin-app-cohorts.c9be711e77d0.js:1
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
 #: assets/dist/admin/chunks/admin-app-curriculum-compare.860ac955f230.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-content.8df2cd46b57a.js:1
@@ -44166,7 +44187,7 @@ msgstr "Ур чадварыг нэр эсвэл кодоор хайх"
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
 #: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
@@ -44178,35 +44199,35 @@ msgstr "Ур чадварыг нэр эсвэл кодоор хайх"
 msgid "Search"
 msgstr "Хайх"
 
-#: templates/admin/skill-assessments.php:122
+#: templates/admin/skill-assessments.php:123
 msgid "3. Choose the skills"
 msgstr "3. Ур чадваруудыг сонгох"
 
-#: templates/admin/skill-assessments.php:125
+#: templates/admin/skill-assessments.php:126
 msgid "Skills this unit teaches"
 msgstr "Энэ бүлгийн заадаг ур чадварууд"
 
-#: templates/admin/skill-assessments.php:126
+#: templates/admin/skill-assessments.php:127
 #: templates/student-hub/library.php:70
 msgid "Search results"
 msgstr "Хайлтын үр дүн"
 
-#: templates/admin/skill-assessments.php:137
+#: templates/admin/skill-assessments.php:138
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/learning/AiSkillConnect.jsx:340
 #: assets/src/features/learning/SkillField.jsx:110
 msgid "Use this skill"
 msgstr "Энэ ур чадварыг ашиглах"
 
-#: templates/admin/skill-assessments.php:137
+#: templates/admin/skill-assessments.php:138
 msgid "Different questions available"
 msgstr "Боломжит өөр асуултууд"
 
-#: templates/admin/skill-assessments.php:147
+#: templates/admin/skill-assessments.php:148
 msgid "None yet: approve questions for this skill first."
 msgstr "Одоогоор алга: эхлээд энэ ур чадварын асуултуудыг батална уу."
 
-#: templates/admin/skill-assessments.php:156
+#: templates/admin/skill-assessments.php:157
 msgid ""
 "No skills yet. Load a unit that has lessons with skills, or search for "
 "skills above."
@@ -44214,20 +44235,20 @@ msgstr ""
 "Ур чадвар одоогоор алга. Ур чадвартай хичээлүүдтэй бүлгийг ачаалах эсвэл "
 "дээрээс ур чадвар хайна уу."
 
-#: templates/admin/skill-assessments.php:159
+#: templates/admin/skill-assessments.php:160
 msgid "4. Set it up"
 msgstr "4. Тохируулах"
 
-#: templates/admin/skill-assessments.php:163
+#: templates/admin/skill-assessments.php:164
 msgid "Leave empty to use the style and the first skill."
 msgstr "Хэв маяг болон эхний ур чадварыг ашиглахын тулд хоосон үлдээнэ үү."
 
-#: templates/admin/skill-assessments.php:177
-#: templates/admin/skill-assessments.php:204
+#: templates/admin/skill-assessments.php:178
+#: templates/admin/skill-assessments.php:205
 msgid "Questions per skill"
 msgstr "Ур чадвар тус бүрийн асуулт"
 
-#: templates/admin/skill-assessments.php:178
+#: templates/admin/skill-assessments.php:179
 msgid ""
 "Each skill needs at least this many different questions (not variants of one"
 " another) in the bank."
@@ -44235,38 +44256,38 @@ msgstr ""
 "Ур чадвар бүрт санд дор хаяж ийм тооны өөр асуулт (бие биеийн хувилбар биш) "
 "байх шаардлагатай."
 
-#: templates/admin/skill-assessments.php:181
+#: templates/admin/skill-assessments.php:182
 msgid "Time limit (minutes)"
 msgstr "Хугацааны хязгаар (минут)"
 
-#: templates/admin/skill-assessments.php:182
+#: templates/admin/skill-assessments.php:183
 msgid ""
 "0 means no limit; learners see a guide of one to two minutes per question."
 msgstr ""
 "0 нь хязгааргүй гэсэн үг; сурагчдад асуулт бүрт нэгээс хоёр минут гэсэн "
 "чиглэл харагдана."
 
-#: templates/admin/skill-assessments.php:185
+#: templates/admin/skill-assessments.php:186
 msgid "When it is made"
 msgstr "Үүсгэх үед"
 
-#: templates/admin/skill-assessments.php:187
+#: templates/admin/skill-assessments.php:188
 msgid "Publish it now (otherwise it stays a draft)"
 msgstr "Одоо нийтлэх (эс бөгөөс ноорог хэвээр үлдэнэ)"
 
-#: templates/admin/skill-assessments.php:188
+#: templates/admin/skill-assessments.php:189
 msgid "Add it at the end of the chosen unit"
 msgstr "Сонгосон бүлгийн төгсгөлд нэмэх"
 
-#: templates/admin/skill-assessments.php:192
+#: templates/admin/skill-assessments.php:193
 msgid "Create assessment"
 msgstr "Үнэлгээ үүсгэх"
 
-#: templates/admin/skill-assessments.php:197
+#: templates/admin/skill-assessments.php:198
 msgid "Or: a unit test for every unit of this course"
 msgstr "Эсвэл: энэ сургалтын бүлэг бүрт бүлгийн шалгалт"
 
-#: templates/admin/skill-assessments.php:198
+#: templates/admin/skill-assessments.php:199
 msgid ""
 "Creates one unit test for each unit that does not have one yet, from the "
 "skills its lessons teach, and adds it at the end of the unit. Skills without"
@@ -44278,15 +44299,15 @@ msgstr ""
 "хүрэлцэхгүй ур чадваруудыг орхиж жагсаана. Дараа нь сурагчид бүлэг бүр дээр "
 "Түвшин ахих товч харна."
 
-#: templates/admin/skill-assessments.php:207
+#: templates/admin/skill-assessments.php:208
 msgid "Also create a course challenge from all the skills"
 msgstr "Мөн бүх ур чадвараас сургалтын сорилт үүсгэх"
 
-#: templates/admin/skill-assessments.php:208
+#: templates/admin/skill-assessments.php:209
 msgid "Publish them now (otherwise they stay drafts)"
 msgstr "Одоо нийтлэх (эс бөгөөс ноорог хэвээр үлдэнэ)"
 
-#: templates/admin/skill-assessments.php:209
+#: templates/admin/skill-assessments.php:210
 msgid "Create for every unit"
 msgstr "Бүлэг бүрт үүсгэх"
 
@@ -44395,7 +44416,7 @@ msgstr "Давтамжит захиалгын дэлгэрэнгүй"
 #: templates/checkout/subscription-info.php:110
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Started"
 msgstr "Эхэлсэн"
 
@@ -44907,7 +44928,7 @@ msgstr "Хаягийн 2-р мөр (заавал биш)"
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
 #: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "State"
 msgstr "Аймаг/муж"
 
@@ -45103,18 +45124,18 @@ msgstr "Нүүрний зураг солих"
 #: assets/dist/admin/chunks/admin-app-certificates.86bf5cbefcb0.js:1
 #: assets/dist/admin/chunks/admin-app-cohorts.c9be711e77d0.js:1
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
 #: assets/dist/admin/chunks/admin-app-curriculum-compare.860ac955f230.js:1
 #: assets/dist/admin/chunks/admin-app-curriculum-subjects.42d6eb673fe8.js:1
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
 #: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
 #: assets/dist/admin/chunks/admin-app-gamification.1bc919d41a2c.js:1
 #: assets/dist/admin/chunks/admin-app-lessons.7b257f14885a.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
 #: assets/dist/admin/chunks/admin-app-webhooks.f6a4a0022e16.js:1
 msgid "Edit"
@@ -45947,7 +45968,7 @@ msgstr "Дүгнэсэн: %1$d / %2$d (%3$s)"
 
 #: templates/single-lesson/assignment-submissions.php:74
 #: templates/single-lesson/quiz-review.php:55
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Not passed"
 msgstr "Тэнцээгүй"
 
@@ -46004,7 +46025,7 @@ msgstr "Тэнцэх оноо: "
 
 #: templates/single-lesson/content-assignment.php:101
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "Resources"
 msgstr "Нөөц материал"
 
@@ -46626,7 +46647,7 @@ msgstr "%2$s оноо дотор %1$s"
 #: assets/dist/admin/chunks/admin-app-account-hub-class.3c09dd48ab1c.js:1
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
 #: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/question-editor/QuestionOptionsBar.jsx:26
@@ -47078,8 +47099,8 @@ msgstr "БҮЛЭГ %s"
 #. translators: %d: number of skills.
 #: templates/student-hub/course.php:154 templates/student-hub/course.php:255
 #: templates/student-hub/my-learning.php:85
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/learning/AiSkillConnect.jsx:239
 #, php-format, js-format
@@ -47375,7 +47396,7 @@ msgstr ""
 
 #: templates/student-hub/family-invite.php:32
 #: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Accept"
 msgstr "Зөвшөөрөх"
 
@@ -47796,7 +47817,7 @@ msgstr "Сургалтад ороогүй"
 
 #. translators: 1: folder name, 2: number of posts.
 #: templates/student-hub/journal-folders.php:29
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, php-format, js-format
 msgid "%1$s (%2$d)"
 msgstr "%1$s (%2$d)"
@@ -48380,7 +48401,7 @@ msgstr "Бүх чиглэлийг харуулах"
 #. translators: %d: number of courses.
 #: templates/student-hub/library.php:86 templates/subjects/browser.php:77
 #: assets/dist/admin/chunks/admin-app-certificates.86bf5cbefcb0.js:1
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, php-format, js-format
 msgid "%d course"
 msgid_plural "%d courses"
@@ -48736,7 +48757,7 @@ msgid "Next activity"
 msgstr "Дараагийн үйл ажиллагаа"
 
 #: templates/student-hub/player.php:39 templates/student-hub/player.php:46
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Course content"
 msgstr "Сургалтын агуулга"
 
@@ -48975,8 +48996,8 @@ msgstr "Анги одоогоор алга. Тайлагналт эхлүүлэ�
 #: assets/dist/admin/chunks/5706.cbd3d3c9ca68.js:1
 #: assets/dist/admin/chunks/admin-app-account-hub.83e78b78cb15.js:1
 #: assets/dist/admin/chunks/admin-app-cohorts.c9be711e77d0.js:1
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Archived"
 msgstr "Архивлагдсан"
 
@@ -49239,7 +49260,7 @@ msgstr "Архивлахыг баталгаажуулах"
 
 #: templates/student-hub/school.php:116
 #: templates/student-hub/teacher-work.php:48
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-review-prompts.138a4d7b0079.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 msgid "Archive"
@@ -49273,10 +49294,10 @@ msgstr "Ангийн нэр"
 #: assets/dist/admin/chunks/admin-app-account-hub.83e78b78cb15.js:1
 #: assets/dist/admin/chunks/admin-app-automations.6bce45f226dc.js:1
 #: assets/dist/admin/chunks/admin-app-curriculum-compare.860ac955f230.js:1
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-mastery.91e782f826c2.js:1
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
 msgid "Subject"
 msgstr "Хичээл"
@@ -49770,7 +49791,7 @@ msgstr ""
 "Түвшнүүд нь Khan-ы эзэмшилтийн нэрсийг ашигладаг бөгөөд дүнгээс тусдаа."
 
 #: templates/student-hub/skill-legend.php:13
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-mastery.91e782f826c2.js:1
 msgid "Mastery levels"
 msgstr "Эзэмшилтийн түвшнүүд"
@@ -49828,7 +49849,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-account-hub.83e78b78cb15.js:1
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-classes.b5e846fd1450.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-feature.89f48c013a92.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-mastery.91e782f826c2.js:1
@@ -51315,11 +51336,11 @@ msgstr ""
 #: assets/dist/admin/admin-app.js:2
 #: assets/dist/admin/chunks/3101.b8d280a6a22c.js:1
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #: assets/dist/admin/chunks/admin-app-curriculum-subjects.42d6eb673fe8.js:1
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #: assets/dist/admin/chunks/admin-app-lessons.7b257f14885a.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
@@ -51342,6 +51363,7 @@ msgstr "Байршлын сонголтыг шүүх"
 
 #: assets/dist/admin/admin-app.js:2
 #: assets/dist/admin/chunks/admin-app-curriculum-compare.860ac955f230.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
 msgid "Compare syllabuses"
 msgstr "Хичээлийн хөтөлбөрүүдийг харьцуулах"
@@ -51872,7 +51894,7 @@ msgstr ""
 "тэнд өөрчилнө үү."
 
 #: assets/dist/admin/chunks/675.428574891a97.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Model"
 msgstr "Модель"
 
@@ -52151,7 +52173,7 @@ msgstr "Хадгалагдлаа. Нийт дүнг дахин тооцоолл�
 #: assets/dist/admin/chunks/2521.9c007040326d.js:1
 #: assets/dist/admin/chunks/7045.6dfa48349e68.js:1
 #: assets/dist/admin/chunks/9949.f8d723258702.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, js-format
 msgid "%1$s — %2$s"
 msgstr "%1$s — %2$s"
@@ -52259,7 +52281,7 @@ msgstr "Энэ дүнгийн өөрчлөлтүүд, шинэ нь эхэндэ
 #: assets/dist/admin/chunks/2521.9c007040326d.js:1
 #: assets/dist/admin/chunks/7045.6dfa48349e68.js:1
 #: assets/dist/admin/chunks/admin-app-automations.6bce45f226dc.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "When"
 msgstr "Хэзээ"
 
@@ -52272,7 +52294,7 @@ msgstr "Хэн"
 #: assets/dist/admin/chunks/2164.c6d180852a9b.js:1
 #: assets/dist/admin/chunks/2521.9c007040326d.js:1
 #: assets/dist/admin/chunks/7045.6dfa48349e68.js:1
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 msgid "Change"
 msgstr "Өөрчлөх"
 
@@ -52280,7 +52302,7 @@ msgstr "Өөрчлөх"
 #: assets/dist/admin/chunks/2521.9c007040326d.js:1
 #: assets/dist/admin/chunks/7045.6dfa48349e68.js:1
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Reason"
 msgstr "Шалтгаан"
 
@@ -52494,7 +52516,7 @@ msgstr "Дутуу ажилтай сурагчид"
 #: assets/dist/admin/chunks/6939.0a73f824e3b3.js:1
 #: assets/dist/admin/chunks/9320.ac4094de14f1.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Waiting for grading"
 msgstr "Дүгнэхийг хүлээж байна"
 
@@ -52591,12 +52613,12 @@ msgid "Loading syllabuses…"
 msgstr "Хичээлийн хөтөлбөрүүдийг ачаалж байна…"
 
 #: assets/dist/admin/chunks/3101.b8d280a6a22c.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Syllabus"
 msgstr "Хичээлийн хөтөлбөр"
 
 #: assets/dist/admin/chunks/3101.b8d280a6a22c.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
 msgid "Choose a syllabus"
 msgstr "Хичээлийн хөтөлбөр сонгох"
@@ -52855,7 +52877,7 @@ msgstr "Харагдацын нэр"
 
 #: assets/dist/admin/chunks/5523.37fddbf1b1df.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-progress-book-embed.cec3b5193f5c.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 msgid "Save"
@@ -53077,13 +53099,13 @@ msgid "%d skills found."
 msgstr "%d ур чадвар олдлоо."
 
 #: assets/dist/admin/chunks/5706.cbd3d3c9ca68.js:1
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
 msgid "No skills found."
 msgstr "Ур чадвар олдсонгүй."
 
 #: assets/dist/admin/chunks/5706.cbd3d3c9ca68.js:1
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, js-format
 msgid "Add %s"
 msgstr "%s нэмэх"
@@ -53793,7 +53815,7 @@ msgstr "Юу ч өөрчлөгдөөгүй."
 #: assets/dist/admin/chunks/admin-app-gamification.1bc919d41a2c.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
 msgid "Discard changes"
 msgstr "Өөрчлөлтийг цуцлах"
@@ -54149,7 +54171,7 @@ msgstr "Сервер богино шалгалтын буруу өгөгдөл �
 #: assets/dist/admin/chunks/9834.d1a9a9cefda8.js:1
 #: assets/dist/admin/chunks/9836.dccd4288af17.js:1
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "Needs grading"
 msgstr "Дүгнэх шаардлагатай"
@@ -54158,7 +54180,7 @@ msgstr "Дүгнэх шаардлагатай"
 #: assets/dist/admin/chunks/9836.dccd4288af17.js:1
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Trash"
 msgstr "Хогийн сав"
 
@@ -54377,7 +54399,7 @@ msgid "Add a voice note (optional)"
 msgstr "Хаягийн 2-р мөр (заавал биш)"
 
 #: assets/dist/admin/chunks/9949.f8d723258702.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Approve"
 msgstr "Батлах"
 
@@ -54394,7 +54416,7 @@ msgid "Send back with comment"
 msgstr ""
 
 #: assets/dist/admin/chunks/9949.f8d723258702.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, fuzzy, js-format
 #| msgid "Part %1$s (out of %2$s)"
 #| msgid_plural ""
@@ -54447,7 +54469,7 @@ msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-account-hub-class.3c09dd48ab1c.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "Find a course"
@@ -54606,7 +54628,7 @@ msgstr "Нэмэх дүр"
 
 #: assets/dist/admin/chunks/admin-app-account-hub-class.3c09dd48ab1c.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-feature.89f48c013a92.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "Search students"
 msgstr "Сурагч хайх"
@@ -54731,7 +54753,7 @@ msgid "Invited: %s"
 msgstr "Урьсан: %s"
 
 #: assets/dist/admin/chunks/admin-app-account-hub-guardians.baa62b1aeb4a.js:1
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "Unlink"
 msgstr "Холбоос салгах"
 
@@ -54842,7 +54864,7 @@ msgstr "Холбогдсон хүүхдүүд"
 
 #: assets/dist/admin/chunks/admin-app-account-hub-parents.a69ab6d84036.js:1
 #: assets/dist/admin/chunks/admin-app-certificates.86bf5cbefcb0.js:1
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 #, js-format
 msgid "%1$s (%2$s)"
@@ -55277,7 +55299,7 @@ msgstr "Хүлээн авагч"
 
 #: assets/dist/admin/chunks/admin-app-account-hub-roster.21247d41f640.js:1
 #: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Accepted"
 msgstr "Хүлээн авсан"
 
@@ -55820,11 +55842,11 @@ msgstr "%s тохиргоо"
 
 #: assets/dist/admin/chunks/admin-app-addon-settings.36168e09dde2.js:1
 #: assets/dist/admin/chunks/admin-app-automations.6bce45f226dc.js:1
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-site-health.4f38ef490413.js:1
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-webhooks.f6a4a0022e16.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/dist/admin/question-player-block.js:1
@@ -55909,7 +55931,7 @@ msgstr "%s-г доош зөөх"
 #. translators: %s: selected letters.
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
 #: assets/dist/admin/chunks/admin-app-automations.6bce45f226dc.js:1
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/chunks/admin-app-curriculum-compare.860ac955f230.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-review-prompts.138a4d7b0079.js:1
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:1
@@ -55949,10 +55971,10 @@ msgid "Add a link"
 msgstr "Холбоос нэмэх"
 
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Searching…"
 msgstr "Хайж байна…"
 
@@ -55975,7 +55997,7 @@ msgid "Nothing else matches."
 msgstr "Өөр тохирох зүйл алга."
 
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/learning/NativeLessonSettings.jsx:787
 msgid "Prerequisites"
@@ -56240,7 +56262,7 @@ msgstr "Энэ даалгаварт оруулсан өөрчлөлт хадга
 
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
 #: assets/dist/admin/chunks/admin-app-certificates.86bf5cbefcb0.js:1
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
 #: assets/dist/admin/chunks/admin-app-curriculum-subjects.42d6eb673fe8.js:1
@@ -56303,7 +56325,7 @@ msgstr "%s-ийн илгээлтүүд"
 
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, js-format
 msgid "Move %s to the trash"
 msgstr "%s-г хогийн саванд хийх"
@@ -56340,7 +56362,7 @@ msgstr "%s-г хогийн саванд хийлээ."
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Move to trash"
 msgstr "Хогийн саванд хийх"
 
@@ -56412,7 +56434,7 @@ msgstr "%s-ийн илгээлт"
 
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
 #: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "Submitted"
 msgstr "Илгээсэн"
@@ -56523,7 +56545,7 @@ msgid "Only for these assignments"
 msgstr "Зөвхөн эдгээр даалгаварт"
 
 #: assets/dist/admin/chunks/admin-app-automations.6bce45f226dc.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, js-format
 msgid "#%d"
 msgstr "#%d"
@@ -56559,7 +56581,7 @@ msgstr "Шинэ дүрэм"
 
 #: assets/dist/admin/chunks/admin-app-automations.6bce45f226dc.js:1
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Enter a subject."
 msgstr "Гарчиг оруулна уу."
 
@@ -56596,7 +56618,7 @@ msgstr "Дурын."
 #: assets/dist/admin/chunks/admin-app-automations.6bce45f226dc.js:1
 #: assets/dist/admin/chunks/admin-app-content-bank.e21c046d544e.js:1
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-people.13c165f27e97.js:1
 msgid "Add"
 msgstr "Нэмэх"
@@ -57370,7 +57392,7 @@ msgid "The server returned invalid group data."
 msgstr "Сервер бүлгийн буруу өгөгдөл буцаалаа."
 
 #: assets/dist/admin/chunks/admin-app-cohorts.c9be711e77d0.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Running"
 msgstr "Явагдаж байна"
 
@@ -57385,7 +57407,7 @@ msgid "Edit group"
 msgstr "Бүлэг засах"
 
 #: assets/dist/admin/chunks/admin-app-cohorts.c9be711e77d0.js:1
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/question-editor/InteractiveEditors.jsx:711
@@ -58137,7 +58159,7 @@ msgid "Last payment"
 msgstr "Сүүлийн төлбөр"
 
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Cancelled"
 msgstr "Цуцлагдсан"
 
@@ -58584,40 +58606,40 @@ msgid_plural "%d items shown."
 msgstr[0] "%d зүйл харуулж байна."
 msgstr[1] "%d зүйл харуулж байна."
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #, js-format
 msgid "Search %s by name"
 msgstr "%s-г нэрээр хайх"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "Find skills"
 msgstr "Ур чадвар хайх"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "No matching skills."
 msgstr "Тохирох ур чадвар алга."
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid ""
 "Search returns up to 20 matches. Refine the name to find another skill."
 msgstr ""
 "Хайлт 20 хүртэлх тохирлыг буцаана. Өөр ур чадвар олохын тулд нэрээ "
 "нарийвчилна уу."
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "English"
 msgstr "Англи"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "Mongolian"
 msgstr "Монгол"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "Loading skill…"
 msgstr "Ур чадварыг ачаалж байна…"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid ""
 "Loaded the latest skill. Your unsaved edits were kept; review them and save "
 "again."
@@ -58625,28 +58647,28 @@ msgstr ""
 "Ур чадварын сүүлийн хувилбарыг ачааллаа. Хадгалаагүй засварууд хэвээр байна;"
 " хянаад дахин хадгална уу."
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "Reload latest and keep my edits"
 msgstr "Сүүлийн хувилбарыг ачаалж, засваруудаа хадгалах"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "Discard unsaved skill edits?"
 msgstr "Ур чадварын хадгалаагүй засварыг цуцлах уу?"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/chunks/admin-app-curriculum-subjects.42d6eb673fe8.js:1
 msgid "Discard edits"
 msgstr "Засварыг цуцлах"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "Learning objective"
 msgstr "Суралцахуйн зорилт"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "Full learning objective"
 msgstr "Суралцахуйн бүрэн зорилт"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid ""
 "Leave empty to show learners the description, or the name when there is no "
 "description."
@@ -58654,38 +58676,38 @@ msgstr ""
 "Сурагчдад тайлбарыг, тайлбар байхгүй бол нэрийг харуулахын тулд хоосон "
 "үлдээнэ үү."
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #, js-format
 msgid "%s translation"
 msgstr "%s орчуулга"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #, js-format
 msgid "Name (%s)"
 msgstr "Нэр (%s)"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #, js-format
 msgid "Objective (%s)"
 msgstr "Зорилт (%s)"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #, js-format
 msgid "Notes (%s)"
 msgstr "Тэмдэглэл (%s)"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid ""
 "Review the suggested translation; it is saved only when you save the skill."
 msgstr ""
 "Санал болгосон орчуулгыг хянана уу; ур чадварыг хадгалах үед л хадгалагдана."
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #, js-format
 msgid "Suggest %s translation"
 msgstr "%s орчуулга санал болгох"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid ""
 "Allow public catalogue practice from approved personal and site-bank "
 "questions"
@@ -58693,126 +58715,131 @@ msgstr ""
 "Батлагдсан хувийн болон сайтын сангийн асуултуудаас нийтийн каталогийн "
 "дасгал хийхийг зөвшөөрөх"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "Only an administrator can change public practice."
 msgstr "Зөвхөн администратор нийтийн дасгалыг өөрчилж чадна."
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #, js-format
 msgid "Linked lessons: %d"
 msgstr "Холбогдсон хичээл: %d"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #, js-format
 msgid "Linked courses: %d"
 msgstr "Холбогдсон сургалт: %d"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #, js-format
 msgid "Mapped questions: %d"
 msgstr "Холбосон асуулт: %d"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "Manage lesson and course links"
 msgstr "Хичээл болон сургалтын холбоосыг удирдах"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "Save or discard your edits before managing links."
 msgstr "Холбоос удирдахаас өмнө засваруудаа хадгалах эсвэл цуцлана уу."
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "Save skill"
 msgstr "Ур чадвар хадгалах"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "Lesson and course links"
 msgstr "Хичээл болон сургалтын холбоосууд"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "Content type"
 msgstr "Агуулгын төрөл"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "Show linked content only"
 msgstr "Зөвхөн холбогдсон агуулгыг харуулах"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "Search content"
 msgstr "Агуулга хайх"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "Loading content…"
 msgstr "Агуулгыг ачаалж байна…"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "No editable content found."
 msgstr "Засах боломжтой агуулга олдсонгүй."
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "Editable content"
 msgstr "Засах боломжтой агуулга"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "Skill link updated."
 msgstr "Ур чадварын холбоос шинэчлэгдлээ."
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "Link skill"
 msgstr "Ур чадвар холбох"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid ""
 "Manage the skills students learn across your curriculums, courses and "
 "quizzes. Search for a skill or add a new one."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
 msgid "Loading skills…"
 msgstr "Ур чадваруудыг ачаалж байна…"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "Skills library"
 msgstr "Ур чадварын сан"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "Skills list"
 msgstr "Ур чадварын жагсаалт"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "Search skills by name"
 msgstr "Ур чадварыг нэрээр хайх"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
+#| msgid_plural ""
+msgid "Where used"
+msgstr "Хаана ашиглагдсан"
+
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "Links"
 msgstr "Холбоосууд"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Restore"
 msgstr "Сэргээх"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "Skill saved."
 msgstr "Ур чадвар хадгалагдлаа."
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "Restore skill"
 msgstr "Ур чадварыг сэргээх"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "Archive skill"
 msgstr "Ур чадварыг архивлах"
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "Archiving preserves existing learning records and links."
 msgstr "Архивлах нь одоо байгаа суралцахуйн бичлэг, холбоосуудыг хадгална."
 
-#: assets/dist/admin/chunks/admin-app-content-hub.f5ba7b3a91d0.js:1
+#: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 msgid "Skill status updated."
 msgstr "Ур чадварын төлөв шинэчлэгдлээ."
 
@@ -58947,7 +58974,7 @@ msgid "New unit"
 msgstr "Шинэ бүлэг"
 
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, fuzzy, js-format
 #| msgid "Expand"
 #| msgid_plural ""
@@ -58955,7 +58982,7 @@ msgid "Expand %s"
 msgstr "Дэлгэх"
 
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, fuzzy, js-format
 #| msgid "Collapse"
 #| msgid_plural ""
@@ -59095,7 +59122,7 @@ msgid "%1$d of %2$d questions"
 msgstr "%1$s (%2$d асуулт)"
 
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, fuzzy
 #| msgid "No curriculum items yet."
 #| msgid_plural ""
@@ -59823,18 +59850,18 @@ msgstr "%s-г ноорог болгон сэргээлээ."
 
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, js-format
 msgid "Restore %s"
 msgstr "%s-г сэргээх"
 
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Delete permanently"
 msgstr "Бүрмөсөн устгах"
 
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, js-format
 msgid "Delete %s permanently"
 msgstr "%s-г бүрмөсөн устгах"
@@ -59986,7 +60013,7 @@ msgid "New roadmap"
 msgstr "Шинэ замын зураг"
 
 #: assets/dist/admin/chunks/admin-app-curriculum-compare.860ac955f230.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Enter a name of 1 to 190 characters."
 msgstr "1-190 тэмдэгттэй нэр оруулна уу."
 
@@ -60063,7 +60090,7 @@ msgid "Shared skills"
 msgstr "Хуваалцсан ур чадварууд"
 
 #: assets/dist/admin/chunks/admin-app-curriculum-compare.860ac955f230.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "New shared skill"
 msgstr "Шинэ хуваалцсан ур чадвар"
 
@@ -60231,62 +60258,62 @@ msgid "Remove group"
 msgstr "Бүлгийг хасах"
 
 #: assets/dist/admin/chunks/admin-app-curriculum-compare.860ac955f230.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid ""
 "Use at most 2000 characters for the scope and 100 for the topic and subject."
 msgstr ""
 "Хамрах хүрээнд дээд тал нь 2000, сэдэв болон хичээлд 100 тэмдэгт ашиглана "
 "уу."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-mastery.91e782f826c2.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-review-sets.ae15fa5c3dd2.js:1
 msgid "no evidence yet"
 msgstr "нотолгоо хараахан алга"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-mastery.91e782f826c2.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-review-sets.ae15fa5c3dd2.js:1
 #, js-format
 msgid "below %d%%"
 msgstr "%d%%-иас доош"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-mastery.91e782f826c2.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-review-sets.ae15fa5c3dd2.js:1
 #, js-format
 msgid "%1$d–%2$d%%"
 msgstr "%1$d–%2$d%%"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-mastery.91e782f826c2.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-review-sets.ae15fa5c3dd2.js:1
 #, js-format
 msgid "%d%% and above"
 msgstr "%d%% ба түүнээс дээш"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #, fuzzy, js-format
 #| msgid "%1$s (%2$d%%)"
 #| msgid_plural ""
 msgid "%1$s · %2$d%%"
 msgstr "%1$s · %2$d%%"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #, fuzzy, js-format
 #| msgid "%1$s · %2$d %3$s"
 #| msgid_plural ""
 msgid "%1$s · average %2$d%%"
 msgstr "%1$s · дундаж %2$d%%"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #, fuzzy, js-format
 #| msgid "%1$s (ID: %2$s)"
 #| msgid_plural ""
 msgid "%1$s: %2$s."
 msgstr "%1$s: %2$s."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #, fuzzy, js-format
 #| msgctxt "display name"
 #| msgid "%1$s %2$s"
@@ -60294,54 +60321,54 @@ msgstr "%1$s: %2$s."
 msgid "%1$s %2$d"
 msgstr "%1$s %2$d"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #, fuzzy, js-format
 #| msgid "%1$s: %2$s · requirement %3$s %4$s"
 #| msgid_plural ""
 msgid "%1$s: %2$s. Learners: %3$s (of %4$d)."
 msgstr "%1$s: %2$s. Сурагчид: %3$s (%4$d-ээс)."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #, fuzzy
 msgid "Find a learner, class or school"
 msgstr "Сурагч, анги эсвэл сургууль хайх"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #, fuzzy
 #| msgid "Whether the current user may delete it."
 #| msgid_plural ""
 msgid "Keep the current selection"
 msgstr "Одоогийн сонголтыг хадгалах"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #, fuzzy
 #| msgid "Classes without a school"
 #| msgid_plural ""
 msgid "Classes and schools"
 msgstr "Ангиуд ба сургуулиуд"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #, fuzzy, js-format
 #| msgid "Showing %1$d of %2$d."
 #| msgid_plural ""
 msgid "Showing %1$d of %2$d; type to narrow the list."
 msgstr "%2$d-ээс %1$d-г харуулж байна; жагсаалтыг нарийсгахын тулд бичнэ үү."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #, fuzzy, js-format
 #| msgid "Use at most %d characters."
 #| msgid_plural ""
 msgid "Type at least %d characters to find a learner."
 msgstr "Сурагч хайхын тулд дор хаяж %d тэмдэгт бичнэ үү."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #, fuzzy
 #| msgid "No quizzes you can edit match."
 #| msgid_plural ""
 msgid "No learner you can see matches."
 msgstr "Таны харах боломжтой сурагчдаас тохирох нь алга."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #, fuzzy, js-format
 msgid ""
 "Each skill shows the average of %d learner; learners without evidence count "
@@ -60356,105 +60383,105 @@ msgstr[1] ""
 "Ур чадвар бүр %d сурагчийн дунджийг харуулна; нотолгоогүй сурагчдыг 0%% гэж "
 "тооцно."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #, fuzzy, js-format
 #| msgid "Only the first %d courses are listed."
 #| msgid_plural ""
 msgid "Only the first %1$d of %2$d learners are counted."
 msgstr "%2$d сурагчаас зөвхөн эхний %1$d-г тооцсон."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #, fuzzy
 #| msgid "Loading the transcript…"
 #| msgid_plural ""
 msgid "Open the transcript"
 msgstr "Дүнгийн хуулбарыг нээх"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #, fuzzy
 #| msgid "Open the student"
 #| msgid_plural ""
 msgid "Open the student report"
 msgstr "Сурагчийн тайланг нээх"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #, fuzzy
 msgid "Open skill mastery in the progress book"
 msgstr "Ур чадварын эзэмшилтийг ахицын дэвтэрт нээх"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #, fuzzy
 #| msgid "Learning and mastery"
 #| msgid_plural ""
 msgid "Learner mastery"
 msgstr "Сурагчийн эзэмшилт"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #, fuzzy
 #| msgid "Learning and mastery"
 #| msgid_plural ""
 msgid "Show learner mastery"
 msgstr "Сурагчийн эзэмшилтийг харуулах"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #, fuzzy
 msgid "Mark each skill with the mastery level of a learner, class or school."
 msgstr ""
 "Ур чадвар бүрийг сурагч, анги эсвэл сургуулийн эзэмшилтийн түвшнээр "
 "тэмдэглэнэ."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #, fuzzy, js-format
 #| msgid "Showing %s course."
 #| msgid_plural "Showing all %s courses."
 msgid "Showing %s"
 msgstr "Харуулж буй: %s"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #, fuzzy
 #| msgid "Your selections"
 #| msgid_plural ""
 msgid "Showing your selection"
 msgstr "Таны сонголтыг харуулж байна"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #, fuzzy
 #| msgid "Loading skill mastery…"
 #| msgid_plural ""
 msgid "Loading learner mastery…"
 msgstr "Сурагчийн эзэмшилтийг ачаалж байна…"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #, js-format
 msgid "%1$s needs %2$s, which is taught later."
 msgstr "%1$s-д хожим заадаг %2$s шаардлагатай."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #, js-format
 msgid "%1$s builds on %2$s, which ends four or more levels earlier."
 msgstr ""
 "%1$s нь дөрөв ба түүнээс дээш түвшний өмнө дуусдаг %2$s дээр суурилна."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #, js-format
 msgid ""
 "%s has no prerequisites although it is not in the first level of its domain."
 msgstr ""
 "%s нь хүрээнийхээ эхний түвшинд биш боловч урьдчилсан нөхцөлгүй байна."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #, fuzzy, js-format
 #| msgid "%1$d of %2$d skills at Proficient or above"
 #| msgid_plural ""
 msgid "%1$d of %2$d Proficient or above"
 msgstr "%2$d-ээс %1$d нь Чадвартай буюу түүнээс дээш"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #, js-format
 msgid "%s (taught by the syllabus)"
 msgstr "%s (хичээлийн хөтөлбөрт заадаг)"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #, fuzzy
 #| msgid ""
 #| "See how a subject’s shared skills fit together across domains and levels, "
@@ -60473,89 +60500,95 @@ msgstr ""
 "зориулагдсан; ур чадвар байршуулах, холбоос засахыг хөтөлбөрийн "
 "администраторууд хөтөлбөрийн ажлын орчинд хийнэ."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 msgid "Loading subjects…"
 msgstr "Хичээлүүдийг ачаалж байна…"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 msgid "No subject has shared skills or syllabuses yet."
 msgstr ""
 "Аль ч хичээлд одоогоор хуваалцсан ур чадвар эсвэл хичээлийн хөтөлбөр алга."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
+#| msgid_plural ""
+msgid "Add skills in Curriculum"
+msgstr "Хөтөлбөрт ур чадвар нэмэх"
+
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Choose a subject"
 msgstr "Хичээл сонгох"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #, js-format
 msgid "%1$s (%2$d skills)"
 msgstr "%1$s (%2$d ур чадвар)"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 msgid "Syllabus coverage"
 msgstr "Хичээлийн хөтөлбөрийн хамралт"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 msgid "Show map"
 msgstr "Зураг харуулах"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 msgid "Loading the skill map…"
 msgstr "Ур чадварын зургийг ачаалж байна…"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #, js-format
 msgid "%1$s: %2$d objectives, %3$d not mapped to a shared skill."
 msgstr "%1$s: %2$d зорилт, %3$d нь хуваалцсан ур чадвартай холбогдоогүй."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 msgid "Shared skills by domain and starting level"
 msgstr "Хүрээ болон эхлэх түвшнээр хуваалцсан ур чадварууд"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Domain"
 msgstr "Хүрээ"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 msgid "No skill of this subject has a domain and level yet."
 msgstr "Энэ хичээлийн аль ч ур чадвар одоогоор хүрээ, түвшингүй байна."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 msgid "Selected skill"
 msgstr "Сонгосон ур чадвар"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #, js-format
 msgid "Code: %1$s. Levels %2$d to %3$d."
 msgstr "Код: %1$s. Түвшин %2$d-%3$d."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 msgid "Builds on:"
 msgstr "Суурилах:"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 msgid "a skill of another subject"
 msgstr "өөр хичээлийн ур чадвар"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 msgid "nothing"
 msgstr "юу ч үгүй"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 msgid "Needed by:"
 msgstr "Шаардах:"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 msgid "Not placed yet"
 msgstr "Одоогоор байршуулаагүй"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 msgid "Link checks"
 msgstr "Холбоосын шалгалт"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-map.cad4175727ac.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 msgid "No problems found in the links."
 msgstr "Холбоосуудад асуудал олдсонгүй."
 
@@ -60749,38 +60782,38 @@ msgstr "Профайлыг хасах уу?"
 msgid "Skills keep their subject. The curriculum subject is not deleted."
 msgstr "Ур чадварууд хичээлээ хадгална. Хөтөлбөрийн хичээл устгагдахгүй."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, js-format
 msgid "Delete “%s”?"
 msgstr "“%s”-г устгах уу?"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 msgid "Checking what this deletion affects…"
 msgstr "Энэ устгал юунд нөлөөлөхийг шалгаж байна…"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 msgid "Review again"
 msgstr "Дахин хянах"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, js-format
 msgid "This item has %d child."
 msgid_plural "This item has %d children."
 msgstr[0] "Энэ зүйл %d дэд зүйлтэй."
 msgstr[1] "Энэ зүйл %d дэд зүйлтэй."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 msgid "Move its children up one level and delete only this item"
 msgstr "Дэд зүйлсийг нэг түвшин дээш зөөж, зөвхөн энэ зүйлийг устгах"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, js-format
 msgid "Delete this item and everything under it (%d item in total)"
 msgid_plural "Delete this item and everything under it (%d items in total)"
 msgstr[0] "Энэ зүйл болон доорх бүх зүйлийг устгах (нийт %d зүйл)"
 msgstr[1] "Энэ зүйл болон доорх бүх зүйлийг устгах (нийт %d зүйл)"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, js-format
 msgid ""
 "%d link to courses, skills, question banks or exams will be removed. The "
@@ -60795,11 +60828,11 @@ msgstr[1] ""
 "Сургалт, ур чадвар, асуултын сан эсвэл шалгалттай %d холбоос хасагдана. "
 "Агуулга өөрөө устгагдахгүй."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 msgid "No content is linked here."
 msgstr "Энд холбогдсон агуулга алга."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, js-format
 msgid "%d skill group will be deleted. Its skills stay in the skill library."
 msgid_plural ""
@@ -60811,7 +60844,7 @@ msgstr[1] ""
 "%d ур чадварын бүлэг устгагдана. Тэдгээрийн ур чадварууд ур чадварын санд "
 "үлдэнэ."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 msgid ""
 "The syllabus’s course is kept as it is; delete it separately if it is no "
 "longer needed."
@@ -60819,49 +60852,49 @@ msgstr ""
 "Хичээлийн хөтөлбөрийн сургалт хэвээр үлдэнэ; шаардлагагүй бол тусад нь "
 "устгана уу."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 msgid "Delete branch"
 msgstr "Салбарыг устгах"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 msgid "Delete item"
 msgstr "Зүйлийг устгах"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, fuzzy
 #| msgid "Unavailable content"
 #| msgid_plural ""
 msgid "Unavailable item"
 msgstr "Боломжгүй агуулга"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, fuzzy, js-format
 #| msgid "Remove %s from this course"
 #| msgid_plural ""
 msgid "Remove %s from this item"
 msgstr "%s-г энэ сургалтаас хасах"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/SkillPicker.jsx:351
 msgid "Code (optional)"
 msgstr "Код (заавал биш)"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, fuzzy
 #| msgid "The learner could not be added."
 #| msgid_plural ""
 msgid "The skill could not be added."
 msgstr "Сурагчийг нэмж чадсангүй."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, fuzzy
 #| msgid "No skills linked yet."
 #| msgid_plural ""
 msgid "No skills here yet."
 msgstr "Одоогоор ур чадвар холбоогүй байна."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/learning/NativeSkillConnections.jsx:70
 #, fuzzy
@@ -60870,175 +60903,175 @@ msgstr "Одоогоор ур чадвар холбоогүй байна."
 msgid "Skills could not be loaded."
 msgstr "Тохиргоог ачаалж чадсангүй."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, js-format
 msgid "%d skill under this item."
 msgid_plural "%d skills under this item."
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, fuzzy
 #| msgid "Import an exam"
 #| msgid_plural ""
 msgid "Import and more"
 msgstr "Шалгалт импортлох"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 msgid "No skill groups here yet. Add a group, then add skills to it."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, fuzzy, js-format
 #| msgid "Class of the group."
 #| msgid_plural ""
 msgid "Take %s out of this group"
 msgstr "Бүлгийн анги."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, fuzzy
 #| msgid "No skills in this subject"
 #| msgid_plural ""
 msgid "No skills in this group."
 msgstr "Энэ чиглэлд ур чадвар алга"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
 msgid "Add skill group"
 msgstr "Ур чадварын бүлэг нэмэх"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, fuzzy, js-format
 #| msgid "Add a skill"
 #| msgid_plural ""
 msgid "Add a skill to %s"
 msgstr "Ур чадвар нэмэх"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, fuzzy
 #| msgid "Filter curriculum"
 #| msgid_plural ""
 msgid "Search curriculum"
 msgstr "Хөтөлбөр шүүх"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, fuzzy
 #| msgid "Nothing matches."
 #| msgid_plural ""
 msgid "Nothing matches that search."
 msgstr "Тохирох зүйл алга."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 msgid "Show less"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, fuzzy
 #| msgid "Show Sort"
 #| msgid_plural ""
 msgid "Show more"
 msgstr "Эрэмбэлэлт харуулах"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, fuzzy
 #| msgid "Question bank and versions"
 #| msgid_plural ""
 msgid "Question banks and quizzes"
 msgstr "Асуултын сан ба хувилбарууд"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 msgid "Where this is"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, fuzzy, js-format
 #| msgid "Pin %s"
 #| msgid_plural ""
 msgid "In %s"
 msgstr "%s-г бэхлэх"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 msgid "Add inside"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 msgid "Delete…"
 msgstr "Устгах…"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 msgid "What this holds"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 msgid ""
 "No courses are placed here. A published course placed here appears in the "
 "student library."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 msgid "Find a course to place here"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, fuzzy
 #| msgid "Question bank"
 #| msgid_plural ""
 msgid "Question banks"
 msgstr "Асуултын сан"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, fuzzy
 #| msgid "The question bank is not installed."
 #| msgid_plural ""
 msgid "No question banks are linked."
 msgstr "Асуултын сан суулгаагүй байна."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, fuzzy
 #| msgid "Find a question"
 #| msgid_plural ""
 msgid "Find a question bank"
 msgstr "Асуулт хайх"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, fuzzy
 #| msgid "Quiz and exam"
 #| msgid_plural ""
 msgid "Quizzes and exams"
 msgstr "Богино шалгалт ба шалгалт"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, fuzzy
 #| msgid "No courses are linked."
 #| msgid_plural ""
 msgid "No quizzes or exams are linked."
 msgstr "Холбогдсон сургалт алга."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, fuzzy
 #| msgid "Find a quiz"
 #| msgid_plural ""
 msgid "Find a quiz or exam"
 msgstr "Богино шалгалт хайх"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 msgid "Edit curriculum item"
 msgstr "Хөтөлбөрийн зүйл засах"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 msgid "Add curriculum item"
 msgstr "Хөтөлбөрийн зүйл нэмэх"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, js-format
 msgid "Inside %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 msgid "At the top level."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 #: assets/dist/admin/interactive-activity-block.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
@@ -61049,12 +61082,12 @@ msgstr ""
 msgid "Kind"
 msgstr "Төрөл"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 msgid "Version"
 msgstr "Хувилбар"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/question-editor/BankAnswerFields.jsx:630
@@ -61062,44 +61095,44 @@ msgstr "Хувилбар"
 msgid "Add item"
 msgstr "Зүйл нэмэх"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 msgid "Loading curriculum…"
 msgstr "Хөтөлбөрийг ачаалж байна…"
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 msgid ""
 "Start with a subject or a syllabus. Topics, skills and courses go inside it."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 msgid "Add the first item"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 msgid "Pick something from the tree"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 msgid ""
 "Open a curriculum, topic or group to see its skills, place courses on it and"
 " link question banks and quizzes."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, fuzzy
 #| msgid "Curriculum item deleted."
 #| msgid_plural ""
 msgid "Curriculum item added."
 msgstr "Хөтөлбөрийн зүйл устгагдлаа."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 #, fuzzy
 #| msgid "Curriculum saved."
 #| msgid_plural ""
 msgid "Curriculum item saved."
 msgstr "Хөтөлбөр хадгалагдлаа."
 
-#: assets/dist/admin/chunks/admin-app-curriculum-workspace.1676d0f4e786.js:1
+#: assets/dist/admin/chunks/admin-app-curriculum-workspace.6dadd74e0f1b.js:1
 msgid "Curriculum item deleted."
 msgstr "Хөтөлбөрийн зүйл устгагдлаа."
 
@@ -61967,7 +62000,7 @@ msgid "Add a class"
 msgstr "Ангид элсэх"
 
 #: assets/dist/admin/chunks/admin-app-dashboard-home.69e0d6648582.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Export"
 msgstr "Экспортлох"
 
@@ -64199,7 +64232,7 @@ msgid "Reconstruction rejected. Learners see the original crop."
 msgstr "Сэргээн байгуулалт татгалзагдлаа. Сурагчид эх тайрсан хэсгийг харна."
 
 #: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Reject"
 msgstr "Татгалзах"
 
@@ -64216,7 +64249,7 @@ msgid "Written (teacher-marked)"
 msgstr "Бичгээр (багш дүгнэнэ)"
 
 #: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Find a skill"
 msgstr "Ур чадвар хайх"
 
@@ -64511,7 +64544,7 @@ msgid "%d questions still need a decision."
 msgstr "%d асуултад шийдвэр гаргах шаардлагатай хэвээр байна."
 
 #: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ExamsPage.jsx:1422
 msgid "Quiz title"
@@ -64665,7 +64698,7 @@ msgid "Accepted, shown instead of the original"
 msgstr "Зөвшөөрсөн, эх хувийн оронд харагдана"
 
 #: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Rejected"
 msgstr "Татгалзсан"
 
@@ -65689,7 +65722,7 @@ msgid "Back to lessons"
 msgstr "Хичээлүүд рүү буцах"
 
 #: assets/dist/admin/chunks/admin-app-lessons.7b257f14885a.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, fuzzy
 #| msgid "Open in the block editor"
 #| msgid_plural ""
@@ -68948,12 +68981,12 @@ msgstr "“%s”-ийг богино шалгалтад нэмэх"
 
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Search quizzes"
 msgstr "Богино шалгалт хайх"
 
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Loading quizzes…"
 msgstr "Богино шалгалтуудыг ачаалж байна…"
 
@@ -69194,7 +69227,7 @@ msgid "Save the question to preview it in the learner player."
 msgstr "Асуултыг сурагчийн тоглуулагчид урьдчилан харахын тулд хадгална уу."
 
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Not set"
 msgstr "Тохируулаагүй"
 
@@ -69361,7 +69394,7 @@ msgid "No versions yet. A version is kept each time the question is saved."
 msgstr "Одоогоор хувилбар алга. Асуултыг хадгалах бүрт хувилбар хадгалагдана."
 
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "By"
 msgstr "Зохиогч"
 
@@ -69930,7 +69963,7 @@ msgid "Detect automatically"
 msgstr "Автоматаар илрүүлэх"
 
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Check file"
 msgstr "Файл шалгах"
 
@@ -70133,7 +70166,7 @@ msgstr[0] "%d дууссан"
 msgstr[1] "%d дууссан"
 
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Selected course"
 msgstr "Сонгосон сургалт"
 
@@ -70186,7 +70219,7 @@ msgid "Newest quiz"
 msgstr "Хамгийн шинэ богино шалгалт"
 
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, js-format
 msgid "%d quiz found."
 msgid_plural "%d quizzes found."
@@ -70211,31 +70244,31 @@ msgid "Last submission"
 msgstr "Сүүлийн илгээлт"
 
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, js-format
 msgid "Attempts for %s"
 msgstr "%s-ийн оролдлогууд"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, fuzzy
 msgid "Score every criterion to fill in the marks."
 msgstr "Оноог бөглөхийн тулд шалгуур үзүүлэлт бүрийг үнэлнэ үү."
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, fuzzy, js-format
 msgid "Rubric score: %1$s of %2$s, which is %3$s of %4$s marks in this quiz."
 msgstr ""
 "Үнэлгээний шалгуурын оноо: %1$s / %2$s, энэ нь энэ богино шалгалтад %3$s / "
 "%4$s оноо."
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, fuzzy, js-format
 #| msgid "Unit for %s"
 #| msgid_plural ""
 msgid "Rubric for %s"
 msgstr "%s-ийн үнэлгээний шалгуур"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, fuzzy
 msgid ""
 "The marks differ from the rubric score, so this breakdown will not be saved."
@@ -70243,162 +70276,162 @@ msgstr ""
 "Оноо нь үнэлгээний шалгуурын онооноос ялгаатай тул энэ задаргаа "
 "хадгалагдахгүй."
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, fuzzy, js-format
 #| msgid "Saved with the lesson"
 #| msgid_plural ""
 msgid "Saved with the current marks: %s."
 msgstr "Одоогийн оноотой хадгалагдсан: %s."
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, js-format
 msgid "Attempt by %s"
 msgstr "%s-ийн оролдлого"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Attempt"
 msgstr "Оролдлого"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Loading attempt…"
 msgstr "Оролдлогыг ачаалж байна…"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Grade attempt"
 msgstr "Оролдлогыг дүгнэх"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Fix the highlighted marks before saving."
 msgstr "Хадгалахаас өмнө тодруулсан оноонуудыг засна уу."
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "There are no changes to save."
 msgstr "Хадгалах өөрчлөлт алга."
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, js-format
 msgid "Marks saved. %d question changed."
 msgid_plural "Marks saved. %d questions changed."
 msgstr[0] "Оноо хадгалагдлаа. %d асуулт өөрчлөгдсөн."
 msgstr[1] "Оноо хадгалагдлаа. %d асуулт өөрчлөгдсөн."
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, js-format
 msgid "Score: %1$s of %2$s"
 msgstr "Оноо: %2$s-аас %1$s"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, js-format
 msgid "(will be about %s after saving)"
 msgstr "(хадгалсны дараа ойролцоогоор %s болно)"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid ""
 "The student has not submitted this attempt yet, so it cannot be graded."
 msgstr "Сурагч энэ оролдлогыг хараахан илгээгээгүй тул дүгнэх боломжгүй."
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid ""
 "This attempt was taken before versioned grading and can only be viewed."
 msgstr ""
 "Энэ оролдлогыг хувилбарт суурилсан дүгнэлтээс өмнө хийсэн тул зөвхөн харах "
 "боломжтой."
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "No answer"
 msgstr "Хариултгүй"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, js-format
 msgid "Marked %1$s of %2$s"
 msgstr "%2$s-ээс %1$s дүгнэсэн"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, js-format
 msgid "Marks by part for %s"
 msgstr "%s-ийн хэсэг тус бүрийн оноо"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, js-format
 msgid "Part %1$s (out of %2$s)"
 msgstr "%1$s-р хэсэг (%2$s-аас)"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, js-format
 msgid "Marks for %1$s (out of %2$s)"
 msgstr "%1$s-ийн оноо (%2$s-аас)"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Grade history"
 msgstr "Дүнгийн түүх"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, js-format
 msgid "%1$s marks by %2$s on %3$s"
 msgstr "%1$s оноо (%2$s, %3$s)"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "a grader"
 msgstr "дүгнэгч"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "automatic grading"
 msgstr "автомат дүгнэлт"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Note (optional)"
 msgstr "Тэмдэглэл (заавал биш)"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Kept with the grade history of the questions you change."
 msgstr "Таны өөрчилсөн асуултуудын дүнгийн түүхэнд хадгалагдана."
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Save marks"
 msgstr "Оноо хадгалах"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "This quiz link is invalid."
 msgstr "Энэ богино шалгалтын холбоос буруу байна."
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Back to quizzes"
 msgstr "Богино шалгалтууд руу буцах"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, js-format
 msgid "Attempts: %s"
 msgstr "Оролдлого: %s"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Loading attempts…"
 msgstr "Оролдлогуудыг ачаалж байна…"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Filter attempts"
 msgstr "Оролдлогуудыг шүүх"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "No attempts found."
 msgstr "Оролдлого олдсонгүй."
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, js-format
 msgid "%d attempt found."
 msgid_plural "%d attempts found."
 msgstr[0] "%d оролдлого олдлоо."
 msgstr[1] "%d оролдлого олдлоо."
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, js-format
 msgid "Review attempt by %s"
 msgstr "%s-ийн оролдлогыг хянах"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "The server returned an invalid quiz file report."
 msgstr "Сервер богино шалгалтын файлын буруу тайлан буцаалаа."
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid ""
 "An OhMyLMS quiz file (*.ohmylms.json) or the older quiz CSV. The file is "
 "checked first; importing always creates a new draft quiz and never changes "
@@ -70408,19 +70441,19 @@ msgstr ""
 " CSV. Файлыг эхлээд шалгана; импорт үргэлж шинэ ноорог богино шалгалт үүсгэх"
 " бөгөөд одоо байгааг хэзээ ч өөрчлөхгүй."
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Quiz file"
 msgstr "Богино шалгалтын файл"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Or paste the file"
 msgstr "Эсвэл файлыг буулгах"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Quiz name (optional)"
 msgstr "Богино шалгалтын нэр (заавал биш)"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid ""
 "Leave empty to use the name in the file. An existing name gets the import "
 "date added."
@@ -70428,44 +70461,44 @@ msgstr ""
 "Файл доторх нэрийг ашиглахын тулд хоосон орхино уу. Давхардсан нэрд "
 "импортолсон огноог нэмнэ."
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "The file or name changed after the check. Check it again."
 msgstr "Шалгасны дараа файл эсвэл нэр өөрчлөгдсөн. Дахин шалгана уу."
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, js-format
 msgid "%1$s: %2$d question, %3$s points. Nothing was created yet."
 msgid_plural "%1$s: %2$d questions, %3$s points. Nothing was created yet."
 msgstr[0] "%1$s: %2$d асуулт, %3$s оноо. Одоогоор юу ч үүсгээгүй."
 msgstr[1] "%1$s: %2$d асуулт, %3$s оноо. Одоогоор юу ч үүсгээгүй."
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, js-format
 msgid "%d questions use randomized numbers."
 msgstr "%d асуулт санамсаргүй тоо ашигладаг."
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Warnings"
 msgstr "Анхааруулга"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, js-format
 msgid "Use at most %d characters for the quiz name."
 msgstr "Богино шалгалтын нэрэнд дээд тал нь %d тэмдэгт ашиглана уу."
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Choose a quiz file or paste its text."
 msgstr "Богино шалгалтын файл сонгох эсвэл текстийг нь буулгана уу."
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Import as a new draft quiz"
 msgstr "Шинэ ноорог богино шалгалт болгон импортлох"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Add quiz"
 msgstr "Богино шалгалт нэмэх"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid ""
 "Set up quizzes, review attempts and grade written answers. Questions are "
 "edited in the question screens."
@@ -70473,27 +70506,27 @@ msgstr ""
 "Богино шалгалтуудыг тохируулж, оролдлогуудыг хянаж, бичгээр өгсөн "
 "хариултуудыг дүгнэнэ үү. Асуултуудыг асуултын дэлгэцүүдэд засна."
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Quizzes list"
 msgstr "Богино шалгалтын жагсаалт"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/quiz-player-block.js:1
 #: assets/src/blocks/quiz-player/index.jsx:101
 #: assets/dist/admin/quiz-player-block.js:128
 msgid "No quizzes found."
 msgstr "Богино шалгалт олдсонгүй."
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, js-format
 msgid "(%d to grade)"
 msgstr "(%d дүгнэх)"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Quiz restored as a draft."
 msgstr "Богино шалгалтыг ноорог болгон сэргээлээ."
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, js-format
 msgid ""
 "Quiz exported. Some questions are unfinished and will be refused on import "
@@ -70502,55 +70535,55 @@ msgstr ""
 "Богино шалгалт экспортлогдлоо. Зарим асуулт дутуу тул засах хүртэл "
 "импортлоход татгалзана: %s"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Quiz exported."
 msgstr "Богино шалгалт экспортлогдлоо."
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, js-format
 msgid "Export %s"
 msgstr "%s экспортлох"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid ""
 "The quiz starts as a draft. Set it up in the settings, then add questions."
 msgstr ""
 "Богино шалгалт ноорог хэлбэрээр эхэлнэ. Тохиргоонд тохируулаад дараа нь "
 "асуултууд нэмнэ үү."
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Create quiz"
 msgstr "Богино шалгалт үүсгэх"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Delete quiz permanently"
 msgstr "Богино шалгалтыг бүрмөсөн устгах"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Move quiz to the trash"
 msgstr "Богино шалгалтыг хогийн саванд хийх"
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, js-format
 msgid "Permanently delete %s? A quiz with student attempts cannot be deleted."
 msgstr ""
 "%s-ийг бүрмөсөн устгах уу? Сурагчдын оролдлоготой богино шалгалтыг устгах "
 "боломжгүй."
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #, js-format
 msgid "Move %s to the trash? You can restore it later."
 msgstr "%s-ийг хогийн саванд хийх үү? Дараа нь сэргээж болно."
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Quiz deleted."
 msgstr "Богино шалгалт устгагдлаа."
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Quiz moved to the trash."
 msgstr "Богино шалгалтыг хогийн саванд хийлээ."
 
-#: assets/dist/admin/chunks/admin-app-quizzes.1186b136eb15.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 msgid "Delete quiz"
 msgstr "Богино шалгалт устгах"
 
@@ -72450,83 +72483,83 @@ msgstr "Хяналтын самбар руу очих"
 msgid "Run setup again"
 msgstr "Тохиргоог дахин ажиллуулах"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Matching skills"
 msgstr "Тохирох ур чадварууд"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Manual"
 msgstr "Гараар"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "AI run"
 msgstr "AI ажиллагаа"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, js-format
 msgid "%1$s (%2$d%%)"
 msgstr "%1$s (%2$d%%)"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
 msgid "Equivalent"
 msgstr "Тэнцүү"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Source is broader"
 msgstr "Эх сурвалж илүү өргөн"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Source is narrower"
 msgstr "Эх сурвалж илүү нарийн"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Related"
 msgstr "Холбоотой"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Required together"
 msgstr "Хамтад нь шаардлагатай"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Needs first"
 msgstr "Эхлээд шаардлагатай"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Includes"
 msgstr "Багтаадаг"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Syllabus analysis"
 msgstr "Хичээлийн хөтөлбөрийн шинжилгээ"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Prerequisites and links"
 msgstr "Урьдчилсан нөхцөл ба холбоосууд"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Mapping"
 msgstr "Харгалзуулалт"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Skill link"
 msgstr "Ур чадварын холбоос"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Course skill"
 msgstr "Сургалтын ур чадвар"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Analysis stopped."
 msgstr "Шинжилгээ зогслоо."
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, js-format
 msgid "Processed %1$d of %2$d."
 msgstr "%2$d-ийн %1$d-ийг боловсрууллаа."
 
 # Review terminology: skill domain = "хүрээ".
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid ""
 "AI analysis places objectives in domains and levels and suggests mappings "
 "and new shared skills. Nothing changes until a person accepts a suggestion. "
@@ -72537,158 +72570,158 @@ msgstr ""
 "юу ч өөрчлөгдөхгүй. Зөвхөн хөтөлбөрийн текстийг Тохиргоо дахь AI холболтоор "
 "илгээнэ."
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, js-format
 msgid "Analysis %d started."
 msgstr "%d-р шинжилгээ эхэллээ."
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Show runs of"
 msgstr "Ажиллуулалтыг харуулах"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "All recent runs"
 msgstr "Сүүлийн бүх ажиллагаа"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Loading runs…"
 msgstr "Ажиллагаануудыг ачаалж байна…"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "No AI runs yet."
 msgstr "Одоогоор AI ажиллагаа алга."
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Run"
 msgstr "Ажиллуулах"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, js-format
 msgid "#%1$d %2$s"
 msgstr "#%1$d %2$s"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Of"
 msgstr "Хүрээ"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Queued"
 msgstr "Дараалалд орсон"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, js-format
 msgid "%1$d of %2$d (%3$d failed)"
 msgstr "%2$d-ийн %1$d (%3$d амжилтгүй)"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Suggestions"
 msgstr "Саналууд"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, js-format
 msgid "%1$d pending, %2$d accepted, %3$d rejected"
 msgstr "%1$d хүлээгдэж буй, %2$d зөвшөөрөгдсөн, %3$d татгалзсан"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Process next slice"
 msgstr "Дараагийн хэсгийг боловсруулах"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Stop"
 msgstr "Зогсоох"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Start an AI run"
 msgstr "AI ажиллуулалт эхлүүлэх"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Analysis"
 msgstr "Шинжилгээ"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Syllabus to analyse"
 msgstr "Шинжлэх хичээлийн хөтөлбөр"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Include objectives already mapped"
 msgstr "Аль хэдийн харгалзуулсан зорилтуудыг оруулах"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Start analysis"
 msgstr "Шинжилгээ эхлүүлэх"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, js-format
 msgid "%1$s → %2$s, levels %3$d–%4$d"
 msgstr "%1$s → %2$s, %3$d–%4$d түвшин"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, js-format
 msgid "New shared skill “%s”"
 msgstr "Шинэ хуваалцсан ур чадвар “%s”"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, js-format
 msgid "%d suggestions reviewed."
 msgstr "%d саналыг хянасан."
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, js-format
 msgid "Suggestions of run #%d"
 msgstr "#%d ажиллуулалтын саналууд"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Close review"
 msgstr "Хяналтыг хаах"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, js-format
 msgid "#%1$d: %2$s"
 msgstr "#%1$d: %2$s"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, js-format
 msgid "Accept all at %d%% or more"
 msgstr "%d%% ба түүнээс дээш бүгдийг зөвшөөрөх"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "AI suggestions"
 msgstr "AI саналууд"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "No suggestions here."
 msgstr "Энд санал алга."
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Suggestion"
 msgstr "Санал"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Objective"
 msgstr "Зорилт"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Relation"
 msgstr "Хамаарал"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Confidence"
 msgstr "Итгэлцүүр"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Accept confident suggestions?"
 msgstr "Итгэлтэй саналуудыг зөвшөөрөх үү?"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Accept them"
 msgstr "Зөвшөөрөх"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, js-format
 msgid "%1$d accepted, %2$d could not be applied."
 msgstr "%1$d зөвшөөрөгдсөн, %2$d хэрэгжүүлж чадсангүй."
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, js-format
 msgid ""
 "Every pending suggestion of this run at %d%% or more is applied: new skills "
@@ -72697,7 +72730,7 @@ msgstr ""
 "Энэ ажиллагааны %d%% ба түүнээс дээш хүлээгдэж буй бүх саналыг хэрэгжүүлнэ: "
 "шинэ ур чадварууд үүсч, харгалзуулалт болон байрлалууд хадгалагдана."
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid ""
 "Everything one skill is mapped to or used by: syllabus objectives in both "
 "directions, combined coverage groups, courses, lessons, quizzes, assignments"
@@ -72707,104 +72740,104 @@ msgstr ""
 "хичээлийн хөтөлбөрийн зорилтууд, нэгдсэн хамрах бүлгүүд, сургалт, хичээл, "
 "богино шалгалт, даалгавар болон асуултууд."
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
 msgid "Loading mappings…"
 msgstr "Харгалзуулалтуудыг ачаалж байна…"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, js-format
 msgid "Shared skill in %s"
 msgstr "%s дахь нийтлэг ур чадвар"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "no subject"
 msgstr "хичээлгүй"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Syllabus objective"
 msgstr "Хичээлийн хөтөлбөрийн зорилт"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, fuzzy
 #| msgid "Edit shared skill"
 #| msgid_plural ""
 msgid "Edit this shared skill"
 msgstr "Хуваалцсан ур чадвар засах"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Placed in"
 msgstr "Байрлуулсан газар"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Mappings of this skill"
 msgstr "Энэ ур чадварын харгалзуулалтууд"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
 msgid "Shared skill"
 msgstr "Хуваалцсан ур чадвар"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Came from"
 msgstr "Эх сурвалж"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "No mappings yet."
 msgstr "Одоогоор харгалзуулалт алга."
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "In a combined group"
 msgstr "Нэгдсэн бүлэгт"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, js-format
 msgid "Remove mapping %1$s to %2$s"
 msgstr "Харгалзуулалтыг хасах: %1$s – %2$s"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, js-format
 msgid "%1$d individual mappings and %2$d combined groups."
 msgstr "%1$d бие даасан харгалзуулалт ба %2$d нэгдсэн бүлэг."
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Combined group"
 msgstr "Нэгдсэн бүлэг"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, js-format
 msgid "%1$s together cover %2$s"
 msgstr "%1$s хамтдаа %2$s-ийг хамарна"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Remove combined group"
 msgstr "Нэгтгэсэн бүлгийг хасах"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Remove this mapping?"
 msgstr "Энэ харгалзуулалтыг хасах уу?"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Remove this combined group?"
 msgstr "Энэ нэгтгэсэн бүлгийг хасах уу?"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid ""
 "This mapping changed after you opened it. Close, reload and review it again."
 msgstr ""
 "Таныг нээсний дараа энэ харгалзуулалт өөрчлөгдсөн байна. Хааж, дахин "
 "ачаалаад дахин хянана уу."
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
 msgid "Mapping removed."
 msgstr "Харгалзуулалтыг хаслаа."
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Combined group removed."
 msgstr "Нэгдсэн бүлгийг хаслаа."
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid ""
 "Both skills, their content and learner evidence stay. Only the connection is"
 " removed."
@@ -72812,41 +72845,41 @@ msgstr ""
 "Хоёр ур чадвар, тэдгээрийн агуулга болон сурагчдын нотолгоо хэвээр үлдэнэ. "
 "Зөвхөн холболт устна."
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "None."
 msgstr "Байхгүй."
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, js-format
 msgid "Showing %1$d of %2$d."
 msgstr "%2$d-ээс %1$d-г харуулж байна."
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "draft outline"
 msgstr "ноорог бүтэц"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "published program"
 msgstr "нийтлэгдсэн хөтөлбөр"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "linked"
 msgstr "холбогдсон"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Used by"
 msgstr "Ашигладаг"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "primary skill"
 msgstr "үндсэн ур чадвар"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "supporting skill"
 msgstr "туслах ур чадвар"
 
 # Review terminology: skill domain = "хүрээ".
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid ""
 "Place each shared skill in a domain (strand) and the levels it is learned "
 "at. The skill map, AI matching and guidance read these placements."
@@ -72855,116 +72888,120 @@ msgstr ""
 "байрлуулна уу. Ур чадварын зураглал, AI тохируулга болон чиглүүлэг эдгээр "
 "байрлалыг уншина."
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Reloaded the latest skills. Your unsaved placements were kept."
 msgstr ""
 "Хамгийн сүүлийн ур чадваруудыг дахин ачааллаа. Таны хадгалаагүй байрлалууд "
 "хадгалагдсан."
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Reload skills and keep my placements"
 msgstr "Ур чадваруудыг дахин ачаалж, миний байрлалуудыг хадгалах"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Shared skills and their placement"
 msgstr "Нийтлэг ур чадварууд ба тэдгээрийн байршуулалт"
 
 # Review terminology: skill domain = "хүрээ".
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "All domains"
 msgstr "Бүх салбар"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Only unplaced skills"
 msgstr "Зөвхөн байрлуулаагүй ур чадварууд"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "No shared skills here."
 msgstr "Энд хуваалцсан ур чадвар алга."
 
 # Review terminology: skill domain = "хүрээ".
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, js-format
 msgid "Domain of %s"
 msgstr "%s-ийн салбар"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "From level"
 msgstr "Эхлэх түвшин"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, js-format
 msgid "First level of %s"
 msgstr "%s-ийн эхний түвшин"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "To level"
 msgstr "Очих түвшин"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, js-format
 msgid "Last level of %s"
 msgstr "%s-ийн сүүлийн түвшин"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Changed elsewhere"
 msgstr "Өөр газар өөрчлөгдсөн"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Choose a first level, not after the last"
 msgstr "Эхний түвшинг сүүлийнхээс хойш биш байхаар сонгоно уу"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Unsaved"
 msgstr "Хадгалаагүй"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Unplaced"
 msgstr "Байршуулаагүй"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Place selected skills"
 msgstr "Сонгосон ур чадваруудыг байрлуулах"
 
 # Review terminology: skill domain = "хүрээ".
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Domain for selected"
 msgstr "Сонгосонд салбар"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "First level for selected"
 msgstr "Сонгосонд эхний түвшин"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Last level for selected"
 msgstr "Сонгосонд сүүлийн түвшин"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, js-format
 msgid "Apply to %d selected"
 msgstr "Сонгосон %d-д хэрэгжүүлэх"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, js-format
 msgid "%d skills placed."
 msgstr "%d ур чадварыг байрлууллаа."
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, js-format
 msgid "Save %d placements"
 msgstr "%d байршуулалтыг хадгалах"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, js-format
 msgid "Save at most %d skills at a time."
 msgstr "Нэг удаад хамгийн ихдээ %d ур чадвар хадгална уу."
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, js-format
 msgid "%d skills reviewed."
 msgstr "%d ур чадварыг хянасан."
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
+msgid "Skills to review"
+msgstr "Хянах ур чадварууд"
+
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid ""
 "Skills proposed by AI runs and other sources wait here. A pending or "
 "rejected skill can be used in course drafts but blocks publishing. Every "
@@ -72975,80 +73012,72 @@ msgstr ""
 "ашиглаж болох ч нийтлэх боломжгүй болгоно. Шийдвэр бүр ур чадварын аудитын "
 "түүхэнд хадгалагдана."
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, js-format
 msgid "Skill %1$d: %2$s"
 msgstr "%1$d дугаар ур чадвар: %2$s"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Note for the audit trail (optional)"
 msgstr "Аудитын бүртгэлийн тэмдэглэл (заавал биш)"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
-msgid "Skills to review"
-msgstr "Хянах ур чадварууд"
-
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "All sources"
 msgstr "Бүх эх сурвалж"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Nothing to review here."
 msgstr "Энд хянах зүйл алга."
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Details and audit"
 msgstr "Дэлгэрэнгүй ба аудит"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Loading details…"
 msgstr "Дэлгэрэнгүйг ачаалж байна…"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Close details"
 msgstr "Дэлгэрэнгүйг хаах"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, js-format
 msgid "From %1$s %2$s · %3$s"
 msgstr "%1$s %2$s-аас · %3$s"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Audit trail"
 msgstr "Аудитын бүртгэл"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Decision"
 msgstr "Шийдвэр"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "No decisions recorded yet."
 msgstr "Одоогоор шийдвэр бүртгэгдээгүй байна."
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Restored"
 msgstr "Сэргээгдсэн"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #, js-format
 msgid "was %s"
 msgstr "өмнө нь %s"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Where its mappings came from"
 msgstr "Харгалзуулалтын эх сурвалж"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Mapped skill"
 msgstr "Харгалзуулсан ур чадвар"
 
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "No mappings."
 msgstr "Харгалзуулалт алга."
-
-#: assets/dist/admin/chunks/admin-app-skill-workspace.054002f2e3bc.js:1
-msgid "Skill tools"
-msgstr "Ур чадварын хэрэгслүүд"
 
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "← Student profile"
@@ -79385,6 +79414,12 @@ msgstr ""
 "Одоо байгаа OhMyLMS богино шалгалтыг хичээл эсвэл WordPress хуудсанд "
 "оруулах."
 
+#~ msgid "More tools"
+#~ msgstr "Бусад хэрэгсэл"
+
+#~ msgid "Skill tools"
+#~ msgstr "Ур чадварын хэрэгслүүд"
+
 #~ msgid "Payment gateways"
 #~ msgstr "Төлбөрийн шлюзүүд"
 
@@ -79462,9 +79497,6 @@ msgstr ""
 
 #~ msgid "Sessions"
 #~ msgstr "Хуралдаанууд"
-
-#~ msgid "Setup"
-#~ msgstr "Тохируулга"
 
 #~ msgid ""
 #~ "The OhMyLMS admin app has not been built yet. Run \"npm run build:sdk\" in "

@@ -1,4 +1,3 @@
-import { __ } from '@wordpress/i18n';
 import { useLocation } from 'react-router-dom';
 import { AiRunsPanel } from './AiRunsPanel';
 import { MappingsPanel } from './MappingsPanel';
@@ -15,7 +14,12 @@ function Section( { section }: { section: WorkspaceSection } ) {
 		case 'placement':
 			return <PlacementPanel />;
 		case 'provenance':
-			return <ProvenancePanel />;
+			return (
+				<>
+					<ProvenancePanel />
+					<AiRunsPanel />
+				</>
+			);
 	}
 }
 
@@ -29,10 +33,5 @@ export default function SkillWorkspace() {
 		WORKSPACE_SECTIONS.find(
 			( id ) => pathname === `/content-hub/skills/${ id }`
 		) ?? 'mappings';
-	return (
-		<>
-			<h2>{ __( 'Skill tools', 'ohmylms' ) }</h2>
-			<Section section={ section } />
-		</>
-	);
+	return <Section section={ section } />;
 }

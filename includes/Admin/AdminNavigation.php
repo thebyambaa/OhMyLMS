@@ -1509,11 +1509,15 @@ final class AdminNavigation {
 				<span id="<?php echo esc_attr( self::TITLE_ACTIONS_ID ); ?>" class="ohmylms-title-actions"></span>
 			<?php endif; ?>
 			<hr class="wp-header-end">
-			<?php if ( $tab_list ) : ?>
-				<?php self::render_tabs( $current, $tab_list ); ?>
-			<?php endif; ?>
-			<?php if ( isset( $tabs[ $current['tab'] ] ) && count( $tabs[ $current['tab'] ]['sections'] ) > 1 ) : ?>
-				<?php self::render_sections( $current, $tabs[ $current['tab'] ] ); ?>
+			<?php if ( 'curriculum' === $current['group'] ) : ?>
+				<?php self::render_skills_row( $current, $tabs ); ?>
+			<?php else : ?>
+				<?php if ( $tab_list ) : ?>
+					<?php self::render_tabs( $current, $tab_list ); ?>
+				<?php endif; ?>
+				<?php if ( isset( $tabs[ $current['tab'] ] ) && count( $tabs[ $current['tab'] ]['sections'] ) > 1 ) : ?>
+					<?php self::render_sections( $current, $tabs[ $current['tab'] ] ); ?>
+				<?php endif; ?>
 			<?php endif; ?>
 			<?php if ( 'dashboard' === $current['group'] ) : ?>
 				<?php LegacyRoutes::render_unavailable_notice(); ?>
@@ -1596,6 +1600,69 @@ final class AdminNavigation {
 	}
 
 	/**
+	 * The one row of links on the Skills page. The page has two tabs in the address (`workspace` and
+	 * `tools`), shown here as one level. Screens without a link of their own name the link that stays
+	 * current (`also`); the skill check builder is opened from Quizzes and marks none.
+	 *
+	 * @param array $tabs Visible tabs.
+	 * @return array[] Links with `tab`, `section`, `label`, `key` and `also`.
+	 */
+	public static function skills_row( array $tabs ) {
+		$links = array();
+		$tools = $tabs['tools']['sections'] ?? array();
+		foreach (
+			array(
+				array( 'tools', '', __( 'All skills', 'ohmylms' ), array( 'mappings' ) ),
+				array( 'workspace', 'curriculum', __( 'Curriculum', 'ohmylms' ), array( 'compare' ) ),
+				array( 'tools', 'skill-map', __( 'Skill map', 'ohmylms' ), array( 'placement' ) ),
+				array( 'tools', 'provenance', __( 'Review', 'ohmylms' ), array( 'ai-runs' ) ),
+				array( 'tools', 'subjects', __( 'Setup', 'ohmylms' ), array() ),
+			) as list( $tab, $key, $label, $also )
+		) {
+			$section = 'workspace' === $tab ? '' : $key;
+			if ( 'workspace' === $tab ? ! isset( $tabs[ $tab ] ) : ! isset( $tools[ $section ] ) ) {
+				continue;
+			}
+			$links[] = compact( 'tab', 'section', 'label', 'key', 'also' );
+		}
+		return $links;
+	}
+
+	/**
+	 * Print the Skills page's row. Its markup lets the app move the current mark between `tools` screens.
+	 *
+	 * @param array $current Current place.
+	 * @param array $tabs    Visible tabs.
+	 */
+	private static function render_skills_row( array $current, array $tabs ) {
+		$links = self::skills_row( $tabs );
+		if ( count( $links ) < 2 ) {
+			return;
+		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Navigation only.
+		$view = isset( $_GET['view'] ) && is_string( $_GET['view'] ) ? sanitize_key( wp_unslash( $_GET['view'] ) ) : '';
+		$here = 'workspace' === $current['tab'] ? 'curriculum' : ( 'compare' === $view ? 'compare' : $current['section'] );
+		?>
+		<nav class="nav-tab-wrapper wp-clearfix" id="<?php echo esc_attr( self::TABS_ID ); ?>" data-section-tab="tools" data-default-section="" aria-label="<?php echo esc_attr( self::page_title( $current ) ); ?>">
+			<?php foreach ( $links as $link ) : ?>
+				<?php
+				$active = $here === $link['key'] || in_array( $here, $link['also'], true );
+				$label  = $link['label'];
+				if ( 'provenance' === $link['key'] ) {
+					$waiting = \OhMyLMS\Skills\ProvenanceReview::pending_count();
+					if ( $waiting ) {
+						/* translators: %s: number of skills waiting for review. */
+						$label = sprintf( __( 'Review (%s)', 'ohmylms' ), number_format_i18n( $waiting ) );
+					}
+				}
+				?>
+				<a data-section="<?php echo esc_attr( $link['key'] ); ?>" data-also="<?php echo esc_attr( implode( ' ', $link['also'] ) ); ?>" href="<?php echo esc_url( self::tab_url( $current['group'], $link['tab'], $link['section'] ) ); ?>" class="nav-tab<?php echo $active ? ' nav-tab-active' : ''; ?>"<?php echo $active ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $label ); ?></a>
+			<?php endforeach; ?>
+		</nav>
+		<?php
+	}
+
+	/**
 	 * Sections kept behind a "More" fold, by group and tab: specialist or rarely changed screens, so the
 	 * first row stays short. Their addresses and capability checks are unchanged.
 	 *
@@ -1603,7 +1670,6 @@ final class AdminNavigation {
 	 */
 	public static function folded_sections() {
 		return array(
-			'curriculum/tools'  => array( 'ai-runs', 'mappings', 'placement', 'provenance', 'subjects' ),
 			'settings/settings' => array( 'fonts', 'course-archive', 'quiz-design', 'hub-icons', 'permalink', 'migration', 'advanced' ),
 		);
 	}
@@ -1619,7 +1685,7 @@ final class AdminNavigation {
 		$fold_ids = self::folded_sections()[ $key ] ?? array();
 		$folded   = array_intersect_key( $tab['sections'], array_flip( $fold_ids ) );
 		$everyday = array_diff_key( $tab['sections'], $folded );
-		$label    = 'curriculum/tools' === $key ? __( 'More tools', 'ohmylms' ) : __( 'More', 'ohmylms' );
+		$label    = __( 'More', 'ohmylms' );
 		// Inside a folded section the toggle names it; the list stays closed so it never covers the screen.
 		$open_label = $folded[ $current['section'] ]['label'] ?? '';
 		?>

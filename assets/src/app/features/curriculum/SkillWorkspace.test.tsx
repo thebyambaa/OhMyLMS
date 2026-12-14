@@ -109,6 +109,8 @@ const view: api.CombinedView = {
 	questions: { items: [], total: 0 },
 };
 beforeEach( () => {
+	// The review section also shows the AI history.
+	vi.mocked( api.listRuns ).mockResolvedValue( [] );
 	vi.mocked( api.readCombined ).mockReset();
 	vi.mocked( api.removeMapping ).mockReset();
 	vi.mocked( api.reviewSkills ).mockReset();
@@ -126,7 +128,7 @@ describe( 'Skill tools', () => {
 		} );
 		open( '/content-hub/curriculum/compare?tab=provenance' );
 		expect(
-			await screen.findByRole( 'heading', { name: 'Skill tools' } )
+			await screen.findByRole( 'heading', { name: 'Skills to review' } )
 		).toBeInTheDocument();
 		expect(
 			screen.queryByRole( 'navigation', { name: 'Comparison sections' } )
