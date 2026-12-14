@@ -248,19 +248,17 @@ describe( 'design tabs', () => {
 		expect( patch ).not.toHaveBeenCalled();
 	} );
 
-	it( 'offers both fonts and saves only the changed one', async () => {
+	it( 'offers the admin font only and saves it', async () => {
 		vi.mocked( patch ).mockResolvedValue( {
 			...fonts,
 			changed: [ 'admin_font_family' ],
 			values: { ...fonts.values, admin_font_family: 'Noto Sans' },
 		} );
 		show( 'fonts' );
-		const learner = await screen.findByLabelText( 'Learner font' );
-		const admin = screen.getByLabelText( 'Admin font' );
-		expect( learner ).toHaveValue( 'inherit' );
+		const admin = await screen.findByLabelText( 'Admin font' );
 		expect(
-			within( learner ).getByRole( 'option', { name: 'Theme font' } )
-		).toBeInTheDocument();
+			screen.queryByLabelText( 'Learner font' )
+		).not.toBeInTheDocument();
 		expect(
 			within( admin ).queryByRole( 'option', { name: 'Theme font' } )
 		).not.toBeInTheDocument();
@@ -295,19 +293,19 @@ describe( 'design tabs', () => {
 			new ApiError( {
 				status: 400,
 				code: 'rest_invalid_param',
-				message: 'Invalid parameter(s): font_family',
+				message: 'Invalid parameter(s): admin_font_family',
 				details: {
 					status: 400,
 					params: {
-						font_family:
-							'font_family is not one of inherit, system, Inter.',
+						admin_font_family:
+							'admin_font_family is not one of system, Inter.',
 					},
 				},
 			} )
 		);
 		show( 'fonts' );
 		await userEvent.selectOptions(
-			await screen.findByLabelText( 'Learner font' ),
+			await screen.findByLabelText( 'Admin font' ),
 			'Montserrat'
 		);
 		await userEvent.click(
@@ -315,12 +313,12 @@ describe( 'design tabs', () => {
 		);
 		expect(
 			await screen.findByText(
-				'font_family is not one of inherit, system, Inter.'
+				'admin_font_family is not one of system, Inter.'
 			)
 		).toBeVisible();
 		expect( patch ).toHaveBeenCalledWith(
 			'/ohmylms/v1/settings/fonts',
-			{ font_family: 'Montserrat' },
+			{ admin_font_family: 'Montserrat' },
 			expect.anything()
 		);
 	} );

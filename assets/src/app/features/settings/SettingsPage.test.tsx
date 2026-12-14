@@ -462,12 +462,12 @@ describe( 'General tab', () => {
 			expect( archive ).toHaveDisplayValue( 'All courses' )
 		);
 		await user.selectOptions(
-			screen.getByLabelText( 'Terms and conditions page' ),
+			screen.getByLabelText( 'Membership profile page' ),
 			'Thanks'
 		);
 		vi.mocked( api.saveSettings ).mockResolvedValue(
-			response( 'general', { ...general, terms_page_id: 13 }, [
-				'terms_page_id',
+			response( 'general', { ...general, profile_page_id: 13 }, [
+				'profile_page_id',
 			] ) as never
 		);
 		await user.click(
@@ -476,7 +476,7 @@ describe( 'General tab', () => {
 		await notice( 'Settings saved.' );
 		expect( api.saveSettings ).toHaveBeenCalledWith(
 			'general',
-			{ terms_page_id: 13 },
+			{ profile_page_id: 13 },
 			expect.any( AbortSignal )
 		);
 	} );

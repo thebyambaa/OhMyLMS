@@ -22,11 +22,6 @@ const PAGES: ReadonlyArray< {
 	},
 	{ name: 'checkout_page_id', label: __( 'Checkout page', 'ohmylms' ) },
 	{
-		name: 'thank_you_page_id',
-		label: __( 'Thank you page', 'ohmylms' ),
-		help: __( 'Shown after a successful checkout.', 'ohmylms' ),
-	},
-	{
 		name: 'student_dashboard_page_id',
 		label: __( 'Student dashboard page', 'ohmylms' ),
 	},
@@ -37,18 +32,6 @@ const PAGES: ReadonlyArray< {
 	{
 		name: 'student_courses_page_id',
 		label: __( 'My courses page', 'ohmylms' ),
-	},
-	{
-		name: 'registration_page_id',
-		label: __( 'Registration page', 'ohmylms' ),
-	},
-	{
-		name: 'terms_page_id',
-		label: __( 'Terms and conditions page', 'ohmylms' ),
-	},
-	{
-		name: 'privacy_policy_page_id',
-		label: __( 'Privacy policy page', 'ohmylms' ),
 	},
 	{
 		name: 'profile_page_id',

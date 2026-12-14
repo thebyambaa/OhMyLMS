@@ -99,8 +99,9 @@ brand colors or fonts.
 - Admin app: the same brand variables plus `--wp-admin-theme-color*`, `--wp-components-color-*`, the
   Arco `--primary-1…9` scale and `--ohmylms-admin-*` (heading, text, muted, surface, subtle, border,
   radius, gutter, font). The Design screen previews admin colors live; saved values print on reload.
-- Fonts (Settings → Fonts): a learner font and an admin font, each system, the theme font (learner
-  pages only) or one of the Cyrillic-capable Google Fonts in `Tokens::FONTS`. Values are validated;
+- Fonts: the learner font (Settings → Colors and style) and the admin font (Settings → Fonts), each
+  system, the theme font (learner pages only) or one of the Cyrillic-capable Google Fonts in
+  `Tokens::FONTS`. Values are validated;
   invalid colors and fonts fall back to the defaults. See "Fonts" in `docs/DESIGN-TOKENS.md`.
 
 Extension admin pages (`registerAdminPage`) render in the new app at `#/extensions/<id>`, inside the app layout.

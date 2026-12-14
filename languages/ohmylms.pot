@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T06:31:59+00:00\n"
+"POT-Creation-Date: 2026-12-14T06:46:14+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ohmylms\n"
@@ -78,7 +78,7 @@ msgstr ""
 #: includes/Admin/Pages/PaymentGatewaySettings.php:41
 #: includes/Settings/SettingsRegistry.php:167
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "General"
 msgstr ""
 
@@ -88,18 +88,18 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-dashboard-home.69e0d6648582.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Branding"
 msgstr ""
 
 #: includes/Admin/AdminNavigation.php:107
 #: includes/Settings/SettingsRegistry.php:217
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Account and privacy"
 msgstr ""
 
 #: includes/Admin/AdminNavigation.php:108
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Web addresses"
 msgstr ""
 
@@ -111,49 +111,49 @@ msgstr ""
 #: includes/WPBakery/Elements/OfferButtonElement.php:174
 #: includes/WPBakery/Elements/OfferButtonElement.php:182
 #: includes/WPBakery/Elements/OfferButtonElement.php:190
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Advanced"
 msgstr ""
 
 #: includes/Admin/AdminNavigation.php:110
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Colors and style"
 msgstr ""
 
 #: includes/Admin/AdminNavigation.php:111
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Fonts"
 msgstr ""
 
 #: includes/Admin/AdminNavigation.php:112
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Course list page"
 msgstr ""
 
 #: includes/Admin/AdminNavigation.php:113
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Quiz design"
 msgstr ""
 
 #: includes/Admin/AdminNavigation.php:114
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Student home icons"
 msgstr ""
 
 #: includes/Admin/AdminNavigation.php:115
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Import from another LMS"
 msgstr ""
 
 #: includes/Admin/AdminNavigation.php:116
 #: assets/dist/admin/chunks/admin-app-dashboard-at-risk.65579edb8426.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-feature.89f48c013a92.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Students who need help"
 msgstr ""
 
 #: includes/Admin/AdminNavigation.php:117
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Letter grades"
 msgstr ""
 
@@ -182,7 +182,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-dashboard-feature.89f48c013a92.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-progress-book-embed.cec3b5193f5c.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "Courses"
@@ -197,7 +197,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "All courses"
 msgstr ""
@@ -608,7 +608,7 @@ msgstr ""
 #: includes/Settings/SettingsRegistry.php:257
 #: templates/profile/transactions-history.php:90
 #: templates/profile/transactions-history.php:123
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-setup.979c35efb3a7.js:1
 msgid "Currency"
 msgstr ""
@@ -618,12 +618,12 @@ msgstr ""
 #: templates/checkout/order-summary.php:82
 #: templates/emails/email-order-items.php:87
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Tax"
 msgstr ""
 
 #: includes/Admin/AdminNavigation.php:287
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Payment methods"
 msgstr ""
 
@@ -972,7 +972,7 @@ msgid "Student My Courses Page"
 msgstr ""
 
 #: includes/Admin/Pages/GeneralSettings.php:111
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Checkout page"
 msgstr ""
 
@@ -997,7 +997,7 @@ msgid "This controls what currency prices are listed at in the catalog and which
 msgstr ""
 
 #: includes/Admin/Pages/GeneralSettings.php:185
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-setup.979c35efb3a7.js:1
 msgid "Currency position"
 msgstr ""
@@ -1010,7 +1010,7 @@ msgstr ""
 #: includes/Certificates/Template.php:106
 #: includes/Elementor/Widgets/CheckoutWidget.php:174
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-setup.979c35efb3a7.js:1
 msgid "Left"
 msgstr ""
@@ -1019,19 +1019,19 @@ msgstr ""
 #: includes/Certificates/Template.php:108
 #: includes/Elementor/Widgets/CheckoutWidget.php:182
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-setup.979c35efb3a7.js:1
 msgid "Right"
 msgstr ""
 
 #: includes/Admin/Pages/GeneralSettings.php:193
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-setup.979c35efb3a7.js:1
 msgid "Left with space"
 msgstr ""
 
 #: includes/Admin/Pages/GeneralSettings.php:194
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-setup.979c35efb3a7.js:1
 msgid "Right with space"
 msgstr ""
@@ -1045,7 +1045,7 @@ msgid "This sets the thousand separator of displayed prices."
 msgstr ""
 
 #: includes/Admin/Pages/GeneralSettings.php:210
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Decimal separator"
 msgstr ""
 
@@ -1054,7 +1054,7 @@ msgid "This sets the decimal separator of displayed prices."
 msgstr ""
 
 #: includes/Admin/Pages/GeneralSettings.php:220
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-setup.979c35efb3a7.js:1
 msgid "Number of decimals"
 msgstr ""
@@ -12514,7 +12514,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 #: assets/dist/admin/chunks/admin-app-ui.75b3f147bd5a.js:1
@@ -14965,7 +14965,7 @@ msgstr ""
 
 #: includes/Blocks/InteractiveActivityBlock.php:456
 #: assets/dist/admin/chunks/admin-app-settings-checkout.b5d8bc0acda9.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/interactive-activity-block.js:1
 #: assets/src/blocks/interactive-activity/index.jsx:63
 #: assets/src/blocks/interactive-activity/settings.jsx:116
@@ -15361,7 +15361,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 #: assets/src/runtimes/blocks/js/buy-now.js:123
 msgid "Course"
@@ -15661,7 +15661,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
 #: assets/dist/admin/chunks/admin-app-curriculum-compare.860ac955f230.js:1
 #: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/src/runtimes/blocks/js/checkout.js:624
 #: assets/src/runtimes/blocks/js/checkout.js:637
 #: assets/src/runtimes/blocks/js/checkout.js:650
@@ -15965,7 +15965,7 @@ msgstr ""
 #: includes/Elementor/Widgets/OfferButtonWidget.php:100
 #: includes/WPBakery/Elements/OfferButtonElement.php:104
 #: assets/blocks/js/offer-button.js:74
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/src/runtimes/blocks/js/offer-button.js:133
 msgid "Border"
 msgstr ""
@@ -16071,7 +16071,7 @@ msgstr ""
 #: includes/WPBakery/Elements/CourseListElement.php:144
 #: assets/dist/admin/browse-subjects-block.js:1
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/blocks/browse-subjects/index.jsx:51
 #: assets/src/features/math/MathInput.jsx:209
@@ -16087,7 +16087,7 @@ msgstr ""
 #: includes/Elementor/Widgets/CourseListWidget.php:137
 #: includes/WPBakery/Elements/CourseListElement.php:147
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/question-editor/VisualEditors.jsx:151
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:7147
@@ -16097,7 +16097,7 @@ msgstr ""
 #: includes/Bricks/Elements/CourseListElement.php:111
 #: includes/Elementor/Widgets/CourseListWidget.php:138
 #: includes/WPBakery/Elements/CourseListElement.php:148
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "List"
 msgstr ""
 
@@ -16316,7 +16316,7 @@ msgstr ""
 #: includes/Bricks/Elements/CourseListElement.php:332
 #: includes/Bricks/Elements/CourseListElement.php:463
 #: includes/Bricks/Elements/CourseListElement.php:505
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Background"
 msgstr ""
 
@@ -17291,7 +17291,7 @@ msgstr ""
 
 #: includes/Certificates/Template.php:464
 #: includes/Design/Mascot.php:84
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Choose an image from the media library."
 msgstr ""
 
@@ -18882,7 +18882,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-account-hub-parents.a69ab6d84036.js:1
 #: assets/dist/admin/chunks/admin-app-account-hub.83e78b78cb15.js:1
 #: assets/dist/admin/chunks/admin-app-progress-book-rollup.879303d29f32.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "School"
 msgstr ""
 
@@ -19399,13 +19399,13 @@ msgstr ""
 #. translators: 1: smallest value, 2: largest value.
 #: includes/Dashboard/Widgets/AtRiskSettings.php:201
 #: includes/ProgressBook/ScaleSettings.php:209
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, php-format,js-format
 msgid "Enter a number from %1$d to %2$d."
 msgstr ""
 
 #: includes/Dashboard/Widgets/AtRiskSettings.php:210
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "The high-risk threshold cannot be below the rule’s threshold."
 msgstr ""
 
@@ -19852,17 +19852,17 @@ msgid "Unknown color."
 msgstr ""
 
 #: includes/Design/DesignSystem.php:244
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Use a color like #1865f2."
 msgstr ""
 
 #: includes/Design/DesignSystem.php:249
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Button roundness must be a number from 0 to 24, or pill."
 msgstr ""
 
 #: includes/Design/DesignSystem.php:252
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Choose Compact, Comfortable or Spacious."
 msgstr ""
 
@@ -19944,12 +19944,12 @@ msgid "Choose a bundled mascot, an upload, or none."
 msgstr ""
 
 #: includes/Design/Mascot.php:88
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "The mascot name must be 40 characters or fewer."
 msgstr ""
 
 #: includes/Design/Mascot.php:92
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "The greeting must be 160 characters or fewer."
 msgstr ""
 
@@ -22995,7 +22995,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 #: assets/dist/admin/chunks/admin-app-webhooks.f6a4a0022e16.js:1
@@ -23539,7 +23539,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-account-hub-roster.21247d41f640.js:1
 #: assets/dist/admin/chunks/admin-app-account-hub-users.dffc69cb916b.js:1
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Enter a valid email address."
 msgstr ""
 
@@ -24980,7 +24980,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-account-hub-users.dffc69cb916b.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, php-format,js-format
 msgid "Use at most %d characters."
 msgstr ""
@@ -25537,7 +25537,7 @@ msgid "Shown"
 msgstr ""
 
 #: includes/Journal/Responses.php:310
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Hidden"
 msgstr ""
 
@@ -26476,7 +26476,7 @@ msgstr ""
 
 #: includes/Learning/Frontend.php:162
 #: includes/Student/CourseOutline.php:143
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Activities"
 msgstr ""
 
@@ -26546,7 +26546,7 @@ msgstr ""
 #: templates/global/form-login.php:135
 #: templates/global/form-signup.php:74
 #: templates/global/form-signup.php:89
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/question-editor/MultipleChoiceBlock.jsx:337
 #: assets/src/features/question-editor/QuestionOptionsBar.jsx:79
@@ -26555,7 +26555,7 @@ msgstr ""
 
 #: includes/Learning/Frontend.php:287
 #: includes/Learning/Frontend.php:349
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Optional"
 msgstr ""
 
@@ -27860,7 +27860,7 @@ msgstr ""
 #: assets/dist/admin/chunks/6939.0a73f824e3b3.js:1
 #: assets/dist/admin/chunks/7045.6dfa48349e68.js:1
 #: assets/dist/admin/chunks/9320.ac4094de14f1.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
 msgid "Category"
 msgstr ""
@@ -27939,7 +27939,7 @@ msgstr ""
 
 #: includes/PostTypes/CoursePostType.php:170
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Tag"
 msgstr ""
 
@@ -28806,7 +28806,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-setup.979c35efb3a7.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
@@ -28926,7 +28926,7 @@ msgstr ""
 #: templates/student-hub/kids-course.php:45
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-setup.979c35efb3a7.js:1
 msgid "Continue"
 msgstr ""
@@ -29555,7 +29555,7 @@ msgstr ""
 
 #. translators: 1: a letter such as B, 2: the letter above it such as A.
 #: includes/ProgressBook/ScaleSettings.php:157
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, php-format,js-format
 msgid "%1$s must start below %2$s."
 msgstr ""
@@ -35802,7 +35802,7 @@ msgid "Row %d needs a heading."
 msgstr ""
 
 #: includes/Settings/DesignSettings.php:360
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Choose at least one filter, or turn the filter panel off."
 msgstr ""
 
@@ -35842,13 +35842,13 @@ msgstr ""
 
 #: includes/Settings/PaymentGatewaySettings.php:378
 #: includes/Settings/SettingsService.php:278
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "This field cannot be empty."
 msgstr ""
 
 #. translators: %d: maximum number of characters.
 #: includes/Settings/PaymentGatewaySettings.php:396
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, php-format,js-format
 msgid "Use up to %d printable characters without spaces."
 msgstr ""
@@ -36067,7 +36067,7 @@ msgid "Choose an existing published page."
 msgstr ""
 
 #: includes/Settings/SettingsService.php:262
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Enter a hex colour such as #6e42d3."
 msgstr ""
 
@@ -39114,7 +39114,7 @@ msgstr ""
 
 #: includes/XApi/AdminPage.php:134
 #: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Enabled"
 msgstr ""
 
@@ -39467,7 +39467,7 @@ msgstr ""
 #: templates/student-hub/settings.php:109
 #: assets/dist/admin/admin-app-registration.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-feature.89f48c013a92.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/src/features/students/RegistrationForm.jsx:256
 #: assets/dist/admin/admin-app-registration.js:258
 msgid "Country"
@@ -41597,7 +41597,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
 #: assets/dist/admin/chunks/admin-app-ui.75b3f147bd5a.js:1
@@ -41767,7 +41767,7 @@ msgstr ""
 #: templates/profile/membership.php:364
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Price"
 msgstr ""
 
@@ -42257,7 +42257,7 @@ msgstr ""
 
 #: templates/mascot.php:21
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Mascot"
 msgstr ""
 
@@ -42302,7 +42302,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "State"
 msgstr ""
@@ -50369,7 +50369,7 @@ msgstr ""
 #: assets/dist/admin/chunks/8170.c7d4fb9d759a.js:1
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Fix the highlighted fields."
 msgstr ""
 
@@ -50989,14 +50989,14 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-account-hub-class.3c09dd48ab1c.js:1
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
 #: assets/dist/admin/chunks/admin-app-gamification.1bc919d41a2c.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
 msgid "Discard and leave"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-account-hub-class.3c09dd48ab1c.js:1
 #: assets/dist/admin/chunks/admin-app-gamification.1bc919d41a2c.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Stay on this page"
 msgstr ""
 
@@ -52093,7 +52093,7 @@ msgid "Learners download these from the assignment page. Removing a file here do
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Link"
 msgstr ""
 
@@ -52797,7 +52797,7 @@ msgid "Exactly"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-automations.6bce45f226dc.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Rate (%)"
 msgstr ""
 
@@ -53048,7 +53048,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-feature.89f48c013a92.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "Loading courses…"
 msgstr ""
@@ -53804,7 +53804,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-showcase.2afca9fb9c83.js:1
 #: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Disabled"
 msgstr ""
 
@@ -55170,7 +55170,7 @@ msgid "Outline editor"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Unsaved changes"
 msgstr ""
 
@@ -56259,7 +56259,7 @@ msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-curriculum-subjects.42d6eb673fe8.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Custom"
 msgstr ""
 
@@ -57987,7 +57987,7 @@ msgid "No schools yet."
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Live preview"
 msgstr ""
 
@@ -57996,12 +57996,12 @@ msgid "Sample using these colours, the button radius, the density and the learne
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Sample learner"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Algebra 1"
 msgstr ""
 
@@ -58018,7 +58018,7 @@ msgid "These are the Design system settings. Saving here updates that option. It
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Preset"
 msgstr ""
 
@@ -58043,32 +58043,32 @@ msgid "Pill"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Density"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Compact"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Comfortable"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Spacious"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Learner font"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Greeting"
 msgstr ""
 
@@ -58121,7 +58121,7 @@ msgid "Shared controls from assets/src/ui, styled by oml-ui.css through the --om
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-dashboard-showcase.2afca9fb9c83.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Button"
 msgstr ""
 
@@ -58130,7 +58130,7 @@ msgid "One primary action per task area. Name the object: \"Add lesson\", not \"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-dashboard-showcase.2afca9fb9c83.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Primary"
 msgstr ""
 
@@ -58329,7 +58329,7 @@ msgid "Plain text on one line."
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Heading"
 msgstr ""
 
@@ -59870,7 +59870,7 @@ msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-gamification.1bc919d41a2c.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Choose image"
 msgstr ""
 
@@ -60425,7 +60425,7 @@ msgid "The AI explains skills; it never changes a level or a score. Only skill n
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-gamification.1bc919d41a2c.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "(unsaved)"
 msgstr ""
 
@@ -61503,7 +61503,7 @@ msgstr ""
 
 #. translators: %d: row position.
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/question-editor/MatchTableGridEditor.jsx:66
 #: assets/src/features/question-editor/MatchTableGridEditor.jsx:254
@@ -61535,7 +61535,7 @@ msgid "Reorder %s (Alt+Up/Down)"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/question-editor/MatchTableGridEditor.jsx:217
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:2498
@@ -63843,7 +63843,7 @@ msgid "Questions in a shared bank can be used by everyone the bank is shared wit
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/assessment/PoolsEditor.jsx:220
 #: assets/src/features/learning/NativeQuestionDetails.jsx:258
@@ -65138,12 +65138,12 @@ msgid "Off"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-settings-checkout.b5d8bc0acda9.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Test (sandbox)"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-settings-checkout.b5d8bc0acda9.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Live"
 msgstr ""
 
@@ -65177,1045 +65177,993 @@ msgstr ""
 msgid "None yet"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "How students buy and register, and the privacy note shown at checkout."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Allow guest checkout"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Visitors can buy a course without creating an account first."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Require email verification"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Students must verify their email address before they can open course content."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Checkout phone field"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Some payment gateways can still make the phone number required on their own."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Privacy policy message"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Shown at checkout. Basic HTML is allowed; [privacy_policy] becomes a link to your policy page."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Lesson player behaviour and maintenance."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Cache cleared (%d entries removed)."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Clear OhMyLMS cache"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Use the custom video player"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Enhanced controls for YouTube, Vimeo and self-hosted videos. When off, the standard platform embed is used."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Question stage"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Question panel"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Editor background"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Toolbar background"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Toolbar text"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Buttons and progress"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Question and answer text"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Answer card 1"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Answer card 2"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Answer card 3"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Answer card 4"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Correct answer control"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Player stage"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Player question panel"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Player toolbar"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Player toolbar text"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Player answer card 1"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Player answer card 2"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Player answer card 3"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Player answer card 4"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Enter a number from 1 to 100."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Enter a number from 1 to 6."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Use at most 10 rows."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Enter a heading of up to 100 characters."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Choose a font from the list."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Theme font"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "System font"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Best selling"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Top rated"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Most reviewed"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Free courses"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Paid courses"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Newest"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Keyword"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Inactivity"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Flag learners who have not been active"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Days without activity"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Lessons, quizzes, assignments and practice count as activity."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "High risk after (days)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Falling mastery"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Flag learners whose skill mastery is dropping"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Points lost on a skill"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "On the 0–100 mastery score of any skill the learner practised."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Within (days)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "High risk at (points)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Overdue work"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Flag learners with overdue class work"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Overdue items"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Class assignments past their due date and not completed, due within the dashboard period."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "High risk at (items)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Rules that flag learners in the dashboard’s At-risk learners widget. A learner is high risk when two or more rules match or one reaches its high-risk threshold, and on watch when one rule matches."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Nudges"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "A nudge sends the “Nudge an At-Risk Learner” email (edit it under Emails). Each sender can nudge a learner once every 72 hours."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Nudges per sender per day"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Also send a copy to the learner’s guardians"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Active guardians linked in People, one email each."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-msgid "Primary colour"
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
+msgid "The logo shown in the lesson video player. Page colours are set under Colors and style."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-msgid "Primary hover colour"
-msgstr ""
-
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-msgid "Heading colour"
-msgstr ""
-
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-msgid "Body text colour"
-msgstr ""
-
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-msgid "Progress bar colour"
-msgstr ""
-
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Video player logo background colour"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-msgid "Brand colours (hex, for example #6e42d3) and the logo shown in the lesson video player."
-msgstr ""
-
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-msgid "Colour preset name"
-msgstr ""
-
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-msgid "Lower-case words separated by hyphens."
-msgstr ""
-
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "%s picker"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Video player logo URL"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "A full http or https address. Leave empty for no logo."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Show the filter panel"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Show the search box"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Show sorting"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Show category links"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Layout of the course archive page and the default look of course list blocks and widgets."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Card style"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Style %d"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Courses per page"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Columns per row"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Filters"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Carousel rows"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Rows of the course carousel and popup layouts, each listing courses chosen by a fixed rule."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Remove row"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-setup.979c35efb3a7.js:1
 #, js-format
 msgid "%1$s (%2$s, %3$s)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "How prices are shown to students."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Thousands separator"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "One character, or empty for none."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Secondary (button outline)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/js/lesson-blocks.js:115
 msgid "Success"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Danger"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/js/lesson-blocks.js:114
 msgid "Warning"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Body text"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Muted text"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/js/lesson-blocks.js:113
 msgid "Info"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Surface"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "/profile header"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Empty states"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Celebrations (level-up, badge earned)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Quiz result screen"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "white"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "black"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Button text on the primary colour is %1$s (contrast %2$s:1). %3$s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Meets WCAG AA."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Below WCAG AA (4.5:1): choose a darker or lighter primary colour."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "White text would be too faint, so buttons use black text."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Colours, button roundness and spacing of OhMyLMS screens. The WordPress preset keeps admin screens in each user’s WordPress admin colour scheme; the other presets brand admin screens too. The palette always brands learner pages."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "The default design was restored."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Confirm reset"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Keep my design"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Reset to defaults"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Admin screens follow each user’s WordPress admin colour scheme (yours: %1$s, %2$s), set under Users › Profile. The colours below brand learner pages only."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Choosing a preset replaces the colours, roundness and density below."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Colours"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "%s colour picker"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "%s:1 — Fails WCAG AA on white"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Pill-shaped buttons"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Button radius: %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "pill"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Button corner radius (px)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "From 0 (square) to 24."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Every font in this list can show Cyrillic (Монгол). Sample: Сайн уу, суралцагч!"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Choose mascot"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Mascot image"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Upload your own"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Choose a mascot image"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Remove upload"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Mascot name"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Show mascot on"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Per-school overrides"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "A school accent or logo replaces the site value for people in that school. Role logos for every user type stay on the Hub icons tab."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Choose a school"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Accent override"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "School accent"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "School accent colour picker"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "White text on that accent fails WCAG AA."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "School logo"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Choose logo"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Choose a school logo"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Remove logo"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "School override saved."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Save school override"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Per-school accent, logo and mascot apply once a school exists. Role logos for every user type are on the Hub icons tab."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Sample preview using these colours, the button radius, the density and the learner font. It is not a real learner."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Next up: Solving two-step equations"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "View all skills"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-msgid "Web fonts are loaded from Google Fonts, only on the pages that use them, and support Cyrillic (Mongolian)."
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
+msgid "Web fonts are loaded from Google Fonts and support Cyrillic (Mongolian). The student font is set under Colors and style."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Reload the page to see the new admin font."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-msgid "Course, lesson, quiz and practice pages. Theme font keeps your theme's font."
-msgstr ""
-
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Admin font"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "OhMyLMS admin screens only. System font is the one WordPress uses."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "— None —"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Page %d (not published or missing)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Untitled page %d"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Search pages for %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Searching pages…"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Course archive page"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Lists all courses."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-msgid "Thank you page"
-msgstr ""
-
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-msgid "Shown after a successful checkout."
-msgstr ""
-
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Student dashboard page"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Student profile page"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "My courses page"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-msgid "Registration page"
-msgstr ""
-
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-msgid "Terms and conditions page"
-msgstr ""
-
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-msgid "Privacy policy page"
-msgstr ""
-
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Membership profile page"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Used by memberships."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Choose the pages the LMS links to. Only published pages can be selected."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Restored: %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "All default pages already exist. Nothing changed."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Restore default pages"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Language switcher"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Learners choose English or Mongolian in the learner header, on their profile settings and wherever the [ohmylms_language_switcher] shortcode is placed. Until they choose, pages follow the browser language."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "The OhMyLMS admin follows each staff member’s own WordPress profile language."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Change your language"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "One scale for the whole site. The progress book shows the letter next to every course total; percentages are always shown too."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Lowest percentage for each letter"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "%s from (%%)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "F is everything below D. Each letter must start below the one above it."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Preview of the scale"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Missing work"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Count missing work as zero"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Missing means assigned, past its due date and never submitted. Work waiting for grading, not yet due, not assigned or excused never counts."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Image for %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Choose an image for %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Use built-in"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Use the built-in icon for %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Built-in icon"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Images from the media library that replace the learner hub’s activity icons and rail logo."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Logos"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Source courses"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Search source courses"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "No courses found in this plugin."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Migrate"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Migrated: open the copy"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Migrate course"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Copy %s with its lessons and quizzes into a new draft course? The original course is not changed."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "%s was copied into a new draft course."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Copy courses from another LMS plugin. Each course becomes a new draft; the source plugin must be active."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Loading sources…"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "None of the supported plugins is active: %s."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Source plugin"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Loading payment gateways…"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Choose which payment methods to offer at checkout."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "No payment gateways are registered."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Checkout settings"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Enabled · credentials missing"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Test"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Offer %s at checkout"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Checkout with this gateway will fail until these credentials are set: %s."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Course base"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Lesson base"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Quiz base"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Course category base"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Course tag base"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Membership base"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "URL bases of courses and their content. Use lower-case letters, numbers, hyphens and underscores; separate parts with a slash."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "URLs refresh the next time a page loads on your site."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Colours of interactive quiz questions in the editor stage and in the learner quiz player."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Pick %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "— Choose —"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "(rate %d)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Tax rate %d"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Whole country"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Remove rate %d"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Tax is calculated at checkout from the customer address."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Calculate tax at checkout"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Tax label"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Prices include tax"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Turn on if the prices you enter already contain tax."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Apply EU VAT"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Customers in the European Union are charged their country’s standard VAT rate unless a rate below overrides it."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Skip VAT number validation"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "VAT number label"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Fallback rate (%)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Charged where no rate below matches. For example 6.5 means 6.5%."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Tax rates"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "No tax rates yet."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Add tax rate"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "You have unsaved settings. Leave this page and discard them?"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Settings sections"
 msgstr ""
 

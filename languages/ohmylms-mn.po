@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OhMyLMS 1.2.22\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ohmylms\n"
-"POT-Creation-Date: 2026-12-14T06:31:59+00:00\n"
+"POT-Creation-Date: 2026-12-14T06:46:14+00:00\n"
 "PO-Revision-Date: 2026-10-16 07:28+0000\n"
 "Last-Translator: Machine translation, needs review by a native speaker\n"
 "Language-Team: Mongolian\n"
@@ -81,7 +81,7 @@ msgstr "Юу ч сонгохгүй"
 #: includes/Admin/Pages/PaymentGatewaySettings.php:41
 #: includes/Settings/SettingsRegistry.php:167
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "General"
 msgstr "Ерөнхий"
 
@@ -91,18 +91,18 @@ msgstr "Ерөнхий"
 #: assets/dist/admin/chunks/admin-app-dashboard-home.69e0d6648582.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Branding"
 msgstr "Брэндинг"
 
 #: includes/Admin/AdminNavigation.php:107
 #: includes/Settings/SettingsRegistry.php:217
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Account and privacy"
 msgstr "Бүртгэл ба нууцлал"
 
 #: includes/Admin/AdminNavigation.php:108
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Web addresses"
 msgstr "Вэб хаягууд"
 
@@ -114,49 +114,49 @@ msgstr "Вэб хаягууд"
 #: includes/WPBakery/Elements/OfferButtonElement.php:174
 #: includes/WPBakery/Elements/OfferButtonElement.php:182
 #: includes/WPBakery/Elements/OfferButtonElement.php:190
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Advanced"
 msgstr "Нарийвчилсан"
 
 #: includes/Admin/AdminNavigation.php:110
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Colors and style"
 msgstr "Өнгө ба загвар"
 
 #: includes/Admin/AdminNavigation.php:111
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Fonts"
 msgstr "Фонтууд"
 
 #: includes/Admin/AdminNavigation.php:112
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Course list page"
 msgstr "Сургалтын жагсаалтын хуудас"
 
 #: includes/Admin/AdminNavigation.php:113
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Quiz design"
 msgstr "Богино шалгалтын дизайн"
 
 #: includes/Admin/AdminNavigation.php:114
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Student home icons"
 msgstr "Сурагчийн нүүр хуудасны дүрсүүд"
 
 #: includes/Admin/AdminNavigation.php:115
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Import from another LMS"
 msgstr "Өөр LMS-ээс импортлох"
 
 #: includes/Admin/AdminNavigation.php:116
 #: assets/dist/admin/chunks/admin-app-dashboard-at-risk.65579edb8426.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-feature.89f48c013a92.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Students who need help"
 msgstr "Тусламж хэрэгтэй сурагчид"
 
 #: includes/Admin/AdminNavigation.php:117
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Letter grades"
 msgstr "Үсгэн дүн"
 
@@ -181,7 +181,7 @@ msgstr "Хяналтын самбар"
 #: assets/dist/admin/chunks/admin-app-dashboard-feature.89f48c013a92.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-progress-book-embed.cec3b5193f5c.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "Courses"
@@ -195,7 +195,7 @@ msgstr "Сургалтууд"
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "All courses"
 msgstr "Бүх сургалт"
@@ -571,7 +571,7 @@ msgstr "Төлбөр"
 #: includes/Settings/SettingsRegistry.php:257
 #: templates/profile/transactions-history.php:90
 #: templates/profile/transactions-history.php:123
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-setup.979c35efb3a7.js:1
 msgid "Currency"
 msgstr "Валют"
@@ -581,12 +581,12 @@ msgstr "Валют"
 #: templates/checkout/order-summary.php:82
 #: templates/emails/email-order-items.php:87
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Tax"
 msgstr "Татвар"
 
 #: includes/Admin/AdminNavigation.php:287
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Payment methods"
 msgstr "Төлбөрийн хэрэгслүүд"
 
@@ -728,7 +728,6 @@ msgid "OhMyLMS needs JavaScript to be enabled."
 msgstr "OhMyLMS ажиллахад JavaScript идэвхтэй байх шаардлагатай."
 
 #: includes/Admin/AdminNavigation.php:1618
-#| msgid_plural ""
 msgctxt "skills tab: skills waiting for approval"
 msgid "Review"
 msgstr "Хянах"
@@ -930,7 +929,7 @@ msgid "Student My Courses Page"
 msgstr "Сурагчийн «Миний сургалтууд» хуудас"
 
 #: includes/Admin/Pages/GeneralSettings.php:111
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Checkout page"
 msgstr "Төлбөр тооцооны хуудас"
 
@@ -959,7 +958,7 @@ msgstr ""
 "валютаар төлбөр хүлээн авахыг тодорхойлно."
 
 #: includes/Admin/Pages/GeneralSettings.php:185
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-setup.979c35efb3a7.js:1
 msgid "Currency position"
 msgstr "Валютын байрлал"
@@ -972,7 +971,7 @@ msgstr "Энэ нь валютын тэмдгийн байрлалыг тодо�
 #: includes/Certificates/Template.php:106
 #: includes/Elementor/Widgets/CheckoutWidget.php:174
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-setup.979c35efb3a7.js:1
 msgid "Left"
 msgstr "Зүүн"
@@ -981,19 +980,19 @@ msgstr "Зүүн"
 #: includes/Certificates/Template.php:108
 #: includes/Elementor/Widgets/CheckoutWidget.php:182
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-setup.979c35efb3a7.js:1
 msgid "Right"
 msgstr "Баруун"
 
 #: includes/Admin/Pages/GeneralSettings.php:193
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-setup.979c35efb3a7.js:1
 msgid "Left with space"
 msgstr "Зүүн, зайтай"
 
 #: includes/Admin/Pages/GeneralSettings.php:194
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-setup.979c35efb3a7.js:1
 msgid "Right with space"
 msgstr "Баруун, зайтай"
@@ -1007,7 +1006,7 @@ msgid "This sets the thousand separator of displayed prices."
 msgstr "Энэ нь харуулах үнийн мянгатын тусгаарлагчийг тохируулна."
 
 #: includes/Admin/Pages/GeneralSettings.php:210
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Decimal separator"
 msgstr "Аравтын бутархайн тусгаарлагч"
 
@@ -1016,7 +1015,7 @@ msgid "This sets the decimal separator of displayed prices."
 msgstr "Харагдах үнийн аравтын тусгаарлагчийг тогтооно."
 
 #: includes/Admin/Pages/GeneralSettings.php:220
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-setup.979c35efb3a7.js:1
 msgid "Number of decimals"
 msgstr "Аравтын оронгийн тоо"
@@ -12391,7 +12390,7 @@ msgstr "Гарчиг"
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 #: assets/dist/admin/chunks/admin-app-ui.75b3f147bd5a.js:1
@@ -15090,7 +15089,7 @@ msgstr "Медиа"
 
 #: includes/Blocks/InteractiveActivityBlock.php:456
 #: assets/dist/admin/chunks/admin-app-settings-checkout.b5d8bc0acda9.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/interactive-activity-block.js:1
 #: assets/src/blocks/interactive-activity/index.jsx:63
 #: assets/src/blocks/interactive-activity/settings.jsx:116
@@ -15501,7 +15500,7 @@ msgstr "Одоо худалдан авах товч"
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 #: assets/src/runtimes/blocks/js/buy-now.js:123
 msgid "Course"
@@ -15775,7 +15774,7 @@ msgstr "Текстийн чимэглэл"
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
 #: assets/dist/admin/chunks/admin-app-curriculum-compare.860ac955f230.js:1
 #: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/src/runtimes/blocks/js/checkout.js:624
 #: assets/src/runtimes/blocks/js/checkout.js:637
 #: assets/src/runtimes/blocks/js/checkout.js:650
@@ -16081,7 +16080,7 @@ msgstr "Үсгийн хэв"
 #: includes/Elementor/Widgets/OfferButtonWidget.php:100
 #: includes/WPBakery/Elements/OfferButtonElement.php:104
 #: assets/blocks/js/offer-button.js:74
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/src/runtimes/blocks/js/offer-button.js:133
 msgid "Border"
 msgstr "Хүрээ"
@@ -16184,7 +16183,7 @@ msgstr "Байршлын тохиргоо"
 #: includes/WPBakery/Elements/CourseListElement.php:144
 #: assets/dist/admin/browse-subjects-block.js:1
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/blocks/browse-subjects/index.jsx:51
 #: assets/src/features/math/MathInput.jsx:209
@@ -16200,7 +16199,7 @@ msgstr "Байршил"
 #: includes/Elementor/Widgets/CourseListWidget.php:137
 #: includes/WPBakery/Elements/CourseListElement.php:147
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/question-editor/VisualEditors.jsx:151
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:7147
@@ -16210,7 +16209,7 @@ msgstr "Тор"
 #: includes/Bricks/Elements/CourseListElement.php:111
 #: includes/Elementor/Widgets/CourseListWidget.php:138
 #: includes/WPBakery/Elements/CourseListElement.php:148
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "List"
 msgstr "Жагсаалт"
 
@@ -16437,7 +16436,7 @@ msgstr "Товчийн загвар"
 #: includes/Bricks/Elements/CourseListElement.php:332
 #: includes/Bricks/Elements/CourseListElement.php:463
 #: includes/Bricks/Elements/CourseListElement.php:505
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Background"
 msgstr "Арын дэвсгэр"
 
@@ -17419,7 +17418,7 @@ msgstr ""
 "100%-иас хэтэрч болохгүй."
 
 #: includes/Certificates/Template.php:464 includes/Design/Mascot.php:84
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Choose an image from the media library."
 msgstr "Медиа сангаас зураг сонгоно уу."
 
@@ -19201,7 +19200,7 @@ msgstr "Анги түвшин"
 #: assets/dist/admin/chunks/admin-app-account-hub-parents.a69ab6d84036.js:1
 #: assets/dist/admin/chunks/admin-app-account-hub.83e78b78cb15.js:1
 #: assets/dist/admin/chunks/admin-app-progress-book-rollup.879303d29f32.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "School"
 msgstr "Сургууль"
 
@@ -19831,13 +19830,13 @@ msgstr "Буруу параметр: %s"
 #. translators: 1: smallest value, 2: largest value.
 #: includes/Dashboard/Widgets/AtRiskSettings.php:201
 #: includes/ProgressBook/ScaleSettings.php:209
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, php-format, js-format
 msgid "Enter a number from %1$d to %2$d."
 msgstr "%1$d-ээс %2$d хүртэлх тоо оруулна уу."
 
 #: includes/Dashboard/Widgets/AtRiskSettings.php:210
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "The high-risk threshold cannot be below the rule’s threshold."
 msgstr "Өндөр эрсдэлийн босго дүрмийн босгоос бага байж болохгүй."
 
@@ -20285,17 +20284,17 @@ msgid "Unknown color."
 msgstr "Үл мэдэгдэх өнгө."
 
 #: includes/Design/DesignSystem.php:244
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Use a color like #1865f2."
 msgstr "#1865f2 гэх мэт өнгө ашиглана уу."
 
 #: includes/Design/DesignSystem.php:249
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Button roundness must be a number from 0 to 24, or pill."
 msgstr "Товчийн бөөрөнхийлөлт 0-24 хүртэлх тоо эсвэл pill байх ёстой."
 
 #: includes/Design/DesignSystem.php:252
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Choose Compact, Comfortable or Spacious."
 msgstr "Нягт, Тав тухтай эсвэл Өргөн сонгоно уу."
 
@@ -20381,7 +20380,7 @@ msgid "Choose a bundled mascot, an upload, or none."
 msgstr ""
 
 #: includes/Design/Mascot.php:88
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "Use at most 50 characters for the grade."
 #| msgid_plural ""
@@ -20389,7 +20388,7 @@ msgid "The mascot name must be 40 characters or fewer."
 msgstr "Анги түвшинд дээд тал нь 50 тэмдэгт ашиглана уу."
 
 #: includes/Design/Mascot.php:92
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "Use at most 100 characters for the subject."
 #| msgid_plural ""
@@ -23765,7 +23764,7 @@ msgstr "Баталгаажуулах"
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 #: assets/dist/admin/chunks/admin-app-webhooks.f6a4a0022e16.js:1
@@ -24289,7 +24288,7 @@ msgstr "Энэ тохируулах холбоосыг солиж чадсанг
 #: assets/dist/admin/chunks/admin-app-account-hub-roster.21247d41f640.js:1
 #: assets/dist/admin/chunks/admin-app-account-hub-users.dffc69cb916b.js:1
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Enter a valid email address."
 msgstr "Зөв и-мэйл хаяг оруулна уу."
 
@@ -25846,7 +25845,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-account-hub-users.dffc69cb916b.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, php-format, js-format
 msgid "Use at most %d characters."
 msgstr "Дээд тал нь %d тэмдэгт ашиглана уу."
@@ -26517,7 +26516,7 @@ msgid "Shown"
 msgstr ""
 
 #: includes/Journal/Responses.php:310
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Hidden"
 msgstr "Нуусан"
 
@@ -27632,7 +27631,7 @@ msgstr ""
 "Ур чадварын нотолгоог үнэлж байна. Үнэлгээ дуусахад таны ахиц шинэчлэгдэнэ."
 
 #: includes/Learning/Frontend.php:162 includes/Student/CourseOutline.php:143
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Activities"
 msgstr "Үйл ажиллагаа"
 
@@ -27698,7 +27697,7 @@ msgstr "Ур чадварын зорилт ашиглана"
 #: includes/Learning/Frontend.php:287 includes/Learning/Frontend.php:349
 #: templates/global/form-login.php:120 templates/global/form-login.php:135
 #: templates/global/form-signup.php:74 templates/global/form-signup.php:89
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/question-editor/MultipleChoiceBlock.jsx:337
 #: assets/src/features/question-editor/QuestionOptionsBar.jsx:79
@@ -27706,7 +27705,7 @@ msgid "Required"
 msgstr "Шаардлагатай"
 
 #: includes/Learning/Frontend.php:287 includes/Learning/Frontend.php:349
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Optional"
 msgstr "Заавал биш"
 
@@ -29165,7 +29164,7 @@ msgstr "Сургалтын ангиллууд"
 #: assets/dist/admin/chunks/6939.0a73f824e3b3.js:1
 #: assets/dist/admin/chunks/7045.6dfa48349e68.js:1
 #: assets/dist/admin/chunks/9320.ac4094de14f1.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
 msgid "Category"
 msgstr "Ангилал"
@@ -29244,7 +29243,7 @@ msgstr "Сургалтын тагууд"
 
 #: includes/PostTypes/CoursePostType.php:170
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Tag"
 msgstr "Таг"
 
@@ -30121,7 +30120,7 @@ msgstr "Алгасах"
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-setup.979c35efb3a7.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
@@ -30243,7 +30242,7 @@ msgstr "Дахин дасгалжих"
 #: templates/student-hub/home.php:66 templates/student-hub/kids-course.php:45
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-setup.979c35efb3a7.js:1
 msgid "Continue"
 msgstr "Үргэлжлүүлэх"
@@ -30954,7 +30953,7 @@ msgstr "Танд 50 хадгалсан харагдац байна; эхлээд
 
 #. translators: 1: a letter such as B, 2: the letter above it such as A.
 #: includes/ProgressBook/ScaleSettings.php:157
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, php-format, js-format
 msgid "%1$s must start below %2$s."
 msgstr "%1$s нь %2$s-аас доор эхлэх ёстой."
@@ -37933,7 +37932,7 @@ msgid "Row %d needs a heading."
 msgstr "%d дугаар мөрөнд гарчиг шаардлагатай."
 
 #: includes/Settings/DesignSettings.php:360
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Choose at least one filter, or turn the filter panel off."
 msgstr "Дор хаяж нэг шүүлтүүр сонгох эсвэл шүүлтүүрийн самбарыг унтраана уу."
 
@@ -37973,13 +37972,13 @@ msgstr "Асаах эсвэл унтраахыг сонгоно уу."
 
 #: includes/Settings/PaymentGatewaySettings.php:378
 #: includes/Settings/SettingsService.php:278
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "This field cannot be empty."
 msgstr "Энэ талбар хоосон байж болохгүй."
 
 #. translators: %d: maximum number of characters.
 #: includes/Settings/PaymentGatewaySettings.php:396
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, php-format, js-format
 msgid "Use up to %d printable characters without spaces."
 msgstr "Хоосон зайгүй, хэвлэгдэх %d хүртэлх тэмдэгт ашиглана уу."
@@ -38212,7 +38211,7 @@ msgid "Choose an existing published page."
 msgstr "Байгаа нийтлэгдсэн хуудсыг сонгоно уу."
 
 #: includes/Settings/SettingsService.php:262
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Enter a hex colour such as #6e42d3."
 msgstr "#6e42d3 гэх мэт hex өнгө оруулна уу."
 
@@ -41457,7 +41456,7 @@ msgstr "Мэдэгдэл илгээх"
 
 #: includes/XApi/AdminPage.php:134
 #: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Enabled"
 msgstr "Идэвхтэй"
 
@@ -41823,7 +41822,7 @@ msgstr "Хаяг"
 #: templates/student-hub/settings.php:109
 #: assets/dist/admin/admin-app-registration.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-feature.89f48c013a92.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/src/features/students/RegistrationForm.jsx:256
 #: assets/dist/admin/admin-app-registration.js:258
 msgid "Country"
@@ -44191,7 +44190,7 @@ msgstr "Ур чадварыг нэр эсвэл кодоор хайх"
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
 #: assets/dist/admin/chunks/admin-app-ui.75b3f147bd5a.js:1
@@ -44379,7 +44378,7 @@ msgstr "Баярлалаа. Таны захиалгыг хүлээн авлаа.
 #: templates/profile/membership.php:364
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Price"
 msgstr "Үнэ"
 
@@ -44881,7 +44880,7 @@ msgstr "Сургалтуудыг нээн илрүүлэх"
 
 #: templates/mascot.php:21
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "Pasco"
 #| msgid_plural ""
@@ -44929,7 +44928,7 @@ msgstr "Хаягийн 2-р мөр (заавал биш)"
 #: assets/dist/admin/chunks/admin-app-exams.2e562d1b66f0.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "State"
 msgstr "Аймаг/муж"
@@ -53892,7 +53891,7 @@ msgstr "энэ улс болон муж аль хэдийн жагсаалтад
 #: assets/dist/admin/chunks/8170.c7d4fb9d759a.js:1
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Fix the highlighted fields."
 msgstr "Тодруулсан талбаруудыг засна уу."
 
@@ -54659,14 +54658,14 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-account-hub-class.3c09dd48ab1c.js:1
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
 #: assets/dist/admin/chunks/admin-app-gamification.1bc919d41a2c.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
 msgid "Discard and leave"
 msgstr "Хаяад гарах"
 
 #: assets/dist/admin/chunks/admin-app-account-hub-class.3c09dd48ab1c.js:1
 #: assets/dist/admin/chunks/admin-app-gamification.1bc919d41a2c.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Stay on this page"
 msgstr "Энэ хуудсанд үлдэх"
 
@@ -55889,7 +55888,7 @@ msgstr ""
 "түүнийг медиа сангаас устгахгүй."
 
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Link"
 msgstr "Холбоос"
 
@@ -56638,7 +56637,7 @@ msgid "Exactly"
 msgstr "Яг"
 
 #: assets/dist/admin/chunks/admin-app-automations.6bce45f226dc.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Rate (%)"
 msgstr "Хувь (%)"
 
@@ -56904,7 +56903,7 @@ msgstr "Оноосон сургалт алга."
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-feature.89f48c013a92.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "Loading courses…"
 msgstr "Сургалтуудыг ачаалж байна…"
@@ -57719,7 +57718,7 @@ msgstr "Зөвхөн ажилтнуудад харагдана."
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-showcase.2afca9fb9c83.js:1
 #: assets/dist/admin/chunks/admin-app-integrations.d551fdc6ca59.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Disabled"
 msgstr "Идэвхгүй болгосон"
 
@@ -59303,7 +59302,7 @@ msgid "Outline editor"
 msgstr "Бүтцийн засварлагч"
 
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Unsaved changes"
 msgstr "Хадгалаагүй өөрчлөлт"
 
@@ -60652,7 +60651,7 @@ msgstr "Суурилагдсан"
 
 #: assets/dist/admin/chunks/admin-app-curriculum-subjects.42d6eb673fe8.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Custom"
 msgstr "Өөрийн"
 
@@ -62699,7 +62698,7 @@ msgid "No schools yet."
 msgstr "Сургууль олдсонгүй."
 
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "Update preview"
 #| msgid_plural ""
@@ -62713,12 +62712,12 @@ msgid ""
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Sample learner"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "Algebra"
 #| msgid_plural ""
@@ -62743,7 +62742,7 @@ msgid ""
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Preset"
 msgstr "Бэлэн загвар"
 
@@ -62780,27 +62779,27 @@ msgid "Pill"
 msgstr "Ур чадварууд"
 
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Density"
 msgstr "Нягтрал"
 
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Compact"
 msgstr "Нягт"
 
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Comfortable"
 msgstr "Тохилог"
 
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Spacious"
 msgstr "Задгай"
 
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "Learner not found."
 #| msgid_plural ""
@@ -62808,7 +62807,7 @@ msgid "Learner font"
 msgstr "Сурагчийн фонт"
 
 #: assets/dist/admin/chunks/admin-app-dashboard-settings.e54c35478c79.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "Meeting"
 #| msgid_plural ""
@@ -62893,7 +62892,7 @@ msgid ""
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-dashboard-showcase.2afca9fb9c83.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Button"
 msgstr "Товч"
 
@@ -62904,7 +62903,7 @@ msgid ""
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-dashboard-showcase.2afca9fb9c83.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Primary"
 msgstr "Үндсэн"
 
@@ -63167,7 +63166,7 @@ msgid "Plain text on one line."
 msgstr "Нэг мөрөнд энгийн текст."
 
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Heading"
 msgstr "Гарчиг"
 
@@ -64903,7 +64902,7 @@ msgstr "Тэмдгийн зураг сонгох"
 
 #: assets/dist/admin/chunks/admin-app-gamification.1bc919d41a2c.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Choose image"
 msgstr "Зураг сонгох"
 
@@ -65521,7 +65520,7 @@ msgstr ""
 " чадварын нэр, тоонуудыг илгээнэ."
 
 #: assets/dist/admin/chunks/admin-app-gamification.1bc919d41a2c.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "(unsaved)"
 msgstr "(хадгалаагүй)"
 
@@ -66717,7 +66716,7 @@ msgstr "Баганууд"
 
 #. translators: %d: row position.
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/question-editor/MatchTableGridEditor.jsx:66
 #: assets/src/features/question-editor/MatchTableGridEditor.jsx:254
@@ -66749,7 +66748,7 @@ msgid "Reorder %s (Alt+Up/Down)"
 msgstr "%s-ийн дарааллыг өөрчлөх (Alt+Дээш/Доош)"
 
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/question-editor/MatchTableGridEditor.jsx:217
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:2498
@@ -69319,7 +69318,7 @@ msgstr ""
 "болно."
 
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/assessment/PoolsEditor.jsx:220
 #: assets/src/features/learning/NativeQuestionDetails.jsx:258
@@ -70883,12 +70882,12 @@ msgid "Off"
 msgstr "Унтраалттай"
 
 #: assets/dist/admin/chunks/admin-app-settings-checkout.b5d8bc0acda9.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Test (sandbox)"
 msgstr "Туршилт (sandbox)"
 
 #: assets/dist/admin/chunks/admin-app-settings-checkout.b5d8bc0acda9.js:1
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Live"
 msgstr "Шууд"
 
@@ -70922,45 +70921,45 @@ msgstr "%2$s-ны #%1$d захиалга"
 msgid "None yet"
 msgstr "Одоогоор алга"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "How students buy and register, and the privacy note shown at checkout."
 msgstr ""
 "Сурагчид хэрхэн худалдан авч, бүртгүүлэх болон төлбөр тооцоонд харагдах "
 "нууцлалын тэмдэглэл."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Allow guest checkout"
 msgstr "Зочны төлбөр тооцоог зөвшөөрөх"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Visitors can buy a course without creating an account first."
 msgstr "Зочид эхлээд бүртгэл үүсгэлгүйгээр сургалт худалдан авах боломжтой."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Require email verification"
 msgstr "И-мэйл баталгаажуулалт шаардах"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid ""
 "Students must verify their email address before they can open course "
 "content."
 msgstr ""
 "Сурагчид сургалтын агуулгыг нээхээс өмнө и-мэйл хаягаа баталгаажуулах ёстой."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Checkout phone field"
 msgstr "Төлбөр тооцооны утасны талбар"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid ""
 "Some payment gateways can still make the phone number required on their own."
 msgstr "Зарим төлбөрийн гарц утасны дугаарыг өөрөө шаардлагатай болгож болно."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Privacy policy message"
 msgstr "Нууцлалын бодлогын мессеж"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid ""
 "Shown at checkout. Basic HTML is allowed; [privacy_policy] becomes a link to"
 " your policy page."
@@ -70968,24 +70967,24 @@ msgstr ""
 "Төлбөр тооцоонд харагдана. Энгийн HTML зөвшөөрөгдөнө; [privacy_policy] нь "
 "таны бодлогын хуудасны холбоос болно."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Lesson player behaviour and maintenance."
 msgstr "Хичээлийн тоглуулагчийн ажиллагаа ба засвар үйлчилгээ."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Cache cleared (%d entries removed)."
 msgstr "Кэш цэвэрлэгдлээ (%d бичлэг устгасан)."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Clear OhMyLMS cache"
 msgstr "OhMyLMS кэшийг цэвэрлэх"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Use the custom video player"
 msgstr "Тусгай видео тоглуулагч ашиглах"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid ""
 "Enhanced controls for YouTube, Vimeo and self-hosted videos. When off, the "
 "standard platform embed is used."
@@ -70993,207 +70992,207 @@ msgstr ""
 "YouTube, Vimeo болон өөрийн сервер дээрх видеоны сайжруулсан удирдлага. "
 "Унтраалттай үед платформын стандарт суулгалтыг ашиглана."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Question stage"
 msgstr "Асуултын талбар"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Question panel"
 msgstr "Асуултын самбар"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Editor background"
 msgstr "Засварлагчийн арын өнгө"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Toolbar background"
 msgstr "Хэрэгслийн мөрийн арын өнгө"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Toolbar text"
 msgstr "Хэрэгслийн мөрийн текст"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Buttons and progress"
 msgstr "Товч ба ахиц"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Question and answer text"
 msgstr "Асуулт ба хариултын текст"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Answer card 1"
 msgstr "Хариултын карт 1"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Answer card 2"
 msgstr "Хариултын карт 2"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Answer card 3"
 msgstr "Хариултын карт 3"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Answer card 4"
 msgstr "Хариултын карт 4"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Correct answer control"
 msgstr "Зөв хариултын удирдлага"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Player stage"
 msgstr "Тоглуулагчийн талбар"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Player question panel"
 msgstr "Тоглуулагчийн асуултын самбар"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Player toolbar"
 msgstr "Тоглуулагчийн хэрэгслийн мөр"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Player toolbar text"
 msgstr "Тоглуулагчийн хэрэгслийн мөрийн текст"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Player answer card 1"
 msgstr "Тоглуулагчийн хариултын карт 1"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Player answer card 2"
 msgstr "Тоглуулагчийн хариултын карт 2"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Player answer card 3"
 msgstr "Тоглуулагчийн хариултын карт 3"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Player answer card 4"
 msgstr "Тоглуулагчийн хариултын карт 4"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Enter a number from 1 to 100."
 msgstr "1-ээс 100 хүртэлх тоо оруулна уу."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Enter a number from 1 to 6."
 msgstr "1-ээс 6 хүртэлх тоо оруулна уу."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Use at most 10 rows."
 msgstr "Дээд тал нь 10 мөр ашиглана уу."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Enter a heading of up to 100 characters."
 msgstr "100 хүртэлх тэмдэгттэй гарчиг оруулна уу."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "Choose an event from the list."
 #| msgid_plural ""
 msgid "Choose a font from the list."
 msgstr "Жагсаалтаас фонт сонгоно уу."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 msgid "Theme font"
 msgstr "Загварын фонт"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "System"
 #| msgid_plural ""
 msgid "System font"
 msgstr "Системийн фонт"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Best selling"
 msgstr "Хамгийн их борлуулалттай"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Top rated"
 msgstr "Хамгийн өндөр үнэлгээтэй"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Most reviewed"
 msgstr "Хамгийн олон үнэлгээтэй"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Free courses"
 msgstr "Үнэгүй сургалтууд"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Paid courses"
 msgstr "Төлбөртэй сургалтууд"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Newest"
 msgstr "Хамгийн шинэ"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Keyword"
 msgstr "Түлхүүр үг"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Inactivity"
 msgstr "Идэвхгүй байдал"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Flag learners who have not been active"
 msgstr "Идэвхгүй байгаа сурагчдыг тэмдэглэх"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Days without activity"
 msgstr "Идэвхгүй өдрүүд"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Lessons, quizzes, assignments and practice count as activity."
 msgstr ""
 "Хичээл, богино шалгалт, даалгавар болон дасгалыг үйл ажиллагаа гэж тооцно."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "High risk after (days)"
 msgstr "Өндөр эрсдэл (өдрийн дараа)"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Falling mastery"
 msgstr "Буурч буй эзэмшилт"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Flag learners whose skill mastery is dropping"
 msgstr "Ур чадварын эзэмшилт нь буурч буй сурагчдыг тэмдэглэх"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Points lost on a skill"
 msgstr "Ур чадварт алдсан оноо"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "On the 0–100 mastery score of any skill the learner practised."
 msgstr "Сурагчийн дасгал хийсэн аль ч ур чадварын 0–100 эзэмшилтийн оноогоор."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Within (days)"
 msgstr "Хугацаанд (өдөр)"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "High risk at (points)"
 msgstr "Өндөр эрсдэл (оноо)"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Overdue work"
 msgstr "Хугацаа хэтэрсэн ажил"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Flag learners with overdue class work"
 msgstr "Хугацаа хэтэрсэн ангийн ажилтай сурагчдыг тэмдэглэх"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Overdue items"
 msgstr "Хугацаа хэтэрсэн зүйлс"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid ""
 "Class assignments past their due date and not completed, due within the "
 "dashboard period."
@@ -71201,11 +71200,11 @@ msgstr ""
 "Эцсийн хугацаа нь өнгөрсөн, дуусаагүй, хяналтын самбарын хугацаанд эцсийн "
 "хугацаатай ангийн даалгаврууд."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "High risk at (items)"
 msgstr "Өндөр эрсдэл (зүйлийн тоо)"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid ""
 "Rules that flag learners in the dashboard’s At-risk learners widget. A "
 "learner is high risk when two or more rules match or one reaches its high-"
@@ -71215,11 +71214,11 @@ msgstr ""
 "Хоёр буюу түүнээс дээш дүрэм тохирох эсвэл нэг нь өндөр эрсдэлийн босгодоо "
 "хүрвэл сурагч өндөр эрсдэлтэй, нэг дүрэм тохирвол ажиглалтад байна."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Nudges"
 msgstr "Сануулга"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid ""
 "A nudge sends the “Nudge an At-Risk Learner” email (edit it under Emails). "
 "Each sender can nudge a learner once every 72 hours."
@@ -71227,15 +71226,15 @@ msgstr ""
 "Сануулга нь “Эрсдэлтэй сурагчид сануулах” и-мэйлийг илгээнэ (И-мэйлүүд "
 "хэсэгт засна). Илгээгч бүр сурагчид 72 цаг тутамд нэг удаа сануулж болно."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Nudges per sender per day"
 msgstr "Илгээгч бүрийн өдөрт илгээх сануулга"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Also send a copy to the learner’s guardians"
 msgstr "Сурагчийн асран хамгаалагчдад мөн хуулбар илгээх"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "Active guardians linked in Account Hub, one email each."
 #| msgid_plural ""
@@ -71243,76 +71242,48 @@ msgid "Active guardians linked in People, one email each."
 msgstr ""
 "Account Hub-д холбогдсон идэвхтэй асран хамгаалагчид, тус бүр нэг и-мэйл."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-msgid "Primary colour"
-msgstr "Үндсэн өнгө"
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
+msgid ""
+"The logo shown in the lesson video player. Page colours are set under Colors"
+" and style."
+msgstr ""
+"Хичээлийн видео тоглуулагчид харагдах лого. Хуудасны өнгийг «Өнгө ба загвар»"
+" хэсэгт тохируулна."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-msgid "Primary hover colour"
-msgstr "Үндсэн өнгө (хулганаар очих үед)"
-
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-msgid "Heading colour"
-msgstr "Гарчгийн өнгө"
-
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-msgid "Body text colour"
-msgstr "Үндсэн текстийн өнгө"
-
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-msgid "Progress bar colour"
-msgstr "Ахицын зурвасын өнгө"
-
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Video player logo background colour"
 msgstr "Видео тоглуулагчийн логоны арын өнгө"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-msgid ""
-"Brand colours (hex, for example #6e42d3) and the logo shown in the lesson "
-"video player."
-msgstr ""
-"Брэндийн өнгө (hex, жишээ нь #6e42d3) болон хичээлийн видео тоглуулагчид "
-"харагдах лого."
-
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-msgid "Colour preset name"
-msgstr "Өнгөний бэлэн загварын нэр"
-
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-msgid "Lower-case words separated by hyphens."
-msgstr "Зураасаар тусгаарласан жижиг үсэгтэй үгс."
-
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "%s picker"
 msgstr "%s сонгогч"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Video player logo URL"
 msgstr "Видео тоглуулагчийн логоны URL"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "A full http or https address. Leave empty for no logo."
 msgstr "Бүтэн http эсвэл https хаяг. Логогүй бол хоосон орхино уу."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Show the filter panel"
 msgstr "Шүүлтүүрийн самбарыг харуулах"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Show the search box"
 msgstr "Хайлтын нүдийг харуулах"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Show sorting"
 msgstr "Эрэмбэлэлтийг харуулах"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Show category links"
 msgstr "Ангиллын холбоосуудыг харуулах"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid ""
 "Layout of the course archive page and the default look of course list blocks"
 " and widgets."
@@ -71320,32 +71291,32 @@ msgstr ""
 "Сургалтын архивын хуудасны байршил болон сургалтын жагсаалтын блок, "
 "виджетүүдийн анхдагч төрх."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Card style"
 msgstr "Картын загвар"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Style %d"
 msgstr "Хэв маяг %d"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Courses per page"
 msgstr "Нэг хуудсан дахь сургалт"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Columns per row"
 msgstr "Нэг мөр дэх баганын тоо"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Filters"
 msgstr "Шүүлтүүр"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Carousel rows"
 msgstr "Карусел мөрүүд"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid ""
 "Rows of the course carousel and popup layouts, each listing courses chosen "
 "by a fixed rule."
@@ -71353,113 +71324,113 @@ msgstr ""
 "Сургалтын карусел болон попап байршлын мөрүүд; тус бүр тогтсон дүрмээр "
 "сонгосон сургалтуудыг жагсаана."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Remove row"
 msgstr "Мөрийг хасах"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-setup.979c35efb3a7.js:1
 #, js-format
 msgid "%1$s (%2$s, %3$s)"
 msgstr "%1$s (%2$s, %3$s)"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "How prices are shown to students."
 msgstr "Үнийг сурагчдад хэрхэн харуулах."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Thousands separator"
 msgstr "Мянгатын тусгаарлагч"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "One character, or empty for none."
 msgstr "Нэг тэмдэгт, эсвэл байхгүй бол хоосон."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Secondary (button outline)"
 msgstr "Хоёрдогч (товчийн хүрээ)"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/js/lesson-blocks.js:115
 msgid "Success"
 msgstr "Амжилт"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Danger"
 msgstr "Аюул"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/js/lesson-blocks.js:114
 msgid "Warning"
 msgstr "Анхааруулга"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Body text"
 msgstr "Үндсэн текст"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Muted text"
 msgstr "Бүдэг текст"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/js/lesson-blocks.js:113
 msgid "Info"
 msgstr "Мэдээлэл"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Surface"
 msgstr "Гадаргуу"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "/profile header"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "Empty state section"
 #| msgid_plural ""
 msgid "Empty states"
 msgstr "Хоосон төлөвийн хэсэг"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Celebrations (level-up, badge earned)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "Quiz Result"
 #| msgid_plural ""
 msgid "Quiz result screen"
 msgstr "Богино шалгалтын үр дүн"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "white"
 msgstr "цагаан"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "black"
 msgstr "хар"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Button text on the primary colour is %1$s (contrast %2$s:1). %3$s"
 msgstr "Үндсэн өнгөн дээрх товчийн текст %1$s (контраст %2$s:1). %3$s"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Meets WCAG AA."
 msgstr "WCAG AA-г хангана."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Below WCAG AA (4.5:1): choose a darker or lighter primary colour."
 msgstr ""
 "WCAG AA (4.5:1)-аас доогуур: илүү бараан эсвэл цайвар үндсэн өнгө сонгоно "
 "уу."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "White text would be too faint, so buttons use black text."
 msgstr "Цагаан текст хэт бүдэг байх тул товчлуурууд хар текст ашиглана."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid ""
 "Colours, button roundness and spacing of OhMyLMS screens. The WordPress "
 "preset keeps admin screens in each user’s WordPress admin colour scheme; the"
@@ -71471,23 +71442,23 @@ msgstr ""
 "схемээр хадгална; бусад бэлэн загвар админ дэлгэцүүдийг мөн брэнд болгоно. "
 "Өнгөний палитр үргэлж сурагчийн хуудсуудыг брэнд болгоно."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "The default design was restored."
 msgstr "Анхдагч дизайныг сэргээлээ."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Confirm reset"
 msgstr "Шинэчлэхийг баталгаажуулах"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Keep my design"
 msgstr "Миний дизайныг хадгалах"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Reset to defaults"
 msgstr "Анхдагч руу шинэчлэх"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid ""
 "Admin screens follow each user’s WordPress admin colour scheme (yours: %1$s,"
@@ -71498,348 +71469,320 @@ msgstr ""
 "(таных: %1$s, %2$s); үүнийг Хэрэглэгчид › Профайл хэсэгт тохируулна. Доорх "
 "өнгөнүүд зөвхөн сурагчийн хуудсуудад брэнд болно."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Choosing a preset replaces the colours, roundness and density below."
 msgstr ""
 "Бэлэн загвар сонгоход доорх өнгө, булангийн дугуйрал, нягтралыг орлоно."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Colours"
 msgstr "Өнгө"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "%s colour picker"
 msgstr "%s өнгө сонгогч"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "%s:1 — Fails WCAG AA on white"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Pill-shaped buttons"
 msgstr "Зууван хэлбэрийн товч"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy, js-format
 #| msgid "Button Border Radius"
 #| msgid_plural ""
 msgid "Button radius: %s"
 msgstr "Товчийн булангийн радиус"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "Espaillat"
 #| msgid_plural ""
 msgid "pill"
 msgstr "Эспайят"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Button corner radius (px)"
 msgstr "Товчийн булангийн радиус (px)"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "From 0 (square) to 24."
 msgstr "0 (дөрвөлжин)-оос 24 хүртэл."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid ""
 "Every font in this list can show Cyrillic (Монгол). Sample: Сайн уу, "
 "суралцагч!"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "Choose a match"
 #| msgid_plural ""
 msgid "Choose mascot"
 msgstr "Тохирохыг сонгох"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "Next image"
 #| msgid_plural ""
 msgid "Mascot image"
 msgstr "Дараагийн зураг"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "Upload your SCORM file"
 #| msgid_plural ""
 msgid "Upload your own"
 msgstr "SCORM файлаа байршуулна уу"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "Choose a badge image"
 #| msgid_plural ""
 msgid "Choose a mascot image"
 msgstr "Тэмдгийн зураг сонгох"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "Remove Tag"
 #| msgid_plural ""
 msgid "Remove upload"
 msgstr "Таг хасах"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "Last name"
 #| msgid_plural ""
 msgid "Mascot name"
 msgstr "Овог"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "Show marks"
 #| msgid_plural ""
 msgid "Show mascot on"
 msgstr "Оноо харуулах"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "Remove override"
 #| msgid_plural ""
 msgid "Per-school overrides"
 msgstr "Тусгай тохиргоог хасах"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid ""
 "A school accent or logo replaces the site value for people in that school. "
 "Role logos for every user type stay on the Hub icons tab."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "Choose a skill."
 #| msgid_plural ""
 msgid "Choose a school"
 msgstr "Ур чадвар сонгоно уу."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "Remove override"
 #| msgid_plural ""
 msgid "Accent override"
 msgstr "Тусгай тохиргоог хасах"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "School assignment"
 #| msgid_plural ""
 msgid "School accent"
 msgstr "Сургуулийн даалгавар"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "%s colour picker"
 #| msgid_plural ""
 msgid "School accent colour picker"
 msgstr "%s өнгө сонгогч"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "White text on that accent fails WCAG AA."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "School not found."
 #| msgid_plural ""
 msgid "School logo"
 msgstr "Сургууль олдсонгүй."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "Choose label"
 #| msgid_plural ""
 msgid "Choose logo"
 msgstr "Шошго сонгох"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "Choose a syllabus."
 #| msgid_plural ""
 msgid "Choose a school logo"
 msgstr "Сургалтын хөтөлбөр сонгоно уу."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "Remove Tag"
 #| msgid_plural ""
 msgid "Remove logo"
 msgstr "Таг хасах"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "School design saved."
 #| msgid_plural ""
 msgid "School override saved."
 msgstr "Сургуулийн загвар хадгалагдлаа."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "Remove override"
 #| msgid_plural ""
 msgid "Save school override"
 msgstr "Тусгай тохиргоог хасах"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid ""
 "Per-school accent, logo and mascot apply once a school exists. Role logos "
 "for every user type are on the Hub icons tab."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid ""
 "Sample preview using these colours, the button radius, the density and the "
 "learner font. It is not a real learner."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Next up: Solving two-step equations"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "All skills"
 #| msgid_plural ""
 msgid "View all skills"
 msgstr "Бүх ур чадвар"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-#, fuzzy
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
+#| msgid_plural ""
 msgid ""
-"Web fonts are loaded from Google Fonts, only on the pages that use them, and"
-" support Cyrillic (Mongolian)."
+"Web fonts are loaded from Google Fonts and support Cyrillic (Mongolian). The"
+" student font is set under Colors and style."
 msgstr ""
-"Вэб фонтуудыг Google Fonts-оос зөвхөн тэдгээрийг ашигладаг хуудсууд дээр "
-"ачаалах ба Кирилл (Монгол) үсгийг дэмжинэ."
+"Вэб фонтыг Google Fonts-оос ачаалдаг бөгөөд кирилл (монгол) үсгийг дэмжинэ. "
+"Сурагчийн фонтыг «Өнгө ба загвар» хэсэгт тохируулна."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "Reload the page to update the admin menu."
 #| msgid_plural ""
 msgid "Reload the page to see the new admin font."
 msgstr "Шинэ админы фонтыг харахын тулд хуудсыг дахин ачаална уу."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-#, fuzzy
-msgid ""
-"Course, lesson, quiz and practice pages. Theme font keeps your theme's font."
-msgstr ""
-"Сургалт, хичээл, богино шалгалт болон дасгалын хуудсууд. Загварын фонт нь "
-"таны загварын фонтыг хэвээр үлдээнэ."
-
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 msgid "Admin font"
 msgstr "Админы фонт"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 msgid "OhMyLMS admin screens only. System font is the one WordPress uses."
 msgstr ""
 "Зөвхөн OhMyLMS-ийн админ дэлгэцүүдэд. Системийн фонт нь WordPress-ийн "
 "ашигладаг фонт юм."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "— None —"
 msgstr "— Байхгүй —"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Page %d (not published or missing)"
 msgstr "%d-р хуудас (нийтлэгдээгүй эсвэл байхгүй)"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Untitled page %d"
 msgstr "Нэргүй хуудас %d"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Search pages for %s"
 msgstr "%s-д хуудас хайх"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Searching pages…"
 msgstr "Хуудсуудыг хайж байна…"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Course archive page"
 msgstr "Сургалтын архивын хуудас"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Lists all courses."
 msgstr "Бүх сургалтыг жагсаана."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-msgid "Thank you page"
-msgstr "Талархлын хуудас"
-
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-msgid "Shown after a successful checkout."
-msgstr "Амжилттай төлбөр тооцооны дараа харагдана."
-
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Student dashboard page"
 msgstr "Сурагчийн хяналтын самбарын хуудас"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Student profile page"
 msgstr "Сурагчийн профайлын хуудас"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "My courses page"
 msgstr "Миний сургалтууд хуудас"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-msgid "Registration page"
-msgstr "Бүртгүүлэх хуудас"
-
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-msgid "Terms and conditions page"
-msgstr "Үйлчилгээний нөхцөлийн хуудас"
-
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
-msgid "Privacy policy page"
-msgstr "Нууцлалын бодлогын хуудас"
-
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Membership profile page"
 msgstr "Гишүүнчлэлийн профайл хуудас"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Used by memberships."
 msgstr "Гишүүнчлэлд ашиглагдана."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid ""
 "Choose the pages the LMS links to. Only published pages can be selected."
 msgstr ""
 "LMS-ийн холбох хуудсуудыг сонгоно уу. Зөвхөн нийтлэгдсэн хуудсуудыг сонгож "
 "болно."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Restored: %s"
 msgstr "Сэргээсэн: %s"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "All default pages already exist. Nothing changed."
 msgstr "Бүх анхдагч хуудас аль хэдийн байна. Юу ч өөрчлөгдөөгүй."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Restore default pages"
 msgstr "Анхдагч хуудсуудыг сэргээх"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Language switcher"
 msgstr "Хэл солигч"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 msgid ""
 "Learners choose English or Mongolian in the learner header, on their profile"
@@ -71850,7 +71793,7 @@ msgstr ""
 "[ohmylms_language_switcher] богино код байрлуулсан хаана ч Англи эсвэл "
 "Монгол хэлийг сонгоно. Сонгох хүртэл хуудсууд хөтчийн хэлийг дагана."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 msgid ""
 "The OhMyLMS admin follows each staff member’s own WordPress profile "
@@ -71858,12 +71801,12 @@ msgid ""
 msgstr ""
 "OhMyLMS-ийн админ хэсэг ажилтан бүрийн WordPress профайлын хэлийг дагана."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 msgid "Change your language"
 msgstr "Хэлээ солих"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid ""
 "One scale for the whole site. The progress book shows the letter next to "
 "every course total; percentages are always shown too."
@@ -71871,33 +71814,33 @@ msgstr ""
 "Бүх сайтад нэг шатлал. Ахицын дэвтэр сургалт бүрийн нийт дүнгийн хажууд "
 "үсгэн үнэлгээг харуулна; хувь мөн үргэлж харагдана."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Lowest percentage for each letter"
 msgstr "Үсэг бүрийн хамгийн бага хувь"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "%s from (%%)"
 msgstr "%s эхлэх (%%)"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid ""
 "F is everything below D. Each letter must start below the one above it."
 msgstr "F нь D-ээс доош бүх зүйл. Үсэг бүр дээрхээсээ доогуур эхлэх ёстой."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Preview of the scale"
 msgstr "Шатлалын урьдчилсан харалт"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Missing work"
 msgstr "Дутуу ажил"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Count missing work as zero"
 msgstr "Дутуу ажлыг тэг гэж тооцох"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid ""
 "Missing means assigned, past its due date and never submitted. Work waiting "
 "for grading, not yet due, not assigned or excused never counts."
@@ -71906,30 +71849,30 @@ msgstr ""
 " юм. Дүгнэлт хүлээж буй, эцсийн хугацаа болоогүй, оноогоогүй эсвэл "
 "чөлөөлөгдсөн ажлыг хэзээ ч тооцохгүй."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Image for %s"
 msgstr "%s-ийн зураг"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Choose an image for %s"
 msgstr "%s-д зураг сонгох"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Use built-in"
 msgstr "Суулгагдсаныг ашиглах"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Use the built-in icon for %s"
 msgstr "%s-д суулгагдсан дүрсийг ашиглах"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Built-in icon"
 msgstr "Суулгагдсан дүрс"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid ""
 "Images from the media library that replace the learner hub’s activity icons "
 "and rail logo."
@@ -71937,35 +71880,35 @@ msgstr ""
 "Сурагчийн төвийн үйл ажиллагааны дүрс болон хажуу самбарын логог орлох медиа"
 " сангийн зургууд."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Logos"
 msgstr "Лого"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Source courses"
 msgstr "Эх сургалтууд"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Search source courses"
 msgstr "Эх сургалтуудаас хайх"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "No courses found in this plugin."
 msgstr "Энэ плагинд сургалт олдсонгүй."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Migrate"
 msgstr "Шилжүүлэх"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Migrated: open the copy"
 msgstr "Шилжүүлсэн: хуулбарыг нээх"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Migrate course"
 msgstr "Сургалт шилжүүлэх"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid ""
 "Copy %s with its lessons and quizzes into a new draft course? The original "
@@ -71974,12 +71917,12 @@ msgstr ""
 "%s-ийг хичээл, богино шалгалтуудтай нь шинэ ноорог сургалт руу хуулах уу? "
 "Анхны сургалт өөрчлөгдөхгүй."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "%s was copied into a new draft course."
 msgstr "%s-ийг шинэ ноорог сургалт руу хууллаа."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid ""
 "Copy courses from another LMS plugin. Each course becomes a new draft; the "
 "source plugin must be active."
@@ -71987,58 +71930,58 @@ msgstr ""
 "Өөр LMS плагинаас сургалтуудыг хуулна. Сургалт бүр шинэ ноорог болно; эх "
 "плагин идэвхтэй байх ёстой."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Loading sources…"
 msgstr "Эх сурвалжуудыг ачаалж байна…"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "None of the supported plugins is active: %s."
 msgstr "Дэмжигдсэн плагинуудын аль нь ч идэвхгүй байна: %s."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Source plugin"
 msgstr "Эх плагин"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Loading payment gateways…"
 msgstr "Төлбөрийн гарцуудыг ачаалж байна…"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Choose which payment methods to offer at checkout."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "No payment gateways are registered."
 msgstr "Бүртгэгдсэн төлбөрийн гарц алга."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "Checkout Box Styling"
 #| msgid_plural ""
 msgid "Checkout settings"
 msgstr "Төлбөр тооцооны хайрцгийн загвар"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "Enabled but missing credentials: %s."
 #| msgid_plural ""
 msgid "Enabled · credentials missing"
 msgstr "Идэвхжүүлсэн ч нэвтрэх мэдээлэл дутуу: %s."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, fuzzy
 #| msgid "[Test] %s"
 #| msgid_plural ""
 msgid "Test"
 msgstr "[Туршилт] %s"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Offer %s at checkout"
 msgstr "Төлбөр тооцоонд %s санал болгох"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid ""
 "Checkout with this gateway will fail until these credentials are set: %s."
@@ -72046,31 +71989,31 @@ msgstr ""
 "Эдгээр нэвтрэх мэдээллийг тохируулах хүртэл энэ гарцаар хийх төлбөр тооцоо "
 "амжилтгүй болно: %s."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Course base"
 msgstr "Сургалтын суурь хаяг"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Lesson base"
 msgstr "Хичээлийн суурь хаяг"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Quiz base"
 msgstr "Богино шалгалтын суурь хаяг"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Course category base"
 msgstr "Сургалтын ангиллын суурь хаяг"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Course tag base"
 msgstr "Сургалтын шошгоны суурь хаяг"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Membership base"
 msgstr "Гишүүнчлэлийн суурь хаяг"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid ""
 "URL bases of courses and their content. Use lower-case letters, numbers, "
 "hyphens and underscores; separate parts with a slash."
@@ -72078,11 +72021,11 @@ msgstr ""
 "Сургалт болон түүний агуулгын URL суурь. Жижиг үсэг, тоо, зураас болон "
 "доогуур зураас ашиглана уу; хэсгүүдийг ташуу зураасаар тусгаарлана."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "URLs refresh the next time a page loads on your site."
 msgstr "Таны сайтад дараагийн удаа хуудас ачаалахад URL-ууд шинэчлэгдэнэ."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid ""
 "Colours of interactive quiz questions in the editor stage and in the learner"
 " quiz player."
@@ -72090,59 +72033,59 @@ msgstr ""
 "Засварлагчийн талбар болон сурагчийн богино шалгалтын тоглуулагч дахь "
 "интерактив асуултуудын өнгө."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Pick %s"
 msgstr "%s сонгох"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "— Choose —"
 msgstr "— Сонгох —"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "(rate %d)"
 msgstr "(хувь %d)"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Tax rate %d"
 msgstr "Татварын хувь %d"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Whole country"
 msgstr "Улс даяар"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #, js-format
 msgid "Remove rate %d"
 msgstr "%d-р хувийг хасах"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Tax is calculated at checkout from the customer address."
 msgstr "Татварыг төлбөр тооцооны үед үйлчлүүлэгчийн хаягаас тооцно."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Calculate tax at checkout"
 msgstr "Төлбөр тооцооны үед татвар тооцох"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Tax label"
 msgstr "Татварын шошго"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Prices include tax"
 msgstr "Үнэ татвар агуулсан"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Turn on if the prices you enter already contain tax."
 msgstr "Таны оруулах үнэ татвар агуулсан бол асаана уу."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Apply EU VAT"
 msgstr "ЕХ-ны НӨАТ хэрэглэх"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid ""
 "Customers in the European Union are charged their country’s standard VAT "
 "rate unless a rate below overrides it."
@@ -72150,40 +72093,40 @@ msgstr ""
 "Европын Холбооны үйлчлүүлэгчдэд доорх хувь орлохгүй бол тухайн улсын "
 "стандарт НӨАТ-ын хувийг ногдуулна."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Skip VAT number validation"
 msgstr "НӨАТ-ын дугаарын баталгаажуулалтыг алгасах"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "VAT number label"
 msgstr "НӨАТ-ын дугаарын шошго"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Fallback rate (%)"
 msgstr "Нөөц хувь (%)"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Charged where no rate below matches. For example 6.5 means 6.5%."
 msgstr "Доорх хувь тохирохгүй үед ногдуулна. Жишээ нь 6.5 гэвэл 6.5%."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Tax rates"
 msgstr "Татварын хувь"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "No tax rates yet."
 msgstr "Одоогоор татварын хувь алга."
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Add tax rate"
 msgstr "Татварын хувь нэмэх"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "You have unsaved settings. Leave this page and discard them?"
 msgstr ""
 "Танд хадгалаагүй тохиргоо байна. Энэ хуудаснаас гарч, тэдгээрийг хаях уу?"
 
-#: assets/dist/admin/chunks/admin-app-settings.e1821dfe9f90.js:1
+#: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 msgid "Settings sections"
 msgstr "Тохиргооны хэсгүүд"
 
@@ -79413,6 +79356,64 @@ msgid "Embed an existing OhMyLMS quiz in a lesson or WordPress page."
 msgstr ""
 "Одоо байгаа OhMyLMS богино шалгалтыг хичээл эсвэл WordPress хуудсанд "
 "оруулах."
+
+#~ msgid "Primary colour"
+#~ msgstr "Үндсэн өнгө"
+
+#~ msgid "Primary hover colour"
+#~ msgstr "Үндсэн өнгө (хулганаар очих үед)"
+
+#~ msgid "Heading colour"
+#~ msgstr "Гарчгийн өнгө"
+
+#~ msgid "Body text colour"
+#~ msgstr "Үндсэн текстийн өнгө"
+
+#~ msgid "Progress bar colour"
+#~ msgstr "Ахицын зурвасын өнгө"
+
+#~ msgid ""
+#~ "Brand colours (hex, for example #6e42d3) and the logo shown in the lesson "
+#~ "video player."
+#~ msgstr ""
+#~ "Брэндийн өнгө (hex, жишээ нь #6e42d3) болон хичээлийн видео тоглуулагчид "
+#~ "харагдах лого."
+
+#~ msgid "Colour preset name"
+#~ msgstr "Өнгөний бэлэн загварын нэр"
+
+#~ msgid "Lower-case words separated by hyphens."
+#~ msgstr "Зураасаар тусгаарласан жижиг үсэгтэй үгс."
+
+#, fuzzy
+#~ msgid ""
+#~ "Web fonts are loaded from Google Fonts, only on the pages that use them, and"
+#~ " support Cyrillic (Mongolian)."
+#~ msgstr ""
+#~ "Вэб фонтуудыг Google Fonts-оос зөвхөн тэдгээрийг ашигладаг хуудсууд дээр "
+#~ "ачаалах ба Кирилл (Монгол) үсгийг дэмжинэ."
+
+#, fuzzy
+#~ msgid ""
+#~ "Course, lesson, quiz and practice pages. Theme font keeps your theme's font."
+#~ msgstr ""
+#~ "Сургалт, хичээл, богино шалгалт болон дасгалын хуудсууд. Загварын фонт нь "
+#~ "таны загварын фонтыг хэвээр үлдээнэ."
+
+#~ msgid "Thank you page"
+#~ msgstr "Талархлын хуудас"
+
+#~ msgid "Shown after a successful checkout."
+#~ msgstr "Амжилттай төлбөр тооцооны дараа харагдана."
+
+#~ msgid "Registration page"
+#~ msgstr "Бүртгүүлэх хуудас"
+
+#~ msgid "Terms and conditions page"
+#~ msgstr "Үйлчилгээний нөхцөлийн хуудас"
+
+#~ msgid "Privacy policy page"
+#~ msgstr "Нууцлалын бодлогын хуудас"
 
 #~ msgid "More tools"
 #~ msgstr "Бусад хэрэгсэл"

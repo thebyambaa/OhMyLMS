@@ -1031,21 +1031,14 @@ class CourseListElement extends \Bricks\Element {
 			return;
 		}
 
-		$primary_color       = get_option( 'ohmylms_primary_color_scheme' );
-		$primary_hover_color = get_option( 'ohmylms_primary_hover_color_scheme' );
-		$heading_color       = get_option( 'ohmylms_heading_color_scheme' );
-		$body_text_color     = get_option( 'ohmylms_body_text_color_scheme' );
-		$progressbar_color   = get_option( 'ohmylms_body_progress_color_scheme' );
-
-		$primary_color     = isset( $primary_color ) && ! empty( $primary_color ) ? $primary_color : '#6e42d3';
-		$primary_color_rgb = ohmylms_hex_to_rgb( $primary_color );
+		$primary_color = \OhMyLMS\Design\Tokens::color( 'ohmylms_primary_color_scheme' );
 
 		$css_variables = ':root {
 			--ohmylms-primary-color: ' . esc_html( $primary_color ) . ';
-			--ohmylms-primary-color-rgb: ' . esc_html( $primary_color_rgb ) . ';
-			--ohmylms-heading-color: ' . ( isset( $heading_color ) && ! empty( $heading_color ) ? esc_html( $heading_color ) : '#000D25' ) . ';
-			--ohmylms-body-text-color: ' . ( isset( $body_text_color ) && ! empty( $body_text_color ) ? esc_html( $body_text_color ) : '#52525B' ) . ';
-			--ohmylms-progressbar-color: ' . ( $progressbar_color ? esc_html( $progressbar_color ) : '#F85656' ) . ';
+			--ohmylms-primary-color-rgb: ' . esc_html( ohmylms_hex_to_rgb( $primary_color ) ) . ';
+			--ohmylms-heading-color: ' . esc_html( \OhMyLMS\Design\Tokens::color( 'ohmylms_heading_color_scheme' ) ) . ';
+			--ohmylms-body-text-color: ' . esc_html( \OhMyLMS\Design\Tokens::color( 'ohmylms_body_text_color_scheme' ) ) . ';
+			--ohmylms-progressbar-color: ' . esc_html( \OhMyLMS\Design\Tokens::color( 'ohmylms_body_progress_color_scheme' ) ) . ';
 			--ohmylms-outline-color: var(--ohmylms-primary-color);
 		}';
 

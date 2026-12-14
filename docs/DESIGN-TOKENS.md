@@ -143,8 +143,7 @@ The visual gallery and its screenshot tests are `tests/browser/ui-gallery.spec.c
 `assets/src/app/**/*.css` and in the strings of `assets/src/app/**/*.tsx` (comments, tests, `href`/`to`
 fragments and `.ts` model files are not checked). Use WordPress classes, `@wordpress/components`,
 `var(--wp-admin-theme-color)` or the `--oml-*` tokens. Justified exceptions go in the `rawColours`
-section of `tools/architecture-allowlist.json` as `{ "file", "value", "reason" }`; today the only entry is
-the example colour in the Branding tab's help text.
+section of `tools/architecture-allowlist.json` as `{ "file", "value", "reason" }`.
   PHP `Ui::table( $headers, $rows, $args )` escapes all text cells and accepts the same caption/modifiers.
 - `EmptyState` accepts a title, description and optional action children. PHP `Ui::empty_state( $title,
   $args )` escapes the title/description and accepts caller-escaped `actions_html`. It does not announce

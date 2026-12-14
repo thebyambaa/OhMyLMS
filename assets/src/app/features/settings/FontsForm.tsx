@@ -5,19 +5,18 @@ import {
 	fontLabel,
 	getFonts,
 	isDirty,
-	LEARNER_FONTS,
 	saveFonts,
 	validateFonts,
 	type AdminFont,
 	type FontValues,
-	type LearnerFont,
 } from './designSettings';
 import { SelectField } from './fields';
 import { FormFrame } from './FormFrame';
 import { useResource } from './useResource';
 
 /**
- * Fonts tab (`/settings/fonts`): the font of learner pages and the font of OhMyLMS admin screens.
+ * Fonts tab (`/settings/fonts`): the font of OhMyLMS admin screens. The learner font is under
+ * Colors and style.
  *
  * @param props         Component props.
  * @param props.active  Whether the tab is selected (loads on first selection).
@@ -50,7 +49,7 @@ export function FontsForm( {
 		<FormFrame
 			title={ __( 'Fonts', 'ohmylms' ) }
 			description={ __(
-				'Web fonts are loaded from Google Fonts, only on the pages that use them, and support Cyrillic (Mongolian).',
+				'Web fonts are loaded from Google Fonts and support Cyrillic (Mongolian). The student font is set under Colors and style.',
 				'ohmylms'
 			) }
 			state={ state }
@@ -65,28 +64,6 @@ export function FontsForm( {
 		>
 			{ draft && (
 				<>
-					<SelectField
-						label={ __( 'Learner font', 'ohmylms' ) }
-						help={ __(
-							"Course, lesson, quiz and practice pages. Theme font keeps your theme's font.",
-							'ohmylms'
-						) }
-						value={ draft.font_family }
-						options={ LEARNER_FONTS.map( ( font ) => ( {
-							value: font,
-							label: fontLabel( font ),
-						} ) ) }
-						error={ state.errors.font_family }
-						onChange={ ( value ) =>
-							state.update(
-								( current ) => ( {
-									...current,
-									font_family: value as LearnerFont,
-								} ),
-								'font_family'
-							)
-						}
-					/>
 					<SelectField
 						label={ __( 'Admin font', 'ohmylms' ) }
 						help={ __(
