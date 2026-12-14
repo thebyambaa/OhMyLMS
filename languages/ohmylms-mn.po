@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OhMyLMS 1.2.22\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ohmylms\n"
-"POT-Creation-Date: 2026-12-14T05:54:38+00:00\n"
+"POT-Creation-Date: 2026-12-14T06:31:59+00:00\n"
 "PO-Revision-Date: 2026-10-16 07:28+0000\n"
 "Last-Translator: Machine translation, needs review by a native speaker\n"
 "Language-Team: Mongolian\n"
@@ -728,17 +728,10 @@ msgid "OhMyLMS needs JavaScript to be enabled."
 msgstr "OhMyLMS ажиллахад JavaScript идэвхтэй байх шаардлагатай."
 
 #: includes/Admin/AdminNavigation.php:1618
-#: includes/Dashboard/FrontSummary.php:404
-#: includes/Dashboard/Widgets/NeedsAttention.php:161
-#: includes/Practice/Frontend.php:136 includes/Practice/Frontend.php:435
-#: includes/Student/StudioWorkspace.php:28 templates/student-hub/home.php:66
-#: assets/dist/admin/admin-app-dashboard.js:1
-#: assets/dist/admin/chunks/admin-app-account-hub-class.3c09dd48ab1c.js:1
-#: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
-#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
+#| msgid_plural ""
+msgctxt "skills tab: skills waiting for approval"
 msgid "Review"
-msgstr "Үнэлгээ"
+msgstr "Хянах"
 
 #: includes/Admin/AdminNavigation.php:1619
 msgid "Setup"
@@ -747,7 +740,6 @@ msgstr "Тохируулга"
 #. translators: %s: number of skills waiting for review.
 #: includes/Admin/AdminNavigation.php:1655
 #, php-format
-#| msgid_plural ""
 msgid "Review (%s)"
 msgstr "Хянах (%s)"
 
@@ -19291,6 +19283,18 @@ msgid "%d invitation has been pending for more than 48 hours."
 msgid_plural "%d invitations have been pending for more than 48 hours."
 msgstr[0] ""
 msgstr[1] ""
+
+#: includes/Dashboard/FrontSummary.php:404
+#: includes/Dashboard/Widgets/NeedsAttention.php:161
+#: includes/Practice/Frontend.php:136 includes/Practice/Frontend.php:435
+#: includes/Student/StudioWorkspace.php:28 templates/student-hub/home.php:66
+#: assets/dist/admin/admin-app-dashboard.js:1
+#: assets/dist/admin/chunks/admin-app-account-hub-class.3c09dd48ab1c.js:1
+#: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
+msgid "Review"
+msgstr "Үнэлгээ"
 
 #: includes/Dashboard/FrontSummary.php:488
 msgid ""
@@ -44046,13 +44050,11 @@ msgid "(a media library image ID or URL) are optional."
 msgstr "(медиа сангийн зургийн ID эсвэл URL) нь заавал биш."
 
 #: templates/admin/skill-assessments.php:36
-#| msgid_plural ""
 msgid "← Quizzes"
 msgstr "← Богино шалгалт"
 
 #: templates/admin/skill-assessments.php:37
 #: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
-#| msgid_plural ""
 msgid "Create quiz from skills"
 msgstr "Ур чадвараас шалгалт үүсгэх"
 
@@ -58808,7 +58810,6 @@ msgid "Search skills by name"
 msgstr "Ур чадварыг нэрээр хайх"
 
 #: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
-#| msgid_plural ""
 msgid "Where used"
 msgstr "Хаана ашиглагдсан"
 
@@ -60511,7 +60512,6 @@ msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-curriculum-map.f15c369dbf23.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
-#| msgid_plural ""
 msgid "Add skills in Curriculum"
 msgstr "Хөтөлбөрт ур чадвар нэмэх"
 

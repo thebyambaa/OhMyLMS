@@ -1615,7 +1615,7 @@ final class AdminNavigation {
 				array( 'tools', '', __( 'All skills', 'ohmylms' ), array( 'mappings' ) ),
 				array( 'workspace', 'curriculum', __( 'Curriculum', 'ohmylms' ), array( 'compare' ) ),
 				array( 'tools', 'skill-map', __( 'Skill map', 'ohmylms' ), array( 'placement' ) ),
-				array( 'tools', 'provenance', __( 'Review', 'ohmylms' ), array( 'ai-runs' ) ),
+				array( 'tools', 'provenance', _x( 'Review', 'skills tab: skills waiting for approval', 'ohmylms' ), array( 'ai-runs' ) ),
 				array( 'tools', 'subjects', __( 'Setup', 'ohmylms' ), array() ),
 			) as list( $tab, $key, $label, $also )
 		) {
