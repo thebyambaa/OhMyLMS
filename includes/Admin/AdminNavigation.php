@@ -1620,6 +1620,8 @@ final class AdminNavigation {
 		$folded   = array_intersect_key( $tab['sections'], array_flip( $fold_ids ) );
 		$everyday = array_diff_key( $tab['sections'], $folded );
 		$label    = 'curriculum/tools' === $key ? __( 'More tools', 'ohmylms' ) : __( 'More', 'ohmylms' );
+		// Inside a folded section the toggle names it; the list stays closed so it never covers the screen.
+		$open_label = $folded[ $current['section'] ]['label'] ?? '';
 		?>
 		<ul class="oml-section-nav" id="<?php echo esc_attr( self::SECTIONS_ID ); ?>" data-default-section="<?php echo esc_attr( self::default_section( $tab ) ); ?>">
 			<?php foreach ( $everyday as $id => $section ) : ?>
@@ -1627,8 +1629,8 @@ final class AdminNavigation {
 			<?php endforeach; ?>
 			<?php if ( $folded ) : ?>
 				<li class="oml-section-more">
-					<details <?php echo isset( $folded[ $current['section'] ] ) ? 'open' : ''; ?>>
-						<summary><?php echo esc_html( $label ); ?></summary>
+					<details>
+						<summary<?php echo '' !== $open_label ? ' class="current"' : ''; ?>><?php echo esc_html( '' !== $open_label ? $open_label : $label ); ?></summary>
 						<ul>
 							<?php foreach ( $folded as $id => $section ) : ?>
 								<li><?php self::render_section_link( $current, (string) $id, $section ); ?></li>

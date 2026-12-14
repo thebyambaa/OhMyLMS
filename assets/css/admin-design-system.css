@@ -886,7 +886,8 @@ body.oml-ds-branded .ohmylms-admin-page .oml-section-nav summary:hover {
 }
 
 body.oml-ds-branded .ohmylms-admin-page .subsubsub a.current,
-body.oml-ds-branded .ohmylms-admin-page .oml-section-nav > li > a.current {
+body.oml-ds-branded .ohmylms-admin-page .oml-section-nav > li > a.current,
+body.oml-ds-branded .ohmylms-admin-page .oml-section-nav summary.current {
 	border-bottom-color: var(--oml-primary);
 	color: var(--oml-heading);
 	font-weight: 600;
