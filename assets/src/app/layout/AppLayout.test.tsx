@@ -136,3 +136,31 @@ it( 'adds the extension pages of the current page to the server tab row', () => 
 		tabs.remove();
 	}
 } );
+
+it( 'shows the same extension tabs on Settings and on Add-ons', () => {
+	const extensions = createRegistry();
+	extensions.registerAdminPage( 'tools', {
+		label: 'Tools',
+		render: () => null,
+	} );
+	for ( const page of [ 'ohmylms-settings', 'ohmylms-addons' ] ) {
+		const tabs = document.createElement( 'nav' );
+		tabs.id = TABS_ID;
+		document.body.append( tabs );
+		const view = render(
+			<ExtensionsProvider value={ extensions }>
+				<PlaceProvider value={ { page, tab: '', section: '' } }>
+					<MemoryRouter>
+						<AppLayout />
+					</MemoryRouter>
+				</PlaceProvider>
+			</ExtensionsProvider>
+		);
+		expect( screen.getByRole( 'link', { name: 'Tools' } ) ).toHaveAttribute(
+			'href',
+			'admin.php?page=ohmylms-addons&tab=ext-tools'
+		);
+		view.unmount();
+		tabs.remove();
+	}
+} );

@@ -8,9 +8,17 @@ import { useAdminPlace } from '../routing/place';
 export const TABS_ID = 'ohmylms-admin-tabs';
 
 /**
+ * The page whose tab row a page shows: Add-ons is a tab of Settings and shows the Settings row.
+ *
+ * @param page Admin page slug.
+ */
+const rowPage = ( page: string ) =>
+	GROUP_PAGES.addons === page ? GROUP_PAGES.settings : page;
+
+/**
  * Tabs of the extension admin pages registered for the current page (`registerAdminPage( id, { group } )`),
  * added at the end of the server's tab row as `ext-<id>` links. Extensions register in the browser, so
- * the server cannot print them.
+ * the server cannot print them. The link keeps the page of its group.
  */
 export function ExtensionTabs() {
 	const place = useAdminPlace();
@@ -20,7 +28,9 @@ export function ExtensionTabs() {
 		return null;
 	}
 	const own = pages.filter(
-		( page ) => GROUP_PAGES[ adminPageGroup( page ) ] === place.page
+		( page ) =>
+			rowPage( GROUP_PAGES[ adminPageGroup( page ) ] ) ===
+			rowPage( place.page )
 	);
 	if ( ! own.length ) {
 		return null;
@@ -35,7 +45,7 @@ export function ExtensionTabs() {
 						key={ page.id }
 						className={ `nav-tab${ active ? ' nav-tab-active' : '' }` }
 						href={ addressHref( [
-							[ 'page', place.page ],
+							[ 'page', GROUP_PAGES[ adminPageGroup( page ) ] ],
 							[ 'tab', tab ],
 						] ) }
 						aria-current={ active ? 'page' : undefined }
