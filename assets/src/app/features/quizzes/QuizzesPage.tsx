@@ -248,7 +248,7 @@ export default function QuizzesPage() {
 			</PageTitleActions>
 			<p>
 				{ __(
-					'Set up quizzes, review attempts and grade written answers. Questions are edited in the question screens.',
+					'Set up quizzes, review attempts and grade written answers. Open a quiz to edit its questions.',
 					'ohmylms'
 				) }
 			</p>

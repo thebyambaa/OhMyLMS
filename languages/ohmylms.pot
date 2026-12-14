@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T07:26:55+00:00\n"
+"POT-Creation-Date: 2026-12-14T23:31:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ohmylms\n"
@@ -196,7 +196,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-certificates.86bf5cbefcb0.js:1
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "All courses"
@@ -233,7 +233,7 @@ msgstr ""
 #: assets/dist/admin/admin-app.js:2
 #: assets/dist/admin/chunks/admin-app-content-hub-overview.e44f87605937.js:1
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "Quizzes"
@@ -292,7 +292,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
 #: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/assessment/PoolsEditor.jsx:250
@@ -868,7 +868,7 @@ msgid "New quiz"
 msgstr ""
 
 #: includes/Admin/Commands.php:152
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Import quiz"
 msgstr ""
 
@@ -12476,7 +12476,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-dashboard-review-prompts.138a4d7b0079.js:1
 #: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-lessons.7b257f14885a.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
 #: assets/dist/admin/interactive-activity-block.js:1
 #: assets/src/blocks/interactive-activity/settings.jsx:346
@@ -12514,7 +12514,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-lessons.7b257f14885a.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
@@ -12529,7 +12529,7 @@ msgstr ""
 #: templates/admin/import-questions.php:18
 #: assets/dist/admin/chunks/admin-app-content-hub-overview.e44f87605937.js:1
 #: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Updated"
 msgstr ""
 
@@ -15360,7 +15360,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-dashboard-overview.62ca3c1adb76.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-progress-book-embed.cec3b5193f5c.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
 #: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
@@ -17341,7 +17341,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-cohorts.c9be711e77d0.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
 #: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, php-format,js-format
 msgid "Enter a title of 1 to %d characters."
 msgstr ""
@@ -18026,7 +18026,7 @@ msgstr ""
 #: assets/dist/admin/chunks/9834.d1a9a9cefda8.js:1
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-feature.89f48c013a92.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "In progress"
 msgstr ""
@@ -18821,7 +18821,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "Student"
@@ -18869,7 +18869,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
 #: assets/dist/admin/chunks/admin-app-automations.6bce45f226dc.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-classes.b5e846fd1450.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Grade"
 msgstr ""
 
@@ -18963,7 +18963,7 @@ msgstr[1] ""
 #: assets/dist/admin/admin-app-dashboard.js:1
 #: assets/dist/admin/chunks/admin-app-account-hub-class.3c09dd48ab1c.js:1
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 msgid "Review"
 msgstr ""
@@ -19969,7 +19969,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-curriculum-subjects.42d6eb673fe8.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-home.69e0d6648582.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #: assets/dist/admin/chunks/admin-app-webhooks.f6a4a0022e16.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/learning/AiSkillConnect.jsx:504
@@ -20689,7 +20689,7 @@ msgstr ""
 #: templates/single-lesson/quiz-review.php:54
 #: assets/dist/admin/chunks/9836.dccd4288af17.js:1
 #: assets/dist/admin/chunks/admin-app-automations.6bce45f226dc.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "Passed"
 msgstr ""
@@ -22398,7 +22398,7 @@ msgid "The squares form one connected shape."
 msgstr ""
 
 #: includes/Exams/PaperRenderer.php:901
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/paper/PaperVisualViews.jsx:621
 msgid "Answer:"
@@ -22995,7 +22995,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-lessons.7b257f14885a.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
 #: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
@@ -23090,7 +23090,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-feature.89f48c013a92.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "Completed"
 msgstr ""
@@ -25639,7 +25639,7 @@ msgstr ""
 #. translators: 1: points earned, 2: points possible.
 #: includes/Journal/Service.php:295
 #: assets/dist/admin/chunks/9949.f8d723258702.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, php-format,js-format
 msgid "Rubric score: %1$s of %2$s."
 msgstr ""
@@ -25764,7 +25764,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/blocks/math-reference/editor.js:241
@@ -28805,7 +28805,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
 #: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-setup.979c35efb3a7.js:1
@@ -30142,7 +30142,7 @@ msgid "Line %d: mark at least one correct option."
 msgstr ""
 
 #: includes/Quiz/Exchange/Document.php:66
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "The file is larger than 10 MB."
 msgstr ""
 
@@ -30264,7 +30264,7 @@ msgstr ""
 
 #. translators: 1: question number, 2: message
 #: includes/Quiz/Exchange/Document.php:564
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, php-format,js-format
 msgid "Question %1$d: %2$s"
 msgstr ""
@@ -31841,7 +31841,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ExamsPage.jsx:1551
@@ -38929,7 +38929,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-integrations.8afd4a43a2b9.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "All"
@@ -39258,7 +39258,7 @@ msgstr ""
 
 #: includes/XApi/AdminPage.php:233
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Attempts"
 msgstr ""
 
@@ -40364,7 +40364,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
 #: assets/dist/admin/chunks/admin-app-gamification.1bc919d41a2c.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #: assets/dist/admin/chunks/admin-app-webhooks.f6a4a0022e16.js:1
 #, php-format,js-format
 msgid "Edit %s"
@@ -41477,7 +41477,7 @@ msgid "← Quizzes"
 msgstr ""
 
 #: templates/admin/skill-assessments.php:37
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Create quiz from skills"
 msgstr ""
 
@@ -41595,7 +41595,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
 #: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
@@ -41807,7 +41807,7 @@ msgstr ""
 #: templates/checkout/subscription-info.php:110
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Started"
 msgstr ""
 
@@ -42512,7 +42512,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-lessons.7b257f14885a.js:1
 #: assets/dist/admin/chunks/admin-app-memberships.c4592e18e80b.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
 #: assets/dist/admin/chunks/admin-app-webhooks.f6a4a0022e16.js:1
 msgid "Edit"
@@ -43317,7 +43317,7 @@ msgstr ""
 
 #: templates/single-lesson/assignment-submissions.php:74
 #: templates/single-lesson/quiz-review.php:55
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Not passed"
 msgstr ""
 
@@ -43956,7 +43956,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-account-hub-class.3c09dd48ab1c.js:1
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
 #: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/question-editor/QuestionOptionsBar.jsx:26
@@ -48846,7 +48846,7 @@ msgstr ""
 #: assets/dist/admin/chunks/2521.9c007040326d.js:1
 #: assets/dist/admin/chunks/7045.6dfa48349e68.js:1
 #: assets/dist/admin/chunks/9949.f8d723258702.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, js-format
 msgid "%1$s — %2$s"
 msgstr ""
@@ -49172,7 +49172,7 @@ msgstr ""
 #: assets/dist/admin/chunks/6939.0a73f824e3b3.js:1
 #: assets/dist/admin/chunks/9320.ac4094de14f1.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Waiting for grading"
 msgstr ""
 
@@ -50571,7 +50571,7 @@ msgstr ""
 #: assets/dist/admin/chunks/9834.d1a9a9cefda8.js:1
 #: assets/dist/admin/chunks/9836.dccd4288af17.js:1
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "Needs grading"
 msgstr ""
@@ -50580,7 +50580,7 @@ msgstr ""
 #: assets/dist/admin/chunks/9836.dccd4288af17.js:1
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Trash"
 msgstr ""
 
@@ -50764,7 +50764,7 @@ msgid "Send back with comment"
 msgstr ""
 
 #: assets/dist/admin/chunks/9949.f8d723258702.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, js-format
 msgid "%1$s (out of %2$s)"
 msgstr ""
@@ -50807,7 +50807,7 @@ msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-account-hub-class.3c09dd48ab1c.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #: assets/dist/admin/chunks/admin-app-sessions.e6058812a590.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "Find a course"
@@ -50960,7 +50960,7 @@ msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-account-hub-class.3c09dd48ab1c.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-feature.89f48c013a92.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "Search students"
 msgstr ""
@@ -52496,7 +52496,7 @@ msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, js-format
 msgid "Move %s to the trash"
 msgstr ""
@@ -52526,7 +52526,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Move to trash"
 msgstr ""
 
@@ -52594,7 +52594,7 @@ msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
 #: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 msgid "Submitted"
 msgstr ""
@@ -54792,7 +54792,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Restore"
 msgstr ""
 
@@ -55593,18 +55593,18 @@ msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, js-format
 msgid "Restore %s"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Delete permanently"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, js-format
 msgid "Delete %s permanently"
 msgstr ""
@@ -57452,7 +57452,7 @@ msgid "Add a class"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-dashboard-home.69e0d6648582.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Export"
 msgstr ""
 
@@ -59500,7 +59500,7 @@ msgid "%d questions still need a decision."
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/content-hub/ExamsPage.jsx:1422
 msgid "Quiz title"
@@ -60520,7 +60520,7 @@ msgid "Back to lessons"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-lessons.7b257f14885a.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Opening the block editor…"
 msgstr ""
 
@@ -63474,12 +63474,12 @@ msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Search quizzes"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Loading quizzes…"
 msgstr ""
 
@@ -64250,7 +64250,7 @@ msgid "Detect automatically"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Check file"
 msgstr ""
 
@@ -64433,7 +64433,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Selected course"
 msgstr ""
 
@@ -64482,7 +64482,7 @@ msgid "Newest quiz"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, js-format
 msgid "%d quiz found."
 msgid_plural "%d quizzes found."
@@ -64507,308 +64507,308 @@ msgid "Last submission"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-quiz-reports.7397ba0b0576.js:1
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, js-format
 msgid "Attempts for %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Score every criterion to fill in the marks."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, js-format
 msgid "Rubric score: %1$s of %2$s, which is %3$s of %4$s marks in this quiz."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, js-format
 msgid "Rubric for %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "The marks differ from the rubric score, so this breakdown will not be saved."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, js-format
 msgid "Saved with the current marks: %s."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, js-format
 msgid "Attempt by %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Attempt"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Loading attempt…"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Grade attempt"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Fix the highlighted marks before saving."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "There are no changes to save."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, js-format
 msgid "Marks saved. %d question changed."
 msgid_plural "Marks saved. %d questions changed."
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, js-format
 msgid "Score: %1$s of %2$s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, js-format
 msgid "(will be about %s after saving)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "The student has not submitted this attempt yet, so it cannot be graded."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "This attempt was taken before versioned grading and can only be viewed."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "No answer"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, js-format
 msgid "Marked %1$s of %2$s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, js-format
 msgid "Marks by part for %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, js-format
 msgid "Part %1$s (out of %2$s)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, js-format
 msgid "Marks for %1$s (out of %2$s)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Grade history"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, js-format
 msgid "%1$s marks by %2$s on %3$s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "a grader"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "automatic grading"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Note (optional)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Kept with the grade history of the questions you change."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Save marks"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "This quiz link is invalid."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Back to quizzes"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, js-format
 msgid "Attempts: %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Loading attempts…"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Filter attempts"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "No attempts found."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, js-format
 msgid "%d attempt found."
 msgid_plural "%d attempts found."
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, js-format
 msgid "Review attempt by %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "The server returned an invalid quiz file report."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "An OhMyLMS quiz file (*.ohmylms.json) or the older quiz CSV. The file is checked first; importing always creates a new draft quiz and never changes an existing one."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Quiz file"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Or paste the file"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Quiz name (optional)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Leave empty to use the name in the file. An existing name gets the import date added."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "The file or name changed after the check. Check it again."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, js-format
 msgid "%1$s: %2$d question, %3$s points. Nothing was created yet."
 msgid_plural "%1$s: %2$d questions, %3$s points. Nothing was created yet."
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, js-format
 msgid "%d questions use randomized numbers."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Warnings"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, js-format
 msgid "Use at most %d characters for the quiz name."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Choose a quiz file or paste its text."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Import as a new draft quiz"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Add quiz"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
-msgid "Set up quizzes, review attempts and grade written answers. Questions are edited in the question screens."
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
+msgid "Set up quizzes, review attempts and grade written answers. Open a quiz to edit its questions."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Quizzes list"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #: assets/dist/admin/quiz-player-block.js:1
 #: assets/src/blocks/quiz-player/index.jsx:101
 #: assets/dist/admin/quiz-player-block.js:128
 msgid "No quizzes found."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, js-format
 msgid "(%d to grade)"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Quiz restored as a draft."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, js-format
 msgid "Quiz exported. Some questions are unfinished and will be refused on import until fixed: %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Quiz exported."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, js-format
 msgid "Export %s"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "The quiz starts as a draft. Set it up in the settings, then add questions."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Create quiz"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Delete quiz permanently"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Move quiz to the trash"
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, js-format
 msgid "Permanently delete %s? A quiz with student attempts cannot be deleted."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #, js-format
 msgid "Move %s to the trash? You can restore it later."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Quiz deleted."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Quiz moved to the trash."
 msgstr ""
 
-#: assets/dist/admin/chunks/admin-app-quizzes.7e1337454afd.js:1
+#: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 msgid "Delete quiz"
 msgstr ""
 
