@@ -73,6 +73,7 @@ namespace {
     class WP_REST_Controller {}
     require __DIR__ . '/../../includes/Schools/Rest/ViewAsController.php';
     function __($text, $domain = null) { return $text; }
+    function _x($text, $context, $domain = null) { return $text; }
     function apply_filters($hook, $value, ...$args) { return $value; }
     require __DIR__ . '/../../includes/ProgressBook/Access.php';
     require __DIR__ . '/../../includes/Dashboard/Access.php';
