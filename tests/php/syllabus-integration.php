@@ -62,7 +62,7 @@ try {
 
     // ---- Any item can become a syllabus ----
     $cambridge = item('Cambridge ' . $tag, 0, 'framework');
-    $igcse = item('IGCSE', $cambridge, 'level');
+    $igcse = item('IGCSE', $cambridge, 'grade');
     $plain = item('Mathematics 0580 ' . $tag, $igcse, 'subject');
     $row = static function ($id) { foreach (api('GET', 'curriculum/tree')->get_data()['items'] as $entry) { if ($entry['id'] === $id) { return $entry; } } return null; };
     ok($row($plain)['is_syllabus'] === false && !isset($row($plain)['syllabus']), 'a new item is an ordinary item with no syllabus counts');

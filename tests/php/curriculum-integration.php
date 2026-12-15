@@ -98,14 +98,14 @@ try {
 
     // ---- Hierarchy: different depths, shared names, admin-defined types, stable IDs ----
     $cambridge = item('Cambridge ' . $tag, 0, 'framework');
-    $igcse = item('IGCSE', $cambridge, 'level');
+    $igcse = item('IGCSE', $cambridge, 'grade');
     $maths = item('Mathematics', $igcse, 'subject');
     $syllabus = item('Mathematics syllabus', $maths, 'syllabus', ['code' => 'TEST-0001', 'version' => '2025-2027', 'description' => 'Illustrative only']);
-    $alevel = item('AS and A Level', $cambridge, 'level');
+    $alevel = item('AS and A Level', $cambridge, 'grade');
     $sat = item('Digital SAT ' . $tag, 0, 'framework');
-    $reading = item('Reading and Writing', $sat, 'section');
+    $reading = item('Reading and Writing', $sat, 'subject');
     $words = item('Words in context', $reading, 'topic');
-    $sat_math = item('Math', $sat, 'section');
+    $sat_math = item('Math', $sat, 'subject');
     $national = item('Mongolian National Curriculum ' . $tag, 0, 'framework');
     $grade9 = item('Grade 9', $national, 'grade');
     $national_maths = item('Mathematics', $grade9, 'subject');
