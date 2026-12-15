@@ -20363,11 +20363,8 @@ msgstr "Сургалт"
 
 #: includes/Design/Mascot.php:63
 #: templates/student-hub/journal-responses.php:25
-#, fuzzy
-#| msgid "Starts in"
-#| msgid_plural ""
 msgid "Star"
-msgstr "Эхлэх хүртэл"
+msgstr "Од"
 
 #: includes/Design/Mascot.php:76
 #, fuzzy
@@ -26159,98 +26156,71 @@ msgid "Make sure to join on time. Looking forward to your participation!"
 msgstr "Цагтаа нэгдээрэй. Таны оролцоог хүлээж байна!"
 
 #: includes/Journal/Actions.php:55
-#, fuzzy
-#| msgid "Thank you. Your order has been received."
-#| msgid_plural ""
 msgid "Thank you. Your reaction was saved."
-msgstr "Баярлалаа. Таны захиалгыг хүлээн авлаа."
+msgstr "Баярлалаа. Таны хариу үйлдлийг хадгаллаа."
 
 #: includes/Journal/Actions.php:58 assets/js/journal-responses.js:141
 msgid "Thank you. Your teacher will read your comment first."
-msgstr ""
+msgstr "Баярлалаа. Багш таны сэтгэгдлийг эхлээд уншина."
 
 #: includes/Journal/Actions.php:61 assets/js/journal-responses.js:124
-#, fuzzy
-#| msgid "Your comment was posted."
-#| msgid_plural ""
 msgid "Your comment was deleted."
-msgstr "Таны сэтгэгдэл нийтлэгдлээ."
+msgstr "Таны сэтгэгдлийг устгалаа."
 
 #: includes/Journal/Actions.php:64
 msgid "Folder added."
-msgstr ""
+msgstr "Хавтас нэмлээ."
 
 #: includes/Journal/Actions.php:67
 msgid "Folder renamed."
-msgstr ""
+msgstr "Хавтасны нэрийг өөрчиллөө."
 
 #: includes/Journal/Actions.php:70
 msgid "Folder deleted. Its posts are still in your journal."
-msgstr ""
+msgstr "Хавтсыг устгалаа. Доторх нийтлэлүүд тэмдэглэлд чинь хэвээр байна."
 
 #: includes/Journal/Actions.php:73
 msgid "Post moved."
-msgstr ""
+msgstr "Нийтлэлийг зөөлөө."
 
 #: includes/Journal/Actions.php:77
-#, fuzzy
-#| msgid "Added to your dashboard."
-#| msgid_plural ""
 msgid "Added to your portfolio."
-msgstr "Таны хяналтын самбарт нэмлээ."
+msgstr "Таны портфолиод нэмлээ."
 
 #: includes/Journal/Actions.php:77
-#, fuzzy
-#| msgid "Removed from your dashboard."
-#| msgid_plural ""
 msgid "Removed from your portfolio."
-msgstr "Таны хяналтын самбараас хаслаа."
+msgstr "Таны портфолиогоос хаслаа."
 
 #: includes/Journal/Actions.php:79
-#, fuzzy
-#| msgid "Unknown question"
-#| msgid_plural ""
 msgid "Unknown request."
-msgstr "Тодорхойгүй асуулт"
+msgstr "Үл мэдэгдэх хүсэлт."
 
 #: includes/Journal/Media.php:76
 msgid "Choose a photo, audio or video file."
-msgstr ""
+msgstr "Зураг, аудио эсвэл видео файл сонгоно уу."
 
 #: includes/Journal/Media.php:80
 #: includes/Journal/Rest/JournalController.php:756
 #: includes/Journal/Rest/JournalController.php:774
 #: includes/Journal/Rest/JournalController.php:793
-#, fuzzy
-#| msgid "No recording was received."
-#| msgid_plural ""
 msgid "No file was received."
-msgstr "Бичлэг хүлээн аваагүй."
+msgstr "Файл хүлээн аваагүй."
 
 #: includes/Journal/Media.php:84
-#, fuzzy
-#| msgid "This recording is too large."
-#| msgid_plural ""
 msgid "This file is too large."
-msgstr "Энэ бичлэг хэт том байна."
+msgstr "Энэ файл хэт том байна."
 
 #: includes/Journal/Media.php:108
-#, fuzzy
-#| msgid "The media library is not available on this screen."
-#| msgid_plural ""
 msgid "Journal media storage is not set up on this site."
-msgstr "Энэ дэлгэцэнд медиа сан боломжгүй байна."
+msgstr "Энэ сайтад тэмдэглэлийн медиа сан тохируулаагүй байна."
 
 #: includes/Journal/Media.php:113 includes/Journal/Store.php:89
-#, fuzzy
-#| msgid "The rule could not be saved."
-#| msgid_plural ""
 msgid "The file could not be saved."
-msgstr "Дүрмийг хадгалж чадсангүй."
+msgstr "Файлыг хадгалж чадсангүй."
 
 #: includes/Journal/Notices.php:56
 msgid "Your teacher updated a score"
-msgstr ""
+msgstr "Багш оноог шинэчиллээ"
 
 #. translators: 1: post caption, 2: old points, 3: new points, 4: points
 #. possible, 5: link to the journal.
@@ -26261,13 +26231,13 @@ msgid ""
 "\n"
 "Open your journal: %5$s"
 msgstr ""
+"Багш «%1$s» дээрх оноог өөрчиллөө: %4$s онооноос %2$s байсныг %3$s болгов.\n"
+"\n"
+"Тэмдэглэлээ нээх: %5$s"
 
 #: includes/Journal/Notices.php:96
-#, fuzzy
-#| msgid "This question is not waiting for review."
-#| msgid_plural ""
 msgid "A family comment is waiting for your review"
-msgstr "Энэ асуулт хяналт хүлээж байгаа биш."
+msgstr "Гэр бүлийн сэтгэгдэл таны хяналтыг хүлээж байна"
 
 #. translators: 1: post caption, 2: link.
 #: includes/Journal/Notices.php:99
@@ -26277,25 +26247,27 @@ msgid ""
 "\n"
 "Review it: %2$s"
 msgstr ""
+"Гэр бүлийн гишүүн «%1$s» дээр сэтгэгдэл бичлээ. Таныг батлах хүртэл хүүхэд үүнийг харахгүй.\n"
+"\n"
+"Хянах: %2$s"
 
 #: includes/Journal/Notices.php:130
-#, fuzzy
-#| msgid "Your comment was posted."
-#| msgid_plural ""
 msgid "Your comment is now shown"
-msgstr "Таны сэтгэгдэл нийтлэгдлээ."
+msgstr "Таны сэтгэгдэл одоо харагдаж байна"
 
 #. translators: %s: post caption.
 #: includes/Journal/Notices.php:133
 #, php-format
 msgid "Your teacher approved your comment on \"%s\". Your child can see it now."
 msgstr ""
+"Багш «%s» дээрх таны сэтгэгдлийг баталлаа. Таны хүүхэд одоо үүнийг харах "
+"боломжтой."
 
 #. translators: %s: child's name.
 #: includes/Journal/Notices.php:178
 #, php-format
 msgid "A score changed in %s’s journal"
-msgstr ""
+msgstr "%s-ийн тэмдэглэл дэх оноо өөрчлөгдлөө"
 
 #. translators: 1: child's name, 2: post caption, 3: old points, 4: new
 #. points, 5: points possible, 6: link.
@@ -26306,214 +26278,149 @@ msgid ""
 "\n"
 "See it: %6$s"
 msgstr ""
+"%1$s-ийн багш «%2$s» дээрх оноог өөрчиллөө: %5$s онооноос %3$s байсныг %4$s болгов.\n"
+"\n"
+"Үзэх: %6$s"
 
 #. translators: %s: post caption.
 #: includes/Journal/Notices.php:242
 #, php-format
 msgid "Your teacher approved \"%s\"."
-msgstr ""
+msgstr "Багш «%s»-г баталлаа."
 
 #. translators: %s: post caption.
 #: includes/Journal/Notices.php:244
 #, php-format
 msgid "Your teacher sent \"%s\" back with a note."
-msgstr ""
+msgstr "Багш «%s»-г тайлбартай буцаалаа."
 
 #: includes/Journal/Notices.php:247
 msgid "Your teacher also left a voice note."
-msgstr ""
+msgstr "Багш мөн дуут зурвас үлдээсэн."
 
 #. translators: %s: link to the journal.
 #: includes/Journal/Notices.php:251
-#, fuzzy, php-format
-#| msgid "Finish your course: %s"
-#| msgid_plural ""
+#, php-format
 msgid "Open your journal: %s"
-msgstr "Сургалтаа дуусгаарай: %s"
+msgstr "Тэмдэглэлээ нээх: %s"
 
 #: includes/Journal/Notices.php:254
-#, fuzzy
-#| msgid "Your comment was posted."
-#| msgid_plural ""
 msgid "Your journal post was approved"
-msgstr "Таны сэтгэгдэл нийтлэгдлээ."
+msgstr "Таны тэмдэглэлийн нийтлэл батлагдлаа"
 
 #: includes/Journal/Notices.php:254
 msgid "Your teacher replied to your journal post"
-msgstr ""
+msgstr "Багш таны тэмдэглэлийн нийтлэлд хариуллаа"
 
 #: includes/Journal/Portfolio.php:60
-#, fuzzy
-#| msgid "Sign in to set your exam."
-#| msgid_plural ""
 msgid "Sign in to organise your journal."
-msgstr "Шалгалтаа тохируулахын тулд нэвтэрнэ үү."
+msgstr "Тэмдэглэлээ эмхлэхийн тулд нэвтэрнэ үү."
 
 #: includes/Journal/Portfolio.php:63 includes/Journal/Portfolio.php:84
-#, fuzzy
-#| msgid "Give the chapter a name of up to 200 characters."
-#| msgid_plural ""
 msgid "Give the folder a short name, up to 60 characters."
-msgstr "Бүлэгт 200 хүртэлх тэмдэгттэй нэр өгнө үү."
+msgstr "Хавтсанд 60 хүртэлх тэмдэгттэй богино нэр өгнө үү."
 
 #: includes/Journal/Portfolio.php:64
-#, fuzzy
-#| msgid "You have 50 saved views; delete one first."
-#| msgid_plural ""
 msgid "You have the most folders you can have. Delete one first."
-msgstr "Танд 50 хадгалсан харагдац байна; эхлээд нэгийг нь устгана уу."
+msgstr "Хавтасны тоо дээд хязгаарт хүрсэн байна. Эхлээд нэгийг нь устгана уу."
 
 #: includes/Journal/Portfolio.php:65 includes/Journal/Portfolio.php:86
 msgid "You already have a folder with that name."
-msgstr ""
+msgstr "Ийм нэртэй хавтас танд аль хэдийн байна."
 
 #: includes/Journal/Portfolio.php:134
 msgid "Only work your teacher approved can go in your portfolio."
-msgstr ""
+msgstr "Зөвхөн багшийн баталсан бүтээлийг портфолиод нэмж болно."
 
 #: includes/Journal/Portfolio.php:157
-#, fuzzy
-#| msgid "Move earlier"
-#| msgid_plural ""
 msgid "Earlier"
-msgstr "Өмнө нь шилжүүлэх"
+msgstr "Өмнөх"
 
 #: includes/Journal/Portfolio.php:214
-#, fuzzy
-#| msgid "This learner is not available"
-#| msgid_plural ""
 msgid "This folder is not available."
-msgstr "Энэ сурагч боломжгүй байна"
+msgstr "Энэ хавтас боломжгүй байна."
 
 #: includes/Journal/Portfolio.php:226 includes/Journal/Service.php:902
-#, fuzzy
-#| msgid "This course is not available."
-#| msgid_plural ""
 msgid "This post is not available."
-msgstr "Энэ сургалт боломжгүй байна."
+msgstr "Энэ нийтлэл боломжгүй байна."
 
 #: includes/Journal/Privacy.php:30 includes/Journal/Privacy.php:44
 msgid "OhMyLMS journal comments and reactions"
-msgstr ""
+msgstr "OhMyLMS тэмдэглэлийн сэтгэгдэл ба хариу үйлдлүүд"
 
 #: includes/Journal/Privacy.php:64
-#, fuzzy
-#| msgid "Enable comments"
-#| msgid_plural ""
 msgid "Journal comments"
-msgstr "Сэтгэгдлийг идэвхжүүлэх"
+msgstr "Тэмдэглэлийн сэтгэгдлүүд"
 
 #: includes/Journal/Privacy.php:69
-#, fuzzy
-#| msgid "Stop recording"
-#| msgid_plural ""
 msgid "(voice recording)"
-msgstr "Бичлэгийг зогсоох"
+msgstr "(дуу хоолойн бичлэг)"
 
 #: includes/Journal/Privacy.php:85
-#, fuzzy
-#| msgid "Community reaction"
-#| msgid_plural ""
 msgid "Journal reactions"
-msgstr "Нийгэмлэгийн хариу үйлдэл"
+msgstr "Тэмдэглэлийн хариу үйлдлүүд"
 
 #: includes/Journal/Privacy.php:89
-#, fuzzy
-#| msgid "Action"
-#| msgid_plural ""
 msgid "Reaction"
-msgstr "Үйлдэл"
+msgstr "Хариу үйлдэл"
 
 #: includes/Journal/Responses.php:50
-#, fuzzy
-#| msgid "You cannot edit this course."
-#| msgid_plural ""
 msgid "You cannot respond to this post."
-msgstr "Та энэ сургалтыг засах боломжгүй."
+msgstr "Та энэ нийтлэлд хариу өгөх боломжгүй."
 
 #: includes/Journal/Responses.php:64
-#, fuzzy
-#| msgid "Choose a course or class."
-#| msgid_plural ""
 msgid "Choose heart, star or clap."
-msgstr "Сургалт эсвэл анги сонгоно уу."
+msgstr "Зүрх, од эсвэл алга ташилтаас сонгоно уу."
 
 #: includes/Journal/Responses.php:91
-#, fuzzy
-#| msgid "Write a comment of 1 to %d characters."
-#| msgid_plural ""
 msgid "Write a short comment, up to 500 characters."
-msgstr "1-%d тэмдэгттэй сэтгэгдэл бичнэ үү."
+msgstr "500 хүртэлх тэмдэгттэй богино сэтгэгдэл бичнэ үү."
 
 #: includes/Journal/Responses.php:94
 msgid "Please wait a moment before the next comment."
-msgstr ""
+msgstr "Дараагийн сэтгэгдлээ бичихээс өмнө түр хүлээнэ үү."
 
 #: includes/Journal/Responses.php:95
 msgid "Your earlier comments are still waiting for the teacher."
-msgstr ""
+msgstr "Таны өмнөх сэтгэгдлүүдийг багш хараахан хянаагүй байна."
 
 #: includes/Journal/Responses.php:134
-#, fuzzy
-#| msgid "Unknown action."
-#| msgid_plural ""
 msgid "Unknown comment action."
-msgstr "Үл мэдэгдэх үйлдэл."
+msgstr "Сэтгэгдэлтэй холбоотой үл мэдэгдэх үйлдэл."
 
 #: includes/Journal/Responses.php:137
-#, fuzzy
-#| msgid "You cannot view this course."
-#| msgid_plural ""
 msgid "You cannot review this comment."
-msgstr "Та энэ сургалтыг харах боломжгүй."
+msgstr "Та энэ сэтгэгдлийг хянах боломжгүй."
 
 #: includes/Journal/Responses.php:138
-#, fuzzy
-#| msgid "This attempt has already been submitted."
-#| msgid_plural ""
 msgid "This comment has already been reviewed."
-msgstr "Энэ оролдлогыг аль хэдийн илгээсэн байна."
+msgstr "Энэ сэтгэгдлийг аль хэдийн хянасан байна."
 
 #: includes/Journal/Responses.php:168
-#, fuzzy
-#| msgid "This course is not available."
-#| msgid_plural ""
 msgid "This comment is not available."
-msgstr "Энэ сургалт боломжгүй байна."
+msgstr "Энэ сэтгэгдэл боломжгүй байна."
 
 #: includes/Journal/Responses.php:171
-#, fuzzy
-#| msgid "You cannot edit this content."
-#| msgid_plural ""
 msgid "You cannot delete this comment."
-msgstr "Та энэ агуулгыг засах боломжгүй."
+msgstr "Та энэ сэтгэгдлийг устгах боломжгүй."
 
 #: includes/Journal/Responses.php:220 includes/Journal/Responses.php:222
 #: includes/Journal/Responses.php:225 includes/Journal/Service.php:863
 #: includes/Journal/Service.php:865 includes/Journal/Service.php:868
-#, fuzzy
-#| msgid "This class is not available."
-#| msgid_plural ""
 msgid "This file is not available."
-msgstr "Энэ анги боломжгүй байна."
+msgstr "Энэ файл боломжгүй байна."
 
 #: includes/Journal/Responses.php:223 includes/Journal/Service.php:866
-#, fuzzy
-#| msgid "You cannot copy this lesson."
-#| msgid_plural ""
 msgid "You cannot open this file."
-msgstr "Та энэ хичээлийг хуулах боломжгүй."
+msgstr "Та энэ файлыг нээх боломжгүй."
 
 #: includes/Journal/Responses.php:308
-#, fuzzy
-#| msgid "Waiting for the parent"
-#| msgid_plural ""
 msgid "Waiting for the teacher"
-msgstr "Эцэг эхийг хүлээж байна"
+msgstr "Багшийг хүлээж байна"
 
 #: includes/Journal/Responses.php:309
 msgid "Shown"
-msgstr ""
+msgstr "Харагдаж байгаа"
 
 #: includes/Journal/Responses.php:310
 #: assets/dist/admin/chunks/admin-app-settings.f7dd325fd77b.js:1
@@ -26521,300 +26428,203 @@ msgid "Hidden"
 msgstr "Нуусан"
 
 #: includes/Journal/Rest/JournalController.php:473
-#, fuzzy
-#| msgid "Sign in to use course bundles."
-#| msgid_plural ""
 msgid "Sign in to use the journal."
-msgstr "Сургалтын багц ашиглахын тулд нэвтэрнэ үү."
+msgstr "Тэмдэглэлийг ашиглахын тулд нэвтэрнэ үү."
 
 #: includes/Journal/Rest/JournalController.php:475
-#, fuzzy
-#| msgid "This course is not available."
-#| msgid_plural ""
 msgid "The journal is not available."
-msgstr "Энэ сургалт боломжгүй байна."
+msgstr "Тэмдэглэл боломжгүй байна."
 
 #: includes/Journal/Service.php:46 includes/Journal/Service.php:143
 msgid "Only learners in a class can add journal work."
-msgstr ""
+msgstr "Зөвхөн ангид элссэн сурагчид тэмдэглэлд бүтээл нэмэх боломжтой."
 
 #: includes/Journal/Service.php:50 includes/Journal/Service.php:80
 #: includes/Journal/Service.php:112
-#, fuzzy
-#| msgid "Too many recordings. Please try again later."
-#| msgid_plural ""
 msgid "Too many uploads. Please try again later."
-msgstr "Хэт олон бичлэг байна. Дараа дахин оролдоно уу."
+msgstr "Хэт олон файл байршууллаа. Дараа дахин оролдоно уу."
 
 #: includes/Journal/Service.php:76
 msgid "Only teachers can add voice feedback."
-msgstr ""
+msgstr "Зөвхөн багш нар дуут санал өгөх боломжтой."
 
 #: includes/Journal/Service.php:108
-#, fuzzy
-#| msgid "Learners can add functions"
-#| msgid_plural ""
 msgid "Only teachers can add instructions."
-msgstr "Сурагчид функц нэмж болно"
+msgstr "Зөвхөн багш нар заавар нэмэх боломжтой."
 
 #: includes/Journal/Service.php:147 includes/Journal/Service.php:568
-#, fuzzy
-#| msgid "This free promotion is not available."
-#| msgid_plural ""
 msgid "This prompt is not available."
-msgstr "Энэ үнэгүй урамшуулал боломжгүй байна."
+msgstr "Энэ даалгавар боломжгүй байна."
 
 #: includes/Journal/Service.php:150 includes/Journal/Service.php:199
 #: includes/Journal/Service.php:541
-#, fuzzy
-#| msgid "Choose a course or class."
-#| msgid_plural ""
 msgid "Choose one of your classes."
-msgstr "Сургалт эсвэл анги сонгоно уу."
+msgstr "Ангиудаасаа нэгийг сонгоно уу."
 
 #: includes/Journal/Service.php:152 includes/Journal/Service.php:193
-#, fuzzy
-#| msgid "Give a reason of 1 to 500 characters."
-#| msgid_plural ""
 msgid "Add a caption of up to 500 characters."
-msgstr "1-500 тэмдэгттэй шалтгаан оруулна уу."
+msgstr "500 хүртэлх тэмдэгттэй тайлбар бичнэ үү."
 
 #: includes/Journal/Service.php:156 includes/Journal/Service.php:940
 #: assets/js/journal.js:536
 msgid "Add your work first."
-msgstr ""
+msgstr "Эхлээд бүтээлээ нэмнэ үү."
 
 #: includes/Journal/Service.php:189
 msgid "Only drafts and work sent back can be edited."
-msgstr ""
+msgstr "Зөвхөн ноорог болон буцаагдсан бүтээлийг засах боломжтой."
 
 #: includes/Journal/Service.php:228
-#, fuzzy
-#| msgid "This question was already answered."
-#| msgid_plural ""
 msgid "This post was already sent for review."
-msgstr "Энэ асуултад аль хэдийн хариулсан."
+msgstr "Энэ нийтлэлийг аль хэдийн хянуулахаар илгээсэн байна."
 
 #: includes/Journal/Service.php:229
-#, fuzzy
-#| msgid "There are no courses in this school or class yet."
-#| msgid_plural ""
 msgid "You are no longer in this class. Choose another class first."
-msgstr "Энэ сургууль эсвэл ангид одоогоор сургалт алга."
+msgstr ""
+"Та энэ ангид харьяалагдахаа больсон байна. Эхлээд өөр анги сонгоно уу."
 
 #: includes/Journal/Service.php:230
 msgid "Add your work before sending it."
-msgstr ""
+msgstr "Илгээхээсээ өмнө бүтээлээ нэмнэ үү."
 
 #: includes/Journal/Service.php:256
-#, fuzzy
-#| msgid "System badges cannot be deleted."
-#| msgid_plural ""
 msgid "Only drafts can be deleted."
-msgstr "Системийн тэмдгийг устгах боломжгүй."
+msgstr "Зөвхөн нооргийг устгах боломжтой."
 
 #: includes/Journal/Service.php:277
-#, fuzzy
-#| msgid "Unknown action."
-#| msgid_plural ""
 msgid "Unknown review action."
-msgstr "Үл мэдэгдэх үйлдэл."
+msgstr "Хяналтын үл мэдэгдэх үйлдэл."
 
 #: includes/Journal/Service.php:279 includes/Journal/Service.php:347
-#, fuzzy
-#| msgid "You cannot view this course."
-#| msgid_plural ""
 msgid "You cannot review this post."
-msgstr "Та энэ сургалтыг харах боломжгүй."
+msgstr "Та энэ нийтлэлийг хянах боломжгүй."
 
 #: includes/Journal/Service.php:280
-#, fuzzy
-#| msgid "This question is not waiting for review."
-#| msgid_plural ""
 msgid "This post is no longer waiting for review."
-msgstr "Энэ асуулт хяналт хүлээж байгаа биш."
+msgstr "Энэ нийтлэл хяналт хүлээхээ больсон байна."
 
 #: includes/Journal/Service.php:282
-#, fuzzy
-#| msgid "Keep the reason under %d characters."
-#| msgid_plural ""
 msgid "Keep the comment under 1000 characters."
-msgstr "Шалтгааныг %d тэмдэгтээс богино бичнэ үү."
+msgstr "Сэтгэгдэл 1000 тэмдэгтээс богино байх ёстой."
 
 #: includes/Journal/Service.php:284
 msgid "Record your voice note again."
-msgstr ""
+msgstr "Дуут зурвасаа дахин бичнэ үү."
 
 #: includes/Journal/Service.php:285
-#, fuzzy
-#| msgid "User id of the learner to nudge."
-#| msgid_plural ""
 msgid "Tell the learner what to change."
-msgstr "Сануулга илгээх сурагчийн хэрэглэгчийн id."
+msgstr "Юуг өөрчлөхийг сурагчид тайлбарлана уу."
 
 #. translators: 1: points earned, 2: points possible.
 #: includes/Journal/Service.php:295
 #: assets/dist/admin/chunks/9949.f8d723258702.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
-#, fuzzy, php-format, js-format
-#| msgid "Score: %1$s of %2$s"
-#| msgid_plural ""
+#, php-format, js-format
 msgid "Rubric score: %1$s of %2$s."
-msgstr "Үнэлгээний шалгуурын оноо: %1$s / %2$s."
+msgstr "Үнэлгээний шалгуурын оноо: %2$s онооноос %1$s."
 
 #: includes/Journal/Service.php:322
-#, fuzzy
-#| msgid "Invoice Code"
-#| msgid_plural ""
 msgid "(voice note)"
-msgstr "Нэхэмжлэхийн код"
+msgstr "(дуут зурвас)"
 
 #: includes/Journal/Service.php:348
 msgid "Only approved work can be corrected."
-msgstr ""
+msgstr "Зөвхөн батлагдсан бүтээлд засвар хийх боломжтой."
 
 #: includes/Journal/Service.php:350
 msgid "This post was approved without a rubric score."
-msgstr ""
+msgstr "Энэ нийтлэлийг үнэлгээний шалгуурын оноогүйгээр баталсан."
 
 #: includes/Journal/Service.php:352
-#, fuzzy
-#| msgid "Why the grade changes."
-#| msgid_plural ""
 msgid "Say why the score changes."
-msgstr "Дүн өөрчлөгдөх шалтгаан."
+msgstr "Оноог яагаад өөрчилж байгаагаа бичнэ үү."
 
 #: includes/Journal/Service.php:353
-#, fuzzy
-#| msgid "Keep the reason under %d characters."
-#| msgid_plural ""
 msgid "Keep the reason under 1000 characters."
-msgstr "Шалтгааныг %d тэмдэгтээс богино бичнэ үү."
+msgstr "Шалтгаан 1000 тэмдэгтээс богино байх ёстой."
 
 #. translators: 1: old points, 2: new points, 3: points possible, 4: reason.
 #: includes/Journal/Service.php:375
 #, php-format
 msgid "Score corrected from %1$s to %2$s of %3$s. Reason: %4$s"
-msgstr ""
+msgstr "Оноог %3$s онооноос %1$s байсныг %2$s болгон зассан. Шалтгаан: %4$s"
 
 #: includes/Journal/Service.php:439 includes/Journal/Service.php:506
-#, fuzzy
-#| msgid "You cannot view this class."
-#| msgid_plural ""
 msgid "You do not review any classes."
-msgstr "Та энэ ангийг харах боломжгүй."
+msgstr "Та ямар ч ангийн бүтээлийг хянадаггүй."
 
 #: includes/Journal/Service.php:444
-#, fuzzy
-#| msgid "You cannot view this class."
-#| msgid_plural ""
 msgid "You do not review this class."
-msgstr "Та энэ ангийг харах боломжгүй."
+msgstr "Та энэ ангийн бүтээлийг хянадаггүй."
 
 #: includes/Journal/Service.php:510 includes/Journal/Service.php:570
-#, fuzzy
-#| msgid "You cannot manage this learner."
-#| msgid_plural ""
 msgid "You do not manage this class."
-msgstr "Та энэ сурагчийг удирдах эрхгүй."
+msgstr "Та энэ ангийг удирддаггүй."
 
 #: includes/Journal/Service.php:573
-#, fuzzy
-#| msgid "Unknown setup step."
-#| msgid_plural ""
 msgid "Unknown prompt status."
-msgstr "Тохируулгын алхам тодорхойгүй байна."
+msgstr "Даалгаврын үл мэдэгдэх төлөв."
 
 #: includes/Journal/Service.php:594
-#, fuzzy
-#| msgid "Give the chapter a name of up to 200 characters."
-#| msgid_plural ""
 msgid "Give the prompt a title of up to 120 characters."
-msgstr "Бүлэгт 200 хүртэлх тэмдэгттэй нэр өгнө үү."
+msgstr "Даалгаварт 120 хүртэлх тэмдэгттэй гарчиг өгнө үү."
 
 #: includes/Journal/Service.php:599
-#, fuzzy
-#| msgid "Keep the reason under %d characters."
-#| msgid_plural ""
 msgid "Keep the instructions under 2000 characters."
-msgstr "Шалтгааныг %d тэмдэгтээс богино бичнэ үү."
+msgstr "Заавар 2000 тэмдэгтээс богино байх ёстой."
 
 #: includes/Journal/Service.php:604
-#, fuzzy
-#| msgid "Choose at least one course."
-#| msgid_plural ""
 msgid "Choose at least one way to respond."
-msgstr "Дор хаяж нэг сургалт сонгоно уу."
+msgstr "Хариулах дор хаяж нэг хэлбэр сонгоно уу."
 
 #: includes/Journal/Service.php:613
 msgid "A graded prompt needs a marking rubric."
-msgstr ""
+msgstr "Дүнтэй даалгаварт үнэлгээний шалгуур шаардлагатай."
 
 #: includes/Journal/Service.php:665
 #: includes/Rest/V1/QuestionsController.php:1576
 msgid "Captions are only for video."
-msgstr ""
+msgstr "Хадмал зөвхөн видеонд зориулагдана."
 
 #: includes/Journal/Service.php:692
 msgid "Upload the recording again."
-msgstr ""
+msgstr "Бичлэгийг дахин байршуулна уу."
 
 #: includes/Journal/Service.php:694
-#, fuzzy
-#| msgid "This course is not available."
-#| msgid_plural ""
 msgid "This recording is not available."
-msgstr "Энэ сургалт боломжгүй байна."
+msgstr "Энэ бичлэг боломжгүй байна."
 
 #: includes/Journal/Service.php:923 includes/Journal/Service.php:947
 msgid "Choose photo, drawing, audio, video or note."
-msgstr ""
+msgstr "Зураг, гар зураг, аудио, видео эсвэл тэмдэглэлээс сонгоно уу."
 
 #: includes/Journal/Service.php:946
 msgid "A page can hold up to six pieces of work."
-msgstr ""
+msgstr "Нэг хуудсанд зургаа хүртэлх бүтээл багтана."
 
 #: includes/Journal/Service.php:947
-#, fuzzy
-#| msgid "Use the invitation your teacher gave you."
-#| msgid_plural ""
 msgid "Use the tools your teacher chose for this prompt."
-msgstr "Багшийн өгсөн урилгыг ашиглана уу."
+msgstr "Энэ даалгаварт багшийн сонгосон хэрэгслүүдийг ашиглана уу."
 
 #: includes/Journal/Service.php:953
-#, fuzzy
-#| msgid "Each event can appear only once."
-#| msgid_plural ""
 msgid "Each file can be used once."
-msgstr "Үйл явдал бүр зөвхөн нэг удаа орж болно."
+msgstr "Файл бүрийг зөвхөн нэг удаа ашиглаж болно."
 
 #: includes/Journal/Service.php:985
-#, fuzzy
-#| msgid "Upload your SCORM file"
-#| msgid_plural ""
 msgid "Upload your file first."
-msgstr "SCORM файлаа байршуулна уу"
+msgstr "Эхлээд файлаа байршуулна уу."
 
 #: includes/Journal/Service.php:996
-#, fuzzy
-#| msgid "The report could not be loaded. Try again."
-#| msgid_plural ""
 msgid "The drawing on the photo could not be read. Draw it again."
-msgstr "Тайланг ачаалж чадсангүй. Дахин оролдоно уу."
+msgstr "Зураг дээрх гар зургийг уншиж чадсангүй. Дахин зурна уу."
 
 #: includes/Journal/Service.php:1004
-#, fuzzy
-#| msgid "Write something..."
-#| msgid_plural ""
 msgid "Draw something first."
-msgstr "Ямар нэг зүйл бичнэ үү..."
+msgstr "Эхлээд ямар нэг зүйл зурна уу."
 
 #: includes/Journal/Service.php:1011
-#, fuzzy
-#| msgid "Write a comment of 1 to %d characters."
-#| msgid_plural ""
 msgid "Write your note (up to 5000 characters)."
-msgstr "1-%d тэмдэгттэй сэтгэгдэл бичнэ үү."
+msgstr "Тэмдэглэлээ бичнэ үү (5000 хүртэлх тэмдэгт)."
 
 #: includes/Journal/Service.php:1095
 #: includes/Rest/V1/CertificateController.php:700
@@ -26858,23 +26668,17 @@ msgstr "Батлагдсан"
 #: assets/dist/admin/chunks/2164.c6d180852a9b.js:1
 #: assets/dist/admin/chunks/9949.f8d723258702.js:1
 msgid "Sent back"
-msgstr ""
+msgstr "Буцаасан"
 
 #: includes/Journal/Service.php:1109
 #: assets/dist/admin/chunks/9949.f8d723258702.js:1
-#, fuzzy
-#| msgid "Potosí"
-#| msgid_plural ""
 msgid "Photo"
-msgstr "Потоси"
+msgstr "Зураг"
 
 #: includes/Journal/Service.php:1110
 #: assets/dist/admin/chunks/9949.f8d723258702.js:1
-#, fuzzy
-#| msgid "Draw"
-#| msgid_plural ""
 msgid "Drawing"
-msgstr "Зурах"
+msgstr "Гар зураг"
 
 #: includes/Journal/Service.php:1111 includes/Student/CourseOutline.php:331
 #: assets/dist/admin/chunks/9949.f8d723258702.js:1
@@ -26899,25 +26703,16 @@ msgid "Note"
 msgstr "Тэмдэглэл"
 
 #: includes/Journal/Store.php:40
-#, fuzzy
-#| msgid "The cohort could not be saved."
-#| msgid_plural ""
 msgid "The post could not be saved."
-msgstr "Бүлгийг хадгалж чадсангүй."
+msgstr "Нийтлэлийг хадгалж чадсангүй."
 
 #: includes/Journal/Store.php:169
-#, fuzzy
-#| msgid "The enrolment could not be saved."
-#| msgid_plural ""
 msgid "The prompt could not be saved."
-msgstr "Бүртгэлийг хадгалж чадсангүй."
+msgstr "Даалгаврыг хадгалж чадсангүй."
 
 #: includes/Journal/Store.php:370
-#, fuzzy
-#| msgid "The grade could not be saved."
-#| msgid_plural ""
 msgid "The folder could not be saved."
-msgstr "Дүнг хадгалж чадсангүй."
+msgstr "Хавтсыг хадгалж чадсангүй."
 
 #: includes/Learning/AccessPolicy.php:75 includes/Student/Verification.php:52
 #: includes/Student/Verification.php:62 includes/Student/Verification.php:129
@@ -47763,54 +47558,36 @@ msgstr "Бүх тэмдгийг харах"
 
 #: templates/student-hub/journal-feed.php:30
 msgid "Work your child made, shown after their teacher approved it."
-msgstr ""
+msgstr "Таны хүүхдийн хийсэн бүтээлүүд. Багш баталсны дараа энд харагдана."
 
 #: templates/student-hub/journal-feed.php:35
-#, fuzzy
-#| msgid "Course filters"
-#| msgid_plural ""
 msgid "Journal filter"
-msgstr "Сургалтын шүүлтүүр"
+msgstr "Тэмдэглэлийн шүүлтүүр"
 
 #: templates/student-hub/journal-feed.php:37
 #: templates/student-hub/journal-folders.php:21
-#, fuzzy
-#| msgid "My work"
-#| msgid_plural ""
 msgid "All work"
-msgstr "Миний ажил"
+msgstr "Бүх бүтээл"
 
 #: templates/student-hub/journal-feed.php:38
-#, fuzzy
-#| msgid "Height"
-#| msgid_plural ""
 msgid "Highlights"
-msgstr "Өндөр"
+msgstr "Онцлох бүтээлүүд"
 
 #: templates/student-hub/journal-feed.php:48
-#, fuzzy
-#| msgid "not approved yet"
-#| msgid_plural ""
 msgid "No approved journal work yet."
-msgstr "хараахан батлагдаагүй"
+msgstr "Батлагдсан бүтээл тэмдэглэлд хараахан алга."
 
 #: templates/student-hub/journal-feed.php:55
-#, fuzzy
-#| msgid "Height"
-#| msgid_plural ""
 msgid "Highlight"
-msgstr "Өндөр"
+msgstr "Онцлох"
 
 #: templates/student-hub/journal-folders.php:22
 msgid "Portfolio"
-msgstr ""
+msgstr "Портфолио"
 
 #: templates/student-hub/journal-folders.php:24
-#, fuzzy
-#| msgid "Not in a course"
-#| msgid_plural ""
 msgid "Not in a folder"
-msgstr "Сургалтад ороогүй"
+msgstr "Хавтсанд ороогүй"
 
 #. translators: 1: folder name, 2: number of posts.
 #: templates/student-hub/journal-folders.php:29
@@ -47820,55 +47597,37 @@ msgid "%1$s (%2$d)"
 msgstr "%1$s (%2$d)"
 
 #: templates/student-hub/journal-folders.php:35
-#, fuzzy
-#| msgid "Folder"
-#| msgid_plural ""
 msgid "Folders"
-msgstr "Хавтас"
+msgstr "Хавтаснууд"
 
 #: templates/student-hub/journal-folders.php:45
-#, fuzzy
-#| msgid "Manage children"
-#| msgid_plural ""
 msgid "Manage folders"
-msgstr "Хүүхдүүдийг удирдах"
+msgstr "Хавтас удирдах"
 
 #: templates/student-hub/journal-folders.php:48
 #: assets/dist/admin/chunks/admin-app-content-bank.e21c046d544e.js:1
-#, fuzzy
-#| msgid "Folder"
-#| msgid_plural ""
 msgid "New folder"
-msgstr "Хавтас"
+msgstr "Шинэ хавтас"
 
 #: templates/student-hub/journal-folders.php:50
-#, fuzzy
-#| msgid "Folder"
-#| msgid_plural ""
 msgid "Add folder"
-msgstr "Хавтас"
+msgstr "Хавтас нэмэх"
 
 #: templates/student-hub/journal-folders.php:56
 msgid "Rename this folder"
-msgstr ""
+msgstr "Энэ хавтасны нэрийг өөрчлөх"
 
 #: templates/student-hub/journal-folders.php:58
-#, fuzzy
-#| msgid "Site name"
-#| msgid_plural ""
 msgid "Rename"
-msgstr "Сайтын нэр"
+msgstr "Нэр өөрчлөх"
 
 #: templates/student-hub/journal-folders.php:63
 msgid "Deleting a folder keeps its posts in your journal."
-msgstr ""
+msgstr "Хавтсыг устгасан ч доторх нийтлэлүүд тэмдэглэлд чинь үлдэнэ."
 
 #: templates/student-hub/journal-folders.php:64
-#, fuzzy
-#| msgid "Delete this row"
-#| msgid_plural ""
 msgid "Delete this folder"
-msgstr "Энэ мөрийг устгах"
+msgstr "Энэ хавтсыг устгах"
 
 #: templates/student-hub/journal-organise.php:24
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
@@ -47876,11 +47635,8 @@ msgid "Folder"
 msgstr "Хавтас"
 
 #: templates/student-hub/journal-organise.php:26
-#, fuzzy
-#| msgid "Folder"
-#| msgid_plural ""
 msgid "No folder"
-msgstr "Хавтас"
+msgstr "Хавтасгүй"
 
 #: templates/student-hub/journal-organise.php:31
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
@@ -47888,200 +47644,144 @@ msgid "Move"
 msgstr "Зөөх"
 
 #: templates/student-hub/journal-organise.php:38
-#, fuzzy
-#| msgid "Remove %s from my dashboard"
-#| msgid_plural ""
 msgid "Remove from my portfolio"
-msgstr "%s-г миний хяналтын самбараас хасах"
+msgstr "Портфолиогоосоо хасах"
 
 #: templates/student-hub/journal-organise.php:38
-#, fuzzy
-#| msgid "Add to a cohort"
-#| msgid_plural ""
 msgid "Add to my portfolio"
-msgstr "Бүлэгт нэмэх"
+msgstr "Портфолиодоо нэмэх"
 
 #: templates/student-hub/journal-responses.php:24
-#, fuzzy
-#| msgid "Ceará"
-#| msgid_plural ""
 msgid "Heart"
-msgstr "Сеара"
+msgstr "Зүрх"
 
 #: templates/student-hub/journal-responses.php:26
-#, fuzzy
-#| msgid "Clare"
-#| msgid_plural ""
 msgid "Clap"
-msgstr "Клэр"
+msgstr "Алга ташилт"
 
 #: templates/student-hub/journal-responses.php:34
-#, fuzzy
-#| msgid "Actions"
-#| msgid_plural ""
 msgid "Reactions"
-msgstr "Үйлдлүүд"
+msgstr "Хариу үйлдлүүд"
 
 #: templates/student-hub/journal-responses.php:64
 #: templates/student-hub/journal.php:312
-#, fuzzy
-#| msgid "You cannot publish this course."
-#| msgid_plural ""
 msgid "Your browser cannot play this recording."
-msgstr "Та энэ сургалтыг нийтлэх боломжгүй."
+msgstr "Таны хөтөч энэ бичлэгийг тоглуулах боломжгүй."
 
 #: templates/student-hub/journal-responses.php:82
-#, fuzzy
-#| msgid "Add a comment"
-#| msgid_plural ""
 msgid "Leave a comment"
-msgstr "Сэтгэгдэл нэмэх"
+msgstr "Сэтгэгдэл үлдээх"
 
 #: templates/student-hub/journal-responses.php:84
 msgid "Your teacher reads comments before your child sees them."
-msgstr ""
+msgstr "Таны хүүхэд сэтгэгдлийг харахаас өмнө багш уншина."
 
 #: templates/student-hub/journal-responses.php:86
-#, fuzzy
-#| msgid "Community comment"
-#| msgid_plural ""
 msgid "Send comment"
-msgstr "Нийгэмлэгийн сэтгэгдэл"
+msgstr "Сэтгэгдэл илгээх"
 
 #: templates/student-hub/journal-responses.php:87
 #: assets/js/journal-responses.js:182
-#, fuzzy
-#| msgid "Add a comment"
-#| msgid_plural ""
 msgid "Record a voice comment"
-msgstr "Сэтгэгдэл нэмэх"
+msgstr "Дуут сэтгэгдэл бичих"
 
 #: templates/student-hub/journal-rubric.php:25
-#, fuzzy
-#| msgid "How it was marked"
-#| msgid_plural ""
 msgid "How your work is marked"
-msgstr "Хэрхэн дүгнэсэн"
+msgstr "Таны бүтээлийг хэрхэн үнэлэх вэ"
 
 #. translators: 1: criterion title, 2: most points it can earn.
 #: templates/student-hub/journal-rubric.php:33
-#, fuzzy, php-format
-#| msgid "%1$s · %2$d points"
-#| msgid_plural ""
+#, php-format
 msgid "%1$s (up to %2$s points)"
-msgstr "%1$s · %2$d оноо"
+msgstr "%1$s (%2$s хүртэл оноо)"
 
 #. translators: 1: points earned, 2: points possible.
 #: templates/student-hub/journal-rubric.php:54
 #: assets/dist/admin/chunks/9949.f8d723258702.js:1
-#, fuzzy, php-format, js-format
-#| msgid "Rubric score: %1$s of %2$s."
-#| msgid_plural ""
+#, php-format, js-format
 msgid "Rubric score: %1$s of %2$s"
-msgstr "Үнэлгээний шалгуурын оноо: %1$s / %2$s."
+msgstr "Үнэлгээний шалгуурын оноо: %2$s онооноос %1$s"
 
 #. translators: 1: criterion title, 2: points earned, 3: points possible.
 #: templates/student-hub/journal-rubric.php:78
-#, fuzzy, php-format
-#| msgid "%1$s (%2$s of %3$s)"
-#| msgid_plural ""
+#, php-format
 msgid "%1$s: %2$s of %3$s"
-msgstr "%1$s (%3$s-аас %2$s)"
+msgstr "%1$s: %3$s онооноос %2$s"
 
 #: templates/student-hub/journal.php:77
 msgid ""
 "Share something you made. Your teacher looks at it first. Your family sees "
 "it only after your teacher approves it."
 msgstr ""
+"Өөрийн хийсэн зүйлээ хуваалцаарай. Эхлээд багш үзнэ. Багш баталсны дараа л "
+"гэр бүл чинь харна."
 
 #: templates/student-hub/journal.php:81
-#, fuzzy
-#| msgid "This course is not available"
-#| msgid_plural ""
 msgid "The journal is not available"
-msgstr "Энэ сургалт боломжгүй байна"
+msgstr "Тэмдэглэл боломжгүй байна"
 
 #: templates/student-hub/journal.php:84
 msgid "Join a class to start your journal"
-msgstr ""
+msgstr "Тэмдэглэлээ эхлүүлэхийн тулд ангид элсээрэй"
 
 #: templates/student-hub/journal.php:85
 msgid ""
 "Journal work goes to your teacher for review, so you need to be in a class "
 "first."
 msgstr ""
+"Тэмдэглэл дэх бүтээлийг багш хянадаг тул эхлээд ангид элссэн байх "
+"шаардлагатай."
 
 #: templates/student-hub/journal.php:91
 msgid "From your teacher"
-msgstr ""
+msgstr "Багшаас"
 
 #. translators: %s: list of tools such as "Photo, Drawing, Voice".
 #: templates/student-hub/journal.php:122
-#, fuzzy, php-format
-#| msgid "Practice: %s"
-#| msgid_plural ""
+#, php-format
 msgid "Your choice: %s"
-msgstr "Дасгал: %s"
+msgstr "Өөрөө сонгоно: %s"
 
 #. translators: %s: one tool such as "Photo".
 #: templates/student-hub/journal.php:124
-#, fuzzy, php-format
-#| msgid "Type: %s"
-#| msgid_plural ""
+#, php-format
 msgid "Use: %s"
-msgstr "Төрөл: %s"
+msgstr "Ашиглах хэрэгсэл: %s"
 
 #: templates/student-hub/journal.php:129 templates/student-hub/journal.php:139
 #: templates/student-hub/journal.php:327
 msgid "Edit and send again"
-msgstr ""
+msgstr "Засаад дахин илгээх"
 
 #: templates/student-hub/journal.php:129
-#, fuzzy
-#| msgid "Keep going"
-#| msgid_plural ""
 msgid "Keep working"
-msgstr "Үргэлжлүүлээрэй"
+msgstr "Үргэлжлүүлэх"
 
 #: templates/student-hub/journal.php:131
 msgid "Respond"
-msgstr ""
+msgstr "Хариулах"
 
 #: templates/student-hub/journal.php:139
-#, fuzzy
-#| msgid "Add to my dashboard"
-#| msgid_plural ""
 msgid "Add to my journal"
-msgstr "Миний хяналтын самбарт нэмэх"
+msgstr "Тэмдэглэлдээ нэмэх"
 
 #: templates/student-hub/journal.php:144
-#, fuzzy
-#| msgid "Answer layout — teachers only"
-#| msgid_plural ""
 msgid "Answering your teacher"
-msgstr "Хариултын байршил — зөвхөн багш нарт"
+msgstr "Багшийн даалгаварт хариулж байна"
 
 #: templates/student-hub/journal.php:146
-#, fuzzy
-#| msgid "Something else"
-#| msgid_plural ""
 msgid "Post something else instead"
-msgstr "Өөр зүйл"
+msgstr "Оронд нь өөр зүйл нийтлэх"
 
 #: templates/student-hub/journal.php:149
-#, fuzzy
-#| msgid "Your words"
-#| msgid_plural ""
 msgid "Add your work"
-msgstr "Таны үгс"
+msgstr "Бүтээлээ нэмэх"
 
 #. translators: %s: tool such as "Photo".
 #: templates/student-hub/journal.php:155
-#, fuzzy, php-format
-#| msgid "In: %s"
-#| msgid_plural ""
+#, php-format
 msgid "+ %s"
-msgstr "Хамаарах: %s"
+msgstr "+ %s"
 
 #. translators: %d: number of pieces.
 #: templates/student-hub/journal.php:163
@@ -48089,53 +47789,46 @@ msgstr "Хамаарах: %s"
 msgid ""
 "Mix up to %d pieces in one post, like a photo, a drawing and your voice."
 msgstr ""
+"Нэг нийтлэлд зураг, гар зураг, дуу хоолой гэх мэт %d хүртэлх зүйлийг хамт "
+"оруулж болно."
 
 #: templates/student-hub/journal.php:167
 msgid "Pieces in this post"
-msgstr ""
+msgstr "Энэ нийтлэл дэх зүйлс"
 
 #: templates/student-hub/journal.php:170
-#, fuzzy
-#| msgid "Choose a position."
-#| msgid_plural ""
 msgid "Choose a photo"
-msgstr "Байрлал сонгоно уу."
+msgstr "Зураг сонгох"
 
 #. translators: %d: megabytes.
 #: templates/student-hub/journal.php:174
-#, fuzzy, php-format
-#| msgid "Logo (JPG, PNG or WebP, up to 1 MB)"
-#| msgid_plural ""
+#, php-format
 msgid "JPEG, PNG or WebP, up to %d MB."
-msgstr "Лого (JPG, PNG эсвэл WebP, 1 MB хүртэл)"
+msgstr "JPEG, PNG эсвэл WebP, %d MB хүртэл."
 
 #: templates/student-hub/journal.php:191
-#, fuzzy
-#| msgid "Starter topics (optional)"
-#| msgid_plural ""
 msgid "Describe the picture (optional)"
-msgstr "Эхлэлийн сэдвүүд (заавал биш)"
+msgstr "Зургийг тайлбарлана уу (заавал биш)"
 
 #: templates/student-hub/journal.php:192
 msgid ""
 "Helps people who use a screen reader. Your caption is used when this is "
 "empty."
 msgstr ""
+"Дэлгэц уншигч хэрэглэдэг хүмүүст тусална. Хоосон бол бүтээлийн тайлбарыг "
+"ашиглана."
 
 #: templates/student-hub/journal.php:215
-#, fuzzy
-#| msgid "Action type is required"
-#| msgid_plural ""
 msgid "Caption (required)"
-msgstr "Үйлдлийн төрөл шаардлагатай"
+msgstr "Тайлбар (заавал)"
 
 #: templates/student-hub/journal.php:217
 msgid "Tell your teacher what you made and what you learned."
-msgstr ""
+msgstr "Юу хийсэн, юу сурснаа багшдаа бичээрэй."
 
 #: templates/student-hub/journal.php:221 templates/student-hub/journal.php:328
 msgid "Send to my teacher"
-msgstr ""
+msgstr "Багшдаа илгээх"
 
 #: templates/student-hub/journal.php:222
 #: assets/src/blocks/math-reference/editor.js:382
@@ -48143,45 +47836,37 @@ msgid "Save draft"
 msgstr "Ноорог хадгалах"
 
 #: templates/student-hub/journal.php:223
-#, fuzzy
-#| msgid "Keep editing"
-#| msgid_plural ""
 msgid "Cancel editing"
-msgstr "Үргэлжлүүлэн засах"
+msgstr "Засварыг цуцлах"
 
 #: templates/student-hub/journal.php:230
-#, fuzzy
-#| msgid "My Course"
-#| msgid_plural ""
 msgid "My journal"
-msgstr "Миний сургалт"
+msgstr "Миний тэмдэглэл"
 
 #. translators: %d: number of posts with a new reply.
 #: templates/student-hub/journal.php:238
 #, php-format
 msgid "%d new reply from your teacher"
 msgid_plural "%d new replies from your teacher"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Багшаас %d шинэ хариу"
+msgstr[1] "Багшаас %d шинэ хариу"
 
 #: templates/student-hub/journal.php:260
 msgid "Nothing here yet. Add your first piece of work above."
-msgstr ""
+msgstr "Энд хараахан юу ч алга. Дээрээс анхны бүтээлээ нэмээрэй."
 
 #: templates/student-hub/journal.php:262
 msgid "Your portfolio is empty. Add approved work to it from your journal."
 msgstr ""
+"Таны портфолио хоосон байна. Тэмдэглэлээсээ батлагдсан бүтээлээ нэмээрэй."
 
 #: templates/student-hub/journal.php:262
-#, fuzzy
-#| msgid "Nothing to suggest in this subject yet."
-#| msgid_plural ""
 msgid "Nothing in this folder yet."
-msgstr "Энэ хичээлд санал болгох зүйл одоогоор алга."
+msgstr "Энэ хавтсанд хараахан юу ч алга."
 
 #: templates/student-hub/journal.php:273
 msgid "In my portfolio"
-msgstr ""
+msgstr "Миний портфолиод байгаа"
 
 #: templates/student-hub/journal.php:273
 #: assets/dist/admin/chunks/admin-app-dashboard-feature.89f48c013a92.js:1
@@ -48191,26 +47876,21 @@ msgstr "Шинэ"
 #. translators: %s: prompt title.
 #: templates/student-hub/journal.php:278
 #: assets/dist/admin/chunks/9949.f8d723258702.js:1
-#, fuzzy, php-format, js-format
-#| msgid "Answer: %s"
-#| msgid_plural ""
+#, php-format, js-format
 msgid "Answering: %s"
-msgstr "Хариулт: %s"
+msgstr "Даалгаврын хариулт: %s"
 
 #: templates/student-hub/journal.php:307
 msgid "Your teacher says"
-msgstr ""
+msgstr "Багшийн тайлбар"
 
 #: templates/student-hub/journal.php:312
 msgid "Your teacher’s voice note"
-msgstr ""
+msgstr "Багшийн дуут зурвас"
 
 #: templates/student-hub/journal.php:330
-#, fuzzy
-#| msgid "Create draft"
-#| msgid_plural ""
 msgid "Delete draft"
-msgstr "Ноорог үүсгэх"
+msgstr "Ноорог устгах"
 
 #: templates/student-hub/kids-course.php:22
 #, fuzzy
@@ -48299,6 +47979,9 @@ msgid ""
 "shared with the family; grades, drafts and your private notes are never "
 "included."
 msgstr ""
+"Одоо %s-ийн гэр бүлд харагдаж буй зүйл. Энд зөвхөн гэр бүлтэй хуваалцсан, "
+"батлагдсан тэмдэглэлийн бүтээл орно; дүн, ноорог, таны хувийн тэмдэглэгээ "
+"хэзээ ч орохгүй."
 
 #: templates/student-hub/learning-update.php:45
 msgid "Your teacher hasn’t shared an update yet."
@@ -48640,8 +48323,8 @@ msgstr "Сургуультай холбогдсон"
 #, php-format
 msgid "%d new journal post"
 msgid_plural "%d new journal posts"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Тэмдэглэлд %d шинэ нийтлэл"
+msgstr[1] "Тэмдэглэлд %d шинэ нийтлэл"
 
 #. translators: 1: completed assignments, 2: assigned assignments, 3: overdue
 #. assignments.
@@ -48892,15 +48575,12 @@ msgid "Work your teacher approved"
 msgstr ""
 
 #: templates/student-hub/progress.php:59
-#, fuzzy
-#| msgid "Plural word"
-#| msgid_plural ""
 msgid "Journal work"
-msgstr "Олон тооны үг"
+msgstr "Тэмдэглэлийн бүтээлүүд"
 
 #: templates/student-hub/progress.php:67
 msgid "See all my journal work"
-msgstr ""
+msgstr "Тэмдэглэлийн бүх бүтээлээ үзэх"
 
 #: templates/student-hub/school-activation.php:14
 msgid "Your school created this account for you. Choose a password to finish."
@@ -52323,11 +52003,8 @@ msgid "Not submitted"
 msgstr "Илгээгээгүй"
 
 #: assets/dist/admin/chunks/2164.c6d180852a9b.js:1
-#, fuzzy
-#| msgid "School tasks"
-#| msgid_plural ""
 msgid "Journal tasks"
-msgstr "Сургуулийн ажлууд"
+msgstr "Тэмдэглэлийн даалгаврууд"
 
 #: assets/dist/admin/chunks/2164.c6d180852a9b.js:1
 msgid ""
@@ -52338,7 +52015,7 @@ msgstr ""
 #: assets/dist/admin/chunks/2164.c6d180852a9b.js:1
 #, js-format
 msgid "Graded journal tasks of %s"
-msgstr ""
+msgstr "%s-ийн дүнтэй тэмдэглэлийн даалгаврууд"
 
 #: assets/dist/admin/chunks/2164.c6d180852a9b.js:1
 msgid "Member"
@@ -53722,7 +53399,7 @@ msgstr "Асуултуудыг хянах"
 
 #: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 msgid "Open the review queue for journal work waiting for feedback"
-msgstr ""
+msgstr "Санал хүлээж буй тэмдэглэлийн бүтээлүүдийн хяналтын дарааллыг нээх"
 
 #: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 #: assets/dist/admin/chunks/admin-app-account-hub-class.3c09dd48ab1c.js:1
@@ -54315,11 +53992,8 @@ msgid "No posts here yet"
 msgstr "Энд одоогоор юу ч алга"
 
 #: assets/dist/admin/chunks/9949.f8d723258702.js:1
-#, fuzzy
-#| msgid "Whether the student is blocked from their courses."
-#| msgid_plural ""
 msgid "Work your students send from their journal appears here."
-msgstr "Сурагчийг сургалтуудаас нь хориглосон эсэх."
+msgstr "Сурагчдын тэмдэглэлээсээ илгээсэн бүтээлүүд энд харагдана."
 
 #: assets/dist/admin/chunks/9949.f8d723258702.js:1
 #, fuzzy
@@ -62297,11 +61971,8 @@ msgid "Open quiz reports"
 msgstr "Тайлан нээх"
 
 #: assets/dist/admin/chunks/admin-app-dashboard-review-prompts.138a4d7b0079.js:1
-#, fuzzy
-#| msgid "Part prompt"
-#| msgid_plural ""
 msgid "Journal prompts"
-msgstr "Хэсгийн даалгавар"
+msgstr "Тэмдэглэлийн даалгаврууд"
 
 #: assets/dist/admin/chunks/admin-app-dashboard-review-prompts.138a4d7b0079.js:1
 #, fuzzy
@@ -62315,6 +61986,9 @@ msgid ""
 "Ask a class for a journal post. Choose one tool, or several to let each "
 "learner pick how to show their thinking."
 msgstr ""
+"Ангиасаа тэмдэглэлд нийтлэл оруулахыг хүсээрэй. Нэг хэрэгсэл сонгох эсвэл "
+"хэд хэдийг сонгож, сурагч бүр өөрийн бодлоо хэрхэн харуулахаа сонгох боломж "
+"олгоно уу."
 
 #: assets/dist/admin/chunks/admin-app-dashboard-review-prompts.138a4d7b0079.js:1
 #, fuzzy, js-format
@@ -62373,6 +62047,9 @@ msgid ""
 "journal task and is not added to any course total. Leave this off for a "
 "reflection that is not marked."
 msgstr ""
+"Үнэлгээний шалгуурын нийт оноо нь дээд оноо болно. Энэ нь ангийн ахицын "
+"дэвтэрт тэмдэглэлийн даалгавар болон харагдах бөгөөд сургалтын нийт дүнд "
+"нэмэгдэхгүй. Дүгнэхгүй эргэцүүллийн хувьд үүнийг идэвхгүй орхино уу."
 
 #: assets/dist/admin/chunks/admin-app-dashboard-review-prompts.138a4d7b0079.js:1
 #, fuzzy
@@ -66013,6 +65690,9 @@ msgid ""
 "Approved journal work is evidence to inspect. It does not change skill "
 "levels or grades, and a family only sees posts that were shared with them."
 msgstr ""
+"Батлагдсан тэмдэглэлийн бүтээл нь үзэж шалгах нотолгоо юм. Энэ нь ур "
+"чадварын түвшин, дүнг өөрчлөхгүй бөгөөд гэр бүл зөвхөн өөрсөдтэй нь "
+"хуваалцсан нийтлэлийг харна."
 
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
@@ -78664,33 +78344,24 @@ msgid "Guess a letter"
 msgstr "Үсэг таах"
 
 #: assets/js/journal-responses.js:148
-#, fuzzy
-#| msgid "Write a note first."
-#| msgid_plural ""
 msgid "Write a short comment first."
-msgstr "Эхлээд тэмдэглэл бичнэ үү."
+msgstr "Эхлээд богино сэтгэгдэл бичнэ үү."
 
 #: assets/js/journal-responses.js:187
-#, fuzzy
-#| msgid "Saving recording…"
-#| msgid_plural ""
 msgid "Sending your recording…"
-msgstr "Бичлэгийг хадгалж байна…"
+msgstr "Бичлэгийг илгээж байна…"
 
 #: assets/js/journal-responses.js:195
 msgid "Stop and send"
-msgstr ""
+msgstr "Зогсоож илгээх"
 
 #: assets/js/journal-responses.js:196
 msgid "Recording…"
 msgstr "Бичиж байна…"
 
 #: assets/js/journal-responses.js:199
-#, fuzzy
-#| msgid "This course is not available."
-#| msgid_plural ""
 msgid "The microphone is not available."
-msgstr "Энэ сургалт боломжгүй байна."
+msgstr "Микрофон ашиглах боломжгүй байна."
 
 #. translators: 1: position, 2: tool such as "Photo".
 #: assets/js/journal.js:125
@@ -78699,97 +78370,69 @@ msgid "%1$d. %2$s"
 msgstr "%1$d. %2$s"
 
 #: assets/js/journal.js:215
-#, fuzzy
-#| msgid "Stay on this page"
-#| msgid_plural ""
 msgid "Draw on this photo"
-msgstr "Энэ хуудсанд үлдэх"
+msgstr "Энэ зураг дээр зурах"
 
 #: assets/js/journal.js:218
 msgid "Drawing is on. Draw on the photo with your mouse, finger or pen."
 msgstr ""
+"Зурах горим асаалттай. Хулгана, хуруу эсвэл үзгээр зураг дээр зурна уу."
 
 #: assets/js/journal.js:220
-#, fuzzy
-#| msgid "Undo last point"
-#| msgid_plural ""
 msgid "Undo last line"
-msgstr "Сүүлийн цэгийг буцаах"
+msgstr "Сүүлийн зурааг буцаах"
 
 #: assets/js/journal.js:221
-#, fuzzy
-#| msgid "Student drawing"
-#| msgid_plural ""
 msgid "Clear drawing"
-msgstr "Сурагчийн зураг"
+msgstr "Зурсныг арилгах"
 
 #: assets/js/journal.js:222
-#, fuzzy
-#| msgid "Done practising"
-#| msgid_plural ""
 msgid "Done drawing"
-msgstr "Дасгал дууслаа"
+msgstr "Зурж дууслаа"
 
 #: assets/js/journal.js:225
-#, fuzzy
-#| msgid "Showing %s, compared with the period before."
-#| msgid_plural ""
 msgid "Drawing saved with the photo."
-msgstr "%s-г өмнөх хугацаатай харьцуулан харуулж байна."
+msgstr "Гар зургийг зурагтай хамт хадгаллаа."
 
 #. translators: %d: megabytes.
 #: assets/js/journal.js:351
-#, fuzzy, js-format
-#| msgid "Use a recording or file smaller than %d MB."
-#| msgid_plural ""
+#, js-format
 msgid "Use a photo smaller than %d MB."
-msgstr "%d MB-аас бага бичлэг эсвэл файл ашиглана уу."
+msgstr "%d MB-аас бага зураг ашиглана уу."
 
 #: assets/js/journal.js:360
-#, fuzzy
-#| msgid "Loading report…"
-#| msgid_plural ""
 msgid "Uploading photo…"
-msgstr "Тайланг ачаалж байна…"
+msgstr "Зураг байршуулж байна…"
 
 #: assets/js/journal.js:367
 msgid "Photo ready. You can draw on it if you like."
-msgstr ""
+msgstr "Зураг бэлэн боллоо. Хүсвэл дээр нь зурж болно."
 
 #: assets/js/journal.js:506
-#, fuzzy
-#| msgid "(removed)"
-#| msgid_plural ""
 msgid "Removed."
-msgstr "(хасагдсан)"
+msgstr "Хаслаа."
 
 #. translators: %d: position of the piece.
 #: assets/js/journal.js:545
 #, js-format
 msgid "Piece %d is empty. Finish it or remove it."
-msgstr ""
+msgstr "%d-р хэсэг хоосон байна. Гүйцээх эсвэл хасна уу."
 
 #: assets/js/journal.js:552
 msgid "Add a caption first."
-msgstr ""
+msgstr "Эхлээд тайлбар нэмнэ үү."
 
 #: assets/js/journal.js:574
 msgid "Sent to your teacher."
-msgstr ""
+msgstr "Багшид илгээлээ."
 
 #: assets/js/journal.js:575
-#, fuzzy
-#| msgid "Exam draft saved."
-#| msgid_plural ""
 msgid "Draft saved."
-msgstr "Шалгалтын ноорог хадгалагдлаа."
+msgstr "Ноорог хадгалагдлаа."
 
 #: assets/js/journal.js:656
-#, fuzzy
-#| msgid "Delete this unit?"
-#| msgid_plural ""
 msgid "Delete this draft?"
-msgstr "Энэ бүлгийг устгах уу?"
+msgstr "Энэ нооргийг устгах уу?"
 
 #: assets/js/lesson-blocks.js:61
 #, fuzzy
