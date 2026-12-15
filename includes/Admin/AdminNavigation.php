@@ -208,7 +208,7 @@ final class AdminNavigation {
 						),
 					),
 					'portfolio' => array(
-						'label'      => __( 'Portfolio', 'ohmylms' ),
+						'label'      => __( 'Journal', 'ohmylms' ),
 						'capability' => \OhMyLMS\ProgressBook\Access::CAPABILITY,
 					),
 				),

@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OhMyLMS 1.2.22\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ohmylms\n"
-"POT-Creation-Date: 2026-12-14T23:31:52+00:00\n"
+"POT-Creation-Date: 2026-12-15T04:56:01+00:00\n"
 "PO-Revision-Date: 2026-10-16 07:28+0000\n"
 "Last-Translator: Machine translation, needs review by a native speaker\n"
 "Language-Team: Mongolian\n"
@@ -375,11 +375,11 @@ msgstr "Сурагчаар"
 msgid "School summary"
 msgstr "Сургуулийн нэгдсэн дүн"
 
-#: includes/Admin/AdminNavigation.php:211
-#: templates/student-hub/journal-folders.php:22
-#: assets/dist/admin/admin-app.js:2
-msgid "Portfolio"
-msgstr ""
+#: includes/Admin/AdminNavigation.php:211 includes/Student/Hub.php:107
+#: templates/student-hub/journal-feed.php:29
+#: templates/student-hub/journal.php:76 assets/dist/admin/admin-app.js:2
+msgid "Journal"
+msgstr "Тэмдэглэл"
 
 #: includes/Admin/AdminNavigation.php:220
 #: includes/Admin/AdminNavigation.php:1634 includes/Admin/Commands.php:131
@@ -849,7 +849,7 @@ msgstr "Шинэ асуулт"
 #: includes/Admin/Commands.php:156 templates/admin/import-questions.php:22
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeQuizSettings.jsx:162
+#: assets/src/features/learning/NativeQuizSettings.jsx:165
 msgid "Import questions"
 msgstr "Асуулт импортлох"
 
@@ -13567,7 +13567,7 @@ msgstr ""
 #: templates/student-hub/course.php:50 templates/student-hub/course.php:235
 #: templates/student-hub/learning.php:52 templates/student-hub/player.php:15
 #: assets/dist/admin/chunks/5523.37fddbf1b1df.js:1
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-progress-book-embed.cec3b5193f5c.js:1
@@ -13593,7 +13593,7 @@ msgstr "Богино шалгалт"
 #: templates/profile/student-dashboard.php:171
 #: templates/student-hub/course.php:49 templates/student-hub/course.php:292
 #: templates/student-hub/player.php:14
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 #: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
@@ -20305,7 +20305,7 @@ msgstr "Нягт, Тав тухтай эсвэл Өргөн сонгоно уу.
 #: includes/Student/TeacherAssignments.php:59
 #: templates/student-hub/course.php:48 templates/student-hub/player.php:13
 #: assets/dist/admin/chunks/675.428574891a97.js:1
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
 #: assets/dist/admin/chunks/admin-app-course-structure.56ec9ab6148e.js:1
 msgid "Lesson"
@@ -21111,7 +21111,7 @@ msgstr "Үр дүн нь гарсан шалгалтын гарчиг."
 #: assets/dist/admin/chunks/5523.37fddbf1b1df.js:1
 #: assets/dist/admin/chunks/6245.17064882fe32.js:1
 #: assets/dist/admin/chunks/6939.0a73f824e3b3.js:1
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 #: assets/dist/admin/chunks/9320.ac4094de14f1.js:1
 #: assets/dist/admin/chunks/admin-app-account-hub-roster.21247d41f640.js:1
 #: assets/dist/admin/chunks/admin-app-automations.6bce45f226dc.js:1
@@ -22997,7 +22997,7 @@ msgstr "Шалгуулагчийн дугаар"
 #: templates/profile/transactions-history.php:41
 #: templates/single-lesson/content-quiz.php:100
 #: templates/student-hub/history.php:97
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 #: assets/dist/admin/chunks/admin-app-account-hub-guardians.baa62b1aeb4a.js:1
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
 #: assets/dist/admin/chunks/admin-app-commerce.f525db1bc5ea.js:1
@@ -23274,7 +23274,7 @@ msgstr "Хяналтын самбар руу буцах"
 #: includes/Exams/Profile.php:48 includes/Practice/Frontend.php:150
 #: includes/Student/HistoryFeed.php:137 assets/dist/admin/admin-app.js:2
 #: assets/dist/admin/chunks/5523.37fddbf1b1df.js:1
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-progress-book-embed.cec3b5193f5c.js:1
 #: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
@@ -23654,7 +23654,7 @@ msgstr "Хадгалахын өмнө асуулт болон түүний ха�
 
 #: includes/Extensions/Bootstrap.php:23
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:460
+#: assets/src/features/learning/NativeLessonSettings.jsx:470
 msgid "Block lesson"
 msgstr "Блок хичээл"
 
@@ -23892,8 +23892,8 @@ msgstr "Файлыг хаслаа."
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/assessment/AssessmentSettingsPanel.jsx:654
 #: assets/src/features/learning/LessonChoiceBlock.jsx:410
-#: assets/src/features/learning/NativeLessonSettings.jsx:846
-#: assets/src/features/learning/NativeLessonSettings.jsx:911
+#: assets/src/features/learning/NativeLessonSettings.jsx:856
+#: assets/src/features/learning/NativeLessonSettings.jsx:921
 #: assets/src/features/question-editor/InteractiveEditors.jsx:390
 #: assets/src/features/question-editor/TemplatePanel.jsx:393
 #: assets/src/features/question-editor/TemplatePanel.jsx:467
@@ -25726,7 +25726,7 @@ msgstr "Эхлэх хүртэл"
 #: includes/Integrations/GoogleMeet/Templates/content-googlemeet.php:132
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:769
+#: assets/src/features/learning/NativeLessonSettings.jsx:779
 #: assets/src/features/learning/NativeQuizConfiguration.jsx:162
 #: assets/src/features/learning/NativeQuizConfiguration.jsx:364
 msgid "Days"
@@ -26879,7 +26879,7 @@ msgstr "Зурах"
 #: includes/Journal/Service.php:1111 includes/Student/CourseOutline.php:331
 #: assets/dist/admin/chunks/9949.f8d723258702.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:463
+#: assets/src/features/learning/NativeLessonSettings.jsx:473
 msgid "Audio"
 msgstr "Аудио"
 
@@ -26888,7 +26888,7 @@ msgstr "Аудио"
 #: assets/dist/admin/chunks/9949.f8d723258702.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/interactivity/extended-questions.js:2201
-#: assets/src/features/learning/NativeLessonSettings.jsx:462
+#: assets/src/features/learning/NativeLessonSettings.jsx:472
 msgid "Video"
 msgstr "Видео"
 
@@ -27731,7 +27731,7 @@ msgstr "Дүгнээгүй"
 #: assets/dist/admin/chunks/5523.37fddbf1b1df.js:1
 #: assets/dist/admin/chunks/6245.17064882fe32.js:1
 #: assets/dist/admin/chunks/6939.0a73f824e3b3.js:1
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 #: assets/dist/admin/chunks/9320.ac4094de14f1.js:1
 #: assets/dist/admin/chunks/admin-app-account-hub-report.c9a2506c6480.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
@@ -27889,7 +27889,7 @@ msgstr ""
 
 #: includes/Learning/LessonBlocks.php:181
 #: assets/dist/admin/native-lesson-editor.js:1 assets/js/lesson-blocks.js:51
-#: assets/src/features/learning/NativeLessonSettings.jsx:480
+#: assets/src/features/learning/NativeLessonSettings.jsx:490
 msgid "Lesson video"
 msgstr "Хичээлийн видео"
 
@@ -28054,7 +28054,7 @@ msgid "You cannot edit lessons."
 msgstr "Та хичээл засах боломжгүй."
 
 #: includes/Learning/NativeLessonController.php:61
-#: includes/Learning/NativeLessonEditor.php:246
+#: includes/Learning/NativeLessonEditor.php:262
 msgid "You cannot edit this lesson."
 msgstr "Та энэ хичээлийг засах боломжгүй."
 
@@ -28080,22 +28080,22 @@ msgstr ""
 "Богино шалгалтыг хадгалж чадсангүй. Таны блокийн өөрчлөлтүүд засварлагчид "
 "хэвээр байна."
 
-#: includes/Learning/NativeQuizEditor.php:190
+#: includes/Learning/NativeQuizEditor.php:191
 msgid "Choose a valid student presentation."
 msgstr "Сурагчид харуулах зөв хэлбэр сонгоно уу."
 
-#: includes/Learning/NativeQuizEditor.php:229
+#: includes/Learning/NativeQuizEditor.php:230
 msgid "Assessment settings must be an object."
 msgstr "Үнэлгээний тохиргоо объект байх ёстой."
 
-#: includes/Learning/NativeQuizEditor.php:232
+#: includes/Learning/NativeQuizEditor.php:233
 msgid ""
 "This assessment belongs to an exam. Its assessment type must remain Exam."
 msgstr ""
 "Энэ үнэлгээ шалгалтад хамаардаг. Үнэлгээний төрөл нь Шалгалт хэвээр байх "
 "ёстой."
 
-#: includes/Learning/NativeQuizEditor.php:350
+#: includes/Learning/NativeQuizEditor.php:370
 msgid ""
 "Save each question before saving the quiz. Each question can appear only "
 "once; add a new question block for another question."
@@ -28103,7 +28103,7 @@ msgstr ""
 "Богино шалгалтыг хадгалахын өмнө асуулт бүрийг хадгална уу. Асуулт бүр "
 "зөвхөн нэг удаа гарч болно; өөр асуултад шинэ асуултын блок нэмнэ үү."
 
-#: includes/Learning/NativeQuizEditor.php:357
+#: includes/Learning/NativeQuizEditor.php:377
 msgid "Shared questions must be approved before they can be used in a quiz."
 msgstr "Хуваалцсан асуултуудыг богино шалгалтад ашиглахын өмнө батлах ёстой."
 
@@ -30959,7 +30959,7 @@ msgid "%1$s must start below %2$s."
 msgstr "%1$s нь %2$s-аас доор эхлэх ёстой."
 
 #: includes/ProgressBook/Views.php:289
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 msgid "Choose a course, or a school or class, to compare skills."
 msgstr ""
 "Ур чадваруудыг харьцуулахын тулд сургалт, эсвэл сургууль, анги сонгоно уу."
@@ -32239,7 +32239,7 @@ msgstr "Бүтэн тайлбарыг унших"
 #: assets/dist/admin/chunks/6245.17064882fe32.js:1
 #: assets/dist/admin/chunks/6939.0a73f824e3b3.js:1
 #: assets/dist/admin/chunks/7045.6dfa48349e68.js:1
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 #: assets/dist/admin/chunks/9320.ac4094de14f1.js:1
 #: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
@@ -38853,11 +38853,6 @@ msgstr "Миний суралцахуй"
 msgid "My progress"
 msgstr "Үргэлжилж байна"
 
-#: includes/Student/Hub.php:107 templates/student-hub/journal-feed.php:29
-#: templates/student-hub/journal.php:76
-msgid "Journal"
-msgstr ""
-
 #: includes/Student/Hub.php:108 includes/Student/Subjects.php:205
 #: templates/student-hub/achievements.php:42
 #: templates/student-hub/course.php:31 templates/student-hub/course.php:92
@@ -40561,7 +40556,7 @@ msgstr "Захиалга"
 #: assets/dist/admin/chunks/675.428574891a97.js:1
 #: assets/dist/admin/chunks/6245.17064882fe32.js:1
 #: assets/dist/admin/chunks/7045.6dfa48349e68.js:1
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 #: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-progress-book-rollup.879303d29f32.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
@@ -47806,6 +47801,10 @@ msgstr "хараахан батлагдаагүй"
 msgid "Highlight"
 msgstr "Өндөр"
 
+#: templates/student-hub/journal-folders.php:22
+msgid "Portfolio"
+msgstr ""
+
 #: templates/student-hub/journal-folders.php:24
 #, fuzzy
 #| msgid "Not in a course"
@@ -48768,7 +48767,7 @@ msgid "Lesson practice guidance"
 msgstr "Хичээлийн дасгалын заавар"
 
 #: templates/student-hub/practice-guidance.php:16
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 msgid "Suggested next step"
 msgstr "Санал болгох дараагийн алхам"
 
@@ -52371,7 +52370,7 @@ msgstr "Энэ сургалтад бүртгэлгүй"
 #: assets/dist/admin/chunks/2521.9c007040326d.js:1
 #: assets/dist/admin/chunks/6245.17064882fe32.js:1
 #: assets/dist/admin/chunks/7045.6dfa48349e68.js:1
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 #: assets/dist/admin/chunks/admin-app-progress-book-rollup.879303d29f32.js:1
 msgid "Loading the progress book…"
 msgstr "Ахицын дэвтрийг ачаалж байна…"
@@ -53494,17 +53493,17 @@ msgstr[0] "Дүгнэх %d"
 msgstr[1] "Дүгнэх %d"
 
 #: assets/dist/admin/chunks/7045.6dfa48349e68.js:1
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 msgid "Audience"
 msgstr "Хамрах сурагчид"
 
 #: assets/dist/admin/chunks/7045.6dfa48349e68.js:1
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 msgid "All enrolled"
 msgstr "Бүх элссэн"
 
 #: assets/dist/admin/chunks/7045.6dfa48349e68.js:1
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 msgid "Individuals only (no roster)"
 msgstr "Зөвхөн хувь хүмүүс (ангийн бүртгэлгүй)"
 
@@ -53554,7 +53553,7 @@ msgid "All modules"
 msgstr "Бүх модуль"
 
 #: assets/dist/admin/chunks/7045.6dfa48349e68.js:1
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 msgid "Search learners"
 msgstr "Сурагч хайх"
 
@@ -53624,35 +53623,35 @@ msgstr ""
 "Нүднүүдийн хооронд шилжихийн тулд сум товчийг ашиглана уу; Enter дарахад дүн"
 " нээгдэнэ."
 
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 #, fuzzy
 #| msgid "Could not load content."
 #| msgid_plural ""
 msgid "Could not load evidence coverage."
 msgstr "Агуулгыг ачаалж чадсангүй."
 
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 #, fuzzy
 #| msgid "Evidence rules"
 #| msgid_plural ""
 msgid "Evidence coverage"
 msgstr "Нотолгооны дүрэм"
 
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 #, js-format
 msgid ""
 "of learner–skill pairs have evidence (%1$d of %2$d: %3$d learners × %4$d "
 "skills). %6$d have evidence from the last %5$d days."
 msgstr ""
 
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 msgid ""
 "Coverage is the share of learner–skill pairs with any evidence. It is not "
 "the share who are proficient: a pair with no evidence is not yet checked, "
 "not a low result."
 msgstr ""
 
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 #, fuzzy
 #| msgid ""
 #| "Only the first 60 classes are summarised. Pick a school to see the rest."
@@ -53662,43 +53661,43 @@ msgid ""
 msgstr ""
 "Зөвхөн эхний 60 ангийг нэгтгэв. Үлдсэнийг харахын тулд сургууль сонгоно уу."
 
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 msgid "Support needed"
 msgstr ""
 
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 msgid ""
 "A skill is listed when at least three learners are assessed and fewer than "
 "half of them are Proficient or Mastered."
 msgstr ""
 
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 msgid "Skills that need support"
 msgstr ""
 
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 #, fuzzy
 #| msgid "%d%% Proficient or above"
 #| msgid_plural ""
 msgid "Proficient of assessed"
 msgstr "%d%% нь Чадвартай буюу түүнээс дээш"
 
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 #, fuzzy
 #| msgid "no evidence yet"
 #| msgid_plural ""
 msgid "No evidence yet"
 msgstr "нотолгоо хараахан алга"
 
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 msgid "Who needs a check?"
 msgstr ""
 
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 msgid "No skill needs support right now."
 msgstr ""
 
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 #, fuzzy, js-format
 #| msgid "%d learner has earned it."
 #| msgid_plural "%d learners have earned it."
@@ -53707,87 +53706,87 @@ msgid_plural "%d learners have no evidence yet"
 msgstr[0] "%d сурагч үүнийг авсан."
 msgstr[1] "%d сурагч үүнийг авсан."
 
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 #, js-format
 msgid "%d learner is still building this skill"
 msgid_plural "%d learners are still building this skill"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 #, fuzzy
 #| msgid "Review questions"
 #| msgid_plural ""
 msgid "Review queue"
 msgstr "Асуултуудыг хянах"
 
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 msgid "Open the review queue for journal work waiting for feedback"
 msgstr ""
 
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 #: assets/dist/admin/chunks/admin-app-account-hub-class.3c09dd48ab1c.js:1
 #, js-format
 msgid "%1$s · %2$s"
 msgstr "%1$s · %2$s"
 
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 #, fuzzy
 #| msgid "Could not load these questions."
 #| msgid_plural ""
 msgid "Could not load the evidence."
 msgstr "Эдгээр асуултыг ачаалж чадсангүй."
 
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 #, fuzzy
 #| msgid "Recent courses"
 #| msgid_plural ""
 msgid "Recent checks"
 msgstr "Сүүлийн сургалтууд"
 
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 msgid "Support"
 msgstr "Тусламж"
 
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 msgid "first try"
 msgstr ""
 
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 #: assets/dist/admin/chunks/admin-app-account-hub.83e78b78cb15.js:1
 msgid "Independent"
 msgstr "Бие даасан"
 
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 msgid "With support"
 msgstr ""
 
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 msgid "No evidence yet. This is not a zero."
 msgstr ""
 
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
-msgid "See approved work in Portfolio"
-msgstr ""
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
+msgid "See approved work in Journal"
+msgstr "Батлагдсан ажлыг «Тэмдэглэл» хэсгээс харах"
 
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 msgid "One roster"
 msgstr "Нэг ангийн бүртгэл"
 
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 msgid "Loading skill mastery…"
 msgstr "Ур чадварын эзэмшилтийг ачаалж байна…"
 
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 msgid "Skill mastery of learners"
 msgstr "Сурагчдын ур чадварын эзэмшилт"
 
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 #, js-format
 msgid "Learners (%d)"
 msgstr "Сурагчид (%d)"
 
-#: assets/dist/admin/chunks/7685.ace0f6df99c1.js:1
+#: assets/dist/admin/chunks/7685.cbb1e595a99a.js:1
 msgid "No skill evidence for these learners yet."
 msgstr "Эдгээр сурагчид ур чадварын нотолгоо хараахан алга."
 
@@ -54996,7 +54995,7 @@ msgstr "Ангиарх тайлан"
 #: assets/dist/admin/chunks/admin-app-account-hub-report.c9a2506c6480.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-course-health.ecf121a65945.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:548
+#: assets/src/features/learning/NativeLessonSettings.jsx:558
 msgid "Completion"
 msgstr "Дуусгалт"
 
@@ -55996,7 +55995,7 @@ msgstr "Өөр тохирох зүйл алга."
 #: assets/dist/admin/chunks/admin-app-assignments.d25422fd5a8f.js:1
 #: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:787
+#: assets/src/features/learning/NativeLessonSettings.jsx:797
 msgid "Prerequisites"
 msgstr "Урьдчилсан нөхцөл"
 
@@ -63783,7 +63782,7 @@ msgstr "Асуултуудыг засах"
 
 #: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeQuizSettings.jsx:237
+#: assets/src/features/learning/NativeQuizSettings.jsx:240
 msgid "Exam settings"
 msgstr "Шалгалтын тохиргоо"
 
@@ -63832,7 +63831,7 @@ msgstr "Нэмэлт хугацаа (секунд)"
 
 #: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeQuizSettings.jsx:247
+#: assets/src/features/learning/NativeQuizSettings.jsx:250
 msgid "Printable paper"
 msgstr "Хэвлэх материал"
 
@@ -77072,7 +77071,7 @@ msgid "Release rule"
 msgstr "Гаргах дүрэм"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:713
+#: assets/src/features/learning/NativeLessonSettings.jsx:723
 #: assets/src/features/learning/NativeQuizConfiguration.jsx:314
 msgid "Days after enrollment"
 msgstr "Бүртгүүлснээс хойших өдөр"
@@ -77093,13 +77092,13 @@ msgid "Specific date"
 msgstr "Тодорхой огноо"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:743
+#: assets/src/features/learning/NativeLessonSettings.jsx:753
 #: assets/src/features/learning/NativeQuizConfiguration.jsx:339
 msgid "Release date"
 msgstr "Нээгдэх огноо"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:751
+#: assets/src/features/learning/NativeLessonSettings.jsx:761
 #: assets/src/features/learning/NativeQuizConfiguration.jsx:349
 msgid "Release time"
 msgstr "Нээгдэх цаг"
@@ -77287,7 +77286,7 @@ msgid "Add introduction text"
 msgstr "Богино шалгалтын танилцуулга"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeQuizSettings.jsx:238
+#: assets/src/features/learning/NativeQuizSettings.jsx:241
 #: assets/src/features/learning/NativeQuizWorkspace.jsx:330
 msgid "Quiz settings"
 msgstr "Богино шалгалтын тохиргоо"
@@ -77305,12 +77304,12 @@ msgid ""
 msgstr ""
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeQuizSettings.jsx:139
+#: assets/src/features/learning/NativeQuizSettings.jsx:142
 msgid "Quiz and exam"
 msgstr "Богино шалгалт ба шалгалт"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeQuizSettings.jsx:145
+#: assets/src/features/learning/NativeQuizSettings.jsx:148
 msgid ""
 "Add questions, arrange sections and use Student preview to try the "
 "assessment. Save applies your questions and assessment settings together."
@@ -77320,23 +77319,23 @@ msgstr ""
 "үнэлгээний тохиргоог хамтад нь хэрэгжүүлнэ."
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeQuizSettings.jsx:156
+#: assets/src/features/learning/NativeQuizSettings.jsx:159
 msgid "Add from question bank"
 msgstr "Асуултын сангаас нэмэх"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeQuizSettings.jsx:175
-#: assets/src/features/learning/NativeQuizSettings.jsx:207
+#: assets/src/features/learning/NativeQuizSettings.jsx:178
+#: assets/src/features/learning/NativeQuizSettings.jsx:210
 msgid "Save the quiz before exporting."
 msgstr "Экспортлохоос өмнө богино шалгалтыг хадгална уу."
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeQuizSettings.jsx:195
+#: assets/src/features/learning/NativeQuizSettings.jsx:198
 msgid "Export quiz"
 msgstr "Богино шалгалтыг экспортлох"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeQuizSettings.jsx:229
+#: assets/src/features/learning/NativeQuizSettings.jsx:232
 msgid "Back to assessments"
 msgstr "Үнэлгээнүүд рүү буцах"
 
@@ -77447,182 +77446,182 @@ msgid "Remove media"
 msgstr "Медиа хасах"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:430
+#: assets/src/features/learning/NativeLessonSettings.jsx:440
 msgid "Lesson settings"
 msgstr "Хичээлийн тохиргоо"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:436
+#: assets/src/features/learning/NativeLessonSettings.jsx:446
 msgid "Allow lesson preview"
 msgstr "Хичээлийг урьдчилан харахыг зөвшөөрөх"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:443
+#: assets/src/features/learning/NativeLessonSettings.jsx:453
 msgid "Enable comments"
 msgstr "Сэтгэгдлийг идэвхжүүлэх"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:452
+#: assets/src/features/learning/NativeLessonSettings.jsx:462
 msgid "Lesson media"
 msgstr "Хичээлийн медиа"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:455
+#: assets/src/features/learning/NativeLessonSettings.jsx:465
 msgid "Lesson type"
 msgstr "Хичээлийн төрөл"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:468
+#: assets/src/features/learning/NativeLessonSettings.jsx:478
 msgid "Cover image"
 msgstr "Нүүр зураг"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:481
+#: assets/src/features/learning/NativeLessonSettings.jsx:491
 msgid "Lesson audio"
 msgstr "Хичээлийн аудио"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:494
+#: assets/src/features/learning/NativeLessonSettings.jsx:504
 msgid "External media URL"
 msgstr "Гадаад медиа URL"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:509
+#: assets/src/features/learning/NativeLessonSettings.jsx:519
 msgid "Video platform"
 msgstr "Видео платформ"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:514
+#: assets/src/features/learning/NativeLessonSettings.jsx:524
 msgid "Self hosted"
 msgstr "Өөрийн сервер дээр"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:528
+#: assets/src/features/learning/NativeLessonSettings.jsx:538
 msgid "Duration (seconds)"
 msgstr "Үргэлжлэх хугацаа (секунд)"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:529
+#: assets/src/features/learning/NativeLessonSettings.jsx:539
 msgid "Shown to learners and used to measure the watched share."
 msgstr "Сурагчдад харагдах бөгөөд үзсэн хувийг хэмжихэд ашиглана."
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:557
+#: assets/src/features/learning/NativeLessonSettings.jsx:567
 msgid "Learners mark the lesson complete"
 msgstr "Сурагчид хичээлийг дууссан гэж тэмдэглэнэ"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:564
+#: assets/src/features/learning/NativeLessonSettings.jsx:574
 msgid "Learners watch part of the video first"
 msgstr "Сурагчид эхлээд видеоны тодорхой хэсгийг үзнэ"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:582
+#: assets/src/features/learning/NativeLessonSettings.jsx:592
 msgid "Share to watch (%)"
 msgstr "Үзэх хэсэг (%)"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:600
+#: assets/src/features/learning/NativeLessonSettings.jsx:610
 msgid "Video poster"
 msgstr "Видеоны постер"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:608
+#: assets/src/features/learning/NativeLessonSettings.jsx:618
 msgid "Aspect ratio"
 msgstr "Харьцаа"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:615
+#: assets/src/features/learning/NativeLessonSettings.jsx:625
 msgid "Autoplay"
 msgstr "Автоматаар тоглуулах"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:622
+#: assets/src/features/learning/NativeLessonSettings.jsx:632
 msgid "Loop"
 msgstr "Давтах"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:627
+#: assets/src/features/learning/NativeLessonSettings.jsx:637
 msgid "Show controls"
 msgstr "Удирдлагыг харуулах"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:634
+#: assets/src/features/learning/NativeLessonSettings.jsx:644
 msgid "Remove branding"
 msgstr "Брэндинг хасах"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:643
+#: assets/src/features/learning/NativeLessonSettings.jsx:653
 msgid "Hide related videos"
 msgstr "Холбоотой видеог нуух"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:658
+#: assets/src/features/learning/NativeLessonSettings.jsx:668
 msgid "Video width"
 msgstr "Видеоны өргөн"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:659
+#: assets/src/features/learning/NativeLessonSettings.jsx:669
 msgid "Video height"
 msgstr "Видеоны өндөр"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:669
+#: assets/src/features/learning/NativeLessonSettings.jsx:679
 msgid "Width unit"
 msgstr "Өргөний нэгж"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:670
+#: assets/src/features/learning/NativeLessonSettings.jsx:680
 msgid "Height unit"
 msgstr "Өндрийн нэгж"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:693
+#: assets/src/features/learning/NativeLessonSettings.jsx:703
 msgid "Drip settings"
 msgstr "Үе шаттай нээлтийн тохиргоо"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:696
+#: assets/src/features/learning/NativeLessonSettings.jsx:706
 msgid "Enable drip schedule"
 msgstr "Үе шаттай нээлтийн хуваарийг идэвхжүүлэх"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:708
+#: assets/src/features/learning/NativeLessonSettings.jsx:718
 msgid "Release lesson"
 msgstr "Хичээл нээх"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:720
+#: assets/src/features/learning/NativeLessonSettings.jsx:730
 msgid "On a specific date"
 msgstr "Тодорхой огноонд"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:727
+#: assets/src/features/learning/NativeLessonSettings.jsx:737
 msgid "At cohort start"
 msgstr "Бүлэг эхлэх үед"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:731
+#: assets/src/features/learning/NativeLessonSettings.jsx:741
 msgid "Days after cohort start"
 msgstr "Бүлэг эхэлснээс хойших өдөр"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:790
+#: assets/src/features/learning/NativeLessonSettings.jsx:800
 msgid "Require previous content"
 msgstr "Өмнөх агуулгыг шаардах"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:798
+#: assets/src/features/learning/NativeLessonSettings.jsx:808
 msgid "Add prerequisite"
 msgstr "Урьдчилсан нөхцөл нэмэх"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:855
+#: assets/src/features/learning/NativeLessonSettings.jsx:865
 msgid "Download resources"
 msgstr "Материал татах"
 
 #: assets/dist/admin/native-lesson-editor.js:1
-#: assets/src/features/learning/NativeLessonSettings.jsx:882
+#: assets/src/features/learning/NativeLessonSettings.jsx:892
 msgid "Select files"
 msgstr "Файл сонгох"
 

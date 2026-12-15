@@ -33,7 +33,7 @@ function day( value: string ) {
 /**
  * The checks behind one cell of the skills grid: when, from what, whether it was independent and on the
  * first try, plus the next steps the skill report suggests for this skill. Approved journal work is one
- * link away in the Portfolio tab; looking at it never changes the skill level.
+ * link away in the Journal tab; looking at it never changes the skill level.
  *
  * @param props              Props.
  * @param props.learner      The learner of the cell.
@@ -44,7 +44,7 @@ function day( value: string ) {
  * @param props.skill.name
  * @param props.level        Label of the level shown in the cell.
  * @param props.onClose      Closes the drawer.
- * @param props.portfolio    Address of the Portfolio tab.
+ * @param props.portfolio    Address of the Journal tab.
  */
 export function SkillEvidenceDrawer( {
 	learner,
@@ -148,7 +148,7 @@ export function SkillEvidenceDrawer( {
 					<p>
 						<Link to={ portfolio }>
 							{ __(
-								'See approved work in Portfolio',
+								'See approved work in Journal',
 								'ohmylms'
 							) }
 						</Link>

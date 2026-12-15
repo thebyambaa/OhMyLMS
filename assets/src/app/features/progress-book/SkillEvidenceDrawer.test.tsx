@@ -65,7 +65,7 @@ describe( 'SkillEvidenceDrawer', () => {
 		).not.toBeInTheDocument();
 		expect(
 			screen.getByRole( 'link', {
-				name: 'See approved work in Portfolio',
+				name: 'See approved work in Journal',
 			} )
 		).toHaveAttribute( 'href', '/content-hub/progress-book/portfolio' );
 	} );

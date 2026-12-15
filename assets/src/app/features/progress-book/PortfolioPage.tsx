@@ -9,7 +9,7 @@ const ReviewQueue = lazy( () =>
 );
 
 /**
- * Progress book › Portfolio: the journal posts waiting for review and the approved work of the classes the
+ * Progress book › Journal: the journal posts waiting for review and the approved work of the classes the
  * user teaches. It reuses the journal's own review queue and records, so nothing is stored twice. Reviewing
  * or approving a post never changes a skill level or a grade, and sharing with a family is a separate step.
  */

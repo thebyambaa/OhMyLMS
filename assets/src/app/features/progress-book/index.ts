@@ -92,10 +92,10 @@ export const progressBookRollup: FeatureDefinition = {
 	),
 };
 
-/** Progress book › Portfolio: approved journal work and the review queue. */
+/** Progress book › Journal: approved journal work and the review queue. */
 export const progressBookPortfolio: FeatureDefinition = {
 	id: 'progress-book-portfolio',
-	title: __( 'Portfolio', 'ohmylms' ),
+	title: __( 'Journal', 'ohmylms' ),
 	path: '/content-hub/progress-book/portfolio',
 	group: 'progress-book',
 	tab: 'portfolio',

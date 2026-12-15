@@ -652,7 +652,7 @@ try {
 	ok( false === strpos( $content_html, '<a data-tab="progress-book" href="' ), 'page: Progress book has moved out of Courses' );
 	$progress_book_html = render_page( array( 'page' => 'ohmylms-progress-book' ) );
 	ok( false !== strpos( $progress_book_html, '<h1 class="wp-heading-inline">Progress</h1>' ), 'progress book page: heading' );
-	ok( 3 === preg_match_all( '/class="nav-tab(?: nav-tab-active)?"/', $progress_book_html ), 'progress book page: Skills, Work and Portfolio are the tabs' );
+	ok( 3 === preg_match_all( '/class="nav-tab(?: nav-tab-active)?"/', $progress_book_html ), 'progress book page: Skills, Grades and Journal are the tabs' );
 	ok( false !== strpos( $progress_book_html, 'data-page="ohmylms-progress-book" data-tab="skills" data-section=""' ), 'progress book page: the sidebar address opens Skills' );
 	ok( array( 'skills', 'work', 'portfolio' ) === array_keys( AdminNavigation::groups()['progress-book']['tabs'] ) && ! isset( AdminNavigation::groups()['progress-book']['tabs']['work']['sections']['mastery'] ), 'progress book: Skills, Work and Portfolio, with mastery as the Skills screen' );
 	$bank_html = render_page(
