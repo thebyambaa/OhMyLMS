@@ -55,6 +55,18 @@ export interface AddressOptions {
 }
 
 /**
+ * Address of a route that is not a screen of the app. A quiz is written in the WordPress block editor, so
+ * a link to it goes there directly instead of loading the app first.
+ *
+ * @param route In-app route.
+ * @return Address relative to wp-admin, or null for the app's own screens.
+ */
+export function documentHref( route: string ): string | null {
+	const quiz = /^\/quizzes\/([1-9]\d*)$/.exec( route );
+	return quiz ? `post.php?post=${ quiz[ 1 ] }&action=edit` : null;
+}
+
+/**
  * Whether a value names one of the six groups.
  *
  * @param value Candidate.

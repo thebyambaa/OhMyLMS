@@ -68,6 +68,7 @@ function CourseList() {
 			<h2>Course list on { place?.page }</h2>
 			<Link to="/courses/12/settings">Edit course 12</Link>
 			<Link to="/orders">Orders</Link>
+			<Link to="/quizzes/7">Edit quiz 7</Link>
 		</>
 	);
 }
@@ -124,6 +125,21 @@ afterEach( () => {
 } );
 
 describe( 'query router', () => {
+	it( 'links a quiz straight to the block editor', async () => {
+		const user = userEvent.setup();
+		setAddress( 'page=ohmylms-content&tab=courses' );
+		const load = renderRouter( content );
+		const link = screen.getByRole( 'link', { name: 'Edit quiz 7' } );
+
+		expect( link ).toHaveAttribute( 'href', 'post.php?post=7&action=edit' );
+		await user.click( link );
+
+		expect( load ).toHaveBeenCalledWith(
+			'post.php?post=7&action=edit',
+			false
+		);
+	} );
+
 	it( 'opens the screen of the address and links to addresses', () => {
 		setAddress( 'page=ohmylms-content&tab=courses&id=12&view=settings' );
 		renderRouter( content );

@@ -17,6 +17,7 @@ import {
 import type { FeatureDefinition } from '../features/types';
 import {
 	addressHref,
+	documentHref,
 	fromAddress,
 	isSamePlace,
 	parseQuery,
@@ -174,6 +175,11 @@ export function QueryRouter( {
 	const navigator = useMemo< Navigator >( () => {
 		const move = ( to: To, routeState: unknown, replace: boolean ) => {
 			const route = 'string' === typeof to ? to : createPath( to );
+			const editor = documentHref( route );
+			if ( editor ) {
+				load( editor, replace );
+				return;
+			}
 			const pairs = toAddress( features, route, options );
 			if ( ! pairs ) {
 				setState( {
@@ -203,7 +209,10 @@ export function QueryRouter( {
 			createHref: ( to: To ) => {
 				const route = 'string' === typeof to ? to : createPath( to );
 				const pairs = toAddress( features, route, options );
-				return pairs ? addressHref( pairs ) : `#${ route }`;
+				return (
+					documentHref( route ) ??
+					( pairs ? addressHref( pairs ) : `#${ route }` )
+				);
 			},
 			push: ( to, routeState ) => move( to, routeState, false ),
 			replace: ( to, routeState ) => move( to, routeState, true ),

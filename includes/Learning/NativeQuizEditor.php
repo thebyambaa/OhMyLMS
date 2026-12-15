@@ -26,6 +26,7 @@ final class NativeQuizEditor {
 		add_filter( 'rest_prepare_post_type', array( __CLASS__, 'editor_viewability' ), 10, 2 );
 		add_action( 'init', array( __CLASS__, 'register_reference' ) );
 		add_action( 'rest_api_init', array( __CLASS__, 'register_settings' ) );
+		add_action( 'admin_init', array( __CLASS__, 'open_old_address' ) );
 		add_filter( 'allowed_block_types_all', array( __CLASS__, 'quiz_blocks' ), 10, 2 );
 	}
 
@@ -277,6 +278,25 @@ final class NativeQuizEditor {
 				'render_callback' => '__return_empty_string',
 			)
 		);
+	}
+
+	/**
+	 * Send the quiz's old admin-app address (bookmarks, links made in PHP) straight to the block editor,
+	 * without loading the app first. Results (`view=attempts`) stay in the app.
+	 */
+	public static function open_old_address() {
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only navigation.
+		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+		$tab  = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
+		$id   = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0;
+		if ( 'ohmylms-content' !== $page || 'quizzes' !== $tab || ! $id || isset( $_GET['view'] ) ) {
+			return;
+		}
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
+		if ( OHMYLMS_QUIZ_CPT === get_post_type( $id ) ) {
+			wp_safe_redirect( admin_url( 'post.php?post=' . $id . '&action=edit' ) );
+			exit;
+		}
 	}
 
 	/**
