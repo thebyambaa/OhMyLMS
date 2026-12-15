@@ -95,6 +95,22 @@ final class Items {
 	}
 
 	/**
+	 * Rows for the given IDs, in no particular order. Unknown IDs are left out.
+	 *
+	 * @param int[] $ids Item IDs.
+	 * @return array[]
+	 */
+	public static function by_ids( array $ids ) {
+		global $wpdb;
+		$ids = array_values( array_unique( array_filter( array_map( 'absint', $ids ) ) ) );
+		if ( ! $ids ) {
+			return array();
+		}
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE id IN (' . implode( ',', array_fill( 0, count( $ids ), '%d' ) ) . ')', array_merge( array( self::table() ), $ids ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- One %d placeholder per ID; the plugin's curriculum table changes with every edit.
+		return is_array( $rows ) ? $rows : array();
+	}
+
+	/**
 	 * Items whose name or code contains a search, by name (at most 20).
 	 *
 	 * @param string $search Search text.

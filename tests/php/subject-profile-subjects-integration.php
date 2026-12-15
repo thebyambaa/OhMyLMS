@@ -85,6 +85,8 @@ try {
 				SubjectProfiles::revision()
 			);
 			ohmylms_profile_subject_check( ! is_wp_error( $result ) && Items::get( $subject_id )['name'] === $label . ' renamed', 'Rename updates the existing subject identity.' );
+			$by_ids = Items::by_ids( array( $subject_id, (string) $subject_id, 0, 'none' ) );
+			ohmylms_profile_subject_check( array( $subject_id ) === array_map( 'intval', array_column( $by_ids, 'id' ) ) && array() === Items::by_ids( array() ), 'Items by ID reads only the requested rows.' );
 			$library = LearnerCatalog::subjects( '', array( 'subject' ), true );
 			ohmylms_profile_subject_check( in_array( $subject_id, array_column( $library, 'id' ), true ), 'Library includes the new subject without courses.' );
 			ohmylms_profile_subject_check( ! in_array( $subject_id, array_column( LearnerCatalog::subjects( '', array( 'subject' ) ), 'id' ), true ), 'Explore excludes empty subjects.' );

@@ -43,9 +43,14 @@ final class Access {
 		global $wpdb;
 		if ( self::platform() || in_array( 'ohmylms_teacher', wp_get_current_user()->roles, true ) ) {
 			return true; }
-		$m = Schema::table( 'school_memberships' );
-		$s = Schema::table( 'schools' );
-		return (bool) $wpdb->get_var( $wpdb->prepare( 'SELECT m.id FROM %i m JOIN %i s ON s.id=m.school_id WHERE m.user_id=%d AND m.role=\'teacher\' AND m.status=\'active\' AND s.status=\'active\' LIMIT 1', $m, $s, get_current_user_id() ) );
+		$user_id = get_current_user_id();
+		// Asked by several hub tabs while one page renders.
+		return (bool) \OhMyLMS\Utility\RenderCache::remember(
+			'school_teacher_' . $user_id,
+			static function () use ( $wpdb, $user_id ) {
+				return (bool) $wpdb->get_var( $wpdb->prepare( 'SELECT m.id FROM %i m JOIN %i s ON s.id=m.school_id WHERE m.user_id=%d AND m.role=\'teacher\' AND m.status=\'active\' AND s.status=\'active\' LIMIT 1', Schema::table( 'school_memberships' ), Schema::table( 'schools' ), $user_id ) );
+			}
+		);
 	}
 	/**
 	 * Classroom for Access.

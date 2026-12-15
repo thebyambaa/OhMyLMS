@@ -80,6 +80,11 @@ final class StartupOptions {
 		'ohmylms_myaccount_page_id',
 		'ohmylms_price_decimal_sep',
 		'ohmylms_unchecked_orders_count',
+		// Checked on most learner pages and every admin page.
+		'ohmylms_cohorts_schema',
+		'ohmylms_require_email_verification',
+		'ohmylms_student_migration_done',
+		'ohmylms_archive_page_per_page',
 		// Quiz design colors, written into every page's design tokens (Design\Tokens::quiz_css()).
 		'ohmylms_quiz_accent_color',
 		'ohmylms_quiz_answer_1_color',

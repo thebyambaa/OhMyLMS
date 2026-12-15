@@ -157,7 +157,8 @@ final class SubjectProfiles {
 		}
 		$stored   = self::stored();
 		$profiles = self::all();
-		$items    = array_column( Items::all(), null, 'id' );
+		// Only the subjects the profiles point at: this runs on every admin request.
+		$items = array_column( Items::by_ids( array_values( $stored['curriculum'] ) ), null, 'id' );
 		foreach ( $profiles as $key => $profile ) {
 			if ( self::GENERIC === $key ) {
 				continue;

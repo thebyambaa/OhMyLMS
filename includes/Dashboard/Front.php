@@ -65,14 +65,16 @@ final class Front {
 	 * @param \WP_Admin_Bar $bar Bar.
 	 */
 	public static function admin_bar( $bar ) {
-		if ( ! is_user_logged_in() || ! StudioWorkspace::available() ) {
+		// One tabs() read answers both available() and url(), which would each read it again.
+		$tabs = is_user_logged_in() ? StudioWorkspace::tabs() : array();
+		if ( ! $tabs ) {
 			return;
 		}
 		$bar->add_node(
 			array(
 				'id'    => 'ohmylms-front-dashboard',
 				'title' => __( 'OhMyLMS studio', 'ohmylms' ),
-				'href'  => StudioWorkspace::url(),
+				'href'  => add_query_arg( 'hub_role', 'studio', \OhMyLMS\Student\Hub::url( (string) array_key_first( $tabs ) ) ),
 			)
 		);
 	}
@@ -83,6 +85,16 @@ final class Front {
 	 * @return array
 	 */
 	public static function scope() {
+		// Read once per page render: the admin bar, the hub and the dashboard all ask.
+		return \OhMyLMS\Utility\RenderCache::remember( 'front_scope_' . get_current_user_id(), array( __CLASS__, 'read_scope' ) );
+	}
+
+	/**
+	 * Uncached scope().
+	 *
+	 * @return array
+	 */
+	public static function read_scope() {
 		$user    = wp_get_current_user();
 		$owner   = user_can( $user, 'manage_options' );
 		$editor  = user_can( $user, 'edit_posts' );

@@ -52,6 +52,7 @@ final class Interactivity {
 	 * Register for Interactivity.
 	 */
 	public static function register() {
+		$base = plugins_url( 'assets/interactivity/', OHMYLMS_FILE ); // Once: plugins_url() resolves the plugin path each call.
 		foreach ( array(
 			'interactivity' => 'sdk',
 			'quiz'          => 'quiz',
@@ -92,7 +93,7 @@ final class Interactivity {
 			);
 			wp_register_script_module(
 				'ohmylms/' . $id,
-				plugins_url( $path, OHMYLMS_FILE ),
+				$base . $file . '.js',
 				$dependencies,
 				(string) filemtime( OHMYLMS_DIR . '/' . $path )
 			);
