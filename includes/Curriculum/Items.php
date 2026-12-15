@@ -27,7 +27,7 @@ final class Items {
 	const MAX_DEPTH       = 10;
 	const MAX_ITEMS       = 5000;
 	const LOCK            = 'ohmylms-curriculum';
-	const SUGGESTED_TYPES = array( 'framework', 'qualification', 'level', 'grade', 'section', 'subject', 'syllabus', 'strand', 'topic', 'unit', 'custom' );
+	const SUGGESTED_TYPES = array( 'framework', 'grade', 'subject', 'syllabus', 'strand', 'topic', 'unit', 'custom' );
 
 	/**
 	 * Table for Items.
