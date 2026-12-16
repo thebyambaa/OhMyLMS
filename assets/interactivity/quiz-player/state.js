@@ -62,6 +62,16 @@ export function createPlayerState( getContext ) {
 			const c = getContext();
 			return `${ Math.min( 100, Math.max( 0, ( c.page / Math.max( 1, c.totalPages ) ) * 100 ) ) }%`;
 		},
+		// Share of the quiz's questions that hold an answer, for the green "answered" bar.
+		get answeredWidth() {
+			const answered = getContext().answered || {};
+			const total = Math.max( 1, Object.keys( answered ).length );
+			return `${ ( this.answeredCount / total ) * 100 }%`;
+		},
+		get allAnswered() {
+			const total = Object.keys( getContext().answered || {} ).length;
+			return total > 0 && this.answeredCount === total;
+		},
 		get isPage() {
 			const c = getContext();
 			return c.page === c.questionPage;

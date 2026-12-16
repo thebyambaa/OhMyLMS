@@ -67,4 +67,8 @@ if ( ! empty( $paper_presentation ) ) {
 	<div class="ohmylms-player-track" role="progressbar" aria-label="<?php esc_attr_e( 'Page progress', 'ohmylms' ); ?>" aria-valuemin="1" aria-valuemax="<?php echo esc_attr( $total_pages ); ?>" aria-valuenow="1" data-wp-bind--aria-valuenow="context.page">
 		<span data-wp-style--width="state.pageWidth"></span>
 	</div>
+	<div class="ohmylms-player-answered" data-wp-class--is-complete="state.allAnswered">
+		<span class="ohmylms-player-answered-label"><span aria-hidden="true">&#10003;</span> <strong data-wp-text="state.answeredCount">0</strong> / <?php echo esc_html( isset( $question_count ) ? $question_count : $total_pages ); ?></span>
+		<div class="ohmylms-player-answered-track"><span data-wp-style--width="state.answeredWidth"></span></div>
+	</div>
 </div>

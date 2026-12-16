@@ -1,0 +1,124 @@
+/* Live feedback in the quiz player: answered bar, picked options, dragged rows, focused fields. */
+
+/* Answered bar: a second, green track under the page position that fills as questions get answers. */
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz[data-player-template] .ohmylms-player-answered {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--player-text);
+	font-size: 13px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz[data-player-template] .ohmylms-player-answered-track {
+	overflow: hidden;
+	width: 72px;
+	height: 8px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--player-text) 15%, transparent);
+}
+
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz[data-player-template] .ohmylms-player-answered-track > span {
+	display: block;
+	width: 0;
+	height: 100%;
+	border-radius: inherit;
+	background: var(--oml-success);
+	transition: width 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz[data-player-template] .ohmylms-player-answered.is-complete {
+	color: var(--oml-success);
+}
+
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz[data-player-template] .ohmylms-player-answered.is-complete .ohmylms-player-answered-track {
+	animation: ohmylms-answer-complete 0.6s ease-out;
+}
+
+/* Choice questions: the picked option pops, its check bounces, and hovering lifts the rest. */
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .quiz-checkbox-radio-options .option-box {
+	transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .quiz-checkbox-radio-options input:checked + .option-box {
+	animation: ohmylms-choice-pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .quiz-checkbox-radio-options .single-option:hover .option-box {
+	transform: translateY(-2px);
+}
+
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .quiz-checkbox-radio-options input:checked + .option-box .checked-check {
+	animation: ohmylms-check-bounce 0.45s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+/* Reorder: the row being dragged lifts off the list. */
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .reorder-option {
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .reorder-option.dragging {
+	box-shadow: 0 10px 22px color-mix(in srgb, currentcolor 25%, transparent);
+	transform: scale(1.02) rotate(-0.6deg);
+}
+
+/* Typed answers: the field being typed in glows. */
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz :is(input[type="text"], input[type="number"], textarea):focus-visible {
+	box-shadow: 0 0 0 4px color-mix(in srgb, var(--oml-primary) 22%, transparent);
+	transition: box-shadow 0.15s ease;
+}
+
+@keyframes ohmylms-choice-pop {
+
+	0% {
+		transform: scale(1);
+	}
+
+	45% {
+		transform: scale(1.035);
+	}
+
+	100% {
+		transform: scale(1);
+	}
+}
+
+@keyframes ohmylms-check-bounce {
+
+	0% {
+		transform: scale(0.4);
+	}
+
+	60% {
+		transform: scale(1.35);
+	}
+
+	100% {
+		transform: scale(1);
+	}
+}
+
+@keyframes ohmylms-answer-complete {
+
+	0%,
+	100% {
+		transform: scaleY(1);
+	}
+
+	40% {
+		transform: scaleY(1.8);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz :is(.option-box, .checked-check, .reorder-option, .ohmylms-player-answered-track, .ohmylms-player-answered-track > span) {
+		transition: none;
+		animation: none;
+	}
+
+	:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .reorder-option.dragging {
+		transform: none;
+	}
+}

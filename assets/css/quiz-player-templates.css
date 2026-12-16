@@ -835,6 +835,7 @@
 	border-radius: 12px;
 	background: var(--oml-surface);
 	text-align: center;
+	transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
 
 :is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .quiz-matching-options .matching-option .option-drag-icon {
@@ -1055,6 +1056,108 @@
 
 :is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .quiz-matching-options.is-grid .ohmylms-match-lines {
 	display: none;
+}
+
+/* Live wire: leaves the selected term, follows the pointer and locks onto the card under it. */
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .quiz-matching-options .ohmylms-match-live {
+	fill: none;
+	stroke-dasharray: 2 9;
+	stroke-linecap: round;
+	stroke-width: 4;
+	opacity: 0.85;
+}
+
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .quiz-matching-options .ohmylms-match-live.is-snapped {
+	stroke-dasharray: none;
+	opacity: 1;
+}
+
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .quiz-matching-options.is-wiring .matching-definition:not(.is-linked) {
+	border-style: dashed;
+}
+
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .quiz-matching-options .matching-definition.is-snap-target {
+	border-style: solid;
+	border-color: var(--oml-primary);
+	background: var(--oml-primary-soft);
+	transform: scale(1.03);
+}
+
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .quiz-matching-options .matching-definition.is-snap-target .option-drop-box::before {
+	border-color: var(--oml-primary);
+	background: var(--oml-primary);
+	transform: translateY(-50%) scale(1.25);
+}
+
+/* The snap: the finished wire draws in, both ports pop and both cards bounce. */
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .quiz-matching-options .ohmylms-match-lines path.is-snapped {
+	stroke-dasharray: 1;
+	animation: ohmylms-wire-snap 0.35s ease-out both;
+}
+
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .quiz-matching-options :is(.matching-option, .matching-definition).is-snapped {
+	animation: ohmylms-card-snap 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .quiz-matching-options .matching-option.is-snapped::after,
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .quiz-matching-options .matching-definition.is-snapped .option-drop-box::before {
+	animation: ohmylms-port-snap 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes ohmylms-wire-snap {
+
+	from {
+		stroke-dashoffset: 1;
+		stroke-width: 7;
+	}
+
+	to {
+		stroke-dashoffset: 0;
+		stroke-width: 4;
+	}
+}
+
+@keyframes ohmylms-card-snap {
+
+	0% {
+		transform: scale(1);
+	}
+
+	40% {
+		transform: scale(1.06);
+	}
+
+	100% {
+		transform: scale(1);
+	}
+}
+
+@keyframes ohmylms-port-snap {
+
+	0% {
+		transform: translateY(-50%) scale(0.6);
+	}
+
+	60% {
+		transform: translateY(-50%) scale(1.5);
+	}
+
+	100% {
+		transform: translateY(-50%) scale(1);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .quiz-matching-options :is(.matching-option, .matching-definition, .ohmylms-match-lines path),
+	:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .quiz-matching-options :is(.matching-option::after, .option-drop-box::before) {
+		animation: none;
+		transition: none;
+	}
+
+	:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .quiz-matching-options .matching-definition.is-snap-target {
+		transform: none;
+	}
 }
 
 /* Continuous paper delivery: print pagination remains in the print renderer. */

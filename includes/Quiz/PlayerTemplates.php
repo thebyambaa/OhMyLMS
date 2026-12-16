@@ -113,6 +113,7 @@ final class PlayerTemplates {
 	 */
 	public static function enqueue( $template ) {
 		wp_enqueue_style( 'ohmylms-player-templates', plugins_url( 'assets/css/quiz-player-templates.css', OHMYLMS_FILE ), array( 'ohmylms-frontend' ), (string) filemtime( OHMYLMS_DIR . '/assets/css/quiz-player-templates.css' ) );
+		wp_enqueue_style( 'ohmylms-player-feedback', plugins_url( 'assets/css/quiz-player-feedback.css', OHMYLMS_FILE ), array( 'ohmylms-player-templates' ), (string) filemtime( OHMYLMS_DIR . '/assets/css/quiz-player-feedback.css' ) );
 		wp_register_style( self::BOOK_STYLE, plugins_url( 'assets/css/quiz-player-book.css', OHMYLMS_FILE ), array( 'ohmylms-player-templates' ), (string) filemtime( OHMYLMS_DIR . '/assets/css/quiz-player-book.css' ) );
 		wp_register_style( self::CARD_STYLE, plugins_url( 'assets/css/quiz-player-card.css', OHMYLMS_FILE ), array( 'ohmylms-player-templates' ), (string) filemtime( OHMYLMS_DIR . '/assets/css/quiz-player-card.css' ) );
 		$definition = self::all()[ self::resolve( $template ) ];
