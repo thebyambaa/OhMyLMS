@@ -181,6 +181,11 @@ registerQuestionMount( 'reorder', mountDynamic );
 	)
 );
 
+// A reorder starts in a shuffled order that is already submittable; it counts once the student moves a row.
+registerAnswerValidator( 'reorder', ( root ) =>
+	Boolean( root.querySelector( '[data-touched]' ) )
+);
+
 // Tile answers are hidden inputs added by interactive-controls.js.
 registerAnswerValidator( 'build-expression', ( root ) =>
 	Boolean( root.querySelector( 'input[data-tile-answer]' ) )

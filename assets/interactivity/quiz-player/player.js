@@ -513,6 +513,11 @@ export function createQuizPlayer( {
 					restored,
 					true
 				);
+				// Matching and reorder change hidden fields, not inputs, and announce it themselves.
+				root.addEventListener?.(
+					'ohmylms:question-answer-changed',
+					restored
+				);
 				roots.set( root, true );
 				emit( root, 'quiz-mounted', {
 					quizId: c.quizId,
@@ -523,6 +528,10 @@ export function createQuizPlayer( {
 						'ohmylms:answer-restored',
 						restored,
 						true
+					);
+					root.removeEventListener?.(
+						'ohmylms:question-answer-changed',
+						restored
 					);
 					roots.delete( root );
 					emit( root, 'quiz-unmounted', {

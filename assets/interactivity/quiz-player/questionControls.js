@@ -26,10 +26,15 @@ export function createQuestionControls( root, context ) {
 	 */
 	const parentOf = ( field ) =>
 		/** @type {HTMLElement} */ ( field.parentElement );
-	const changed = () =>
+	const changed = () => {
+		// A reorder only counts as answered once the student has moved something.
+		if ( root.classList.contains( 'quiz-reorder-options' ) ) {
+			root.dataset.touched = '1';
+		}
 		emit( root, 'question-answer-changed', {
 			questionId: Number( root.dataset.questionId ),
 		} );
+	};
 	// Keep the first item's Up and the last item's Down buttons disabled.
 	const syncMoveButtons = () => {
 		const items = [ ...all( '.reorder-option' ) ];
