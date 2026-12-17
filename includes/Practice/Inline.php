@@ -128,6 +128,7 @@ final class Inline {
 		$order     = $ids;
 		if ( in_array( $snapshot->get_type(), array( 'single-choice', 'multiple-choice', 'reorder', 'matching' ), true ) ) {
 			shuffle( $order ); }
+		$order       = AttemptItems::unsolved_order( $snapshot->get_type(), $order, $ids );
 		$definitions = $ids;
 		shuffle( $definitions );
 		$view = $snapshot->student_view( $order, AttemptItems::tokens( $scope, $ids ), array( 'definitions' => $definitions ), AttemptItems::tokens( $scope, $ids, 'd' ), $scope );

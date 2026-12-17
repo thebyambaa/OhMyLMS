@@ -128,10 +128,10 @@ final class Sessions {
 		if ( \OhMyLMS\Placement\Placement::MODE === $session['mode'] ) {
 			return \OhMyLMS\Placement\Placement::issue( $session );
 		}
-		$items   = self::items( $session['id'] );
-		$policy  = is_array( $session['policy'] ) ? $session['policy'] : json_decode( $session['policy'], true );
-		$policy  = $policy ? $policy : array();
-		$lesson  = ( $policy['style'] ?? '' ) === 'lesson';
+		$items  = self::items( $session['id'] );
+		$policy = is_array( $session['policy'] ) ? $session['policy'] : json_decode( $session['policy'], true );
+		$policy = $policy ? $policy : array();
+		$lesson = ( $policy['style'] ?? '' ) === 'lesson';
 		// Reaching the end of a shortened session means every available question was asked.
 		$ended   = empty( $policy['short'] ) ? 'limit' : 'exhausted';
 		$planned = count(
@@ -247,7 +247,10 @@ final class Sessions {
 			$snapshot->get_questions()
 		);
 		if ( ! empty( $snapshot->get_settings()['randomize'] ) || in_array( $snapshot->get_type(), array( 'reorder', 'matching', 'single-choice', 'multiple-choice' ), true ) ) {
-			shuffle( $ids ); }
+			$solved = $ids;
+			shuffle( $ids );
+			$ids = AttemptItems::unsolved_order( $snapshot->get_type(), $ids, $solved );
+		}
 		$display = $snapshot->get_type() === 'matching' ? array(
 			'definitions' => ( static function ( $list ) {
 							shuffle( $list );

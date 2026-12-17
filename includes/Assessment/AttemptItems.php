@@ -87,7 +87,7 @@ final class AttemptItems {
 			);
 			$display    = array();
 			if ( ! empty( $slot['shuffle_options'] ) || in_array( $snapshot->get_type(), array( 'reorder', 'matching' ), true ) ) {
-				$option_ids = self::seeded_ids( $option_ids, $seed, 'options:' . $slot['slot_no'] );
+				$option_ids = self::unsolved_order( $snapshot->get_type(), self::seeded_ids( $option_ids, $seed, 'options:' . $slot['slot_no'] ), $option_ids );
 			}
 			if ( $snapshot->get_type() === 'matching' ) {
 				$display['definitions'] = self::seeded_ids( $option_ids, $seed, 'definitions:' . $slot['slot_no'] );
@@ -153,6 +153,22 @@ final class AttemptItems {
 			}
 		);
 		return $ids;
+	}
+
+	/**
+	 * Keep an ordering question from starting already solved: a shuffle that lands on the
+	 * authored order moves its first option to the end.
+	 *
+	 * @param string $type Question type.
+	 * @param array  $order Delivered option IDs.
+	 * @param array  $solved Option IDs in the authored, correct order.
+	 * @return array Option IDs to show.
+	 */
+	public static function unsolved_order( $type, array $order, array $solved ) {
+		if ( 'reorder' === $type && count( $order ) > 1 && array_values( $order ) === array_values( $solved ) ) {
+			$order[] = array_shift( $order );
+		}
+		return array_values( $order );
 	}
 
 	/**

@@ -126,6 +126,7 @@ final class StructuredPart {
 					return strcmp( AttemptItems::token( $scope, $left ), AttemptItems::token( $scope, $right ) );
 				}
 			);
+			$order = AttemptItems::unsolved_order( $child->get_type(), $order, $ids );
 		}
 		$definitions = $ids;
 		usort(

@@ -174,10 +174,13 @@ final class PreviewPlayer {
 		$questions = array();
 		foreach ( $saved['snapshots'] as $data ) {
 			$snapshot = QuestionSnapshot::from_row( $data )->instantiate( Template::seed_from( $session . ':' . (int) ( $data['question_id'] ?? 0 ) ) );
-			$ids      = array_column( $snapshot->get_questions(), 'id' );
-			if ( ! empty( $snapshot->get_settings()['randomize'] ) ) {
+			$solved   = array_column( $snapshot->get_questions(), 'id' );
+			$ids      = $solved;
+			// Ordering questions are always mixed up, as in a real attempt.
+			if ( ! empty( $snapshot->get_settings()['randomize'] ) || 'reorder' === $snapshot->get_type() ) {
 				shuffle( $ids );
 			}
+			$ids         = AttemptItems::unsolved_order( $snapshot->get_type(), $ids, $solved );
 			$definitions = $ids;
 			shuffle( $definitions );
 			$questions[] = $snapshot->student_view( $ids, array(), array( 'definitions' => $definitions ), array(), 'preview:' . $session );

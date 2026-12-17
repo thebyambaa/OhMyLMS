@@ -15,7 +15,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Randomize the questions array.
 $options = $question['questions'];
 if ( empty( $question['frozen'] ) ) {
-	shuffle( $options );
+	$solved = array_column( $options, 'id' );
+	$mixed  = $solved;
+	shuffle( $mixed );
+	$by_id   = array_column( $options, null, 'id' );
+	$options = array();
+	foreach ( \OhMyLMS\Assessment\AttemptItems::unsolved_order( 'reorder', $mixed, $solved ) as $option_id ) {
+		$options[] = $by_id[ $option_id ];
+	}
 }
 
 ohmylms_enqueue_interactivity_module( 'ohmylms/questions' );

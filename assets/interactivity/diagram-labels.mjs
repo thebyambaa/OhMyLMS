@@ -56,6 +56,34 @@ export function choiceName( choice ) {
 }
 
 /**
+ * Where the menu of a pin goes, and how wide it may grow without covering another pin.
+ *
+ * @param {DiagramTarget}   target  Pin.
+ * @param {DiagramTarget[]} targets Every pin of the diagram.
+ * @return {{left: boolean, room: number}} Whether it opens to the left, and the free width in percent of the image.
+ */
+export function menuPlace( target, targets ) {
+	const x = Number( target.x );
+	const left = x > 50;
+	let room = left ? x : 100 - x;
+	for ( const other of targets ) {
+		const gap = left ? x - Number( other.x ) : Number( other.x ) - x;
+		if (
+			other === target ||
+			gap <= 0 ||
+			Math.abs( Number( other.y ) - Number( target.y ) ) > 14
+		)
+			continue;
+		// Two menus that face each other share the space between their pins.
+		room = Math.min(
+			room,
+			Number( other.x ) > 50 === left ? gap : gap / 2
+		);
+	}
+	return { left, room };
+}
+
+/**
  * @typedef {Object} DragState
  * @property {HTMLButtonElement} node    Dragged label.
  * @property {string}            choice  Its id.
@@ -157,7 +185,7 @@ export function buildDiagramLabels( root, stage, config ) {
 	const instructions = make(
 		'p',
 		__(
-			'Drag a label onto a numbered pin, or select a label and then a pin. You can also use the label menus. Labels may be reused.',
+			'Choose a label beside each number, or drag a label onto it. A label can be used more than once.',
 			'ohmylms'
 		)
 	);
@@ -171,9 +199,6 @@ export function buildDiagramLabels( root, stage, config ) {
 	);
 	const status = make( 'p' );
 	status.setAttribute( 'role', 'status' );
-	const menus = make( 'details' );
-	menus.className = 'ohmylms-label-menus';
-	menus.append( make( 'summary', __( 'Use label menus', 'ohmylms' ) ) );
 	/** @type {string|null} */
 	let selected = null;
 	/** @type {DragState|null} */
@@ -219,9 +244,11 @@ export function buildDiagramLabels( root, stage, config ) {
 					value ? nameOf( value ) : __( 'Unassigned', 'ohmylms' )
 				)
 			);
-			/** @type {HTMLSelectElement} */ (
+			const select = /** @type {HTMLSelectElement} */ (
 				selects.get( target.id )
-			).value = value;
+			);
+			select.value = value;
+			select.classList.toggle( 'is-filled', Boolean( value ) );
 		}
 		for ( const [ choice, node ] of buttons )
 			node.setAttribute( 'aria-pressed', String( choice === selected ) );
@@ -284,9 +311,12 @@ export function buildDiagramLabels( root, stage, config ) {
 		const pin = /** @type {HTMLElement|null|undefined} */ (
 			doc
 				.elementFromPoint( event.clientX, event.clientY )
-				?.closest( '[data-label-target]' )
+				?.closest( '[data-label-target], [data-label-menu]' )
 		);
-		return pin && stage.contains( pin ) ? pin : null;
+		if ( ! pin || ! stage.contains( pin ) ) return null;
+		return pin.dataset.labelMenu
+			? pins.get( pin.dataset.labelMenu ) || null
+			: pin;
 	};
 	const finishDrag = () => {
 		hover?.classList.remove( 'is-drop-target' );
@@ -362,17 +392,23 @@ export function buildDiagramLabels( root, stage, config ) {
 			if ( selected !== null ) {
 				assign( target.id, selected );
 			} else {
-				menus.open = true;
-				/** @type {HTMLSelectElement} */ (
+				const menu = /** @type {HTMLSelectElement} */ (
 					selects.get( target.id )
-				).focus();
+				);
+				menu.focus();
+				try {
+					menu.showPicker?.();
+				} catch {
+					// The focused menu still opens with a tap or the keyboard.
+				}
 			}
 		} );
 		pin.className = 'ohmylms-label-pin';
 		pin.dataset.labelTarget = target.id;
 		pin.style.left = `${ Number( target.x ) }%`;
 		pin.style.top = `${ Number( target.y ) }%`;
-		pin.classList.toggle( 'label-to-left', Number( target.x ) > 50 );
+		const place = menuPlace( target, targets );
+		pin.classList.toggle( 'label-to-left', place.left );
 		pin.addEventListener( 'keydown', ( event ) => {
 			if ( [ 'Backspace', 'Delete' ].includes( event.key ) ) {
 				event.preventDefault();
@@ -381,14 +417,16 @@ export function buildDiagramLabels( root, stage, config ) {
 		} );
 		stage.append( pin );
 		pins.set( target.id, pin );
-		const row = make(
-			'label',
-			sprintf(
-				/* translators: %d: pin number. */ __( 'Pin %d', 'ohmylms' ),
-				index + 1
-			)
-		);
 		const select = make( 'select' );
+		select.className = 'ohmylms-label-select';
+		select.classList.toggle( 'label-to-left', place.left );
+		select.dataset.labelMenu = target.id;
+		select.style.top = `${ Number( target.y ) }%`;
+		select.style.setProperty(
+			'--ohmylms-pin-x',
+			`${ Number( target.x ) }%`
+		);
+		select.style.setProperty( '--ohmylms-menu-room', `${ place.room }%` );
 		select.setAttribute(
 			'aria-label',
 			sprintf(
@@ -407,14 +445,18 @@ export function buildDiagramLabels( root, stage, config ) {
 		select.addEventListener( 'change', () =>
 			assign( target.id, select.value )
 		);
-		row.append( select );
-		menus.append( row );
+		// With a label already picked up, the menu takes it, like the number beside it.
+		select.addEventListener( 'mousedown', ( event ) => {
+			if ( selected === null ) return;
+			event.preventDefault();
+			assign( target.id, selected );
+		} );
+		stage.append( select );
 		selects.set( target.id, select );
 	}
 	panel.append(
 		bank,
 		status,
-		menus,
 		button( __( 'Clear labels', 'ohmylms' ), () => {
 			for ( const target of targets ) assign( target.id, '' );
 		} )

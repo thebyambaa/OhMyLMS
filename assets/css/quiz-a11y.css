@@ -27,35 +27,44 @@
 	outline-offset: 2px;
 }
 
-.ohmylms-blank-answer-bank {
+/* Scoped under the question so the lesson stylesheet's reset cannot strip the spacing. */
+.ohmylms-drag-blanks .ohmylms-blank-answer-bank {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 8px;
-	margin: 12px 0;
+	gap: var(--oml-space-3);
+	margin: var(--oml-space-5) 0 var(--oml-space-3);
 }
 
-.ohmylms-blank-token {
-	padding: 6px 12px;
-	border: 1px solid #8c8f94;
-	border-radius: 5px;
-	background: #fff;
-	color: #1d2327;
+.ohmylms-drag-blanks .ohmylms-blank-token {
+	min-height: 48px;
+	padding: var(--oml-space-2) var(--oml-space-4);
+	border: 2px solid var(--oml-border);
+	border-radius: var(--oml-radius-control);
+	background: var(--oml-surface);
+	box-shadow: var(--oml-shadow-sm);
+	color: var(--oml-text);
 	cursor: grab;
 	font: inherit;
 }
 
-.ohmylms-blank-token.is-placed {
+.ohmylms-drag-blanks .ohmylms-blank-token:hover:not(:disabled) {
+	border-color: var(--oml-primary);
+}
+
+.ohmylms-drag-blanks .ohmylms-blank-token.is-placed {
 	border-style: dashed;
 	background: transparent;
+	box-shadow: none;
 	color: transparent;
 	cursor: default;
 	opacity: 1;
 }
 
-.ohmylms-blank-token[hidden] {
+.ohmylms-drag-blanks .ohmylms-blank-token[hidden] {
 	display: none;
 }
 
-.ohmylms-blank-token[aria-pressed="true"] {
-	outline: 2px solid #7149d8;
+.ohmylms-drag-blanks .ohmylms-blank-token[aria-pressed="true"]:not(.is-placed) {
+	border-color: var(--oml-primary);
+	background: var(--oml-primary-soft);
 }

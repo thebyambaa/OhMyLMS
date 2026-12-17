@@ -424,7 +424,7 @@ final class Interactive {
 	}
 
 	/**
-	 * Split text at {marker}s: calls $field($id) for each marker, escapes the rest.
+	 * Split text at {marker}s: calls $field($id) for each marker, escapes the rest and keeps the author's line breaks.
 	 *
 	 * @param mixed    $text Text.
 	 * @param callable $field Receives the marker ID and echoes a control.
@@ -434,8 +434,10 @@ final class Interactive {
 		foreach ( $parts as $index => $part ) {
 			if ( $index % 2 && '{' === substr( $part, 0, 1 ) ) {
 				call_user_func( $field, substr( $part, 1, -1 ) );
-			} else {
+			} elseif ( $index % 2 ) {
 				echo esc_html( $part );
+			} else {
+				echo nl2br( esc_html( $part ) );
 			}
 		}
 	}

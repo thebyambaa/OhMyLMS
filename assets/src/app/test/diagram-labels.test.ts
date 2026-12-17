@@ -22,6 +22,7 @@ vi.hoisted( () => {
 import {
 	buildDiagramLabels,
 	choiceName,
+	menuPlace,
 	normalizeChoices,
 } from '../../../interactivity/diagram-labels.mjs';
 
@@ -76,7 +77,35 @@ describe( 'diagram label choices', () => {
 	} );
 } );
 
+describe( 'menuPlace', () => {
+	it( 'opens toward the wider side and stops before the next pin', () => {
+		const a = { id: 'a', x: 20, y: 50 };
+		const b = { id: 'b', x: 45, y: 52 };
+		const c = { id: 'c', x: 85, y: 50 };
+		const all = [ a, b, c ];
+		expect( menuPlace( a, all ) ).toEqual( { left: false, room: 25 } );
+		// b opens right and c opens left, so they share the space between them.
+		expect( menuPlace( b, all ) ).toEqual( { left: false, room: 20 } );
+		expect( menuPlace( c, all ) ).toEqual( { left: true, room: 20 } );
+		expect( menuPlace( a, [ a, { id: 'd', x: 30, y: 90 } ] ) ).toEqual( {
+			left: false,
+			room: 80,
+		} );
+	} );
+} );
+
 describe( 'buildDiagramLabels', () => {
+	it( 'puts a label on a number when its menu is tapped with the label picked up', async () => {
+		const { root, stage } = build( [ 'Heart', 'Lung' ] );
+		const user = userEvent.setup();
+		expect( stage.querySelectorAll( 'select' ) ).toHaveLength( 2 );
+		await user.click( chipNamed( 'Lung' ) );
+		await user.click(
+			stage.querySelector( 'select[data-label-menu="b"]' ) as Element
+		);
+		expect( field( root, 'b' ).value ).toBe( 'Lung' );
+	} );
+
 	it( 'still answers with the label text for older questions', async () => {
 		const { root } = build( [ 'Heart', 'Lung' ] );
 		const user = userEvent.setup();
@@ -107,9 +136,9 @@ describe( 'buildDiagramLabels', () => {
 		expect(
 			pin( 'a' ).querySelector( '.ohmylms-pin-picture' )
 		).not.toBeNull();
-		// The menu fallback lists names and submits ids.
+		// The menu beside the pin lists names and submits ids.
 		const select = document.querySelector(
-			'.ohmylms-label-menus select'
+			'.stage select[data-label-menu="a"]'
 		) as HTMLSelectElement;
 		expect(
 			Array.from( select.options ).map( ( option ) => option.text )

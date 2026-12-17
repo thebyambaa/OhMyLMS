@@ -128,6 +128,11 @@
 	border-radius: var(--oml-radius-card);
 }
 
+.ohmylms-cat-groups.is-placing .ohmylms-cat-bucket {
+	border-color: var(--oml-primary);
+	cursor: pointer;
+}
+
 .ohmylms-cat-place {
 	width: 100%;
 	min-height: 48px;
@@ -792,6 +797,8 @@ fieldset.ohmylms-interactive-row {
 }
 
 /* Hot text: passage with numbered, colour-coded inline options (Design system tokens only). */
+
+/* One colour for every option: green or red before answering would look like a mark. */
 .ohmylms-hot-text { --oml-option-color: var(--oml-primary); line-height: 2.1; font-size: var(--oml-font-size-md, 1.05em); }
 
 .ohmylms-hot-text-break { display: block; height: var(--oml-space-3, 12px); }
@@ -813,18 +820,6 @@ fieldset.ohmylms-interactive-row {
 }
 
 .ohmylms-hot-text-option[aria-pressed="true"] .ohmylms-hot-text-num { background: var(--oml-surface); color: var(--oml-option-color); }
-
-.ohmylms-ht-color-0 { --oml-option-color: var(--oml-primary); }
-
-.ohmylms-ht-color-1 { --oml-option-color: var(--oml-success); }
-
-.ohmylms-ht-color-2 { --oml-option-color: var(--oml-danger); }
-
-.ohmylms-ht-color-3 { --oml-option-color: var(--oml-info); }
-
-.ohmylms-ht-color-4 { --oml-option-color: var(--oml-secondary); }
-
-.ohmylms-ht-color-5 { --oml-option-color: var(--oml-heading); }
 
 /* Numbered steps: one line per step, the bank below. */
 .ohmylms-build-expression[data-tile-layout="steps"] .ohmylms-build-answer {

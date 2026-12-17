@@ -2122,6 +2122,16 @@
 						);
 					}
 				);
+				// Tapping the picture is the main way to answer; the number fields stay for keyboard users.
+				const typed = el( 'details', {
+					class: 'ohmylms-hotspot-fields',
+				} );
+				typed.appendChild(
+					el( 'summary', {
+						text: __( 'Type the position instead', 'ohmylms' ),
+					} )
+				);
+				root.appendChild( typed );
 				const x = field(
 						root,
 						'x',
@@ -2134,6 +2144,12 @@
 					);
 				inputs.x = x;
 				inputs.y = y;
+				[ x, y ].forEach( ( input ) => {
+					const row = input.closest( 'label' );
+					if ( row ) {
+						typed.appendChild( row );
+					}
+				} );
 				[ x, y ].forEach( ( input ) => {
 					input.type = 'number';
 					input.min = 0;

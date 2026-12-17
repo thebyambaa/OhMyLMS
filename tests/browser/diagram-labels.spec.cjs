@@ -151,7 +151,6 @@ test( 'diagram builder saves pins and labels support drag, keyboard, restore, me
 		).toHaveAttribute( 'data-label', 'Blue' );
 		await widget.locator( '[data-label-target="right"]' ).focus();
 		await page.keyboard.press( 'Delete' );
-		await widget.getByText( 'Use label menus', { exact: true } ).click();
 		await widget
 			.getByLabel( 'Pin 2', { exact: true } )
 			.selectOption( 'Blue' );

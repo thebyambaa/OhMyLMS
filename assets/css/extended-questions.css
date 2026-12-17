@@ -10,7 +10,7 @@
 
 
 
-.ohmylms-extended-question { display: grid; gap: var(--oml-space-3); color: var(--oml-text); background: var(--oml-surface); border-radius: var(--oml-radius-card); padding: var(--oml-space-3); box-sizing: border-box; min-width: 0; }
+.ohmylms-extended-question { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--oml-space-3); color: var(--oml-text); background: var(--oml-surface); border-radius: var(--oml-radius-card); padding: var(--oml-space-3); box-sizing: border-box; min-width: 0; }
 
 
 
@@ -271,6 +271,12 @@ body.ohmylms-diagram-open { overflow: hidden; }
 
 .ohmylms-extended-question .ohmylms-diagram-close { display: none; }
 
+.ohmylms-extended-question .ohmylms-hotspot-fields { font-size: var(--oml-font-size-sm); }
+
+.ohmylms-extended-question .ohmylms-hotspot-fields summary { padding: var(--oml-space-2) 0; color: var(--oml-muted); cursor: pointer; }
+
+.ohmylms-extended-question .ohmylms-hotspot-fields .ohmylms-extended-field { margin-top: var(--oml-space-2); }
+
 .ohmylms-extended-question .ohmylms-hotspot-pin { position: absolute; transform: translate(-50%, -50%); color: var(--oml-danger); font-size: 28px; pointer-events: none; }
 
 .ohmylms-extended-question .ohmylms-match-grid { width: 100%; border-collapse: collapse; }
@@ -462,6 +468,7 @@ body.ohmylms-diagram-open { overflow: hidden; }
 .ohmylms-activity .ohmylms-pick-target[aria-pressed="true"] {
 	border-color: var(--oml-primary);
 	background: var(--oml-primary-soft);
+	color: var(--oml-text);
 }
 
 .ohmylms-activity .ohmylms-pick-target:disabled {
@@ -598,4 +605,24 @@ body.ohmylms-diagram-open { overflow: hidden; }
 .ohmylms-live-hangman button:focus-visible {
 	outline: 2px solid var(--oml-primary);
 	outline-offset: 2px;
+}
+
+/* A grid fits a phone: tighter cells, and only a grid with many columns scrolls sideways. */
+@media (max-width: 600px) {
+
+	.ohmylms-extended-question:has(> .ohmylms-match-grid) {
+		overflow-x: auto;
+	}
+
+	.ohmylms-extended-question .ohmylms-match-grid :is(th, td) {
+		padding: 10px 6px;
+		font-size: 14px;
+	}
+}
+
+/* The whole picture fits the screen; "View image full screen" shows it larger. */
+.ohmylms-extended-question .ohmylms-diagram:not(.ohmylms-diagram-full) .ohmylms-diagram-stage > img:not(.ohmylms-pin-picture) {
+	width: auto;
+	height: auto;
+	max-height: max(300px, min(480px, 58vh));
 }

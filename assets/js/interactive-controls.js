@@ -57,15 +57,23 @@
 		node.dispatchEvent( new Event( 'change', { bubbles: true } ) );
 	}
 
+	/** Plain text, with the author's line breaks kept. */
+	function textLines( parent, text ) {
+		text.split( '\n' ).forEach( function ( line, index ) {
+			if ( index ) {
+				parent.appendChild( document.createElement( 'br' ) );
+			}
+			parent.appendChild( document.createTextNode( line ) );
+		} );
+	}
+
 	/** Text with {markers}: calls field( id ) for each marker, adds the rest as text. */
 	function marked( parent, text, field ) {
 		var last = 0;
 		var match;
 		MARKER.lastIndex = 0;
 		while ( ( match = MARKER.exec( text ) ) !== null ) {
-			parent.appendChild(
-				document.createTextNode( text.slice( last, match.index ) )
-			);
+			textLines( parent, text.slice( last, match.index ) );
 			var control = match[ 1 ]
 				? field( match[ 1 ] )
 				: document.createTextNode( match[ 0 ] );
@@ -74,7 +82,7 @@
 			}
 			last = match.index + match[ 0 ].length;
 		}
-		parent.appendChild( document.createTextNode( text.slice( last ) ) );
+		textLines( parent, text.slice( last ) );
 	}
 
 	/* ---------- Sort into groups ---------- */
@@ -146,8 +154,9 @@
 				status.textContent = item.text + ' → ' + name;
 				render();
 			}
-			place.addEventListener( 'click', function () {
-				if ( selected ) {
+			// The whole box takes the chosen item, not only its name; placed tiles keep their own click.
+			zone.addEventListener( 'click', function ( event ) {
+				if ( selected && ! event.target.closest( '.ohmylms-tile' ) ) {
 					assign( selected );
 				}
 			} );
@@ -224,6 +233,7 @@
 		bank.addEventListener( 'drop', dropOnBank );
 
 		function render() {
+			zones.classList.toggle( 'is-placing', !! selected );
 			bank.textContent = '';
 			Object.keys( drops ).forEach( function ( id ) {
 				drops[ id ].textContent = '';

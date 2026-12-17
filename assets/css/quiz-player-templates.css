@@ -146,6 +146,21 @@
 	background: color-mix(in srgb, var(--player-text) 20%, transparent);
 }
 
+/* Phones: the bar takes its own line instead of shrinking between the two labels. */
+@media (max-width: 600px) {
+
+	:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz[data-player-template] .ohmylms-player-progress {
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 8px 16px;
+	}
+
+	:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz[data-player-template] .ohmylms-player-track {
+		flex: 1 0 100%;
+		order: 1;
+	}
+}
+
 :is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz[data-player-template] .ohmylms-quiz-form {
 	padding: 16px 0;
 	background: transparent;
@@ -918,15 +933,67 @@
 	background: var(--oml-primary-soft);
 }
 
+/* Phones: smaller badges and tighter padding, so a badge never covers the end of a word. */
+
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz[data-player-template] .ohmylms-question-block-content table {
+	width: auto;
+	margin: 8px 0;
+	border-collapse: collapse;
+}
+
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz[data-player-template] .ohmylms-question-block-content :is(th, td) {
+	padding: 6px 12px;
+	border: 1px solid color-mix(in srgb, currentcolor 35%, transparent);
+	text-align: center;
+}
+
+/* Pictures in the question text fit the screen, with room left for the answer below them. */
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .ohmylms-question-block-content img {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	height: auto;
+	max-height: min(340px, 42vh);
+}
+
 @media (max-width: 520px) {
 
-	:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .quiz-matching-options {
-		column-gap: 44px;
+	:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz[data-player-template] .quiz-matching-options {
+		column-gap: 40px;
+		padding: 16px 12px;
 	}
 
 	:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .quiz-matching-options .matching-option,
 	:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .quiz-matching-options .matching-definition {
-		padding: 10px 14px;
+		overflow-wrap: anywhere;
+	}
+
+	:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .quiz-matching-options :is(.option-label, .definition-label) {
+		padding: 0;
+		font-size: 13px;
+	}
+
+	:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .quiz-matching-options:not(.is-grid) .matching-option {
+		padding: 10px 12px 10px 4px;
+	}
+
+	:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .quiz-matching-options:not(.is-grid) .matching-definition {
+		padding: 10px 4px 10px 12px;
+	}
+
+	:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .quiz-matching-options .matching-option::after,
+	:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .quiz-matching-options .matching-definition .option-drop-box::before {
+		width: 22px;
+		height: 22px;
+		font-size: 12px;
+	}
+
+	:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .quiz-matching-options .matching-option::after {
+		right: -13px;
+	}
+
+	:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .quiz-matching-options .matching-definition .option-drop-box::before {
+		left: -13px;
 	}
 }
 
@@ -1625,4 +1692,35 @@
 	border-color: var(--player-accent);
 	outline: 2px solid var(--player-accent);
 	outline-offset: 2px;
+}
+
+/* A blank sits on the same line as its words: small boxes, whatever the template does to inputs. */
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz[data-player-template] :is(.ohmylms-blank-sentence, .ohmylms-dropdown-sentence) {
+	line-height: 3;
+}
+
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz[data-player-template] .ohmylms-blank-sentence input.ohmylms-text-input.ohmylms-blank-input {
+	width: 84px;
+	min-height: 44px;
+	padding: 6px 8px;
+}
+
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz[data-player-template] .ohmylms-dropdown-sentence select.ohmylms-inline-select.ohmylms-inline-select {
+	width: auto;
+	min-width: 84px;
+	max-width: 100%;
+	min-height: 44px;
+	padding: 6px 10px;
+}
+
+/* The unit stays beside the number. */
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .ohmylms-numerical-answer {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz .ohmylms-numerical-answer .ohmylms-text-input {
+	flex: 0 1 260px;
+	min-width: 0;
 }

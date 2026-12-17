@@ -89,9 +89,10 @@ final class QuestionPreview {
 		$snapshot    = $snapshot->instantiate( $seed );
 		$order       = array_column( $snapshot->get_questions(), 'id' );
 		$definitions = $order;
-		if ( ! empty( $settings['randomize'] ) ) {
+		if ( ! empty( $settings['randomize'] ) || 'reorder' === $snapshot->get_type() ) {
 			shuffle( $order );
 		}
+		$order = AttemptItems::unsolved_order( $snapshot->get_type(), $order, $definitions );
 		shuffle( $definitions );
 		return $snapshot->student_view( $order, array(), array( 'definitions' => $definitions ), array(), 'inline-preview:' . $seed );
 	}
