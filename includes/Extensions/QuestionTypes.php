@@ -192,6 +192,8 @@ final class QuestionTypes {
 			'fill-level'       => __( 'Fill to a level', 'ohmylms' ),
 			'build-chart'      => __( 'Build a chart', 'ohmylms' ),
 			'grid-build'       => __( 'Build on a grid', 'ohmylms' ),
+			'inequality-line'  => __( 'Inequality on a number line', 'ohmylms' ),
+			'move-shape'       => __( 'Move a shape', 'ohmylms' ),
 		);
 		foreach ( \OhMyLMS\Assessment\Interactive::TYPES as $type ) {
 			Registry::register(

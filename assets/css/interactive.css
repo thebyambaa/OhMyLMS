@@ -922,3 +922,180 @@ fieldset.ohmylms-interactive-row {
 	outline: 3px solid var(--oml-primary);
 	outline-offset: 2px;
 }
+
+/* Inequality on a number line and moving a shape. */
+/* stylelint-disable color-no-hex -- Math illustrations keep fixed colors on a light canvas. */
+.ohmylms-vis-inequality {
+	max-width: 640px;
+	cursor: pointer;
+}
+
+.ohmylms-vis-inequality .ohmylms-vis-text {
+	font-size: 14px;
+}
+
+.ohmylms-vis-span {
+	stroke: var(--ohmylms-primary-color, #2563eb);
+	stroke-width: 6;
+	pointer-events: none;
+}
+
+.ohmylms-vis-end {
+	fill: var(--ohmylms-primary-color, #2563eb);
+	stroke: var(--ohmylms-primary-color, #2563eb);
+	stroke-width: 4;
+	cursor: grab;
+}
+
+.ohmylms-vis-end.is-open {
+	fill: #fff;
+}
+
+.ohmylms-vis-arrow {
+	fill: var(--ohmylms-primary-color, #2563eb);
+}
+
+.ohmylms-vis-plane {
+	max-width: 460px;
+	touch-action: pan-y;
+}
+
+.ohmylms-vis-workspace {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 var(--oml-space-5);
+}
+
+.ohmylms-vis-side {
+	flex: 1 1 240px;
+}
+
+.ohmylms-vis-workspace .ohmylms-vis-plane {
+	flex: 1 1 273px;
+}
+
+.ohmylms-vis-grid.is-axis {
+	stroke: #374151;
+	stroke-width: 2;
+}
+
+.ohmylms-vis-shape-start {
+	fill: #9ca3af;
+	fill-opacity: 0.45;
+	stroke: #6b7280;
+	stroke-width: 2;
+	stroke-dasharray: 5 4;
+}
+
+.ohmylms-vis-shape {
+	fill: var(--ohmylms-primary-color, #2563eb);
+	fill-opacity: 0.5;
+	stroke: var(--ohmylms-primary-color, #2563eb);
+	stroke-width: 3;
+	stroke-linejoin: round;
+	cursor: grab;
+	touch-action: none;
+}
+
+.ohmylms-vis-shape-halo {
+	fill: transparent;
+	stroke: transparent;
+	stroke-width: 36;
+	cursor: grab;
+	touch-action: none;
+}
+
+.ohmylms-vis-guide {
+	stroke: #b91c1c;
+	stroke-width: 2.5;
+	stroke-dasharray: 8 5;
+}
+
+.ohmylms-vis-guide.is-centre {
+	fill: #b91c1c;
+	stroke-dasharray: none;
+}
+/* stylelint-enable color-no-hex */
+
+.ohmylms-vis-ends,
+.ohmylms-vis-moves {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--oml-space-2);
+	margin: var(--oml-space-3) 0;
+}
+
+.ohmylms-vis-ends {
+	flex-direction: column;
+}
+
+.ohmylms-vis-end-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--oml-space-2);
+}
+
+.ohmylms-vis-end-name {
+	flex: 0 0 5.5em;
+	font-weight: var(--oml-weight-strong);
+}
+
+.ohmylms-interactive .ohmylms-vis-choice {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--oml-space-1);
+}
+
+.ohmylms-interactive .ohmylms-vis-choice[aria-pressed="true"] {
+	border-color: var(--oml-primary);
+	background: var(--oml-primary);
+	color: var(--oml-on-primary);
+}
+
+.ohmylms-vis-choice-sign {
+	font-size: 1.2em;
+	line-height: 1;
+}
+
+/* Both circles are drawn, as fonts give ○ and ● different sizes. */
+[data-mode="open"] .ohmylms-vis-choice-sign,
+[data-mode="closed"] .ohmylms-vis-choice-sign {
+	width: 1rem;
+	height: 1rem;
+	border: 3px solid currentcolor;
+	border-radius: 50%;
+	font-size: 0;
+}
+
+[data-mode="closed"] .ohmylms-vis-choice-sign {
+	background: currentcolor;
+}
+
+.ohmylms-vis-corners {
+	margin: 0;
+	color: var(--oml-muted);
+}
+
+@media (max-width: 600px) {
+
+	.ohmylms-vis-end-row,
+	.ohmylms-vis-moves {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		align-items: stretch;
+	}
+
+	.ohmylms-vis-end-name {
+		grid-column: 1 / -1;
+	}
+
+	.ohmylms-interactive .ohmylms-vis-choice {
+		flex-direction: column;
+		justify-content: center;
+		padding: var(--oml-space-2) var(--oml-space-1);
+		font-size: 0.9rem;
+		line-height: 1.2;
+		text-align: center;
+	}
+}

@@ -252,8 +252,63 @@ check(!I::grade('grid-build', ['r0c0' => '1', 'r3c3' => '1'], ['rows' => 4, 'col
 check(!I::grade('grid-build', ['r9c9' => '1'], ['rows' => 4, 'cols' => 4, 'constraints' => ['area' => 1]])['correct'], 'squares outside the grid are ignored');
 check(!isset(I::public_view('grid-build', $gb, 's')['constraints']), 'grid view hides the conditions');
 
+// Inequality on a number line: both ends and both circles must be right.
+$iq = ['min' => -6, 'max' => 6, 'step' => 1, 'low' => -4, 'low_closed' => false, 'high' => 3, 'high_closed' => true];
+$iq_right = ['low' => '-4', 'low_end' => 'open', 'high' => '3', 'high_end' => 'closed'];
+check(I::validate_settings('inequality-line', $iq) === true, 'inequality valid');
+check(I::grade('inequality-line', $iq_right, $iq)['correct'], 'inequality right');
+foreach ([['low_end' => 'closed'], ['high_end' => 'open'], ['low' => '-5'], ['high' => '4'], ['low' => 'none'], ['high' => 'none', 'high_end' => ''], ['low' => 'abc']] as $i => $change) {
+    check(!I::grade('inequality-line', array_merge($iq_right, $change), $iq)['correct'], "inequality wrong answer $i");
+}
+check(!I::grade('inequality-line', [], $iq)['correct'], 'an empty inequality is wrong');
+$ray = ['high' => null, 'low_closed' => true] + $iq;
+check(I::validate_settings('inequality-line', $ray) === true && I::grade('inequality-line', ['low' => '-4', 'low_end' => 'closed', 'high' => 'none'], $ray)['correct'], 'a line that goes on forever');
+check(!I::grade('inequality-line', ['low' => '-4', 'low_end' => 'closed', 'high' => '6', 'high_end' => 'closed'], $ray)['correct'] && !I::grade('inequality-line', ['low' => '-4', 'low_end' => 'closed'], $ray)['correct'], 'stopping at the edge or not answering is not forever');
+foreach ([['low' => null, 'high' => null], ['low' => 3], ['low' => 5], ['high' => 7], ['low' => -3.5], ['step' => 0]] as $i => $change) {
+    check(I::validate_settings('inequality-line', array_merge($iq, $change)) !== true, "inequality settings $i refused");
+}
+check(I::validate_settings('inequality-line', ['low' => -3.5, 'snap' => 0.5] + $iq) === true, 'half steps allow a half');
+check(I::expected('inequality-line', $iq) === ['−4 < x ≤ 3'] && I::expected('inequality-line', $ray) === ['x ≥ −4'], 'inequality in symbols');
+check(OhMyLMS\Assessment\Visual::given('inequality-line', $iq_right) === ['−4 < x ≤ 3'] && OhMyLMS\Assessment\Visual::given('inequality-line', []) === [], 'learner inequality in symbols');
+check(I::public_view('inequality-line', $iq, 's') === I::public_view('inequality-line', $ray, 's'), 'the view does not tell which ends exist');
+
+// Move a shape: the image counts, not the corner order.
+$sq = [['x' => -5, 'y' => 5], ['x' => -4, 'y' => 5], ['x' => -3, 'y' => 4], ['x' => -4, 'y' => 3]];
+$ms = ['min' => -8, 'max' => 8, 'snap' => 1, 'points' => $sq, 'move' => 'translate', 'dx' => 1, 'dy' => -7];
+$ms_images = [
+    'translate' => [$ms, '-4,-2;-3,-2;-2,-3;-3,-4'],
+    'up'        => [['move' => 'reflect', 'line' => 'up', 'line_at' => 1] + $ms, '4,-4;4,-3;3,-2;2,-3'],
+    'down'      => [['move' => 'reflect', 'line' => 'down', 'line_at' => 1] + $ms, '-4,6;-4,5;-3,4;-2,5'],
+    'x'         => [['move' => 'reflect', 'line' => 'x', 'line_at' => -1] + $ms, '3,5;2,5;1,4;2,3'],
+    'y'         => [['move' => 'reflect', 'line' => 'y', 'line_at' => 0.5] + $ms, '-5,-4;-4,-4;-3,-3;-4,-2'],
+    'turn 90'   => [['move' => 'rotate', 'angle' => 90, 'cx' => 0, 'cy' => 0] + $ms, '-5,-5;-5,-4;-4,-3;-3,-4'],
+    'turn 180'  => [['move' => 'rotate', 'angle' => 180, 'cx' => -1, 'cy' => 1] + $ms, '3,-3;2,-3;1,-2;2,-1'],
+    'turn 270'  => [['move' => 'rotate', 'angle' => 270, 'cx' => 0, 'cy' => 0] + $ms, '5,5;5,4;4,3;3,4'],
+];
+foreach ($ms_images as $name => [$settings, $image]) {
+    $corners = explode(';', $image);
+    check(I::validate_settings('move-shape', $settings) === true, "move $name valid");
+    check(I::grade('move-shape', ['points' => $image], $settings)['correct'], "move $name right");
+    check(I::grade('move-shape', ['points' => implode(';', array_reverse($corners))], $settings)['correct'], "move $name reversed corners");
+    check(I::grade('move-shape', ['points' => implode(';', [$corners[2], $corners[3], $corners[0], $corners[1]])], $settings)['correct'], "move $name from another corner");
+    check(!I::grade('move-shape', ['points' => '-5,5;-4,5;-3,4;-4,3'], $settings)['correct'], "move $name not moved is wrong");
+    check(!I::grade('move-shape', ['points' => implode(';', [$corners[1], $corners[0], $corners[2], $corners[3]])], $settings)['correct'], "move $name crossed corners are wrong");
+}
+foreach (['', 'abc', '1,2', '1,2;3,4', '1e9,2;3,4;5,6', str_repeat('1,1;', 5000) . '1,1'] as $i => $junk) {
+    check(!I::grade('move-shape', ['points' => $junk], $ms)['correct'], "move junk $i rejected");
+}
+check(!I::grade('move-shape', ['points' => ['x']], $ms)['correct'] && !I::grade('move-shape', [], $ms)['correct'], 'move needs text');
+foreach ([['points' => array_slice($sq, 0, 2)], ['points' => array_fill(0, 13, $sq[0])], ['dx' => 0, 'dy' => 0], ['dx' => 40], ['dx' => 0.5], ['min' => 8], ['min' => null], ['max' => 100], ['move' => 'grow'], ['move' => 'reflect', 'line' => 'z'], ['move' => 'rotate', 'angle' => 45], ['points' => [['x' => 1], ['x' => 2, 'y' => 2], ['x' => 3, 'y' => 1]]]] as $i => $change) {
+    check(I::validate_settings('move-shape', array_merge($ms, $change)) !== true, "move settings $i refused");
+}
+check(I::validate_settings('move-shape', ['dx' => 0.5, 'snap' => 0.5] + $ms) === true, 'half squares');
+check(!isset(I::public_view('move-shape', $ms_images['up'][0], 's')['guide']) && I::public_view('move-shape', ['show_guide' => true] + $ms_images['up'][0], 's')['guide'] === ['line' => 'up', 'at' => 1.0], 'the mirror line is sent only when shown');
+check(!isset(I::public_view('move-shape', ['show_guide' => true] + $ms, 's')['guide']), 'a translation has no guide');
+check(I::expected('move-shape', $ms) === ['(−4, −2), (−3, −2), (−2, −3), (−3, −4)'], 'image corners are readable');
+check(OhMyLMS\Assessment\Visual::given('move-shape', ['points' => '-4,-2;0,1;2,3.5']) === ['(−4, −2), (0, 1), (2, 3.5)'], 'learner corners are readable');
+
 // The template helper strips every visual key, and each type has a readable expected answer.
-foreach (['number-line' => $nl, 'shade-model' => $sh, 'count-blocks' => $cb, 'set-clock' => $ck, 'make-amount' => $ma, 'fill-level' => $fl, 'build-chart' => $bc, 'grid-build' => $gb] as $type => $settings) {
+foreach (['number-line' => $nl, 'shade-model' => $sh, 'count-blocks' => $cb, 'set-clock' => $ck, 'make-amount' => $ma, 'fill-level' => $fl, 'build-chart' => $bc, 'grid-build' => $gb, 'inequality-line' => $iq, 'move-shape' => $ms] as $type => $settings) {
     $safe = I::learner_settings($type, ['id' => 4, 'settings' => $settings + ['type' => $type]]);
     foreach (OhMyLMS\Assessment\Visual::private_keys($type) as $key) {
         check(!array_key_exists($key, $safe), "$type template settings drop $key");

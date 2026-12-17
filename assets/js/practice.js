@@ -307,6 +307,8 @@
 				'fill-level',
 				'build-chart',
 				'grid-build',
+				'inequality-line',
+				'move-shape',
 				'graphing',
 				'hot-text',
 				'match-table-grid',

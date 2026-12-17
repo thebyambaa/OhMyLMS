@@ -20,6 +20,8 @@ export const INTERACTIVE_TYPES = [
 	'fill-level',
 	'build-chart',
 	'grid-build',
+	'inequality-line',
+	'move-shape',
 ];
 
 /** Answer shapes the expression engine can require. */
@@ -210,6 +212,31 @@ export function interactiveDefaults( type ) {
 					rectangle: true,
 				},
 				show_measures: false,
+			};
+		case 'inequality-line':
+			return {
+				min: -5,
+				max: 5,
+				step: 1,
+				low: -2,
+				low_closed: false,
+				high: 3,
+				high_closed: true,
+			};
+		case 'move-shape':
+			return {
+				min: -6,
+				max: 6,
+				snap: 1,
+				points: [
+					{ x: 1, y: 1 },
+					{ x: 4, y: 1 },
+					{ x: 1, y: 3 },
+				],
+				move: 'reflect',
+				line: 'x',
+				line_at: 0,
+				show_guide: false,
 			};
 		default:
 			return {};
@@ -638,7 +665,114 @@ export function visualIssues( type, s ) {
 			issues.push( 'area' );
 		}
 	}
+	if ( type === 'inequality-line' ) {
+		const ends = [ s.low, s.high ].filter( finite );
+		const snap = Number( s.snap ) || Number( s.step );
+		if ( ! ends.length ) {
+			issues.push( 'ends' );
+		}
+		for ( const target of ends ) {
+			issues.push( ...visualIssues( 'number-line', { ...s, target } ) );
+			const places = ( target - Number( s.min ?? 0 ) ) / snap;
+			if ( Math.abs( places - Math.round( places ) ) > 1e-6 ) {
+				issues.push( 'snap' );
+			}
+		}
+		if ( ends.length === 2 && s.low >= s.high ) {
+			issues.push( 'order' );
+		}
+	}
+	if ( type === 'move-shape' ) {
+		const points = s.points || [];
+		const snap = s.snap === 0.5 ? 0.5 : 1;
+		if ( points.length < 3 || points.length > 12 ) {
+			issues.push( 'corners' );
+		}
+		/** @type {number[]} */
+		const places = [ ...points, ...movedPoints( s ) ].flatMap( ( p ) => [
+			p.x,
+			p.y,
+		] );
+		if ( places.some( ( v ) => ! ( v >= s.min && v <= s.max ) ) ) {
+			issues.push( 'outside' );
+		}
+		const order = ( /** @type {{x: number, y: number}[]} */ list ) =>
+			list
+				.map( ( p ) => `${ p.x },${ p.y }` )
+				.sort()
+				.join( ';' );
+		if ( order( points ) === order( movedPoints( s ) ) ) {
+			issues.push( 'still' );
+		}
+		if ( places.some( ( v ) => ! Number.isInteger( v / snap ) ) ) {
+			issues.push( 'snap' );
+		}
+	}
 	return issues;
+}
+
+/**
+ * Corners of a shape after its move, mirroring MoveShape::target() on the server.
+ * @param {Data} s Settings.
+ * @return {{x: number, y: number}[]} Corners of the image.
+ */
+export function movedPoints( s ) {
+	const number = ( /** @type {unknown} */ value ) => Number( value ) || 0;
+	const at = number( s.line_at );
+	return ( s.points || [] ).map(
+		( /** @type {{x: number, y: number}} */ point ) => {
+			let { x, y } = point;
+			if ( s.move === 'reflect' ) {
+				switch ( s.line ) {
+					case 'y':
+						return { x, y: 2 * at - y };
+					case 'up':
+						return { x: y - at, y: x + at };
+					case 'down':
+						return { x: at - y, y: at - x };
+					default:
+						return { x: 2 * at - x, y };
+				}
+			}
+			if ( s.move === 'rotate' ) {
+				for ( let turn = 0; turn < number( s.angle ) / 90; turn++ ) {
+					[ x, y ] = [
+						number( s.cx ) - ( y - number( s.cy ) ),
+						number( s.cy ) + ( x - number( s.cx ) ),
+					];
+				}
+				return { x, y };
+			}
+			return { x: x + number( s.dx ), y: y + number( s.dy ) };
+		}
+	);
+}
+
+/**
+ * Corners typed as (1, 2), (3, 4).
+ * @param {string|null|undefined} text
+ * @return {{x: number, y: number}[]} Corners.
+ */
+export function parsePoints( text ) {
+	return [
+		...String( text || '' )
+			.replace( /−/g, '-' )
+			.matchAll(
+				/\(\s*(-?\d+(?:\.\d+)?)\s*[,;]\s*(-?\d+(?:\.\d+)?)\s*\)/g
+			),
+	].map( ( match ) => ( {
+		x: Number( match[ 1 ] ),
+		y: Number( match[ 2 ] ),
+	} ) );
+}
+
+/**
+ * Corners as text an author can edit.
+ * @param {{x: number, y: number}[]} [points]
+ * @return {string} Text.
+ */
+export function formatPoints( points = [] ) {
+	return points.map( ( p ) => `(${ p.x }, ${ p.y })` ).join( ', ' );
 }
 
 /**

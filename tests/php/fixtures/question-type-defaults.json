@@ -289,6 +289,38 @@
 		},
 		"show_measures": false
 	},
+	"inequality-line": {
+		"min": -5,
+		"max": 5,
+		"step": 1,
+		"low": -2,
+		"low_closed": false,
+		"high": 3,
+		"high_closed": true
+	},
+	"move-shape": {
+		"min": -6,
+		"max": 6,
+		"snap": 1,
+		"points": [
+			{
+				"x": 1,
+				"y": 1
+			},
+			{
+				"x": 4,
+				"y": 1
+			},
+			{
+				"x": 1,
+				"y": 3
+			}
+		],
+		"move": "reflect",
+		"line": "x",
+		"line_at": 0,
+		"show_guide": false
+	},
 	"passage": {
 		"passage": "A rectangle has a length of 4 cm and a width of 3 cm.",
 		"parts": [

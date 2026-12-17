@@ -117,6 +117,10 @@ export function setPathSuggestions( type ) {
 			return [ 'hour', 'minute' ];
 		case 'grid-build':
 			return [ 'constraints.area', 'constraints.perimeter' ];
+		case 'inequality-line':
+			return [ 'low', 'high' ];
+		case 'move-shape':
+			return [ 'dx', 'dy' ];
 		case 'build-chart':
 			return [ 'values.a', 'values.b' ];
 		case 'multi-blank':

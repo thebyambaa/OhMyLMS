@@ -44,6 +44,8 @@ export const QUESTION_BLOCK_TYPES = [
 	[ 'fill-level', 'Fill to a level' ],
 	[ 'build-chart', 'Build a chart' ],
 	[ 'grid-build', 'Build on a grid' ],
+	[ 'inequality-line', 'Inequality on a number line' ],
+	[ 'move-shape', 'Move a shape' ],
 	...EXTENDED_TYPES,
 ];
 export const questionBlockName = ( type ) => QUESTION_BLOCK_PREFIX + type;

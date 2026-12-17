@@ -148,6 +148,8 @@ export const CORE_QUESTION_EDITOR_IDS = Object.freeze( [
 	'fill-level',
 	'build-chart',
 	'grid-build',
+	'inequality-line',
+	'move-shape',
 	'text-entry',
 	'crossword',
 	'wordsearch',
@@ -182,6 +184,8 @@ export function registerCoreQuestionEditors( registry, components ) {
 		FillLevelEditor,
 		BuildChartEditor,
 		GridBuildEditor,
+		InequalityLineEditor,
+		MoveShapeEditor,
 		TextEntryEditor,
 		CrosswordEditor,
 		WordsearchEditor,
@@ -287,6 +291,21 @@ export function registerCoreQuestionEditors( registry, components ) {
 				'ohmylms'
 			),
 			GridBuildEditor,
+		],
+		[
+			'inequality-line',
+			__( 'Inequality on a number line', 'ohmylms' ),
+			__(
+				'Show values such as −4 < x ≤ 3 with open and closed circles',
+				'ohmylms'
+			),
+			InequalityLineEditor,
+		],
+		[
+			'move-shape',
+			__( 'Move a shape', 'ohmylms' ),
+			__( 'Slide, turn or flip a shape on a grid', 'ohmylms' ),
+			MoveShapeEditor,
 		],
 		[
 			'text-entry',

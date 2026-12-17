@@ -125,6 +125,8 @@ test( 'native visual questions save settings without requiring choice options', 
 		'fill-level',
 		'build-chart',
 		'grid-build',
+		'inequality-line',
+		'move-shape',
 		'labeling',
 		'hotspot',
 		'draw',
@@ -207,13 +209,28 @@ test( 'a randomized numerical question may use variables for its answer, alterna
 		settings: { type: 'numerical', ...settings },
 		questions: [],
 	} );
-	const template = { variables: [ { name: 'a', type: 'int', min: 1, max: 9 } ] };
-	assert.equal( choiceReadyToSave( make( { answer: '{{a*2}}', template } ) ), true );
+	const template = {
+		variables: [ { name: 'a', type: 'int', min: 1, max: 9 } ],
+	};
 	assert.equal(
-		choiceReadyToSave( make( { answer: 4, answers: [ '{{a}}', 5 ], tolerance: '{{a}}', template } ) ),
+		choiceReadyToSave( make( { answer: '{{a*2}}', template } ) ),
+		true
+	);
+	assert.equal(
+		choiceReadyToSave(
+			make( {
+				answer: 4,
+				answers: [ '{{a}}', 5 ],
+				tolerance: '{{a}}',
+				template,
+			} )
+		),
 		true
 	);
 	// Without variables a formula is still not a number.
 	assert.equal( choiceReadyToSave( make( { answer: '{{a*2}}' } ) ), false );
-	assert.equal( choiceReadyToSave( make( { answer: 'abc', template } ) ), false );
+	assert.equal(
+		choiceReadyToSave( make( { answer: 'abc', template } ) ),
+		false
+	);
 } );

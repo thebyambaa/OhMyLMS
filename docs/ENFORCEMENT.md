@@ -48,6 +48,34 @@ MySQL defaults to `127.0.0.1:10005`, the port of `tools/create-test-site.py`. Th
 that already exists before its site folder does, so it never takes over a site that `create-test-site.py`
 made.
 
+### Known CI failures (17 December 2026)
+
+Five of the seven jobs fail on `main` (`be90d7f4`, run 49716163647). Pull request 28 fails the same five and its log
+shows no error that `main` does not have. Remove an entry here when it is fixed, and this section when all are.
+"Cause" is what the log says; where it says "not investigated", only the failing check is known.
+
+| Job | What fails | Cause and next step |
+| --- | --- | --- |
+| **lint-js** | 10 `prettier/prettier` errors in 8 files: `assets/src/app/dashboard/progress-book-embed.tsx`, `features/curriculum/skill-map-fixtures.ts`, `features/progress-book/` (`ItemDialog.tsx`, `SkillEvidenceDrawer.tsx`, `shared.tsx`, `views.test.tsx`), `lib/media.test.ts`, `lib/validation.test.ts` (all under `assets/src/app`) | Formatting only. `npm run lint:js:fix` |
+| **phpcs** | 10 errors: `includes/Journal/Service.php` (2), `includes/Practice/Frontend.php` (3), `includes/Student/MyProgress.php` (1), `templates/student-hub/teacher-class.php` (4) | 9 are fixed by `npm run lint:php:fix`; the last one by hand |
+| **checks** | 5 `typecheck:js` errors: `question-bank/api.mjs` lines 163 and 184, `question-editor/variantSettings.mjs` line 20 (under `assets/src/features`) | Missing JSDoc types. `check:ci` stops here, so the app tests, the architecture check and `npm test` do not run in CI |
+| **php-integration** | 6 of 172 suites: `emails-rest`, `mcp`, `mcp-lazy`, `paper-view`, `player-templates`, `rest-lazy-routes` (`tests/php/*-integration.php`) | See the list below |
+| **journal-browser** | `tests/browser/family-results.spec.cjs:330`, "a practice quiz is never shared, even after its assignment was released"; 2 later tests do not run | The "Quiz settings" form is not on the page after 60 seconds (line 270). Not investigated |
+
+First failing check of each integration suite, none investigated yet:
+
+- `emails-rest`: the sanitized body is expected to contain `<img src="…">`, but the output has `alt` first
+  (`<img alt="a" src="…">`), so the check may only depend on attribute order.
+- `mcp`: "Invalid list arguments accepted" (line 127).
+- `mcp-lazy`: "an ordinary request does not load the MCP server classes".
+- `paper-view`: "no React bundle and no math loader without math".
+- `player-templates`: "Malformed definitions are excluded" (line 67).
+- `rest-lazy-routes`: "a request is matched against its own group, not every route".
+
+A suite that stops at its first failure can hide later ones. CI runs only for pushes to `main` and pull requests
+whose base is `main`; a pull request stacked on another branch gets no checks until its base is changed and a commit
+is pushed.
+
 ### PHP suites: `tools/run-php-tests.mjs`
 
 The runner runs each PHP file directly in `tests/` and `tests/php/` in its own process (subfolders hold

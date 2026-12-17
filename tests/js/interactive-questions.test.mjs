@@ -6,9 +6,12 @@ import {
 	blankIds,
 	interactiveDefaults,
 	interactiveIssues,
+	formatPoints,
 	markerIds,
+	movedPoints,
 	nextId,
 	parseAmounts,
+	parsePoints,
 	addCategory,
 	removeCategory,
 	removeBucket,
@@ -194,6 +197,8 @@ test( 'every visual type starts valid and is warned about when broken', () => {
 		'fill-level',
 		'build-chart',
 		'grid-build',
+		'inequality-line',
+		'move-shape',
 	];
 	for ( const type of visual ) {
 		assert.ok( INTERACTIVE_TYPES.includes( type ), type );
@@ -317,4 +322,66 @@ test( 'automatic text answers require bounded accepted text', () => {
 	for ( const accepted of [ [], [ '' ], [ {} ], Array( 51 ).fill( 'a' ) ] ) {
 		assert.ok( interactiveIssues( 'text-entry', { accepted } ).length );
 	}
+} );
+
+test( 'an inequality needs reachable ends in order', () => {
+	const base = interactiveDefaults( 'inequality-line' );
+	const issues = ( /** @type {object} */ change ) =>
+		interactiveIssues( 'inequality-line', { ...base, ...change } );
+	assert.deepEqual( issues( { high: null } ), [] );
+	assert.deepEqual( issues( { low: 0.5, snap: 0.5 } ), [] );
+	assert.ok( issues( { low: null, high: null } ).includes( 'ends' ) );
+	assert.ok( issues( { low: 3 } ).includes( 'order' ) );
+	assert.ok( issues( { low: 0.5 } ).includes( 'snap' ) );
+	assert.ok( issues( { high: 9 } ).includes( 'target' ) );
+} );
+test( 'a moved shape must land on the grid', () => {
+	const points = parsePoints( '(-5, 5), (−4,5) ( -3 ; 4 ), (-4, 3)' );
+	assert.equal(
+		formatPoints( points ),
+		'(-5, 5), (-4, 5), (-3, 4), (-4, 3)'
+	);
+	assert.deepEqual( parsePoints( '(1, 2), (3' ), [ { x: 1, y: 2 } ] );
+	// The same images as tests/assessment-unit.php, so editor and marking agree.
+	for ( const [ move, image ] of [
+		[
+			{ move: 'translate', dx: 1, dy: -7 },
+			'(-4, -2), (-3, -2), (-2, -3), (-3, -4)',
+		],
+		[
+			{ move: 'reflect', line: 'up', line_at: 1 },
+			'(4, -4), (4, -3), (3, -2), (2, -3)',
+		],
+		[
+			{ move: 'reflect', line: 'down', line_at: 1 },
+			'(-4, 6), (-4, 5), (-3, 4), (-2, 5)',
+		],
+		[
+			{ move: 'reflect', line: 'x', line_at: -1 },
+			'(3, 5), (2, 5), (1, 4), (2, 3)',
+		],
+		[
+			{ move: 'reflect', line: 'y', line_at: 0.5 },
+			'(-5, -4), (-4, -4), (-3, -3), (-4, -2)',
+		],
+		[
+			{ move: 'rotate', angle: 180, cx: -1, cy: 1 },
+			'(3, -3), (2, -3), (1, -2), (2, -1)',
+		],
+		[
+			{ move: 'rotate', angle: 270, cx: 0, cy: 0 },
+			'(5, 5), (5, 4), (4, 3), (3, 4)',
+		],
+	] ) {
+		const settings = { min: -8, max: 8, snap: 1, points, ...move };
+		assert.equal( formatPoints( movedPoints( settings ) ), image );
+		assert.deepEqual( interactiveIssues( 'move-shape', settings ), [] );
+	}
+	const slide = { min: -8, max: 8, snap: 1, points, move: 'translate' };
+	const issues = ( /** @type {object} */ change ) =>
+		interactiveIssues( 'move-shape', { ...slide, ...change } );
+	assert.ok( issues( { dx: 40 } ).includes( 'outside' ) );
+	assert.ok( issues( { dx: 0.5 } ).includes( 'snap' ) );
+	assert.ok( issues( { dx: 0 } ).includes( 'still' ) );
+	assert.ok( issues( { points: points.slice( 2 ) } ).includes( 'corners' ) );
 } );

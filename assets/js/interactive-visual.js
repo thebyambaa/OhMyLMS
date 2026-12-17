@@ -1,6 +1,6 @@
 /**
  * Visual question widgets: number line, shade a model, base-ten blocks, clock, money,
- * jug, bar chart and grid builder. Each registers with OhMyLMSInteractive and answers by
+ * jug, bar chart, grid builder, inequality line and moving a shape. Each registers with OhMyLMSInteractive and answers by
  * writing hidden fields ( setAnswer ); the server grades them, nothing here knows the key.
  *
  * Every widget works with a pointer or touch and with the keyboard.
@@ -48,6 +48,8 @@
 		'fill-level': 'Move the slider to fill the container to the right level.',
 		'build-chart': 'Drag each bar up or down to the correct height.',
 		'grid-build': 'Select squares on the grid to build the shape.',
+		'inequality-line': 'Drag the two ends into place. Then choose a circle for each end.',
+		'move-shape': 'Drag the colored shape to its new place. Use the buttons to turn or flip it.',
 	};
 	var translate = window.wp && window.wp.i18n ? window.wp.i18n.__ : function ( text ) { return text; };
 	/**
@@ -676,6 +678,346 @@
 				root.appendChild( measures );
 				sync();
 			}
+		},
+	} );
+
+	/** A number for reading, with a real minus sign. */
+	function shown( value ) {
+		return String( round( value ) ).replace( '-', '−' );
+	}
+
+	/* ---------- Inequality on a number line ---------- */
+
+	host.register( 'inequality-line', {
+		build: function ( root, c ) {
+			var min = Number( c.min );
+			var max = Number( c.max );
+			var step = Number( c.step ) || 1;
+			var snap = Number( c.snap ) || step;
+			var left = 26;
+			var right = 334;
+			var y = 34;
+			var ticks = Math.max( 1, Math.round( ( max - min ) / step ) );
+			var every = Math.ceil( ( ticks + 1 ) / 13 );
+			var snapTo = function ( v ) {
+				return round( clamp( min + Math.round( ( v - min ) / snap ) * snap, min, max ) );
+			};
+			var xOf = function ( v ) {
+				return left + ( ( v - min ) / ( max - min ) ) * ( right - left );
+			};
+			var valueAt = function ( x ) {
+				return min + ( ( x - left ) / ( right - left ) ) * ( max - min );
+			};
+			var ends = {
+				low: { value: snapTo( min + ( max - min ) / 4 ), closed: false, on: true, name: translate( 'Left end', 'ohmylms' ) },
+				high: { value: snapTo( max - ( max - min ) / 4 ), closed: false, on: true, name: translate( 'Right end', 'ohmylms' ) },
+			};
+			var s = svg( 'svg', { viewBox: '0 0 360 76', class: 'ohmylms-vis-svg ohmylms-vis-inequality', role: 'group', 'aria-label': translate( 'Number line', 'ohmylms' ) } );
+			s.appendChild( svg( 'line', { x1: 8, x2: 352, y1: y, y2: y, class: 'ohmylms-vis-axis' } ) );
+			for ( var i = 0; i <= ticks; i++ ) {
+				var v = min + i * step;
+				s.appendChild( svg( 'line', { x1: xOf( v ), x2: xOf( v ), y1: y - 6, y2: y + 6, class: 'ohmylms-vis-axis' } ) );
+				if ( i % every === 0 ) {
+					s.appendChild( svg( 'text', { x: xOf( v ), y: y + 30, 'text-anchor': 'middle', class: 'ohmylms-vis-text', text: shown( v ) } ) );
+				}
+			}
+			var bar = svg( 'line', { y1: y, y2: y, class: 'ohmylms-vis-span' } );
+			s.appendChild( bar );
+			var readout = el( 'p', { class: 'ohmylms-vis-readout', 'aria-live': 'polite' } );
+			var controls = el( 'div', { class: 'ohmylms-vis-ends' } );
+
+			function describe( end ) {
+				return shown( end.value ) + ' (' + ( end.closed ? translate( 'included', 'ohmylms' ) : translate( 'not included', 'ohmylms' ) ) + ')';
+			}
+			function sentence() {
+				if ( ends.low.on && ends.high.on ) {
+					/* translators: 1: left end, 2: right end. */
+					return translate( 'From %1$s to %2$s', 'ohmylms' ).replace( '%1$s', describe( ends.low ) ).replace( '%2$s', describe( ends.high ) );
+				}
+				if ( ends.low.on ) {
+					/* translators: %s: left end. */
+					return translate( 'From %s, going up forever', 'ohmylms' ).replace( '%s', describe( ends.low ) );
+				}
+				if ( ends.high.on ) {
+					/* translators: %s: right end. */
+					return translate( 'From %s, going down forever', 'ohmylms' ).replace( '%s', describe( ends.high ) );
+				}
+				return translate( 'Every number', 'ohmylms' );
+			}
+			function draw() {
+				bar.setAttribute( 'x1', ends.low.on ? xOf( ends.low.value ) : 14 );
+				bar.setAttribute( 'x2', ends.high.on ? xOf( ends.high.value ) : 346 );
+				[ 'low', 'high' ].forEach( function ( key ) {
+					var end = ends[ key ];
+					var mode = ! end.on ? 'none' : end.closed ? 'closed' : 'open';
+					end.circle.setAttribute( 'cx', xOf( end.value ) );
+					end.circle.setAttribute( 'display', end.on ? 'inline' : 'none' );
+					end.circle.classList.toggle( 'is-open', ! end.closed );
+					end.circle.setAttribute( 'aria-valuenow', end.value );
+					end.circle.setAttribute( 'aria-valuetext', describe( end ) );
+					end.arrow.setAttribute( 'display', end.on ? 'none' : 'inline' );
+					end.buttons.forEach( function ( button ) {
+						button.setAttribute( 'aria-pressed', button.getAttribute( 'data-mode' ) === mode ? 'true' : 'false' );
+					} );
+				} );
+				readout.textContent = sentence();
+			}
+			function commit() {
+				[ 'low', 'high' ].forEach( function ( key ) {
+					var end = ends[ key ];
+					setAnswer( root, key, end.on ? end.value : 'none' );
+					setAnswer( root, key + '_end', end.on ? ( end.closed ? 'closed' : 'open' ) : null );
+				} );
+				draw();
+			}
+			function place( key, value ) {
+				var next = snapTo( value );
+				// The two ends never cross or meet.
+				if ( key === 'low' && ends.high.on ) {
+					next = Math.min( next, round( ends.high.value - snap ) );
+				} else if ( key === 'high' && ends.low.on ) {
+					next = Math.max( next, round( ends.low.value + snap ) );
+				}
+				if ( next < min || next > max ) {
+					return;
+				}
+				ends[ key ].value = next;
+				commit();
+			}
+			function choose( key, mode ) {
+				var end = ends[ key ];
+				var other = ends[ key === 'low' ? 'high' : 'low' ];
+				end.on = mode !== 'none';
+				end.closed = mode === 'closed';
+				// The other end may have passed this one while it was off the line.
+				if ( end.on && other.on && ( key === 'low' ? end.value >= other.value : end.value <= other.value ) ) {
+					end.value = round( other.value + ( key === 'low' ? -snap : snap ) );
+					if ( end.value < min || end.value > max ) {
+						end.value = round( clamp( end.value, min, max ) );
+						other.value = round( end.value + ( key === 'low' ? snap : -snap ) );
+					}
+				}
+				commit();
+			}
+			[ 'low', 'high' ].forEach( function ( key ) {
+				var end = ends[ key ];
+				end.arrow = svg( 'path', {
+					d: key === 'low' ? 'M 3 ' + y + ' l 14 -9 v 18 Z' : 'M 357 ' + y + ' l -14 -9 v 18 Z',
+					class: 'ohmylms-vis-arrow',
+				} );
+				end.circle = svg( 'circle', { r: 10, cy: y, class: 'ohmylms-vis-end', tabindex: '0', role: 'slider', 'aria-label': end.name, 'aria-valuemin': min, 'aria-valuemax': max } );
+				end.circle.addEventListener( 'keydown', function ( event ) {
+					var keys = { ArrowRight: snap, ArrowUp: snap, ArrowLeft: -snap, ArrowDown: -snap };
+					if ( keys[ event.key ] !== undefined ) {
+						event.preventDefault();
+						place( key, end.value + keys[ event.key ] );
+					} else if ( event.key === ' ' || event.key === 'Enter' ) {
+						event.preventDefault();
+						choose( key, end.closed ? 'open' : 'closed' );
+					}
+				} );
+				s.appendChild( end.arrow );
+				s.appendChild( end.circle );
+				var row = el( 'div', { class: 'ohmylms-vis-end-row', role: 'group', 'aria-label': end.name }, [
+					el( 'span', { class: 'ohmylms-vis-end-name', text: end.name } ),
+				] );
+				end.buttons = [
+					[ 'open', '○', translate( 'Not included', 'ohmylms' ) ],
+					[ 'closed', '●', translate( 'Included', 'ohmylms' ) ],
+					[ 'none', key === 'low' ? '←' : '→', translate( 'Goes on', 'ohmylms' ) ],
+				].map( function ( mode ) {
+					var button = el( 'button', { type: 'button', class: 'ohmylms-tile ohmylms-vis-choice', 'data-mode': mode[ 0 ] }, [
+						el( 'span', { class: 'ohmylms-vis-choice-sign', 'aria-hidden': 'true', text: mode[ 1 ] } ),
+						el( 'span', { text: mode[ 2 ] } ),
+					] );
+					button.addEventListener( 'click', function () {
+						choose( key, mode[ 0 ] );
+					} );
+					row.appendChild( button );
+					return button;
+				} );
+				controls.appendChild( row );
+			} );
+			// A press anywhere on the line takes hold of the nearest end.
+			var held = null;
+			function nearest( x ) {
+				if ( ! ends.low.on || ! ends.high.on ) {
+					return ends.low.on ? 'low' : ends.high.on ? 'high' : null;
+				}
+				return Math.abs( x - xOf( ends.low.value ) ) <= Math.abs( x - xOf( ends.high.value ) ) ? 'low' : 'high';
+			}
+			drag( s, s, function ( p, event ) {
+				if ( event.type === 'pointerdown' ) {
+					held = nearest( p.x );
+				}
+				if ( held ) {
+					place( held, valueAt( p.x ) );
+				}
+			} );
+			root.appendChild( s );
+			root.appendChild( controls );
+			root.appendChild( readout );
+			draw();
+		},
+	} );
+
+	/* ---------- Move a shape ---------- */
+
+	host.register( 'move-shape', {
+		build: function ( root, c ) {
+			var min = Number( c.min );
+			var max = Number( c.max );
+			var snap = Number( c.snap ) === 0.5 ? 0.5 : 1;
+			var points = ( c.points || [] ).map( function ( p ) {
+				return [ Number( p.x ), Number( p.y ) ];
+			} );
+			if ( ! ( max > min ) || points.length < 3 ) {
+				return;
+			}
+			var span = max - min;
+			var unit = 336 / span;
+			var X = function ( v ) {
+				return 12 + ( v - min ) * unit;
+			};
+			var Y = function ( v ) {
+				return 348 - ( v - min ) * unit;
+			};
+			var path = function ( list ) {
+				return list.map( function ( p ) {
+					return X( p[ 0 ] ) + ',' + Y( p[ 1 ] );
+				} ).join( ' ' );
+			};
+			var column = function ( list, axis ) {
+				return list.map( function ( p ) {
+					return p[ axis ];
+				} );
+			};
+			var low = function ( list, axis ) {
+				return Math.min.apply( null, column( list, axis ) );
+			};
+			var size = function ( list, axis ) {
+				return Math.max.apply( null, column( list, axis ) ) - low( list, axis );
+			};
+			// Corners measured from the shape's own bottom left, so turning and moving stay apart.
+			var settle = function ( list ) {
+				var across = low( list, 0 );
+				var up = low( list, 1 );
+				return list.map( function ( p ) {
+					return [ round( p[ 0 ] - across ), round( p[ 1 ] - up ) ];
+				} );
+			};
+			var rel;
+			var centre;
+
+			var s = svg( 'svg', { viewBox: '0 0 360 360', class: 'ohmylms-vis-svg ohmylms-vis-plane', role: 'group', 'aria-label': translate( 'Coordinate grid', 'ohmylms' ) } );
+			for ( var i = min; i <= max; i++ ) {
+				var axis = i === 0 ? ' is-axis' : '';
+				s.appendChild( svg( 'line', { x1: X( i ), x2: X( i ), y1: Y( min ), y2: Y( max ), class: 'ohmylms-vis-grid' + axis } ) );
+				s.appendChild( svg( 'line', { x1: X( min ), x2: X( max ), y1: Y( i ), y2: Y( i ), class: 'ohmylms-vis-grid' + axis } ) );
+			}
+			var every = Math.ceil( span / 10 );
+			var zero = clamp( 0, min, max );
+			for ( var n = Math.ceil( min / every ) * every; n <= max; n += every ) {
+				if ( n !== 0 && n !== min && n !== max ) {
+					s.appendChild( svg( 'text', { x: X( n ), y: Math.min( Y( zero ) + 14, 358 ), 'text-anchor': 'middle', class: 'ohmylms-vis-text', text: shown( n ) } ) );
+					s.appendChild( svg( 'text', { x: Math.max( X( zero ) - 4, 18 ), y: Y( n ) + 4, 'text-anchor': 'end', class: 'ohmylms-vis-text', text: shown( n ) } ) );
+				}
+			}
+			s.appendChild( svg( 'polygon', { points: path( points ), class: 'ohmylms-vis-shape-start' } ) );
+			if ( c.guide && c.guide.line ) {
+				var at = Number( c.guide.at ) || 0;
+				var from = { x: [ at, min ], y: [ min, at ], up: [ min, min + at ], down: [ min, at - min ] }[ c.guide.line ];
+				var to = { x: [ at, max ], y: [ max, at ], up: [ max, max + at ], down: [ max, at - max ] }[ c.guide.line ];
+				s.appendChild( svg( 'line', { x1: X( from[ 0 ] ), y1: Y( from[ 1 ] ), x2: X( to[ 0 ] ), y2: Y( to[ 1 ] ), class: 'ohmylms-vis-guide' } ) );
+			} else if ( c.guide ) {
+				s.appendChild( svg( 'circle', { cx: X( Number( c.guide.cx ) || 0 ), cy: Y( Number( c.guide.cy ) || 0 ), r: 5, class: 'ohmylms-vis-guide is-centre' } ) );
+			}
+			var shape = svg( 'polygon', { class: 'ohmylms-vis-shape', tabindex: '0', role: 'button', 'aria-label': translate( 'Your shape. Use the arrow keys to move it.', 'ohmylms' ) } );
+			// A wider area around the shape that a finger can catch.
+			var halo = svg( 'polygon', { class: 'ohmylms-vis-shape-halo' } );
+			s.appendChild( halo );
+			s.appendChild( shape );
+			var readout = el( 'p', { class: 'ohmylms-vis-corners', 'aria-live': 'polite' } );
+
+			// Bottom left of the shape, on the grid and inside it. The exact centre is kept, so turning back returns it.
+			function corner( axisIndex ) {
+				var length = size( rel, axisIndex );
+				return round( clamp( Math.round( ( centre[ axisIndex ] - length / 2 + 1e-6 ) / snap ) * snap, min, max - length ) );
+			}
+			function current() {
+				var across = corner( 0 );
+				var up = corner( 1 );
+				return rel.map( function ( p ) {
+					return [ round( p[ 0 ] + across ), round( p[ 1 ] + up ) ];
+				} );
+			}
+			function draw() {
+				var list = current();
+				shape.setAttribute( 'points', path( list ) );
+				halo.setAttribute( 'points', path( list ) );
+				readout.textContent = translate( 'Corners:', 'ohmylms' ) + ' ' + list.map( function ( p ) {
+					return '(' + shown( p[ 0 ] ) + ', ' + shown( p[ 1 ] ) + ')';
+				} ).join( ', ' );
+			}
+			function commit() {
+				setAnswer( root, 'points', current().map( function ( p ) {
+					return p.join( ',' );
+				} ).join( ';' ) );
+				draw();
+			}
+			function home() {
+				rel = settle( points );
+				centre = [ low( points, 0 ) + size( points, 0 ) / 2, low( points, 1 ) + size( points, 1 ) / 2 ];
+			}
+			function moveTo( across, up ) {
+				centre = [ across + size( rel, 0 ) / 2, up + size( rel, 1 ) / 2 ];
+				centre = [ corner( 0 ) + size( rel, 0 ) / 2, corner( 1 ) + size( rel, 1 ) / 2 ];
+				commit();
+			}
+			var grab = null;
+			var slide = function ( p, event ) {
+				var across = ( p.x - 12 ) / unit + min;
+				var up = ( 348 - p.y ) / unit + min;
+				if ( event.type === 'pointerdown' ) {
+					grab = [ across - corner( 0 ), up - corner( 1 ) ];
+					return;
+				}
+				moveTo( across - grab[ 0 ], up - grab[ 1 ] );
+			};
+			drag( shape, s, slide );
+			drag( halo, s, slide );
+			shape.addEventListener( 'keydown', function ( event ) {
+				var keys = { ArrowRight: [ snap, 0 ], ArrowLeft: [ -snap, 0 ], ArrowUp: [ 0, snap ], ArrowDown: [ 0, -snap ] };
+				if ( keys[ event.key ] ) {
+					event.preventDefault();
+					moveTo( corner( 0 ) + keys[ event.key ][ 0 ], corner( 1 ) + keys[ event.key ][ 1 ] );
+				}
+			} );
+			var buttons = el( 'div', { class: 'ohmylms-vis-moves' } );
+			[
+				[ '↺', translate( 'Turn left', 'ohmylms' ), function ( p ) { return [ -p[ 1 ], p[ 0 ] ]; } ],
+				[ '↻', translate( 'Turn right', 'ohmylms' ), function ( p ) { return [ p[ 1 ], -p[ 0 ] ]; } ],
+				[ '↔', translate( 'Flip sideways', 'ohmylms' ), function ( p ) { return [ -p[ 0 ], p[ 1 ] ]; } ],
+				[ '↕', translate( 'Flip up and down', 'ohmylms' ), function ( p ) { return [ p[ 0 ], -p[ 1 ] ]; } ],
+				[ '⌂', translate( 'Start again', 'ohmylms' ), null ],
+			].forEach( function ( move ) {
+				var button = el( 'button', { type: 'button', class: 'ohmylms-tile ohmylms-vis-choice' }, [
+					el( 'span', { class: 'ohmylms-vis-choice-sign', 'aria-hidden': 'true', text: move[ 0 ] } ),
+					el( 'span', { text: move[ 1 ] } ),
+				] );
+				button.addEventListener( 'click', function () {
+					if ( move[ 2 ] ) {
+						rel = settle( rel.map( move[ 2 ] ) );
+					} else {
+						home();
+					}
+					commit();
+				} );
+				buttons.appendChild( button );
+			} );
+			home();
+			root.appendChild( el( 'div', { class: 'ohmylms-vis-workspace' }, [ s, el( 'div', { class: 'ohmylms-vis-side' }, [ buttons, readout ] ) ] ) );
+			draw();
 		},
 	} );
 }() );

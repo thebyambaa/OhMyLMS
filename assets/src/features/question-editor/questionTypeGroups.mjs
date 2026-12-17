@@ -51,6 +51,8 @@ export const QUESTION_TYPE_GROUPS = [
 			'build-chart',
 			'build-expression',
 			'grid-build',
+			'inequality-line',
+			'move-shape',
 			'count-blocks',
 			'fill-level',
 			'make-amount',

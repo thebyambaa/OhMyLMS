@@ -65,6 +65,8 @@ function typeGroups(): TypeGroup[] {
 				'build-chart',
 				'build-expression',
 				'grid-build',
+				'inequality-line',
+				'move-shape',
 				'count-blocks',
 				'fill-level',
 				'make-amount',
