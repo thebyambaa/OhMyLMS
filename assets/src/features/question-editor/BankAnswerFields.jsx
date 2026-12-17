@@ -19,7 +19,9 @@ import {
 	CountBlocksEditor,
 	FillLevelEditor,
 	GridBuildEditor,
+	InequalityLineEditor,
 	MakeAmountEditor,
+	MoveShapeEditor,
 	NumberLineEditor,
 	SetClockEditor,
 	ShadeModelEditor,
@@ -155,6 +157,8 @@ export function BankAnswerFields( {
 		'fill-level': FillLevelEditor,
 		'build-chart': BuildChartEditor,
 		'grid-build': GridBuildEditor,
+		'inequality-line': InequalityLineEditor,
+		'move-shape': MoveShapeEditor,
 	} )[ type ];
 	if ( interactive ) {
 		return createElement( interactive, {

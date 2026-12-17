@@ -24,6 +24,8 @@ export const CORE_EDITOR_COMPONENTS = [
 	'FillLevelEditor',
 	'BuildChartEditor',
 	'GridBuildEditor',
+	'InequalityLineEditor',
+	'MoveShapeEditor',
 	'TextEntryEditor',
 	'CrosswordEditor',
 	'WordsearchEditor',

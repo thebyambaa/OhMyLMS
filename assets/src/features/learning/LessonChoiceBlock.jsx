@@ -452,6 +452,8 @@ function LessonChoiceEdit( {
 			'fill-level',
 			'build-chart',
 			'grid-build',
+			'inequality-line',
+			'move-shape',
 			'labeling',
 			'hotspot',
 			'draw',

@@ -27,7 +27,7 @@ final class Selector {
 	/** Question types a learner can answer by recognising the right option. */
 	const RECOGNIZE = array( 'single-choice', 'multiple-choice', 'true-false', 'matching', 'dropdown-blanks', 'categorize', 'statement' );
 	/** Types where the learner builds or places the answer from given pieces. */
-	const GUIDED = array( 'fill-in-the-blank', 'reorder', 'build-expression', 'number-line', 'shade-model', 'count-blocks', 'set-clock', 'make-amount', 'fill-level', 'build-chart', 'grid-build' );
+	const GUIDED = array( 'fill-in-the-blank', 'reorder', 'build-expression', 'number-line', 'shade-model', 'count-blocks', 'set-clock', 'make-amount', 'fill-level', 'build-chart', 'grid-build', 'inequality-line', 'move-shape' );
 
 	/** Recognize, guided or produce: the order a lesson moves through (easiest first).
 	 *

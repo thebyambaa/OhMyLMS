@@ -23,9 +23,11 @@ defined( 'ABSPATH' ) || exit;
  * fill-level    min, max, step, unit, target, tolerance        answer { value }
  * build-chart   categories, max, step, values, show_table      answer { <category id>: n }
  * grid-build    rows, cols, constraints                        answer { r0c1, r2c3, ... } (chosen squares)
+ * inequality-line  min, max, step, snap, low, low_closed, high, high_closed  answer { low, low_end, high, high_end }
+ * move-shape    min, max, snap, points, move and its numbers   answer { points: "x,y;x,y;..." } (see MoveShape)
  */
 final class Visual {
-	const TYPES = array( 'number-line', 'shade-model', 'count-blocks', 'set-clock', 'make-amount', 'fill-level', 'build-chart', 'grid-build' );
+	const TYPES = array( 'number-line', 'shade-model', 'count-blocks', 'set-clock', 'make-amount', 'fill-level', 'build-chart', 'grid-build', 'inequality-line', 'move-shape' );
 
 	/** Types that can take their answer from an Interactive Activity placed above them (see QuestionTypes). */
 	const ACTIVITY_ANSWERS = array( 'number-line', 'set-clock' );
@@ -39,14 +41,16 @@ final class Visual {
 
 	/** Settings keys a learner must never receive. */
 	const PRIVATE_KEYS = array(
-		'number-line'  => array( 'target', 'tolerance' ),
-		'shade-model'  => array( 'answer' ),
-		'count-blocks' => array( 'target', 'canonical' ),
-		'set-clock'    => array( 'hour', 'minute', 'tolerance' ),
-		'make-amount'  => array( 'target' ),
-		'fill-level'   => array( 'target', 'tolerance' ),
-		'build-chart'  => array( 'values' ),
-		'grid-build'   => array( 'constraints' ),
+		'number-line'     => array( 'target', 'tolerance' ),
+		'shade-model'     => array( 'answer' ),
+		'count-blocks'    => array( 'target', 'canonical' ),
+		'set-clock'       => array( 'hour', 'minute', 'tolerance' ),
+		'make-amount'     => array( 'target' ),
+		'fill-level'      => array( 'target', 'tolerance' ),
+		'build-chart'     => array( 'values' ),
+		'grid-build'      => array( 'constraints' ),
+		'inequality-line' => array( 'low', 'low_closed', 'high', 'high_closed' ),
+		'move-shape'      => MoveShape::PRIVATE_KEYS,
 	);
 
 	/**
@@ -220,8 +224,79 @@ final class Visual {
 					'cols'          => max( 1, min( 20, (int) ( $s['cols'] ?? 6 ) ) ),
 					'show_measures' => ! empty( $s['show_measures'] ),
 				);
+			case 'inequality-line':
+				return self::public_view( 'number-line', $s );
+			case 'move-shape':
+				return MoveShape::public_view( $s );
 		}
 		return array();
+	}
+
+	/* ---------- Inequality on a number line ---------- */
+
+	/**
+	 * One end of the solution: its value, or null when the line goes on forever in that direction.
+	 *
+	 * @param array  $s   Settings.
+	 * @param string $end "low" or "high".
+	 * @return float|null Value.
+	 */
+	private static function end_value( array $s, $end ) {
+		return isset( $s[ $end ] ) && is_numeric( $s[ $end ] ) ? (float) $s[ $end ] : null;
+	}
+
+	/**
+	 * Whether the learner put one end in the right place with the right circle.
+	 *
+	 * @param array  $answer Answer.
+	 * @param array  $s      Settings.
+	 * @param string $end    "low" or "high".
+	 * @return bool Correct.
+	 */
+	private static function end_matches( array $answer, array $s, $end ) {
+		$value = self::end_value( $s, $end );
+		if ( null === $value ) {
+			return 'none' === (string) ( $answer[ $end ] ?? '' ); }
+		return NumericAnswer::matches( self::value( $answer, $end ), $value, 0.000001 )
+			&& ( empty( $s[ $end . '_closed' ] ) ? 'open' : 'closed' ) === (string) ( $answer[ $end . '_end' ] ?? '' );
+	}
+
+	/**
+	 * An inequality in symbols, such as −4 < x ≤ 3.
+	 *
+	 * @param float|null $low         Lowest value, or null.
+	 * @param bool       $low_closed  Whether the lowest value is included.
+	 * @param float|null $high        Highest value, or null.
+	 * @param bool       $high_closed Whether the highest value is included.
+	 * @return string Inequality.
+	 */
+	private static function inequality( $low, $low_closed, $high, $high_closed ) {
+		if ( null === $low && null === $high ) {
+			return __( 'Every number', 'ohmylms' ); }
+		if ( null === $high ) {
+			return 'x ' . ( $low_closed ? '≥' : '>' ) . ' ' . MoveShape::number( $low ); }
+		$right = 'x ' . ( $high_closed ? '≤' : '<' ) . ' ' . MoveShape::number( $high );
+		return null === $low ? $right : MoveShape::number( $low ) . ' ' . ( $low_closed ? '≤' : '<' ) . ' ' . $right;
+	}
+
+	/**
+	 * The learner's answer in words or symbols, for types whose stored answer is not readable.
+	 *
+	 * @param string $type   Question type.
+	 * @param array  $answer Stored answer.
+	 * @return string[]|null Lines, or null when the stored values are readable as they are.
+	 */
+	public static function given( $type, array $answer ) {
+		if ( 'move-shape' === $type ) {
+			$points = MoveShape::parse( $answer['points'] ?? '' );
+			return $points ? array( MoveShape::text( $points ) ) : array();
+		}
+		if ( 'inequality-line' === $type ) {
+			if ( ! isset( $answer['low'], $answer['high'] ) ) {
+				return array(); }
+			return array( self::inequality( self::end_value( $answer, 'low' ), 'closed' === ( $answer['low_end'] ?? '' ), self::end_value( $answer, 'high' ), 'closed' === ( $answer['high_end'] ?? '' ) ) );
+		}
+		return null;
 	}
 
 	/* ---------- Grading ---------- */
@@ -295,6 +370,15 @@ final class Visual {
 				$view    = self::public_view( $type, $s );
 				$squares = self::squares( $answer, $view['rows'], $view['cols'] );
 				$items   = array( self::grid_ok( $squares, (array) ( $s['constraints'] ?? array() ) ) );
+				break;
+			case 'inequality-line':
+				$items = array(
+					'low'  => self::end_matches( $answer, $s, 'low' ),
+					'high' => self::end_matches( $answer, $s, 'high' ),
+				);
+				break;
+			case 'move-shape':
+				$items = array( MoveShape::matches( $answer, $s ) );
 				break;
 		}
 		$all = count( $items ) > 0 && count( array_filter( $items ) ) === count( $items );
@@ -444,7 +528,36 @@ final class Visual {
 				if ( isset( $c['area'] ) && (int) $c['area'] > $rows * $cols ) {
 					return __( 'The area does not fit on the grid.', 'ohmylms' ); }
 				return true;
+			case 'inequality-line':
+				return self::validate_inequality( $s );
+			case 'move-shape':
+				return MoveShape::validate_settings( $s );
 		}
+		return true;
+	}
+
+	/**
+	 * True or a message for an inequality question.
+	 *
+	 * @param array $s Settings.
+	 * @return true|string Outcome.
+	 */
+	private static function validate_inequality( array $s ) {
+		$low  = self::end_value( $s, 'low' );
+		$high = self::end_value( $s, 'high' );
+		if ( null === $low && null === $high ) {
+			return __( 'Give the line at least one end.', 'ohmylms' ); }
+		foreach ( array_filter( array( $low, $high ), 'is_float' ) as $value ) {
+			$scale = self::validate_settings( 'number-line', array( 'target' => $value ) + array_diff_key( $s, array( 'tolerance' => 1 ) ) );
+			if ( true !== $scale ) {
+				return $scale; }
+			$view  = self::public_view( 'number-line', $s );
+			$steps = ( $value - $view['min'] ) / $view['snap'];
+			if ( abs( $steps - round( $steps ) ) > 0.000001 ) {
+				return __( 'Each end must be a place the learner can reach: change it or the snap.', 'ohmylms' ); }
+		}
+		if ( null !== $low && null !== $high && $low >= $high ) {
+			return __( 'The left end must be less than the right end.', 'ohmylms' ); }
 		return true;
 	}
 
@@ -483,6 +596,10 @@ final class Visual {
 				if ( ! empty( $c['connected'] ) ) {
 					$out[] = 'connected'; }
 				return $out;
+			case 'inequality-line':
+				return array( self::inequality( self::end_value( $s, 'low' ), ! empty( $s['low_closed'] ), self::end_value( $s, 'high' ), ! empty( $s['high_closed'] ) ) );
+			case 'move-shape':
+				return array( MoveShape::text( MoveShape::target( $s ) ) );
 		}
 		return array();
 	}

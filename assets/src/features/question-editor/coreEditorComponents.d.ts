@@ -15,6 +15,8 @@ export declare const BuildChartEditor: Editor;
 export declare const CountBlocksEditor: Editor;
 export declare const FillLevelEditor: Editor;
 export declare const GridBuildEditor: Editor;
+export declare const InequalityLineEditor: Editor;
+export declare const MoveShapeEditor: Editor;
 export declare const MakeAmountEditor: Editor;
 export declare const NumberLineEditor: Editor;
 export declare const SetClockEditor: Editor;

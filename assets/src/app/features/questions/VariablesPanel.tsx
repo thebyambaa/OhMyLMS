@@ -52,6 +52,8 @@ const PATHS: Record< string, string[] > = {
 	'set-clock': [ 'answer' ],
 	'shade-model': [ 'answer' ],
 	'grid-build': [ 'answer' ],
+	'inequality-line': [ 'low', 'high' ],
+	'move-shape': [ 'dx', 'dy' ],
 	graphing: [ 'answer', 'min', 'max' ],
 };
 

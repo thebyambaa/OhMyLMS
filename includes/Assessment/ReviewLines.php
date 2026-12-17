@@ -35,6 +35,9 @@ final class ReviewLines {
 			return self::strings( (array) call_user_func( $definition['review_given'], $given, $settings ) );
 		}
 		switch ( $type ) {
+			case 'inequality-line':
+			case 'move-shape':
+				return Visual::given( $type, $given );
 			case 'crossword':
 				return self::crossword_lines( $settings, $given );
 			case 'wordsearch':

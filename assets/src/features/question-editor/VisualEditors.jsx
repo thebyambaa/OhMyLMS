@@ -1,4 +1,10 @@
-import { createElement, Fragment, useEffect, useRef } from '@wordpress/element';
+import {
+	createElement,
+	Fragment,
+	useEffect,
+	useRef,
+	useState,
+} from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import {
 	Button,
@@ -9,7 +15,9 @@ import {
 import {
 	PLACE_VALUES,
 	addCategory,
+	formatPoints,
 	parseAmounts,
+	parsePoints,
 	removeCategory,
 } from './interactiveModel.mjs';
 import { numberOrFormula } from './formulaInput.mjs';
@@ -682,6 +690,259 @@ export function GridBuildEditor( { value, onChange } ) {
 }
 
 /**
+ * The scale and the two ends of the solution of an inequality.
+ * @param {Object}  root0
+ * @param {Data}    root0.value
+ * @param {OnPatch} root0.onChange
+ */
+export function InequalityLineEditor( { value, onChange } ) {
+	const scale = [
+		{ key: 'min', label: __( 'Minimum', 'ohmylms' ) },
+		{ key: 'max', label: __( 'Maximum', 'ohmylms' ) },
+		{ key: 'step', label: __( 'Tick step', 'ohmylms' ) },
+		{ key: 'snap', label: __( 'Snap to', 'ohmylms' ) },
+	];
+	const ends = [
+		{ key: 'low', label: __( 'Left end', 'ohmylms' ), start: value.min },
+		{ key: 'high', label: __( 'Right end', 'ohmylms' ), start: value.max },
+	];
+	const isOn = ( /** @type {string} */ end ) =>
+		! [ '', null, undefined ].includes( value[ end ] );
+	const modeOf = ( /** @type {string} */ end ) => {
+		if ( ! isOn( end ) ) {
+			return 'none';
+		}
+		return value[ end + '_closed' ] ? 'closed' : 'open';
+	};
+	return (
+		<div className="ohmylms-interactive-editor">
+			<div className="ohmylms-interactive-row">
+				{ scale.map( ( { key, label } ) => (
+					<TextControl
+						key={ key }
+						label={ label }
+						help={
+							key === 'snap'
+								? __( 'Empty means the tick step.', 'ohmylms' )
+								: undefined
+						}
+						{ ...numberOrFormula( value[ key ], ( next ) =>
+							onChange( { [ key ]: next } )
+						) }
+					/>
+				) ) }
+			</div>
+			{ ends.map( ( { key, label, start } ) => (
+				<div key={ key } className="ohmylms-interactive-row">
+					<SelectControl
+						label={ label }
+						value={ modeOf( key ) }
+						options={ [
+							{
+								value: 'open',
+								label: __(
+									'○ Not included (< or >)',
+									'ohmylms'
+								),
+							},
+							{
+								value: 'closed',
+								label: __( '● Included (≤ or ≥)', 'ohmylms' ),
+							},
+							{
+								value: 'none',
+								label: __( 'Goes on forever', 'ohmylms' ),
+							},
+						] }
+						onChange={ ( mode ) =>
+							onChange(
+								mode === 'none'
+									? {
+											[ key ]: null,
+											[ key + '_closed' ]: false,
+										}
+									: {
+											[ key ]: isOn( key )
+												? value[ key ]
+												: start,
+											[ key + '_closed' ]:
+												mode === 'closed',
+										}
+							)
+						}
+					/>
+					{ isOn( key ) && (
+						<TextControl
+							label={ __( 'At', 'ohmylms' ) }
+							{ ...numberOrFormula( value[ key ], ( next ) =>
+								onChange( { [ key ]: next } )
+							) }
+						/>
+					) }
+				</div>
+			) ) }
+		</div>
+	);
+}
+
+/**
+ * The shape, the grid and the move that gives the correct image.
+ * @param {Object}  root0
+ * @param {Data}    root0.value
+ * @param {OnPatch} root0.onChange
+ */
+export function MoveShapeEditor( { value, onChange } ) {
+	const [ typed, setTyped ] = useState( () => formatPoints( value.points ) );
+	// Keep what is being typed until it means something else than the saved corners.
+	const corners =
+		formatPoints( parsePoints( typed ) ) === formatPoints( value.points )
+			? typed
+			: formatPoints( value.points );
+	const number = (
+		/** @type {string} */ key,
+		/** @type {string} */ label
+	) => (
+		<TextControl
+			key={ key }
+			label={ label }
+			{ ...numberOrFormula( value[ key ], ( next ) =>
+				onChange( { [ key ]: next } )
+			) }
+		/>
+	);
+	return (
+		<div className="ohmylms-interactive-editor">
+			<TextControl
+				label={ __( 'Corners of the shape, in order', 'ohmylms' ) }
+				help={ __( 'For example (1, 1), (4, 1), (1, 3).', 'ohmylms' ) }
+				value={ corners }
+				onChange={ ( text ) => {
+					setTyped( text );
+					onChange( { points: parsePoints( text ) } );
+				} }
+			/>
+			<div className="ohmylms-interactive-row">
+				{ number( 'min', __( 'Grid from', 'ohmylms' ) ) }
+				{ number( 'max', __( 'Grid to', 'ohmylms' ) ) }
+				<SelectControl
+					label={ __( 'Shape moves in', 'ohmylms' ) }
+					value={ value.snap === 0.5 ? '0.5' : '1' }
+					options={ [
+						{ value: '1', label: __( 'Whole squares', 'ohmylms' ) },
+						{
+							value: '0.5',
+							label: __( 'Half squares', 'ohmylms' ),
+						},
+					] }
+					onChange={ ( snap ) =>
+						onChange( { snap: Number( snap ) } )
+					}
+				/>
+			</div>
+			<div className="ohmylms-interactive-row">
+				<SelectControl
+					label={ __( 'Correct move', 'ohmylms' ) }
+					value={ value.move || 'translate' }
+					options={ [
+						{
+							value: 'translate',
+							label: __( 'Slide (translation)', 'ohmylms' ),
+						},
+						{
+							value: 'reflect',
+							label: __( 'Flip (reflection)', 'ohmylms' ),
+						},
+						{
+							value: 'rotate',
+							label: __( 'Turn (rotation)', 'ohmylms' ),
+						},
+					] }
+					onChange={ ( move ) =>
+						onChange( {
+							move,
+							line: value.line || 'x',
+							line_at: value.line_at ?? 0,
+							angle: value.angle || 90,
+							cx: value.cx ?? 0,
+							cy: value.cy ?? 0,
+							dx: value.dx ?? 1,
+							dy: value.dy ?? 0,
+						} )
+					}
+				/>
+				{ value.move === 'translate' && (
+					<Fragment>
+						{ number(
+							'dx',
+							__( 'Right (minus for left)', 'ohmylms' )
+						) }
+						{ number(
+							'dy',
+							__( 'Up (minus for down)', 'ohmylms' )
+						) }
+					</Fragment>
+				) }
+				{ value.move === 'reflect' && (
+					<Fragment>
+						<SelectControl
+							label={ __( 'Mirror line', 'ohmylms' ) }
+							value={ value.line || 'x' }
+							options={ [
+								{ value: 'x', label: 'x = c' },
+								{ value: 'y', label: 'y = c' },
+								{ value: 'up', label: 'y = x + c' },
+								{ value: 'down', label: 'y = −x + c' },
+							] }
+							onChange={ ( line ) => onChange( { line } ) }
+						/>
+						{ number( 'line_at', __( 'Value of c', 'ohmylms' ) ) }
+					</Fragment>
+				) }
+				{ value.move === 'rotate' && (
+					<Fragment>
+						<SelectControl
+							label={ __( 'Turn by', 'ohmylms' ) }
+							value={
+								/** @type {'90'|'180'|'270'} */ (
+									String( value.angle || 90 )
+								)
+							}
+							options={ [
+								{
+									value: '90',
+									label: __( '90° anticlockwise', 'ohmylms' ),
+								},
+								{ value: '180', label: '180°' },
+								{
+									value: '270',
+									label: __( '90° clockwise', 'ohmylms' ),
+								},
+							] }
+							onChange={ ( angle ) =>
+								onChange( { angle: Number( angle ) } )
+							}
+						/>
+						{ number( 'cx', __( 'Centre x', 'ohmylms' ) ) }
+						{ number( 'cy', __( 'Centre y', 'ohmylms' ) ) }
+					</Fragment>
+				) }
+			</div>
+			{ value.move !== 'translate' && (
+				<CheckboxControl
+					label={ __(
+						'Show the mirror line or the centre to the learner',
+						'ohmylms'
+					) }
+					help={ __( 'Makes the question easier.', 'ohmylms' ) }
+					checked={ !! value.show_guide }
+					onChange={ ( guide ) => onChange( { show_guide: guide } ) }
+				/>
+			) }
+		</div>
+	);
+}
+
+/**
  * The learner's widget built from the unsaved settings, using the same script learners get.
  * Falls back to a note when the player scripts are not on the page.
  * @param {Object} root0
@@ -720,6 +981,13 @@ export function VisualPreview( { type, settings = {} } ) {
 							: 0,
 				} )
 			);
+		}
+		if ( type === 'move-shape' && settings.show_guide ) {
+			if ( settings.move === 'reflect' ) {
+				config.guide = { line: settings.line, at: settings.line_at };
+			} else if ( settings.move === 'rotate' ) {
+				config.guide = { cx: settings.cx, cy: settings.cy };
+			}
 		}
 		try {
 			player.render( node, type, config );

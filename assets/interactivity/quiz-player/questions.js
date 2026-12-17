@@ -175,6 +175,8 @@ registerQuestionMount( 'reorder', mountDynamic );
 	'fill-level',
 	'build-chart',
 	'grid-build',
+	'inequality-line',
+	'move-shape',
 ].forEach( ( type ) =>
 	registerAnswerValidator( type, ( root ) =>
 		Boolean( root.querySelector( '[data-touched]' ) )

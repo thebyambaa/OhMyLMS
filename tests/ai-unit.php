@@ -157,7 +157,7 @@ check( Feedback::describe_response( $drop, array( '1' => 'falls' ) ) === '1 = fa
 
 // ---- Lesson stages ----
 foreach ( array( 'single-choice', 'matching', 'dropdown-blanks', 'categorize', 'true-false' ) as $type ) { check( Selector::stage( $type ) === 'recognize', "$type recognises" ); }
-foreach ( array( 'reorder', 'build-expression', 'number-line', 'grid-build', 'fill-in-the-blank' ) as $type ) { check( Selector::stage( $type ) === 'guided', "$type is guided" ); }
+foreach ( array( 'reorder', 'build-expression', 'number-line', 'grid-build', 'inequality-line', 'move-shape', 'fill-in-the-blank' ) as $type ) { check( Selector::stage( $type ) === 'guided', "$type is guided" ); }
 foreach ( array( 'numerical', 'expression', 'multi-blank', 'structured' ) as $type ) { check( Selector::stage( $type ) === 'produce', "$type produces" ); }
 $plan = array_map( static function ( $n ) { return Selector::stage_for( $n, 9 ); }, range( 0, 8 ) );
 check( $plan === array( 'recognize', 'recognize', 'recognize', 'guided', 'guided', 'guided', 'produce', 'produce', 'produce' ), 'nine questions are three and three and three: ' . implode( ',', $plan ) );

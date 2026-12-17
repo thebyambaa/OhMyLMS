@@ -82,7 +82,7 @@ Player: `assets/js/interactive-controls.js` upgrades the native controls and als
 Tests: `php tests/cas-unit.php` and the CAS section of `php tests/assessment-unit.php`.
 ### Visual and manipulative types
 
-Eight types answer with a few numbers that the learner sets by dragging or tapping. Rules live in `includes/Assessment/Visual.php` (delegated from `Interactive`); the widgets are in `assets/js/interactive-visual.js`, registered with `window.OhMyLMSInteractive.register( type, { build( root, config ) } )`. The server renders an empty shell (`templates/single-lesson/quiz-loop/visual.php`) carrying only the public configuration in `data-config`; the widget writes hidden fields named `attempt[a][quiz_question][q][key]`.
+Ten types answer with a few numbers that the learner sets by dragging or tapping. Rules live in `includes/Assessment/Visual.php` (delegated from `Interactive`); the widgets are in `assets/js/interactive-visual.js`, registered with `window.OhMyLMSInteractive.register( type, { build( root, config ) } )`. The server renders an empty shell (`templates/single-lesson/quiz-loop/visual.php`) carrying only the public configuration in `data-config`; the widget writes hidden fields named `attempt[a][quiz_question][q][key]`.
 
 | Type | Learner does | Answer posted | Graded |
 | --- | --- | --- | --- |
@@ -94,8 +94,10 @@ Eight types answer with a few numbers that the learner sets by dragging or tappi
 | `fill-level` | Sets a vertical slider; a jug fills | `value` | within `tolerance`, default one minor tick |
 | `build-chart` | Drags or keys each bar to a height | one value per bar id | each bar equals its `values` entry; `show_table` shows the data above the chart |
 | `grid-build` | Taps or paints squares | `r2c3`, … | `area`, `perimeter`, `rectangle`, `connected` conditions; `show_measures` shows the live area and perimeter |
+| `inequality-line` | Drags the two ends of a line and picks ○, ● or "goes on" for each | `low`, `high` (a number or `none`), `low_end`, `high_end` (`open` or `closed`) | both places and both circles exactly; an empty `low` or `high` in the settings means the line goes on forever |
+| `move-shape` | Drags, turns and flips a shape on a coordinate grid | `points` (`x,y;x,y;…`) | the shape covers the image of `points` under `move` (`translate`, `reflect` or `rotate`), whichever way it got there (`MoveShape.php`) |
 
-Every widget works with pointer, touch and keyboard, and the required-answer check passes once a widget has been touched (`data-touched`). The editor previews each question with the same script the learners get; `AdminAssets` loads it on the plugin's admin screens. To add a type: a case in `Visual`, a `build` function, and an editor in `question-editor/VisualEditors.jsx`.
+Every widget works with pointer, touch and keyboard, and the required-answer check passes once a widget has been touched (`data-touched`). The editor previews each question with the same script the learners get; `AdminAssets` loads it on the plugin's admin screens. `show_guide` in a `move-shape` question draws the mirror line or the centre; the learner view carries neither unless it is on. These two types have no enlargement, cannot be a part of a `structured` question, and are not printable yet. To add a type: a case in `Visual`, a `build` function, and an editor in `question-editor/VisualEditors.jsx`.
 
 ### Graphing, labelling and hotspots
 

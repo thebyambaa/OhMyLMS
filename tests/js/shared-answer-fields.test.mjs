@@ -62,6 +62,8 @@ const scope = {
 	FillLevelEditor: 'FillLevel',
 	BuildChartEditor: 'BuildChart',
 	GridBuildEditor: 'GridBuild',
+	InequalityLineEditor: 'InequalityLine',
+	MoveShapeEditor: 'MoveShape',
 	ExtendedEditor: 'extended',
 	ExtensionBoundary: 'extension-boundary',
 	isExtendedType,

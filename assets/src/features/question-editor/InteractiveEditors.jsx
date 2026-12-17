@@ -41,6 +41,8 @@ const VISUAL_TYPES = [
 	'fill-level',
 	'build-chart',
 	'grid-build',
+	'inequality-line',
+	'move-shape',
 ];
 
 /**
