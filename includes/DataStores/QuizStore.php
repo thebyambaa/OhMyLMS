@@ -271,6 +271,18 @@ class QuizStore extends DataStore {
 		$filtered_questions = array();
 		$pins               = get_post_meta( $quiz_id, '_ohmylms_version_pins', true );
 		$bank_ready         = \OhMyLMS\Assessment\Schema::ready();
+		if ( 'references' === $return_type ) {
+			// Preview reads the selected versions separately. Avoid loading every authoring field.
+			$can_pin = $bank_ready && \OhMyLMS\QuestionBank\AccessPolicy::can_edit_quiz( $quiz_id ) && is_array( $pins );
+			foreach ( (array) $questions as $question ) {
+				$id                   = (int) $question->question_id;
+				$filtered_questions[] = array(
+					'id'                => $id,
+					'pinned_version_id' => $can_pin ? (int) ( $pins[ $id ] ?? 0 ) : 0,
+				);
+			}
+			return $filtered_questions;
+		}
 		if ( $questions ) {
 			foreach ( $questions as $question ) {
 				$question_obj = ohmylms_get_question( $question->question_id );

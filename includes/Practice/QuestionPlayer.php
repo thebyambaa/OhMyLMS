@@ -467,6 +467,7 @@ final class QuestionPlayer {
 				continue;
 			}
 			ob_start();
+			\OhMyLMS\Assessment\QuestionGuide::render( $view['settings']['type'] );
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- The shared renderer escapes text and intentionally returns native answer inputs.
 			echo '<div class="ohmylms-question-player-prompt">' . \OhMyLMS\Assessment\InlineBlanks::render( $view, array( 'id' => (int) $session['id'] ) ) . '</div>';
 			echo '<div class="ohmylms-question-player-description">' . wp_kses_post( $view['description'] ) . '</div>';

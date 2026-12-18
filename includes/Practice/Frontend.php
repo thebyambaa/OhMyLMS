@@ -588,6 +588,7 @@ final class Frontend {
 			wp_localize_script( 'ohmylms-inline-check', 'ohmylmsInlineCheck', Inline::client_config() );
 		}
 		\OhMyLMS\Assessment\Interactive::enqueue();
+		\OhMyLMS\Assessment\QuestionGuide::enqueue();
 		wp_enqueue_style( 'ohmylms-instruction', plugins_url( 'assets/css/instruction.css', OHMYLMS_FILE ), array(), OHMYLMS_VERSION );
 		wp_enqueue_script( 'ohmylms-practice', plugins_url( 'assets/js/practice.js', OHMYLMS_FILE ), array( 'ohmylms-inline-check', 'ohmylms-interactive-visual' ), (string) filemtime( OHMYLMS_DIR . '/assets/js/practice.js' ), true );
 		wp_enqueue_style( 'ohmylms-quiz-a11y', plugins_url( 'assets/css/quiz-a11y.css', OHMYLMS_FILE ), array(), OHMYLMS_VERSION );
@@ -745,10 +746,10 @@ final class Frontend {
 			</div>
 			<?php if ( ! $autostart ) : ?>
 			<p class="ohmylms-practice-entry"><?php /* translators: %d: maximum questions in a new session from the current authorized pool. */ echo esc_html( sprintf( _n( 'Up to %d question in a new session.', 'Up to %d questions in a new session.', $practice_available, 'ohmylms' ), $practice_available ) ); ?> <?php esc_html_e( 'Check each answer for feedback. You can leave and resume on this device; unanswered work is not submitted.', 'ohmylms' ); ?>
-			<?php
-			if ( 'lesson' === $attributes['style'] ) :
-				?>
-				<?php esc_html_e( 'Missed questions may return for review.', 'ohmylms' ); ?><?php endif; ?></p>
+				<?php
+				if ( 'lesson' === $attributes['style'] ) :
+					?>
+					<?php esc_html_e( 'Missed questions may return for review.', 'ohmylms' ); ?><?php endif; ?></p>
 			<?php endif; ?>
 			<noscript><p><?php esc_html_e( 'Enable JavaScript to start or resume practice.', 'ohmylms' ); ?></p></noscript>
 			<?php

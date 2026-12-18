@@ -411,3 +411,30 @@ test( 'paper submission confirms optional blanks and cancellation preserves answ
 	player.actions.submit( event );
 	assert.equal( context.submitting, true );
 } );
+
+test( 'resume checks the quiz once per batch and ignores queued work after unmount', async () => {
+	const root = new EventTarget();
+	let scans = 0;
+	root.querySelectorAll = () => {
+		scans++;
+		return [];
+	};
+	const context = { layout: 'one_question_per_page' };
+	const player = createQuizPlayer( {
+		getElement: () => ( { ref: root } ),
+		getContext: () => context,
+		withScope: ( callback ) => callback,
+		withSyncEvent: ( callback ) => callback,
+		emit: () => true,
+	} );
+	const unmount = player.callbacks.mount();
+	for ( let index = 0; index < 100; index++ ) {
+		root.dispatchEvent( new Event( 'ohmylms:answer-restored' ) );
+	}
+	await Promise.resolve();
+	assert.equal( scans, 2 );
+	root.dispatchEvent( new Event( 'ohmylms:answer-restored' ) );
+	unmount();
+	await Promise.resolve();
+	assert.equal( scans, 2 );
+} );

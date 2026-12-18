@@ -588,6 +588,9 @@
 		} );
 		var form = el( 'form', { class: 'ohmylms-practice-question' } );
 		var controls = el( 'div', { class: 'ohmylms-practice-controls' } );
+		if ( view.guide ) {
+			form.appendChild( el( 'div', { html: view.guide } ) );
+		}
 		if ( ! view.inline_blanks )
 			form.appendChild(
 				el( 'p', { class: 'the-question', html: view.name } )

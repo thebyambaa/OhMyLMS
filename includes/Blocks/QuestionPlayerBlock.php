@@ -159,6 +159,7 @@ final class QuestionPlayerBlock {
 			return '<p><a href="' . esc_url( wp_login_url( get_permalink( $post_id ) ) ) . '">' . esc_html__( 'Log in to play these questions.', 'ohmylms' ) . '</a></p>';
 		}
 		Interactive::enqueue();
+		\OhMyLMS\Assessment\QuestionGuide::enqueue();
 		\OhMyLMS\Extensions\Interactivity::enqueue( 'ohmylms/question-player' );
 		\OhMyLMS\Extensions\Interactivity::enqueue( 'ohmylms/questions' );
 		wp_enqueue_style( 'ohmylms-question-player', plugins_url( 'assets/css/question-player.css', OHMYLMS_FILE ), array( 'ohmylms-interactive' ), (string) filemtime( OHMYLMS_DIR . '/assets/css/question-player.css' ) );

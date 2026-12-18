@@ -362,8 +362,18 @@ export function mountPlayer( root ) {
 		const bar = document.createElement( 'progress' );
 		bar.max = items.length;
 		bar.setAttribute( 'aria-label', __( 'Question progress', 'ohmylms' ) );
-		form.append( progress, bar );
-		const questions = items.map( ( question, index ) => {
+		const required = element(
+			'span',
+			__( 'Required', 'ohmylms' ),
+			'ohmylms-question-player-required'
+		);
+		form.append( progress, required, bar );
+		/** @type {HTMLElement[]} */
+		const questions = [];
+		let mathRequested = false;
+		/** @param {number} index Question to mount on its first visit. */
+		const createQuestion = ( index ) => {
+			const question = items[ index ];
 			const article = document.createElement( 'article' );
 			article.className = 'ohmylms-question-player-question';
 			article.tabIndex = -1;
@@ -379,14 +389,38 @@ export function mountPlayer( root ) {
 			);
 			// HTML comes exclusively from the authorized server's learner-safe question renderer.
 			article.innerHTML = question.html;
-			form.append( article );
+			form.insertBefore( article, navigation );
 			window.OhMyLMSInteractive?.enhance( article );
 			const cleanup = mountQuestion( article, question.type, {} );
 			if ( cleanup ) {
 				cleanups.push( cleanup );
 			}
+			// The runtime observes document.body, including later questions.
+			if (
+				! mathRequested &&
+				mathEnabled() &&
+				( article.querySelector(
+					'input.ohmylms-expression-input,input[data-ohmylms-math-input]'
+				) ||
+					/\[\[ohmylms-math:|\\[([]|\$\S/.test(
+						article.textContent
+					) )
+			) {
+				mathRequested = true;
+				loadMath().catch( () => {
+					mathRequested = false;
+					if ( form.isConnected ) {
+						message(
+							__(
+								'Math controls could not load. Reload the page to retry.',
+								'ohmylms'
+							)
+						);
+					}
+				} );
+			}
 			return article;
-		} );
+		};
 		let page = 0;
 		const navigation = document.createElement( 'div' );
 		navigation.className = 'ohmylms-question-player-navigation';
@@ -430,12 +464,16 @@ export function mountPlayer( root ) {
 		 * @param {boolean} [focus] Move focus to it.
 		 */
 		const show = ( index, focus = true ) => {
-			page = Math.max( 0, Math.min( questions.length - 1, index ) );
-			questions.forEach( ( question, position ) => {
-				question.hidden = position !== page;
-			} );
+			if ( questions[ page ] && index !== page ) {
+				questions[ page ].hidden = true;
+			}
+			page = Math.max( 0, Math.min( items.length - 1, index ) );
+			if ( items[ page ] ) {
+				questions[ page ] ??= createQuestion( page );
+				questions[ page ].hidden = false;
+			}
 			previous.disabled = page === 0;
-			next.hidden = page === questions.length - 1;
+			next.hidden = page === items.length - 1;
 			submit.hidden = ! next.hidden;
 			progress.textContent = sprintf(
 				/* translators: 1: current question, 2: question count. */ __(
@@ -443,8 +481,9 @@ export function mountPlayer( root ) {
 					'ohmylms'
 				),
 				page + 1,
-				questions.length
+				items.length
 			);
+			required.hidden = ! items[ page ]?.required;
 			bar.value = page + 1;
 			if ( focus ) {
 				questions[ page ]?.focus();
@@ -454,28 +493,15 @@ export function mountPlayer( root ) {
 		form.append( navigation );
 		form.addEventListener( 'submit', ( event ) => {
 			event.preventDefault();
+			if ( page < items.length - 1 ) {
+				next.click();
+				return;
+			}
 			if ( items.every( ( question, index ) => valid( index ) ) ) {
 				request( 'submit', form );
 			}
 		} );
 		stage.append( form );
-		if ( mathEnabled() ) {
-			loadMath()
-				.then( ( math ) => {
-					const cleanup = math.mount( form );
-					if ( typeof cleanup === 'function' ) {
-						cleanups.push( cleanup );
-					}
-				} )
-				.catch( () =>
-					message(
-						__(
-							'Math controls could not load. Reload the page to retry.',
-							'ohmylms'
-						)
-					)
-				);
-		}
 		show( 0 );
 	};
 	start.addEventListener( 'click', () => request( 'start' ) );

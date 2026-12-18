@@ -507,7 +507,22 @@ export function createQuizPlayer( {
 					}, 250 );
 				}
 				scanAnswered( root, c );
-				const restored = withScope( () => scanAnswered( root, c ) );
+				// Resume dispatches one event per saved answer in the same task.
+				const refresh = withScope( () => scanAnswered( root, c ) );
+				let queued = false;
+				let disposed = false;
+				const restored = () => {
+					if ( queued ) {
+						return;
+					}
+					queued = true;
+					queueMicrotask( () => {
+						queued = false;
+						if ( ! disposed ) {
+							refresh();
+						}
+					} );
+				};
 				root.addEventListener?.(
 					'ohmylms:answer-restored',
 					restored,
@@ -516,13 +531,14 @@ export function createQuizPlayer( {
 				// Matching and reorder change hidden fields, not inputs, and announce it themselves.
 				root.addEventListener?.(
 					'ohmylms:question-answer-changed',
-					restored
+					refresh
 				);
 				roots.set( root, true );
 				emit( root, 'quiz-mounted', {
 					quizId: c.quizId,
 				} );
 				return () => {
+					disposed = true;
 					clearInterval( timer );
 					root.removeEventListener?.(
 						'ohmylms:answer-restored',
@@ -531,7 +547,7 @@ export function createQuizPlayer( {
 					);
 					root.removeEventListener?.(
 						'ohmylms:question-answer-changed',
-						restored
+						refresh
 					);
 					roots.delete( root );
 					emit( root, 'quiz-unmounted', {

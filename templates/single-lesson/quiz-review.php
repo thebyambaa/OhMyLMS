@@ -41,6 +41,7 @@ $verdict_labels  = array(
 	'correct'    => __( 'Correct', 'ohmylms' ),
 	'partial'    => __( 'Partly correct', 'ohmylms' ),
 	'incorrect'  => __( 'Incorrect', 'ohmylms' ),
+	'completed'  => __( 'Completed · Ungraded', 'ohmylms' ),
 	'pending'    => __( 'Waiting for your teacher to mark this', 'ohmylms' ),
 	'unanswered' => __( 'Not answered', 'ohmylms' ),
 	'ungraded'   => __( 'Not marked', 'ohmylms' ),
@@ -102,6 +103,8 @@ $stamp           = static function ( $row ) {
 					'pending'    => _n_noop( '%d awaiting review', '%d awaiting review', 'ohmylms' ),
 					/* translators: %d: number of questions */
 					'unanswered' => _n_noop( '%d not answered', '%d not answered', 'ohmylms' ),
+					/* translators: %d: number of completed ungraded activities. */
+					'completed'  => _n_noop( '%d ungraded activity', '%d ungraded activities', 'ohmylms' ),
 				);
 				foreach ( $count_labels as $key => $noop ) :
 					if ( empty( $summary['counts'][ $key ] ) ) {

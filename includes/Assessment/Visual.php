@@ -284,9 +284,51 @@ final class Visual {
 	 *
 	 * @param string $type   Question type.
 	 * @param array  $answer Stored answer.
+	 * @param array  $s      Frozen question settings.
 	 * @return string[]|null Lines, or null when the stored values are readable as they are.
 	 */
-	public static function given( $type, array $answer ) {
+	public static function given( $type, array $answer, array $s = array() ) {
+		if ( ! $answer ) {
+			return array();
+		}
+		switch ( $type ) {
+			case 'number-line':
+			case 'fill-level':
+				return is_scalar( $answer['value'] ?? null ) ? array( trim( $answer['value'] . ' ' . ( $s['unit'] ?? '' ) ) ) : array();
+			case 'set-clock':
+				return isset( $answer['h'], $answer['m'] ) ? array( sprintf( '%d:%02d', $answer['h'], $answer['m'] ) ) : array();
+			case 'shade-model':
+				$parts = max( 1, (int) ( $s['parts'] ?? 8 ) );
+				return array( sprintf( '%d / %d', count( self::cells( $answer, $parts ) ), $parts ) );
+			case 'count-blocks':
+			case 'make-amount':
+				$view  = self::public_view( $type, $s );
+				$total = 0;
+				$terms = array();
+				foreach ( $view['places'] ?? $view['denominations'] as $key ) {
+					$unit  = self::PLACES[ $key ] ?? $key;
+					$count = (int) ( $answer[ isset( self::PLACES[ $key ] ) ? $key : 'd' . $key ] ?? 0 );
+					if ( $count ) {
+						$terms[] = $count . ' × ' . $unit;
+						$total  += $count * $unit;
+					}
+				}
+				return array( trim( ( $terms ? implode( ' + ', $terms ) . ' = ' : '' ) . $total . ' ' . ( $view['symbol'] ?? '' ) ) );
+			case 'build-chart':
+				$lines = array();
+				foreach ( self::public_view( $type, $s )['categories'] as $category ) {
+					$value = $answer[ $category['id'] ] ?? null;
+					if ( is_scalar( $value ) ) {
+						$lines[] = $category['label'] . ' = ' . $value;
+					}
+				}
+				return $lines;
+			case 'grid-build':
+				$view    = self::public_view( $type, $s );
+				$squares = self::squares( $answer, $view['rows'], $view['cols'] );
+				/* translators: %d: number of selected squares. */
+				return array( sprintf( __( 'Area in squares: %d', 'ohmylms' ), count( $squares ) ) );
+		}
 		if ( 'move-shape' === $type ) {
 			$points = MoveShape::parse( $answer['points'] ?? '' );
 			return $points ? array( MoveShape::text( $points ) ) : array();

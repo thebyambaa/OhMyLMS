@@ -20,7 +20,8 @@
 		window.ohmylmsNumberPad || {}
 	);
 	var touch =
-		!! window.matchMedia && window.matchMedia( '(pointer: coarse)' ).matches;
+		!! window.matchMedia &&
+		window.matchMedia( '(pointer: coarse)' ).matches;
 	var pad = null;
 	var target = null;
 
@@ -177,8 +178,19 @@
 
 	// Practice and previews draw their questions later.
 	scan( document );
-	new window.MutationObserver( function () {
-		scan( document );
+	new window.MutationObserver( function ( records ) {
+		records.forEach( function ( record ) {
+			record.addedNodes.forEach( function ( node ) {
+				if ( node.nodeType !== 1 || ! node.isConnected ) {
+					return;
+				}
+				if ( node.matches( FIELDS ) ) {
+					prepare( node );
+				} else if ( node.childElementCount ) {
+					scan( node );
+				}
+			} );
+		} );
 		if ( target && ! target.isConnected ) {
 			close();
 		}
