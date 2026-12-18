@@ -491,9 +491,10 @@ export function registerMultipleChoiceBlock( LessonEdit ) {
 	}
 	/** @param {Data} props Block edit properties. */
 	function Edit( props ) {
+		const standalone = props.context?.postType === 'ohmylms-question';
 		const blockProps = useBlockProps( {
 			className: `ohmylms-shared-choice-block${
-				props.isSelected ? '' : ' is-collapsed'
+				props.isSelected || standalone ? '' : ' is-collapsed'
 			}`,
 			contentEditable: false,
 		} );

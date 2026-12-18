@@ -351,13 +351,13 @@
 }
 
 .ohmylms-choice-card :where(.is-matching) .ohmylms-shared-answer-row {
-	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) repeat(3, 28px);
+	grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr) repeat(3, 28px);
 }
 
 .ohmylms-choice-card
 	:where(.is-matching)
 	.ohmylms-rich-content-control:where(:nth-of-type(2)) {
-	grid-column: 2;
+	grid-column: 3;
 	grid-row: 1;
 }
 
@@ -724,12 +724,6 @@
 
 /* stylelint-enable color-no-hex */
 
-.ohmylms-choice-card .is-reorder .ohmylms-shared-answer-row::before {
-	counter-increment: ohmylms-order;
-	color: var(--oml-muted);
-	content: counter(ohmylms-order) ".";
-	font-size: 12px;
-}
 
 .ohmylms-choice-card .ohmylms-interactive-row[open] > summary {
  margin-bottom: 12px;
@@ -1016,4 +1010,90 @@
 
 .ohmylms-question-skills {
 	margin-bottom: 16px;
+}
+
+/* Choice, matching and reorder answers are edited as the tiles learners see: a bordered tile per
+   answer, the correct one tinted, matching pairs joined by an arrow, ordering numbered. */
+
+/* stylelint-disable color-no-hex -- The editor canvas does not load the admin colour tokens, so the tiles carry their own fallbacks. */
+.ohmylms-shared-choice-block .ohmylms-choice-card {
+	--ohmylms-tile-border: var(--oml-border, #c3c4c7);
+	--ohmylms-tile-surface: var(--oml-surface, #fff);
+	--ohmylms-tile-accent: var(--oml-primary, var(--wp-admin-theme-color, #3858e9));
+	--ohmylms-tile-correct: var(--oml-success, #1a7f37);
+	--ohmylms-tile-subtle: var(--oml-subtle, #f0f0f1);
+	--ohmylms-tile-muted: var(--oml-muted, #646970);
+	--ohmylms-tile-ink: var(--oml-heading, #1d2327);
+}
+/* stylelint-enable color-no-hex */
+.ohmylms-choice-card :where(.is-single-choice, .is-multiple-choice, .is-true-false, .is-matching, .is-reorder) {
+	gap: 8px;
+	counter-reset: ohmylms-order;
+}
+
+.ohmylms-shared-choice-block .ohmylms-choice-card .ohmylms-shared-answers:is(.is-single-choice, .is-multiple-choice, .is-true-false, .is-matching, .is-reorder) .ohmylms-shared-answer-row {
+	padding: 6px 10px;
+	border: 1px solid var(--ohmylms-tile-border);
+	border-radius: 10px;
+	background: var(--ohmylms-tile-surface);
+	transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+
+.ohmylms-shared-choice-block .ohmylms-choice-card .ohmylms-shared-answers .ohmylms-shared-answer-row:is(:hover, :focus-within) {
+	border-color: var(--ohmylms-tile-accent);
+	box-shadow: 0 1px 5px color-mix(in srgb, var(--ohmylms-tile-ink) 14%, transparent);
+}
+
+.ohmylms-choice-card .ohmylms-shared-answers:where(.is-single-choice, .is-multiple-choice, .is-true-false) .ohmylms-shared-answer-row:has(.ohmylms-shared-answer-correct:checked) {
+	border-color: var(--ohmylms-tile-correct);
+	background: color-mix(in srgb, var(--ohmylms-tile-correct) 9%, var(--ohmylms-tile-surface));
+	box-shadow: inset 0 0 0 1px var(--ohmylms-tile-correct);
+}
+
+.ohmylms-choice-card .ohmylms-shared-answers .ohmylms-rich-content-control > [role="textbox"] {
+	min-height: 32px;
+	padding: 4px 6px;
+	border-color: transparent;
+	background: transparent;
+}
+
+.ohmylms-choice-card .ohmylms-shared-answers .ohmylms-rich-content-control > [role="textbox"]:hover {
+	border-color: var(--ohmylms-tile-border);
+}
+
+/* Matching: item on the left, its match on the right, joined by an arrow. */
+.ohmylms-choice-card :where(.is-matching) .ohmylms-shared-answer-row::after {
+	content: "\2192";
+	grid-column: 2;
+	grid-row: 1;
+	justify-self: center;
+	color: var(--ohmylms-tile-muted);
+	font-size: 18px;
+}
+
+/* Ordering: a numbered badge before each item, the answer key reading top to bottom. */
+.ohmylms-choice-card :where(.is-reorder) .ohmylms-shared-answer-row::before {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	background: var(--ohmylms-tile-subtle);
+	color: var(--ohmylms-tile-ink);
+	content: counter(ohmylms-order);
+	counter-increment: ohmylms-order;
+	font-size: 12px;
+	font-weight: 700;
+}
+
+/* "Add answer" reads as an empty tile waiting for text. */
+.ohmylms-choice-card .ohmylms-shared-answers:where(.is-single-choice, .is-multiple-choice, .is-matching, .is-reorder) > .components-button:not(:disabled) {
+	justify-self: stretch;
+	width: auto;
+	height: 36px;
+	margin: 0;
+	border: 1px dashed var(--ohmylms-tile-border);
+	border-radius: 10px;
+	color: var(--ohmylms-tile-accent);
 }
