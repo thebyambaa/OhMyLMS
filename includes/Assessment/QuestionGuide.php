@@ -415,6 +415,20 @@ final class QuestionGuide {
 					__( 'Select the answer you want as it floats past.', 'ohmylms' ),
 					'M12 8C1 2 2 21 9 21h6c7 0 8-19-3-13zM12 8q0-6 6-6-1 5-6 6M2 4h5',
 				);
+			case 'graded-reader':
+				return array(
+					'write',
+					__( 'Read the passage', 'ohmylms' ),
+					__( 'Read at your own pace. Use the passage to answer the questions below it.', 'ohmylms' ),
+					'M3 4h5q4 0 4 3q0-3 4-3h5v15h-5q-4 0-4 2q0-2-4-2H3zM12 7v14',
+				);
+			case 'example-number':
+				return array(
+					'math',
+					__( 'Enter a number', 'ohmylms' ),
+					__( 'Type your answer in the number field. Use a decimal point if needed.', 'ohmylms' ),
+					'M10 3L6 21M18 3l-4 18M4 9h17M3 15h17',
+				);
 			case 'custom-type':
 				return array(
 					'write',

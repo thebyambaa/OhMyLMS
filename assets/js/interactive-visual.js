@@ -16,6 +16,14 @@
 	var setAnswer = host.util.setAnswer;
 	var NS = 'http://www.w3.org/2000/svg';
 
+	// Reuse each widget's own drawing functions and closure state on resume.
+	function resume( root, render ) {
+		root.addEventListener( 'ohmylms:restore-widget', function ( event ) {
+			render( event.detail );
+			event.preventDefault();
+		} );
+	}
+
 	function svg( tag, attrs, kids ) {
 		var node = document.createElementNS( NS, tag );
 		Object.keys( attrs || {} ).forEach( function ( name ) {
@@ -167,6 +175,11 @@
 			var ghost = svg( 'circle', { r: 11, cy: 50, class: 'ohmylms-vis-ghost', visibility: 'hidden' } );
 			s.insertBefore( ghost, point );
 			var readout = el( 'p', { class: 'ohmylms-vis-readout', 'aria-live': 'polite', text: tr( 'Your answer: not placed yet', 'ohmylms' ) } );
+			resume( root, function ( answer ) {
+				if ( Number.isFinite( Number( answer.value ) ) ) {
+					place( Number( answer.value ) );
+				}
+			} );
 			function place( next ) {
 				value = round( clamp( next, min, max ) );
 				point.setAttribute( 'cx', xOf( value ) );
@@ -243,6 +256,13 @@
 				setAnswer( root, 'c' + index, on[ index ] ? '1' : null );
 				sync();
 			}
+			resume( root, function ( answer ) {
+				s.querySelectorAll( '.ohmylms-vis-cell' ).forEach( function ( cell, index ) {
+					if ( answer[ 'c' + index ] === '1' ) {
+						toggle( index, cell );
+					}
+				} );
+			} );
 			for ( var i = 0; i < parts; i++ ) {
 				var shapeNode;
 				if ( shape === 'circle' ) {
@@ -317,6 +337,12 @@
 					setAnswer( root, place, String( counts[ place ] ) );
 					sync();
 				}
+				resume( root, function ( answer ) {
+					var count = Number( answer[ place ] );
+					if ( Number.isInteger( count ) ) {
+						update( count );
+					}
+				} );
 				var minus = el( 'button', { type: 'button', class: 'ohmylms-tile ohmylms-key', 'aria-label': 'Remove one ' + place, text: '−' } );
 				var plus = el( 'button', { type: 'button', class: 'ohmylms-tile ohmylms-key', 'aria-label': 'Add one ' + place, text: '+' } );
 				minus.addEventListener( 'click', function () {
@@ -345,6 +371,14 @@
 	host.register( 'set-clock', {
 		build: function ( root, c ) {
 			var snap = Number( c.snap ) || 1;
+			resume( root, function ( answer ) {
+				var time = ( Number( answer.h ) % 12 ) * 60 + Number( answer.m );
+				if ( Number.isInteger( time ) && time >= 0 && time < 720 ) {
+					root.dataset.touched = '1';
+					minutes = time;
+					draw();
+				}
+			} );
 			var minutes = 0; // 0..719 on the 12-hour face
 			var s = svg( 'svg', { viewBox: '0 0 220 220', class: 'ohmylms-vis-svg ohmylms-vis-clock', role: 'group', 'aria-label': 'Clock' } );
 			s.style.maxWidth = '320px';
@@ -474,6 +508,13 @@
 				} );
 				purse.appendChild( bill );
 			} );
+			resume( root, function ( answer ) {
+				denominations.forEach( function ( d ) {
+					var n = Number( answer[ 'd' + d ] );
+					counts[ d ] = Number.isInteger( n ) ? clamp( n, 0, 99 ) : 0;
+				} );
+				sync();
+			} );
 			root.appendChild( purse );
 			root.appendChild( tray );
 			root.appendChild( total );
@@ -517,6 +558,10 @@
 			input.addEventListener( 'input', function () {
 				draw();
 				setAnswer( root, 'value', round( Number( input.value ) ) );
+			} );
+			resume( root, function ( answer ) {
+				input.value = answer.value;
+				draw();
 			} );
 			root.appendChild( el( 'div', { class: 'ohmylms-jug-row' }, [ input, s ] ) );
 			root.appendChild( readout );
@@ -579,6 +624,12 @@
 					draw();
 					setAnswer( root, category.id, value );
 				}
+				resume( root, function ( answer ) {
+					var height = Number( answer[ category.id ] );
+					if ( Number.isFinite( height ) ) {
+						set( height );
+					}
+				} );
 				drag( control, s, function ( p ) {
 					set( ( ( bottom - p.y ) / ( bottom - top ) ) * max );
 				} );
@@ -672,6 +723,15 @@
 			}
 			document.addEventListener( 'pointerup', function () {
 				painting = null;
+			} );
+			resume( root, function ( answer ) {
+				Array.from( grid.children ).forEach( function ( cell, index ) {
+					var row = Math.floor( index / cols );
+					var column = index % cols;
+					if ( answer[ 'r' + row + 'c' + column ] === '1' ) {
+						set( row, column, cell, true );
+					}
+				} );
 			} );
 			root.appendChild( grid );
 			if ( measures ) {
@@ -770,6 +830,17 @@
 				} );
 				draw();
 			}
+			resume( root, function ( answer ) {
+				[ 'low', 'high' ].forEach( function ( key ) {
+					var end = ends[ key ];
+					end.on = answer[ key ] !== 'none';
+					end.closed = answer[ key + '_end' ] === 'closed';
+					if ( end.on && Number.isFinite( Number( answer[ key ] ) ) ) {
+						end.value = clamp( Number( answer[ key ] ), min, max );
+					}
+				} );
+				draw();
+			} );
 			function place( key, value ) {
 				var next = snapTo( value );
 				// The two ends never cross or meet.
@@ -969,6 +1040,18 @@
 				rel = settle( points );
 				centre = [ low( points, 0 ) + size( points, 0 ) / 2, low( points, 1 ) + size( points, 1 ) / 2 ];
 			}
+			resume( root, function ( answer ) {
+				var saved = String( answer.points ).split( ';' ).map( function ( pair ) {
+					return pair.split( ',' ).map( Number );
+				} );
+				if ( saved.length === points.length && saved.every( function ( pair ) {
+					return pair.length === 2 && pair.every( Number.isFinite );
+				} ) ) {
+					rel = settle( saved );
+					centre = [ low( saved, 0 ) + size( saved, 0 ) / 2, low( saved, 1 ) + size( saved, 1 ) / 2 ];
+					draw();
+				}
+			} );
 			function moveTo( across, up ) {
 				centre = [ across + size( rel, 0 ) / 2, up + size( rel, 1 ) / 2 ];
 				centre = [ corner( 0 ) + size( rel, 0 ) / 2, corner( 1 ) + size( rel, 1 ) / 2 ];

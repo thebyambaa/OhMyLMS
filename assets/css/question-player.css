@@ -21,7 +21,7 @@
 	margin: 24px 0;
 	padding: clamp(16px, 3vw, 32px);
 	border: 1px solid var(--oml-border);
-	border-radius: 16px;
+	border-radius: var(--oml-radius-card);
 	background: var(--oml-surface);
 	color: var(--oml-heading);
 }
@@ -34,7 +34,7 @@
 .ohmylms-question-player button {
 	padding: 10px 18px;
 	border: 1px solid var(--oml-primary);
-	border-radius: 8px;
+	border-radius: var(--oml-radius-control);
 	background: var(--oml-surface);
 	color: var(--oml-primary-hover);
 	cursor: pointer;
@@ -55,7 +55,7 @@
 	min-width: 0;
 	overflow-wrap: anywhere;
 	line-height: 1.55;
-	padding: 24px 0;
+	padding: clamp(14px, 3vw, 24px) 0;
 }
 
 .ohmylms-question-player button:focus-visible,
@@ -70,7 +70,7 @@
 	max-width: 100%;
 	padding: 10px;
 	border: 1px solid var(--oml-border);
-	border-radius: 6px;
+	border-radius: var(--oml-radius-control);
 }
 
 .ohmylms-question-player-question img {
@@ -81,7 +81,7 @@
 .ohmylms-question-player .single-option {
 	min-height: 48px;
 	box-sizing: border-box;
-	border-radius: 12px;
+	border-radius: var(--oml-radius-control);
 	display: flex;
 	align-items: center;
 	gap: 12px;
@@ -118,14 +118,17 @@
 
 .ohmylms-question-player-preview {
 	padding: 12px;
-	border-radius: 8px;
+	border-radius: var(--oml-radius-control);
 	background: var(--oml-subtle);
 	color: var(--oml-heading);
 }
 
 .ohmylms-question-player-prompt,
 .ohmylms-question-player-score {
-	font-size: 1.2em;
+	margin-block: 0 16px;
+	color: var(--oml-heading);
+	line-height: 1.4;
+	font-size: clamp(1.125rem, 2vw, 1.375rem);
 	font-weight: 600;
 }
 
@@ -165,7 +168,7 @@
 	min-height: 90px;
 	padding: 12px;
 	border: 1px solid var(--oml-border);
-	border-radius: 12px;
+	border-radius: var(--oml-radius-control);
 	background: var(--oml-subtle);
 	font-size: 1.3em;
 	overflow-wrap: anywhere;
@@ -290,6 +293,7 @@
 
 .ohmylms-question-player .ohmylms-question-player-start,
 .ohmylms-question-player-navigation button:not(:first-child) {
+	min-height: 46px;
 	background: var(--oml-primary);
 	color: var(--oml-on-primary);
 	font-weight: 600;

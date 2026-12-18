@@ -4,37 +4,17 @@
 	--guide-fill: var(--oml-primary-soft);
 	box-sizing: border-box;
 	width: fit-content;
+	font-family: inherit;
 	max-width: 100%;
 	margin: 0 0 16px;
 	border: 1px solid var(--oml-border);
-	border-radius: 14px;
+	border-radius: var(--oml-radius-control);
 	background: var(--oml-surface);
 	color: var(--oml-heading);
 	font-size: 0.9375rem;
 	line-height: 1.5;
 	text-align: start;
 	overflow-wrap: anywhere;
-}
-
-.ohmylms-guide[data-family="write"] {
-	--guide-accent: color-mix(in srgb, var(--oml-primary) 65%, var(--oml-danger));
-	--guide-fill: color-mix(in srgb, var(--oml-primary-soft) 65%, var(--oml-danger-soft));
-
-}
-
-.ohmylms-guide:is([data-family="game"], [data-family="puzzle"], [data-family="cards"]) {
-	--guide-accent: var(--oml-success-text, var(--oml-success));
-	--guide-fill: var(--oml-success-soft);
-}
-
-.ohmylms-guide:is([data-family="clock"], [data-family="media"]) {
-	--guide-accent: var(--oml-warning-text, var(--oml-warning));
-	--guide-fill: var(--oml-warning-soft);
-}
-
-.ohmylms-guide:is([data-family="graph"], [data-family="math"]) {
-	--guide-accent: color-mix(in srgb, var(--oml-primary) 42%, var(--oml-success-text));
-	--guide-fill: color-mix(in srgb, var(--oml-primary-soft) 42%, var(--oml-success-soft));
 }
 
 .ohmylms-guide summary {
@@ -45,7 +25,7 @@
 	padding: 4px 15px 4px 10px;
 	background: var(--guide-fill);
 	box-sizing: border-box;
-	border-radius: 13px;
+	border-radius: inherit;
 	font-weight: 600;
 	cursor: pointer;
 	list-style: none;
@@ -112,7 +92,7 @@
 .ohmylms-guide ~ .ohmylms-interactive,
 .ohmylms-practice-question .ohmylms-practice-inputs > .ohmylms-interactive {
 	border: 1px solid var(--answer-edge);
-	border-radius: 16px;
+	border-radius: var(--oml-radius-card);
 	min-width: 0;
 	max-width: 100%;
 	box-sizing: border-box;
@@ -132,6 +112,7 @@
 	overflow-wrap: anywhere;
 }
 
+.ohmylms-guide[data-kind="example-number"] ~ label input,
 .ohmylms-guide ~ input[id^="ohmylms-text-entry-"],
 .ohmylms-guide ~ .answer-type-text :is(input, textarea),
 .ohmylms-guide ~ .ohmylms-structured-question .ohmylms-text-input,
@@ -142,7 +123,7 @@
 	min-height: 46px;
 	padding: 10px 12px;
 	border: 1px solid var(--answer-edge);
-	border-radius: 10px;
+	border-radius: var(--oml-radius-control);
 	background: var(--oml-surface);
 	color: var(--oml-text);
 	font-size: 1rem;
@@ -243,7 +224,7 @@
 .ohmylms-practice-reorder li button,
 .ohmylms-guide ~ .ohmylms-puzzle .ohmylms-puzzle-toolbar button {
 	min-height: 44px;
-	border-radius: 10px;
+	border-radius: var(--oml-radius-control);
 }
 
 .ohmylms-guide ~ .ohmylms-custom-question-wrap,
@@ -264,7 +245,7 @@
 	box-sizing: border-box;
 	padding: 8px 12px;
 	border: 1px solid var(--answer-edge);
-	border-radius: 10px;
+	border-radius: var(--oml-radius-control);
 	background: var(--oml-surface);
 	color: var(--oml-text);
 	font-size: 1rem;
@@ -370,6 +351,62 @@
 
 	:is(.ohmylms-guide ~ .ohmylms-interactive, .ohmylms-practice-inputs > .ohmylms-interactive) :is(.ohmylms-key, .ohmylms-tile, .ohmylms-activity-button):active {
 		transform: scale(0.97);
+	}
+}
+
+/* Keep spatial controls (pins, grids and canvases) at their measured sizes. */
+.ohmylms-guide ~ .ohmylms-interactive :is(.ohmylms-diagram-enlarge, .ohmylms-hot-text-option, input[type="file"]),
+.ohmylms-guide ~ .quiz-reorder-options .reorder-move,
+.ohmylms-guide:is([data-kind="interactive-video"], [data-kind="draw"]) ~ .ohmylms-interactive button {
+	min-height: 44px;
+	max-width: 100%;
+	box-sizing: border-box;
+	border-radius: var(--oml-radius-control);
+}
+
+.ohmylms-guide ~ .ohmylms-interactive input[type="file"]::file-selector-button {
+	min-height: 42px;
+	padding-inline: 12px;
+	margin-inline-end: 10px;
+	border: 0;
+	background: var(--answer-fill);
+	color: var(--oml-heading);
+	font: inherit;
+	cursor: pointer;
+}
+
+.ohmylms-guide ~ :is(.ohmylms-interactive, .quiz-matching-options, .quiz-reorder-options) :is(button, select, input, textarea, [tabindex]):focus-visible {
+	outline: 3px solid var(--oml-focus);
+	outline-offset: 2px;
+}
+
+.ohmylms-guide ~ .quiz-checkbox-radio-options .single-option:has(input:checked),
+.ohmylms-guide ~ .ohmylms-extended-question .ohmylms-preview-choice:has(input:checked) {
+	background: var(--answer-fill);
+	border-color: var(--oml-primary);
+	color: var(--oml-heading);
+}
+
+.ohmylms-guide ~ .required-question {
+	color: var(--oml-danger);
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+
+	.ohmylms-guide {
+		width: 100%;
+		margin-bottom: 12px;
+	}
+
+	.ohmylms-guide summary {
+		min-height: 48px;
+	}
+
+	.ohmylms-guide ~ .ohmylms-interactive :is(audio, video, input[type="file"]) {
+		min-width: 0;
+		max-width: 100%;
 	}
 }
 

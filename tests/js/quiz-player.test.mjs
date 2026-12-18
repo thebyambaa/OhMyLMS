@@ -1,3 +1,4 @@
+import { validate } from '../../assets/interactivity/quiz-player/validation.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createQuizPlayer } from '../../assets/interactivity/quiz-player/player.js';
@@ -119,7 +120,10 @@ function fixture( overrides = {} ) {
 					};
 		},
 	} ) );
-	const root = { querySelectorAll: () => boxes };
+	const root = {
+		getElementsByClassName: () => boxes,
+		querySelectorAll: () => boxes,
+	};
 	const player = createQuizPlayer( {
 		getContext: () => context,
 		getElement: () => ( { ref: { closest: () => root } } ),
@@ -249,7 +253,10 @@ test( 'timer mount uses the injected scoped expiry and cleanup allows remounting
 	const box = {
 		querySelector: () => ( { getAttribute: () => 'single-choice' } ),
 	};
-	const root = { querySelectorAll: () => [ box ] };
+	const root = {
+		getElementsByClassName: () => [ box ],
+		querySelectorAll: () => [ box ],
+	};
 	let expired = 0;
 	const player = createQuizPlayer( {
 		getContext: () => context,
@@ -286,7 +293,10 @@ test( 'an answer change re-reads only its own question, and only in the one-ques
 		makeBox( 'three', false ),
 	];
 	const build = ( context ) => {
-		const root = { querySelectorAll: () => boxes };
+		const root = {
+			getElementsByClassName: () => boxes,
+			querySelectorAll: () => boxes,
+		};
 		root.closest = () => root;
 		return createQuizPlayer( {
 			getContext: () => context,
@@ -437,4 +447,29 @@ test( 'resume checks the quiz once per batch and ignores queued work after unmou
 	unmount();
 	await Promise.resolve();
 	assert.equal( scans, 2 );
+} );
+
+test( 'page validation reads only the requested range in a long quiz', () => {
+	const reads = [];
+	const boxes = new Proxy(
+		{ length: 1000 },
+		{
+			get( target, key ) {
+				if ( key === 'length' ) return target.length;
+				reads.push( Number( key ) );
+				return { querySelector: () => null };
+			},
+		}
+	);
+	const root = { getElementsByClassName: () => boxes };
+	const context = {
+		page: 100,
+		perPage: 3,
+		layout: 'number_of_questions_per_page',
+	};
+	assert.equal(
+		validate( root, context, true, () => false ),
+		true
+	);
+	assert.deepEqual( reads, [ 297, 298, 299 ] );
 } );

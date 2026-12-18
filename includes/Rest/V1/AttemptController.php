@@ -65,6 +65,10 @@ class AttemptController extends RestController {
 							'description'       => 'The answer: text, a number, a boolean, a list or an object; at most 64 KB when encoded.',
 							'type'              => array( 'string', 'number', 'integer', 'boolean', 'array', 'object', 'null' ),
 							'validate_callback' => array( $this, 'validate_response_size' ),
+							// REST array sanitization renumbers numeric slot IDs. Grader::sanitize handles the values in save().
+							'sanitize_callback' => static function ( $value ) {
+								return $value;
+							},
 						),
 					),
 				),

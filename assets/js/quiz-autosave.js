@@ -28,6 +28,11 @@
 		var pending = {};
 		var closed = false;
 		var held = false;
+		var dragTimer;
+		var edited = new Set();
+		var restoring = false;
+		var resuming = true;
+		var initialCards = new Set();
 		var status = document.createElement( 'span' );
 		status.className = 'ohmylms-autosave-status';
 		status.setAttribute( 'role', 'status' );
@@ -109,13 +114,19 @@
 		function send( questionId, attempt ) {
 			if ( closed || held ) return;
 			var response = collect( questionId );
+			if (
+				! pending[ questionId ] &&
+				lastSent[ questionId ] === JSON.stringify( response )
+			) {
+				return;
+			}
 			var body = JSON.stringify( {
 				question_id: Number( questionId ),
 				response: response,
 				sequence: Date.now(),
 			} );
 			setStatus( i18n.saving );
-			pending[ questionId ] = true;
+			pending[ questionId ] = body;
 			fetch( endpoint, {
 				method: 'POST',
 				credentials: 'same-origin',
@@ -131,6 +142,7 @@
 					} );
 				} )
 				.then( function ( result ) {
+					if ( closed || pending[ questionId ] !== body ) return;
 					if ( ! result.ok ) {
 						if (
 							result.data &&
@@ -151,6 +163,7 @@
 						setStatus( i18n.saved );
 				} )
 				.catch( function () {
+					if ( closed || pending[ questionId ] !== body ) return;
 					setStatus( i18n.offline );
 					var delay = Math.min(
 						30000,
@@ -171,6 +184,7 @@
 		}
 
 		function saveChanged() {
+			if ( closed || held ) return;
 			var groups = groupFields();
 			Object.keys( groups ).forEach( function ( questionId ) {
 				if (
@@ -182,25 +196,39 @@
 			} );
 		}
 
-		// Capture before question widgets stop propagation of their input events.
+		// Widgets announce changes on their root after updating hidden fields.
+		function onAnswer( event ) {
+			if ( restoring || closed ) return;
+			var target = event.target;
+			var name = target.name || target.dataset?.namePrefix || '';
+			var match = name.match( /\[quiz_question\]\[(\d+)\]/ );
+			if ( match ) {
+				// The first flashcard is marked seen as soon as the deck mounts.
+				if (
+					resuming &&
+					target.dataset?.ohmylmsInteractive === 'flashcards'
+				) {
+					initialCards.add( match[ 1 ] );
+					return;
+				}
+				edited.add( match[ 1 ] );
+				schedule( match[ 1 ] );
+			} else if (
+				event.type === 'ohmylms:question-answer-changed' ||
+				target.matches?.( '[data-ohmylms-interactive]' )
+			) {
+				var box = target.closest( '.ohmylms-quiz-box' );
+				if ( box?.dataset.questionId ) {
+					edited.add( box.dataset.questionId );
+					schedule( box.dataset.questionId );
+				}
+			}
+		}
+		form.addEventListener( 'change', onAnswer, true );
+		form.addEventListener( 'input', onAnswer, true );
 		form.addEventListener(
-			'change',
-			function ( event ) {
-				var match =
-					event.target.name &&
-					event.target.name.match( /\[quiz_question\]\[(\d+)\]/ );
-				if ( match ) schedule( match[ 1 ] );
-			},
-			true
-		);
-		form.addEventListener(
-			'input',
-			function ( event ) {
-				var match =
-					event.target.name &&
-					event.target.name.match( /\[quiz_question\]\[(\d+)\]/ );
-				if ( match ) schedule( match[ 1 ] );
-			},
+			'ohmylms:question-answer-changed',
+			onAnswer,
 			true
 		);
 		// Drag-and-drop questions (matching, reorder) update hidden fields without input events.
@@ -208,7 +236,8 @@
 			root.addEventListener(
 				type,
 				function () {
-					setTimeout( saveChanged, 60 );
+					clearTimeout( dragTimer );
+					dragTimer = setTimeout( saveChanged, 60 );
 				},
 				true
 			);
@@ -230,6 +259,7 @@
 			'ohmylms:quiz-unmounted',
 			function () {
 				closed = true;
+				clearTimeout( dragTimer );
 				Object.keys( timers ).forEach( function ( questionId ) {
 					clearTimeout( timers[ questionId ] );
 				} );
@@ -245,6 +275,15 @@
 				return;
 			}
 			var groups = groupFields();
+			var widgets = new Map();
+			root.querySelectorAll(
+				'.ohmylms-quiz-box[data-question-id]'
+			).forEach( function ( box ) {
+				var widget = box.querySelector(
+					'[data-name-prefix], [data-field-name]'
+				);
+				if ( widget ) widgets.set( box.dataset.questionId, widget );
+			} );
 			// Index reorder lists once, even on long quizzes with no reorder questions.
 			var lists = new Map();
 			root.querySelectorAll(
@@ -255,7 +294,8 @@
 			Object.keys( responses ).forEach( function ( questionId ) {
 				var response =
 					responses[ questionId ] && responses[ questionId ].response;
-				if ( ! response ) return;
+				if ( ! response || edited.has( questionId ) ) return;
+				var widget = widgets.get( questionId );
 				var fields = groups[ questionId ] || [];
 				var container = lists.get( questionId );
 				if ( Array.isArray( response ) ) {
@@ -267,6 +307,7 @@
 						);
 					} );
 					if ( container ) {
+						container.dataset.touched = '1';
 						var options = new Map();
 						container
 							.querySelectorAll( '.reorder-option' )
@@ -276,6 +317,18 @@
 						response.forEach( function ( token ) {
 							var option = options.get( String( token ) );
 							if ( option ) container.appendChild( option );
+						} );
+					} else if ( widget?.dataset.fieldName ) {
+						response.forEach( function ( value ) {
+							var tile = Array.from(
+								widget.querySelectorAll( '[data-tile]' )
+							).find( function ( button ) {
+								return (
+									! button.hidden &&
+									button.dataset.tile === String( value )
+								);
+							} );
+							tile?.click();
 						} );
 					} else if ( texts.length ) {
 						texts.forEach( function ( field, index ) {
@@ -295,11 +348,32 @@
 				} else {
 					Object.keys( response ).forEach( function ( definition ) {
 						var input = fields.filter( function ( field ) {
-							return (
-								field.name.indexOf( '[' + definition + ']' ) !==
-								-1
+							return field.name.includes(
+								'[quiz_question][' +
+									questionId +
+									'][' +
+									definition +
+									']'
 							);
 						} )[ 0 ];
+						if (
+							! input &&
+							widget?.dataset.namePrefix &&
+							/^[a-zA-Z0-9_-]+$/.test( definition )
+						) {
+							// Dynamic controls create their fields only after interaction.
+							input = document.createElement( 'input' );
+							input.type = 'hidden';
+							input.name =
+								widget.dataset.namePrefix +
+								'[' +
+								definition +
+								']';
+							input.dataset.answerKey = definition;
+							input.dataset.resumed = '1';
+							widget.appendChild( input );
+							fields.push( input );
+						}
 						if ( ! input ) return;
 						if ( input.tagName === 'SELECT' && input.multiple ) {
 							var selections = Array.isArray(
@@ -335,12 +409,119 @@
 						);
 						if ( box && option ) {
 							var clone = option.cloneNode( true );
+							clone.classList.remove(
+								'matching-option',
+								'dragging',
+								'is-linked'
+							);
+							[ 'role', 'tabindex', 'aria-pressed' ].forEach(
+								function ( name ) {
+									clone.removeAttribute( name );
+								}
+							);
+							Array.from( clone.attributes ).forEach(
+								function ( attr ) {
+									if ( attr.name.startsWith( 'data-wp-' ) )
+										clone.removeAttribute( attr.name );
+								}
+							);
+							clone
+								.querySelectorAll( 'input' )
+								.forEach( function ( field ) {
+									field.remove();
+								} );
 							clone.classList.add( 'dropped' );
 							clone.setAttribute( 'draggable', 'false' );
-							box.innerHTML = '';
+							box.querySelector( '.dropped' )?.remove();
+							var placeholder =
+								box.querySelector( '.placeholder-text' );
+							if ( placeholder ) placeholder.hidden = true;
 							box.appendChild( clone );
 						}
 					} );
+				}
+				if ( widget && ! Array.isArray( response ) ) {
+					var hydrate = function () {
+						if ( closed || edited.has( questionId ) ) return;
+						widget.setAttribute( 'data-restoring-answer', '1' );
+						try {
+							widget
+								.querySelectorAll( '[data-response-slot]' )
+								.forEach( function ( control ) {
+									var slot = control.dataset.responseSlot;
+									if (
+										typeof response[ slot ] === 'string'
+									) {
+										control.value = response[ slot ];
+										fields.forEach( function ( field ) {
+											if (
+												field.dataset.answerKey === slot
+											)
+												field.removeAttribute(
+													'data-resumed'
+												);
+										} );
+									}
+								} );
+							var handled = ! widget.dispatchEvent(
+								new CustomEvent( 'ohmylms:restore-widget', {
+									detail: response,
+									cancelable: true,
+								} )
+							);
+							if ( handled ) {
+								widget.dataset.touched = '1';
+								fields.forEach( function ( field ) {
+									field.removeAttribute( 'data-resumed' );
+								} );
+							}
+						} finally {
+							widget.removeAttribute( 'data-restoring-answer' );
+						}
+					};
+					if ( widget.dataset.enhanced ) {
+						hydrate();
+					} else {
+						widget.addEventListener(
+							'ohmylms:widget-ready',
+							hydrate,
+							{ once: true }
+						);
+					}
+				}
+				if ( widget?.querySelector( '[data-resumed]' ) ) {
+					widget.dataset.touched = '1';
+					var note = document.createElement( 'p' );
+					note.className = 'ohmylms-resumed-answer';
+					note.textContent = i18n.restored;
+					widget.before( note );
+					if ( ! widget.dataset.enhanced ) {
+						widget.addEventListener(
+							'ohmylms:widget-ready',
+							function () {
+								if (
+									! widget.querySelector( '[data-resumed]' )
+								)
+									note.remove();
+							},
+							{ once: true }
+						);
+					}
+					// A replacement must not mix new fields with the previous answer.
+					widget.addEventListener(
+						'change',
+						function replace( event ) {
+							if ( event.target !== widget ) return;
+							widget
+								.querySelectorAll( '[data-resumed]' )
+								.forEach( function ( field ) {
+									field.remove();
+								} );
+							note.remove();
+							widget.removeEventListener( 'change', replace );
+						},
+						true
+					);
 				}
 				lastSent[ questionId ] = JSON.stringify(
 					collect(
@@ -367,9 +548,20 @@
 				return result.ok ? result.json() : null;
 			} )
 			.then( function ( data ) {
-				if ( data && ! closed ) restore( data.responses );
+				if ( data && ! closed ) {
+					restoring = true;
+					try {
+						restore( data.responses );
+					} finally {
+						restoring = false;
+					}
+				}
 			} )
-			.catch( function () {} );
+			.catch( function () {} )
+			.finally( function () {
+				resuming = false;
+				if ( ! closed ) initialCards.forEach( schedule );
+			} );
 	}
 	document
 		.querySelectorAll( '.ohmylms-quiz[data-attempt-engine="versioned"]' )

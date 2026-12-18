@@ -16,6 +16,114 @@
 	durationModule.search = new URL( moduleScript.src ).search;
 	diagramModule.search = new URL( moduleScript.src ).search;
 	const { __, sprintf } = window.wp.i18n;
+	/**
+	 * Restore a widget without emitting new answers or replaying user input.
+	 * @param {HTMLElement}                            root   Widget.
+	 * @param {(answer:Record<string,string>) => void} render Restore local state.
+	 */
+	function resume( root, render ) {
+		root.addEventListener( 'ohmylms:restore-widget', ( event ) => {
+			const answer = /** @type {CustomEvent} */ ( event ).detail;
+			// Older count-only drafts cannot identify a randomized draw.
+			if (
+				[
+					'spin-wheel',
+					'open-box',
+					'flip-tiles',
+					'speaking-cards',
+				].includes( root.dataset.ohmylmsInteractive || '' ) &&
+				! answer.history
+			) {
+				return;
+			}
+			render( answer );
+			event.preventDefault();
+		} );
+	}
+
+	/** @param {string} value Serialized points, cards or columns. */
+	function savedList( value ) {
+		try {
+			const list = JSON.parse( value );
+			return Array.isArray( list ) ? list : [];
+		} catch {
+			return [];
+		}
+	}
+
+	/**
+	 * Keep the original clock across reloads of this attempt in this tab.
+	 * @param {HTMLElement}         root    Question.
+	 * @param {number}              total   Duration.
+	 * @param {HTMLElement}         clock   Timer label.
+	 * @param {HTMLElement}         bar     Progress track.
+	 * @param {HTMLButtonElement[]} targets Answer buttons.
+	 */
+	function countdown( root, total, clock, bar, targets ) {
+		const meter = /** @type {HTMLElement} */ ( bar.firstElementChild );
+		const attempt = root
+			.closest( '[data-autosave]' )
+			?.getAttribute( 'data-autosave' );
+		const key =
+			attempt && root.dataset.namePrefix
+				? 'oml-clock:' + attempt + ':' + root.dataset.namePrefix
+				: '';
+		let end = 0;
+		try {
+			if ( key ) {
+				end = Number( window.sessionStorage.getItem( key ) );
+			}
+		} catch {
+			// Storage is optional.
+		}
+		const start = () => {
+			if ( ! end ) {
+				end = Date.now() + total * 1000;
+				try {
+					if ( key ) {
+						window.sessionStorage.setItem( key, String( end ) );
+					}
+				} catch {
+					// Keep the in-memory deadline.
+				}
+			}
+			const tick = () => {
+				const left = Math.max(
+					0,
+					Math.ceil( ( end - Date.now() ) / 1000 )
+				);
+				meter.style.width = ( left / total ) * 100 + '%';
+				if ( ! left || ! root.isConnected ) {
+					window.clearInterval( timer );
+					targets.forEach( ( target ) => {
+						target.disabled = true;
+					} );
+					clock.textContent = __( 'Time is up', 'ohmylms' );
+					return;
+				}
+				clock.textContent = sprintf(
+					/* translators: %d: seconds left. */
+					__( '%d seconds left', 'ohmylms' ),
+					left
+				);
+			};
+			const timer = window.setInterval( tick, 1000 );
+			tick();
+		};
+		meter.style.width = '100%';
+		if ( end || ! ( 'IntersectionObserver' in window ) ) {
+			start();
+			return;
+		}
+		const watcher = new window.IntersectionObserver( ( entries ) => {
+			if ( entries.some( ( entry ) => entry.isIntersecting ) ) {
+				watcher.disconnect();
+				start();
+			}
+		} );
+		watcher.observe( root );
+	}
+
 	let instanceId = 0;
 
 	/** @typedef {{id: string, text: string, image_url?: string, alt?: string}} ChoiceOption */
@@ -140,6 +248,7 @@
 			'aria-label': label,
 			...( multiline ? { rows: 4 } : { type: 'text' } ),
 		} );
+		input.dataset.responseSlot = key;
 		input.addEventListener( 'input', () =>
 			setAnswer( root, key, input.value )
 		);
@@ -163,10 +272,20 @@
 			role: 'status',
 			'aria-live': 'polite',
 		} );
+		const history = new Set();
+		const saveDeck = () => {
+			if ( root.closest( '[data-autosave]' ) ) {
+				setAnswer( root, 'history', JSON.stringify( [ ...seen ] ) );
+				if ( type === 'flip-tiles' ) {
+					setAnswer( root, 'open', JSON.stringify( [ ...history ] ) );
+				}
+			}
+		};
 		/** @param {DeckCard} card Card the learner saw. */
 		const mark = ( card ) => {
 			seen.add( card.id );
 			setAnswer( root, 'seen', String( seen.size ) );
+			saveDeck();
 			progress.textContent = sprintf(
 				/* translators: 1: cards seen, 2: total cards. */
 				__( '%1$d of %2$d cards seen', 'ohmylms' ),
@@ -194,8 +313,13 @@
 					text: String( index + 1 ),
 				} );
 				let shown = false;
-				tile.addEventListener( 'click', () => {
-					shown = ! shown;
+				const reveal = ( /** @type {boolean} */ open ) => {
+					shown = open;
+					if ( open ) {
+						history.add( card.id );
+					} else {
+						history.delete( card.id );
+					}
 					tile.setAttribute( 'aria-pressed', String( shown ) );
 					tile.classList.toggle( 'is-open', shown );
 					if ( type === 'open-box' ) {
@@ -207,6 +331,16 @@
 							: card.text || String( index + 1 );
 					}
 					mark( card );
+				};
+				tile.addEventListener( 'click', () => reveal( ! shown ) );
+				resume( root, ( answer ) => {
+					const visited = savedList( answer.history );
+					if ( visited.includes( card.id ) ) {
+						reveal(
+							type === 'open-box' ||
+								savedList( answer.open ).includes( card.id )
+						);
+					}
 				} );
 				if ( type === 'flip-tiles' ) {
 					tile.textContent = card.text;
@@ -217,7 +351,7 @@
 			return;
 		}
 		if ( type === 'speaking-cards' ) {
-			const order = [];
+			const order = new Map( cards.map( ( card ) => [ card.id, card ] ) );
 			const shown = el( 'div', {
 				class: 'ohmylms-spin-result',
 				role: 'status',
@@ -230,13 +364,24 @@
 					return;
 				}
 				const card = left[ Math.floor( Math.random() * left.length ) ];
-				order.push( card );
+				show( card );
+			} );
+			const show = ( /** @type {DeckCard} */ card ) => {
 				shown.textContent = card.text;
 				mark( card );
 				draw.disabled = seen.size >= cards.length;
 				if ( draw.disabled ) {
 					draw.textContent = __( 'All cards drawn', 'ohmylms' );
 				}
+			};
+			resume( root, ( answer ) => {
+				const ids = savedList( answer.history );
+				ids.forEach( ( id ) => {
+					const card = order.get( id );
+					if ( card ) {
+						show( card );
+					}
+				} );
 			} );
 			draw.classList.add( 'ohmylms-activity-button' );
 			root.append( draw, shown, progress );
@@ -265,6 +410,9 @@
 			previous.disabled = index === 0;
 			next.disabled = index === cards.length - 1;
 			mark( card );
+			if ( root.closest( '[data-autosave]' ) ) {
+				setAnswer( root, 'face', index + ':' + Number( showBack ) );
+			}
 		};
 		face.addEventListener( 'click', () => {
 			showBack = ! showBack;
@@ -289,6 +437,19 @@
 			el( 'div', { class: 'ohmylms-graph-actions' }, [ previous, next ] ),
 			progress
 		);
+		resume( root, ( answer ) => {
+			const count = Math.min( cards.length, Number( answer.seen ) );
+			cards.slice( 0, count ).forEach( ( card ) => seen.add( card.id ) );
+			if ( count > 0 ) {
+				const [ position, back ] = ( answer.face || '' ).split( ':' );
+				index =
+					position && cards[ Number( position ) ]
+						? Number( position )
+						: count - 1;
+				showBack = back === '1';
+				paint();
+			}
+		} );
 		if ( cards.length ) {
 			paint();
 		}
@@ -303,7 +464,7 @@
 	 */
 	function pick( root, type, config ) {
 		const total = Math.max( 5, Number( config.seconds ) || 20 );
-		let remaining = total;
+		const remaining = total;
 		root.classList.add( 'ohmylms-activity', 'is-' + type );
 		const clock = el( 'p', {
 			class: 'ohmylms-gameshow-clock',
@@ -348,6 +509,12 @@
 				'--ohmylms-count',
 				String( ( config.choices || [] ).length )
 			);
+			resume( root, ( answer ) => {
+				target.setAttribute(
+					'aria-pressed',
+					String( answer.choice === choice.id )
+				);
+			} );
 			target.addEventListener( 'click', () => {
 				buttons.forEach( ( other ) =>
 					other.setAttribute(
@@ -366,41 +533,7 @@
 			bar,
 			pickField
 		);
-		const startTimer = () => {
-			const timer = window.setInterval( () => {
-				if ( ! root.isConnected ) {
-					window.clearInterval( timer );
-					return;
-				}
-				remaining -= 1;
-				bar.firstChild.style.width = ( remaining / total ) * 100 + '%';
-				if ( remaining <= 0 ) {
-					window.clearInterval( timer );
-					buttons.forEach( ( target ) => {
-						target.disabled = true;
-					} );
-					clock.textContent = __( 'Time is up', 'ohmylms' );
-					return;
-				}
-				clock.textContent = sprintf(
-					/* translators: %d: seconds left. */
-					__( '%d seconds left', 'ohmylms' ),
-					remaining
-				);
-			}, 1000 );
-		};
-		bar.firstChild.style.width = '100%';
-		if ( 'IntersectionObserver' in window ) {
-			const watcher = new window.IntersectionObserver( ( entries ) => {
-				if ( entries.some( ( entry ) => entry.isIntersecting ) ) {
-					watcher.disconnect();
-					startTimer();
-				}
-			} );
-			watcher.observe( root );
-		} else {
-			startTimer();
-		}
+		countdown( root, total, clock, bar, buttons );
 	}
 
 	/**
@@ -520,6 +653,18 @@
 			write();
 			return true;
 		};
+		resume( root, ( answer ) => {
+			savedList( answer.points )
+				.slice( 0, limit )
+				.forEach( ( point ) => {
+					if (
+						Number.isFinite( point?.x ) &&
+						Number.isFinite( point?.y )
+					) {
+						place( point.x, point.y );
+					}
+				} );
+		} );
 		const start = () => {
 			if ( board ) {
 				return;
@@ -669,6 +814,16 @@
 			span = max - min;
 		/** @type {Array<{x: number, y: number, start?: boolean}>} */
 		let points = [];
+		resume( root, ( answer ) => {
+			points = savedList( answer.points )
+				.slice( 0, 5000 )
+				.filter(
+					( point ) =>
+						Number.isFinite( point?.x ) &&
+						Number.isFinite( point?.y )
+				);
+			paint();
+		} );
 		let painting = false;
 		/**
 		 * @param {{x: number, y: number}} point Point in graph units.
@@ -945,6 +1100,23 @@
 				}
 			} );
 		}
+		resume( root, ( answer ) => {
+			if ( /^https?:\/\//i.test( answer.media ) ) {
+				player.src = answer.media;
+				player.hidden = false;
+				status.textContent = __( 'Media response ready.', 'ohmylms' );
+				if (
+					answer.media.includes( 'action=ohmylms_response_media' )
+				) {
+					const link = /** @type {HTMLInputElement|null} */ (
+						root.querySelector( '[data-response-slot="media"]' )
+					);
+					if ( link ) {
+						link.value = '';
+					}
+				}
+			}
+		} );
 		const limit = Number(
 			( video ? settings.videoBytes : settings.audioBytes ) ||
 				4 * 1024 * 1024
@@ -1474,7 +1646,7 @@
 					'aria-label': __( 'Your word cloud', 'ohmylms' ),
 				} );
 				root.appendChild( cloud );
-				input.addEventListener( 'input', () => {
+				const renderCloud = () => {
 					cloud.textContent = '';
 					/** @type {Map<string, number>} */
 					const counts = new Map();
@@ -1497,7 +1669,9 @@
 							} )
 						)
 					);
-				} );
+				};
+				input.addEventListener( 'input', renderCloud );
+				resume( root, renderCloud );
 			}
 			return;
 		}
@@ -1560,6 +1734,12 @@
 						item.getAttribute( 'aria-pressed' ) !== 'true';
 					item.setAttribute( 'aria-pressed', String( selected ) );
 					setAnswer( root, token.id, selected ? '1' : '' );
+				} );
+				resume( root, ( answer ) => {
+					item.setAttribute(
+						'aria-pressed',
+						String( answer[ token.id ] === '1' )
+					);
 				} );
 				item.className +=
 					' ohmylms-hot-text-option ohmylms-ht-color-' +
@@ -1645,6 +1825,9 @@
 					return;
 				}
 				const card = left[ Math.floor( Math.random() * left.length ) ];
+				land( card );
+			} );
+			const land = ( /** @type {DeckCard} */ card ) => {
 				const index = cards.indexOf( card );
 				used.add( card.id );
 				turns += 1;
@@ -1656,10 +1839,26 @@
 				result.textContent = card.text;
 				history.appendChild( el( 'li', { text: card.text } ) );
 				setAnswer( root, 'spun', String( used.size ) );
+				if ( root.closest( '[data-autosave]' ) ) {
+					setAnswer( root, 'history', JSON.stringify( [ ...used ] ) );
+				}
 				spin.disabled = used.size >= cards.length;
 				if ( spin.disabled ) {
 					spin.textContent = __( 'All cards drawn', 'ohmylms' );
 				}
+			};
+			resume( root, ( answer ) => {
+				const ids = savedList( answer.history );
+				wheel.style.transition = 'none';
+				ids.forEach( ( id ) => {
+					const card = cards.find( ( item ) => item.id === id );
+					if ( card && ! used.has( id ) ) {
+						land( card );
+					}
+				} );
+				window.requestAnimationFrame( () =>
+					wheel.style.removeProperty( 'transition' )
+				);
 			} );
 			spin.classList.add( 'ohmylms-activity-button' );
 			root.classList.add( 'ohmylms-activity' );
@@ -1668,7 +1867,7 @@
 		}
 		if ( type === 'gameshow' ) {
 			const total = Math.max( 5, Number( config.seconds ) || 20 );
-			let remaining = total;
+			const remaining = total;
 			root.classList.add( 'ohmylms-activity' );
 			const clock = el( 'p', {
 				class: 'ohmylms-gameshow-clock',
@@ -1699,6 +1898,12 @@
 					} ),
 					el( 'span', { text: choice.text } )
 				);
+				resume( root, ( answer ) => {
+					card.setAttribute(
+						'aria-pressed',
+						String( answer.choice === choice.id )
+					);
+				} );
 				card.addEventListener( 'click', () => {
 					cards.forEach( ( other ) =>
 						other.setAttribute(
@@ -1711,47 +1916,7 @@
 				root.appendChild( card );
 				return card;
 			} );
-			const startTimer = () => {
-				const timer = window.setInterval( () => {
-					if ( ! root.isConnected ) {
-						window.clearInterval( timer );
-						return;
-					}
-					remaining -= 1;
-					bar.firstChild.style.width =
-						( remaining / total ) * 100 + '%';
-					if ( remaining <= 0 ) {
-						window.clearInterval( timer );
-						cards.forEach( ( card ) => {
-							card.disabled = true;
-						} );
-						clock.textContent = __( 'Time is up', 'ohmylms' );
-						return;
-					}
-					clock.textContent = sprintf(
-						/* translators: %d: seconds left. */
-						__( '%d seconds left', 'ohmylms' ),
-						remaining
-					);
-				}, 1000 );
-			};
-			bar.firstChild.style.width = '100%';
-			// The clock runs from the moment the learner can see the question.
-			if ( 'IntersectionObserver' in window ) {
-				const watcher = new window.IntersectionObserver(
-					( entries ) => {
-						if (
-							entries.some( ( entry ) => entry.isIntersecting )
-						) {
-							watcher.disconnect();
-							startTimer();
-						}
-					}
-				);
-				watcher.observe( root );
-			} else {
-				startTimer();
-			}
+			countdown( root, total, clock, bar, cards );
 			return;
 		}
 		if ( type === 'hangman' ) {
@@ -1864,6 +2029,19 @@
 				tabs.appendChild( tab );
 			} );
 			fill( alphabets[ 0 ][ 1 ] );
+			resume( root, ( answer ) => {
+				const letters = Array.from( answer.guesses || '' );
+				if ( /[а-яёөү]/i.test( letters.at( -1 ) || '' ) ) {
+					tabs.querySelectorAll( 'button' )[ 1 ].click();
+				}
+				letters
+					.filter( ( letter ) =>
+						alphabets.some( ( alphabet ) =>
+							alphabet[ 1 ].includes( letter )
+						)
+					)
+					.forEach( guess );
+			} );
 			root.append( shape, status, tabs, keyboard );
 			return;
 		}
@@ -1877,6 +2055,9 @@
 							type: 'radio',
 							name: 'ohmylms-poll-' + instance,
 						} );
+					resume( root, ( answer ) => {
+						input.checked = choice.id === answer.choice;
+					} );
 					input.addEventListener( 'change', () => {
 						root.querySelectorAll( 'input[type="radio"]' ).forEach(
 							( option ) => {
@@ -1949,6 +2130,13 @@
 						'data-grid-column': column.id,
 						name: 'ohmylms-grid-' + instance + '-' + row.id,
 						'aria-label': row.label + ' — ' + column.label,
+					} );
+					resume( root, ( answer ) => {
+						input.checked = config.multiple
+							? savedList( answer[ row.id ] ).includes(
+									column.id
+								)
+							: answer[ row.id ] === column.id;
 					} );
 					input.addEventListener( 'change', () => {
 						if ( config.multiple ) {
@@ -2169,6 +2357,14 @@
 						inputs.y.value = y;
 					}
 				};
+				resume( root, ( answer ) => {
+					if (
+						Number.isFinite( Number( answer.x ) ) &&
+						Number.isFinite( Number( answer.y ) )
+					) {
+						place( Number( answer.x ), Number( answer.y ) );
+					}
+				} );
 				image.addEventListener(
 					'click',
 					( /** @type {MouseEvent} */ event ) => {

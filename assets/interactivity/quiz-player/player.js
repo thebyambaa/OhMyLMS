@@ -72,9 +72,13 @@ export function createQuizPlayer( {
 			input?.closest?.( '.ohmylms-quiz-box' ) ||
 			root.querySelectorAll( '.ohmylms-quiz-box' )[ number - 1 ];
 		if ( box ) {
+			const answered = holdsAnswer( box );
+			if ( context.answered?.[ number ] === answered ) {
+				return;
+			}
 			context.answered = {
 				...context.answered,
-				[ number ]: holdsAnswer( box ),
+				[ number ]: answered,
 			};
 		}
 	};

@@ -47,14 +47,16 @@ $verdict_labels  = array(
 	'ungraded'   => __( 'Not marked', 'ohmylms' ),
 );
 $headlines       = array(
-	'pass'   => __( 'You passed', 'ohmylms' ),
-	'fail'   => __( 'Not passed yet', 'ohmylms' ),
-	'review' => __( 'Awaiting review', 'ohmylms' ),
+	'completed' => __( 'Completed (no pass mark set)', 'ohmylms' ),
+	'pass'      => __( 'You passed', 'ohmylms' ),
+	'fail'      => __( 'Not passed yet', 'ohmylms' ),
+	'review'    => __( 'Awaiting review', 'ohmylms' ),
 );
 $attempt_results = array(
-	'pass'   => __( 'Passed', 'ohmylms' ),
-	'fail'   => __( 'Not passed', 'ohmylms' ),
-	'review' => __( 'Awaiting review', 'ohmylms' ),
+	'completed' => __( 'Completed', 'ohmylms' ),
+	'pass'      => __( 'Passed', 'ohmylms' ),
+	'fail'      => __( 'Not passed', 'ohmylms' ),
+	'review'    => __( 'Awaiting review', 'ohmylms' ),
 );
 $latest_id       = $attempts ? (int) $attempts[0]['quiz_attempt_id'] : 0;
 $stamp           = static function ( $row ) {
