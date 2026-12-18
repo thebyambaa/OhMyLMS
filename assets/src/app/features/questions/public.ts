@@ -1,8 +1,7 @@
 /**
  * What other features may use from the question bank. Everything else in this folder is private.
- * The hosted draft editor is loaded lazily from `./draft/public`.
+ * Questions are written in the block editor; the bank only lists them and opens them there.
  */
-export type { QuestionDraftEditorProps } from './QuestionDraftEditor';
 export {
 	getQuestionVersion,
 	listBanks,

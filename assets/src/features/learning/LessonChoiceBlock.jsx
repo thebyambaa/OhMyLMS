@@ -18,6 +18,7 @@ import {
 import {
 	QUESTION_BLOCK_TYPES,
 	questionPrompt,
+	questionPromptPatch,
 	questionTypePatch,
 } from '../question-editor/public.mjs';
 import { nativeQuestionTypes } from './nativeAuthoring.mjs';
@@ -84,6 +85,32 @@ function QuestionFieldsSlot( { paper, children } ) {
  * @property {string} delivery            `inline`, `quiz` or `bank`.
  * @property {number} [authoringRevision] Counts private writes so the next document save carries them.
  */
+
+/**
+ * The question bank's "New question" dialog hands over the chosen type and wording in the address.
+ *
+ * @param {ChoiceDraft} draft Blank question.
+ * @return {ChoiceDraft} The draft with that type and wording applied.
+ */
+function withStartingChoices( draft ) {
+	const start = new URLSearchParams( window.location.search );
+	const type = start.get( 'ohmylms_type' ) || '';
+	const wording = start.get( 'ohmylms_name' ) || '';
+	let next = draft;
+	if ( type && type !== next.settings?.type ) {
+		next = /** @type {ChoiceDraft} */ ( {
+			...next,
+			...questionTypePatch( next, type ),
+		} );
+	}
+	if ( wording ) {
+		next = /** @type {ChoiceDraft} */ ( {
+			...next,
+			...questionPromptPatch( next, wording ),
+		} );
+	}
+	return next;
+}
 
 /**
  * A lesson placement stores references only; private authoring data uses the bank API.
@@ -171,7 +198,8 @@ function LessonChoiceEdit( {
 		}
 		if ( ! attributes.questionId ) {
 			loadedId.current = 0;
-			setQuestion( {
+			/** @type {ChoiceDraft} */
+			let fresh = {
 				name: '',
 				description: '',
 				settings: {
@@ -194,7 +222,11 @@ function LessonChoiceEdit( {
 						order_number: 2,
 					},
 				],
-			} );
+			};
+			if ( standalone ) {
+				fresh = withStartingChoices( fresh );
+			}
+			setQuestion( fresh );
 			return undefined;
 		}
 		setQuestion( null );
@@ -208,24 +240,27 @@ function LessonChoiceEdit( {
 						setAttributes( { uuid: data.uuid } );
 					}
 					setDirty( ! data.settings?.type );
+					const loaded = /** @type {ChoiceDraft} */ ( {
+						...( ! data.settings?.type
+							? questionTypePatch(
+									{ settings: {} },
+									'single-choice'
+								)
+							: {} ),
+						id: data.id,
+						name: data.settings?.type ? data.name : '',
+						description: data.description,
+						...( data.settings?.type
+							? {
+									settings: data.settings,
+									questions: data.options || [],
+								}
+							: {} ),
+					} );
 					setQuestion(
-						/** @type {ChoiceDraft} */ ( {
-							...( ! data.settings?.type
-								? questionTypePatch(
-										{ settings: {} },
-										'single-choice'
-									)
-								: {} ),
-							id: data.id,
-							name: data.settings?.type ? data.name : '',
-							description: data.description,
-							...( data.settings?.type
-								? {
-										settings: data.settings,
-										questions: data.options || [],
-									}
-								: {} ),
-						} )
+						standalone && ! data.settings?.type
+							? withStartingChoices( loaded )
+							: loaded
 					);
 				}
 			} )
@@ -243,7 +278,7 @@ function LessonChoiceEdit( {
 		return () => {
 			active = false;
 		};
-	}, [ attributes.questionId, attributes.uuid, setAttributes ] );
+	}, [ attributes.questionId, attributes.uuid, setAttributes, standalone ] );
 	useEffect( () => {
 		if ( coreSaving ) {
 			wasSaving.current = true;
