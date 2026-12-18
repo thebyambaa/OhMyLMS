@@ -56,7 +56,7 @@ final class MathLive {
 	public static function configure() {
 		$config = self::config();
 		wp_register_script( 'ohmylms-mathlive', $config['runtime'], array(), '0.111.1', true );
-		wp_register_script( 'ohmylms-mathlive-loader', plugins_url( 'assets/interactivity/math-loader.js', OHMYLMS_FILE ), array(), OHMYLMS_VERSION, true );
+		wp_register_script( 'ohmylms-mathlive-loader', plugins_url( 'assets/interactivity/math-loader.js', OHMYLMS_FILE ), array(), (string) filemtime( OHMYLMS_DIR . '/assets/interactivity/math-loader.js' ), true );
 		wp_localize_script( 'ohmylms-mathlive-loader', 'ohmylmsMath', $config );
 		wp_add_inline_script( 'ohmylms-mathlive', 'window.ohmylmsMath = ' . wp_json_encode( $config ) . ';', 'before' );
 	}

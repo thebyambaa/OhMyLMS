@@ -34,7 +34,8 @@ test( 'player widgets resolve to the learner tokens', async ( { page } ) => {
 		page.evaluate( ( n ) => {
 			const probe = document.createElement( 'i' );
 			probe.style.color = `var(${ n })`;
-			document.body.appendChild( probe );
+			const host = n.startsWith( '--review-' ) ? document.querySelector( '#item' ) : document.body;
+			host.appendChild( probe );
 			const value = getComputedStyle( probe ).color;
 			probe.remove();
 			return value;
@@ -44,6 +45,6 @@ test( 'player widgets resolve to the learner tokens', async ( { page } ) => {
 	expect( await read( '#player', 'color' ) ).toBe( await token( '--oml-heading' ) );
 	expect( await read( '#player', 'borderTopColor' ) ).toBe( await token( '--oml-border' ) );
 	expect( await read( '#item', 'backgroundColor' ) ).toBe( await token( '--oml-surface' ) );
-	// The review's own palette is still its own: the left stripe of an item is the playful line color.
-	expect( await read( '#item', 'borderInlineStartColor' ) ).toBe( 'rgb(229, 229, 229)' );
+	// The review's own palette is still its own: the left stripe of an item is the review line color.
+	expect( await read( '#item', 'borderInlineStartColor' ) ).toBe( await token( '--review-line' ) );
 } );

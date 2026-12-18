@@ -43,7 +43,7 @@ final class PreviewPlayer {
 				}
 				wp_enqueue_style( 'ohmylms-frontend' );
 				wp_enqueue_script( 'ohmylms-frontend' );
-				MathLive::enqueue();
+				MathLive::enqueue_loader();
 			},
 			20
 		);
@@ -98,7 +98,7 @@ final class PreviewPlayer {
 		}
 		if ( ! $saved ) {
 			$snapshots = array();
-			foreach ( $quiz->get_questions() as $question ) {
+			foreach ( $quiz->get_question_references() as $question ) {
 				$content = ! empty( $question['pinned_version_id'] ) && Schema::ready() ? VersionPublisher::version( $question['pinned_version_id'] ) : null;
 				if ( $content && (int) $content['question_id'] !== (int) $question['id'] ) {
 					$content = null;

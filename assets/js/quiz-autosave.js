@@ -44,54 +44,65 @@
 			status.textContent = text || '';
 		}
 
-		function questionIds() {
-			var ids = {};
+		// Take a fresh snapshot per batch. Widgets can insert and reorder fields.
+		function groupFields() {
+			var groups = Object.create( null );
 			Array.prototype.forEach.call( form.elements, function ( field ) {
 				var match =
 					field.name &&
 					field.name.match( /\[quiz_question\]\[(\d+)\]/ );
-				if ( match ) ids[ match[ 1 ] ] = true;
+				if ( match ) {
+					var id = match[ 1 ];
+					if ( ! groups[ id ] ) {
+						groups[ id ] = [];
+					}
+					groups[ id ].push( field );
+				}
 			} );
-			return Object.keys( ids );
+			return groups;
 		}
 
 		/** Mirror PHP's parsing of attempt[a][quiz_question][q][] and [q][key] fields. */
-		function collect( questionId ) {
+		function collect( questionId, fields ) {
 			var prefix = '[quiz_question][' + questionId + ']';
 			var list = [];
 			var keyed = {};
 			var isKeyed = false;
-			Array.prototype.forEach.call( form.elements, function ( field ) {
-				if (
-					! field.name ||
-					field.name.indexOf( prefix ) === -1 ||
-					field.disabled
-				)
-					return;
-				if (
-					( field.type === 'radio' || field.type === 'checkbox' ) &&
-					! field.checked
-				)
-					return;
-				var rest = field.name.slice(
-					field.name.indexOf( prefix ) + prefix.length
-				);
-				var key = rest.match( /^\[([^\]]*)\]/ );
-				if ( key && key[ 1 ] !== '' ) {
-					isKeyed = true;
-					keyed[ key[ 1 ] ] =
-						field.tagName === 'SELECT' && field.multiple
-							? Array.from(
-									field.selectedOptions,
-									function ( option ) {
-										return option.value;
-									}
-								)
-							: field.value;
-				} else {
-					list.push( field.value );
+			Array.prototype.forEach.call(
+				fields || form.elements,
+				function ( field ) {
+					if (
+						! field.name ||
+						field.name.indexOf( prefix ) === -1 ||
+						field.disabled
+					)
+						return;
+					if (
+						( field.type === 'radio' ||
+							field.type === 'checkbox' ) &&
+						! field.checked
+					)
+						return;
+					var rest = field.name.slice(
+						field.name.indexOf( prefix ) + prefix.length
+					);
+					var key = rest.match( /^\[([^\]]*)\]/ );
+					if ( key && key[ 1 ] !== '' ) {
+						isKeyed = true;
+						keyed[ key[ 1 ] ] =
+							field.tagName === 'SELECT' && field.multiple
+								? Array.from(
+										field.selectedOptions,
+										function ( option ) {
+											return option.value;
+										}
+									)
+								: field.value;
+					} else {
+						list.push( field.value );
+					}
 				}
-			} );
+			);
 			return isKeyed ? keyed : list;
 		}
 
@@ -160,10 +171,12 @@
 		}
 
 		function saveChanged() {
-			questionIds().forEach( function ( questionId ) {
+			var groups = groupFields();
+			Object.keys( groups ).forEach( function ( questionId ) {
 				if (
-					JSON.stringify( collect( questionId ) ) !==
-					( lastSent[ questionId ] || JSON.stringify( [] ) )
+					JSON.stringify(
+						collect( questionId, groups[ questionId ] )
+					) !== ( lastSent[ questionId ] || JSON.stringify( [] ) )
 				)
 					schedule( questionId );
 			} );
@@ -228,19 +241,23 @@
 
 		/** Restore answers the server already has, then remember them as sent. */
 		function restore( responses ) {
-			Object.keys( responses || {} ).forEach( function ( questionId ) {
+			if ( ! responses || ! Object.keys( responses ).length ) {
+				return;
+			}
+			var groups = groupFields();
+			// Index reorder lists once, even on long quizzes with no reorder questions.
+			var lists = new Map();
+			root.querySelectorAll(
+				'.quiz-reorder-options[data-question-id]'
+			).forEach( function ( list ) {
+				lists.set( list.dataset.questionId, list );
+			} );
+			Object.keys( responses ).forEach( function ( questionId ) {
 				var response =
 					responses[ questionId ] && responses[ questionId ].response;
 				if ( ! response ) return;
-				var prefix = '[quiz_question][' + questionId + ']';
-				var fields = Array.prototype.filter.call(
-					form.elements,
-					function ( field ) {
-						return (
-							field.name && field.name.indexOf( prefix ) !== -1
-						);
-					}
-				);
+				var fields = groups[ questionId ] || [];
+				var container = lists.get( questionId );
 				if ( Array.isArray( response ) ) {
 					var texts = fields.filter( function ( field ) {
 						return (
@@ -249,17 +266,15 @@
 							field.type === 'number'
 						);
 					} );
-					var reorder = root.querySelector(
-						'.reorder-option[data-question-id="' + questionId + '"]'
-					);
-					if ( reorder ) {
-						var container = reorder.parentNode;
+					if ( container ) {
+						var options = new Map();
+						container
+							.querySelectorAll( '.reorder-option' )
+							.forEach( function ( option ) {
+								options.set( option.dataset.optionId, option );
+							} );
 						response.forEach( function ( token ) {
-							var option = container.querySelector(
-								'.reorder-option[data-option-id="' +
-									token +
-									'"]'
-							);
+							var option = options.get( String( token ) );
 							if ( option ) container.appendChild( option );
 						} );
 					} else if ( texts.length ) {
@@ -302,12 +317,18 @@
 						} else {
 							input.value = response[ definition ];
 						}
-						var box = root.querySelector(
+						var matching = input.closest(
+							'.quiz-matching-options'
+						);
+						if ( ! matching ) {
+							return;
+						}
+						var box = matching.querySelector(
 							'.option-drop-box[data-definition-id="' +
 								definition +
 								'"]'
 						);
-						var option = root.querySelector(
+						var option = matching.querySelector(
 							'.matching-option[data-option-id="' +
 								response[ definition ] +
 								'"]'
@@ -322,7 +343,12 @@
 					} );
 				}
 				lastSent[ questionId ] = JSON.stringify(
-					collect( questionId )
+					collect(
+						questionId,
+						container
+							? container.querySelectorAll( 'input' )
+							: fields
+					)
 				);
 				form.dispatchEvent(
 					new CustomEvent( 'ohmylms:answer-restored', {
@@ -330,8 +356,7 @@
 					} )
 				);
 			} );
-			if ( Object.keys( responses || {} ).length )
-				setStatus( i18n.saved );
+			setStatus( i18n.saved );
 		}
 
 		fetch( resumeUrl, {

@@ -156,6 +156,15 @@ class Quiz extends PostTypeData {
 	}
 
 	/**
+	 * Ordered question and pinned version IDs for the authorized preview.
+	 *
+	 * @return array
+	 */
+	public function get_question_references(): array {
+		return $this->data_store->get_questions( $this, 'references' );
+	}
+
+	/**
 	 * Get the quiz questions
 	 *
 	 * @return array

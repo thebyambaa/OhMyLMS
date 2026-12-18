@@ -436,6 +436,11 @@ final class Sessions {
 			// What tutor help the learner can ask for (AI hint and explanation), never keys or settings.
 			'ai'         => \OhMyLMS\AI\Feedback::availability( $session ),
 		);
+		if ( $state['current'] ) {
+			ob_start();
+			\OhMyLMS\Assessment\QuestionGuide::render( $state['current']['settings']['type'] );
+			$state['current']['guide'] = ob_get_clean();
+		}
 		if ( \OhMyLMS\Placement\Placement::MODE === $session['mode'] ) {
 			// A placement test measures what the learner can do alone: no hints, tutor or retries.
 			$state['ai']        = array(

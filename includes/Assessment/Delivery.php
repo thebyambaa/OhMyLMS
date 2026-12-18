@@ -40,7 +40,7 @@ final class Delivery {
 	private static function register() {
 		if ( wp_script_is( 'ohmylms-quiz-autosave', 'registered' ) ) {
 			return; }
-		wp_register_script( 'ohmylms-quiz-autosave', plugins_url( 'assets/js/quiz-autosave.js', OHMYLMS_FILE ), array(), OHMYLMS_VERSION, true );
+		wp_register_script( 'ohmylms-quiz-autosave', plugins_url( 'assets/js/quiz-autosave.js', OHMYLMS_FILE ), array(), (string) filemtime( OHMYLMS_DIR . '/assets/js/quiz-autosave.js' ), true );
 		wp_localize_script(
 			'ohmylms-quiz-autosave',
 			'ohmylmsQuizAutosave',

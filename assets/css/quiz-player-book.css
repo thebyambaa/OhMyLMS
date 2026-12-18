@@ -141,12 +141,15 @@
 :is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz.ohmylms-player-template-book
 	.ohmylms-quiz-form .quiz-checkbox-radio-options
 	.option-box {
+	display: flex;
+	flex-flow: row nowrap;
+	align-items: center;
 	justify-content: flex-start;
 	gap: 12px;
-	min-height: 44px;
+	min-height: 48px;
 	padding: 7px 12px;
 	border: 1px solid color-mix(in srgb, var(--book-violet) 38%, var(--book-paper));
-	border-radius: 5px;
+	border-radius: 12px;
 	background: var(--book-choice);
 	color: var(--book-ink);
 	text-align: left;
@@ -170,7 +173,12 @@
 	font-weight: 700;
 }
 
+:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz.ohmylms-player-template-book .ohmylms-quiz-form .quiz-checkbox-radio-options input[type="checkbox"] + .option-box::before {
+	border-radius: 7px;
+}
+
 :is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz.ohmylms-player-template-book .ohmylms-quiz-form .option-title {
+	min-width: 0;
 	font-size: 16px;
 	font-weight: 400;
 	line-height: 1.45;

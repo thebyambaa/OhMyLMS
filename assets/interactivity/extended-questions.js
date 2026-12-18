@@ -442,6 +442,9 @@
 		} );
 		/** @type {JxgElement[]} */
 		const points = [];
+		// Typed coordinates are valid answers even before the lazy board is ready.
+		/** @type {Array<{x: number, y: number}>} */
+		const pendingPoints = [];
 		/** @type {JxgBoard|null} */
 		let board = null;
 		/**
@@ -455,10 +458,12 @@
 		 */
 		const inRange = ( value ) => value >= min && value <= max;
 		const write = () => {
-			const list = points.map( ( point ) => ( {
-				x: snap( point.X() ),
-				y: snap( point.Y() ),
-			} ) );
+			const list = points
+				.map( ( point ) => ( {
+					x: snap( point.X() ),
+					y: snap( point.Y() ),
+				} ) )
+				.concat( pendingPoints );
 			setAnswer(
 				root,
 				'points',
@@ -478,12 +483,16 @@
 		 */
 		const place = ( x, y ) => {
 			if (
-				! board ||
-				points.length >= limit ||
+				points.length + pendingPoints.length >= limit ||
 				! inRange( x ) ||
 				! inRange( y )
 			) {
-				return;
+				return false;
+			}
+			if ( ! board ) {
+				pendingPoints.push( { x: snap( x ), y: snap( y ) } );
+				write();
+				return true;
 			}
 			const point = board.create( 'point', [ snap( x ), snap( y ) ], {
 				name: '',
@@ -509,6 +518,7 @@
 				} );
 			}
 			write();
+			return true;
 		};
 		const start = () => {
 			if ( board ) {
@@ -531,6 +541,9 @@
 					zoom: { enabled: false },
 				} )
 			);
+			pendingPoints
+				.splice( 0 )
+				.forEach( ( point ) => place( point.x, point.y ) );
 			board.on( 'down', ( event ) => {
 				const current = /** @type {JxgBoard} */ ( board );
 				if (
@@ -545,6 +558,11 @@
 			} );
 		};
 		const undo = button( __( 'Undo last point', 'ohmylms' ), () => {
+			if ( ! board ) {
+				pendingPoints.pop();
+				write();
+				return;
+			}
 			const last = points.pop();
 			if ( last && board ) {
 				const current = board;
@@ -561,7 +579,12 @@
 			}
 		} );
 		const clear = button( __( 'Clear', 'ohmylms' ), () => {
-			const current = /** @type {JxgBoard} */ ( board );
+			if ( ! board ) {
+				pendingPoints.length = 0;
+				write();
+				return;
+			}
+			const current = board;
 			while ( points.length ) {
 				current.removeObject(
 					/** @type {JxgElement} */ ( points.pop() )
@@ -577,15 +600,25 @@
 			type: 'number',
 			step: '0.25',
 			'aria-label': __( 'x value', 'ohmylms' ),
+			placeholder: 'x',
 		} );
 		const yField = el( 'input', {
 			type: 'number',
 			step: '0.25',
 			'aria-label': __( 'y value', 'ohmylms' ),
+			placeholder: 'y',
 		} );
 		const add = button( __( 'Add point', 'ohmylms' ), () => {
 			if ( xField.value !== '' && yField.value !== '' ) {
-				place( Number( xField.value ), Number( yField.value ) );
+				if (
+					! place( Number( xField.value ), Number( yField.value ) )
+				) {
+					readout.textContent = __(
+						'Check the axis limits or undo a point before adding another.',
+						'ohmylms'
+					);
+					return;
+				}
 				xField.value = '';
 				yField.value = '';
 			}
@@ -826,6 +859,17 @@
 				} )
 			);
 			root.appendChild( toolbar );
+		} else {
+			root.appendChild(
+				button( __( 'Undo last stroke', 'ohmylms' ), () => {
+					while ( points.length ) {
+						if ( points.pop()?.start ) {
+							break;
+						}
+					}
+					write();
+				} )
+			);
 		}
 		root.appendChild(
 			button( __( 'Clear', 'ohmylms' ), () => {
@@ -1234,13 +1278,28 @@
 				}
 			: { camera: __( 'Record', 'ohmylms' ) };
 		( video ? sources : [ 'camera' ] ).forEach( ( source ) => {
-			if ( ! labels[ source ] ) {
+			const captureMethod =
+				source === 'screen' ? 'getDisplayMedia' : 'getUserMedia';
+			if (
+				! labels[ source ] ||
+				! window.MediaRecorder ||
+				! navigator.mediaDevices?.[ captureMethod ]
+			) {
 				return;
 			}
 			const node = button( labels[ source ], () => record( source ) );
 			buttons.push( node );
 			root.appendChild( node );
 		} );
+		if ( ! buttons.length ) {
+			if ( ! status.textContent ) {
+				status.textContent = __(
+					'Recording is unavailable here. Upload a file to answer.',
+					'ohmylms'
+				);
+			}
+			return;
+		}
 		root.appendChild( stopButton );
 		const observer = new MutationObserver( () => {
 			if ( ! root.isConnected ) {

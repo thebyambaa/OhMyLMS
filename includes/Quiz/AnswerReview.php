@@ -322,6 +322,9 @@ final class AnswerReview {
 			'unanswered' => 0,
 		);
 		foreach ( $entries as $entry ) {
+			if ( 'completed' === $entry['verdict'] && ! isset( $counts['completed'] ) ) {
+				$counts['completed'] = 0;
+			}
 			if ( isset( $counts[ $entry['verdict'] ] ) ) {
 				++$counts[ $entry['verdict'] ];
 			}
@@ -599,6 +602,8 @@ final class AnswerReview {
 		$present  = Grader::present( $given );
 		if ( ! $present ) {
 			$verdict = 'unanswered';
+		} elseif ( in_array( $type, \OhMyLMS\Assessment\ExtendedQuestions::UNSCORED_TYPES, true ) ) {
+			$verdict = 'completed';
 		} elseif ( Grader::manual_type( $type ) && empty( $row['is_manually_reviewed'] ) ) {
 			$verdict = 'pending';
 		} elseif ( ! empty( $row['is_correct'] ) ) {

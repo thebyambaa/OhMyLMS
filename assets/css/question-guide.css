@@ -1,0 +1,381 @@
+/* Format guides use native disclosure controls, including in server-rendered quizzes. */
+.ohmylms-guide {
+	--guide-accent: var(--oml-primary);
+	--guide-fill: var(--oml-primary-soft);
+	box-sizing: border-box;
+	width: fit-content;
+	max-width: 100%;
+	margin: 0 0 16px;
+	border: 1px solid var(--oml-border);
+	border-radius: 14px;
+	background: var(--oml-surface);
+	color: var(--oml-heading);
+	font-size: 0.9375rem;
+	line-height: 1.5;
+	text-align: start;
+	overflow-wrap: anywhere;
+}
+
+.ohmylms-guide[data-family="write"] {
+	--guide-accent: color-mix(in srgb, var(--oml-primary) 65%, var(--oml-danger));
+	--guide-fill: color-mix(in srgb, var(--oml-primary-soft) 65%, var(--oml-danger-soft));
+
+}
+
+.ohmylms-guide:is([data-family="game"], [data-family="puzzle"], [data-family="cards"]) {
+	--guide-accent: var(--oml-success-text, var(--oml-success));
+	--guide-fill: var(--oml-success-soft);
+}
+
+.ohmylms-guide:is([data-family="clock"], [data-family="media"]) {
+	--guide-accent: var(--oml-warning-text, var(--oml-warning));
+	--guide-fill: var(--oml-warning-soft);
+}
+
+.ohmylms-guide:is([data-family="graph"], [data-family="math"]) {
+	--guide-accent: color-mix(in srgb, var(--oml-primary) 42%, var(--oml-success-text));
+	--guide-fill: color-mix(in srgb, var(--oml-primary-soft) 42%, var(--oml-success-soft));
+}
+
+.ohmylms-guide summary {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 44px;
+	padding: 4px 15px 4px 10px;
+	background: var(--guide-fill);
+	box-sizing: border-box;
+	border-radius: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	list-style: none;
+}
+
+.ohmylms-guide summary::-webkit-details-marker {
+	display: none;
+}
+
+.ohmylms-guide summary svg {
+	flex: none;
+	color: var(--guide-accent);
+	fill: none;
+	stroke: currentcolor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.ohmylms-guide summary::after {
+	content: "";
+	flex: 0 0 7px;
+	height: 7px;
+	margin-inline-start: auto;
+	border-bottom: 2px solid;
+	border-right: 2px solid;
+	transform: translateY(-2px) rotate(45deg);
+}
+
+.ohmylms-guide[open] summary::after {
+	transform: translateY(2px) rotate(225deg);
+}
+
+.ohmylms-guide[open],
+.ohmylms-guide:hover {
+	border-color: var(--guide-accent);
+}
+
+.ohmylms-guide[open] summary {
+	border-end-start-radius: 0;
+	border-end-end-radius: 0;
+}
+
+.ohmylms-guide > p {
+	margin: 0;
+	padding: 12px 16px;
+	max-width: 54ch;
+	color: var(--oml-text);
+	font: inherit;
+}
+
+.ohmylms-guide summary:focus-visible {
+	outline: 3px solid var(--oml-focus);
+	outline-offset: 3px;
+}
+
+/* Preserve paper and third-party layouts outside guided learner questions. */
+:is(.ohmylms-quiz-box, .ohmylms-inline-check, .ohmylms-practice-question, .ohmylms-question-player-question) {
+	--answer-edge: var(--oml-border);
+	--answer-fill: var(--oml-primary-soft);
+}
+
+.ohmylms-guide ~ .ohmylms-structured-question .ohmylms-structured-part,
+.ohmylms-guide ~ .ohmylms-interactive,
+.ohmylms-practice-question .ohmylms-practice-inputs > .ohmylms-interactive {
+	border: 1px solid var(--answer-edge);
+	border-radius: 16px;
+	min-width: 0;
+	max-width: 100%;
+	box-sizing: border-box;
+	padding: clamp(10px, 2vw, 20px);
+}
+
+.ohmylms-guide ~ .ohmylms-structured-question .ohmylms-structured-part {
+	margin: 16px 0;
+	background: var(--oml-surface);
+	color: var(--oml-text);
+}
+
+.ohmylms-guide ~ .ohmylms-structured-question legend {
+	max-width: 100%;
+	padding-inline: 8px;
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+.ohmylms-guide ~ input[id^="ohmylms-text-entry-"],
+.ohmylms-guide ~ .answer-type-text :is(input, textarea),
+.ohmylms-guide ~ .ohmylms-structured-question .ohmylms-text-input,
+.ohmylms-practice-question .ohmylms-practice-inputs > .ohmylms-text-input,
+:is(.ohmylms-guide ~ .ohmylms-interactive, .ohmylms-practice-inputs > .ohmylms-interactive) :is(.ohmylms-expression-input, textarea, select:not([multiple])) {
+	box-sizing: border-box;
+	max-width: 100%;
+	min-height: 46px;
+	padding: 10px 12px;
+	border: 1px solid var(--answer-edge);
+	border-radius: 10px;
+	background: var(--oml-surface);
+	color: var(--oml-text);
+	font-size: 1rem;
+	line-height: 1.5;
+}
+
+.ohmylms-guide ~ .answer-type-text textarea,
+.ohmylms-guide ~ .ohmylms-structured-question textarea {
+	width: 100%;
+	min-height: 9em;
+	resize: vertical;
+}
+
+.ohmylms-practice-question .ohmylms-practice-option,
+.ohmylms-inline-check .single-option,
+.ohmylms-guide ~ .ohmylms-extended-question .ohmylms-preview-choice {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 14px;
+	margin-block: 8px;
+	min-height: 48px;
+	border: 1px solid var(--answer-edge);
+	border-radius: 12px;
+	background: var(--oml-surface);
+	color: var(--oml-text);
+	cursor: pointer;
+	box-sizing: border-box;
+	overflow-wrap: anywhere;
+}
+
+.ohmylms-practice-question .ohmylms-practice-option:has(input:checked),
+.ohmylms-inline-check .single-option:has(input:checked),
+.ohmylms-guide ~ .ohmylms-extended-question .ohmylms-preview-choice:has(input:checked),
+.ohmylms-guide ~ .quiz-checkbox-radio-options .single-option input:checked + .option-box {
+	box-shadow: inset 0 0 0 2px var(--oml-primary);
+}
+
+.ohmylms-guide ~ .quiz-checkbox-radio-options .single-option:has(input:focus-visible),
+.ohmylms-guide ~ :is(.answer-type-text, .ohmylms-structured-question) :is(input, textarea):focus-visible,
+.ohmylms-guide ~ :is(.quiz-reorder-options, .quiz-matching-options) [role="button"]:focus-visible {
+	outline: 3px solid var(--oml-focus);
+	outline-offset: 3px;
+}
+
+.ohmylms-guide ~ .quiz-reorder-options {
+	counter-reset: position;
+}
+
+.ohmylms-guide ~ .quiz-reorder-options .reorder-option {
+	counter-increment: position;
+	cursor: grab;
+}
+
+.ohmylms-guide ~ .quiz-reorder-options .reorder-option::before {
+	content: counter(position);
+	display: inline-grid;
+	place-items: center;
+	min-width: 1.8em;
+	min-height: 1.8em;
+	margin-inline-end: 8px;
+	border-radius: 50%;
+	background: var(--oml-primary);
+	color: var(--oml-on-primary);
+	font-variant-numeric: tabular-nums;
+}
+
+.ohmylms-guide ~ .quiz-matching-options .option-drop-box:has(.placeholder-text),
+:is(.ohmylms-guide ~ .ohmylms-interactive, .ohmylms-practice-inputs > .ohmylms-interactive) :is(.ohmylms-cat-drop, .ohmylms-build-answer) {
+	border: 2px dashed var(--oml-primary);
+	border-radius: 12px;
+	background: var(--answer-fill);
+	min-height: 48px;
+}
+
+:is(.ohmylms-guide ~ .ohmylms-interactive, .ohmylms-practice-inputs > .ohmylms-interactive) :is(.ohmylms-vis-readout, .ohmylms-passage, .ohmylms-word-cloud) {
+	border-inline-start: 4px solid var(--oml-primary);
+	border-radius: 8px;
+	padding: 12px 16px;
+	line-height: 1.65;
+	overflow-wrap: anywhere;
+}
+
+:is(.ohmylms-guide ~ .ohmylms-interactive, .ohmylms-practice-inputs > .ohmylms-interactive) .ohmylms-vis-readout {
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	background: var(--answer-fill);
+	color: var(--oml-heading);
+}
+
+:is(.ohmylms-guide ~ .ohmylms-interactive, .ohmylms-practice-inputs > .ohmylms-interactive) :is(.ohmylms-vis-svg, canvas, video, .ohmylms-flashcard, .ohmylms-pick-field),
+.ohmylms-guide ~ .ohmylms-puzzle .ohmylms-puzzle-scroll {
+	border-radius: 12px;
+	box-shadow: 0 0 0 1px var(--answer-edge);
+}
+
+:is(.ohmylms-guide ~ .ohmylms-interactive, .ohmylms-practice-inputs > .ohmylms-interactive) :is(.ohmylms-tile, .ohmylms-key, .ohmylms-activity-button, .ohmylms-gameshow-choice),
+.ohmylms-practice-reorder li button,
+.ohmylms-guide ~ .ohmylms-puzzle .ohmylms-puzzle-toolbar button {
+	min-height: 44px;
+	border-radius: 10px;
+}
+
+.ohmylms-guide ~ .ohmylms-custom-question-wrap,
+.ohmylms-guide ~ .ohmylms-extended-question .ohmylms-video-checkpoint {
+	min-width: 0;
+	border: 1px solid var(--answer-edge);
+	border-inline-start: 4px solid var(--oml-primary);
+	border-radius: 12px;
+	background: var(--oml-subtle);
+	color: var(--oml-text);
+	padding: 14px;
+}
+
+.ohmylms-guide ~ .ohmylms-custom-question-wrap .ohmylms-input,
+.ohmylms-guide ~ .ohmylms-interactive :is(.ohmylms-hotspot-fields, .ohmylms-graph-typed, .ohmylms-extended-field) input:is([type="text"], [type="number"], [type="url"]) {
+	min-height: 44px;
+	max-width: 100%;
+	box-sizing: border-box;
+	padding: 8px 12px;
+	border: 1px solid var(--answer-edge);
+	border-radius: 10px;
+	background: var(--oml-surface);
+	color: var(--oml-text);
+	font-size: 1rem;
+}
+
+.ohmylms-guide ~ .ohmylms-interactive .ohmylms-deck-progress {
+	display: inline-block;
+	padding: 6px 14px;
+	border-radius: 999px;
+	color: var(--oml-heading);
+	background: var(--answer-fill);
+	font-variant-numeric: tabular-nums;
+}
+
+.ohmylms-guide ~ .ohmylms-interactive :is(.ohmylms-deck-tile, .ohmylms-flashcard) {
+	border-radius: 16px;
+	box-shadow: 0 4px 0 var(--answer-edge);
+	overflow-wrap: anywhere;
+}
+
+.ohmylms-guide ~ .ohmylms-interactive .ohmylms-deck-tile[aria-pressed="true"] {
+	box-shadow: inset 0 0 0 2px var(--oml-primary);
+}
+
+.ohmylms-guide ~ .ohmylms-interactive .ohmylms-word-cloud:not(:empty) {
+	background: var(--oml-subtle);
+	min-height: 5rem;
+}
+
+.ohmylms-guide ~ .ohmylms-interactive .ohmylms-word-cloud span {
+	font-weight: 600;
+	max-width: 100%;
+	color: var(--oml-primary-hover);
+}
+
+.ohmylms-guide ~ .ohmylms-interactive .ohmylms-word-cloud span:nth-child(3n+2) {
+	color: var(--oml-success-text);
+}
+
+.ohmylms-guide ~ .ohmylms-interactive .ohmylms-word-cloud span:nth-child(3n) {
+	color: var(--oml-warning-text);
+}
+
+.ohmylms-guide ~ .ohmylms-interactive .ohmylms-word-cloud:empty {
+	display: none;
+}
+
+.ohmylms-guide ~ .ohmylms-interactive .ohmylms-response-media:not([hidden]) {
+	display: block;
+	max-width: 100%;
+	margin: 0 auto;
+}
+
+.ohmylms-guide ~ .quiz-checkbox-radio-options.true-false {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+	gap: 12px;
+}
+
+.ohmylms-guide ~ .ohmylms-interactive .ohmylms-vis-hint {
+	line-height: 1.55;
+	max-width: 64ch;
+}
+
+.ohmylms-guide ~ .ohmylms-interactive .ohmylms-preview-choice:has(input:checked) {
+	background: var(--answer-fill);
+}
+
+.ohmylms-guide ~ .ohmylms-interactive:has(.ohmylms-jsxgraph) {
+	padding: clamp(10px, 2vw, 20px);
+	border-radius: 16px;
+}
+
+.ohmylms-interactive .ohmylms-jsxgraph {
+	margin-inline: auto;
+}
+
+.ohmylms-interactive .ohmylms-vis-clock {
+	margin-inline: auto;
+	border-radius: 50%;
+	background: var(--oml-subtle);
+}
+
+.ohmylms-interactive .ohmylms-vis-clock .is-minute {
+	stroke: var(--oml-primary);
+}
+
+.ohmylms-interactive .ohmylms-vis-clock ~ .ohmylms-vis-readout {
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.06em;
+}
+
+.ohmylms-interactive .ohmylms-vis-clock ~ .ohmylms-expression-keys {
+	justify-content: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	.ohmylms-guide summary::after {
+		transition: transform 150ms ease;
+	}
+
+	:is(.ohmylms-guide ~ .ohmylms-interactive, .ohmylms-practice-inputs > .ohmylms-interactive) :is(.ohmylms-key, .ohmylms-tile, .ohmylms-activity-button):active {
+		transform: scale(0.97);
+	}
+}
+
+@media print {
+
+	.ohmylms-guide {
+		display: none;
+	}
+}

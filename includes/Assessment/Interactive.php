@@ -377,7 +377,12 @@ final class Interactive {
 	 */
 	public static function enqueue() {
 		if ( ! function_exists( 'wp_enqueue_script' ) ) {
-			return; }
+			return;
+		}
+		// Each question template calls this method. Localize the media configuration once per page.
+		if ( wp_script_is( 'ohmylms-extended-questions', 'enqueued' ) && wp_style_is( 'ohmylms-diagram-labels', 'enqueued' ) ) {
+			return;
+		}
 		self::register_assets();
 		MathLive::enqueue_loader();
 		self::enqueue_number_pad();

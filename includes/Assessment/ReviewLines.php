@@ -35,9 +35,17 @@ final class ReviewLines {
 			return self::strings( (array) call_user_func( $definition['review_given'], $given, $settings ) );
 		}
 		switch ( $type ) {
+			case 'number-line':
+			case 'fill-level':
+			case 'set-clock':
+			case 'shade-model':
+			case 'count-blocks':
+			case 'make-amount':
+			case 'build-chart':
+			case 'grid-build':
 			case 'inequality-line':
 			case 'move-shape':
-				return Visual::given( $type, $given );
+				return Visual::given( $type, $given, $settings );
 			case 'crossword':
 				return self::crossword_lines( $settings, $given );
 			case 'wordsearch':
@@ -91,6 +99,22 @@ final class ReviewLines {
 				}
 				// A recording is a stored file; an embedded data link would be unreadable text.
 				return array( 0 === strpos( $media, 'data:' ) ? __( 'Recording submitted', 'ohmylms' ) : $media );
+			case 'draw':
+				return array( __( 'Drawing submitted', 'ohmylms' ) );
+			case 'discussion-board':
+			case 'word-cloud':
+				return array( (string) ( $given['text'] ?? '' ) );
+			case 'slide':
+				return array( __( 'Slide viewed', 'ohmylms' ) );
+			case 'spin-wheel':
+				return array( __( 'Wheel spun', 'ohmylms' ) );
+			case 'open-box':
+			case 'speaking-cards':
+			case 'flip-tiles':
+			case 'flashcards':
+				/* translators: 1: number of cards seen, 2: number available. */
+				return array( sprintf( __( '%1$d of %2$d cards seen', 'ohmylms' ), (int) ( $given['seen'] ?? 0 ), count( $settings['cards'] ?? array() ) ) );
+			case 'poll':
 			case 'gameshow':
 			case 'timed-true-false':
 			case 'whack-a-mole':

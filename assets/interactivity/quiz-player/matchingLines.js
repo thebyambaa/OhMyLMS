@@ -1,10 +1,10 @@
 const COLORS = [
-	'#f08a6a',
-	'#d9534f',
-	'#1cb8d6',
-	'#8e6bd8',
-	'#58cc02',
-	'#f5a623',
+	'#2563eb',
+	'#c24163',
+	'#008575',
+	'#8350c9',
+	'#b45309',
+	'#087ea4',
 ];
 const NS = 'http://www.w3.org/2000/svg';
 const SNAP_MS = 650;
@@ -38,6 +38,7 @@ export function attachMatchingLines( root ) {
 	/** @type {HTMLElement|null} */
 	let snapped = null;
 	let frame = 0;
+	let liveFrame = 0;
 	/** @type {number[]} */
 	const timers = [];
 
@@ -54,6 +55,10 @@ export function attachMatchingLines( root ) {
 	 * @return {string} Path data of a smooth S curve.
 	 */
 	const curve = ( x1, y1, x2, y2 ) => {
+		if ( isGrid() ) {
+			const midY = ( y1 + y2 ) / 2;
+			return `M${ x1 } ${ y1 } C${ x1 } ${ midY } ${ x2 } ${ midY } ${ x2 } ${ y2 }`;
+		}
 		const mid = ( x1 + x2 ) / 2;
 		return `M${ x1 } ${ y1 } C${ mid } ${ y1 } ${ mid } ${ y2 } ${ x2 } ${ y2 }`;
 	};
@@ -66,7 +71,7 @@ export function attachMatchingLines( root ) {
 		);
 		/** @type {HTMLElement|null} */
 		let target = null;
-		if ( active && pointer && ! isGrid() ) {
+		if ( active && pointer ) {
 			target =
 				/** @type {HTMLElement[]} */ ( [
 					...root.querySelectorAll( '.matching-definition' ),
@@ -86,8 +91,8 @@ export function attachMatchingLines( root ) {
 			target?.classList.add( 'is-snap-target' );
 			snapped = target;
 		}
-		root.classList.toggle( 'is-wiring', Boolean( active ) && ! isGrid() );
-		if ( ! active || ! pointer || isGrid() ) {
+		root.classList.toggle( 'is-wiring', Boolean( active ) );
+		if ( ! active || ! pointer ) {
 			live.remove();
 			return;
 		}
@@ -95,14 +100,18 @@ export function attachMatchingLines( root ) {
 		const color =
 			COLORS[ all.indexOf( active ) % COLORS.length ] || COLORS[ 0 ];
 		const from = active.getBoundingClientRect();
-		const x1 = from.right - base.left + 2;
-		const y1 = from.top + from.height / 2 - base.top;
+		const x1 =
+			( isGrid() ? from.left + from.width / 2 : from.right + 2 ) -
+			base.left;
+		const y1 =
+			( isGrid() ? from.top : from.top + from.height / 2 ) - base.top;
 		let x2 = pointer.x - base.left;
 		let y2 = pointer.y - base.top;
 		if ( target ) {
 			const to = target.getBoundingClientRect();
-			x2 = to.left - base.left - 2;
-			y2 = to.top + to.height / 2 - base.top;
+			x2 =
+				( isGrid() ? to.left + to.width / 2 : to.left - 2 ) - base.left;
+			y2 = ( isGrid() ? to.bottom : to.top + to.height / 2 ) - base.top;
 		}
 		live.setAttribute( 'd', curve( x1, y1, x2, y2 ) );
 		live.setAttribute( 'stroke', color );
@@ -163,17 +172,25 @@ export function attachMatchingLines( root ) {
 					);
 				} );
 			}
-			// The grid layout shows a pair by position, so it needs no line.
-			if ( isGrid() ) {
+			// Grid answers sit directly below their labels, even when the tile bank wraps.
+			const grid = isGrid();
+			const source = grid
+				? definition.querySelector( '.definition-label' )
+				: all[ index ];
+			if ( ! source ) {
 				return;
 			}
-			const from = all[ index ].getBoundingClientRect();
+			const from = source.getBoundingClientRect();
 			// `linked` requires the box.
 			const to = /** @type {Element} */ ( box ).getBoundingClientRect();
-			const x1 = from.right - base.left + 2;
-			const y1 = from.top + from.height / 2 - base.top;
-			const x2 = to.left - base.left - 2;
-			const y2 = to.top + to.height / 2 - base.top;
+			const x1 =
+				( grid ? from.left + from.width / 2 : from.right + 2 ) -
+				base.left;
+			const y1 =
+				( grid ? from.bottom : from.top + from.height / 2 ) - base.top;
+			const x2 =
+				( grid ? to.left + to.width / 2 : to.left - 2 ) - base.left;
+			const y2 = ( grid ? to.top : to.top + to.height / 2 ) - base.top;
 			const path = document.createElementNS( NS, 'path' );
 			path.setAttribute( 'd', curve( x1, y1, x2, y2 ) );
 			path.setAttribute( 'stroke', color );
@@ -198,7 +215,16 @@ export function attachMatchingLines( root ) {
 			return;
 		}
 		pointer = { x: event.clientX, y: event.clientY };
-		schedule();
+		if (
+			! frame &&
+			! liveFrame &&
+			root.classList.contains( 'is-wiring' )
+		) {
+			liveFrame = requestAnimationFrame( () => {
+				liveFrame = 0;
+				drawLive();
+			} );
+		}
 	};
 	// The wires live inside the root; redrawing them must not trigger another redraw.
 	const mutations = new MutationObserver( ( records ) => {
@@ -230,6 +256,7 @@ export function attachMatchingLines( root ) {
 		document.removeEventListener( 'dragover', track );
 		document.removeEventListener( 'drag', track );
 		cancelAnimationFrame( frame );
+		cancelAnimationFrame( liveFrame );
 		timers.forEach( ( timer ) => window.clearTimeout( timer ) );
 		snapped?.classList.remove( 'is-snap-target' );
 		root.classList.remove( 'is-wiring' );

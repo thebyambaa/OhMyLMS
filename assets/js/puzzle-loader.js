@@ -4,13 +4,9 @@
 	const moduleUrl = new URL( '../interactivity/puzzles.mjs', source );
 	moduleUrl.search = new URL( source ).search;
 	let loading;
+	const selector =
+		'[data-ohmylms-interactive="crossword"], [data-ohmylms-interactive="wordsearch"]';
 	const mount = () => {
-		if (
-			! document.querySelector(
-				'[data-ohmylms-interactive="crossword"], [data-ohmylms-interactive="wordsearch"]'
-			)
-		)
-			return;
 		loading ||= import( moduleUrl.href )
 			.then( ( { buildPuzzle } ) => {
 				for ( const type of [ 'crossword', 'wordsearch' ] ) {
@@ -20,14 +16,36 @@
 					} );
 				}
 				window.OhMyLMSInteractive.enhance( document );
+				// The shared controls observer handles all later puzzles.
+				observer.disconnect();
 			} )
 			.catch( () => {
 				loading = null;
 			} );
 	};
-	new MutationObserver( mount ).observe( document.documentElement, {
+	const observer = new MutationObserver( ( records ) => {
+		if ( loading ) {
+			return;
+		}
+		for ( const record of records ) {
+			for ( const node of record.addedNodes ) {
+				if (
+					node instanceof Element &&
+					node.isConnected &&
+					( node.matches( selector ) ||
+						node.querySelector( selector ) )
+				) {
+					mount();
+					return;
+				}
+			}
+		}
+	} );
+	observer.observe( document.documentElement, {
 		childList: true,
 		subtree: true,
 	} );
-	mount();
+	if ( document.querySelector( selector ) ) {
+		mount();
+	}
 } )();

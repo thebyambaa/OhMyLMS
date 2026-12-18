@@ -133,10 +133,12 @@ final class Inline {
 		shuffle( $definitions );
 		$view = $snapshot->student_view( $order, AttemptItems::tokens( $scope, $ids ), array( 'definitions' => $definitions ), AttemptItems::tokens( $scope, $ids, 'd' ), $scope );
 		self::enqueue();
+		\OhMyLMS\Assessment\QuestionGuide::enqueue();
 		ob_start();
 		?>
 		<form class="ohmylms-inline-check" data-token="<?php echo esc_attr( $token ); ?>" data-question="<?php echo esc_attr( $view['id'] ); ?>" data-uuid="<?php echo esc_attr( $uuid ); ?>" novalidate>
 			<?php
+			\OhMyLMS\Assessment\QuestionGuide::render( $view['settings']['type'] );
 			if ( $preview ) {
 				?>
 				<p class="ohmylms-inline-check-preview"><?php esc_html_e( 'Preview — this version is not approved, so answers are not recorded for learners.', 'ohmylms' ); ?></p><?php } ?>

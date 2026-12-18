@@ -96,6 +96,27 @@ test('matching and reorder support keyboard input without crossing question inst
   expect(errors).toEqual([]);
 });
 
+for (const layout of ['grid', 'wire']) {
+  test('matching draws and clears lines in ' + layout, async ({ page }) => {
+    await page.goto('/fixture?layout=all_questions_in_one_page&types=matching');
+    const root = page.locator('.quiz-matching-options').first();
+    await root.evaluate((el, mode) => {
+      el.classList.remove('is-grid', 'is-wire');
+      el.classList.add('is-' + mode);
+    }, layout);
+    const slot = root.locator('.option-drop-box').first();
+    await root.locator('.matching-option').first().click();
+    await slot.hover();
+    await expect(root.locator('.ohmylms-match-live')).toHaveCount(1);
+    await slot.click();
+    const links = root.locator('.ohmylms-match-lines path:not(.ohmylms-match-live)');
+    await expect(links).toHaveCount(1);
+    await expect(root.locator('.ohmylms-match-lines')).toBeVisible();
+    await slot.press('Delete');
+    await expect(links).toHaveCount(0);
+  });
+}
+
 test('SmartScore mounts the shared matching renderer for fetched question HTML', async ({ page, request }) => {
   test.skip(smartScoreMissing, smartScoreReason);
   const response = await request.get('/fixture?layout=all_questions_in_one_page&types=matching');

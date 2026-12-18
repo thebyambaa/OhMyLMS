@@ -18,20 +18,14 @@ if ( empty( $ohmylms_player_preview ) && \OhMyLMS\Extensions\Layouts::render( 'q
 
 $quiz_start = isset( $_GET['quiz'] ) && 'start' === $_GET['quiz'] ? true : false;
 $quiz       = ohmylms_get_quiz( get_the_ID() );
-$questions  = array_values(
-	array_filter(
-		$quiz->get_questions(),
-		static function ( $q ) {
-			return \OhMyLMS\Extensions\Registry::get( 'question', $q['settings']['type'] ?? '' );
-		}
-	)
-);
-$attempt    = $quiz->get_quiz_attempt( get_current_user_id() );
-$settings   = $quiz->get_settings();
+
 if ( ! empty( $ohmylms_player_preview ) ) {
 	$questions = $ohmylms_player_preview['questions'];
 	$settings  = $ohmylms_player_preview['settings'];
 	$attempt   = array( 'id' => 0 );
+} else {
+	$attempt  = $quiz->get_quiz_attempt( get_current_user_id() );
+	$settings = $quiz->get_settings();
 }
 // Versioned attempts render the frozen items issued at start, in their stored order.
 $attempt_context = ! empty( $attempt['id'] ) && \OhMyLMS\Assessment\Schema::ready() ? \OhMyLMS\Assessment\AttemptItems::context( $attempt['id'] ) : null;
@@ -45,6 +39,17 @@ if ( $attempt_context ) {
 	$is_timer = null !== $remaining_seconds;
 	$timer    = $is_timer ? $remaining_seconds / 60 : 0;
 } else {
+	if ( empty( $ohmylms_player_preview ) ) {
+		// Only legacy attempts need the live question rows.
+		$questions = array_values(
+			array_filter(
+				$quiz->get_questions(),
+				static function ( $q ) {
+					return \OhMyLMS\Extensions\Registry::get( 'question', $q['settings']['type'] ?? '' );
+				}
+			)
+		);
+	}
 	$timer = $quiz->get_timer();
 	if ( 0 < $timer && ! empty( $attempt['start_date'] ) ) {
 		$timer = max( 0, ( $timer * 60 - ( current_time( 'timestamp' ) - strtotime( $attempt['start_date'] ) ) ) / 60 );
@@ -70,6 +75,7 @@ if ( $paper_presentation ) {
 	$player_template = 'paper';
 }
 \OhMyLMS\Quiz\PlayerTemplates::enqueue( $player_template );
+\OhMyLMS\Assessment\QuestionGuide::enqueue();
 $quiz_layout = is_array( $settings ) && isset( $settings['layout'] ) ? $settings['layout'] : 'one_question_per_page';
 if ( ! in_array( $quiz_layout, array( 'one_question_per_page', 'all_questions_in_one_page', 'number_of_questions_per_page' ), true ) ) {
 	$quiz_layout = 'one_question_per_page';
@@ -483,6 +489,9 @@ if ( $attempt_context ) {
 									'paper'          => $paper_settings,
 								)
 							);
+							if ( ! $paper_presentation ) {
+								\OhMyLMS\Assessment\QuestionGuide::render( $question['settings']['type'] );
+							}
 							if ( ! $paper_head || ! $paper_head['statement'] ) {
 								echo $statement_box; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Rendered above by this template.
 							}
