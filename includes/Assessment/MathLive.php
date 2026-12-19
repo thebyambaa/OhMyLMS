@@ -104,8 +104,7 @@ final class MathLive {
 	 */
 	public static function content( $html ) {
 		// Inline code such as `${value}` is not an equation and must not load the math runtime.
-		$text = preg_replace( '#<(script|style)\b[^>]*>.*?</\1\s*>#is', '', (string) $html );
-		$text = null === $text ? (string) $html : $text;
+		$text = wp_strip_all_tags( (string) $html );
 		if ( false !== strpos( $text, '[[ohmylms-math:latex:' ) || preg_match( '/\$\S|\\\\[\[(]/', $text ) ) {
 			self::enqueue();
 		}

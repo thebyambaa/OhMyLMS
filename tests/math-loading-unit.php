@@ -17,6 +17,9 @@ function apply_filters( $name, $value ) {
 	return $value; }
 function plugins_url( $path ) {
 	return '/' . $path; }
+function wp_strip_all_tags( $html ) {
+	return strip_tags( preg_replace( '#<(script|style)\b[^>]*>.*?</\1\s*>#is', '', $html ) );
+}
 function wp_enqueue_style() {}
 function wp_enqueue_script( $handle ) {
 	global $enqueued;
@@ -50,6 +53,7 @@ function expect( $scripts, $html, $name, $message ) {
 }
 
 $code = '<p>Plain</p><script>const color = `hsl(${hue}, 70%, 60%)`;</script><style>a::after{content:"\\("}</style>';
+expect( array( 'ohmylms-mathlive-loader' ), '<p data-wp-bind--value="$state.answer">Plain</p>', 'single-lesson/quiz-form.php', 'binding attributes are not equations' );
 expect( array(), $code, 'global/celebration.php', 'inline code is not math' );
 expect( array( 'ohmylms-mathlive-loader' ), $code, 'single-lesson/lesson-content.php', 'a lesson without math loads only the loader' );
 expect( array( 'ohmylms-mathlive' ), '<p>[[ohmylms-math:latex:inline]]x^2[[/ohmylms-math]]</p>', 'global/other.php', 'a marker loads the runtime' );

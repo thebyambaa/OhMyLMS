@@ -16,7 +16,38 @@ final class Abilities {
 	public static function init() {
 		add_action( 'wp_abilities_api_categories_init', array( __CLASS__, 'category' ) );
 		add_action( 'wp_abilities_api_init', array( __CLASS__, 'register' ) );
+		add_filter( 'mcp_adapter_pre_tool_call', array( __CLASS__, 'validate_arguments' ), 10, 4 );
 		add_filter( 'mcp_adapter_tool_name', array( __CLASS__, 'tool_name' ), 10, 2 );
+	}
+
+	/**
+	 * Reject invalid list arguments before WordPress normalizes numeric strings.
+	 *
+	 * @param mixed  $args Tool arguments or an earlier error.
+	 * @param string $name Tool name.
+	 * @param object $tool Adapter tool.
+	 * @param object $server Adapter server.
+	 * @return mixed
+	 */
+	public static function validate_arguments( $args, $name, $tool, $server ) {
+		if ( ! is_array( $args ) || 'ohmylms' !== $server->get_server_id() ) {
+			return $args;
+		}
+		$definition = Server::tools()[ $name ] ?? array();
+		if ( empty( $definition['list'] ) ) {
+			return $args;
+		}
+		foreach ( $args as $key => $value ) {
+			$schema = $definition['properties'][ $key ] ?? null;
+			if ( ! $schema || ( 'integer' === $schema['type'] && ! is_int( $value ) ) || ( 'string' === $schema['type'] && ! is_string( $value ) ) ) {
+				return new \WP_Error( 'ohmylms_ability_invalid_input', 'Invalid argument type.' );
+			}
+			$valid = rest_validate_value_from_schema( $value, $schema, $key );
+			if ( is_wp_error( $valid ) ) {
+				return $valid;
+			}
+		}
+		return $args;
 	}
 
 	/**
@@ -124,14 +155,6 @@ final class Abilities {
 			if ( ! isset( $tool['properties'][ $key ] ) || ( 'integer' === $tool['properties'][ $key ]['type'] && ! is_int( $value ) )
 				|| ( 'string' === $tool['properties'][ $key ]['type'] && ! is_string( $value ) ) ) {
 				return new \WP_Error( 'ohmylms_ability_invalid_input', 'Invalid argument type.' );
-			}
-		}
-		if ( $tool['list'] ) {
-			foreach ( $args as $key => $value ) {
-				$valid = rest_validate_value_from_schema( $value, $tool['properties'][ $key ], $key );
-				if ( is_wp_error( $valid ) ) {
-					return $valid;
-				}
 			}
 		}
 		$method  = $tool['method'] ?? 'GET';
