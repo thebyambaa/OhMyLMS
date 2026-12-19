@@ -110,6 +110,7 @@ final class NativeLessonEditor {
 			return;
 		}
 		wp_enqueue_style( 'ohmylms-question-editor', plugins_url( 'assets/css/question-editor.css', OHMYLMS_FILE ), array( 'wp-components', 'dashicons' ), (string) filemtime( OHMYLMS_DIR . '/assets/css/question-editor.css' ) );
+		wp_add_inline_style( 'ohmylms-question-editor', \OhMyLMS\Design\DesignSystem::question_editor_css() );
 		// The canvas is an iframe: enqueue the learner widget styles as block assets too.
 		\OhMyLMS\Assessment\Interactive::enqueue();
 		if ( 'ohmylms-quiz' === $screen->post_type ) {
@@ -450,6 +451,7 @@ final class NativeLessonEditor {
 				'hasReturn'       => isset( $_GET['ohmylms_return'] ),
 				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only initial skill selection; the question writer validates it on save.
 				'initialSkillId'  => isset( $_GET['ohmylms_skill'] ) ? absint( $_GET['ohmylms_skill'] ) : 0,
+				'examTypes'       => $quiz ? \OhMyLMS\Assessment\ExamQuestionPolicy::allowed( get_the_ID() ) : array(),
 				'questionTypes'   => \OhMyLMS\Extensions\Registry::manifest()['question'] ?? array(),
 				'newQuestionUrl'  => admin_url( 'post-new.php?post_type=ohmylms-question' ),
 				'bankUrl'         => \OhMyLMS\Admin\LegacyRoutes::app_url( '/content-hub/question-bank' ),

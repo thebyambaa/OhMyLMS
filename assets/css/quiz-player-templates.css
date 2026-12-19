@@ -415,7 +415,7 @@
 :is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz[data-player-template] .ohmylms-quiz-form .ohmylms-quiz-box {
 	width: 100%;
 	max-width: none;
-	margin-bottom: 24px;
+	margin-bottom: 16px;
 	padding: 0;
 	border: 0;
 	border-radius: 14px;
@@ -438,9 +438,9 @@
 	align-items: center;
 	justify-content: center;
 	flex-direction: column;
-	min-height: 200px;
-	margin-bottom: 16px;
-	padding: 32px;
+	min-height: 120px;
+	margin-bottom: 12px;
+	padding: 16px;
 	border: 1px solid color-mix(in srgb, var(--player-accent) 65%, transparent);
 	border-radius: 10px;
 	background: var(--player-prompt);
@@ -605,8 +605,8 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	min-height: 220px;
-	padding: 24px;
+	min-height: 72px;
+	padding: 12px 16px;
 	border: 3px solid transparent;
 	border-radius: 8px;
 	background: var(--player-answer-1);
@@ -736,14 +736,14 @@
 	}
 
 	:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz[data-player-template] .ohmylms-quiz-form .question-box {
-		min-height: 180px;
-		padding: 20px;
+		min-height: 96px;
+		padding: 12px;
 	}
 
 	:is(body.ohmylms-page, .ohmylms-inline-quiz) .ohmylms-quiz[data-player-template]
 		.ohmylms-quiz-form .quiz-checkbox-radio-options
 		.option-box {
-		min-height: 140px;
+		min-height: 64px;
 	}
 }
 

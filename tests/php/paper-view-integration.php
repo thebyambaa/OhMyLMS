@@ -368,6 +368,9 @@ try {
 			$delivery = array_column( AttemptItems::delivery( $attempt ), null, 'id' );
 			$tokens   = array_column( $delivery[ $choice ]['questions'], 'id', 'answer' );
 
+			// Isolate the learner request from earlier admin and print renders.
+			wp_dequeue_script( 'ohmylms-mathlive' );
+			wp_dequeue_script( 'ohmylms-mathlive-loader' );
 			$html = render_quiz( $quiz_id );
 			ok( 1 === nodes( $html, '//section[' . has_class( 'has-paper-sheet' ) . ' and @data-wp-interactive="ohmylms/quiz"]' )->length, 'the quiz section is the player island with the sheet' );
 			$section = nodes( $html, '//section' )->item( 0 );
@@ -413,7 +416,9 @@ try {
 			ok( 3 === nodes( $html, '//button[' . has_class( 'ohmylms-paper-flag' ) . ' and @data-wp-interactive="ohmylms/paper" and @aria-pressed="false"]' )->length, 'a flag button per question' );
 			$queue = ( new ReflectionProperty( wp_script_modules(), 'queue' ) )->getValue( wp_script_modules() );
 			ok( in_array( 'ohmylms/paper', $queue, true ) && in_array( 'ohmylms/quiz', $queue, true ), 'paper and quiz modules are enqueued' );
-			ok( ! wp_script_is( 'ohmylms-paper-student', 'enqueued' ) && ! wp_script_is( 'ohmylms-mathlive-loader', 'enqueued' ), 'no React bundle and no math loader without math' );
+			ok( ! wp_script_is( 'ohmylms-paper-student', 'enqueued' ), 'no React bundle on learner paper' );
+			ok( wp_script_is( 'ohmylms-mathlive-loader', 'enqueued' ), 'dynamic paper loads the math detector' );
+			ok( ! wp_script_is( 'ohmylms-mathlive', 'enqueued' ), 'plain paper skips the MathLive runtime' );
 			ok( wp_script_is( 'ohmylms-quiz-autosave', 'enqueued' ), 'autosave runs for the versioned attempt' );
 
 			// ---- The endpoints accept what the paper's fields send ----

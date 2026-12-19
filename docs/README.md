@@ -13,6 +13,7 @@ This folder is the single source of truth for how the plugin is built, extended,
 | [CAPABILITIES.md](CAPABILITIES.md) | Current features, user roles, and in-progress work (replaces old roadmaps/ledgers) |
 | [LEARNING-ARCHITECTURE.md](LEARNING-ARCHITECTURE.md) | Product intent, curriculum, courses, shared skills, and completion model |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Typed admin app: routing, boundaries, extension host |
+| [LMS-IMPROVEMENT-PLAN.md](LMS-IMPROVEMENT-PLAN.md) | December 2026 architecture review, priorities, performance targets and acceptance tests |
 | [DEVELOPMENT.md](DEVELOPMENT.md) | Node/PHP commands, test databases, `OHMYLMS_SOURCE_ASSETS`, translations |
 | [REACT-DEVELOPMENT.md](REACT-DEVELOPMENT.md) | Feature workflow, component rules, tests |
 | [CODING-STANDARDS.md](CODING-STANDARDS.md) | WordPress coding standards and repository exceptions |

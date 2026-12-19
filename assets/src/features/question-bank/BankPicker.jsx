@@ -1,3 +1,4 @@
+import { useExamTypes } from '../learning/public.mjs';
 import { createElement, useEffect, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import {
@@ -30,6 +31,7 @@ import {
  * @return {React.ReactElement} Picker.
  */
 export function BankPicker( { quizId, existingIds, onClose, onPick } ) {
+	const allowed = useExamTypes();
 	const [ filters, setFilters ] = useState(
 		/** @type {{search: string, skill: string, difficulty: string, status: ''|'approved'}} */ ( {
 			search: '',
@@ -188,7 +190,22 @@ export function BankPicker( { quizId, existingIds, onClose, onPick } ) {
 								<CheckboxControl
 									label={ `${ item.name } — ${ item.type } · ${ versionLabel( item ) }${ item.can_edit ? '' : ` · ${ __( 'shared, read-only', 'ohmylms' ) }` }` }
 									checked={ chosen.includes( item.id ) }
-									disabled={ item.alreadyInQuiz }
+									disabled={
+										item.alreadyInQuiz ||
+										Boolean(
+											allowed &&
+											! allowed.includes( item.type )
+										)
+									}
+									help={
+										allowed &&
+										! allowed.includes( item.type )
+											? __(
+													'Unavailable for formal exams.',
+													'ohmylms'
+												)
+											: undefined
+									}
 									onChange={ ( checked ) =>
 										setChosen(
 											checked

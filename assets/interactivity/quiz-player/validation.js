@@ -1,7 +1,6 @@
 /** @param {Element} root Quiz root. */
-const questionBoxes = ( root ) => [
-	...root.querySelectorAll( '.ohmylms-quiz-box' ),
-];
+const questionBoxes = ( root ) =>
+	root.getElementsByClassName( 'ohmylms-quiz-box' );
 /**
  * @param {Element}                                                 root        Quiz root.
  * @param {import('./state.js').QuizContext}                        context     Player context.
@@ -12,15 +11,20 @@ const questionBoxes = ( root ) => [
 export function validate( root, context, currentOnly = false, isAnswered ) {
 	/** @type {Object<string, boolean>} */
 	const errors = {};
-	questionBoxes( root ).forEach( ( box, index ) => {
-		const number = index + 1;
-		const page =
-			context.layout === 'number_of_questions_per_page'
-				? Math.ceil( number / context.perPage )
-				: number;
-		if ( currentOnly && page !== context.page ) {
-			return;
+	// Index the live collection directly. A page change only needs its own fields.
+	const boxes = questionBoxes( root );
+	const size =
+		context.layout === 'number_of_questions_per_page'
+			? Number( context.perPage )
+			: 1;
+	const start = currentOnly ? ( context.page - 1 ) * size : 0;
+	const end = currentOnly ? start + size : boxes.length;
+	for ( let index = start; index < end; index++ ) {
+		const box = boxes[ index ];
+		if ( ! box ) {
+			break;
 		}
+		const number = index + 1;
 		const required = /** @type {HTMLInputElement|null} */ (
 			box.querySelector( '.is-required' )
 		);
@@ -31,7 +35,7 @@ export function validate( root, context, currentOnly = false, isAnswered ) {
 		) {
 			errors[ number ] = true;
 		}
-	} );
+	}
 	context.errors = errors;
 	const first = Number( Object.keys( errors )[ 0 ] );
 	if ( first ) {
@@ -41,7 +45,7 @@ export function validate( root, context, currentOnly = false, isAnswered ) {
 					? Math.ceil( first / context.perPage )
 					: first;
 		}
-		const box = questionBoxes( root )[ first - 1 ];
+		const box = boxes[ first - 1 ];
 		/** @type {HTMLElement|null} */ (
 			box.querySelector(
 				'math-field:not([read-only]),input:not([type=hidden]),textarea,select'

@@ -41,8 +41,11 @@
 }
 
 .ohmylms-student-hub .oml-subject-course {
-	padding: var(--oml-space-6) var(--oml-space-5);
-	border-color: var(--hub-border);
+	padding: clamp(16px, 3vw, 24px);
+	border: 1px solid var(--hub-border);
+	border-radius: var(--oml-radius-card);
+	min-width: 0;
+	overflow-wrap: anywhere;
 	background: var(--hub-surface);
 }
 
@@ -54,7 +57,7 @@
 }
 
 .ohmylms-student-hub .oml-subject-course h2 a {
-	color: color-mix(in srgb, var(--hub-text) 78%, var(--hub-surface));
+	color: var(--hub-text);
 	text-decoration: none;
 }
 
@@ -65,6 +68,13 @@
 }
 
 .ohmylms-student-hub .oml-subject-action {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-height: 44px;
+	max-width: 100%;
+	text-align: center;
 	margin-top: 8px;
 	padding: var(--oml-space-2) var(--oml-space-4);
 	border-radius: var(--oml-radius-control);
@@ -75,9 +85,12 @@
 }
 
 /* Khan Academy-style course page: a flat unit rail with a highlighted course header and a plain 36px title. */
-.ohmylms-student-hub .oml-course {
-	grid-template-columns: 300px minmax(0, 1fr);
-	gap: var(--oml-space-6);
+@media (min-width: 801px) {
+
+	.ohmylms-student-hub .oml-course {
+		grid-template-columns: min(30%, 300px) minmax(0, 1fr);
+		gap: var(--oml-space-6);
+	}
 }
 
 .ohmylms-student-hub .oml-course-rail {
@@ -135,8 +148,9 @@
 
 .ohmylms-student-hub .oml-course-main .oml-hub-hero h1 {
 	margin: 0 0 var(--oml-space-2);
-	font-size: 36px;
-	line-height: 40px;
+	font-size: clamp(26px, 4vw, 36px);
+	line-height: 1.2;
+	overflow-wrap: anywhere;
 }
 
 .ohmylms-student-hub .oml-course-main .oml-hub-hero .oml-hub-meta {
@@ -282,4 +296,14 @@
 	color: var(--hub-muted);
 	font-size: 15px;
 	line-height: 30px;
+}
+
+.ohmylms-student-hub :is(.oml-subject-course, .oml-course-rail) a:focus-visible {
+	outline: 3px solid var(--oml-focus);
+	outline-offset: 3px;
+}
+
+.ohmylms-student-hub .oml-subject-course h2 a:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.18em;
 }

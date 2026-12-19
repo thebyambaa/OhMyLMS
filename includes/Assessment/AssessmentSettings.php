@@ -57,6 +57,9 @@ final class AssessmentSettings {
 	 */
 	public static function get( $quiz_id ) {
 		$saved = get_post_meta( (int) $quiz_id, self::META, true );
+		if ( is_array( $saved ) ) {
+			unset( $saved['exam_profile'] );
+		}
 		return array_merge( self::defaults(), is_array( $saved ) ? $saved : array() );
 	}
 
@@ -158,13 +161,14 @@ final class AssessmentSettings {
 	 */
 	public static function frozen( $quiz_id ) {
 		$settings = self::get( $quiz_id );
-		return array(
+		$frozen   = array(
 			'assessment_kind'  => $settings['kind'],
 			'feedback_release' => $settings['feedback_release'],
 			'grace_seconds'    => $settings['grace_seconds'],
 			'sections'         => $settings['sections'],
 			'available_until'  => $settings['available_until'],
 		);
+		return $frozen;
 	}
 
 	/** Is the quiz open for a new attempt now?

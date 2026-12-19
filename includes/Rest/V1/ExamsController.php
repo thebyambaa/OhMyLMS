@@ -703,7 +703,8 @@ class ExamsController extends RestController {
 		if ( $page > 1 && $page > $pages ) {
 			return new WP_Error( 'ohmylms_exam_invalid_page', __( 'The page number is larger than the number of pages.', 'ohmylms' ), array( 'status' => 400 ) );
 		}
-		$items = array();
+		$items   = array();
+		$allowed = \OhMyLMS\Assessment\ExamQuestionPolicy::allowed( (int) $data['quiz_id'] );
 		foreach ( $found['ids'] as $question_id ) {
 			$settings = (array) get_post_meta( $question_id, '_question_settings', true );
 			$identity = VersionPublisher::identity( $question_id, false );
@@ -715,7 +716,7 @@ class ExamsController extends RestController {
 				'type'      => (string) ( $settings['type'] ?? '' ),
 				'marks'     => ! empty( $settings['score']['enabled'] ) ? max( 0, (float) ( $settings['score']['value'] ?? 0 ) ) : 0,
 				'approved'  => $approved,
-				'available' => DeliveryPolicy::allows( $question_id, DeliveryPolicy::QUIZ ) && AccessPolicy::can_use_question( $question_id ) && ( $editable || $approved ),
+				'available' => '' === \OhMyLMS\Assessment\ExamQuestionPolicy::conflict( $settings, $allowed ) && DeliveryPolicy::allows( $question_id, DeliveryPolicy::QUIZ ) && AccessPolicy::can_use_question( $question_id ) && ( $editable || $approved ),
 			);
 		}
 		$response = $this->respond( $items );

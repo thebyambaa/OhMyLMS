@@ -46,10 +46,16 @@ final class Composer {
 		if ( ! $ids || count( $ids ) > 50 ) {
 			return self::error( 'questions', __( 'Provide between 1 and 50 question IDs.', 'ohmylms' ) );
 		}
+		$allowed = \OhMyLMS\Assessment\ExamQuestionPolicy::allowed( (int) $data['quiz_id'] );
 		foreach ( $ids as $question_id ) {
 			if ( ! DeliveryPolicy::allows( $question_id, DeliveryPolicy::QUIZ ) || ! AccessPolicy::can_use_question( $question_id ) ) {
 				/* translators: %d: question ID. */
 				return self::error( 'questions', sprintf( __( 'Question %d is unavailable to you.', 'ohmylms' ), $question_id ), 403 );
+			}
+			$conflict = \OhMyLMS\Assessment\ExamQuestionPolicy::conflict( (array) get_post_meta( $question_id, '_question_settings', true ), $allowed );
+			if ( '' !== $conflict ) {
+				/* translators: 1: bank question ID, 2: response type. */
+				return self::error( 'questions', sprintf( __( 'Bank question #%1$d uses %2$s, which is unavailable for formal exams.', 'ohmylms' ), $question_id, $conflict ) );
 			}
 		}
 		try {
@@ -213,11 +219,17 @@ final class Composer {
 		if ( ! $snapshot['question_ids'] ) {
 			$problems[] = __( 'Add at least one question.', 'ohmylms' );
 		}
-		$data = (array) get_post_meta( $id, Library::META, true );
+		$data    = (array) get_post_meta( $id, Library::META, true );
+		$allowed = \OhMyLMS\Assessment\ExamQuestionPolicy::allowed( (int) $data['quiz_id'] );
 		foreach ( array_values( ohmylms_get_quiz( (int) $data['quiz_id'] )->get_questions() ) as $index => $link ) {
 			if ( in_array( $link['settings']['type'] ?? '', ExtendedQuestions::UNSCORED_TYPES, true ) || ( 'hangman' === ( $link['settings']['type'] ?? '' ) && ! empty( $link['settings']['live_play'] ) ) ) {
 				/* translators: 1: question number, 2: question type. */
 				$problems[] = sprintf( __( 'Question %1$d (%2$s) is an ungraded activity that adds no marks. Remove it from the exam.', 'ohmylms' ), $index + 1, $link['settings']['type'] );
+				continue;
+			}
+			$conflict = \OhMyLMS\Assessment\ExamQuestionPolicy::conflict( (array) ( $link['settings'] ?? array() ), $allowed );
+			if ( '' !== $conflict ) {
+				$problems[] = \OhMyLMS\Assessment\ExamQuestionPolicy::message( $index + 1, $conflict );
 			}
 		}
 		if ( $snapshot['duration_minutes'] < 1 || $snapshot['duration_minutes'] > 1440 ) {

@@ -254,36 +254,38 @@ async function archiveAssignment( browser ) {
 	await teacher.context.close();
 }
 
-/**
- * The quiz author saves the quiz mode in the wp-admin quiz editor. Content is built there; a class teacher cannot open it.
- *
- * @param {import('@playwright/test').Browser} browser Browser.
- * @param {{mode?: string}}                   choices Mode, by option label.
- */
-async function teacherSaves( browser, choices ) {
+// Practice is a saved legacy mode. Use the author's settings endpoint and
+// reopen the native editor to check the persisted mode and family controls.
+async function teacherSaves( browser, kind ) {
 	const teacher = await signedIn( browser, 'author' );
-	await teacher.page.goto( state.quizEditor );
-	const settings = teacher.page.getByRole( 'form', {
-		name: 'Quiz settings',
-		exact: true,
-	} );
-	await expect( settings ).toBeVisible( { timeout: 60000 } );
-	await settings
-		.locator( 'summary' )
-		.filter( { hasText: 'Feedback and availability' } )
-		.click();
-	const mode = settings.getByLabel( 'Mode', { exact: true } );
-	await expect( mode ).toBeVisible( { timeout: 60000 } );
-	if ( choices.mode ) {
-		await mode.selectOption( { label: choices.mode } );
-	}
-	await expect(
-		teacher.page.getByLabel( 'Share results with families' )
-	).toHaveCount( 0 );
-	await teacher.page.getByRole( 'button', { name: 'Save quiz' } ).click();
-	await expect( teacher.page.getByText( 'Quiz saved.' ).first() ).toBeVisible(
-		{ timeout: 30000 }
+	const { page } = teacher;
+	await page.goto(
+		`${ state.base }/wp-admin/post.php?post=${ state.quiz }&action=edit`
 	);
+	const ready = () =>
+		page.waitForFunction( () =>
+			Boolean( window.wp?.data?.select( 'core/editor' )?.getCurrentPostId() )
+		);
+	await ready();
+	const endpoint = `/ohmylms/v1/quiz/${ state.quiz }/assessment-settings`;
+	const saved = await page.evaluate(
+		( data ) =>
+			window.wp.apiFetch( {
+				path: data.endpoint,
+				method: 'PUT',
+				data: { kind: data.kind },
+			} ),
+		{ endpoint, kind }
+	);
+	expect( saved.settings.kind ).toBe( kind );
+	await page.reload();
+	await ready();
+	const current = await page.evaluate(
+		( route ) => window.wp.apiFetch( { path: route } ),
+		endpoint
+	);
+	expect( current.settings.kind ).toBe( kind );
+	await expect( page.getByLabel( 'Share results with families' ) ).toHaveCount( 0 );
 	expect( teacher.errors ).toEqual( [] );
 	await teacher.context.close();
 }
@@ -330,18 +332,7 @@ test( 'the teacher edits the assignment to share it and the parent sees the scor
 test( 'a practice quiz is never shared, even after its assignment was released', async ( {
 	browser,
 } ) => {
-	await teacherSaves( browser, { mode: 'Practice' } );
-	const teacher = await signedIn( browser, 'author' );
-	await teacher.page.goto( state.quizEditor );
-	await teacher.page
-		.getByRole( 'form', { name: 'Quiz settings', exact: true } )
-		.locator( 'summary' )
-		.filter( { hasText: 'Feedback and availability' } )
-		.click( { timeout: 60000 } );
-	await expect(
-		teacher.page.getByLabel( 'Mode', { exact: true } )
-	).toHaveValue( 'practice', { timeout: 60000 } );
-	await teacher.context.close();
+	await teacherSaves( browser, 'practice' );
 	const parent = await parentCard( browser );
 	await expect( parent.card ).toContainText( 'No results yet' );
 	await expect( parent.card ).not.toContainText( ASSIGNMENT_TITLE );
@@ -351,7 +342,7 @@ test( 'a practice quiz is never shared, even after its assignment was released',
 test( 'returning the quiz to assessment and revoking sharing hides the results', async ( {
 	browser,
 } ) => {
-	await teacherSaves( browser, { mode: 'Assessment' } );
+	await teacherSaves( browser, 'quiz' );
 	let parent = await parentCard( browser );
 	await expect( parent.card ).toContainText( '4 of 10' );
 	await parent.context.close();

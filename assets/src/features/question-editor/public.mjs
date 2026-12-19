@@ -30,3 +30,5 @@ export {
 	statementKey,
 } from './questionPrompt.mjs';
 export { hasTemplate } from './templateModel.mjs';
+
+export { groupQuestionTypes } from './questionTypeGroups.mjs';

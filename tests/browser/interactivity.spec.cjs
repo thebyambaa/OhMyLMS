@@ -280,7 +280,8 @@ test.describe('touch dragging', () => {
   test('a finger sorts pictures into picture groups, and the choices keep their names', async ({ page }) => {
     const errors = []; page.on('pageerror', error => errors.push(error.message));
     await open(page, '/fixture?types=reorder');
-    const shape = name => `/wp-content/plugins/ohmylms/assets/shapes/${name}.svg`;
+    const plugin = path.basename( path.resolve( __dirname, '../..' ) );
+    const shape = name => `/wp-content/plugins/${plugin}/assets/shapes/${name}.svg`;
     // The markup templates/single-lesson/quiz-loop/categorize.php prints: a picture item, a typed item,
     // a picture-only group and a labelled group, each with a menu that works without JavaScript.
     await page.evaluate(({ star, circle, heart }) => {
@@ -295,7 +296,7 @@ test.describe('touch dragging', () => {
           <script type="application/json" class="ohmylms-cat-buckets">${JSON.stringify([{ id: 'b1', label: '', image_url: circle, alt: 'Blue circle' }, { id: 'b2', label: 'Animals', image_url: heart, alt: '' }])}</script>
         </div>`);
     }, { star: shape('star-blue'), circle: shape('circle-blue'), heart: shape('heart-red') });
-    await page.addScriptTag({ url: '/wp-content/plugins/ohmylms/assets/js/interactive-controls.js' });
+    await page.addScriptTag({ url: `/wp-content/plugins/${plugin}/assets/js/interactive-controls.js` });
     const root = page.locator('#cat');
     // The touch module loads on demand; its bridge marks the root when it is ready.
     await expect(root).toHaveAttribute('data-oml-drag', /oml-drag-/);

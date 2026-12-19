@@ -32,6 +32,8 @@ QuestionTypes::register_interactive();
 ExtendedQuestions::register();
 $types   = array_keys( Registry::all( 'question' ) );
 $types[] = 'custom-type';
+$types[] = 'graded-reader';
+$types[] = 'example-number';
 foreach ( $types as $type ) {
 	echo '<article class="ohmylms-question-player-question" data-type="' . esc_attr( $type ) . '">';
 	QuestionGuide::render( $type );

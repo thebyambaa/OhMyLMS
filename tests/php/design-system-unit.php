@@ -96,6 +96,15 @@ check( array( 4, 8, 12, 16, 24, 32, 48, 64 ) === DS::spacing( 'comfortable' ), '
 check( array( 3, 6, 9, 12, 18, 24, 36, 48 ) === DS::spacing( 'compact' ), 'compact scales down' );
 check( 5 === DS::spacing( 'spacious' )[0] && 80 === DS::spacing( 'spacious' )[7], 'spacious scales up' );
 
+// Every question type inherits the same theme inside the isolated canvas.
+foreach ( array( 'wordpress', 'khan' ) as $editor_preset ) {
+	$editor_settings = array_merge( DS::preset_values( $editor_preset ), array( 'density' => 'compact' ) );
+	$editor_css      = DS::question_editor_css( $editor_settings );
+	check( 0 === strpos( $editor_css, '.ohmylms-shared-choice-block{' ), 'question tokens stay inside the shared block' );
+	check( false !== strpos( $editor_css, '--oml-space-3:9px;' ), 'question fields inherit compact density' );
+	check( substr( $editor_css, strpos( $editor_css, '{' ) ) === substr( DS::css( $editor_settings ), strlen( 'body.oml-ds' ) ), 'question and admin tokens match' );
+}
+
 // CSS output: only the expected custom properties, scoped, with safe values.
 $css = DS::css( DS::preset_values( 'khan' ) );
 check( 0 === strpos( $css, 'body.oml-ds{' ) && '}' === substr( $css, -1 ), 'variables are scoped to the plugin body class' );

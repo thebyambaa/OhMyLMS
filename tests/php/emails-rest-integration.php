@@ -346,7 +346,10 @@ try {
 	foreach ( array( '<script', 'alert(1)</script', '<iframe', 'javascript:', 'onclick', 'onerror', '<form', '<input' ) as $banned ) {
 		ok( false === stripos( $clean, $banned ), "sanitized body has no $banned: $clean" );
 	}
-	foreach ( array( '<strong>{student_name}</strong>', 'href="https://example.com/x"', '<img src="https://example.com/a.png"', '<table>', 'style="color:#333"' ) as $kept ) {
+	// WordPress can reorder attributes during sanitization.
+	$image = new WP_HTML_Tag_Processor( $clean );
+	ok( $image->next_tag( 'img' ) && 'https://example.com/a.png' === $image->get_attribute( 'src' ) && 'a' === $image->get_attribute( 'alt' ), 'The safe image and alt text survive sanitization.' );
+	foreach ( array( '<strong>{student_name}</strong>', 'href="https://example.com/x"', '<table>', 'style="color:#333"' ) as $kept ) {
 		ok( false !== strpos( $clean, $kept ), "sanitized body keeps $kept: $clean" );
 	}
 	ok( 400 === call_api( 'PUT', '/student_quiz_graded', array( 'additional_content' => array( 'x' ) ) )->get_status(), 'non-string body rejected by the schema' );

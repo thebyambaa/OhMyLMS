@@ -10,7 +10,7 @@ editor for lessons, quizzes and questions (`post.php?post=<id>&action=edit`). Ed
   replace the editor canvas, toolbar, inserter, list view or WordPress editor CSS.
 - `NativeQuizSettings.jsx`, `NativeQuizConfiguration.jsx`, `NativeAssessmentSettings.jsx`, `NativeExamPanel.jsx`:
   quiz and exam settings.
-- `NativeQuestionSettings.jsx`, `NativeQuestionDetails.jsx`, `LessonChoiceBlock.jsx`, `QuestionBlockPreview.jsx`,
+- `NativeQuestionSettings.jsx`, `NativeQuestionDetails.jsx`, `LessonChoiceBlock.jsx`, `QuestionBlockSummary.jsx`,
   `AssessmentPreview.jsx`, `quizPreview.mjs`, `choiceAutosave.mjs`, `questionHistory.mjs`, `nativeCanvas.mjs`:
   question blocks, previews and autosave.
 - `NativeExtensionPanels.jsx`: editor panels registered by extensions, each inside the app's

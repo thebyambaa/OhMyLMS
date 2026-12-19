@@ -578,6 +578,7 @@ export function registerMultipleChoiceBlock( LessonEdit ) {
 			questionId: { type: 'integer', default: 0 },
 			uuid: { type: 'string', default: '' },
 			delivery: { type: 'string', default: 'inline' },
+			initialType: { type: 'string', role: 'local' },
 			authoringRevision: { type: 'integer', default: 0 },
 		},
 		usesContext: [ 'postId', 'postType' ],

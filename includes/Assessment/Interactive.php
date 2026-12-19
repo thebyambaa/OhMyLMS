@@ -423,7 +423,7 @@ final class Interactive {
 		if ( ! wp_script_is( 'ohmylms-interactive', 'registered' ) ) {
 			wp_register_script( 'ohmylms-interactive', plugins_url( 'assets/js/interactive-controls.js', OHMYLMS_FILE ), array(), (string) filemtime( OHMYLMS_DIR . '/assets/js/interactive-controls.js' ), true ); }
 		if ( ! wp_script_is( 'ohmylms-interactive-visual', 'registered' ) ) {
-			wp_register_script( 'ohmylms-interactive-visual', plugins_url( 'assets/js/interactive-visual.js', OHMYLMS_FILE ), array( 'ohmylms-interactive' ), OHMYLMS_VERSION, true ); }
+			wp_register_script( 'ohmylms-interactive-visual', plugins_url( 'assets/js/interactive-visual.js', OHMYLMS_FILE ), array( 'ohmylms-interactive' ), (string) filemtime( OHMYLMS_DIR . '/assets/js/interactive-visual.js' ), true ); }
 		if ( ! wp_style_is( 'ohmylms-interactive', 'registered' ) ) {
 			wp_register_style( 'ohmylms-interactive', plugins_url( 'assets/css/interactive.css', OHMYLMS_FILE ), array(), (string) filemtime( OHMYLMS_DIR . '/assets/css/interactive.css' ) ); }
 	}

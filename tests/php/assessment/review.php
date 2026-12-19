@@ -24,6 +24,7 @@ ok(!AnswerReview::enabled(['hide_answers' => true]), 'Hide answers did not hide 
 ok(!AnswerReview::enabled(['show_correct_answers' => true, 'hide_answers' => true]), 'Hide answers did not win over the switch');
 
 // Outcome, and which attempt is reviewed: the one asked for if it may be reviewed, otherwise the newest.
+ok(AnswerReview::result(44, 49, 0, 'completed') === 'completed', 'A quiz without a pass mark reported a pass for a partial score');
 ok(AnswerReview::result(23, 23, 50, 'completed') === 'pass', 'Full marks did not pass');
 ok(AnswerReview::result(60, 100, 50, 'completed') === 'pass', 'Reaching the passing mark did not pass');
 ok(AnswerReview::result(1, 23, 50, 'completed') === 'fail', 'Below the passing mark did not fail');

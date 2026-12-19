@@ -1,3 +1,4 @@
+import { useExamTypes } from '../learning/public.mjs';
 import { createElement, useState } from '@wordpress/element';
 import { Button, Dropdown, TextControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
@@ -15,7 +16,12 @@ export function QuestionTypeMenu( { value, options, onChange, disabled } ) {
 	const [ search, setSearch ] = useState( '' );
 	const current = options.find( ( option ) => option.value === value );
 	const query = search.toLowerCase().trim();
-	const groups = groupQuestionTypes( options )
+	const allowed = useExamTypes();
+	const groups = groupQuestionTypes(
+		options.filter(
+			( option ) => ! allowed || allowed.includes( option.value )
+		)
+	)
 		.map(
 			( [ heading, items ] ) =>
 				/** @type {[string, Array<{value: string, label: string}>]} */ ( [
@@ -45,6 +51,9 @@ export function QuestionTypeMenu( { value, options, onChange, disabled } ) {
 					iconPosition="right"
 				>
 					{ current?.label || value }
+					{ allowed &&
+						! allowed.includes( value ) &&
+						' ' + __( '(change for exam)', 'ohmylms' ) }
 				</Button>
 			) }
 			renderContent={ ( { onClose } ) => (

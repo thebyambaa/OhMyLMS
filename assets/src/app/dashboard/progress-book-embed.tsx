@@ -20,12 +20,18 @@ import './progress-book-embed.css';
 const CourseStudentsPage = lazy(
 	() => import( '../features/progress-book/CourseStudentsPage' )
 );
-const RosterPage = lazy( () => import( '../features/progress-book/RosterPage' ) );
+const RosterPage = lazy(
+	() => import( '../features/progress-book/RosterPage' )
+);
 const TranscriptPage = lazy(
 	() => import( '../features/progress-book/TranscriptPage' )
 );
-const MasteryPage = lazy( () => import( '../features/progress-book/MasteryPage' ) );
-const RollupPage = lazy( () => import( '../features/progress-book/RollupPage' ) );
+const MasteryPage = lazy(
+	() => import( '../features/progress-book/MasteryPage' )
+);
+const RollupPage = lazy(
+	() => import( '../features/progress-book/RollupPage' )
+);
 
 /** The level a Studio screen opens: one class, one school or one course. */
 export type ProgressBookLevel = 'class' | 'school' | 'course';

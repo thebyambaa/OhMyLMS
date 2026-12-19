@@ -43,6 +43,7 @@ test( 'a nested editor retains statement, stable ID, and marks when its answer t
 		presets: [ [ '@babel/preset-react', { pragma: 'createElement' } ] ],
 	} );
 	const scope = {
+		useExamTypes: () => null,
 		createElement: ( type, props, ...children ) => ( {
 			type,
 			props,

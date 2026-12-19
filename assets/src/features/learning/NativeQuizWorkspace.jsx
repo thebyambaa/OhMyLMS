@@ -6,9 +6,9 @@ import {
 } from '@wordpress/element';
 import { select, useDispatch, useSelect } from '@wordpress/data';
 import { createBlock } from '@wordpress/blocks';
-import { Button } from '@wordpress/components';
+import { Button, Dropdown } from '@wordpress/components';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { usePaperView } from '../paper/public.mjs';
+import { observeCanvas, usePaperView } from '../paper/public.mjs';
 import { focusQuizCanvas, quizQuestions } from './quizWorkspace.mjs';
 
 /**
@@ -64,14 +64,147 @@ function QuestionLabel( { clientId, number } ) {
 }
 
 /**
+ * Replace the assessment inserter only while the navigator is mounted.
+ *
+ * @param {Object}   props       Properties.
+ * @param {()=>void} props.onAdd Open the picker.
+ * @return {React.ReactPortal|null} Toolbar menu.
+ */
+export function QuestionNavigator( { onAdd } ) {
+	const [ host, setHost ] = useState(
+		/** @type {HTMLElement|null} */ ( null )
+	);
+	const { selectBlock } = useDispatch( 'core/block-editor' );
+	const { ids, selected } = useSelect( ( getStore ) => {
+		const editor = getStore( 'core/block-editor' );
+		return {
+			ids: quizQuestions( editor.getBlocks() ).map(
+				( block ) => block.clientId
+			),
+			selected: editor.getSelectedBlockClientId(),
+		};
+	}, [] );
+	useEffect( () => {
+		const slot = document.createElement( 'div' );
+		slot.className = 'ohmylms-question-jump';
+		const attach = () => {
+			const toggle = document.querySelector(
+				'.editor-document-tools__inserter-toggle'
+			);
+			if ( toggle && toggle.previousElementSibling !== slot ) {
+				toggle.before( slot );
+				setHost( slot );
+			}
+		};
+		const observer = new MutationObserver( attach );
+		observer.observe( document.body, { childList: true, subtree: true } );
+		attach();
+		return () => {
+			observer.disconnect();
+			slot.remove();
+		};
+	}, [] );
+	const current = selected ? ids.indexOf( selected ) + 1 : 0;
+	const label = __( 'Questions', 'ohmylms' );
+	return host
+		? createPortal(
+				<>
+					{ ' ' }
+					<Dropdown
+						popoverProps={ { placement: 'bottom-start' } }
+						renderToggle={ ( { isOpen, onToggle } ) => (
+							<Button
+								variant="primary"
+								aria-expanded={ isOpen }
+								onClick={ onToggle }
+								title={ label }
+							>
+								{ current
+									? `Q${ current } / ${ ids.length }`
+									: `${ label } (${ ids.length })` }
+								<span aria-hidden="true">▾</span>
+							</Button>
+						) }
+						renderContent={ ( { onClose } ) => (
+							<nav
+								className="ohmylms-question-menu"
+								aria-label={ label }
+							>
+								<strong>
+									{ label } ({ ids.length })
+								</strong>
+								<ol className="ohmylms-quiz-workspace-list">
+									{ ids.map( ( id, index ) => (
+										<li key={ id }>
+											<Button
+												variant={
+													selected === id
+														? 'primary'
+														: 'tertiary'
+												}
+												aria-current={
+													selected === id
+														? 'step'
+														: undefined
+												}
+												onClick={ () => {
+													onClose();
+													selectBlock( id );
+													window.requestAnimationFrame(
+														() => {
+															const frame =
+																/** @type {HTMLIFrameElement|null} */ (
+																	document.querySelector(
+																		'iframe[name="editor-canvas"]'
+																	)
+																);
+															(
+																frame?.contentDocument ||
+																document
+															)
+																.getElementById(
+																	'block-' +
+																		id
+																)
+																?.scrollIntoView(
+																	{
+																		block: 'center',
+																	}
+																);
+														}
+													);
+												} }
+											>
+												<QuestionLabel
+													clientId={ id }
+													number={ index + 1 }
+												/>
+											</Button>
+										</li>
+									) ) }
+								</ol>
+							</nav>
+						) }
+					/>{ ' ' }
+					<Button variant="secondary" onClick={ onAdd }>
+						{ __( 'Add', 'ohmylms' ) }
+					</Button>
+				</>,
+				host
+			)
+		: null;
+}
+
+/**
  * Quiz-only navigation around the existing Gutenberg canvas. Exam paper layouts
  * and native save/publish controls remain owned by their existing components.
  *
  * @param {Object}     props        Properties.
+ * @param {() => void} props.onAdd  Open the picker.
  * @param {() => void} props.onBank Open the existing bank picker.
  * @return {React.ReactPortal|null} Quiz navigator.
  */
-export function NativeQuizWorkspace( { onBank } ) {
+export function NativeQuizWorkspace( { onAdd, onBank } ) {
 	const [ host, setHost ] = useState(
 		/** @type {HTMLElement|null} */ ( null )
 	);
@@ -134,6 +267,14 @@ export function NativeQuizWorkspace( { onBank } ) {
 	useEffect( () => {
 		if (
 			selectedId &&
+			select( 'core/block-editor' ).getBlockName( selectedId ) ===
+				'ohmylms/paper-section'
+		) {
+			setMode( 'document' );
+			return;
+		}
+		if (
+			selectedId &&
 			questions.some( ( question ) => question.clientId === selectedId )
 		) {
 			setActiveId( selectedId );
@@ -175,10 +316,9 @@ export function NativeQuizWorkspace( { onBank } ) {
 		};
 		// Core mounts the canvas asynchronously, including after iframe recovery.
 		// Do not write into its empty document before core has initialized it.
-		const timer = window.setInterval( attach, 500 );
-		attach();
+		const unsubscribe = observeCanvas( attach );
 		return () => {
-			window.clearInterval( timer );
+			unsubscribe();
 			cleanup();
 		};
 	}, [ mode, activeId, paper ] );
@@ -263,19 +403,7 @@ export function NativeQuizWorkspace( { onBank } ) {
 						<Button
 							variant="primary"
 							disabled={ ! canAdd }
-							onClick={ () => {
-								const block = createBlock(
-									'ohmylms/shared-multiple-choice',
-									{ delivery: 'quiz' }
-								);
-								insertBlock(
-									block,
-									select(
-										'core/block-editor'
-									).getBlockOrder().length
-								);
-								choose( block.clientId );
-							} }
+							onClick={ onAdd }
 						>
 							{ __( 'Add question', 'ohmylms' ) }
 						</Button>

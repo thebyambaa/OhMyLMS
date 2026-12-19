@@ -7,6 +7,7 @@ import { numbersToList, listToNumbers } from '../../assets/src/features/question
 import { dropdownAnswers, dropdownSettings, renameDropdownChoice } from '../../assets/src/features/question-editor/dropdownModel.mjs';
 
 const scope = {
+	lazy: () => 'diagram',
 	createElement: ( type, props, ...children ) => ( { type, props, children } ),
 	Fragment: 'fragment',
 	__: text => text,

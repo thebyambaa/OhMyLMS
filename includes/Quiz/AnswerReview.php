@@ -270,7 +270,7 @@ final class AnswerReview {
 	}
 
 	/**
-	 * Overall outcome of a submitted attempt: review (awaiting a teacher), pass or fail.
+	 * Overall outcome of a submitted attempt: review, completed without a threshold, pass or fail.
 	 *
 	 * @param float  $earned  Marks earned.
 	 * @param float  $max     Marks available.
@@ -281,6 +281,9 @@ final class AnswerReview {
 	public static function result( $earned, $max, $passing, $status ) {
 		if ( 'in-review' === $status ) {
 			return 'review';
+		}
+		if ( $passing <= 0 && $earned < $max ) {
+			return 'completed';
 		}
 		return ( ( $max > 0 && $earned >= $max ) || $earned >= $passing ) ? 'pass' : 'fail';
 	}

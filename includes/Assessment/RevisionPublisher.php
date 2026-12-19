@@ -46,9 +46,10 @@ final class RevisionPublisher {
 		// The quiz's own skills, frozen like everything else: answers to a question with no skill of its
 		// own count towards these (see Skills\Evidence), as this revision had them.
 		$settings['skills'] = \OhMyLMS\Quiz\QuizSkills::get( (int) $quiz_id );
-		$sections           = self::sections( $raw );
+		$sections           = self::sections( array_merge( $raw, array( 'paper_content' => $settings['paper_content'] ) ) );
 		$slots              = array();
 		$total              = 0.0;
+		$allowed            = 'exam' === $settings['kind'] ? ExamQuestionPolicy::allowed( $quiz_id ) : null;
 		foreach ( array_values( $quiz->get_questions() ) as $index => $link ) {
 			$type = (string) ( $link['settings']['type'] ?? '' );
 			if ( ! Registry::get( 'question', $type ) ) {
@@ -76,7 +77,13 @@ final class RevisionPublisher {
 				return $version; }
 			$question_settings = json_decode( $version['settings'], true );
 			$question_settings = $question_settings ? $question_settings : array();
-			$figure_check      = \OhMyLMS\ExamImport\FigureContent::publishable( $question_settings );
+			if ( null !== $allowed ) {
+				$conflict = ExamQuestionPolicy::conflict( (array) $question_settings, $allowed );
+				if ( '' !== $conflict ) {
+					return new \WP_Error( 'ohmylms_exam_question_type', ExamQuestionPolicy::message( $index + 1, $conflict ), array( 'status' => 409 ) );
+				}
+			}
+			$figure_check = \OhMyLMS\ExamImport\FigureContent::publishable( $question_settings );
 			if ( is_wp_error( $figure_check ) ) {
 				return $figure_check;
 			}
@@ -100,42 +107,7 @@ final class RevisionPublisher {
 			);
 			$total  += $marks;
 		}
-		// Sections order the paper: unsectioned questions first, then each section in turn.
-		$section_order = array();
-		foreach ( (array) ( $raw['sections'] ?? array() ) as $index => $section ) {
-			foreach ( (array) ( $section['questions'] ?? array() ) as $question_id ) {
-				$section_order[ (int) $question_id ] = $index + 1; }
-		}
-		if ( $section_order ) {
-			$position = array_flip( array_column( $slots, 'question_id' ) );
-			usort(
-				$slots,
-				static function ( $left, $right ) use ( $section_order, $position ) {
-					return array( $section_order[ $left['question_id'] ] ?? 0, $position[ $left['question_id'] ] ) <=> array( $section_order[ $right['question_id'] ] ?? 0, $position[ $right['question_id'] ] );
-				}
-			);
-			foreach ( $slots as $index => &$slot ) {
-				$slot['slot_no'] = $index + 1; }
-			unset( $slot );
-			// Page breaks: a section marked "new page" starts a new page of the paper.
-			$breaks = array();
-			foreach ( (array) ( $raw['sections'] ?? array() ) as $index => $section ) {
-				if ( ! empty( $section['new_page'] ) ) {
-					$breaks[ $index + 1 ] = true; }
-			}
-			if ( $breaks ) {
-				$page     = 1;
-				$previous = null;
-				foreach ( $slots as $index => &$slot ) {
-					$current = $section_order[ $slot['question_id'] ] ?? 0;
-					if ( $index > 0 && $current !== $previous && isset( $breaks[ $current ] ) ) {
-						++$page; }
-					$slot['page'] = $page;
-					$previous     = $current;
-				}
-				unset( $slot );
-			}
-		}
+		$slots = self::order_slots( $slots, $raw );
 		$pools = Pools::slots_for( $quiz_id, count( $slots ) );
 		if ( is_wp_error( $pools ) ) {
 			return $pools; }
@@ -245,12 +217,59 @@ final class RevisionPublisher {
 		return $approved;
 	}
 
+	/**
+	 * Order preview and published slots identically, including page breaks.
+	 *
+	 * @param array $slots    Ordered question placements.
+	 * @param array $settings Assessment settings.
+	 * @return array
+	 */
+	public static function order_slots( array $slots, array $settings ) {
+		// Sections order the paper: unsectioned questions first, then each section in turn.
+		$section_order = array();
+		foreach ( (array) ( $settings['sections'] ?? array() ) as $index => $section ) {
+			foreach ( (array) ( $section['questions'] ?? array() ) as $question_id ) {
+				$section_order[ (int) $question_id ] = $index + 1; }
+		}
+		if ( $section_order ) {
+			$position = array_flip( array_column( $slots, 'question_id' ) );
+			usort(
+				$slots,
+				static function ( $left, $right ) use ( $section_order, $position ) {
+					return array( $section_order[ $left['question_id'] ] ?? 0, $position[ $left['question_id'] ] ) <=> array( $section_order[ $right['question_id'] ] ?? 0, $position[ $right['question_id'] ] );
+				}
+			);
+			foreach ( $slots as $index => &$slot ) {
+				$slot['slot_no'] = $index + 1; }
+			unset( $slot );
+			// Page breaks: a section marked "new page" starts a new page of the paper.
+			$breaks = array();
+			foreach ( (array) ( $settings['sections'] ?? array() ) as $index => $section ) {
+				if ( ! empty( $section['new_page'] ) ) {
+					$breaks[ $index + 1 ] = true; }
+			}
+			if ( $breaks ) {
+				$page     = 1;
+				$previous = null;
+				foreach ( $slots as $index => &$slot ) {
+					$current = $section_order[ $slot['question_id'] ] ?? 0;
+					if ( $index > 0 && $current !== $previous && isset( $breaks[ $current ] ) ) {
+						++$page; }
+					$slot['page'] = $page;
+					$previous     = $current;
+				}
+				unset( $slot );
+			}
+		}
+		return $slots;
+	}
+
 	/** Optional sectioning: settings.sections = [['title'=>..,'questions'=>[ids],'marks'=>[id=>marks]]].
 	 *
 	 * @param array $settings Configuration settings.
 	 */
-	private static function sections( array $settings ) {
-		$by_question = array();
+	public static function sections( array $settings ) {
+		$by_question = (array) ( $settings['paper_content']['sections'] ?? array() );
 		$marks       = array();
 		foreach ( (array) ( $settings['sections'] ?? array() ) as $section ) {
 			if ( ! is_array( $section ) ) {

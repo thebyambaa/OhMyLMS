@@ -64,7 +64,8 @@ export function rawLearnerOverlay() {
 		total: 4,
 		levels,
 		links: {
-			transcript: '/content-hub/progress-book/student?scope=all&learner=12',
+			transcript:
+				'/content-hub/progress-book/student?scope=all&learner=12',
 			report: '/students/12/report',
 			progress_book: null as string | null,
 		},

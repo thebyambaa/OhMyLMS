@@ -1,5 +1,11 @@
 # Assessment profiles
 
+## Exam question selection
+
+Choosing Exam applies scored question eligibility automatically. The bank picker, type picker, structured editor and publish checks use the same server rules. Questions remain editable if their format becomes unavailable. Change incompatible types before publishing. Timing, feedback, marks and paper or digital presentation remain separate settings.
+
+Register a graded question with the boolean `exam` flag set to true to opt in. Unknown types are excluded by default. The `ohmylms_exam_question_types` filter receives allowed identifiers, the general policy name and quiz ID. Only registered scored types can survive the final check. Run `php tests/php/exam-question-policy-unit.php` to test defaults, opt-in, exclusion and nested parts.
+
 A quiz, a practice set and an exam are **one stored thing**: one `ohmylms-quiz` post with the same question
 links, revisions, attempts, grading and skill evidence. They differ only in a **profile**, chosen by the
 assessment kind saved with the quiz (`AssessmentSettings::get( $quiz_id )['kind']`). Shared code never tests

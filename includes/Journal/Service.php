@@ -582,8 +582,8 @@ final class Service {
 	/**
 	 * Validated prompt columns.
 	 *
-	 * @param array $input    Request input.
-	 * @param bool  $required Whether title and kinds must be present (create).
+	 * @param array      $input    Request input.
+	 * @param bool       $required Whether title and kinds must be present (create).
 	 * @param array|null $existing The prompt being edited, null on create.
 	 * @return array
 	 */

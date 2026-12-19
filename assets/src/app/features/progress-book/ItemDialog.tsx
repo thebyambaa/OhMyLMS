@@ -163,7 +163,10 @@ export function ItemDialog( {
 							],
 						] as const
 					 ).map( ( [ value, label ] ) => (
-						<span key={ value } className="ohmylms-progress-book-radio">
+						<span
+							key={ value }
+							className="ohmylms-progress-book-radio"
+						>
 							<input
 								id={ `ohmylms-progress-book-audience-${ value }` }
 								type="radio"

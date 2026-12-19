@@ -30,7 +30,8 @@ final class PaperPresentation {
 		}
 		$result  = array();
 		$pending = '';
-		self::walk( parse_blocks( NativeQuizEditor::editor_content( $post ) ), $result, $pending );
+		$section = '';
+		self::walk( parse_blocks( NativeQuizEditor::editor_content( $post ) ), $result, $pending, $section );
 		$result['end'] = $pending;
 		return $result;
 	}
@@ -347,12 +348,16 @@ final class PaperPresentation {
 	 * @param array  $blocks Parsed blocks.
 	 * @param array  $result Decorations by question ID.
 	 * @param string $pending HTML before the next question.
+	 * @param string $section Current heading for digital delivery.
 	 */
-	private static function walk( array $blocks, array &$result, &$pending ) {
+	private static function walk( array $blocks, array &$result, &$pending, &$section ) {
 		foreach ( $blocks as $block ) {
 			$name  = $block['blockName'] ?? '';
 			$attrs = $block['attrs'] ?? array();
 			if ( NativeQuizEditor::is_question( $block ) ) {
+				if ( '' !== $section && ! empty( $attrs['questionId'] ) ) {
+					$result['sections'][ (int) $attrs['questionId'] ] = $section;
+				}
 				$result[ (int) ( $attrs['questionId'] ?? 0 ) ] = $pending;
 				$pending                                       = '';
 				continue;
@@ -360,6 +365,7 @@ final class PaperPresentation {
 			if ( PaperBlocks::HEADER === $name ) {
 				$pending .= '<div class="ohmylms-paper-introduction">' . wp_kses_post( $attrs['school'] ?? '' ) . '<p>' . wp_kses_post( $attrs['subtitle'] ?? '' ) . '</p></div>';
 			} elseif ( PaperBlocks::SECTION === $name ) {
+				$section  = trim( wp_strip_all_tags( (string) ( $attrs['title'] ?? '' ) ) );
 				$pending .= '<h2 class="ohmylms-quiz-section-title">' . wp_kses_post( $attrs['title'] ?? '' ) . '</h2>';
 			} elseif ( PaperBlocks::INSTRUCTIONS === $name ) {
 				$pending .= '<h2>' . wp_kses_post( $attrs['heading'] ?? __( 'Instructions', 'ohmylms' ) ) . '</h2>';
@@ -370,7 +376,7 @@ final class PaperPresentation {
 				if ( 'core/list' === $name ) {
 					$pending .= '<ul>';
 				}
-				self::walk( $block['innerBlocks'], $result, $pending );
+				self::walk( $block['innerBlocks'], $result, $pending, $section );
 				if ( 'core/list' === $name ) {
 					$pending .= '</ul>';
 				}

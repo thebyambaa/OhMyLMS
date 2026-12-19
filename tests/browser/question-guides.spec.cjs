@@ -334,3 +334,119 @@ test( 'dynamic controls keep their answer fields and puzzle loading stays lazy',
 	}
 	expect( errors ).toEqual( [] );
 } );
+
+test( 'a drag burst saves once and an unchanged answer does not post again', async ( {
+	page,
+} ) => {
+	await page.clock.install();
+	await page.setContent(
+		'<div class="ohmylms-quiz" data-attempt-engine="versioned" data-autosave="/attempt/1/responses"><form><div class="ohmylms-quiz-form"><input name="attempt[1][quiz_question][1][]" value="two"></div></form></div>'
+	);
+	await page.evaluate( () => {
+		window.posts = [];
+		window.fetch = async ( url, options ) => {
+			if ( options.body )
+				window.posts.push( JSON.parse( options.body ).response );
+			return { ok: true, json: async () => ( {} ) };
+		};
+	} );
+	await page.addScriptTag( { path: asset( 'js/quiz-autosave.js' ) } );
+	const field = page.locator( 'input' );
+	for ( const name of [ 'drop', 'dragend', 'touchend' ] ) {
+		await field.dispatchEvent( name );
+	}
+	await page.clock.runFor( 700 );
+	await field.dispatchEvent( 'change' );
+	await page.clock.runFor( 700 );
+	expect( await page.evaluate( () => window.posts ) ).toEqual( [
+		[ 'two' ],
+	] );
+	await field.fill( 'three' );
+	await page.clock.runFor( 700 );
+	expect( await page.evaluate( () => window.posts ) ).toEqual( [
+		[ 'two' ],
+		[ 'three' ],
+	] );
+} );
+
+test( 'course content keeps the full column on phones and tablets', async ( {
+	page,
+} ) => {
+	await page.setContent(
+		'<style>body{margin:0}</style><div class="ohmylms-student-hub"><div class="oml-course"><nav class="oml-course-rail">Units</nav><main class="oml-course-main"><div class="oml-hub-hero"><h1>IntroductionToMathematicsAndGeometry</h1></div></main></div></div>'
+	);
+	for ( const name of [ 'student-hub', 'hub-khan' ] ) {
+		await page.addStyleTag( { path: asset( 'css/' + name + '.css' ) } );
+	}
+	for ( const width of [ 320, 390, 800, 801, 1280 ] ) {
+		await page.setViewportSize( { width, height: 850 } );
+		const layout = await page
+			.locator( '.oml-course' )
+			.evaluate( ( course ) => ( {
+				width: course.clientWidth,
+				main: course.querySelector( 'main' ).offsetWidth,
+				overflow: course.scrollWidth - course.clientWidth,
+			} ) );
+		expect( layout.overflow ).toBeLessThanOrEqual( 1 );
+		if ( width <= 800 ) {
+			expect( layout.main ).toBe( layout.width );
+		} else {
+			expect( layout.main ).toBeLessThan( layout.width );
+		}
+	}
+} );
+
+test( 'dynamic answers resume, replace stale fields and save widget and reorder events', async ( {
+	page,
+} ) => {
+	await page.clock.install();
+	await page.setContent( `<div class="ohmylms-quiz" data-attempt-engine="versioned" data-autosave="/attempt/1/responses">
+		<form><div class="ohmylms-quiz-form">
+		<div class="ohmylms-quiz-box" data-question-id="7">
+			<div data-ohmylms-interactive="test" data-name-prefix="attempt[1][quiz_question][7]"></div>
+		</div>
+		<div class="ohmylms-quiz-box" data-question-id="9">
+			<div class="quiz-reorder-options" data-question-id="9">
+				<input type="hidden" name="attempt[1][quiz_question][9][]" value="first">
+			</div>
+		</div></div></form></div>` );
+	await page.evaluate( () => {
+		window.posts = {};
+		window.fetch = async ( url, options ) => {
+			if ( options.body ) {
+				const { question_id: id, response } = JSON.parse(
+					options.body
+				);
+				window.posts[ id ] = response;
+			}
+			return {
+				ok: true,
+				json: async () => ( {
+					responses: { 7: { response: { a: '1', b: '2' } } },
+				} ),
+			};
+		};
+	} );
+	await page.addScriptTag( { path: asset( 'js/interactive-controls.js' ) } );
+	await page.addScriptTag( { path: asset( 'js/quiz-autosave.js' ) } );
+	await expect( page.locator( '[data-answer-key="a"]' ) ).toHaveValue( '1' );
+	await page.evaluate( () => {
+		window.OhMyLMSInteractive.util.setAnswer(
+			document.querySelector( '[data-name-prefix]' ),
+			'a',
+			'3'
+		);
+		document
+			.querySelector( '.quiz-reorder-options' )
+			.dispatchEvent(
+				new CustomEvent( 'ohmylms:question-answer-changed', {
+					bubbles: true,
+				} )
+			);
+	} );
+	await page.clock.runFor( 700 );
+	expect( await page.evaluate( () => window.posts ) ).toEqual( {
+		7: { a: '3' },
+		9: [ 'first' ],
+	} );
+} );

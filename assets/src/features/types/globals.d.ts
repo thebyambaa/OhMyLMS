@@ -9,6 +9,7 @@ interface OhMyLMSNativeLessonData {
 	previewUrl: string;
 	hasReturn: boolean;
 	initialSkillId: number;
+	examTypes?: string[];
 	questionTypes: Record< string, any >;
 	newQuestionUrl: string;
 	bankUrl: string;

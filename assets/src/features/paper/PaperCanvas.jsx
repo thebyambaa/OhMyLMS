@@ -1,3 +1,4 @@
+import { observeCanvas } from './observeCanvas.mjs';
 import { createElement, useEffect, useRef, useState } from '@wordpress/element';
 import { select, useDispatch, useSelect } from '@wordpress/data';
 import {
@@ -142,7 +143,7 @@ export function questionTitle( question ) {
  *
  * @param {string}                                              clientId Question block.
  * @param {import('./paperModel.mjs').PaperSourceQuestion|null} question Editor question, or null while loading.
- * @return {{view: boolean, label: string, settings: PaperSettings, answers: boolean}} Paper state.
+ * @return {{view: boolean, label: string, settings: PaperSettings, answers: boolean, title: string, marks: number}} Paper state.
  */
 export function usePaperQuestion( clientId, question ) {
 	const type = question?.settings?.type || '';
@@ -163,6 +164,8 @@ export function usePaperQuestion( clientId, question ) {
 		view,
 		settings,
 		answers,
+		title,
+		marks,
 		label: index < 0 ? '' : questionLabel( index, settings ),
 	};
 }
@@ -499,10 +502,9 @@ export function PaperCanvas() {
 			}
 		};
 		// Core mounts and replaces the canvas iframe and its root container asynchronously.
-		const timer = window.setInterval( attach, 500 );
-		attach();
+		const unsubscribe = observeCanvas( attach );
 		return () => {
-			window.clearInterval( timer );
+			unsubscribe();
 			cleanup?.();
 		};
 	}, [ view, answers, signature ] );

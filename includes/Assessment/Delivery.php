@@ -47,10 +47,11 @@ final class Delivery {
 			array(
 				'nonce' => wp_create_nonce( 'wp_rest' ),
 				'i18n'  => array(
-					'saving'  => __( 'Saving…', 'ohmylms' ),
-					'saved'   => __( 'All answers saved', 'ohmylms' ),
-					'offline' => __( 'Not saved yet — will retry', 'ohmylms' ),
-					'closed'  => __( 'Time is up. Later changes are not saved.', 'ohmylms' ),
+					'restored' => __( 'Your saved answer will be submitted. Use the controls below to replace it.', 'ohmylms' ),
+					'saving'   => __( 'Saving…', 'ohmylms' ),
+					'saved'    => __( 'All answers saved', 'ohmylms' ),
+					'offline'  => __( 'Not saved yet — will retry', 'ohmylms' ),
+					'closed'   => __( 'Time is up. Later changes are not saved.', 'ohmylms' ),
 				),
 			)
 		);

@@ -147,10 +147,7 @@ export function SkillEvidenceDrawer( {
 					) }
 					<p>
 						<Link to={ portfolio }>
-							{ __(
-								'See approved work in Journal',
-								'ohmylms'
-							) }
+							{ __( 'See approved work in Journal', 'ohmylms' ) }
 						</Link>
 					</p>
 				</>

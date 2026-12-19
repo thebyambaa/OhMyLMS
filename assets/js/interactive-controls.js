@@ -20,11 +20,15 @@
 	function loadTouchDrag() {
 		if ( ! touchDrag ) {
 			var touch =
-				'ontouchstart' in window || ( navigator.maxTouchPoints || 0 ) > 0;
+				'ontouchstart' in window ||
+				( navigator.maxTouchPoints || 0 ) > 0;
 			touchDrag =
 				touch && scriptUrl
 					? import(
-							new URL( '../interactivity/pointer-drag.mjs', scriptUrl ).href
+							new URL(
+								'../interactivity/pointer-drag.mjs',
+								scriptUrl
+							).href
 						).catch( function () {
 							return null;
 						} )
@@ -300,7 +304,9 @@
 		);
 		answer.setAttribute( 'role', 'group' );
 		bank.setAttribute( 'role', 'group' );
-		tiles.forEach( function ( tile ) { tile.button.removeAttribute( 'role' ); } );
+		tiles.forEach( function ( tile ) {
+			tile.button.removeAttribute( 'role' );
+		} );
 		var placed = [];
 		// Numbered steps: a fixed number of lines, and a taken-back step leaves its own line empty.
 		var steps =
@@ -368,8 +374,7 @@
 					name: name,
 					value: tile.text,
 					'data-tile-answer': '1',
-					'data-question-id':
-						root.getAttribute( 'data-question-id' ),
+					'data-question-id': root.getAttribute( 'data-question-id' ),
 				} )
 			);
 		}
@@ -536,6 +541,8 @@
 	 * so the required-answer check can tell an untouched widget from an answered one.
 	 */
 	function setAnswer( root, key, value ) {
+		// Restoring a drawing or selection must not overwrite its server fields.
+		if ( root.hasAttribute( 'data-restoring-answer' ) ) return;
 		var prefix = root.getAttribute( 'data-name-prefix' );
 		var found = null;
 		Array.prototype.forEach.call(
@@ -559,6 +566,7 @@
 				} );
 				root.appendChild( found );
 			}
+			found.removeAttribute( 'data-resumed' );
 			found.value = String( value );
 		}
 		root.setAttribute( 'data-touched', '1' );
@@ -603,11 +611,46 @@
 				} catch ( error ) {
 					return;
 				}
+				// The graded reader add-on uses ARIA radio groups, not native inputs.
+				if (
+					type === 'graded-reader' &&
+					Array.isArray( config.comprehension )
+				) {
+					root.addEventListener(
+						'ohmylms:restore-widget',
+						function ( event ) {
+							var groups = root.querySelectorAll(
+								'[role="radiogroup"]'
+							);
+							config.comprehension.forEach(
+								function ( item, index ) {
+									var radios =
+										groups[ index ]?.querySelectorAll(
+											'[role="radio"]'
+										);
+									( item.options || [] ).forEach(
+										function ( option, position ) {
+											radios?.[ position ]?.setAttribute(
+												'aria-checked',
+												String(
+													event.detail[ item.id ] ===
+														option.id
+												)
+											);
+										}
+									);
+								}
+							);
+							event.preventDefault();
+						}
+					);
+				}
 				widgets[ type ].build( root, config );
 			} else {
 				return;
 			}
 			root.setAttribute( 'data-enhanced', '1' );
+			root.dispatchEvent( new CustomEvent( 'ohmylms:widget-ready' ) );
 		} );
 	}
 
@@ -772,7 +815,15 @@
 		} else if ( type === 'crossword' || type === 'wordsearch' ) {
 			root.setAttribute( 'data-config', JSON.stringify( settings ) );
 		} else if ( type === 'text-entry' ) {
- root.appendChild( el( 'input', { type: 'text', 'data-answer-key': 'text', 'aria-label': 'Your answer', maxlength: '2000', class: 'ohmylms-text-input' } ) );
+			root.appendChild(
+				el( 'input', {
+					type: 'text',
+					'data-answer-key': 'text',
+					'aria-label': 'Your answer',
+					maxlength: '2000',
+					class: 'ohmylms-text-input',
+				} )
+			);
 		} else if ( type === 'expression' ) {
 			root.appendChild(
 				el( 'input', {

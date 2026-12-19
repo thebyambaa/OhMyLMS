@@ -73,7 +73,9 @@ $teacher_search = is_string( $teacher_search ) ? sanitize_text_field( $teacher_s
 	<ul class="oml-hub-commerce-list">
 		<?php foreach ( $teacher_students as $teacher_student ) : ?>
 			<li><strong><?php echo esc_html( $teacher_student['display_name'] ); ?></strong>
-				<a class="oml-hub-pill" href="<?php echo esc_url(
+				<a class="oml-hub-pill" href="
+				<?php
+				echo esc_url(
 					add_query_arg(
 						array(
 							'hub_class' => (int) $teacher_class,
@@ -81,7 +83,9 @@ $teacher_search = is_string( $teacher_search ) ? sanitize_text_field( $teacher_s
 						),
 						TeacherWorkspace::url( 'roster' )
 					) . '#oml-learning-update-title'
-				); ?>"><?php esc_html_e( 'Preview family update', 'ohmylms' ); ?></a>
+				);
+				?>
+				"><?php esc_html_e( 'Preview family update', 'ohmylms' ); ?></a>
 				<?php if ( $teacher_active ) : ?>
 					<details class="oml-hub-roster-remove"><summary><?php esc_html_e( 'Remove', 'ohmylms' ); ?></summary>
 						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">

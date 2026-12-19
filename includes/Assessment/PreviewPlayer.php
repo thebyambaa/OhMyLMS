@@ -115,18 +115,25 @@ final class PreviewPlayer {
 					);
 				}
 			}
-			$session = strtolower( wp_generate_password( 32, false, false ) );
-			$saved   = array(
+			$session            = strtolower( wp_generate_password( 32, false, false ) );
+			$saved              = array(
 				'user'      => get_current_user_id(),
 				'quiz'      => $id,
 				'editor'    => isset( $_GET['quiz_editor'] ) && is_string( $_GET['quiz_editor'] ) && 'gutenberg' === sanitize_key( wp_unslash( $_GET['quiz_editor'] ) ) ? 'gutenberg' : '',
 				'snapshots' => $snapshots,
-				'settings'  => array_merge( (array) $quiz->get_settings(), array( 'paper_content' => \OhMyLMS\Quiz\PaperPresentation::content( $id ) ) ),
+				'settings'  => array_merge( (array) $quiz->get_settings(), AssessmentSettings::frozen( $id ), array( 'paper_content' => \OhMyLMS\Quiz\PaperPresentation::content( $id ) ) ),
 			);
+			$saved['snapshots'] = RevisionPublisher::order_slots( $snapshots, $saved['settings'] );
+			// Keep the teacher's layout comparison local to this authenticated preview session.
+			$layout = isset( $_GET['preview_layout'] ) && is_string( $_GET['preview_layout'] ) ? sanitize_key( wp_unslash( $_GET['preview_layout'] ) ) : '';
+			if ( 'gutenberg' === $saved['editor'] && in_array( $layout, array( 'paper', 'standard' ), true ) ) {
+				$saved['settings']['presentation'] = $layout;
+			}
 			set_transient( 'ohmylms_quiz_preview_' . $session, $saved, HOUR_IN_SECONDS );
 		}
-		$result = null;
-		$items  = array();
+		$sections = RevisionPublisher::sections( $saved['settings'] );
+		$result   = null;
+		$items    = array();
 		if ( isset( $_POST['action'] ) && 'ohmylms-quiz-preview-exit' === $_POST['action'] ) {
 			wp_safe_redirect( self::editor_url( $id, $saved['editor'] ?? '' ) );
 			exit;
@@ -150,7 +157,7 @@ final class PreviewPlayer {
 					$response = Structured::map_response( $snapshot, $response, 'preview:' . $session, true );
 				}
 				$grade            = Grader::grade( $snapshot, $response );
-				$marks            = max( 0, (float) ( $snapshot->get_settings()['score']['value'] ?? 1 ) );
+				$marks            = max( 0, (float) ( $sections['marks'][ $snapshot->get_id() ] ?? $snapshot->get_settings()['score']['value'] ?? 1 ) );
 				$result['total'] += $marks;
 				if ( is_wp_error( $grade ) ) {
 					$result['errors'][] = $grade->get_error_message();
@@ -183,7 +190,18 @@ final class PreviewPlayer {
 			$ids         = AttemptItems::unsolved_order( $snapshot->get_type(), $ids, $solved );
 			$definitions = $ids;
 			shuffle( $definitions );
-			$questions[] = $snapshot->student_view( $ids, array(), array( 'definitions' => $definitions ), array(), 'preview:' . $session );
+			$view            = $snapshot->student_view( $ids, array(), array( 'definitions' => $definitions ), array(), 'preview:' . $session );
+			$question_id     = $snapshot->get_id();
+			$view['section'] = $sections['by_question'][ $question_id ] ?? '';
+			$view['page']    = $data['page'] ?? 0;
+			if ( isset( $sections['marks'][ $question_id ] ) ) {
+				$view['marks']             = $sections['marks'][ $question_id ];
+				$view['settings']['score'] = array(
+					'enabled' => true,
+					'value'   => $view['marks'],
+				);
+			}
+			$questions[] = $view;
 		}
 		$GLOBALS['post'] = get_post( $id ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- The preview page renders the quiz as the current post.
 		setup_postdata( $GLOBALS['post'] );
