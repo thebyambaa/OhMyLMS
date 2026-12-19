@@ -446,7 +446,10 @@ export function RosterChips( {
 	linkTo,
 }: {
 	rosters: readonly ClassRef[];
-	linkTo: ( section: Section, change: Partial< ProgressBookQuery > ) => string;
+	linkTo: (
+		section: Section,
+		change: Partial< ProgressBookQuery >
+	) => string;
 } ) {
 	if ( ! rosters.length ) {
 		return (

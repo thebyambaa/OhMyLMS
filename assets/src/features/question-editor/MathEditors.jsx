@@ -1,3 +1,4 @@
+import { useExamTypes } from '../learning/public.mjs';
 import { MathsGenerator } from './MathsGenerator';
 import { VariableChips, variableNames } from './VariableChips';
 import {
@@ -212,6 +213,7 @@ export function StructuredEditor( {
 } ) {
 	/** @type {Data[]} */
 	const parts = value.parts || [];
+	const allowed = useExamTypes();
 	const set = ( /** @type {number} */ index, /** @type {Data} */ fields ) =>
 		onChange( {
 			parts: updatePart( parts, index, fields ),
@@ -282,29 +284,35 @@ export function StructuredEditor( {
 								},
 								...( PartQuestion
 									? QUESTION_BLOCK_TYPES.filter(
-											( [ type ] ) =>
-												! [
-													'numerical',
-													'structured',
-													'passage',
-													'short-text',
-													'long-text',
-													'statement',
-													'poll',
-													'word-cloud',
-													'discussion-board',
-													'interactive-video',
-												].includes( type )
-										).map( ( [ type, label ] ) => ( {
-											value: type,
-											label:
-												type === 'single-choice'
-													? __(
-															'Single choice',
-															'ohmylms'
-														)
-													: label,
-										} ) )
+											( [ id ] ) =>
+												! allowed ||
+												allowed.includes( id )
+										)
+											.filter(
+												( [ type ] ) =>
+													! [
+														'numerical',
+														'structured',
+														'passage',
+														'short-text',
+														'long-text',
+														'statement',
+														'poll',
+														'word-cloud',
+														'discussion-board',
+														'interactive-video',
+													].includes( type )
+											)
+											.map( ( [ type, label ] ) => ( {
+												value: type,
+												label:
+													type === 'single-choice'
+														? __(
+																'Single choice',
+																'ohmylms'
+															)
+														: label,
+											} ) )
 									: [] ),
 							] }
 							onChange={ ( kind ) =>

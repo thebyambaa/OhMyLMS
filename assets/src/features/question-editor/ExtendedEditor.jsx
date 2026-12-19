@@ -13,7 +13,7 @@ import { __ } from '@wordpress/i18n';
 import { StructuredEditor } from './MathEditors';
 import { questionTypePatch } from './questionBlocks.mjs';
 import { QuestionMediaUpload } from './QuestionMediaUpload';
-import { DiagramPopup } from './DiagramPopup';
+import { lazy, Suspense } from 'react';
 import { PictureField } from './PictureField.jsx';
 import {
 	CHOICE_GAME_TYPES,
@@ -380,17 +380,28 @@ export function ExtendedEditor( {
 										) }
 							</Button>
 							{ popup && (
-								<DiagramPopup
-									type={ type }
-									imageUrl={ value.image_url }
-									rows={ rows( diagramKey ) }
-									selected={ selected }
-									onSelect={ setSelected }
-									onChange={ ( next ) =>
-										set( { [ diagramKey ]: next } )
+								<Suspense
+									fallback={
+										<p role="status">
+											{ __(
+												'Loading diagram…',
+												'ohmylms'
+											) }
+										</p>
 									}
-									onClose={ () => setPopup( false ) }
-								/>
+								>
+									<DiagramPopup
+										type={ type }
+										imageUrl={ value.image_url }
+										rows={ rows( diagramKey ) }
+										selected={ selected }
+										onSelect={ setSelected }
+										onChange={ ( next ) =>
+											set( { [ diagramKey ]: next } )
+										}
+										onClose={ () => setPopup( false ) }
+									/>
+								</Suspense>
 							) }
 							<SelectControl
 								label={ __( 'Marker to move', 'ohmylms' ) }
@@ -1124,3 +1135,9 @@ export function ExtendedEditor( {
 		</div>
 	);
 }
+
+const DiagramPopup = lazy( () =>
+	import(
+		/* webpackChunkName: 'admin-app-diagram-popup' */ './DiagramPopup'
+	).then( ( module ) => ( { default: module.DiagramPopup } ) )
+);

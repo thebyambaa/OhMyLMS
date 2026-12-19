@@ -6,7 +6,6 @@ import { usePaperView } from '../paper/public.mjs';
 const PAPER_BLOCKS = [
 	'ohmylms/paper-header',
 	'ohmylms/paper-instructions',
-	'ohmylms/paper-section',
 	'ohmylms/paper-columns',
 	'ohmylms/paper-page-break',
 	'ohmylms/paper-answer-space',

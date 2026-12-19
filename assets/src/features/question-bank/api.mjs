@@ -172,6 +172,10 @@ export const readBankQuestions = ( ids, fetch ) =>
 					path: `${ QUESTIONS }/batch${ query( {
 						ids: ids.join( ',' ),
 					} ) }`,
+				} ).then( ( batch ) => {
+					const { items = {}, errors = {} } =
+						/** @type {RestData} */ ( batch );
+					return { items, errors };
 				} )
 	);
 
@@ -181,6 +185,11 @@ const flush = () => {
 	waiting = new Map();
 	flushing = null;
 	const ids = [ ...queue.keys() ];
+	/**
+	 * @param {string}   id      Question ID.
+	 * @param {RestData} view    Question data.
+	 * @param {unknown}  failure Error for this ID, if any.
+	 */
 	const settle = ( id, view, failure ) =>
 		( queue.get( id ) || [] ).forEach( ( entry ) =>
 			failure

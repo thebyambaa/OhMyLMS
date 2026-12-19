@@ -1,3 +1,4 @@
+import { AssessmentInserter } from './AssessmentInserter';
 import {
 	createElement,
 	createPortal,
@@ -41,7 +42,7 @@ import { __ } from '@wordpress/i18n';
 import { saveQuizForPreview } from './quizPreview.mjs';
 import { useBlankPlaceholderTitle } from './useBlankPlaceholderTitle';
 import { useQuizEditorTidy } from './useQuizEditorTidy';
-import { NativeQuizWorkspace } from './NativeQuizWorkspace';
+import { NativeQuizWorkspace, QuestionNavigator } from './NativeQuizWorkspace';
 
 /**
  * Keep the player preview visible when the document sidebar is closed.
@@ -106,6 +107,7 @@ function NativeQuizSettings() {
 	);
 	const { insertBlocks } = useDispatch( 'core/block-editor' );
 	const { savePost } = useDispatch( 'core/editor' );
+	const [ adding, setAdding ] = useState( false );
 	const [ pickerOpen, setPickerOpen ] = useState( false );
 	const [ importOpen, setImportOpen ] = useState( false );
 	const [ importJob, setImportJob ] = useState( 0 );
@@ -131,8 +133,13 @@ function NativeQuizSettings() {
 		);
 	return (
 		<AssessmentPreviewProvider>
+			<QuestionNavigator onAdd={ () => setAdding( true ) } />
+			<AssessmentInserter open={ adding } setOpen={ setAdding } />
 			{ ! exam && (
-				<NativeQuizWorkspace onBank={ () => setPickerOpen( true ) } />
+				<NativeQuizWorkspace
+					onAdd={ () => setAdding( true ) }
+					onBank={ () => setPickerOpen( true ) }
+				/>
 			) }
 			<QuizPreviewAction exam={ exam } />
 			<PaperCanvas />

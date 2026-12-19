@@ -811,6 +811,16 @@ final class DesignSystem {
 		return $settings;
 	}
 
+	/**
+	 * Scope the admin tokens to question blocks in isolated editor documents.
+	 *
+	 * @param array|null $settings Optional design settings.
+	 * @return string
+	 */
+	public static function question_editor_css( $settings = null ) {
+		return str_replace( 'body.' . self::BODY_CLASS . '{', '.ohmylms-shared-choice-block{', self::css( $settings ) );
+	}
+
 	/** Enqueue the shared stylesheet and its variables on the plugin's admin screens. */
 	public static function enqueue() {
 		if ( ! self::is_plugin_screen() ) {

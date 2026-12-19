@@ -287,7 +287,7 @@ class Api {
 				// Reads the entry of the route that was just matched.
 				return $endpoints;
 			}
-			if ( 'match_request_to_handler' === ( $caller['function'] ?? '' ) && $request instanceof \WP_REST_Request ) {
+			if ( in_array( $caller['function'] ?? '', array( 'match_request_to_handler', 'find_handler_for_request' ), true ) && $request instanceof \WP_REST_Request ) {
 				if ( ! $this->ensure_route( (string) $request->get_route() ) ) {
 					return $endpoints;
 				}

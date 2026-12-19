@@ -266,7 +266,6 @@ class SkillReportController extends RestController {
 	 * @param WP_REST_Request $request REST request.
 	 */
 	public function matrix( WP_REST_Request $request ) {
-		Evidence::process( 100 );
 		$students = $this->scope_students( $request );
 		if ( is_wp_error( $students ) ) {
 			return $students; }
@@ -349,8 +348,7 @@ class SkillReportController extends RestController {
 	 */
 	public function student( WP_REST_Request $request ) {
 		$student = (int) $request['student'];
-		Evidence::process( 100 );
-		$view = $this->unit_view( $request, Evidence::summary( $student ) );
+		$view    = $this->unit_view( $request, Evidence::summary( $student ) );
 		if ( is_wp_error( $view ) ) {
 			return $view; }
 		if ( $this->student_access( $request ) !== 'full' ) {
@@ -392,7 +390,6 @@ class SkillReportController extends RestController {
 	 * @return \WP_REST_Response|WP_Error
 	 */
 	public function help_now( WP_REST_Request $request ) {
-		Evidence::process( 100 );
 		$students = $this->scope_students( $request );
 		if ( is_wp_error( $students ) ) {
 			return $students;
@@ -455,7 +452,6 @@ class SkillReportController extends RestController {
 	 * @param WP_REST_Request $request REST request.
 	 */
 	public function guidance( WP_REST_Request $request ) {
-		Evidence::process( 100 );
 		return rest_ensure_response( Snapshot::guidance( (int) $request['student'], (int) $request['limit'], (string) $request['subject'] ) );
 	}
 
@@ -467,7 +463,6 @@ class SkillReportController extends RestController {
 	 * @return \WP_REST_Response
 	 */
 	public function skill_map( WP_REST_Request $request ) {
-		Evidence::process( 100 );
 		return rest_ensure_response( \OhMyLMS\Curriculum\SkillMap::for_student( (int) $request['student'], (string) $request['subject'] ) );
 	}
 
@@ -500,7 +495,6 @@ class SkillReportController extends RestController {
 	 * @param WP_REST_Request $request REST request.
 	 */
 	public function insight( WP_REST_Request $request ) {
-		Evidence::process( 100 );
 		$note = Insights::note( (int) $request['student'], (string) $request['audience'], get_current_user_id() );
 		return is_wp_error( $note ) ? $note : rest_ensure_response( $note );
 	}

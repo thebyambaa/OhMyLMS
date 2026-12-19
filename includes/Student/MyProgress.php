@@ -110,7 +110,7 @@ final class MyProgress {
 	 * @return array[]
 	 */
 	private static function approved_work( $student_id ) {
-		if ( $student_id !== get_current_user_id() || ! JournalSchema::enabled() ) {
+		if ( get_current_user_id() !== $student_id || ! JournalSchema::enabled() ) {
 			return array();
 		}
 		$approved = array_filter(

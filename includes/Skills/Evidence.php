@@ -293,6 +293,53 @@ final class Evidence {
 	 */
 	private static $scheduled = false;
 
+	/**
+	 * Register an on-demand diagnostic without adding queries to learner requests.
+	 *
+	 * @param array $tests WordPress Site Health tests.
+	 * @return array
+	 */
+	public static function health_tests( $tests ) {
+		$tests['direct']['ohmylms_evidence'] = array(
+			'label' => __( 'Skill updates', 'ohmylms' ),
+			'test'  => array( self::class, 'queue_health' ),
+		);
+		return $tests;
+	}
+
+	/**
+	 * Check the scheduled fallback and delayed or failed grade events.
+	 *
+	 * @return array
+	 */
+	public static function queue_health() {
+		global $wpdb;
+		$ready   = Schema::ready() && wp_next_scheduled( 'ohmylms_process_evidence' );
+		$delayed = false;
+		if ( $ready ) {
+			$delayed = $wpdb->get_var(
+				$wpdb->prepare(
+					"SELECT 1 FROM %i WHERE status = 'failed' OR (status = 'pending' AND created_at < %s) LIMIT 1",
+					Schema::table( 'evidence_outbox' ),
+					gmdate( 'Y-m-d H:i:s', time() - 2 * MINUTE_IN_SECONDS )
+				)
+			);
+			$ready   = ! $wpdb->last_error;
+		}
+		$healthy = $ready && ! $delayed;
+		return array(
+			'test'        => 'ohmylms_evidence',
+			'label'       => $healthy ? __( 'Skill updates are current', 'ohmylms' ) : __( 'Skill updates need attention', 'ohmylms' ),
+			'status'      => $healthy ? 'good' : 'recommended',
+			'badge'       => array(
+				'label' => 'OhMyLMS',
+				'color' => 'blue',
+			),
+			'description' => '<p>' . esc_html( $healthy ? __( 'No failed or overdue grade events were found.', 'ohmylms' ) : __( 'Check the assessment tables, the ohmylms_process_evidence cron event and failed grade events. Reports may be delayed.', 'ohmylms' ) ) . '</p>',
+			'actions'     => '',
+		);
+	}
+
 	/** Process soon: at the end of this request, with WP-Cron as the durable fallback. */
 	public static function soon() {
 		if ( self::$scheduled ) {

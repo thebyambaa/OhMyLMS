@@ -48,7 +48,7 @@ import {
 	registerMultipleChoiceBlock,
 } from '../question-editor/public-ui.mjs';
 import { PaperQuestion, usePaperQuestion } from '../paper/public.mjs';
-import { QuestionBlockPreview } from './QuestionBlockPreview';
+import { QuestionBlockSummary } from './QuestionBlockSummary';
 
 /**
  * Question fields stay on the canvas, except on the printable paper, where the sheet shows the
@@ -83,6 +83,7 @@ function QuestionFieldsSlot( { paper, children } ) {
  * @property {number} questionId          Bank question ID, 0 until the draft is first saved.
  * @property {string} uuid                Question UUID.
  * @property {string} delivery            `inline`, `quiz` or `bank`.
+ * @property {string} [initialType]       Type chosen in the assessment inserter.
  * @property {number} [authoringRevision] Counts private writes so the next document save carries them.
  */
 
@@ -161,7 +162,7 @@ function LessonChoiceEdit( {
 	const { lockPostSaving, unlockPostSaving } = useDispatch( 'core/editor' );
 	const printed = usePaperQuestion( clientId, question );
 	const paper = printed.view && ! standalone;
-	const preview = ! isSelected && ! standalone;
+	const collapsed = ! isSelected && ! standalone;
 	useEffect( () => {
 		if ( context.postType ) {
 			let delivery = quiz ? 'quiz' : 'inline';
@@ -225,6 +226,11 @@ function LessonChoiceEdit( {
 			};
 			if ( standalone ) {
 				fresh = withStartingChoices( fresh );
+			} else if ( attributes.initialType ) {
+				fresh = /** @type {ChoiceDraft} */ ( {
+					...fresh,
+					...questionTypePatch( fresh, attributes.initialType ),
+				} );
 			}
 			setQuestion( fresh );
 			return undefined;
@@ -278,7 +284,13 @@ function LessonChoiceEdit( {
 		return () => {
 			active = false;
 		};
-	}, [ attributes.questionId, attributes.uuid, setAttributes, standalone ] );
+	}, [
+		attributes.initialType,
+		attributes.questionId,
+		attributes.uuid,
+		setAttributes,
+		standalone,
+	] );
 	useEffect( () => {
 		if ( coreSaving ) {
 			wasSaving.current = true;
@@ -690,13 +702,15 @@ function LessonChoiceEdit( {
 					{ incompleteMessage }
 				</p>
 			) }
-			{ preview && ! paper && (
-				<QuestionBlockPreview
-					question={ question }
+			{ collapsed && ! paper && (
+				<QuestionBlockSummary
+					title={ printed.title }
+					label={ printed.label }
+					marks={ printed.marks }
 					clientId={ clientId }
 				/>
 			) }
-			{ ! preview && (
+			{ ! collapsed && (
 				<QuestionFieldsSlot paper={ paper }>
 					{ dirty &&
 						! busy &&

@@ -45,7 +45,7 @@ function compile( file, scope, expression ) {
 			QUESTION_BLOCK_TYPES,
 			NativeQuestionDetails: 'details',
 			NativeSaveGuard: 'guard',
-			QuestionBlockPreview: 'student-frame',
+			QuestionBlockSummary: 'question-summary',
 			BlockControls: 'block-controls',
 			ToolbarGroup: 'toolbar',
 			ToolbarButton: 'toolbar-button',
@@ -67,7 +67,7 @@ function compile( file, scope, expression ) {
 			QUESTION_BLOCK_TYPES,
 			NativeQuestionDetails: 'details',
 			NativeSaveGuard: 'guard',
-			QuestionBlockPreview: 'student-frame',
+			QuestionBlockSummary: 'question-summary',
 			BlockControls: 'block-controls',
 			ToolbarGroup: 'toolbar',
 			ToolbarButton: 'toolbar-button',
@@ -304,7 +304,13 @@ function lessonHarness( {
 		current_version_id: 7,
 	};
 	const scope = {
-		usePaperQuestion: () => ( { view: paper, label: '1', settings: {} } ),
+		usePaperQuestion: ( id, draft ) => ( {
+			view: paper,
+			label: '1',
+			settings: {},
+			title: draft?.description,
+			marks: 2,
+		} ),
 		PaperQuestion: 'paper-question',
 		questionPrompt,
 		createElement: element,
@@ -432,7 +438,9 @@ test( 'paper questions remain printed when selected or unselected', () => {
 			tree.filter( ( node ) => node.type === 'paper-question' ).length,
 			1
 		);
-		assert.ok( ! tree.some( ( node ) => node.type === 'student-frame' ) );
+		assert.ok(
+			! tree.some( ( node ) => node.type === 'question-summary' )
+		);
 		assert.equal(
 			tree.some( ( node ) => node.type === 'fields' ),
 			selected
@@ -440,7 +448,7 @@ test( 'paper questions remain printed when selected or unselected', () => {
 	}
 	assert.ok(
 		nodes( lessonHarness().render( false ) ).some(
-			( node ) => node.type === 'student-frame'
+			( node ) => node.type === 'question-summary'
 		)
 	);
 } );
@@ -641,19 +649,22 @@ test( 'native mathematics questions reopen and save through the existing private
 	}
 } );
 
-test( 'leaving a question previews the latest unsaved state and returning preserves authoring data', () => {
+test( 'leaving a question shows a local summary and returning preserves authoring data', () => {
 	const harness = lessonHarness();
 	const blurred = nodes( harness.render( false ) );
 	assert.equal(
 		blurred.some( ( node ) => node.type === 'fields' ),
 		false
 	);
-	const frame = blurred.find( ( node ) => node.type === 'student-frame' );
-	assert.equal( frame.props.question.questions[ 0 ].answer, marker );
-	assert.equal( frame.props.question.description, `<p>${ marker }</p>` );
+	const summary = blurred.find(
+		( node ) => node.type === 'question-summary'
+	);
+	assert.equal( summary.props.title, `<p>${ marker }</p>` );
+	assert.equal( summary.props.marks, 2 );
+	assert.equal( summary.props.question, undefined );
 	const fields = nodes( harness.render( true ) ).find(
 		( node ) => node.type === 'fields'
 	);
-	assert.equal( fields.props.question, frame.props.question );
+	assert.equal( fields.props.question.questions[ 0 ].answer, marker );
 	assert.equal( harness.state[ 2 ], true );
 } );

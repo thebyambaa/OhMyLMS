@@ -17,7 +17,11 @@ export function variantSettings(
 			globalThis.window?.ohmylmsExtensionManifest?.question,
 	}
 ) {
-	const declared = manifest?.question?.[ type ]?.variant_settings;
+	const questions =
+		/** @type {Record<string, { variant_settings?: unknown }> | undefined} */ (
+			manifest?.question
+		);
+	const declared = questions?.[ type ]?.variant_settings;
 	if (
 		! declared ||
 		typeof declared !== 'object' ||

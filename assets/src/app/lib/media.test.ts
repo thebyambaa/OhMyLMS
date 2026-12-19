@@ -118,7 +118,9 @@ describe( 'parseMediaImage', () => {
 	} );
 
 	it( 'rejects items without a positive id or a source URL, with the feature error', () => {
-		const plain = new Error( 'The progress book sent an unexpected response.' );
+		const plain = new Error(
+			'The progress book sent an unexpected response.'
+		);
 		for ( const bad of [
 			null,
 			[],

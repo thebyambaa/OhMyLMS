@@ -6,3 +6,4 @@ export { nativeQuestionTypes } from './nativeAuthoring.mjs';
 export { saveQuizForPreview } from './quizPreview.mjs';
 export { useNativeAssessmentSettings } from './NativeAssessmentSettings.jsx';
 export { NativeSaveGuard, markNativeQuizDirty } from './NativeSaveGuard.jsx';
+export { useExamTypes } from './useExamTypes.js';

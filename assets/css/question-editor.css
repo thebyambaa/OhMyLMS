@@ -48,7 +48,7 @@
 .ohmylms-grid-lists {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 24px;
+	gap: 16px;
 }
 
 .ohmylms-grid-list {
@@ -85,7 +85,7 @@
 .ohmylms-grid-key-rows {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 24px;
+	gap: 16px;
 	gap: 8px 16px;
 	margin-top: 12px;
 }
@@ -154,7 +154,7 @@
 	justify-content: space-between;
 	flex-wrap: wrap;
 	gap: 12px;
-	margin-top: 24px;
+	margin-top: 16px;
 	padding: 16px 0;
 	border-top: 1px solid var(--oml-border);
 	background: var(--oml-surface);
@@ -249,8 +249,22 @@
 	padding: 0 8px;
 }
 
+/* Keep standalone previews usable when the WordPress editor theme is absent. */
+
+/* stylelint-disable color-no-hex -- Fallback palette for standalone previews. */
+.ohmylms-shared-choice-block {
+	--ohmylms-tile-border: var(--oml-border, #c3c4c7);
+	--ohmylms-tile-surface: var(--oml-surface, #fff);
+	--ohmylms-tile-accent: var(--oml-primary, var(--wp-admin-theme-color, #3858e9));
+	--ohmylms-tile-correct: var(--oml-success, #1a7f37);
+	--ohmylms-tile-subtle: var(--oml-subtle, #f0f0f1);
+	--ohmylms-tile-muted: var(--oml-muted, #646970);
+	--ohmylms-tile-ink: var(--oml-heading, #1d2327);
+}
+/* stylelint-enable color-no-hex */
+
 .editor-styles-wrapper .ohmylms-shared-choice-block {
-	padding: 16px;
+	padding: var(--oml-space-4, 16px);
 	border: 1px solid var(--oml-border);
 	border-left: 3px solid var(--oml-primary);
 	border-radius: 6px;
@@ -385,7 +399,7 @@
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
 	gap: 12px;
-	margin-bottom: 24px;
+	margin-bottom: 16px;
 }
 
 .ohmylms-question-authoring .ohmylms-form-workspace-actions {
@@ -401,28 +415,28 @@
 }
 
 .ohmylms-question-authoring .ohmylms-interactive-editor {
-	padding: 20px;
+	padding: 16px;
 	border: 1px solid var(--oml-border);
 	border-radius: var(--oml-radius-card, 8px);
 	background: var(--oml-primary-soft);
 }
 
 .ohmylms-question-authoring .ohmylms-numerical-editor {
-	padding: 20px;
+	padding: 16px;
 	border: 1px solid var(--oml-border);
 	border-radius: var(--oml-radius-card, 8px);
 	background: var(--oml-primary-soft);
 }
 
 .ohmylms-question-authoring .ohmylms-structured-editor {
-	padding: 20px;
+	padding: 16px;
 	border: 1px solid var(--oml-border);
 	border-radius: var(--oml-radius-card, 8px);
 	background: var(--oml-primary-soft);
 }
 
 .ohmylms-question-authoring .ohmylms-interactive-row {
-	padding: 16px;
+	padding: 12px;
 	border: 1px solid var(--oml-border);
 	border-radius: var(--oml-radius-card, 8px);
 	background: var(--oml-surface);
@@ -441,8 +455,8 @@
 /* stylelint-disable color-no-hex -- Quiz answer-card palette is independent of chrome tokens. */
 
 .ohmylms-question-authoring .ohmylms-shared-answer-row {
-	min-height: 100px;
-	padding: 16px;
+	min-height: 64px;
+	padding: 12px;
 	border: 2px solid #c8d9ea;
 	border-radius: var(--oml-radius-card, 8px);
 	background: #edf4fb;
@@ -527,9 +541,9 @@
 	align-items: center;
 	flex-wrap: wrap;
 	gap: 12px;
-	min-height: 100px;
+	min-height: 72px;
 	margin: 0;
-	padding: 20px;
+	padding: 12px 16px;
 	border-radius: var(--oml-radius-card, 8px);
 	background: #2d70ad;
 	color: #fff;
@@ -642,8 +656,8 @@
 /* stylelint-disable color-no-hex -- Quiz stage/prompt/answer preview palettes stay independent of chrome tokens. */
 
 .ohmylms-question-authoring .ohmylms-form-description [role="textbox"] {
-	min-height: 180px;
-	padding: 28px;
+	min-height: 120px;
+	padding: 16px;
 	border: 1px solid #76568c;
 	border-radius: 0 0 8px 8px;
 	background: #29172f;
@@ -686,8 +700,8 @@
 }
 
 .ohmylms-question-authoring .ohmylms-question-live-preview > .wp-raw-html {
-	margin-bottom: 20px;
-	padding: 28px;
+	margin-bottom: 12px;
+	padding: 16px;
 	border-radius: var(--oml-radius-card, 8px);
 	background: #29172f;
 	color: #fff;
@@ -886,6 +900,7 @@
 
 .ohmylms-assessment-preview-toolbar {
 	display: flex;
+	flex-wrap: wrap;
 	flex: none;
 	align-items: center;
 	justify-content: space-between;
@@ -894,7 +909,13 @@
 }
 
 .ohmylms-assessment-preview-toolbar p {
+	flex: 1 1 220px;
 	margin: 0;
+}
+
+.ohmylms-preview-layout {
+	display: flex;
+	gap: 4px;
 }
 
 .ohmylms-assessment-preview-frame {
@@ -906,49 +927,49 @@
 	background: var(--oml-surface);
 }
 
-.ohmylms-question-block-preview {
-	position: relative;
-}
-
-/* Until a question comes near the screen it shows its text, in the room its preview will take. */
-.ohmylms-question-block-preview.is-waiting {
-	min-height: 160px;
-}
-
-.ohmylms-question-block-summary {
-	margin: 0;
-	padding: var(--oml-space-4);
-	color: var(--oml-text);
-}
-
-.ohmylms-question-student-frame {
-    display: block;
-    width: 100%;
-    border: 0;
-    pointer-events: none;
-}
-
-.ohmylms-question-block-edit {
-	position: absolute;
-	inset: 0;
-	width: 100%;
+.editor-styles-wrapper .ohmylms-shared-choice-block.is-collapsed:has(.ohmylms-question-block-summary) {
 	padding: 0;
 	border: 0;
 	background: transparent;
-	cursor: text;
 }
 
-.ohmylms-question-block-edit-label {
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	overflow: hidden;
-	clip-path: inset(50%);
+.ohmylms-shared-choice-block .ohmylms-question-block-summary {
+	display: flex;
+	align-items: center;
+	gap: var(--oml-space-3, 12px);
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 44px;
+	padding: var(--oml-space-3, 12px) var(--oml-space-4, 16px);
+	border: 1px solid var(--ohmylms-tile-border);
+	border-radius: var(--oml-radius-card, 8px);
+	background: var(--ohmylms-tile-surface);
+	color: var(--ohmylms-tile-ink);
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
 }
 
-.ohmylms-question-block-edit:focus-visible {
-	outline: 2px solid var(--oml-primary);
-	outline-offset: 4px;
+.ohmylms-question-block-summary .ohmylms-question-summary-title {
+	flex: 1;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.ohmylms-question-block-summary small {
+	color: var(--ohmylms-tile-muted);
+	font-size: var(--oml-font-size-xs, 12px);
+	white-space: nowrap;
+}
+
+.ohmylms-shared-choice-block .ohmylms-question-block-summary:hover {
+	border-color: var(--ohmylms-tile-accent);
+	background: var(--ohmylms-tile-subtle);
+}
+
+.ohmylms-shared-choice-block .ohmylms-question-block-summary:focus-visible {
+	outline: 2px solid var(--ohmylms-tile-accent);
+	outline-offset: 2px;
 }
 
 /* Marks sit on the question card, beside its other everyday settings: label and a short number box in one row. */
@@ -1012,20 +1033,6 @@
 	margin-bottom: 16px;
 }
 
-/* Choice, matching and reorder answers are edited as the tiles learners see: a bordered tile per
-   answer, the correct one tinted, matching pairs joined by an arrow, ordering numbered. */
-
-/* stylelint-disable color-no-hex -- The editor canvas does not load the admin colour tokens, so the tiles carry their own fallbacks. */
-.ohmylms-shared-choice-block .ohmylms-choice-card {
-	--ohmylms-tile-border: var(--oml-border, #c3c4c7);
-	--ohmylms-tile-surface: var(--oml-surface, #fff);
-	--ohmylms-tile-accent: var(--oml-primary, var(--wp-admin-theme-color, #3858e9));
-	--ohmylms-tile-correct: var(--oml-success, #1a7f37);
-	--ohmylms-tile-subtle: var(--oml-subtle, #f0f0f1);
-	--ohmylms-tile-muted: var(--oml-muted, #646970);
-	--ohmylms-tile-ink: var(--oml-heading, #1d2327);
-}
-/* stylelint-enable color-no-hex */
 .ohmylms-choice-card :where(.is-single-choice, .is-multiple-choice, .is-true-false, .is-matching, .is-reorder) {
 	gap: 8px;
 	counter-reset: ohmylms-order;
@@ -1034,7 +1041,7 @@
 .ohmylms-shared-choice-block .ohmylms-choice-card .ohmylms-shared-answers:is(.is-single-choice, .is-multiple-choice, .is-true-false, .is-matching, .is-reorder) .ohmylms-shared-answer-row {
 	padding: 6px 10px;
 	border: 1px solid var(--ohmylms-tile-border);
-	border-radius: 10px;
+	border-radius: var(--oml-radius-card, 8px);
 	background: var(--ohmylms-tile-surface);
 	transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
 }
@@ -1055,6 +1062,17 @@
 	padding: 4px 6px;
 	border-color: transparent;
 	background: transparent;
+}
+
+.ohmylms-shared-choice-block .ohmylms-choice-card-header .ohmylms-rich-content-control > [role="textbox"] {
+	box-sizing: border-box;
+	padding: var(--oml-space-2, 8px) var(--oml-space-3, 12px);
+	border: 1px solid var(--ohmylms-tile-border);
+	border-radius: var(--oml-radius-control, 6px);
+	background: var(--ohmylms-tile-surface);
+	font-size: var(--oml-font-size-lg, 16px);
+	line-height: 1.5;
+	overflow-wrap: anywhere;
 }
 
 .ohmylms-choice-card .ohmylms-shared-answers .ohmylms-rich-content-control > [role="textbox"]:hover {
@@ -1096,4 +1114,132 @@
 	border: 1px dashed var(--ohmylms-tile-border);
 	border-radius: 10px;
 	color: var(--ohmylms-tile-accent);
+}
+
+/* Shared authoring defaults for every question type in the Gutenberg canvas. */
+.editor-styles-wrapper .ohmylms-shared-choice-block:not(.is-collapsed) {
+	font-family: var(--oml-font-family, inherit);
+	font-size: var(--oml-font-size-md, 14px);
+	background: var(--ohmylms-tile-surface);
+	border: 1px solid var(--ohmylms-tile-border);
+	border-radius: var(--oml-radius-card, 8px);
+	color: var(--ohmylms-tile-ink);
+}
+
+.ohmylms-shared-choice-block .ohmylms-question-source {
+	width: fit-content;
+	max-width: 100%;
+	box-sizing: border-box;
+	padding: 3px;
+	border-radius: var(--oml-radius-card, 8px);
+	background: var(--ohmylms-tile-subtle);
+}
+
+.ohmylms-shared-choice-block .ohmylms-question-source .components-button[aria-pressed] {
+	height: var(--oml-button-height-sm, 32px);
+	padding: 0 12px;
+	border-radius: var(--oml-radius-control, 6px);
+}
+
+.ohmylms-shared-choice-block .ohmylms-question-source .components-button:not(:focus-visible) {
+	box-shadow: none;
+}
+
+.ohmylms-shared-choice-block .ohmylms-question-source .components-button[aria-pressed="false"] {
+	background: transparent;
+	color: var(--ohmylms-tile-ink);
+}
+
+.ohmylms-shared-choice-block .ohmylms-question-source .components-button[aria-pressed="false"]:hover {
+	background: var(--ohmylms-tile-surface);
+	color: var(--ohmylms-tile-accent);
+}
+
+.ohmylms-shared-choice-block .ohmylms-question-source .components-button[aria-pressed="true"] {
+	background: var(--ohmylms-tile-accent);
+	color: var(--oml-on-primary, var(--ohmylms-tile-surface));
+}
+
+.ohmylms-shared-choice-block .ohmylms-choice-card-header > :last-child:not(:first-child) {
+	flex: 0 1 auto;
+	max-width: 100%;
+}
+
+.ohmylms-shared-choice-block :is(.ohmylms-interactive-editor, .ohmylms-structured-editor, .ohmylms-numerical-editor, .ohmylms-choice-card) > div.ohmylms-interactive-row:has(> .components-base-control) {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: var(--oml-space-3, 12px);
+	padding: 0;
+	border: 0;
+}
+
+.ohmylms-shared-choice-block :is(.ohmylms-interactive-editor, .ohmylms-structured-editor, .ohmylms-numerical-editor):not(.ohmylms-interactive-row) {
+	display: grid;
+	gap: var(--oml-space-3, 12px);
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.ohmylms-shared-choice-block :is(.ohmylms-interactive-editor, .ohmylms-structured-editor, .ohmylms-numerical-editor, .ohmylms-choice-card) > div.ohmylms-interactive-row > .components-base-control {
+	flex: 1 1 140px;
+	min-width: 0;
+	margin: 0;
+}
+
+.ohmylms-shared-choice-block .ohmylms-choice-card .components-base-control__field {
+	margin-bottom: 0;
+}
+
+.ohmylms-shared-choice-block .ohmylms-choice-card :is(.components-base-control__label, .components-input-control__label) {
+	margin-bottom: 4px;
+	color: var(--ohmylms-tile-ink);
+	font-size: var(--oml-font-size-sm, 13px);
+	font-weight: 600;
+	text-transform: none;
+}
+
+.ohmylms-shared-choice-block .ohmylms-choice-card :is(input.components-text-control__input, textarea.components-textarea-control__input, select.components-select-control__input):not(:where(.ohmylms-choice-card-footer *, .ohmylms-puzzle-grid *)) {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: var(--oml-button-height-md, 36px);
+	padding: 6px 10px;
+	border: 1px solid var(--ohmylms-tile-border);
+	border-radius: var(--oml-radius-control, 6px);
+	background: var(--ohmylms-tile-surface);
+	color: var(--ohmylms-tile-ink);
+	font-size: var(--oml-font-size-md, 14px);
+}
+
+.ohmylms-shared-choice-block .ohmylms-choice-card .components-base-control > p {
+	margin: 4px 0 0;
+	color: var(--ohmylms-tile-muted);
+	font-size: var(--oml-font-size-xs, 12px);
+	line-height: 1.4;
+}
+
+.ohmylms-shared-choice-block .ohmylms-choice-card-header .ohmylms-rich-content-control > [role="textbox"]:focus,
+.ohmylms-shared-choice-block .ohmylms-choice-card :is(input.components-text-control__input, textarea.components-textarea-control__input, select.components-select-control__input):not(:where(.ohmylms-choice-card-footer *, .ohmylms-puzzle-grid *)):focus {
+	border-color: var(--ohmylms-tile-accent);
+	outline: 1px solid var(--ohmylms-tile-accent);
+	outline-offset: 0;
+}
+
+.ohmylms-shared-choice-block .ohmylms-choice-card-footer {
+	border-top: 1px solid var(--ohmylms-tile-border);
+	gap: var(--oml-space-2, 8px) var(--oml-space-3, 12px);
+	padding-top: var(--oml-space-2, 8px);
+}
+
+.ohmylms-shared-choice-block .ohmylms-choice-card-header [role="textbox"] > p + p {
+	margin-top: 4px;
+}
+
+.ohmylms-shared-choice-block .ohmylms-choice-card [role="textbox"] img {
+	max-width: 100%;
+	height: auto;
+}
+
+.ohmylms-shared-choice-block .ohmylms-choice-card .components-form-token-field__input-container {
+	box-sizing: border-box;
+	max-width: 100%;
 }

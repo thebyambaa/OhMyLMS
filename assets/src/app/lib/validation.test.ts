@@ -30,7 +30,9 @@ describe( 'validators', () => {
 	} );
 
 	it( 'throw what an error factory returns, unchanged', () => {
-		const plain = new Error( 'The progress book sent an unexpected response.' );
+		const plain = new Error(
+			'The progress book sent an unexpected response.'
+		);
 		expect( thrown( () => text( 1, () => plain ) ) ).toBe( plain );
 		expect( invalidResponseError( () => plain ) ).toBe( plain );
 	} );

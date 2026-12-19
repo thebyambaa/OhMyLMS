@@ -164,3 +164,48 @@
 	margin: 16px 0 8px;
 	color: #595959;
 }
+
+.ohmylms-question-jump {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+}
+
+.ohmylms-assessment-picker {
+	width: min(580px, 95vw);
+}
+
+.ohmylms-assessment-picker :where(.components-modal__content) > .components-button {
+	margin-top: 12px;
+}
+
+.ohmylms-assessment-picker h3 {
+	margin: 18px 0 6px;
+	font-size: 13px;
+}
+
+.ohmylms-assessment-picker .ohmylms-type-menu-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+	gap: 4px;
+}
+
+.ohmylms-question-jump + [class~="editor-document-tools__inserter-toggle"] {
+	display: none;
+}
+
+.ohmylms-question-jump .components-button {
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+.ohmylms-question-menu {
+	width: min(320px, 78vw);
+}
+
+.ohmylms-question-menu .ohmylms-quiz-workspace-list {
+	margin: 8px 0 0;
+	max-height: 60vh;
+	overflow-y: auto;
+	padding: 3px;
+}

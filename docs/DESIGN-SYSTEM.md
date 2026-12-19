@@ -1,5 +1,13 @@
 # Backend design system
 
+## Gutenberg question editors
+
+Keep new question types inside the shared block in `MultipleChoiceBlock.jsx`. Register the answer editor through the existing `BankAnswerFields` dispatch or the `question-editor` extension point. The block owns the source switch, prompt, type picker, marks, toggles and actions. Return only the type-specific fields.
+
+The canvas loads `DesignSystem::question_editor_css()` with the question stylesheet. It scopes the saved admin tokens to `.ohmylms-shared-choice-block`. Use WordPress controls with visible labels and help text. Group related controls in a `div.ohmylms-interactive-row` directly inside `.ohmylms-interactive-editor` for wrapping, top-aligned columns. Use the shared rich content and math controls for formatted answers. Keep custom layout rules scoped to the widget and use `--oml-*` tokens for any extra spacing, colours and typography.
+
+Check the selected block at narrow and wide widths with long labels, images, keyboard focus and help text. Verify that its fieldset fits the canvas and the learner preview keeps its own template. Run `php tests/php/design-system-unit.php` to check preset and density inheritance.
+
 One look for every OhMyLMS admin screen: the React app (Dashboard, Content Hub, course and quiz editors, Account Hub, Settings), the PHP pages (Skill assessments, Import questions, Schools, xAPI) and the plugin's post screens. Learner pages read the same saved palette through `--oml-*` (`docs/DESIGN-TOKENS.md`); this document is the admin contract and the stored preset values.
 
 ## Current status — 2 November 2026

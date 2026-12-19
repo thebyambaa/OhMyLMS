@@ -9,7 +9,8 @@ import {
 import { select, useDispatch, useSelect } from '@wordpress/data';
 import { Button, Modal, Notice, Spinner } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
-import { saveQuizForPreview } from './quizPreview.mjs';
+import { previewUrl, saveQuizForPreview } from './quizPreview.mjs';
+import { usePaperView } from '../paper/public.mjs';
 
 const PreviewContext = createContext(
 	/** @type {{ open: () => Promise<void> }|null} */ ( null )
@@ -23,6 +24,14 @@ const PreviewContext = createContext(
  * @return {React.ReactElement} Controls and the shared preview dialog.
  */
 export function AssessmentPreviewProvider( { children } ) {
+	const paper = usePaperView();
+	const savedPaper = useSelect(
+		( getStore ) =>
+			getStore( 'core/editor' ).getEditedPostAttribute( 'ohmylms_quiz' )
+				?.settings?.presentation === 'paper',
+		[]
+	);
+	const [ layout, setLayout ] = useState( 'standard' );
 	const [ opened, setOpened ] = useState( false );
 	const [ source, setSource ] = useState( '' );
 	const [ error, setError ] = useState( '' );
@@ -34,8 +43,11 @@ export function AssessmentPreviewProvider( { children } ) {
 		setOpened( false );
 		setSource( '' );
 	};
-	const open = async () => {
+	const open = async (
+		mode = paper || savedPaper ? 'paper' : 'standard'
+	) => {
 		const current = ++request.current;
+		setLayout( mode );
 		setOpened( true );
 		setSource( '' );
 		setError( '' );
@@ -68,7 +80,7 @@ export function AssessmentPreviewProvider( { children } ) {
 		}
 	};
 	return (
-		<PreviewContext.Provider value={ { open } }>
+		<PreviewContext.Provider value={ { open: () => open() } }>
 			{ children }
 			{ opened && (
 				<Modal
@@ -77,15 +89,44 @@ export function AssessmentPreviewProvider( { children } ) {
 					onRequestClose={ close }
 				>
 					<div className="ohmylms-assessment-preview-toolbar">
+						<div
+							className="ohmylms-preview-layout"
+							role="group"
+							aria-label={ __( 'Preview layout', 'ohmylms' ) }
+						>
+							{ [ 'paper', 'standard' ].map( ( mode ) => (
+								<Button
+									key={ mode }
+									variant={
+										layout === mode
+											? 'primary'
+											: 'secondary'
+									}
+									aria-pressed={ layout === mode }
+									disabled={ ! source }
+									onClick={ () => setLayout( mode ) }
+								>
+									{ mode === 'paper'
+										? __( 'Paper', 'ohmylms' )
+										: __( 'Digital', 'ohmylms' ) }
+								</Button>
+							) ) }
+						</div>
 						<p>
+							{ savedPaper
+								? __( 'Students see Paper.', 'ohmylms' )
+								: __(
+										'Students see Digital.',
+										'ohmylms'
+									) }{ ' ' }
 							{ __(
-								'Try the student player. Preview responses do not count as learner attempts.',
+								'Switching layouts resets preview answers only.',
 								'ohmylms'
 							) }
 						</p>
 						<Button
 							variant="secondary"
-							onClick={ open }
+							onClick={ () => open( layout ) }
 							disabled={ ! source && ! error }
 						>
 							{ __( 'Restart preview', 'ohmylms' ) }
@@ -108,7 +149,7 @@ export function AssessmentPreviewProvider( { children } ) {
 					{ ! error && source && (
 						<iframe
 							key={ session }
-							src={ source }
+							src={ previewUrl( source, layout ) }
 							title={ __(
 								'Student assessment player',
 								'ohmylms'

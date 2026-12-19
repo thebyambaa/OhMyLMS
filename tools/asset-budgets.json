@@ -338,6 +338,10 @@
 			"raw": 35200,
 			"gzip": 10400
 		},
+		"chunks/admin-app-diagram-popup.js": {
+			"raw": 5400,
+			"gzip": 2300
+		},
 		"chunks/admin-app-question-editors.js": {
 			"raw": 104200,
 			"gzip": 29000

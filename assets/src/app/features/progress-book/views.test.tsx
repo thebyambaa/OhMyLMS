@@ -123,7 +123,10 @@ describe( 'Roster × Assignments', () => {
 
 describe( 'Student transcript', () => {
 	it( 'shows enrolments with weights, totals, items and mastery', async () => {
-		show( <TranscriptPage />, '/content-hub/progress-book/student?learner=1' );
+		show(
+			<TranscriptPage />,
+			'/content-hub/progress-book/student?learner=1'
+		);
 		expect(
 			await screen.findByRole( 'heading', {
 				name: 'Ana Example — transcript',
