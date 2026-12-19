@@ -20,6 +20,11 @@ function register_block_type( $name, $args ) {
 	$GLOBALS['shared_choice_registration'] = array( $name, $args );
 }
 
+/** Strip markup in this standalone WordPress fixture. */
+function wp_strip_all_tags( $html ) {
+	return strip_tags( preg_replace( '#<(script|style)\b[^>]*>.*?</\1\s*>#is', '', $html ) );
+}
+
 /**
  * Return the test lesson context.
  *
