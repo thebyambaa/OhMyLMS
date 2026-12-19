@@ -11,7 +11,7 @@ use OhMyLMS\Quiz\Submission;
 global $wpdb;
 as_user($admin);
 if (!\OhMyLMS\Extensions\Registry::get('question', 'test-half')) {
-    ohmylms_register_question_type('test-half', ['label' => 'Half credit', 'snapshot' => true, 'render' => '__return_null',
+    ohmylms_register_question_type('test-half', ['label' => 'Half credit', 'exam' => true, 'snapshot' => true, 'render' => '__return_null',
         'validate' => static function ($answer) { return is_array($answer); },
         'grade' => static function ($answer) { $value = (string) reset($answer); return ['correct' => $value === 'full', 'fraction' => $value === 'full' ? 1 : ($value === 'half' ? 0.5 : 0), 'manual' => false]; }]);
 }

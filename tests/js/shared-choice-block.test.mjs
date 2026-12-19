@@ -264,6 +264,7 @@ test( 'shared block preserves equations without showing prompt or answer format 
 		'questionId',
 		'uuid',
 		'delivery',
+		'initialType',
 		'authoringRevision',
 	] );
 	assert.equal( definition.save(), null );

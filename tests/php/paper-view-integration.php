@@ -413,7 +413,7 @@ try {
 			ok( 3 === nodes( $html, '//button[' . has_class( 'ohmylms-paper-flag' ) . ' and @data-wp-interactive="ohmylms/paper" and @aria-pressed="false"]' )->length, 'a flag button per question' );
 			$queue = ( new ReflectionProperty( wp_script_modules(), 'queue' ) )->getValue( wp_script_modules() );
 			ok( in_array( 'ohmylms/paper', $queue, true ) && in_array( 'ohmylms/quiz', $queue, true ), 'paper and quiz modules are enqueued' );
-			ok( ! wp_script_is( 'ohmylms-paper-student', 'enqueued' ) && ! wp_script_is( 'ohmylms-mathlive-loader', 'enqueued' ), 'no React bundle and no math loader without math' );
+			ok( ! wp_script_is( 'ohmylms-paper-student', 'enqueued' ) && wp_script_is( 'ohmylms-mathlive-loader', 'enqueued' ) && ! wp_script_is( 'ohmylms-mathlive', 'enqueued' ), 'dynamic paper uses only the detector without React or the MathLive runtime' );
 			ok( wp_script_is( 'ohmylms-quiz-autosave', 'enqueued' ), 'autosave runs for the versioned attempt' );
 
 			// ---- The endpoints accept what the paper's fields send ----

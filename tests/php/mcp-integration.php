@@ -124,7 +124,7 @@ try {
     mcp_check( mcp_request( $list, $token, 'POST', array( 'mcp-protocol-version' => 'bogus' ) )->get_status() === 400, 'Unsupported version header accepted.' );
     foreach ( array( array( 'per_page' => 0 ), array( 'per_page' => 21 ), array( 'per_page' => '5' ), array( 'page' => -1 ), array( 'filter' => array() ), array( 'search' => str_repeat( 'a', 201 ) ) ) as $args ) {
         $invalid = mcp_call( 'list_courses', $args, $token )->get_data();
-        mcp_check( ! empty( $invalid['result']['isError'] ) || isset( $invalid['error'] ), 'Invalid list arguments accepted.' );
+        mcp_check( ! empty( $invalid['result']['isError'] ) || isset( $invalid['error'] ), 'Invalid list arguments accepted: ' . wp_json_encode( $args ) );
     }
     $missing_id = mcp_call( 'get_course', array(), $token )->get_data();
     mcp_check( ! empty( $missing_id['result']['isError'] ) || isset( $missing_id['error'] ), 'Missing ID accepted.' );

@@ -126,6 +126,14 @@ final class Abilities {
 				return new \WP_Error( 'ohmylms_ability_invalid_input', 'Invalid argument type.' );
 			}
 		}
+		if ( $tool['list'] ) {
+			foreach ( $args as $key => $value ) {
+				$valid = rest_validate_value_from_schema( $value, $tool['properties'][ $key ], $key );
+				if ( is_wp_error( $valid ) ) {
+					return $valid;
+				}
+			}
+		}
 		$method  = $tool['method'] ?? 'GET';
 		$route   = str_replace( array( '{id}', '{student_id}' ), array( (string) ( $args['id'] ?? '' ), (string) ( $args['student_id'] ?? '' ) ), $tool['route'] );
 		$request = new \WP_REST_Request( $method, '/ohmylms/v1' . $route );
