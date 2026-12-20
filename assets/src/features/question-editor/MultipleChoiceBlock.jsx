@@ -5,7 +5,7 @@ import {
 	registerBlockType,
 } from '@wordpress/blocks';
 import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
-import { select, useDispatch } from '@wordpress/data';
+import { select, useDispatch, useSelect } from '@wordpress/data';
 import {
 	Button,
 	Dropdown,
@@ -77,6 +77,7 @@ function blockQuestionIds() {
  * @param {Object}     root0
  * @param {Data}       root0.question
  * @param {OnPatch}    [root0.onChange]     Required unless readOnly.
+ * @param {boolean}    [root0.saving]       Whether a write is in progress.
  * @param {() => void} [root0.onApprove]
  * @param {() => void} [root0.onDuplicate]
  * @param {() => void} [root0.onRemove]
@@ -88,6 +89,7 @@ export function MultipleChoiceFields( {
 	onChange,
 	readOnly = false,
 	allowWritten = true,
+	saving = false,
 	onApprove,
 	onDuplicate,
 	onRemove,
@@ -371,6 +373,7 @@ export function MultipleChoiceFields( {
 										'Duplicate question',
 										'ohmylms'
 									) }
+									disabled={ saving }
 									onClick={ onDuplicate }
 								/>
 							) }
@@ -525,6 +528,7 @@ export function MultipleChoiceFields( {
 										{ onApprove && (
 											<Button
 												variant="secondary"
+												disabled={ saving }
 												onClick={ onApprove }
 											>
 												{ __(
@@ -555,9 +559,17 @@ export function registerMultipleChoiceBlock( LessonEdit ) {
 	/** @param {Data} props Block edit properties. */
 	function Edit( props ) {
 		const standalone = props.context?.postType === 'ohmylms-question';
+		const paper = usePaperView();
+		const focused = useSelect(
+			( getStore ) =>
+				getStore( 'ohmylms/paper' ).getFocusedQuestion() ===
+				props.clientId,
+			[ props.clientId ]
+		);
+		const expanded = props.isSelected || ( ! paper && focused );
 		const blockProps = useBlockProps( {
 			className: `ohmylms-shared-choice-block${
-				props.isSelected || standalone ? '' : ' is-collapsed'
+				expanded || standalone ? '' : ' is-collapsed'
 			}`,
 			contentEditable: false,
 		} );
@@ -568,7 +580,6 @@ export function registerMultipleChoiceBlock( LessonEdit ) {
 		} );
 		const { replaceBlocks } = useDispatch( 'core/block-editor' );
 		const [ picking, setPicking ] = useState( false );
-		const paper = usePaperView();
 		const choose = ( /** @type {string} */ source ) => {
 			const step = fromQuestionBlock( source, { postType } );
 			if ( step.action === 'player' ) {
@@ -586,7 +597,7 @@ export function registerMultipleChoiceBlock( LessonEdit ) {
 				{ props.isSelected && postType === 'ohmylms-quiz' && (
 					<PaperInserter clientId={ props.clientId } />
 				) }
-				{ props.isSelected && ! paper && (
+				{ expanded && ! paper && (
 					<QuestionSourceSwitch
 						source="write"
 						allowed={ allowed }

@@ -590,17 +590,18 @@ function LessonChoiceEdit( {
 			<MultipleChoiceFields
 				question={ question }
 				allowWritten={ quiz }
-				readOnly={ coreSaving || detail?.can_edit === false }
+				readOnly={ detail?.can_edit === false }
+				saving={ busy || coreSaving }
 				onRemove={
 					standalone ? undefined : () => removeBlock( clientId )
 				}
 				onDuplicate={
-					! standalone && ! busy && choiceReadyToSave( question )
+					! standalone && choiceReadyToSave( question )
 						? duplicate
 						: undefined
 				}
 				onApprove={
-					( standalone || ! quiz ) && detail?.can_approve && ! busy
+					( standalone || ! quiz ) && detail?.can_approve
 						? () => save( true )
 						: undefined
 				}

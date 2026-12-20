@@ -133,7 +133,13 @@ test( 'shared block preserves equations without showing prompt or answer format 
 		questionPromptPatch,
 		questionTypePatch,
 		choiceModePatch,
-		getBlockType: () => false,
+		useSelect: selector=>selector(()=>({getFocusedQuestion:()=> 'placement-a'})),
+useBlockProps: props=>props,
+allowedSources:()=>[],
+editorDeliveries:()=>[],
+useDispatch:()=>({}),
+QuestionSourceSwitch:'source-switch',
+getBlockType: () => false,
 		registerBlockType: ( name, settings ) => {
 			definition = settings;
 		},
@@ -266,7 +272,11 @@ test( 'shared block preserves equations without showing prompt or answer format 
 			( node ) => node.type === 'textarea' && node.props.rows === 3
 		)
 	);
-	registerMultipleChoiceBlock();
+	
+registerMultipleChoiceBlock();
+const block = definition.edit({clientId:'placement-a',context:{postType:'ohmylms-quiz'},isSelected:false});
+assert.doesNotMatch(block.props.className,/is-collapsed/);
+assert.ok(nodes(block).some(node=>node.type==='source-switch'));
 	assert.deepEqual( Object.keys( definition.attributes ), [
 		'questionId',
 		'uuid',
@@ -284,6 +294,7 @@ function lessonHarness( {
 	pauseSave = false,
 	paper = false,
 focusedId = '',
+coreSaving = false,
 	context = {},
 } = {} ) {
 	let cursor = 0;
@@ -313,7 +324,7 @@ focusedId = '',
 		current_version_id: 7,
 	};
 	const scope = {
-		useSelect: (selector) => selector( () => ({ isSavingPost: () => false, getFocusedQuestion: () => focusedId }) ),
+		useSelect: (selector) => selector( () => ({ isSavingPost: () => coreSaving, getFocusedQuestion: () => focusedId }) ),
 usePaperQuestion: ( id, draft ) => ( {
 			view: paper,
 			label: '1',
@@ -469,6 +480,12 @@ const tree = nodes(lessonHarness({focusedId,context:{postType:'ohmylms-quiz'}}).
 assert.equal(tree.some(node=>node.type==='fields'),focusedId==='placement-a');
 assert.equal(tree.some(node=>node.type==='question-summary'),focusedId!=='placement-a');
 }
+});
+
+test('WordPress saves keep the editable question mounted',()=>{
+const fields=nodes(lessonHarness({coreSaving:true}).render()).find(node=>node.type==='fields');
+assert.equal(fields.props.readOnly,false);
+assert.equal(fields.props.saving,true);
 });
 
 test( 'assessment type offers only quiz and exam without changing saved rules on render', () => {
