@@ -71,6 +71,7 @@ This folder is the single source of truth for how the plugin is built, extended,
 | [ASSESSMENT-MODULES.md](ASSESSMENT-MODULES.md) | Quiz and question modules |
 | [ASSESSMENT-PROFILES.md](ASSESSMENT-PROFILES.md) | Assessment profiles |
 | [GUTENBERG-AUTHORING.md](GUTENBERG-AUTHORING.md) | Gutenberg quiz and question authoring |
+| [VISUAL-AUTHORING.md](VISUAL-AUTHORING.md) | Inline trials, visual answer keys and implementation plan |
 | [question-block-editor.md](question-block-editor.md) | Quiz and question form editors |
 | [question-editor-verification.md](question-editor-verification.md) | Question editor comparison and verification |
 | [question-player-block.md](question-player-block.md) | Question Player block |

@@ -24,7 +24,13 @@ On the Curriculum and Skills tabs the dialog also offers **Choose skills**: the 
 
 ## Row format
 
-One row is one question. CSV needs a header row; JSON is a list of objects (or `{"rows": [...]}`).
+One row is one question. CSV needs a header row. For JSON, paste one object, an array of objects, a `{"rows": [...]}` wrapper, or one object per line in a UTF-8 `.json` file. Choose Questions and review the dry run. Use an existing skill code in place of MATH.1.
+
+```json
+{"exam":"Practice","number":"1","skills":"MATH.1","question":"Build the chart.","type":"build-chart","settings":{"categories":[{"id":"a","label":"A"},{"id":"b","label":"B"}],"values":{"a":2,"b":5},"max":10,"step":1,"show_table":true}}
+```
+
+For a complete quiz, choose Quizzes and upload an [OhMyLMS quiz JSON file](QUIZ-IMPORT-EXPORT.md). The quiz format preserves the entire question configuration and creates a new draft. Bank imports match existing rows by their import keys.
 Column names are case-insensitive; spaces and dashes are read as underscores.
 
 | Field (aliases) | Meaning |

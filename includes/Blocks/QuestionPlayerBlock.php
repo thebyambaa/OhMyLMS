@@ -212,13 +212,25 @@ final class QuestionPlayerBlock {
 			foreach ( $terms as $term ) {
 				$result[] = array(
 					'id'    => (int) $term->term_id,
-					'title' => $term->name,
+					'title' => $term->name . ' · #' . (int) $term->term_id,
 				);
 			}
 			return $result;
 		}
+		$scope = array();
+		if ( ! empty( $request['library_skill'] ) ) {
+			$scope = array(
+				'tax_query' => array(
+					array(
+						'taxonomy'         => Taxonomy::NAME,
+						'terms'            => array( absint( $request['library_skill'] ) ),
+						'include_children' => true,
+					),
+				),
+			);
+		}
 		$posts = get_posts(
-			array(
+			$scope + array(
 				'post_type'   => OHMYLMS_QUESTION_CPT,
 				'post_status' => array( 'publish', 'draft', 'pending', 'private' ),
 				'numberposts' => $include ? 30 : 100,
@@ -234,6 +246,7 @@ final class QuestionPlayerBlock {
 				$result[] = array(
 					'id'    => (int) $post->ID,
 					'title' => get_the_title( $post ),
+					'type'  => $snapshot->get_type(),
 				);
 			}
 		}

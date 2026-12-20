@@ -99,7 +99,8 @@ test( 'authoring switches cannot leave skill effects enabled when grading is tur
 		__: ( value ) => value,
 		sprintf: ( value ) => value,
 		Button: 'button',
-		ComboboxControl: 'combo',
+		TextControl: 'search',
+		applyFilters: ( name, fallback ) => fallback,
 		Modal: 'modal',
 		Notice: 'notice',
 		Placeholder: 'placeholder',
@@ -172,22 +173,26 @@ test( 'authoring switches cannot leave skill effects enabled when grading is tur
 	assert.ok( ! nodes( tree ).some( ( node ) => node.type === 'modal' ) );
 	assert.equal( sourceSwitch.props.allowReselect, true );
 	for ( const [ chosen, title, label, key, original ] of [
-		[
-			'bank',
-			'Pick from bank',
-			'Add a question from the bank',
-			'questionIds',
-			3,
-		],
-		[ 'skills', 'From skills', 'Add a skill', 'skillIds', 8 ],
+		[ 'bank', 'Pick from bank', 'Search questions', 'questionIds', 3 ],
+		[ 'skills', 'From skills', 'Search skills', 'skillIds', 8 ],
 	] ) {
 		sourceSwitch.props.onChange( chosen );
+		// Seed the result list normally supplied by the choices request.
+		state[ 4 ] = [ { id: 12, title: 'Example', type: 'numerical' } ];
 		let current = nodes( render() );
 		let modal = current.find( ( node ) => node.type === 'modal' );
 		assert.equal( modal.props.title, title );
-		const picker = nodes( modal ).find( ( node ) => node.type === 'combo' );
+		const picker = nodes( modal ).find(
+			( node ) => node.type === 'search'
+		);
 		assert.equal( picker.props.label, label );
-		picker.props.onChange( '12' );
+		picker.props.onChange( 'Example' );
+		const checkbox = nodes( modal ).find(
+			( node ) =>
+				node.type === 'input' &&
+				node.props[ 'aria-label' ] === 'Example'
+		);
+		checkbox.props.onChange();
 		assert.deepEqual( props.attributes[ key ], [ original, 12 ] );
 		modal = nodes( render() ).find( ( node ) => node.type === 'modal' );
 		const range = nodes( modal ).find( ( node ) => node.type === 'range' );
@@ -198,7 +203,7 @@ test( 'authoring switches cannot leave skill effects enabled when grading is tur
 		}
 		modal.props.onRequestClose();
 		current = nodes( render() );
-		assert.ok( ! current.some( ( node ) => node.type === 'combo' ) );
+		assert.ok( ! current.some( ( node ) => node.type === 'search' ) );
 		current
 			.find( ( node ) => node.type === 'source-switch' )
 			.props.onChange( chosen );

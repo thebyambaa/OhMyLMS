@@ -5,7 +5,7 @@ import {
 	registerBlockType,
 } from '@wordpress/blocks';
 import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
-import { select, useDispatch } from '@wordpress/data';
+import { select, useDispatch, useSelect } from '@wordpress/data';
 import {
 	Button,
 	Dropdown,
@@ -30,6 +30,8 @@ import { QuestionOptionsBar, QuestionScoreField } from './QuestionOptionsBar';
 import { QuestionTypeMenu } from './QuestionTypeMenu';
 import { VariableChips, variableNames } from './VariableChips';
 import { insertIntoStatement } from './formulaInput.mjs';
+import { VisualPreview } from './VisualEditors';
+import { canDrawAnswer } from './visualAnswer.mjs';
 import { QuestionLivePreview } from './QuestionLivePreview';
 import { QuestionSourceSwitch } from './QuestionSourceSwitch';
 import { variantSettings } from './variantSettings.mjs';
@@ -75,6 +77,7 @@ function blockQuestionIds() {
  * @param {Object}     root0
  * @param {Data}       root0.question
  * @param {OnPatch}    [root0.onChange]     Required unless readOnly.
+ * @param {boolean}    [root0.saving]       Whether a write is in progress.
  * @param {() => void} [root0.onApprove]
  * @param {() => void} [root0.onDuplicate]
  * @param {() => void} [root0.onRemove]
@@ -86,11 +89,14 @@ export function MultipleChoiceFields( {
 	onChange,
 	readOnly = false,
 	allowWritten = true,
+	saving = false,
 	onApprove,
 	onDuplicate,
 	onRemove,
 } ) {
 	const root = useRef( /** @type {HTMLFieldSetElement|null} */ ( null ) );
+	const [ trying, setTrying ] = useState( false );
+	const [ trial, setTrial ] = useState( 0 );
 	const [ variablesOpen, setVariablesOpen ] = useState( false );
 	useEffect( () => {
 		let disposed = false;
@@ -109,7 +115,7 @@ export function MultipleChoiceFields( {
 			disposed = true;
 			cleanup?.();
 		};
-	}, [] );
+	}, [ trying, trial, readOnly ] );
 	return (
 		<MathVariables.Provider
 			value={ question.settings?.template?.variables || [] }
@@ -119,8 +125,41 @@ export function MultipleChoiceFields( {
 				ref={ root }
 				disabled={ readOnly }
 			>
-				{ readOnly ? (
-					<QuestionLivePreview question={ question } />
+				{ ! readOnly && allowWritten && (
+					<div
+						className="ohmylms-author-modes"
+						role="group"
+						aria-label={ __( 'Question mode', 'ohmylms' ) }
+					>
+						<Button
+							size="small"
+							variant={ ! trying ? 'primary' : 'tertiary' }
+							aria-pressed={ ! trying }
+							onClick={ () => setTrying( false ) }
+						>
+							{ __( 'Edit', 'ohmylms' ) }
+						</Button>
+						<Button
+							size="small"
+							variant={ trying ? 'primary' : 'tertiary' }
+							aria-pressed={ trying }
+							onClick={ () => setTrying( true ) }
+						>
+							{ __( 'Try', 'ohmylms' ) }
+						</Button>
+						{ trying && (
+							<Button
+								size="small"
+								variant="tertiary"
+								onClick={ () => setTrial( ( n ) => n + 1 ) }
+							>
+								{ __( 'Reset answer', 'ohmylms' ) }
+							</Button>
+						) }
+					</div>
+				) }
+				{ readOnly || trying ? (
+					<QuestionLivePreview key={ trial } question={ question } />
 				) : (
 					<>
 						<div className="ohmylms-choice-card-header">
@@ -278,25 +317,51 @@ export function MultipleChoiceFields( {
 										}
 									/>
 								) : (
-									<BankAnswerFields
-										question={ question }
-										mainStatement
-										prompt={ questionPrompt( question ) }
-										compactActions
-										type={ question.settings.type }
-										options={ question.questions || [] }
-										settings={ question.settings }
-										onChange={ (
-											/** @type {Data} */ patch
-										) =>
-											onChange?.(
-												questionAnswerPatch(
-													question,
-													patch
+									<>
+										{ allowWritten &&
+											canDrawAnswer(
+												question.settings
+											) &&
+											window.OhMyLMSInteractive && (
+												<VisualPreview
+													type={
+														question.settings.type
+													}
+													settings={
+														question.settings
+													}
+													onApply={ ( patch ) =>
+														onChange?.( {
+															settings: {
+																...question.settings,
+																...patch,
+															},
+														} )
+													}
+												/>
+											) }
+										<BankAnswerFields
+											question={ question }
+											mainStatement
+											prompt={ questionPrompt(
+												question
+											) }
+											compactActions
+											type={ question.settings.type }
+											options={ question.questions || [] }
+											settings={ question.settings }
+											onChange={ (
+												/** @type {Data} */ patch
+											) =>
+												onChange?.(
+													questionAnswerPatch(
+														question,
+														patch
+													)
 												)
-											)
-										}
-									/>
+											}
+										/>
+									</>
 								) }{ ' ' }
 							</>
 						) }
@@ -308,6 +373,7 @@ export function MultipleChoiceFields( {
 										'Duplicate question',
 										'ohmylms'
 									) }
+									disabled={ saving }
 									onClick={ onDuplicate }
 								/>
 							) }
@@ -462,6 +528,7 @@ export function MultipleChoiceFields( {
 										{ onApprove && (
 											<Button
 												variant="secondary"
+												disabled={ saving }
 												onClick={ onApprove }
 											>
 												{ __(
@@ -492,9 +559,17 @@ export function registerMultipleChoiceBlock( LessonEdit ) {
 	/** @param {Data} props Block edit properties. */
 	function Edit( props ) {
 		const standalone = props.context?.postType === 'ohmylms-question';
+		const paper = usePaperView();
+		const focused = useSelect(
+			( getStore ) =>
+				getStore( 'ohmylms/paper' ).getFocusedQuestion() ===
+				props.clientId,
+			[ props.clientId ]
+		);
+		const expanded = props.isSelected || ( ! paper && focused );
 		const blockProps = useBlockProps( {
 			className: `ohmylms-shared-choice-block${
-				props.isSelected || standalone ? '' : ' is-collapsed'
+				expanded || standalone ? '' : ' is-collapsed'
 			}`,
 			contentEditable: false,
 		} );
@@ -505,7 +580,6 @@ export function registerMultipleChoiceBlock( LessonEdit ) {
 		} );
 		const { replaceBlocks } = useDispatch( 'core/block-editor' );
 		const [ picking, setPicking ] = useState( false );
-		const paper = usePaperView();
 		const choose = ( /** @type {string} */ source ) => {
 			const step = fromQuestionBlock( source, { postType } );
 			if ( step.action === 'player' ) {
@@ -523,7 +597,7 @@ export function registerMultipleChoiceBlock( LessonEdit ) {
 				{ props.isSelected && postType === 'ohmylms-quiz' && (
 					<PaperInserter clientId={ props.clientId } />
 				) }
-				{ props.isSelected && ! paper && (
+				{ expanded && ! paper && (
 					<QuestionSourceSwitch
 						source="write"
 						allowed={ allowed }

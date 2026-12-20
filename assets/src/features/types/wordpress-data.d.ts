@@ -52,6 +52,7 @@ export interface CoreSelectors {
 }
 
 export interface PaperSelectors {
+	getFocusedQuestion(): string;
 	isPaperView(): boolean;
 	showsAnswers(): boolean;
 	getQuestionType( clientId: string ): string;
@@ -98,6 +99,7 @@ export interface BlockEditorActions {
 }
 
 export interface PaperActions {
+	setFocusedQuestion( clientId: string ): void;
 	setView( view: boolean ): void;
 	setAnswers( answers: boolean ): void;
 	setQuestion(

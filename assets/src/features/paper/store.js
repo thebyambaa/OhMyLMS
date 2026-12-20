@@ -4,15 +4,17 @@ export const PAPER_STORE = 'ohmylms/paper';
 
 /**
  * @typedef {Object} PaperState
- * @property {boolean}                view    Whether the canvas shows sheets.
- * @property {boolean}                answers Whether the answer key is visible.
- * @property {Record<string, string>} types   Question type by block.
- * @property {Record<string, number>} marks   Marks by block.
- * @property {Record<string, string>} titles  Short plain-text statement by block.
+ * @property {string}                 focusedId Active single-question canvas block.
+ * @property {boolean}                view      Whether the canvas shows sheets.
+ * @property {boolean}                answers   Whether the answer key is visible.
+ * @property {Record<string, string>} types     Question type by block.
+ * @property {Record<string, number>} marks     Marks by block.
+ * @property {Record<string, string>} titles    Short plain-text statement by block.
  */
 
 /** @type {PaperState} */
 const DEFAULT_STATE = {
+	focusedId: '',
 	view: false,
 	answers: false,
 	types: {},
@@ -29,6 +31,8 @@ const DEFAULT_STATE = {
 const store = createReduxStore( PAPER_STORE, {
 	reducer( state = DEFAULT_STATE, action ) {
 		switch ( action.type ) {
+			case 'SET_FOCUSED_QUESTION':
+				return { ...state, focusedId: action.clientId };
 			case 'SET_VIEW':
 				return { ...state, view: action.view };
 			case 'SET_ANSWERS':
@@ -61,6 +65,11 @@ const store = createReduxStore( PAPER_STORE, {
 		}
 	},
 	actions: {
+		/** @param {string} clientId */
+		setFocusedQuestion: ( clientId ) => ( {
+			type: 'SET_FOCUSED_QUESTION',
+			clientId,
+		} ),
 		/** @param {unknown} view */
 		setView: ( view ) => ( { type: 'SET_VIEW', view: Boolean( view ) } ),
 		/** @param {unknown} answers */
@@ -83,6 +92,8 @@ const store = createReduxStore( PAPER_STORE, {
 		} ),
 	},
 	selectors: {
+		/** @param {PaperState} state */
+		getFocusedQuestion: ( state ) => state.focusedId,
 		/** @param {PaperState} state */
 		isPaperView: ( state ) => state.view,
 		/** @param {PaperState} state */

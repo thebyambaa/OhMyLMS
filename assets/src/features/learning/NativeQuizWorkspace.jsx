@@ -218,6 +218,16 @@ export function NativeQuizWorkspace( { onAdd, onBank } ) {
 	const [ activeId, setActiveId ] = useState( '' );
 	const paper = usePaperView();
 	const setPaper = useSetPaperView();
+	const { setFocusedQuestion } = useDispatch( 'ohmylms/paper' );
+	useEffect( () => {
+		setFocusedQuestion( ! paper && mode === 'question' ? activeId : '' );
+	}, [ activeId, mode, paper, setFocusedQuestion ] );
+	useEffect(
+		() => () => {
+			setFocusedQuestion( '' );
+		},
+		[ setFocusedQuestion ]
+	);
 	const { questions, selectedId, moveIndex, siblingCount, canMove, canAdd } =
 		useSelect(
 			( getStore ) => {

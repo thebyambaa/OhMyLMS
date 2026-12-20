@@ -23,6 +23,7 @@ import {
 import { defaultTemplate } from '../../assets/src/features/question-editor/templateModel.mjs';
 import { variantSettings } from '../../assets/src/features/question-editor/variantSettings.mjs';
 import { choiceModePatch } from '../../assets/src/features/question-editor/choiceModel.mjs';
+import { canDrawAnswer } from '../../assets/src/features/question-editor/visualAnswer.mjs';
 const element = ( type, props, ...children ) => ( { type, props, children } );
 function compile( file, scope, expression ) {
 	const source = fs
@@ -96,16 +97,22 @@ const marker = '[[ohmylms-math:latex:inline]]x^2[[/ohmylms-math]]';
 test( 'shared block preserves equations without showing prompt or answer format dropdowns', () => {
 	let definition;
 	let opened = false;
+	const state = [];
+	let cursor = 0;
 	const scope = {
 		createElement: element,
 		Fragment: 'fragment',
 		createContext: () => ( {} ),
-		useState: () => [
-			true,
-			( value ) => {
+		canDrawAnswer,
+		window: {},
+		QuestionLivePreview: 'preview',
+		useState: ( initial ) => {
+			const slot = cursor++;
+			return [ state[ slot ] ?? initial, ( value ) => {
+				state[ slot ] = value;
 				opened = value;
-			},
-		],
+			} ];
+		},
 		useRef: () => ( {} ),
 		useEffect: () => {},
 		__: ( text ) => text,
@@ -126,7 +133,13 @@ test( 'shared block preserves equations without showing prompt or answer format 
 		questionPromptPatch,
 		questionTypePatch,
 		choiceModePatch,
-		getBlockType: () => false,
+		useSelect: selector=>selector(()=>({getFocusedQuestion:()=> 'placement-a'})),
+useBlockProps: props=>props,
+allowedSources:()=>[],
+editorDeliveries:()=>[],
+useDispatch:()=>({}),
+QuestionSourceSwitch:'source-switch',
+getBlockType: () => false,
 		registerBlockType: ( name, settings ) => {
 			definition = settings;
 		},
@@ -142,12 +155,17 @@ test( 'shared block preserves equations without showing prompt or answer format 
 		questions: [ { id: 9, answer: marker, is_correct: true } ],
 		settings: { type: 'multiple-choice', partial_credit: true },
 	};
-	const tree = MultipleChoiceFields( {
-		question,
-		onChange: ( value ) => {
-			patch = value;
-		},
-	} );
+	const render = ( current ) => {
+		cursor = 0;
+		return MultipleChoiceFields( { question: current, onChange: ( value ) => { patch = value; } } );
+	};
+	const tree = render( question );
+	nodes( tree ).find( ( node ) => node.children?.includes( 'Try' ) ).props.onClick();
+	const trial = nodes( render( question ) );
+	assert.equal( trial.find( ( node ) => node.type === 'preview' ).props.question, question );
+	assert.equal( trial.some( ( node ) => node.type === 'answers' ), false );
+	trial.find( ( node ) => node.children?.includes( 'Edit' ) ).props.onClick();
+	assert.equal( patch, undefined );
 	const toggle = nodes( tree ).find(
 		( node ) =>
 			node.type === 'toggle' && node.props[ 'aria-label' ] === 'Variables'
@@ -157,12 +175,7 @@ test( 'shared block preserves equations without showing prompt or answer format 
 	assert.deepEqual( patch.settings.template, defaultTemplate() );
 	assert.equal( patch.settings.partial_credit, true );
 	const randomized = { ...question, settings: patch.settings };
-	const enabledTree = MultipleChoiceFields( {
-		question: randomized,
-		onChange: ( value ) => {
-			patch = value;
-		},
-	} );
+	const enabledTree = render( randomized );
 	assert.deepEqual( enabledTree.props.value, defaultTemplate().variables );
 	const modal = nodes( enabledTree ).find(
 		( node ) => node.type === 'modal'
@@ -259,7 +272,11 @@ test( 'shared block preserves equations without showing prompt or answer format 
 			( node ) => node.type === 'textarea' && node.props.rows === 3
 		)
 	);
-	registerMultipleChoiceBlock();
+	
+registerMultipleChoiceBlock();
+const block = definition.edit({clientId:'placement-a',context:{postType:'ohmylms-quiz'},isSelected:false});
+assert.doesNotMatch(block.props.className,/is-collapsed/);
+assert.ok(nodes(block).some(node=>node.type==='source-switch'));
 	assert.deepEqual( Object.keys( definition.attributes ), [
 		'questionId',
 		'uuid',
@@ -276,6 +293,8 @@ function lessonHarness( {
 	refreshFailure = false,
 	pauseSave = false,
 	paper = false,
+focusedId = '',
+coreSaving = false,
 	context = {},
 } = {} ) {
 	let cursor = 0;
@@ -305,7 +324,8 @@ function lessonHarness( {
 		current_version_id: 7,
 	};
 	const scope = {
-		usePaperQuestion: ( id, draft ) => ( {
+		useSelect: (selector) => selector( () => ({ isSavingPost: () => coreSaving, getFocusedQuestion: () => focusedId }) ),
+usePaperQuestion: ( id, draft ) => ( {
 			view: paper,
 			label: '1',
 			settings: {},
@@ -453,6 +473,20 @@ test( 'paper questions remain printed when selected or unselected', () => {
 		)
 	);
 } );
+
+test('only the active digital question stays editable when block focus leaves', () => {
+for (const focusedId of ['placement-a','placement-b','']) {
+const tree = nodes(lessonHarness({focusedId,context:{postType:'ohmylms-quiz'}}).render(false));
+assert.equal(tree.some(node=>node.type==='fields'),focusedId==='placement-a');
+assert.equal(tree.some(node=>node.type==='question-summary'),focusedId!=='placement-a');
+}
+});
+
+test('WordPress saves keep the editable question mounted',()=>{
+const fields=nodes(lessonHarness({coreSaving:true}).render()).find(node=>node.type==='fields');
+assert.equal(fields.props.readOnly,false);
+assert.equal(fields.props.saving,true);
+});
 
 test( 'assessment type offers only quiz and exam without changing saved rules on render', () => {
 	const edits = [];
@@ -623,6 +657,18 @@ test( 'native quiz references reopen visual formats and autosave their private s
 		assert.equal( 'settings' in harness.attributes, false );
 	}
 } );
+
+test( 'lesson blocks edit every native quiz type and flag manual grading', () => {
+for (const [type] of QUESTION_BLOCK_TYPES) {
+const harness=lessonHarness({context:{postType:'ohmylms-lesson'}});
+harness.state[0]={name:'Lesson',settings:{type},questions:[]};
+const tree=nodes(harness.render());
+const fields=tree.find(node=>node.type==='fields');
+assert.equal(fields?.props.allowWritten,true,type);
+assert.equal(fields.props.readOnly,false,type);
+assert.equal(tree.some(node=>node.props?.className==='ohmylms-inline-check-note'),['short-text','long-text'].includes(type),type);
+}
+});
 
 test( 'native mathematics questions reopen and save through the existing private writer', async () => {
 	for ( const type of [ 'numerical', 'structured', 'graphing' ] ) {

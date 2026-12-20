@@ -165,7 +165,13 @@ function LessonChoiceEdit( {
 	const { lockPostSaving, unlockPostSaving } = useDispatch( 'core/editor' );
 	const printed = usePaperQuestion( clientId, question );
 	const paper = printed.view && ! standalone;
-	const collapsed = ! isSelected && ! standalone;
+	// Toolbar and sidebar focus can clear Gutenberg selection during editing.
+	const focused = useSelect(
+		( getStore ) =>
+			getStore( 'ohmylms/paper' ).getFocusedQuestion() === clientId,
+		[ clientId ]
+	);
+	const collapsed = ! isSelected && ! standalone && ( paper || ! focused );
 	useEffect( () => {
 		if ( context.postType ) {
 			let delivery = quiz ? 'quiz' : 'inline';
@@ -480,13 +486,25 @@ function LessonChoiceEdit( {
 			<Spinner />
 		);
 	}
-	const supported = (
-		quiz
-			? nativeQuestionTypes( QUESTION_BLOCK_TYPES ).map(
-					( item ) => item.value
-				)
-			: [ 'single-choice', 'multiple-choice' ]
-	).includes( question.settings?.type );
+	const supported = nativeQuestionTypes( QUESTION_BLOCK_TYPES ).some(
+		( item ) => item.value === question.settings?.type
+	);
+	const manualTypes = [ 'short-text', 'long-text' ];
+	const manualLesson =
+		! quiz &&
+		( manualTypes.includes( question.settings.type ) ||
+			( [ 'structured', 'passage' ].includes( question.settings.type ) &&
+				Array.isArray( question.settings.parts ) &&
+				question.settings.parts.some(
+					(
+						/** @type {{kind:string, question?:ChoiceDraft}} */ part
+					) =>
+						part.kind === 'written' ||
+						( part.kind === 'question' &&
+							manualTypes.includes(
+								part.question?.settings.type
+							) )
+				) ) );
 	/** @type {string} */
 	let incompleteMessage = __(
 		'Complete the question and options, and select a correct answer.',
@@ -583,18 +601,19 @@ function LessonChoiceEdit( {
 		answerFields = (
 			<MultipleChoiceFields
 				question={ question }
-				allowWritten={ quiz }
-				readOnly={ coreSaving || detail?.can_edit === false }
+				allowWritten
+				readOnly={ detail?.can_edit === false }
+				saving={ busy || coreSaving }
 				onRemove={
 					standalone ? undefined : () => removeBlock( clientId )
 				}
 				onDuplicate={
-					! standalone && ! busy && choiceReadyToSave( question )
+					! standalone && choiceReadyToSave( question )
 						? duplicate
 						: undefined
 				}
 				onApprove={
-					( standalone || ! quiz ) && detail?.can_approve && ! busy
+					( standalone || ! quiz ) && detail?.can_approve
 						? () => save( true )
 						: undefined
 				}
@@ -608,31 +627,6 @@ function LessonChoiceEdit( {
 					setError( '' );
 				} }
 			/>
-		);
-	} else if ( ! quiz && question.settings?.type ) {
-		answerFields = (
-			<>
-				<MultipleChoiceFields
-					question={ question }
-					readOnly
-					onRemove={
-						standalone ? undefined : () => removeBlock( clientId )
-					}
-				/>
-				<p className="ohmylms-inline-check-note">
-					{ __(
-						'This inline check shows the question as learners see it. Edit its content in the question bank; changes appear here once approved.',
-						'ohmylms'
-					) }{ ' ' }
-					<a
-						href={ `post.php?post=${ attributes.questionId }&action=edit` }
-						target="_blank"
-						rel="noreferrer"
-					>
-						{ __( 'Open in the question bank', 'ohmylms' ) }
-					</a>
-				</p>
-			</>
 		);
 	}
 
@@ -759,6 +753,14 @@ function LessonChoiceEdit( {
 								{ incompleteMessage }
 							</p>
 						) }
+					{ manualLesson && (
+						<p role="status" className="ohmylms-inline-check-note">
+							{ __(
+								'This question needs teacher marking. You can edit and try it here, but learners need a quiz to submit it. Choose an automatically marked type for inline practice.',
+								'ohmylms'
+							) }
+						</p>
+					) }
 					{ answerFields }
 				</QuestionFieldsSlot>
 			) }

@@ -96,6 +96,22 @@ final class BulkImport {
 		}
 		if ( 'json' === $format ) {
 			$decoded = json_decode( $text, true );
+			if ( JSON_ERROR_NONE !== json_last_error() && '{' === $text[0] && false !== strpos( $text, "\n" ) ) {
+				$rows = array();
+				foreach ( explode( "\n", $text ) as $index => $line ) {
+					$line = trim( $line );
+					if ( '' === $line ) {
+						continue;
+					}
+					$row = json_decode( $line, true );
+					if ( '{' !== $line[0] || ! is_array( $row ) || isset( $row['rows'] ) || isset( $row['format'] ) ) {
+						/* translators: %d: line number in a JSON Lines file. */
+						return self::error( 'ohmylms_import_json', sprintf( __( 'Expected one JSON question object on line %d.', 'ohmylms' ), $index + 1 ) );
+					}
+					$rows[] = $row;
+				}
+				return self::rows_from_array( $rows );
+			}
 			if ( JSON_ERROR_NONE !== json_last_error() ) {
 				/* translators: %s: JSON error message. */
 				return self::error( 'ohmylms_import_json', sprintf( __( 'The JSON could not be read: %s', 'ohmylms' ), json_last_error_msg() ) );
@@ -114,6 +130,8 @@ final class BulkImport {
 	private static function rows_from_array( $data ) {
 		if ( is_array( $data ) && isset( $data['rows'] ) && is_array( $data['rows'] ) ) {
 			$data = $data['rows'];
+		} elseif ( is_array( $data ) && ! isset( $data['format'] ) && array_intersect( array( 'question', 'stem', 'body' ), array_map( 'strtolower', array_keys( $data ) ) ) ) {
+			$data = array( $data );
 		}
 		if ( ! is_array( $data ) || ! $data || array_keys( $data ) !== range( 0, count( $data ) - 1 ) ) {
 			return self::error( 'ohmylms_import_shape', __( 'Provide a list of question rows.', 'ohmylms' ) );

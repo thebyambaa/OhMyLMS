@@ -119,10 +119,36 @@ export function ExtendedEditor( {
 			),
 		} );
 	const diagramKey = type === 'labeling' ? 'targets' : 'zones';
+	const active = [ 'labeling', 'hotspot' ].includes( type )
+		? rows( diagramKey )[ selected ]
+		: undefined;
+	const activeLabel =
+		type === 'labeling' && active && hasLabelList( value )
+			? value.labels.find(
+					( /** @type {Data} */ label ) =>
+						label.id === active.label_id
+				)
+			: null;
+	const nudge = (
+		/** @type {number} */ index,
+		/** @type {number} */ dx,
+		/** @type {number} */ dy
+	) => {
+		const pin = rows( diagramKey )[ index ];
+		if ( pin ) {
+			update( diagramKey, index, {
+				x: Math.max( 0, Math.min( 100, Number( pin.x ) + dx ) ),
+				y: Math.max( 0, Math.min( 100, Number( pin.y ) + dy ) ),
+			} );
+		}
+	};
 	const place = (
 		/** @type {import('react').MouseEvent<HTMLElement>} */ event,
 		index = selected
 	) => {
+		if ( ! rows( diagramKey )[ index ] ) {
+			return;
+		}
 		const bounds = /** @type {Element} */ (
 			event.currentTarget.closest( '.ohmylms-author-diagram' )
 		).getBoundingClientRect();
@@ -394,7 +420,7 @@ export function ExtendedEditor( {
 										type={ type }
 										imageUrl={ value.image_url }
 										rows={ rows( diagramKey ) }
-										selected={ selected }
+										selected={ Math.max( 0, selected ) }
 										onSelect={ setSelected }
 										onChange={ ( next ) =>
 											set( { [ diagramKey ]: next } )
@@ -458,13 +484,69 @@ export function ExtendedEditor( {
 										type="button"
 										key={ row.id || index }
 										className="ohmylms-author-marker"
-										draggable
-										onDragStart={ () =>
-											setSelected( index )
-										}
-										onDragEnd={ ( event ) =>
-											place( event, index )
-										}
+										onPointerDown={ ( event ) => {
+											if ( event.button !== 0 ) {
+												return;
+											}
+											event.stopPropagation();
+											event.currentTarget.setPointerCapture(
+												event.pointerId
+											);
+											setSelected( index );
+										} }
+										onPointerMove={ ( event ) => {
+											if (
+												event.currentTarget.hasPointerCapture(
+													event.pointerId
+												) &&
+												event.buttons
+											) {
+												place( event, index );
+											}
+										} }
+										onKeyDown={ ( event ) => {
+											if ( event.key === 'Escape' ) {
+												event.stopPropagation();
+												setSelected( -1 );
+												return;
+											}
+											const step = event.shiftKey ? 5 : 1;
+											const dx =
+												step *
+												( Number(
+													event.key === 'ArrowRight'
+												) -
+													Number(
+														event.key ===
+															'ArrowLeft'
+													) );
+											const dy =
+												step *
+												( Number(
+													event.key === 'ArrowDown'
+												) -
+													Number(
+														event.key === 'ArrowUp'
+													) );
+											if ( dx || dy ) {
+												event.preventDefault();
+												event.stopPropagation();
+												setSelected( index );
+												nudge( index, dx, dy );
+											}
+										} }
+										onDoubleClick={ ( event ) => {
+											const canvas =
+												event.currentTarget.closest(
+													'.ohmylms-author-diagram'
+												);
+											const field =
+												canvas?.nextElementSibling?.querySelector(
+													'input'
+												);
+											field?.focus();
+											field?.select();
+										} }
 										onClick={ () => setSelected( index ) }
 										aria-pressed={ selected === index }
 										aria-label={ `${ __( 'Move marker', 'ohmylms' ) } ${ index + 1 }` }
@@ -481,6 +563,7 @@ export function ExtendedEditor( {
 											background: '#432474',
 											transform: 'translate(-50%, -50%)',
 											cursor: 'move',
+											touchAction: 'none',
 											outline:
 												selected === index
 													? '3px solid #dba617'
@@ -491,6 +574,116 @@ export function ExtendedEditor( {
 									</button>
 								) ) }
 							</div>
+							{ active && (
+								<div
+									className="ohmylms-interactive-row"
+									role="group"
+									aria-label={ __(
+										'Selected marker',
+										'ohmylms'
+									) }
+								>
+									{ type === 'labeling' && (
+										<TextControl
+											label={ __(
+												'Selected label',
+												'ohmylms'
+											) }
+											value={
+												activeLabel
+													? activeLabel.text || ''
+													: active.answer || ''
+											}
+											onChange={ ( text ) =>
+												activeLabel
+													? applyLabels(
+															updateLabel(
+																value,
+																activeLabel.id,
+																{ text }
+															)
+														)
+													: update(
+															'targets',
+															selected,
+															{ answer: text }
+														)
+											}
+										/>
+									) }
+									<div>
+										<span>
+											{ selected + 1 } · { active.x }% /{ ' ' }
+											{ active.y }%
+										</span>
+										<div
+											style={ {
+												display: 'flex',
+												gap: 4,
+											} }
+										>
+											{ [
+												{
+													name: __(
+														'Move left',
+														'ohmylms'
+													),
+													dx: -1,
+													dy: 0,
+													icon: 'arrow-left-alt2',
+												},
+												{
+													name: __(
+														'Move up',
+														'ohmylms'
+													),
+													dx: 0,
+													dy: -1,
+													icon: 'arrow-up-alt2',
+												},
+												{
+													name: __(
+														'Move down',
+														'ohmylms'
+													),
+													dx: 0,
+													dy: 1,
+													icon: 'arrow-down-alt2',
+												},
+												{
+													name: __(
+														'Move right',
+														'ohmylms'
+													),
+													dx: 1,
+													dy: 0,
+													icon: 'arrow-right-alt2',
+												},
+											].map(
+												( { name, dx, dy, icon } ) => (
+													<Button
+														key={ name }
+														icon={
+															/** @type {'arrow-left-alt2'|'arrow-right-alt2'|'arrow-up-alt2'|'arrow-down-alt2'} */ (
+																icon
+															)
+														}
+														label={ name }
+														variant="secondary"
+														onClick={ () =>
+															nudge(
+																selected,
+																dx,
+																dy
+															)
+														}
+													/>
+												)
+											) }
+										</div>
+									</div>
+								</div>
+							) }
 						</>
 					) }
 				</>
