@@ -614,6 +614,8 @@ class QuestionsController extends RestController {
 			'skill'        => (int) $request['skill'],
 			'secure'       => null === $request['secure'] ? null : (bool) $request['secure'],
 			'exclude_quiz' => (int) $request['exclude_quiz'],
+			'placement'    => (string) $request['placement'],
+			'library_ids'  => (string) $request['library_ids'],
 			'organisation' => $request['organisation'],
 			'scope'        => $request['scope'],
 		);
@@ -1704,6 +1706,10 @@ class QuestionsController extends RestController {
 				)
 			);
 
+			if ( ! empty( $request['library'] ) && 'fill-in-the-blank' !== $type ) {
+				$data['prompt'] = wp_html_excerpt( wp_strip_all_tags( $post->post_content, true ), 220, '…' );
+			}
+
 			/**
 			 * Filters one row of GET /questions. Rows must not carry settings or answer options.
 			 *
@@ -1732,6 +1738,15 @@ class QuestionsController extends RestController {
 		$identity = $identity ? $identity : array();
 		$settings = $question ? $question->get_settings() : array();
 		$quizzes  = Usage::quizzes( $id );
+		$positions = array();
+		if ( $quizzes && ! empty( $request['library'] ) ) {
+			global $wpdb;
+			$table = $wpdb->prefix . OHMYLMS_QUIZ_QUESTION_RELATIONSHIP;
+			$slots = $wpdb->get_results( $wpdb->prepare( 'SELECT quiz_id, order_number FROM %i WHERE question_id=%d ORDER BY order_number', $table, $id ) );
+			foreach ( $slots as $slot ) {
+				$positions[ (int) $slot->quiz_id ][] = (int) $slot->order_number;
+			}
+		}
 		if ( $quizzes ) {
 			_prime_post_caches( $quizzes, false, false );
 		}
@@ -1763,11 +1778,13 @@ class QuestionsController extends RestController {
 					'responses' => Usage::responses( $id ),
 				),
 				'quizzes'     => array_map(
-					static function ( $quiz_id ) {
-						return array(
+					static function ( $quiz_id ) use ( $positions ) {
+						$can_edit = AccessPolicy::can_edit_quiz( $quiz_id );
+						$extra    = $can_edit && isset( $positions[ $quiz_id ] ) ? array( 'positions' => $positions[ $quiz_id ] ) : array();
+						return $extra + array(
 							'id'       => (int) $quiz_id,
 							'name'     => (string) get_post_field( 'post_title', $quiz_id ),
-							'can_edit' => AccessPolicy::can_edit_quiz( $quiz_id ),
+							'can_edit' => $can_edit,
 						);
 					},
 					$quizzes
@@ -2204,6 +2221,11 @@ class QuestionsController extends RestController {
 		$params['secure']       = array(
 			'description' => __( 'Limit results to secure (exam-only) questions, or to questions that are not.', 'ohmylms' ),
 			'type'        => 'boolean',
+		);
+		$params['placement']    = array(
+			'description' => __( 'Filter by placement in a quiz.', 'ohmylms' ),
+			'type'        => 'string',
+			'enum'        => array( 'used', 'unused' ),
 		);
 		$params['exclude_quiz'] = array(
 			'description' => __( 'Leave out questions already placed in this quiz (the quiz must be editable).', 'ohmylms' ),

@@ -70,3 +70,11 @@ The former quiz form editor has been removed. Quiz creation and former quiz rout
 The migration has dedicated JavaScript checks for registry filtering, extension availability, type readiness and private undo identities, plus the existing editor/autosave suites. PHP integration checks cover native quiz ordering/publication, nested-layout reconciliation, transaction rollback, standalone shell isolation, blank documents, bank edit/use grants and denied anonymous access. Browser coverage exercises standalone create/save/reload/edit, private undo, legacy quiz navigation, settings persistence, draft-only bank insertion and assessment save locks.
 
 Run the PHP migration suites only against their explicitly guarded disposable databases. Tests must not target a production database. See `tests/php/native-question-editor-integration.php`, `tests/php/native-quiz-editor-integration.php` and `tests/browser/native-authoring.spec.cjs`.
+
+## Question library
+
+Open **Pick from bank** in a quiz or exam. Select a title to try the question and see where it is used. Use checkboxes to select questions across searches and pages. **Review selection** shows the chosen questions and their default marks. The quiz changes only when you add the selection. An existing question can be placed again deliberately.
+
+Use **Usage** to find questions with no placements. Under **Where used**, exclude a specific editable assessment from future results. Favourites and saved filters are local to this browser.
+
+To create a fixed selection, choose a skill and difficulty, enter a count and choose **Draw and review**. Repeat for other skills. This skips existing placements, selected questions and ineligible exam types. For practice, **From skills** shows examples and draws a fresh set when learners play. Examples illustrate the pool and do not guarantee which questions a learner will see.

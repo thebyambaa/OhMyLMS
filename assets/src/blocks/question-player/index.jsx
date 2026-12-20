@@ -9,7 +9,7 @@ import { useBlockProps } from '@wordpress/block-editor';
 import { useDispatch } from '@wordpress/data';
 import {
 	Button,
-	ComboboxControl,
+	TextControl,
 	Modal,
 	Notice,
 	Placeholder,
@@ -18,6 +18,7 @@ import {
 	Spinner,
 	ToggleControl,
 } from '@wordpress/components';
+import { applyFilters } from '@wordpress/hooks';
 import apiFetch from '@wordpress/api-fetch';
 import { __, sprintf } from '@wordpress/i18n';
 import metadata from './block.json';
@@ -107,6 +108,9 @@ export function QuestionPlayerEdit( {
 		studySeconds = 10,
 	} = attributes;
 	const { replaceBlocks } = useDispatch( 'core/block-editor' );
+	const [ inspect, setInspect ] = useState( 0 );
+	const [ sample, setSample ] = useState( [] );
+	const [ sampleBusy, setSampleBusy ] = useState( false );
 	const [ search, setSearch ] = useState( '' );
 	const [ items, setItems ] = useState( [] );
 	const [ labels, setLabels ] = useState( {} );
@@ -119,6 +123,50 @@ export function QuestionPlayerEdit( {
 		Boolean( isSelected ) && ids.length === 0
 	);
 	const selection = ids.join( ',' );
+	useEffect( () => {
+		let live = true;
+		setSample( [] );
+		if ( ! picking || ! inspect || source !== 'random' ) {
+			setSampleBusy( false );
+			return;
+		}
+		setSampleBusy( true );
+		apiFetch( {
+			path:
+				'/ohmylms/v1/question-player/choices?kind=questions&activityMode=' +
+				encodeURIComponent( activityMode ) +
+				'&library_skill=' +
+				inspect,
+		} )
+			.then( ( rows ) => {
+				if ( live ) {
+					setSample( rows.slice( 0, 5 ) );
+				}
+			} )
+			.catch( ( failure ) => {
+				if ( live ) {
+					setError( failure.message );
+				}
+			} )
+			.finally( () => {
+				if ( live ) {
+					setSampleBusy( false );
+				}
+			} );
+		return () => {
+			live = false;
+		};
+	}, [ inspect, picking, source, activityMode ] );
+	useEffect( () => {
+		setInspect( 0 );
+		setSearch( '' );
+	}, [ source, activityMode ] );
+	const [ example, setExample ] = useState( 0 );
+	const previewId =
+		source === 'random'
+			? sample.find( ( item ) => item.id === example )?.id ||
+				sample[ 0 ]?.id
+			: inspect;
 	useEffect( () => {
 		let active = true;
 		const timer = setTimeout( async () => {
@@ -381,6 +429,7 @@ export function QuestionPlayerEdit( {
 					</Button>
 					{ picking && (
 						<Modal
+							className="oml-library"
 							title={
 								source === 'random'
 									? __( 'From skills', 'ohmylms' )
@@ -394,32 +443,262 @@ export function QuestionPlayerEdit( {
 									{ error }
 								</Notice>
 							) }
-							<ComboboxControl
-								label={
-									source === 'random'
-										? __( 'Add a skill', 'ohmylms' )
-										: __(
-												'Add a question from the bank',
+							<div className="oml-library-grid">
+								<div>
+									<TextControl
+										label={
+											source === 'random'
+												? __(
+														'Search skills',
+														'ohmylms'
+													)
+												: __(
+														'Search questions',
+														'ohmylms'
+													)
+										}
+										value={ search }
+										onChange={ setSearch }
+									/>
+									<p>
+										{ source === 'random'
+											? __(
+													'Select skills to draw new questions each time. Choose a skill name to preview eligible examples.',
+													'ohmylms'
+												)
+											: __(
+													'Select fixed questions. Choose a title to preview it.',
+													'ohmylms'
+												) }
+									</p>
+									<strong>
+										{ __( 'Selected', 'ohmylms' ) } (
+										{ ids.length }/30)
+									</strong>
+									<ol>
+										{ ids.map( ( id, index ) => (
+											<li key={ id }>
+												{ labels[ id ] ||
+													sprintf(
+														/* translators: %d: saved question or skill ID. */ __(
+															'Item %d (unavailable)',
+															'ohmylms'
+														),
+														id
+													) }
+												{ source === 'selected' && (
+													<>
+														<Button
+															icon="arrow-up-alt2"
+															label={ __(
+																'Move question up',
+																'ohmylms'
+															) }
+															disabled={
+																index === 0
+															}
+															onClick={ () =>
+																setAttributes( {
+																	questionIds:
+																		moveSelection(
+																			ids,
+																			index,
+																			-1
+																		),
+																} )
+															}
+														/>
+														<Button
+															icon="arrow-down-alt2"
+															label={ __(
+																'Move question down',
+																'ohmylms'
+															) }
+															disabled={
+																index ===
+																ids.length - 1
+															}
+															onClick={ () =>
+																setAttributes( {
+																	questionIds:
+																		moveSelection(
+																			ids,
+																			index,
+																			1
+																		),
+																} )
+															}
+														/>
+													</>
+												) }
+												<Button
+													icon="no-alt"
+													label={ __(
+														'Remove selection',
+														'ohmylms'
+													) }
+													onClick={ () =>
+														setAttributes( {
+															[ key ]: ids.filter(
+																( item ) =>
+																	item !== id
+															),
+														} )
+													}
+												/>
+											</li>
+										) ) }
+									</ol>
+								</div>
+								<div className="oml-library-results">
+									{ loading ? (
+										<Spinner />
+									) : (
+										<ul className="ohmylms-bank-picker-list">
+											{ items.map( ( item ) => (
+												<li
+													key={ item.id }
+													className={
+														inspect === item.id
+															? 'is-current'
+															: ''
+													}
+												>
+													<input
+														type="checkbox"
+														checked={ ids.includes(
+															item.id
+														) }
+														aria-label={
+															item.title
+														}
+														disabled={
+															ids.length >= 30 &&
+															! ids.includes(
+																item.id
+															)
+														}
+														onChange={ () => {
+															setInspect(
+																item.id
+															);
+															setAttributes( {
+																[ key ]:
+																	ids.includes(
+																		item.id
+																	)
+																		? ids.filter(
+																				(
+																					id
+																				) =>
+																					id !==
+																					item.id
+																			)
+																		: addSelection(
+																				ids,
+																				item.id
+																			),
+															} );
+														} }
+													/>
+													<button
+														type="button"
+														onClick={ () =>
+															setInspect(
+																item.id
+															)
+														}
+													>
+														<strong>
+															{ item.title }
+														</strong>
+														{ item.type && (
+															<span>
+																{ item.type.replaceAll(
+																	'-',
+																	' '
+																) }
+															</span>
+														) }
+													</button>
+												</li>
+											) ) }
+										</ul>
+									) }
+								</div>
+								<div>
+									{ ! inspect && (
+										<p>
+											{ __(
+												'Choose a result to preview it here.',
 												'ohmylms'
-											)
-								}
-								value={ null }
-								options={ items
-									.filter(
-										( item ) => ! ids.includes( item.id )
-									)
-									.map( ( item ) => ( {
-										value: String( item.id ),
-										label: item.title,
-									} ) ) }
-								onFilterValueChange={ setSearch }
-								onChange={ ( value ) =>
-									setAttributes( {
-										[ key ]: addSelection( ids, value ),
-									} )
-								}
-							/>
-							{ loading && <Spinner /> }
+											) }
+										</p>
+									) }
+									{ source === 'random' && inspect > 0 && (
+										<>
+											<h3>
+												{ __(
+													'Sample questions',
+													'ohmylms'
+												) }
+											</h3>
+											{ sampleBusy ? (
+												<Spinner />
+											) : (
+												sample.map( ( item ) => (
+													<Button
+														key={ item.id }
+														variant={
+															previewId ===
+															item.id
+																? 'primary'
+																: 'tertiary'
+														}
+														style={ {
+															whiteSpace:
+																'normal',
+															height: 'auto',
+														} }
+														onClick={ () =>
+															setExample(
+																item.id
+															)
+														}
+													>
+														{ item.title } ·{ ' ' }
+														{ item.type?.replaceAll(
+															'-',
+															' '
+														) }
+													</Button>
+												) )
+											) }
+											{ ! sampleBusy &&
+												! sample.length && (
+													<p>
+														{ __(
+															'No eligible examples found.',
+															'ohmylms'
+														) }
+													</p>
+												) }
+										</>
+									) }
+									{ previewId > 0 &&
+										applyFilters(
+											'ohmylms.library.preview',
+											<p>
+												{ __(
+													'Open the assessment editor for interactive previews.',
+													'ohmylms'
+												) }
+											</p>,
+											previewId
+										) }
+								</div>
+							</div>
+
 							{ ! loading && ! items.length && (
 								<p>
 									{ __(
@@ -428,76 +707,7 @@ export function QuestionPlayerEdit( {
 									) }
 								</p>
 							) }
-							<ol>
-								{ ids.map( ( id, index ) => (
-									<li key={ id }>
-										{ labels[ id ] ||
-											sprintf(
-												/* translators: %d: saved question or skill ID. */ __(
-													'Item %d (unavailable)',
-													'ohmylms'
-												),
-												id
-											) }
-										{ source === 'selected' && (
-											<>
-												<Button
-													icon="arrow-up-alt2"
-													label={ __(
-														'Move question up',
-														'ohmylms'
-													) }
-													disabled={ index === 0 }
-													onClick={ () =>
-														setAttributes( {
-															questionIds:
-																moveSelection(
-																	ids,
-																	index,
-																	-1
-																),
-														} )
-													}
-												/>
-												<Button
-													icon="arrow-down-alt2"
-													label={ __(
-														'Move question down',
-														'ohmylms'
-													) }
-													disabled={
-														index === ids.length - 1
-													}
-													onClick={ () =>
-														setAttributes( {
-															questionIds:
-																moveSelection(
-																	ids,
-																	index,
-																	1
-																),
-														} )
-													}
-												/>
-											</>
-										) }
-										<Button
-											icon="no-alt"
-											label={ __(
-												'Remove selection',
-												'ohmylms'
-											) }
-											onClick={ () =>
-												setAttributes( {
-													[ key ]: ids.filter(
-														( item ) => item !== id
-													),
-												} )
-											}
-										/>
-									</li>
-								) ) }
-							</ol>
+
 							{ source === 'random' && (
 								<RangeControl
 									label={ __(

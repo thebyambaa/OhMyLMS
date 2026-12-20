@@ -425,3 +425,36 @@ export const createBankQuestion = ( payload, fetch = request ) =>
 			data: questionPayload( payload ),
 		} )
 	).then( bankView );
+
+/**
+ * Read one library page, retaining the REST total for pagination.
+ * @param {Record<string,unknown>} params Filters.
+ */
+export async function libraryPage( params ) {
+	const response = /** @type {Response} */ (
+		await request( {
+			path:
+				QUESTIONS +
+				query( { ...params, status: params.status || 'active' } ),
+			parse: false,
+		} )
+	);
+	if ( ! response.ok ) {
+		throw await response.json();
+	}
+	const rows = await response.json();
+	return {
+		items: /** @type {RestData[]} */ ( rows.map( bankView ) ),
+		total: Number( response.headers.get( 'X-WP-Total' ) || rows.length ),
+	};
+}
+
+/** @param {number} id Selected question. */
+export async function libraryQuestion( id ) {
+	return bankView(
+		await request( { path: QUESTIONS + '/' + id + '?library=1' } )
+	);
+}
+/** @return {Promise<RestData>} Curriculum and course scopes. */
+export const libraryScopes = () =>
+	request( { path: '/ohmylms/v1/question-bank-organisation' } );

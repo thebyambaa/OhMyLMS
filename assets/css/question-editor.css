@@ -1277,3 +1277,178 @@
 	cursor: pointer;
 	margin-block: 8px;
 }
+
+/* Question library lives in the editor portal, outside the block iframe. */
+.components-modal__frame.oml-library {
+	width: min(1320px, 96vw);
+	max-height: 94vh;
+	height: min(92vh, 936px);
+	max-width: 96vw;
+	--library-line: var(--oml-border, color-mix(in srgb, currentcolor 15%, transparent));
+	--library-accent: var(--wp-admin-theme-color);
+}
+
+.oml-library-grid {
+	display: grid;
+	grid-template-columns: minmax(165px, 20%) minmax(280px, 36%) minmax(0, 1fr);
+	height: min(calc(92vh - 166px), 770px);
+	border-block: 1px solid var(--library-line);
+}
+
+.oml-library-grid > * {
+	min-width: 0;
+	overflow: auto;
+	padding: 16px;
+	margin: 0;
+	border: 0;
+}
+
+.oml-library-grid .oml-library-filters {
+	padding-inline-start: 0;
+}
+
+.oml-library-filters > * {
+	display: block;
+	margin-bottom: 12px;
+}
+
+.oml-library-grid .oml-library-results {
+	display: flex;
+	flex-direction: column;
+	border-inline: 1px solid var(--library-line);
+	padding: 0 12px;
+}
+
+.oml-library-bar {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding-block: 10px;
+	justify-content: space-between;
+	flex-wrap: wrap;
+}
+
+.oml-library-bar strong {
+	margin-inline-end: auto;
+}
+
+.oml-library .ohmylms-bank-picker-list {
+	overflow: auto;
+	flex: 1;
+	margin: 0;
+	padding: 0;
+}
+
+.oml-library .ohmylms-bank-picker-list li {
+	display: flex;
+	align-items: flex-start;
+	border: 1px solid var(--library-line);
+	border-radius: 8px;
+	padding: 10px;
+	gap: 8px;
+	margin: 0 0 8px;
+}
+
+.oml-library .ohmylms-bank-picker-list li.is-current {
+	border-color: var(--library-accent);
+	background: color-mix(in srgb, var(--library-accent) 5%, transparent);
+}
+
+.oml-library .ohmylms-bank-picker-list input {
+	margin: 3px 0 0;
+}
+
+.oml-library .ohmylms-bank-picker-list button:not(.components-button) {
+	display: grid;
+	text-align: start;
+	flex: 1;
+	border: 0;
+	padding: 0;
+	background: none;
+	cursor: pointer;
+	color: inherit;
+	gap: 6px;
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+
+.oml-library .ohmylms-bank-picker-list small {
+	font-size: 12px;
+	color: var(--oml-muted, currentcolor);
+}
+
+.oml-library .ohmylms-bank-picker-list span {
+	color: var(--library-accent);
+}
+
+.oml-library-preview {
+	font-size: 14px;
+	line-height: 1.6;
+	overflow-wrap: anywhere;
+}
+
+.oml-library-preview .ohmylms-preview-options {
+	display: grid;
+	gap: 8px;
+}
+
+.oml-library-preview .ohmylms-preview-choice {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	border: 1px solid var(--library-line);
+	padding: 10px;
+	border-radius: 6px;
+}
+
+.oml-library-preview .ohmylms-preview-choice:has(:checked) {
+	border-color: var(--library-accent);
+}
+
+.oml-library .ohmylms-bank-picker-list math-field {
+	pointer-events: none;
+	font-size: inherit;
+	max-width: 100%;
+}
+
+.oml-library .oml-library-grid .oml-library-preview img,
+.oml-library-preview video {
+	max-width: 100%;
+	height: auto;
+}
+
+.oml-library .oml-library-preview h3 {
+	margin: 0 0 12px;
+}
+
+.oml-library-preview hr {
+	margin-block: 20px;
+	border: 0;
+	border-top: 1px solid var(--library-line);
+}
+
+@media (max-width: 820px) {
+
+	.oml-library-grid {
+		display: flex;
+		flex-direction: column;
+		height: auto;
+	}
+
+	.oml-library-grid .oml-library-filters {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 8px;
+	}
+
+	.oml-library-grid .oml-library-results {
+		max-height: 44vh;
+		border-inline: 0;
+	}
+
+	.oml-library > .components-modal__content > .oml-library-bar {
+		position: sticky;
+		bottom: 0;
+		background: var(--oml-surface, var(--wp--preset--color--white));
+	}
+}

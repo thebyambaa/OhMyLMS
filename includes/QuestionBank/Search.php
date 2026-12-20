@@ -34,6 +34,8 @@ final class Search {
 		'search'       => '',
 		'skill'        => 0,
 		'exclude_quiz' => 0,
+		'placement'    => '',
+		'library_ids'  => '',
 		'organisation' => null,
 		'scope'        => null,
 	);
@@ -120,6 +122,18 @@ final class Search {
 		if ( (int) $filters['skill'] ) {
 			$where[] = 'EXISTS (SELECT 1 FROM %i tr JOIN %i tt ON tt.term_taxonomy_id=tr.term_taxonomy_id WHERE tr.object_id=p.ID AND tt.taxonomy=%s AND tt.term_id=%d)';
 			$args    = array_merge( $args, array( $wpdb->term_relationships, $wpdb->term_taxonomy, Taxonomy::NAME, (int) $filters['skill'] ) );
+		}
+		if ( '' !== $text( $filters['library_ids'] ) ) {
+			$ids     = array_slice( wp_parse_id_list( $filters['library_ids'] ), 0, 500 );
+			$ids     = $ids ? $ids : array( 0 );
+			$where[] = 'p.ID IN (' . implode( ',', array_fill( 0, count( $ids ), '%d' ) ) . ')';
+			$args    = array_merge( $args, $ids );
+		}
+		if ( in_array( $filters['placement'], array( 'used', 'unused' ), true ) ) {
+			$where[] = 'used' === $filters['placement']
+				? 'EXISTS (SELECT 1 FROM %i rel WHERE rel.question_id=p.ID)'
+				: 'NOT EXISTS (SELECT 1 FROM %i rel WHERE rel.question_id=p.ID)';
+			$args[]  = $wpdb->prefix . OHMYLMS_QUIZ_QUESTION_RELATIONSHIP;
 		}
 		if ( (int) $filters['exclude_quiz'] ) {
 			$where[] = 'p.ID NOT IN (SELECT question_id FROM %i WHERE quiz_id=%d)';
