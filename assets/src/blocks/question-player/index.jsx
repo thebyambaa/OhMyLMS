@@ -21,6 +21,7 @@ import {
 import { applyFilters } from '@wordpress/hooks';
 import apiFetch from '@wordpress/api-fetch';
 import { __, sprintf } from '@wordpress/i18n';
+import { ActivityLibrary } from '../ActivityLibrary';
 import metadata from './block.json';
 import { addSelection, moveSelection } from './model.mjs';
 import { installNativeCanvasRecovery } from '../../features/learning/nativeCanvas.mjs';
@@ -49,6 +50,40 @@ const activities = [
 	[ 'airplane', __( 'Airplane', 'ohmylms' ), 'choice' ],
 	[ 'speed-sorting', __( 'Speed sorting', 'ohmylms' ), 'sort' ],
 	[ 'word-magnets', __( 'Word magnets', 'ohmylms' ), 'magnets' ],
+];
+const playModes = [
+	...activities.map( ( [ value, label ] ) => ( {
+		value,
+		label,
+	} ) ),
+	{
+		value: 'image-quiz',
+		label: __( 'Image quiz', 'ohmylms' ),
+	},
+	{
+		value: 'memory-recall',
+		label: __( 'Watch and memorize', 'ohmylms' ),
+	},
+	{
+		value: 'hangman',
+		label: __( 'Hangman', 'ohmylms' ),
+	},
+	{
+		value: 'spell-word',
+		label: __( 'Spell the word', 'ohmylms' ),
+	},
+	{
+		value: 'standard',
+		label: __( 'Standard questions', 'ohmylms' ),
+	},
+	{
+		value: 'flashcards',
+		label: __( 'Flashcards (matching questions)', 'ohmylms' ),
+	},
+	{
+		value: 'memory-pairs',
+		label: __( 'Matching pairs (memory game)', 'ohmylms' ),
+	},
 ];
 const familyHelp = {
 	deck: __(
@@ -119,8 +154,12 @@ export function QuestionPlayerEdit( {
 	const ids = source === 'random' ? skillIds : questionIds;
 	const key = source === 'random' ? 'skillIds' : 'questionIds';
 	const kind = source === 'random' ? 'skills' : 'questions';
+	const game = activityMode !== 'standard';
+	const [ library, setLibrary ] = useState(
+		Boolean( isSelected ) && game && ! ids.length
+	);
 	const [ picking, setPicking ] = useState(
-		Boolean( isSelected ) && ids.length === 0
+		! game && Boolean( isSelected ) && ids.length === 0
 	);
 	const selection = ids.join( ',' );
 	useEffect( () => {
@@ -214,9 +253,37 @@ export function QuestionPlayerEdit( {
 		<div { ...useBlockProps() }>
 			<Placeholder
 				icon="welcome-learn-more"
-				label={ __( 'OhMyLMS Question Player', 'ohmylms' ) }
+				label={
+					game
+						? __( 'Games', 'ohmylms' )
+						: __( 'Practice Set', 'ohmylms' )
+				}
 			>
 				<div style={ { width: '100%' } }>
+					{ game && (
+						<Button
+							variant="secondary"
+							onClick={ () => setLibrary( true ) }
+						>
+							{ __( 'Browse games', 'ohmylms' ) }
+						</Button>
+					) }
+					{ library && (
+						<ActivityLibrary
+							title={ __( 'Choose a game', 'ohmylms' ) }
+							groups={ gameGroups() }
+							close={ () => setLibrary( false ) }
+							choose={ ( value ) => {
+								setAttributes( {
+									activityMode: value,
+									graded: false,
+									affectsSkills: false,
+								} );
+								setLibrary( false );
+								setPicking( true );
+							} }
+						/>
+					) }
 					<QuestionSourceSwitch
 						allowReselect
 						source={ playerSource( attributes ) }
@@ -249,46 +316,7 @@ export function QuestionPlayerEdit( {
 					<SelectControl
 						label={ __( 'Play mode', 'ohmylms' ) }
 						value={ activityMode }
-						options={ [
-							...activities.map( ( [ value, label ] ) => ( {
-								value,
-								label,
-							} ) ),
-							{
-								value: 'image-quiz',
-								label: __( 'Image quiz', 'ohmylms' ),
-							},
-							{
-								value: 'memory-recall',
-								label: __( 'Watch and memorize', 'ohmylms' ),
-							},
-							{
-								value: 'hangman',
-								label: __( 'Hangman', 'ohmylms' ),
-							},
-							{
-								value: 'spell-word',
-								label: __( 'Spell the word', 'ohmylms' ),
-							},
-							{
-								value: 'standard',
-								label: __( 'Standard questions', 'ohmylms' ),
-							},
-							{
-								value: 'flashcards',
-								label: __(
-									'Flashcards (matching questions)',
-									'ohmylms'
-								),
-							},
-							{
-								value: 'memory-pairs',
-								label: __(
-									'Matching pairs (memory game)',
-									'ohmylms'
-								),
-							},
-						] }
+						options={ playModes }
 						onChange={ ( value ) =>
 							setAttributes( {
 								activityMode: value,
@@ -792,40 +820,82 @@ registerBlockType( metadata, {
 	},
 } );
 
-for ( const [ name, title, icon ] of [
-	...activities.map( ( [ id, label ] ) => [
-		id,
-		sprintf(
-			/* translators: %s: activity name. */ __( 'OhMyLMS %s', 'ohmylms' ),
-			label
-		),
-		'games',
-	] ),
-	[ 'image-quiz', __( 'OhMyLMS Image quiz', 'ohmylms' ), 'format-image' ],
-	[ 'hangman', __( 'OhMyLMS Hangman', 'ohmylms' ), 'editor-spellcheck' ],
-	[
-		'spell-word',
-		__( 'OhMyLMS Spell the word', 'ohmylms' ),
-		'editor-textcolor',
-	],
-	[
-		'memory-recall',
-		__( 'OhMyLMS Watch and memorize', 'ohmylms' ),
-		'visibility',
-	],
-	[ 'flashcards', __( 'OhMyLMS Flashcards', 'ohmylms' ), 'index-card' ],
-	[ 'memory-pairs', __( 'OhMyLMS Matching Pairs', 'ohmylms' ), 'grid-view' ],
-] ) {
-	registerBlockVariation( metadata.name, {
-		name,
+/** @return {Array} Games grouped by the way learners play. */
+function gameGroups() {
+	const groups = [
+		[
+			__( 'Memory and matching', 'ohmylms' ),
+			'grid-view',
+			__( 'Recall cards or connect matching pairs.', 'ohmylms' ),
+			[
+				'flashcards',
+				'memory-pairs',
+				'memory-recall',
+				'find-match',
+				'pair-or-no-pair',
+			],
+		],
+		[
+			__( 'Quiz games', 'ohmylms' ),
+			'awards',
+			__(
+				'Answer questions against the clock or play for points.',
+				'ohmylms'
+			),
+			[ 'gameshow', 'timed-true-false', 'win-or-lose', 'image-quiz' ],
+		],
+		[
+			__( 'Arcade', 'ohmylms' ),
+			'games',
+			__( 'Pick answers in a fast-moving challenge.', 'ohmylms' ),
+			[
+				'balloon-pop',
+				'maze-chase',
+				'flying-fruit',
+				'whack-a-mole',
+				'airplane',
+			],
+		],
+		[
+			__( 'Words', 'ohmylms' ),
+			'editor-spellcheck',
+			__( 'Spell or arrange words.', 'ohmylms' ),
+			[ 'hangman', 'spell-word', 'word-magnets' ],
+		],
+		[
+			__( 'Classroom', 'ohmylms' ),
+			'groups',
+			__( 'Reveal prompts for discussion and turn-taking.', 'ohmylms' ),
+			[ 'spin-wheel', 'open-box', 'speaking-cards', 'flip-tiles' ],
+		],
+		[
+			__( 'Sorting', 'ohmylms' ),
+			'sort',
+			__( 'Sort items into groups against the clock.', 'ohmylms' ),
+			[ 'speed-sorting' ],
+		],
+	];
+	return groups.map( ( [ title, icon, help, ids ] ) => ( {
 		title,
 		icon,
-		description: __(
-			'Play bank question activities with saved progress.',
-			'ohmylms'
-		),
-		attributes: { activityMode: name, graded: false, affectsSkills: false },
-		isActive: [ 'activityMode' ],
-		scope: [ 'inserter' ],
-	} );
+		help,
+		items: playModes.filter( ( item ) => ids.includes( item.value ) ),
+	} ) );
 }
+registerBlockVariation( metadata.name, {
+	name: 'games',
+	title: __( 'OhMyLMS Games', 'ohmylms' ),
+	icon: 'games',
+	description: __( 'Choose a game for bank questions or skills.', 'ohmylms' ),
+	keywords: playModes
+		.filter( ( item ) => item.value !== 'standard' )
+		.map( ( item ) => item.label ),
+	attributes: {
+		activityMode: 'spin-wheel',
+		graded: false,
+		affectsSkills: false,
+	},
+	isActive: ( { activityMode } ) =>
+		Boolean( activityMode ) && activityMode !== 'standard',
+	scope: [ 'inserter' ],
+} );

@@ -1,7 +1,7 @@
 {
 	"apiVersion": 2,
 	"name": "ohmylms/interactive-activity",
-	"title": "OhMyLMS Interactive Activity",
+	"title": "OhMyLMS Interactive Tools",
 	"category": "widgets",
 	"icon": "chart-line",
 	"description": "A try-and-learn activity: graph equations, drag points on a number line, shade fractions, set a clock, convert units, build a chart, move a shape, sort words, build a sentence or match pairs.",

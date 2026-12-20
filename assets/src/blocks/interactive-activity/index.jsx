@@ -1,5 +1,5 @@
 /** @jsx createElement */
-import { createElement, useEffect, useRef } from '@wordpress/element';
+import { createElement, useEffect, useRef, useState } from '@wordpress/element';
 import { registerBlockType } from '@wordpress/blocks';
 import {
 	InnerBlocks,
@@ -15,6 +15,8 @@ import {
 } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import { MathfieldElement } from 'ohmylms/mathlive';
+import { ActivityLibrary } from '../ActivityLibrary';
+import { select } from '@wordpress/data';
 import metadata from './block.json';
 import { COLORS, MAX_FUNCTIONS, MAX_PARAMS } from './config.mjs';
 import { GRAPH, defaultConfig, normalizeActivity } from './activities.mjs';
@@ -225,7 +227,20 @@ const ACTIVITY_CONTENT_BLOCKS = [
 	'core/image',
 ];
 
-export function InteractiveActivityEdit( { attributes, setAttributes } ) {
+export function InteractiveActivityEdit( {
+	attributes,
+	setAttributes,
+	clientId,
+	isSelected,
+} ) {
+	const [ library, setLibrary ] = useState( () => {
+		const editor = select( 'core/block-editor' );
+		return !! (
+			editor.wasBlockJustInserted?.( clientId, 'inserter' ) ||
+			( isSelected && editor.wasBlockJustInserted?.( clientId ) )
+		);
+	} );
+
 	const activity = MOUNTERS[ attributes.activity ]
 		? attributes.activity
 		: GRAPH;
@@ -280,6 +295,37 @@ export function InteractiveActivityEdit( { attributes, setAttributes } ) {
 		.find( ( name ) => ! usedNames.includes( name ) );
 	return (
 		<div { ...blockProps }>
+			{ isSelected && (
+				<Button
+					variant="secondary"
+					onClick={ () => setLibrary( true ) }
+				>
+					{ __( 'Browse tools', 'ohmylms' ) }
+				</Button>
+			) }
+			{ library && (
+				<ActivityLibrary
+					title={ __( 'Choose an interactive tool', 'ohmylms' ) }
+					groups={ toolGroups() }
+					close={ () => setLibrary( false ) }
+					preview={ ( value ) => (
+						<ActivityPreview
+							key={ value }
+							activity={ value }
+							config={ defaultConfig( value ) }
+						/>
+					) }
+					choose={ ( value ) => {
+						if ( value !== activity ) {
+							setAttributes( {
+								activity: value,
+								config: defaultConfig( value ),
+							} );
+						}
+						setLibrary( false );
+					} }
+				/>
+			) }
 			<InspectorControls>
 				<PanelBody title={ __( 'Activity', 'ohmylms' ) }>
 					<SelectControl
@@ -480,3 +526,43 @@ registerBlockType( metadata, {
 	// Dynamic block: the widget is server-rendered, the blocks placed under it are stored as inner blocks.
 	save: () => <InnerBlocks.Content />,
 } );
+
+/** @return {Array} Tools available in the native editor. */
+function toolGroups() {
+	return [
+		[
+			__( 'Mathematics', 'ohmylms' ),
+			'calculator',
+			__(
+				'Explore functions, numbers, fractions and shapes.',
+				'ohmylms'
+			),
+			[ GRAPH, 'number-line', 'fractions', 'geometry' ],
+		],
+		[
+			__( 'Statistics', 'ohmylms' ),
+			'chart-bar',
+			__( 'Build a chart and explore data.', 'ohmylms' ),
+			[ 'chart' ],
+		],
+		[
+			__( 'Languages', 'ohmylms' ),
+			'translation',
+			__( 'Sort words, build sentences and match pairs.', 'ohmylms' ),
+			[ 'word-sort', 'sentence-builder', 'match-pairs' ],
+		],
+		[
+			__( 'Time and measurement', 'ohmylms' ),
+			'clock',
+			__( 'Read a clock or convert between units.', 'ohmylms' ),
+			[ 'clock', 'converter' ],
+		],
+	].map( ( [ title, icon, help, ids ] ) => ( {
+		title,
+		icon,
+		help,
+		items: activityChoices().filter( ( item ) =>
+			ids.includes( item.value )
+		),
+	} ) );
+}

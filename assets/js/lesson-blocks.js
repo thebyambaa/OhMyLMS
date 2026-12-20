@@ -38,6 +38,7 @@
 			title: title,
 			icon: 'welcome-learn-more',
 			category: 'text',
+			supports: { inserter: name !== 'ohmylms/lesson-exercise' },
 			attributes: attributes,
 			edit: edit,
 			save: function () {
@@ -194,4 +195,19 @@
 			);
 		}
 	);
+	// A native group keeps links and formula blocks portable, including when the plugin is disabled.
+	if ( document.body.classList.contains( 'post-type-ohmylms-lesson' ) ) {
+		wp.blocks.registerBlockVariation( 'core/group', {
+			name: 'ohmylms-learning-resources',
+			title: __( 'OhMyLMS Learning Resources', 'ohmylms' ),
+			description: __( 'Group reference links, formulas and protected downloads for this lesson.', 'ohmylms' ),
+			icon: 'book-alt',
+			scope: [ 'inserter' ],
+			attributes: { className: 'ohmylms-learning-resources', layout: { type: 'constrained' } },
+			innerBlocks: [
+				[ 'core/heading', { content: __( 'Learning resources', 'ohmylms' ), level: 3 } ],
+				[ 'core/paragraph', { placeholder: __( 'Add a reference link, or use + to insert Math or Protected Download.', 'ohmylms' ) } ],
+			],
+		} );
+	}
 } )( window.wp );
