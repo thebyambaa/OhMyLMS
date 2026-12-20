@@ -1,3 +1,6 @@
+import { addFilter } from '@wordpress/hooks';
+import { LibraryPreview, searchBank } from '../question-bank/public.mjs';
+import { QuestionLivePreview } from '../question-editor/public-ui.mjs';
 import './NativeSkillConnections';
 import './NativeAutoSave';
 import './nativeAuthoringBootstrap';
@@ -24,7 +27,6 @@ import {
 import { SVG, Path } from '@wordpress/primitives';
 import { __ } from '@wordpress/i18n';
 import { createBlock } from '@wordpress/blocks';
-import { searchBank } from '../question-bank/public.mjs';
 import { searchChapterContents } from './api.mjs';
 import { LearnerPreviewPanel } from './LearnerPreviewPanel';
 import { installNativeCanvasRecovery } from './nativeCanvas.mjs';
@@ -930,3 +932,24 @@ function LessonSettings() {
 }
 
 registerPlugin( 'ohmylms-native-lesson-settings', { render: LessonSettings } );
+
+addFilter(
+	'ohmylms.library.renderQuestion',
+	'ohmylms/native-question',
+	(
+		/** @type {unknown} */ fallback,
+		/** @type {Record<string,unknown>} */ question
+	) =>
+		question ? (
+			<QuestionLivePreview question={ question } showNote={ false } />
+		) : (
+			fallback
+		)
+);
+
+addFilter(
+	'ohmylms.library.preview',
+	'ohmylms/native-preview',
+	( /** @type {unknown} */ fallback, /** @type {number} */ id ) =>
+		id ? <LibraryPreview key={ id } id={ id } /> : fallback
+);

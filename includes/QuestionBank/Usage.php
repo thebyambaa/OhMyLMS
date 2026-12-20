@@ -16,6 +16,24 @@ defined( 'ABSPATH' ) || exit;
  * remove from one quiz, archive (keeps history), and delete when nothing uses it.
  */
 final class Usage {
+
+	/**
+	 * Return all positions, including repeated placements in the same assessment.
+	 *
+	 * @param int $question_id Bank question.
+	 * @return array<int,int[]> Positions by quiz ID.
+	 */
+	public static function positions( $question_id ) {
+		global $wpdb;
+		$table     = $wpdb->prefix . OHMYLMS_QUIZ_QUESTION_RELATIONSHIP;
+		$slots     = $wpdb->get_results( $wpdb->prepare( 'SELECT quiz_id, order_number FROM %i WHERE question_id=%d ORDER BY order_number', $table, $question_id ) );
+		$positions = array();
+		foreach ( $slots as $slot ) {
+			$positions[ (int) $slot->quiz_id ][] = (int) $slot->order_number;
+		}
+		return $positions;
+	}
+
 	const ARCHIVED = 'ohmylms_archived';
 
 	/**

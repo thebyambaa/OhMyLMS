@@ -28,5 +28,5 @@ export {
 	skillTree,
 	updatePart,
 } from './model.mjs';
-export { BankPicker } from './BankPicker.jsx';
+export { BankPicker, Preview as LibraryPreview } from './BankPicker.jsx';
 export { SkillMapEditor } from './SkillMapEditor.jsx';

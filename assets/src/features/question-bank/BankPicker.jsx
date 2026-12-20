@@ -9,10 +9,10 @@ import {
 	TextControl,
 } from '@wordpress/components';
 import { __, sprintf, _n } from '@wordpress/i18n';
-import { addFilter } from '@wordpress/hooks';
+import { applyFilters } from '@wordpress/hooks';
 import { mathEnabled, loadMath } from '../math/public.mjs';
 import { QUESTION_BLOCK_TYPES } from '../question-editor/public.mjs';
-import { QuestionLivePreview } from '../question-editor/public-preview.mjs';
+
 import {
 	listSkills,
 	libraryPage,
@@ -41,7 +41,7 @@ const defaults = {
 };
 const size = 24;
 /** @param {{id:number,exclude?:(row:Row)=>void}} props Selected bank item. */
-function Preview( { id, exclude } ) {
+export function Preview( { id, exclude } ) {
 	const [ detail, setDetail ] = useState( /** @type {Row|null} */ ( null ) );
 	const [ failed, setFailed ] = useState( false );
 	const root = useRef( /** @type {HTMLDivElement|null} */ ( null ) );
@@ -93,15 +93,20 @@ function Preview( { id, exclude } ) {
 	return (
 		<div ref={ root } data-ohmylms-latex="" className="oml-library-preview">
 			<h3>{ __( 'Student preview', 'ohmylms' ) }</h3>
-			<QuestionLivePreview
-				question={ {
-					...detail,
-					questions: detail.options,
-					image_src: detail.thumbnail_url,
-					video_src: detail.video_url,
-				} }
-				showNote={ false }
-			/>
+			{
+				/** @type {React.ReactNode} */ (
+					applyFilters(
+						'ohmylms.library.renderQuestion',
+						<p>{ detail.name }</p>,
+						{
+							...detail,
+							questions: detail.options,
+							image_src: detail.thumbnail_url,
+							video_src: detail.video_url,
+						}
+					)
+				)
+			}
 			<hr />
 			<h3>{ __( 'Where used', 'ohmylms' ) }</h3>
 			{ detail.quizzes?.length ? (
@@ -151,12 +156,6 @@ function Preview( { id, exclude } ) {
 		</div>
 	);
 }
-addFilter(
-	'ohmylms.library.preview',
-	'ohmylms/native-preview',
-	( /** @type {unknown} */ fallback, /** @type {number} */ id ) =>
-		id ? <Preview key={ id } id={ id } /> : fallback
-);
 
 /**
  * @param {Object}                  props               Picker properties.

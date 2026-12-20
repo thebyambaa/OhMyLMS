@@ -1738,15 +1738,7 @@ class QuestionsController extends RestController {
 		$identity = $identity ? $identity : array();
 		$settings = $question ? $question->get_settings() : array();
 		$quizzes  = Usage::quizzes( $id );
-		$positions = array();
-		if ( $quizzes && ! empty( $request['library'] ) ) {
-			global $wpdb;
-			$table = $wpdb->prefix . OHMYLMS_QUIZ_QUESTION_RELATIONSHIP;
-			$slots = $wpdb->get_results( $wpdb->prepare( 'SELECT quiz_id, order_number FROM %i WHERE question_id=%d ORDER BY order_number', $table, $id ) );
-			foreach ( $slots as $slot ) {
-				$positions[ (int) $slot->quiz_id ][] = (int) $slot->order_number;
-			}
-		}
+		$positions = $quizzes && ! empty( $request['library'] ) ? Usage::positions( $id ) : array();
 		if ( $quizzes ) {
 			_prime_post_caches( $quizzes, false, false );
 		}
