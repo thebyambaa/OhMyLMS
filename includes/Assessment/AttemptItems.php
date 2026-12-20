@@ -86,6 +86,10 @@ final class AttemptItems {
 				$snapshot->get_questions()
 			);
 			$display    = array();
+			$answer_key = (int) ( $slot['question_id'] ?? 0 );
+			if ( $answer_key && $answer_key !== $snapshot->get_id() ) {
+				$display['bank_question_id'] = $snapshot->get_id();
+			}
 			if ( ! empty( $slot['shuffle_options'] ) || in_array( $snapshot->get_type(), array( 'reorder', 'matching' ), true ) ) {
 				$option_ids = self::unsolved_order( $snapshot->get_type(), self::seeded_ids( $option_ids, $seed, 'options:' . $slot['slot_no'] ), $option_ids );
 			}
@@ -100,7 +104,7 @@ final class AttemptItems {
 				'attempt_id'    => $attempt_id,
 				'position'      => ++$position,
 				'slot_no'       => (int) $slot['slot_no'],
-				'question_id'   => $snapshot->get_id(),
+				'question_id'   => $answer_key ? $answer_key : $snapshot->get_id(),
 				'question_uuid' => $snapshot->get_uuid(),
 				'version_id'    => $version_id,
 				'marks'         => (float) $slot['marks'],
@@ -126,16 +130,21 @@ final class AttemptItems {
 	 * @param array $rows Rows.
 	 * @param mixed $seed Seed.
 	 * @param mixed $salt Salt.
-	 * @param mixed $key Lookup key.
+	 * @param mixed $key Lookup key or null for a flat list.
 	 */
 	private static function seeded_order( array $rows, $seed, $salt, $key ) {
-		usort(
-			$rows,
-			static function ( $left, $right ) use ( $seed, $salt, $key ) {
-				return strcmp( hash( 'sha256', $seed . ':' . $salt . ':' . $left[ $key ] ), hash( 'sha256', $seed . ':' . $salt . ':' . $right[ $key ] ) );
-			}
-		);
-		return $rows;
+		$prefix = $seed . ':' . $salt . ':';
+		$ranks  = array();
+		foreach ( $rows as $index => $item ) {
+			$ranks[ $index ] = hash( 'sha256', $prefix . ( null === $key ? $item : $item[ $key ] ) );
+		}
+		// Stable string order preserves the original sequence for equal keys.
+		asort( $ranks, SORT_STRING );
+		$ordered = array();
+		foreach ( $ranks as $index => $rank ) {
+			$ordered[] = $rows[ $index ];
+		}
+		return $ordered;
 	}
 
 	/**
@@ -146,13 +155,7 @@ final class AttemptItems {
 	 * @param mixed $salt Salt.
 	 */
 	private static function seeded_ids( array $ids, $seed, $salt ) {
-		usort(
-			$ids,
-			static function ( $left, $right ) use ( $seed, $salt ) {
-				return strcmp( hash( 'sha256', $seed . ':' . $salt . ':' . $left ), hash( 'sha256', $seed . ':' . $salt . ':' . $right ) );
-			}
-		);
-		return $ids;
+		return self::seeded_order( $ids, $seed, $salt, null );
 	}
 
 	/**
@@ -272,6 +275,7 @@ final class AttemptItems {
 				$snapshot->get_questions()
 			);
 			$view                         = $snapshot->student_view( $item['option_order'], self::tokens( $attempt_id, $ids ), $item['display'], self::tokens( $attempt_id, $ids, 'd' ), $attempt_id );
+			$view['id']                   = (int) $item['question_id'];
 			$view['item_id']              = (int) $item['id'];
 			$view['position']             = (int) $item['position'];
 			$view['marks']                = (float) $item['marks'];

@@ -4,6 +4,52 @@ export const QUIZ_QUESTION_BLOCKS = [
 	'ohmylms/quiz-question-reference',
 ];
 
+/** @typedef {import('@wordpress/blocks').BlockInstance} QuizBlock */
+
+// Gutenberg replaces block arrays on edit, move and undo. Selection changes
+// reuse them. Weak keys let closed documents and discarded revisions expire.
+/** @type {WeakMap<QuizBlock[], { questions: QuizBlock[], ids: string[] }>} */
+const indexes = new WeakMap();
+
+/**
+ * Index an immutable editor snapshot once for both navigation controls.
+ *
+ * @param {QuizBlock[]} blocks Document blocks.
+ * @return {{ questions: QuizBlock[], ids: string[] }} Shared read-only lists.
+ */
+function questionIndex( blocks ) {
+	const cached = indexes.get( blocks );
+	if ( cached ) {
+		return cached;
+	}
+	/** @type {QuizBlock[]} */
+	const questions = [];
+	for ( const block of blocks ) {
+		if ( QUIZ_QUESTION_BLOCKS.includes( block.name ) ) {
+			questions.push( block );
+		}
+		if ( block.innerBlocks?.length ) {
+			questions.push( ...questionIndex( block.innerBlocks ).questions );
+		}
+	}
+	const index = {
+		questions,
+		ids: questions.map( ( block ) => block.clientId ),
+	};
+	indexes.set( blocks, index );
+	return index;
+}
+
+/**
+ * Read the jump menu IDs without allocating an array on each store update.
+ *
+ * @param {QuizBlock[]} blocks Document blocks.
+ * @return {string[]} Question client IDs in document order.
+ */
+export function quizQuestionIds( blocks ) {
+	return questionIndex( blocks ).ids;
+}
+
 /**
  * Collect question placements in document order without flattening saved layouts.
  *
@@ -11,10 +57,7 @@ export const QUIZ_QUESTION_BLOCKS = [
  * @return {import('@wordpress/blocks').BlockInstance[]} Questions.
  */
 export function quizQuestions( blocks ) {
-	return blocks.flatMap( ( block ) => [
-		...( QUIZ_QUESTION_BLOCKS.includes( block.name ) ? [ block ] : [] ),
-		...quizQuestions( block.innerBlocks || [] ),
-	] );
+	return questionIndex( blocks ).questions;
 }
 
 /**

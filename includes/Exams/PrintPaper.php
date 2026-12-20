@@ -105,6 +105,14 @@ final class PrintPaper {
 				$question_id = (int) ( $block['attrs']['questionId'] ?? 0 );
 				$question    = isset( $questions[ $question_id ] ) ? self::question( $id, $questions[ $question_id ], $answers, $version ) : null;
 				if ( $question ) {
+					if ( isset( $block['attrs']['placementId'] ) ) {
+						$question['id']                = (int) $block['attrs']['placementId'];
+						$question['marks']             = (float) $block['attrs']['placementMarks'];
+						$question['settings']['score'] = array(
+							'enabled' => true,
+							'value'   => $question['marks'],
+						);
+					}
 					$item = array(
 						'kind'     => 'question',
 						'question' => $question,

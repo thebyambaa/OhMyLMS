@@ -356,10 +356,10 @@ final class PaperPresentation {
 			$attrs = $block['attrs'] ?? array();
 			if ( NativeQuizEditor::is_question( $block ) ) {
 				if ( '' !== $section && ! empty( $attrs['questionId'] ) ) {
-					$result['sections'][ (int) $attrs['questionId'] ] = $section;
+					$result['sections'][ (int) ( $attrs['placementId'] ?? $attrs['questionId'] ) ] = $section;
 				}
-				$result[ (int) ( $attrs['questionId'] ?? 0 ) ] = $pending;
-				$pending                                       = '';
+				$result[ (int) ( $attrs['placementId'] ?? $attrs['questionId'] ?? 0 ) ] = $pending;
+				$pending = '';
 				continue;
 			}
 			if ( PaperBlocks::HEADER === $name ) {

@@ -79,6 +79,22 @@ $row = $state_row();
 ok($row && $row['policy'] === 'evidence' && $row['level'] === 'proficient' && (int) $row['evidence_count'] === 3 && (int) $row['scored'] === 3 && (float) $row['mastery'] > 0, 'The unified state row is wrong: ' . wp_json_encode($row));
 ok((float) $row['accuracy'] === 1.0, 'The accuracy was not stored');
 $snapshot = Snapshot::student($learner, [$skill, $skill + 1000000]);
+$state_reads = 0;
+$count_reads = static function ($sql) use (&$state_reads) {
+    if (stripos(ltrim($sql), 'SELECT') === 0 && strpos($sql, Schema::table('student_skill_state')) !== false) {
+        ++$state_reads;
+    }
+    return $sql;
+};
+add_filter('query', $count_reads);
+try {
+    $matrix = \OhMyLMS\Skills\ReportData::matrix([$learner], [], 0, [$skill]);
+} finally {
+    remove_filter('query', $count_reads);
+}
+$cells = (array) $matrix['students'][0]['skills'];
+ok($state_reads === 1, 'Class report must read learner state exactly once.');
+ok($cells[$skill]['display'] === $snapshot[$skill]['key'] && $cells[$skill]['label'] === $snapshot[$skill]['label'] && $cells[$skill]['evidence'] === 3, 'Teacher and learner views disagree.');
 ok($snapshot[$skill]['key'] === 'proficient' && $snapshot[$skill]['policy'] === 'evidence' && $snapshot[$skill + 1000000]['key'] === 'not-started', 'The snapshot is wrong: ' . wp_json_encode($snapshot));
 ok(Snapshot::counts($learner)['proficient'] === 1 && Snapshot::started_terms($learner) === [$skill], 'The counts and started skills are wrong');
 $skills = Snapshot::skills($learner);
@@ -228,6 +244,93 @@ ok(status_of(call('POST', 'reports/skills/students/' . $learner . '/insight', ['
 ok(status_of(call('POST', 'reports/skills/students/' . $learner . '/insight', ['audience' => 'nonsense'])) === 400, 'An unknown audience was accepted by the route');
 ok(call('GET', 'reports/skills/students/' . $learner)->get_data()['insights'] === true, 'The report does not say notes are available');
 remove_all_filters('pre_http_request');
+
+// A report cannot drain a class backlog. Interrupt the worker after a small
+// batch and resume through the scheduled hook, using only synthetic grades.
+delete_option(Settings::OPTION);
+Evidence::process(500);
+$batch_ids = [];
+$started_at = microtime(true);
+foreach (range(1, 100) as $i) {
+    $batch_ids[] = GradeEvents::record([
+        'source_type' => 'quiz', 'source_id' => $base + 100 + $i, 'item_id' => 10000 + $i,
+        'student_id' => $learner, 'question_id' => $question, 'version_id' => $version,
+        'awarded' => 1, 'max_marks' => 1, 'fraction' => 1, 'correct' => 1, 'grader' => 'auto', 'reason' => 'submitted',
+    ]);
+}
+$batch_list = implode(',', array_map('intval', $batch_ids));
+$outbox = Schema::table('evidence_outbox');
+$pending = static function () use ($wpdb, $outbox, $batch_list) {
+    return (int) $wpdb->get_var("SELECT COUNT(*) FROM $outbox WHERE grade_event_id IN ($batch_list) AND status='pending'");
+};
+$metrics = [];
+$collect = static function ($sample) use (&$metrics) { $metrics[] = $sample; };
+add_action('ohmylms_evidence_batch_metrics', $collect);
+try {
+    \OhMyLMS\Skills\ReportData::matrix([$learner], [], 0, [$skill]);
+    ok($pending() === 100 && !$metrics, 'Reading the matrix processed queued events.');
+    ok(Evidence::process(17) === 17 && $pending() === 83, 'Worker ignored the batch boundary.');
+    do_action('ohmylms_process_evidence');
+    ok($pending() === 0 && array_sum(array_column($metrics, 'errors')) === 0, 'Scheduled recovery failed.');
+    ok(array_sum(array_column($metrics, 'processed')) === 100, 'Worker metrics lost or duplicated events.');
+    do_action('ohmylms_process_evidence');
+    $evidence_table = Schema::table('skill_evidence');
+    $counts = $wpdb->get_row("SELECT COUNT(*) AS total, COUNT(DISTINCT grade_event_id) AS events FROM $evidence_table WHERE grade_event_id IN ($batch_list) AND term_id=" . (int) $skill, ARRAY_A);
+    ok((int) $counts['total'] === 100 && (int) $counts['events'] === 100, 'Missing or duplicate skill evidence after restart.');
+    $fresh = \OhMyLMS\Skills\ReportData::matrix([$learner], [], 0, [$skill]);
+    $cells = (array) $fresh['students'][0]['skills'];
+    ok($cells[$skill]['display'] === Snapshot::student($learner, [$skill])[$skill]['key'], 'Skill views diverged after recovery.');
+    $recovery = microtime(true) - $started_at;
+} finally {
+    remove_action('ohmylms_evidence_batch_metrics', $collect);
+}
+
+// Large teacher report. The number of database reads must stay bounded as
+// the list grows. Include the measured run in the CI suite summary.
+$sample_terms = [$skill];
+foreach (range(1, 99) as $n) {
+    $term = wp_insert_term("Report $run $n", Taxonomy::NAME);
+    ok(!is_wp_error($term), 'Report fixture creation failed.');
+    $id = (int) $term['term_id'];
+    $fixture['terms'][] = [$id, Taxonomy::NAME];
+    $sample_terms[] = $id;
+    update_term_meta($id, '_ohmylms_skill_code', "M$n");
+}
+$baseline_queries = $wpdb->num_queries;
+$baseline_start = hrtime(true);
+$baseline_skills = array_map([Taxonomy::class, 'describe'], $sample_terms);
+$baseline_ms = (hrtime(true) - $baseline_start) / 1000000;
+$baseline_queries = $wpdb->num_queries - $baseline_queries;
+$summary = [sprintf('prior metadata alone %.2f ms %d SQL', $baseline_ms, $baseline_queries)];
+foreach (['cold', 'warm'] as $mode) {
+    $samples = [];
+    $queries = [];
+    foreach (range(1, 30) as $iteration) {
+        if ($mode === 'cold') {
+            foreach ($sample_terms as $id) {
+                wp_cache_delete($id, 'terms');
+                wp_cache_delete($id, 'term_meta');
+            }
+        }
+        $before = $wpdb->num_queries;
+        $start = hrtime(true);
+        $report = \OhMyLMS\Skills\ReportData::matrix([$learner], [], 0, $sample_terms);
+        $samples[] = (hrtime(true) - $start) / 1000000;
+        $queries[] = $wpdb->num_queries - $before;
+        ok(count($report['skills']) === 100 && in_array('M99', array_column($report['skills'], 'code'), true), 'Report dropped skill metadata.');
+    }
+    sort($samples);
+    ok(max($queries) < 15, 'Per-skill queries detected: ' . max($queries));
+    $summary[] = sprintf('%s %.2f/%.2f ms %d SQL', $mode, ($samples[14] + $samples[15]) / 2, $samples[28], max($queries));
+}
+$actual_skills = array_column($report['skills'], null, 'id');
+foreach ($baseline_skills as $previous_skill) {
+    $actual_skill = $actual_skills[$previous_skill['id']];
+    ok($actual_skill['name'] === $previous_skill['name'] && $actual_skill['code'] === $previous_skill['code'], 'Skill labels changed in the optimized report.');
+}
+register_shutdown_function(static function () use ($summary, $recovery) {
+    printf("Report median/p95 %s. 100 grades %.3f s.\n", implode(', ', $summary), $recovery);
+});
 
 // ---- Rebuilding from the evidence ----
 $processed = Evidence::rebuild($learner);

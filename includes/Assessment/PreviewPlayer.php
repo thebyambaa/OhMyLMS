@@ -123,6 +123,7 @@ final class PreviewPlayer {
 				'snapshots' => $snapshots,
 				'settings'  => array_merge( (array) $quiz->get_settings(), AssessmentSettings::frozen( $id ), array( 'paper_content' => \OhMyLMS\Quiz\PaperPresentation::content( $id ) ) ),
 			);
+			$snapshots          = RevisionPublisher::with_repeats( $id, $snapshots, $saved['settings'] );
 			$saved['snapshots'] = RevisionPublisher::order_slots( $snapshots, $saved['settings'] );
 			// Keep the teacher's layout comparison local to this authenticated preview session.
 			$layout = isset( $_GET['preview_layout'] ) && is_string( $_GET['preview_layout'] ) ? sanitize_key( wp_unslash( $_GET['preview_layout'] ) ) : '';

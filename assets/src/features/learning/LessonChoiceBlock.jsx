@@ -14,6 +14,7 @@ import {
 	Spinner,
 	ToolbarGroup,
 	ToolbarButton,
+	TextControl,
 } from '@wordpress/components';
 import {
 	QUESTION_BLOCK_TYPES,
@@ -83,6 +84,8 @@ function QuestionFieldsSlot( { paper, children } ) {
  * @property {number} questionId          Bank question ID, 0 until the draft is first saved.
  * @property {string} uuid                Question UUID.
  * @property {string} delivery            `inline`, `quiz` or `bank`.
+ * @property {number} [placementId]       Stable answer key for a linked repeat.
+ * @property {number} [placementMarks]    Marks for this placement only.
  * @property {string} [initialType]       Type chosen in the assessment inserter.
  * @property {number} [authoringRevision] Counts private writes so the next document save carries them.
  */
@@ -653,6 +656,39 @@ function LessonChoiceEdit( {
 			<NativeSaveGuard dirty={ dirty } busy={ busy } />
 			<BlockControls>
 				<ToolbarGroup>
+					{ quiz && ! standalone && attributes.questionId > 0 && (
+						<ToolbarButton
+							icon="controls-repeat"
+							label={ __( 'Repeat question', 'ohmylms' ) }
+							disabled={ busy || dirty || coreSaving }
+							onClick={ () => {
+								const editor = select( 'core/block-editor' );
+								// Exact integer in [2^40, 2^41), outside normal post IDs.
+								const random = window.crypto.getRandomValues(
+									new Uint32Array( 2 )
+								);
+								const placementId =
+									2 ** 40 +
+									( random[ 0 ] % 256 ) * 2 ** 32 +
+									random[ 1 ];
+								insertBlock(
+									createBlock(
+										'ohmylms/quiz-question-reference',
+										{
+											questionId: attributes.questionId,
+											placementId,
+											placementMarks:
+												Number( printed.marks ) || 1,
+											delivery: 'quiz',
+										}
+									),
+									editor.getBlockIndex( clientId ) + 1,
+									editor.getBlockRootClientId( clientId ) ||
+										''
+								);
+							} }
+						/>
+					) }
 					<ToolbarButton
 						icon="undo"
 						label={ __( 'Undo question edit', 'ohmylms' ) }
@@ -771,6 +807,64 @@ registerMultipleChoiceBlock( LessonChoiceEdit );
  */
 function QuizQuestionReferenceEdit( props ) {
 	const blockProps = useBlockProps();
+	const { attributes, setAttributes } = props;
+	const { selectBlock } = useDispatch( 'core/block-editor' );
+	const source = useSelect(
+		( getStore ) => {
+			if ( ! attributes.placementId ) {
+				return null;
+			}
+			const editor = getStore( 'core/block-editor' );
+			return editor
+				.getClientIdsWithDescendants()
+				.find( ( /** @type {string} */ id ) => {
+					const other = editor.getBlockAttributes( id );
+					return (
+						other?.questionId === attributes.questionId &&
+						! other.placementId
+					);
+				} );
+		},
+		[ attributes.placementId, attributes.questionId ]
+	);
+	if ( attributes.placementId ) {
+		return (
+			<div { ...blockProps }>
+				<strong>{ __( 'Repeated question', 'ohmylms' ) }</strong>
+				{ source ? (
+					<button
+						type="button"
+						className="components-button is-link"
+						onClick={ () => selectBlock( source ) }
+					>
+						{ __( 'Edit shared question', 'ohmylms' ) }
+					</button>
+				) : (
+					<p role="alert">
+						{ __(
+							'Restore the original question or remove this repeat.',
+							'ohmylms'
+						) }
+					</p>
+				) }
+				<TextControl
+					type="number"
+					min={ 0 }
+					max={ 99999999 }
+					step={ 0.0001 }
+					label={ __( 'Marks for this placement', 'ohmylms' ) }
+					help={ __(
+						'The wording and answer key are shared. Students answer each occurrence separately.',
+						'ohmylms'
+					) }
+					value={ attributes.placementMarks ?? 1 }
+					onChange={ ( value ) =>
+						setAttributes( { placementMarks: Number( value ) } )
+					}
+				/>
+			</div>
+		);
+	}
 	return (
 		<div { ...blockProps }>
 			<LessonChoiceEdit { ...props } />
@@ -786,6 +880,8 @@ if ( ! getBlockType( 'ohmylms/quiz-question-reference' ) ) {
 		icon: 'welcome-learn-more',
 		attributes: {
 			questionId: { type: 'integer', default: 0 },
+			placementId: { type: 'integer' },
+			placementMarks: { type: 'number' },
 			authoringRevision: { type: 'integer', default: 0 },
 			delivery: { type: 'string', default: 'quiz' },
 			uuid: { type: 'string', default: '' },

@@ -9,7 +9,11 @@ import { createBlock } from '@wordpress/blocks';
 import { Button, Dropdown } from '@wordpress/components';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { observeCanvas, usePaperView } from '../paper/public.mjs';
-import { focusQuizCanvas, quizQuestions } from './quizWorkspace.mjs';
+import {
+	focusQuizCanvas,
+	quizQuestionIds,
+	quizQuestions,
+} from './quizWorkspace.mjs';
 
 /**
  * Name a question in the navigator by the start of its statement, with its type and marks under
@@ -78,9 +82,7 @@ export function QuestionNavigator( { onAdd } ) {
 	const { ids, selected } = useSelect( ( getStore ) => {
 		const editor = getStore( 'core/block-editor' );
 		return {
-			ids: quizQuestions( editor.getBlocks() ).map(
-				( block ) => block.clientId
-			),
+			ids: quizQuestionIds( editor.getBlocks() ),
 			selected: editor.getSelectedBlockClientId(),
 		};
 	}, [] );

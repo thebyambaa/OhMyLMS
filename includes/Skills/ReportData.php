@@ -10,7 +10,6 @@
 namespace OhMyLMS\Skills;
 
 use OhMyLMS\Performance\Levels;
-use OhMyLMS\Performance\Snapshot;
 
 use OhMyLMS\Assessment\Schema;
 use OhMyLMS\Learning\Catalog;
@@ -78,11 +77,11 @@ final class ReportData {
 				$terms[] = (int) ( $outcome['term_id'] ?? 0 );
 			}
 		}
-		$unit_ids = array_column( $units, 'id' );
+		$unit_ids = array_fill_keys( array_column( $units, 'id' ), true );
 		$map      = array_filter(
 			$map,
 			static function ( $chapter ) use ( $unit_ids ) {
-				return in_array( (int) $chapter, $unit_ids, true );
+				return isset( $unit_ids[ (int) $chapter ] );
 			}
 		);
 		return array(
@@ -127,39 +126,51 @@ final class ReportData {
 		foreach ( array_merge( $extra, $context['terms'] ) as $term ) {
 			$skills[ (int) $term ] = true;
 		}
-		$described = array_values( array_filter( array_map( array( Taxonomy::class, 'describe' ), array_keys( $skills ) ) ) );
-		usort(
-			$described,
+		// The matrix needs names and codes only. Full descriptions load linked
+		// content, objectives and translations for every skill.
+		$ids   = UnitReport::filter( array_keys( $skills ), $context['map'], $chapter );
+		$by_id = array();
+		if ( $ids ) {
+			_prime_term_caches( $ids, true );
+			foreach ( $ids as $id ) {
+				$term = get_term( $id, Taxonomy::NAME );
+				if ( $term && ! is_wp_error( $term ) ) {
+					$by_id[ $id ] = array(
+						'name' => Taxonomy::plain( $term->name ),
+						'code' => (string) get_term_meta( $id, '_ohmylms_skill_code', true ),
+					);
+				}
+			}
+		}
+		uasort(
+			$by_id,
 			static function ( $left, $right ) {
 				return strcmp( $left['name'], $right['name'] );
 			}
 		);
-		$by_id = array();
-		foreach ( $described as $skill ) {
-			$by_id[ $skill['id'] ] = $skill;
+		$term_ids       = array_keys( $by_id );
+		$groups         = UnitReport::group( $term_ids, $context['map'], $context['units'], __( 'Other skills', 'ohmylms' ) );
+		$learners       = array();
+		$levels         = array();
+		$display_levels = array();
+		foreach ( Levels::SCALE as $key ) {
+			$display_levels[ $key ] = Levels::label( $key );
 		}
-		$term_ids = UnitReport::filter( array_keys( $by_id ), $context['map'], $chapter );
-		$groups   = UnitReport::group( $term_ids, $context['map'], $context['units'], __( 'Other skills', 'ohmylms' ) );
-		$learners = array();
-		$levels   = array();
-		$displays = Snapshot::students( array_map( 'intval', $students ), $term_ids );
+		// The evidence query already read the same stored level as Snapshot.
+		// A second read here could mix evidence from two different grades.
+		if ( $students ) {
+			cache_users( array_map( 'intval', $students ) );
+		}
 		foreach ( $students as $id ) {
-			$user    = get_userdata( $id );
-			$display = $displays[ (int) $id ] ?? array();
-			$cells   = array();
+			$user  = get_userdata( $id );
+			$cells = array();
 			foreach ( $term_ids as $term ) {
-				$key               = $display[ $term ]['key'] ?? 'not-started';
+				$key               = $rows[ $id ][ $term ]['level'] ?? 'not-started';
 				$levels[ $term ][] = $key;
-				if ( isset( $rows[ $id ][ $term ] ) || 'not-started' !== $key ) {
-					$cells[ $term ] = ( $rows[ $id ][ $term ] ?? array(
-						'level'               => 'not-started',
-						'review_due'          => false,
-						'evidence'            => 0,
-						'independent_correct' => 0,
-						'families'            => 0,
-					) ) + array(
+				if ( isset( $rows[ $id ][ $term ] ) ) {
+					$cells[ $term ] = $rows[ $id ][ $term ] + array(
 						'display' => $key,
-						'label'   => Levels::label( $key ),
+						'label'   => $display_levels[ $key ] ?? Levels::label( $key ),
 					);
 				}
 			}
@@ -178,10 +189,6 @@ final class ReportData {
 		$average = array();
 		foreach ( $term_ids as $term ) {
 			$average[ $term ] = UnitReport::average( $levels[ $term ] ?? array() );
-		}
-		$display_levels = array();
-		foreach ( Levels::SCALE as $key ) {
-			$display_levels[ $key ] = Levels::label( $key );
 		}
 		return array(
 			'skills'         => array_map(

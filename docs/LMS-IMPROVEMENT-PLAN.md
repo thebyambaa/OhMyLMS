@@ -4,6 +4,24 @@
 
 ## Implementation status and development policy
 
+### Where to start
+
+- Teachers can follow [Make your first exam](GUTENBERG-AUTHORING.md#make-your-first-exam).
+- Developers can run `php tests/php/assessment-foundation-unit.php` to check marks, section order, page breaks and saved randomisation seeds without a database.
+- Run `php tools/benchmark-attempt-order.php` to compare the original and current shuffle across 30 seeds. On PHP 8.4.10 locally, median time for 38 slots fell from 138.6 to 17.4 microseconds. This measures the shuffle only.
+- The disposable WordPress assessment suite exercises the teacher report with 100 skills, verifies learner parity, and drains 100 synthetic grade events in two batches. Its cold and warm results refer to term and term metadata caches. The previous metadata query count isolates the cost of full skill descriptions. It does not measure a complete page.
+- Operators can inspect **Tools → Site Health** for overdue skill updates. The optional `ohmylms_evidence_batch_metrics` action receives elapsed milliseconds, lock contention, processed and failed attempt counts, and first pending event age. It sends no data off site. Confirm the host runs WordPress cron even without visits.
+
+### Boundaries
+
+The [disposable WordPress run](https://github.com/thebyambaa/OhMyLMS/actions/runs/50576122352) used one synthetic learner and 100 skills. The old metadata step alone took 795 SQL statements and 337.52 ms in one sample. The new report took at most three statements with term caches cleared and one with warm caches. Over 30 runs each, median and p95 were 2.80 and 3.00 ms cold, 1.00 and 1.10 ms warm. The interrupted 100-grade batch recovered in 0.895 seconds with the scheduler hook invoked directly. These are fixture results. Production traffic, host cron delays and browser rendering were outside the test.
+
+Run `node tools/benchmark-quiz-navigation.mjs` to measure the 38-question navigation selector on both unchanged and replaced block arrays. On Node 25.2.1, the median went from 4.39 to 0.035 microseconds for the same array and 4.17 to 1.22 microseconds when replaced. This excludes rendering and network time.
+
+The matrix uses one evidence read for both level and counts. It loads only the name and code of each visible skill. The full skill detail page still loads objectives and related content. Existing published attempts keep their original order. Linked repeats share a bank version. Each repeat stores a stable numeric placement key and marks on its reference block. The original keeps its question ID as the response key. The frozen item uses the placement key for response storage and the bank ID for skill evidence.
+
+The prior review below is historical. Site-wide speed, scheduler latency under real traffic, physical tablet input and concurrent submissions require separate measurements. A local sorting benchmark cannot establish a site-wide speedup.
+
 The site is disposable development infrastructure. Use synthetic fixtures and clean installations. No customer database migration is required for this test site. Before a public release, define supported schema versions, API stability and migration guarantees. Retain permissions, isolated answer keys and frozen attempts as functional requirements even in development.
 
 The review below records the original baseline. This status supersedes its proposed profile migration and its initial test results.
@@ -12,7 +30,7 @@ The review below records the original baseline. This status supersedes its propo
 | --- | --- | --- |
 | Boundaries and delivery cost | Public eligibility hook, lazy diagram popup, shared canvas observer. The admin editor chunk measured 28,243 bytes gzip against the existing 29,000 limit. | Reconfirm generated assets and browser interactions on desktop and tablet. Measure page transfers separately. |
 | Exam eligibility | Removed the six presets and their selector. Scored extension types can opt in. Existing draft profile restrictions no longer apply. | Check editor, bank and publication against the same optional extension. |
-| Sections | Preview and revision publication share order, breaks, headings and mark overrides. Explicit section membership wins over a heading for digital slots. | Verify printed and digital layouts with a real saved fixture. Question IDs still key membership. Repeated placements need a separate identity design. |
+| Sections | Preview and revision publication share order, breaks, headings and mark overrides. Explicit section membership wins over a heading for digital slots. | Verify printed and digital layouts with a real saved fixture. Verify linked repeats against all external export formats. |
 | Progress | Removed six global queue drains from skill report requests. WordPress Site Health checks for failed and overdue work. Grading shutdown processing and WP-Cron remain active. | Measure freshness and recovery under backlog before changing other readers. |
 | Database and fixtures | Offline checks cover 21 assessment table definitions, key deduplication constraints and a synthetic 38-question placement fixture. | Run a fresh WordPress install in an isolated environment with outbound telemetry disabled. Verify installed columns and indexes, activation twice, fixture creation, grading and cleanup. No site database export is needed. |
 

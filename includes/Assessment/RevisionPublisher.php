@@ -107,8 +107,11 @@ final class RevisionPublisher {
 			);
 			$total  += $marks;
 		}
-		$slots = self::order_slots( $slots, $raw );
-		$pools = Pools::slots_for( $quiz_id, count( $slots ) );
+		$raw['paper_content'] = $settings['paper_content'];
+		$slots                = self::with_repeats( $quiz_id, $slots, $raw );
+		$total                = array_sum( array_column( $slots, 'marks' ) );
+		$slots                = self::order_slots( $slots, $raw );
+		$pools                = Pools::slots_for( $quiz_id, count( $slots ) );
 		if ( is_wp_error( $pools ) ) {
 			return $pools; }
 		foreach ( $pools as $pool_slot ) {
@@ -218,6 +221,64 @@ final class RevisionPublisher {
 	}
 
 	/**
+	 * Expand only authorized sources. The placement key identifies a response
+	 * within this quiz. Its version still belongs to the original bank question.
+	 *
+	 * @param int   $quiz_id Quiz ID.
+	 * @param array $slots Frozen slots or preview snapshots.
+	 * @param array $settings Settings including section marks.
+	 * @return array
+	 */
+	public static function with_repeats( $quiz_id, array $slots, array &$settings ) {
+		$content = (string) get_post_field( 'post_content', $quiz_id, 'raw' );
+		if ( false === strpos( $content, '"placementId"' ) ) {
+			return $slots;
+		}
+		$sources = array_column( $slots, null, 'question_id' );
+		$ordered = array();
+		$visit   = static function ( $blocks ) use ( &$visit, &$ordered, &$settings, $sources ) {
+			foreach ( $blocks as $block ) {
+				if ( ! \OhMyLMS\Learning\NativeQuizEditor::is_question( $block ) ) {
+					if ( ! empty( $block['innerBlocks'] ) ) {
+						$visit( $block['innerBlocks'] );
+					}
+					continue;
+				}
+				$attrs = $block['attrs'];
+				$id    = (int) ( $attrs['questionId'] ?? 0 );
+				if ( ! isset( $sources[ $id ] ) ) {
+					continue;
+				}
+				$key = $attrs['placementId'] ?? $id;
+				if ( $key === $id ) {
+					$ordered[ $id ] = $sources[ $id ];
+					continue;
+				}
+				if ( ! is_int( $key ) || $key < 1099511627776 || $key >= 2199023255552 || isset( $sources[ $key ] ) || isset( $ordered[ $key ] ) ) {
+					continue;
+				}
+				$copy                = $sources[ $id ];
+				$copy['question_id'] = $key;
+				$marks               = (float) $attrs['placementMarks'];
+				if ( isset( $copy['slot_no'] ) ) {
+					$copy['marks']   = $marks;
+					$copy['section'] = $settings['paper_content']['sections'][ $key ] ?? '';
+				}
+				$settings['slot_marks'][ $key ] = $marks;
+				$ordered[ $key ]                = $copy;
+			}
+		};
+		$visit( parse_blocks( $content ) );
+		$result = array_values( $ordered + $sources );
+		foreach ( $result as $index => &$slot ) {
+			if ( isset( $slot['slot_no'] ) ) {
+				$slot['slot_no'] = $index + 1;
+			}
+		}
+		return $result;
+	}
+
+	/**
 	 * Order preview and published slots identically, including page breaks.
 	 *
 	 * @param array $slots    Ordered question placements.
@@ -225,40 +286,38 @@ final class RevisionPublisher {
 	 * @return array
 	 */
 	public static function order_slots( array $slots, array $settings ) {
-		// Sections order the paper: unsectioned questions first, then each section in turn.
-		$section_order = array();
+		// Group once, retaining document order even when question IDs repeat.
+		$membership = array();
+		$breaks     = array();
 		foreach ( (array) ( $settings['sections'] ?? array() ) as $index => $section ) {
 			foreach ( (array) ( $section['questions'] ?? array() ) as $question_id ) {
-				$section_order[ (int) $question_id ] = $index + 1; }
-		}
-		if ( $section_order ) {
-			$position = array_flip( array_column( $slots, 'question_id' ) );
-			usort(
-				$slots,
-				static function ( $left, $right ) use ( $section_order, $position ) {
-					return array( $section_order[ $left['question_id'] ] ?? 0, $position[ $left['question_id'] ] ) <=> array( $section_order[ $right['question_id'] ] ?? 0, $position[ $right['question_id'] ] );
-				}
-			);
-			foreach ( $slots as $index => &$slot ) {
-				$slot['slot_no'] = $index + 1; }
-			unset( $slot );
-			// Page breaks: a section marked "new page" starts a new page of the paper.
-			$breaks = array();
-			foreach ( (array) ( $settings['sections'] ?? array() ) as $index => $section ) {
-				if ( ! empty( $section['new_page'] ) ) {
-					$breaks[ $index + 1 ] = true; }
+				$membership[ (int) $question_id ] = $index + 1;
 			}
-			if ( $breaks ) {
-				$page     = 1;
-				$previous = null;
-				foreach ( $slots as $index => &$slot ) {
-					$current = $section_order[ $slot['question_id'] ] ?? 0;
-					if ( $index > 0 && $current !== $previous && isset( $breaks[ $current ] ) ) {
-						++$page; }
+			if ( ! empty( $section['new_page'] ) ) {
+				$breaks[ $index + 1 ] = true;
+			}
+		}
+		if ( ! $membership ) {
+			return $slots;
+		}
+
+		$groups = array();
+		foreach ( $slots as $slot ) {
+			$groups[ $membership[ $slot['question_id'] ] ?? 0 ][] = $slot;
+		}
+		ksort( $groups, SORT_NUMERIC );
+		$slots = array();
+		$page  = 1;
+		foreach ( $groups as $section => $group ) {
+			if ( $slots && isset( $breaks[ $section ] ) ) {
+				++$page;
+			}
+			foreach ( $group as $slot ) {
+				$slot['slot_no'] = count( $slots ) + 1;
+				if ( $breaks ) {
 					$slot['page'] = $page;
-					$previous     = $current;
 				}
-				unset( $slot );
+				$slots[] = $slot;
 			}
 		}
 		return $slots;
@@ -274,8 +333,10 @@ final class RevisionPublisher {
 		foreach ( (array) ( $settings['sections'] ?? array() ) as $section ) {
 			if ( ! is_array( $section ) ) {
 				continue; }
+			$title = sanitize_text_field( (string) ( $section['title'] ?? '' ) );
 			foreach ( (array) ( $section['questions'] ?? array() ) as $question_id ) {
-				$by_question[ (int) $question_id ] = sanitize_text_field( (string) ( $section['title'] ?? '' ) ); }
+				$by_question[ (int) $question_id ] = $title;
+			}
 			foreach ( (array) ( $section['marks'] ?? array() ) as $question_id => $value ) {
 				if ( is_numeric( $value ) ) {
 					$marks[ (int) $question_id ] = (float) $value; }

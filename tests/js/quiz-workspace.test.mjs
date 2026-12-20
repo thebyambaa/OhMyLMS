@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
 import {
 	focusQuizCanvas,
+	quizQuestionIds,
 	quizQuestions,
 } from '../../assets/src/features/learning/quizWorkspace.mjs';
 
@@ -23,6 +24,18 @@ test( 'quiz navigation preserves nested document order and original placements',
 	];
 	assert.deepEqual( quizQuestions( blocks ), [ first, nested, last ] );
 	assert.equal( blocks[ 1 ].innerBlocks[ 0 ], nested );
+	const ids = quizQuestionIds( blocks );
+	assert.equal( quizQuestionIds( blocks ), ids );
+	assert.equal( quizQuestions( blocks ), quizQuestions( blocks ) );
+	const moved = [ last, blocks[ 1 ], first ];
+	assert.deepEqual( quizQuestionIds( moved ), [ 'last', 'nested', 'first' ] );
+	const edited = { ...nested, attributes: { questionId: 42 } };
+	const next = [
+		{ ...blocks[ 1 ], innerBlocks: [ edited, question( 'new' ) ] },
+	];
+	assert.equal( quizQuestions( next )[ 0 ], edited );
+	assert.deepEqual( quizQuestionIds( next ), [ 'nested', 'new' ] );
+	assert.deepEqual( quizQuestionIds( blocks ), [ 'first', 'nested', 'last' ] );
 } );
 
 test( 'focus retains nested question inputs and ancestors, then restores the full document', async () => {
