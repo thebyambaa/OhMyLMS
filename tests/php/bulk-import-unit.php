@@ -35,6 +35,12 @@ function is_wp_error( $thing ) {
 }
 use OhMyLMS\QuestionBank\BulkImport as B;
 
+$one = '{"question":"Plot","type":"build-chart","settings":{"values":{"a":0,"b":3}}}';
+check( B::parse( $one )[0]['settings']['values']['a'] === 0, 'Single visual question preserves zero' );
+check( B::parse( $one . "\r\n\r\n" . $one ) === B::parse( '[' . $one . ',' . $one . ']' ), 'JSON Lines and arrays agree' );
+check( is_wp_error( B::parse( $one . "\n{broken" ) ), 'Reject incomplete batches' );
+check( is_wp_error( B::parse( $one . "\n[]" ) ), 'Reject nested lists in JSON Lines' );
+
 $known = static function ( $type ) {
 	return in_array( $type, array( 'single-choice', 'multiple-choice', 'true-false', 'short-text', 'numerical', 'fill-in-the-blank', 'expression', 'structured' ), true );
 };

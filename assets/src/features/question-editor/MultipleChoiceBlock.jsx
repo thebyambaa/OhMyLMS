@@ -31,7 +31,7 @@ import { QuestionTypeMenu } from './QuestionTypeMenu';
 import { VariableChips, variableNames } from './VariableChips';
 import { insertIntoStatement } from './formulaInput.mjs';
 import { VisualPreview } from './VisualEditors';
-import { canDrawAnswer, visualAnswer } from './visualAnswer.mjs';
+import { canDrawAnswer } from './visualAnswer.mjs';
 import { QuestionLivePreview } from './QuestionLivePreview';
 import { QuestionSourceSwitch } from './QuestionSourceSwitch';
 import { variantSettings } from './variantSettings.mjs';
@@ -321,7 +321,10 @@ export function MultipleChoiceFields( {
 												question.settings
 											) &&
 											window.OhMyLMSInteractive && (
-												<AnswerCanvas
+												<VisualPreview
+													type={
+														question.settings.type
+													}
 													settings={
 														question.settings
 													}
@@ -646,43 +649,4 @@ export function registerMultipleChoiceBlock( LessonEdit ) {
 		edit: Edit,
 		save: () => null,
 	} );
-}
-
-/** @param {{settings:Data,onApply:OnPatch}} props Widget authoring. */
-function AnswerCanvas( { settings, onApply } ) {
-	const holder = useRef( /** @type {HTMLDivElement|null} */ ( null ) );
-	const [ message, setMessage ] = useState( '' );
-	const apply = () => {
-		const fields = Object.fromEntries(
-			Array.from(
-				holder.current?.querySelectorAll( 'input[data-answer-key]' ) ||
-					[],
-				( input ) => [
-					input.getAttribute( 'data-answer-key' ),
-					/** @type {HTMLInputElement} */ ( input ).value,
-				]
-			)
-		);
-		const patch = visualAnswer( settings, fields );
-		if ( patch ) {
-			onApply( patch );
-		}
-		setMessage(
-			patch
-				? __( 'Correct answer updated.', 'ohmylms' )
-				: __(
-						'Complete the interaction first, or enter the answer below.',
-						'ohmylms'
-					)
-		);
-	};
-	return (
-		<div ref={ holder } className="ohmylms-answer-canvas">
-			<VisualPreview type={ settings.type } settings={ settings } />
-			<Button variant="secondary" size="small" onClick={ apply }>
-				{ __( 'Use as correct answer', 'ohmylms' ) }
-			</Button>
-			<span role="status">{ message }</span>
-		</div>
-	);
 }

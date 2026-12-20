@@ -10,3 +10,9 @@ Keep Gutenberg responsible for navigation, placement, undo and saving. Use one s
 6. Check every type in a quiz and exam with keyboard and touch. Compare Try with Student preview, verify undo and reload, test repeated bank placements, and check that private keys and editor dependencies stay out of student delivery.
 
 New types should reuse the learner interaction, provide an accessible editing fallback and test the mapping from response to answer key separately from grading. Never infer a unique solution for an open-ended question.
+
+## Two-way controls
+
+In Edit, move a bar, slider, clock hand, point or interval endpoint to set the key. The height, time or coordinate fields update immediately. Entering a value redraws the widget. The same rule applies to shading, blocks and money. Use the left and right bar controls to reorder categories with their values. Use Try for a temporary learner response. Formula-driven questions retain their field editors.
+
+Select a pin on a labeling or hotspot image and drag it with a mouse or touch. Arrow keys move one percentage point, Shift plus an arrow moves five, and Escape deselects. The controls under the image allow precise adjustments. Double-click a labeling pin to edit its text. Picture labels and distractors remain available below the diagram.

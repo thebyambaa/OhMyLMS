@@ -1,3 +1,4 @@
+import { visualAnswer, widgetAnswer } from './visualAnswer.mjs';
 import {
 	createElement,
 	Fragment,
@@ -447,6 +448,14 @@ export function MakeAmountEditor( { value, onChange } ) {
 export function BuildChartEditor( { value, onChange } ) {
 	/** @type {Data[]} */
 	const categories = value.categories || [];
+	const moveBar = (
+		/** @type {number} */ index,
+		/** @type {number} */ offset
+	) => {
+		const next = [ ...categories ];
+		next.splice( index + offset, 0, ...next.splice( index, 1 ) );
+		onChange( { categories: next } );
+	};
 	const setCategory = (
 		/** @type {string} */ id,
 		/** @type {Data} */ patch
@@ -530,6 +539,20 @@ export function BuildChartEditor( { value, onChange } ) {
 								} )
 						) }
 					/>
+					<div style={ { display: 'flex' } }>
+						<Button
+							icon="arrow-left-alt2"
+							label={ __( 'Move bar left', 'ohmylms' ) }
+							disabled={ ! index }
+							onClick={ () => moveBar( index, -1 ) }
+						/>
+						<Button
+							icon="arrow-right-alt2"
+							label={ __( 'Move bar right', 'ohmylms' ) }
+							disabled={ index === categories.length - 1 }
+							onClick={ () => moveBar( index, 1 ) }
+						/>
+					</div>
 					<Button
 						isDestructive
 						variant="tertiary"
@@ -945,19 +968,39 @@ export function MoveShapeEditor( { value, onChange } ) {
 /**
  * The learner's widget built from the unsaved settings, using the same script learners get.
  * Falls back to a note when the player scripts are not on the page.
- * @param {Object} root0
- * @param {string} root0.type
- * @param {Data}   [root0.settings]
+ * @param {Object}  root0
+ * @param {string}  root0.type
+ * @param {Data}    [root0.settings]
+ * @param {OnPatch} [root0.onApply]  Only supplied for direct authoring.
  */
-export function VisualPreview( { type, settings = {} } ) {
+export function VisualPreview( { type, settings = {}, onApply } ) {
 	const holder = useRef( /** @type {HTMLDivElement|null} */ ( null ) );
 	const signature = JSON.stringify( [ type, settings ] );
+	const echo = useRef( '' );
+	const current = useRef( { settings, onApply } );
+	useEffect( () => {
+		current.current = { settings, onApply };
+	} );
+	const mounted = useRef( { signature: '', id: 0 } );
+	const author = Boolean( onApply );
+	// Preserve the captured pointer when the writer echoes our own patch.
+// External changes (including undo) must recreate the control from its key.
+const revision =
+		mounted.current.id +
+		Number(
+			signature !== mounted.current.signature &&
+				signature !== echo.current
+		);
+	useEffect( () => {
+		mounted.current = { signature, id: revision };
+	} );
 	useEffect( () => {
 		const player = window.OhMyLMSInteractive;
 		const node = holder.current;
 		if ( ! node || ! player ) {
 			return undefined;
 		}
+		echo.current = '';
 		node.textContent = '';
 		const config = {
 			...settings,
@@ -994,10 +1037,106 @@ export function VisualPreview( { type, settings = {} } ) {
 		} catch {
 			node.textContent = '';
 		}
+		const widget = node.querySelector( '[data-ohmylms-interactive]' );
+		if ( ! author || ! widget ) {
+			return () => {
+				node.textContent = '';
+			};
+		}
+		// Restore before listening. Restoring bars emits synchronous change events.
+const initial = widgetAnswer( settings );
+		widget.dispatchEvent(
+			new CustomEvent( 'ohmylms:restore-widget', {
+				detail: initial,
+				cancelable: true,
+			} )
+		);
+		if ( type === 'make-amount' ) {
+			for ( const [ key, count ] of Object.entries( initial ) ) {
+				if (
+					count &&
+					! Array.from(
+						widget.querySelectorAll( '[data-answer-key]' )
+					).some(
+						( input ) =>
+							input.getAttribute( 'data-answer-key' ) === key
+					)
+				) {
+					const input = node.ownerDocument.createElement( 'input' );
+					input.type = 'hidden';
+					input.dataset.answerKey = key;
+					input.value = String( count );
+					widget.appendChild( input );
+				}
+			}
+		}
+		let pending = false;
+		let disposed = false;
+		const change = ( /** @type {Event} */ event ) => {
+			if ( event.target !== widget || pending ) {
+				return;
+			}
+			pending = true;
+			queueMicrotask( () => {
+				pending = false;
+				if ( disposed ) {
+					return;
+				}
+				const fields = Object.fromEntries(
+					Array.from(
+						widget.querySelectorAll( 'input[data-answer-key]' ),
+						( input ) => [
+							input.getAttribute( 'data-answer-key' ),
+							/** @type {HTMLInputElement} */ ( input ).value,
+						]
+					)
+				);
+				const latest = current.current.settings;
+				let patch = visualAnswer( latest, fields );
+				if ( ! Object.keys( fields ).length ) {
+					if ( type === 'shade-model' ) {
+						patch = { answer: 0 };
+					}
+					if ( type === 'make-amount' ) {
+						patch = { target: 0 };
+					}
+				}
+				if ( ! patch ) {
+					return;
+				}
+				if ( type === 'build-chart' && latest.show_table ) {
+					widget
+						.querySelectorAll( 'table td' )
+						.forEach( ( cell, i ) => {
+							const id = latest.categories[ i ]?.id;
+							if ( id !== undefined ) {
+								cell.textContent =
+									String( patch?.values[ id ] ) +
+									( latest.unit ? ' ' + latest.unit : '' );
+							}
+						} );
+				}
+				const next = JSON.stringify( [
+					type,
+					{ ...latest, ...patch },
+				] );
+				if (
+					next === JSON.stringify( [ type, latest ] ) ||
+					next === echo.current
+				) {
+					return;
+				}
+				echo.current = next;
+				current.current.onApply?.( patch );
+			} );
+		};
+		widget.addEventListener( 'change', change );
 		return () => {
+			disposed = true;
+			widget.removeEventListener( 'change', change );
 			node.textContent = '';
 		};
-	}, [ signature ] ); // eslint-disable-line react-hooks/exhaustive-deps
+	}, [ revision, author ] ); // eslint-disable-line react-hooks/exhaustive-deps
 	return (
 		<Fragment>
 			<div ref={ holder } className="ohmylms-visual-preview" />
