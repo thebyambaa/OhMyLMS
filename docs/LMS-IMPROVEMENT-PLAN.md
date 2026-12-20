@@ -14,6 +14,10 @@
 
 ### Boundaries
 
+The [disposable WordPress run](https://github.com/thebyambaa/OhMyLMS/actions/runs/50576122352) used one synthetic learner and 100 skills. The old metadata step alone took 795 SQL statements and 337.52 ms in one sample. The new report took at most three statements with term caches cleared and one with warm caches. Over 30 runs each, median and p95 were 2.80 and 3.00 ms cold, 1.00 and 1.10 ms warm. The interrupted 100-grade batch recovered in 0.895 seconds with the scheduler hook invoked directly. These are fixture results. Production traffic, host cron delays and browser rendering were outside the test.
+
+Run `node tools/benchmark-quiz-navigation.mjs` to measure the 38-question navigation selector on both unchanged and replaced block arrays. On Node 25.2.1, the median went from 4.39 to 0.035 microseconds for the same array and 4.17 to 1.22 microseconds when replaced. This excludes rendering and network time.
+
 The matrix uses one evidence read for both level and counts. It loads only the name and code of each visible skill. The full skill detail page still loads objectives and related content. Existing published attempts keep their original order. Repeated placements retain document order in the sorter, but separate responses to one bank ID still require independent question copies.
 
 The prior review below is historical. Site-wide speed, scheduler latency under real traffic, physical tablet input and concurrent submissions require separate measurements. A local sorting benchmark cannot establish a site-wide speedup.
