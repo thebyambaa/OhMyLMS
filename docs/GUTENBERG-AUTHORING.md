@@ -1,5 +1,19 @@
 # Gutenberg quiz and question authoring
 
+## Make your first exam
+
+1. Open **Add Quiz** and give the draft a title. In **Quiz settings**, choose **Exam** for a formal assessment. Check the time limit, attempts and when students can see feedback.
+2. Choose **Add question or section**. Search for **Numerical** to ask “How much warmer is 21 °C than −12 °C?” Enter **33** as the answer and **°C** as the unit. Set the marks and link the relevant skill.
+3. Add a section before the next group of questions. Use the numbered list to jump between questions. Complete each answer key before previewing.
+4. Choose the student layout in settings and save. Open **Student preview** and try answering a question. The message **Students see Paper** or **Students see Digital** confirms the saved layout.
+
+| What you want | What to choose |
+| --- | --- |
+| Students type or tap answers on an exam sheet | Paper |
+| Students move through the online player | Digital |
+| Check the other layout without changing student settings | Switch layouts inside Student preview. This clears preview answers. |
+| Use the same idea twice with independent marks | Duplicate the question as a separate bank copy. Two references to the same bank ID cannot yet have independent answers. |
+
 Quizzes and reusable questions now use the native WordPress block editor by default. The Content Hub and question bank remain the management screens. Existing quiz bookmarks and course-builder actions resolve to the WordPress editor; IDs and learner routes do not change.
 
 ## Authoring
@@ -8,11 +22,11 @@ Quizzes and reusable questions now use the native WordPress block editor by defa
 
 Quizzes open in a dedicated workspace around the native Gutenberg canvas: a numbered question navigator, **Add question**, **Question bank**, and a **Quiz settings** shortcut. Selecting a question focuses its existing editor without unmounting other question drafts or their save guards. **Title and introduction** shows the non-question content; **Full document layout** restores all blocks for arranging mixed or nested layouts. Move up/down keeps a question in its existing parent container. Duplicate question remains the question editor's independent-bank-copy action.
 
-Exams retain the structured document and paper workspace rather than the focused quiz workspace. Exam content supports online delivery and offline printing; paper view is an authoring/print presentation, not a separate question bank. Existing student preview, numbering, paper sections, page breaks, print controls and assessment settings remain in place.
+Paper and Digital use the same question bank. Sections can organise either layout. Paper also supports page breaks and printing.
 
 Paper view renders every question as printed content, including unselected questions. Selecting a question opens its editing fields in the block sidebar. Online exams use numbered palette buttons with colors, symbols and accessible labels for answered, unanswered, unvisited, marked and current questions. An answered question marked for review retains both indicators.
 
-- **Add Quiz** creates a draft and opens Gutenberg. Add core blocks for introductory content and Ohmylms Question blocks for questions. Drag blocks or use List view to order questions.
+- **Add Quiz** creates a draft and opens Gutenberg. Use the assessment inserter for questions and sections.
 - **New question** and editable bank question links open the standalone question editor. Its single question block is locked in place. The question statement and answers continue to live in the bank; the Gutenberg document is a reference shell, never a second copy of the answer key.
 - The question type selector uses the installed server manifest. Built-in response controls are shared with existing authoring components. Declarative `ohmylms-options` extensions and registered `registerQuestionEditor` components are supported. Missing editors retain their data and show an unavailable-editor message.
 - Complete question edits save automatically. Unfinished or failed saves block document saving and publication. Retry errors explicitly; conflict errors preserve local work for recovery.

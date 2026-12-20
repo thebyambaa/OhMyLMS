@@ -280,10 +280,57 @@ try {
     $fresh = \OhMyLMS\Skills\ReportData::matrix([$learner], [], 0, [$skill]);
     $cells = (array) $fresh['students'][0]['skills'];
     ok($cells[$skill]['display'] === Snapshot::student($learner, [$skill])[$skill]['key'], 'Skill views diverged after recovery.');
-    printf("100 synthetic grades recovered in %.3f seconds.\n", microtime(true) - $started_at);
+    $recovery = microtime(true) - $started_at;
 } finally {
     remove_action('ohmylms_evidence_batch_metrics', $collect);
 }
+
+// Large teacher report. The number of database reads must stay bounded as
+// the list grows. Include the measured run in the CI suite summary.
+$sample_terms = [$skill];
+foreach (range(1, 99) as $n) {
+    $term = wp_insert_term("Report $run $n", Taxonomy::NAME);
+    ok(!is_wp_error($term), 'Report fixture creation failed.');
+    $id = (int) $term['term_id'];
+    $fixture['terms'][] = [$id, Taxonomy::NAME];
+    $sample_terms[] = $id;
+    update_term_meta($id, '_ohmylms_skill_code', "M$n");
+}
+$baseline_queries = $wpdb->num_queries;
+$baseline_start = hrtime(true);
+$baseline_skills = array_map([Taxonomy::class, 'describe'], $sample_terms);
+$baseline_ms = (hrtime(true) - $baseline_start) / 1000000;
+$baseline_queries = $wpdb->num_queries - $baseline_queries;
+$summary = [sprintf('prior metadata alone %.2f ms %d SQL', $baseline_ms, $baseline_queries)];
+foreach (['cold', 'warm'] as $mode) {
+    $samples = [];
+    $queries = [];
+    foreach (range(1, 30) as $iteration) {
+        if ($mode === 'cold') {
+            foreach ($sample_terms as $id) {
+                wp_cache_delete($id, 'terms');
+                wp_cache_delete($id, 'term_meta');
+            }
+        }
+        $before = $wpdb->num_queries;
+        $start = hrtime(true);
+        $report = \OhMyLMS\Skills\ReportData::matrix([$learner], [], 0, $sample_terms);
+        $samples[] = (hrtime(true) - $start) / 1000000;
+        $queries[] = $wpdb->num_queries - $before;
+        ok(count($report['skills']) === 100 && in_array('M99', array_column($report['skills'], 'code'), true), 'Report dropped skill metadata.');
+    }
+    sort($samples);
+    ok(max($queries) < 15, 'Per-skill queries detected: ' . max($queries));
+    $summary[] = sprintf('%s %.2f/%.2f ms %d SQL', $mode, ($samples[14] + $samples[15]) / 2, $samples[28], max($queries));
+}
+$actual_skills = array_column($report['skills'], null, 'id');
+foreach ($baseline_skills as $previous_skill) {
+    $actual_skill = $actual_skills[$previous_skill['id']];
+    ok($actual_skill['name'] === $previous_skill['name'] && $actual_skill['code'] === $previous_skill['code'], 'Skill labels changed in the optimized report.');
+}
+register_shutdown_function(static function () use ($summary, $recovery) {
+    printf("Report median/p95 %s. 100 grades %.3f s.\n", implode(', ', $summary), $recovery);
+});
 
 // ---- Rebuilding from the evidence ----
 $processed = Evidence::rebuild($learner);

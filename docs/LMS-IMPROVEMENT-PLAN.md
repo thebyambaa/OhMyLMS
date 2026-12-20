@@ -4,6 +4,20 @@
 
 ## Implementation status and development policy
 
+### Where to start
+
+- Teachers can follow [Make your first exam](GUTENBERG-AUTHORING.md#make-your-first-exam).
+- Developers can run `php tests/php/assessment-foundation-unit.php` to check marks, section order, page breaks and saved randomisation seeds without a database.
+- Run `php tools/benchmark-attempt-order.php` to compare the original and current shuffle across 30 seeds. On PHP 8.4.10 locally, median time for 38 slots fell from 138.6 to 17.4 microseconds. This measures the shuffle only.
+- The disposable WordPress assessment suite exercises the teacher report with 100 skills, verifies learner parity, and drains 100 synthetic grade events in two batches. Its cold and warm results refer to term and term metadata caches. The previous metadata query count isolates the cost of full skill descriptions. It does not measure a complete page.
+- Operators can inspect **Tools → Site Health** for overdue skill updates. The optional `ohmylms_evidence_batch_metrics` action receives elapsed milliseconds, lock contention, processed and failed attempt counts, and first pending event age. It sends no data off site. Confirm the host runs WordPress cron even without visits.
+
+### Boundaries
+
+The matrix uses one evidence read for both level and counts. It loads only the name and code of each visible skill. The full skill detail page still loads objectives and related content. Existing published attempts keep their original order. Repeated placements retain document order in the sorter, but separate responses to one bank ID still require independent question copies.
+
+The prior review below is historical. Site-wide speed, scheduler latency under real traffic, physical tablet input and concurrent submissions require separate measurements. A local sorting benchmark cannot establish a site-wide speedup.
+
 The site is disposable development infrastructure. Use synthetic fixtures and clean installations. No customer database migration is required for this test site. Before a public release, define supported schema versions, API stability and migration guarantees. Retain permissions, isolated answer keys and frozen attempts as functional requirements even in development.
 
 The review below records the original baseline. This status supersedes its proposed profile migration and its initial test results.
