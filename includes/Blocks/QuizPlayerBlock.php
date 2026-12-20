@@ -211,6 +211,27 @@ final class QuizPlayerBlock {
 	}
 
 	/**
+	 * Keep document order, including repeated placements. Only return editable titles.
+	 *
+	 * @param array $blocks Native quiz document.
+	 * @return string[]
+	 */
+	private static function outline( $blocks ) {
+		$titles = array();
+		foreach ( $blocks as $block ) {
+			if ( \OhMyLMS\Learning\NativeQuizEditor::is_question( $block ) ) {
+				$id       = absint( $block['attrs']['questionId'] ?? 0 );
+				$title    = $id && OHMYLMS_QUESTION_CPT === get_post_type( $id ) && AccessPolicy::can_edit_question( $id ) ? wp_strip_all_tags( get_the_title( $id ) ) : '';
+				$titles[] = $title ? wp_trim_words( $title, 14 ) : __( 'Question', 'ohmylms' );
+			}
+			if ( ! empty( $block['innerBlocks'] ) ) {
+				$titles = array_merge( $titles, self::outline( $block['innerBlocks'] ) );
+			}
+		}
+		return $titles;
+	}
+
+	/**
 	 * Return quiz titles and author preview links without question content.
 	 *
 	 * @param \WP_REST_Request $request Picker request.
@@ -234,12 +255,16 @@ final class QuizPlayerBlock {
 			if ( 'publish' !== $post->post_status && ! $can_edit ) {
 				continue;
 			}
-			$items[] = array(
+			$item = array(
 				'id'         => (int) $post->ID,
 				'title'      => get_the_title( $post ),
 				'status'     => $post->post_status,
 				'previewUrl' => $can_edit ? PreviewPlayer::url( $post->ID ) : '',
 			);
+			if ( $can_edit && ! empty( $request['outline'] ) && (int) ( $request['include'] ?? 0 ) === (int) $post->ID ) {
+				$item['outline'] = self::outline( parse_blocks( \OhMyLMS\Learning\NativeQuizEditor::editor_content( $post ) ) );
+			}
+			$items[] = $item;
 		}
 		return rest_ensure_response( $items );
 	}

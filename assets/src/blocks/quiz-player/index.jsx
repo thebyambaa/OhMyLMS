@@ -38,14 +38,10 @@ export function QuizPlayerEdit( { attributes, setAttributes } ) {
 	const [ editor, setEditor ] = useState( '' );
 	const [ revision, refresh ] = useState( 0 );
 	const [ warning, setWarning ] = useState( '' );
-	const openEditor = ( id, skills = false ) => {
+	const [ outline, setOutline ] = useState( false );
+	const openEditor = ( id, target = '' ) => {
 		setWarning( '' );
-		setEditor(
-			'post.php?post=' +
-				Number( id ) +
-				'&action=edit' +
-				( skills ? '#lesson-skills' : '' )
-		);
+		setEditor( 'post.php?post=' + Number( id ) + '&action=edit' + target );
 	};
 	const createQuiz = async ( skills ) => {
 		if ( creating || ! title.trim() ) {
@@ -61,7 +57,7 @@ export function QuizPlayerEdit( { attributes, setAttributes } ) {
 			} );
 			setAttributes( { quizId: draft.id } );
 			setTitle( '' );
-			openEditor( draft.id, skills );
+			openEditor( draft.id, skills ? '#lesson-skills' : '#lesson-add' );
 		} catch ( failure ) {
 			setError( failure.message );
 		} finally {
@@ -120,14 +116,14 @@ export function QuizPlayerEdit( { attributes, setAttributes } ) {
 			return undefined;
 		}
 		apiFetch( {
-			path: `/ohmylms/v1/quiz-player/quizzes?include=${ Number( quizId ) }`,
+			path: `/ohmylms/v1/quiz-player/quizzes?include=${ Number( quizId ) }&outline=${ outline ? 1 : 0 }`,
 		} )
 			.then( ( items ) => active && setSelected( items[ 0 ] || null ) )
 			.catch( ( failure ) => active && setError( failure.message ) );
 		return () => {
 			active = false;
 		};
-	}, [ quizId, revision ] );
+	}, [ quizId, revision, outline ] );
 	const items =
 		selected && ! choices.some( ( item ) => item.id === selected.id )
 			? [ selected, ...choices ]
@@ -180,9 +176,10 @@ export function QuizPlayerEdit( { attributes, setAttributes } ) {
 					} ) ) }
 					disabled={ creating }
 					onFilterValueChange={ setSearch }
-					onChange={ ( value ) =>
-						setAttributes( { quizId: Number( value ) || 0 } )
-					}
+					onChange={ ( value ) => {
+						setOutline( false );
+						setAttributes( { quizId: Number( value ) || 0 } );
+					} }
 				/>
 				{ loading && <Spinner /> }
 				{ ! loading && ! items.length && (
@@ -226,6 +223,50 @@ export function QuizPlayerEdit( { attributes, setAttributes } ) {
 							'ohmylms'
 						) }
 					/>
+				) }
+				{ selected?.previewUrl && (
+					<div style={ { width: '100%' } }>
+						<Button
+							variant="secondary"
+							onClick={ () => setOutline( ! outline ) }
+							aria-expanded={ outline }
+						>
+							{ outline
+								? __( 'Hide questions', 'ohmylms' )
+								: __( 'Show questions', 'ohmylms' ) }
+						</Button>
+						<Button
+							variant="secondary"
+							onClick={ () =>
+								openEditor( selected.id, '#lesson-add' )
+							}
+						>
+							{ __( 'Add question', 'ohmylms' ) }
+						</Button>
+						{ outline && selected.outline?.length === 0 && (
+							<p>{ __( 'No questions yet.', 'ohmylms' ) }</p>
+						) }
+						{ outline && (
+							<ol style={ { maxHeight: 240, overflowY: 'auto' } }>
+								{ selected.outline?.map( ( name, index ) => (
+									<li key={ index }>
+										<Button
+											variant="link"
+											onClick={ () =>
+												openEditor(
+													selected.id,
+													'#lesson-question-' +
+														( index + 1 )
+												)
+											}
+										>
+											{ name }
+										</Button>
+									</li>
+								) ) }
+							</ol>
+						) }
+					</div>
 				) }
 				{ selected?.previewUrl && (
 					<Button
