@@ -26,7 +26,6 @@ import {
 	PaperInserter,
 	PaperSettingsPanel,
 	PaperViewToggle,
-	usePaperView,
 } from '../paper/public.mjs';
 import { ProfilePanel } from './ProfilePanel';
 import {
@@ -42,19 +41,16 @@ import { __ } from '@wordpress/i18n';
 import { saveQuizForPreview } from './quizPreview.mjs';
 import { useBlankPlaceholderTitle } from './useBlankPlaceholderTitle';
 import { useQuizEditorTidy } from './useQuizEditorTidy';
-import { NativeQuizWorkspace, QuestionNavigator } from './NativeQuizWorkspace';
+import { NativeQuizWorkspace } from './NativeQuizWorkspace';
 
 /**
  * Keep the player preview visible when the document sidebar is closed.
  * Core has no public SlotFill for an arbitrary header action, so scope this
  * portal to its settings container; the sidebar link remains the fallback.
  *
- * @param {Object}  props      Properties.
- * @param {boolean} props.exam Whether this is an exam.
  * @return {React.ReactElement|null} Quiz preview action.
  */
-function QuizPreviewAction( { exam } ) {
-	const paper = usePaperView();
+function QuizPreviewAction() {
 	const [ container, setContainer ] = useState(
 		/** @type {HTMLSpanElement|null} */ ( null )
 	);
@@ -84,7 +80,7 @@ function QuizPreviewAction( { exam } ) {
 	return container
 		? createPortal(
 				<>
-					{ ( exam || paper ) && <PaperViewToggle /> }
+					<PaperViewToggle />
 					<QuizPreviewButton />
 				</>,
 				container
@@ -133,15 +129,12 @@ function NativeQuizSettings() {
 		);
 	return (
 		<AssessmentPreviewProvider>
-			<QuestionNavigator onAdd={ () => setAdding( true ) } />
 			<AssessmentInserter open={ adding } setOpen={ setAdding } />
-			{ ! exam && (
-				<NativeQuizWorkspace
-					onAdd={ () => setAdding( true ) }
-					onBank={ () => setPickerOpen( true ) }
-				/>
-			) }
-			<QuizPreviewAction exam={ exam } />
+			<NativeQuizWorkspace
+				onAdd={ () => setAdding( true ) }
+				onBank={ () => setPickerOpen( true ) }
+			/>
+			<QuizPreviewAction />
 			<PaperCanvas />
 			<ProfilePanel />
 			<PluginDocumentSettingPanel
@@ -150,7 +143,7 @@ function NativeQuizSettings() {
 				initialOpen
 			>
 				<NativeAssessmentType />
-				{ exam && <PaperInserter /> }
+				<PaperInserter />
 				<p>
 					{ __(
 						'Add questions, arrange sections and use Student preview to try the assessment. Save applies your questions and assessment settings together.',

@@ -8,7 +8,11 @@ import { select, useDispatch, useSelect } from '@wordpress/data';
 import { createBlock } from '@wordpress/blocks';
 import { Button, Dropdown } from '@wordpress/components';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { observeCanvas, usePaperView } from '../paper/public.mjs';
+import {
+	observeCanvas,
+	usePaperView,
+	useSetPaperView,
+} from '../paper/public.mjs';
 import {
 	focusQuizCanvas,
 	quizQuestionIds,
@@ -70,15 +74,15 @@ function QuestionLabel( { clientId, number } ) {
 /**
  * Replace the assessment inserter only while the navigator is mounted.
  *
- * @param {Object}   props       Properties.
- * @param {()=>void} props.onAdd Open the picker.
+ * @param {Object}               props          Properties.
+ * @param {()=>void}             props.onAdd    Open the picker.
+ * @param {(id: string) => void} props.onChoose Focus a question.
  * @return {React.ReactPortal|null} Toolbar menu.
  */
-export function QuestionNavigator( { onAdd } ) {
+function QuestionNavigator( { onAdd, onChoose } ) {
 	const [ host, setHost ] = useState(
 		/** @type {HTMLElement|null} */ ( null )
 	);
-	const { selectBlock } = useDispatch( 'core/block-editor' );
 	const { ids, selected } = useSelect( ( getStore ) => {
 		const editor = getStore( 'core/block-editor' );
 		return {
@@ -151,7 +155,7 @@ export function QuestionNavigator( { onAdd } ) {
 												}
 												onClick={ () => {
 													onClose();
-													selectBlock( id );
+													onChoose( id );
 													window.requestAnimationFrame(
 														() => {
 															const frame =
@@ -198,13 +202,13 @@ export function QuestionNavigator( { onAdd } ) {
 }
 
 /**
- * Quiz-only navigation around the existing Gutenberg canvas. Exam paper layouts
+ * Shared quiz and exam navigation around the Gutenberg canvas. Paper layouts
  * and native save/publish controls remain owned by their existing components.
  *
  * @param {Object}     props        Properties.
  * @param {() => void} props.onAdd  Open the picker.
  * @param {() => void} props.onBank Open the existing bank picker.
- * @return {React.ReactPortal|null} Quiz navigator.
+ * @return {React.ReactElement} Assessment navigation controls.
  */
 export function NativeQuizWorkspace( { onAdd, onBank } ) {
 	const [ host, setHost ] = useState(
@@ -213,6 +217,7 @@ export function NativeQuizWorkspace( { onAdd, onBank } ) {
 	const [ mode, setMode ] = useState( 'question' );
 	const [ activeId, setActiveId ] = useState( '' );
 	const paper = usePaperView();
+	const setPaper = useSetPaperView();
 	const { questions, selectedId, moveIndex, siblingCount, canMove, canAdd } =
 		useSelect(
 			( getStore ) => {
@@ -327,6 +332,9 @@ export function NativeQuizWorkspace( { onAdd, onBank } ) {
 
 	/** @param {string} id Question block to edit. */
 	const choose = ( id ) => {
+		if ( paper ) {
+			setPaper( false );
+		}
 		setMode( 'question' );
 		setActiveId( id );
 		selectBlock( id );
@@ -345,11 +353,11 @@ export function NativeQuizWorkspace( { onAdd, onBank } ) {
 			moveBlockToPosition( activeId, root, root, target );
 		}
 	};
-	return host
+	const sidebar = host
 		? createPortal(
-				<nav aria-label={ __( 'Quiz builder', 'ohmylms' ) }>
+				<nav aria-label={ __( 'Assessment builder', 'ohmylms' ) }>
 					<p className="ohmylms-quiz-workspace-eyebrow">
-						{ __( 'Quiz builder', 'ohmylms' ) }
+						{ __( 'Assessment builder', 'ohmylms' ) }
 					</p>
 					<h2>
 						{ __( 'Questions', 'ohmylms' ) }{ ' ' }
@@ -357,8 +365,11 @@ export function NativeQuizWorkspace( { onAdd, onBank } ) {
 					</h2>
 					<Button
 						variant="secondary"
-						aria-pressed={ 'introduction' === mode }
+						aria-pressed={ ! paper && 'introduction' === mode }
 						onClick={ () => {
+							if ( paper ) {
+								setPaper( false );
+							}
 							clearSelectedBlock();
 							setMode( 'introduction' );
 						} }
@@ -370,12 +381,14 @@ export function NativeQuizWorkspace( { onAdd, onBank } ) {
 							<li key={ question.clientId }>
 								<Button
 									variant={
+										! paper &&
 										activeId === question.clientId &&
 										'question' === mode
 											? 'primary'
 											: 'tertiary'
 									}
 									aria-current={
+										! paper &&
 										activeId === question.clientId &&
 										'question' === mode
 											? 'step'
@@ -396,7 +409,7 @@ export function NativeQuizWorkspace( { onAdd, onBank } ) {
 					{ ! questions.length && (
 						<p>
 							{ __(
-								'Add your first question to start building this quiz.',
+								'Add a question or choose one from the bank.',
 								'ohmylms'
 							) }
 						</p>
@@ -417,7 +430,7 @@ export function NativeQuizWorkspace( { onAdd, onBank } ) {
 							{ __( 'Question bank', 'ohmylms' ) }
 						</Button>
 					</div>
-					{ 'introduction' === mode && (
+					{ ! paper && 'introduction' === mode && (
 						<Button
 							variant="secondary"
 							onClick={ () =>
@@ -430,7 +443,7 @@ export function NativeQuizWorkspace( { onAdd, onBank } ) {
 							{ __( 'Add introduction text', 'ohmylms' ) }
 						</Button>
 					) }
-					{ activeId && 'question' === mode && (
+					{ ! paper && activeId && 'question' === mode && (
 						<div className="ohmylms-quiz-workspace-actions">
 							<Button
 								variant="tertiary"
@@ -457,18 +470,23 @@ export function NativeQuizWorkspace( { onAdd, onBank } ) {
 							openGeneralSidebar( 'edit-post/document' )
 						}
 					>
-						{ __( 'Quiz settings', 'ohmylms' ) }
+						{ __( 'Assessment settings', 'ohmylms' ) }
 					</Button>
 					<Button
 						variant="tertiary"
-						aria-pressed={ 'document' === mode }
-						onClick={ () => setMode( 'document' ) }
+						aria-pressed={ ! paper && 'document' === mode }
+						onClick={ () => {
+							if ( paper ) {
+								setPaper( false );
+							}
+							setMode( 'document' );
+						} }
 					>
 						{ __( 'Full document layout', 'ohmylms' ) }
 					</Button>
 					<p>
 						{ __(
-							'Select a question to edit its prompt, answers and marks. Preview to try the quiz as a learner.',
+							'Select a question to edit it. Use Student preview to try answering it.',
 							'ohmylms'
 						) }
 					</p>
@@ -476,4 +494,10 @@ export function NativeQuizWorkspace( { onAdd, onBank } ) {
 				host
 			)
 		: null;
+	return (
+		<>
+			<QuestionNavigator onAdd={ onAdd } onChoose={ choose } />
+			{ sidebar }
+		</>
+	);
 }

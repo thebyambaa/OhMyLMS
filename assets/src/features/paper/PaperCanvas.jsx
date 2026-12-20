@@ -183,7 +183,7 @@ const viewKey = ( postId ) => `ohmylms-paper-view:${ postId }`;
  *
  * @return {(view: boolean) => void} Setter.
  */
-function useSetPaperView() {
+export function useSetPaperView() {
 	const postId = useSelect(
 		( getStore ) => getStore( 'core/editor' ).getCurrentPostId(),
 		[]
@@ -264,7 +264,7 @@ export function PaperViewToggle() {
 			isPressed={ view }
 			aria-pressed={ view }
 			onClick={ () => setView( ! view ) }
-			label={ __( 'Show the exam as a printable paper', 'ohmylms' ) }
+			label={ __( 'Toggle printable paper layout', 'ohmylms' ) }
 		>
 			{ __( 'Paper view', 'ohmylms' ) }
 		</Button>
@@ -748,7 +748,7 @@ export function PaperSettingsPanel() {
 				onChange={ ( next ) => set( 'page_numbers', next ) }
 			/>
 			<ToggleControl
-				label={ __( 'Open this exam in paper view', 'ohmylms' ) }
+				label={ __( 'Open in paper view by default', 'ohmylms' ) }
 				help={ __(
 					'For exams made to be printed. Each person’s last choice on this screen still wins.',
 					'ohmylms'
