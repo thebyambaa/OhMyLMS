@@ -88,9 +88,6 @@ export function NumericalEditor( { value, onChange, onGenerate } ) {
 	const names = variableNames( value );
 	return (
 		<div className="ohmylms-numerical-editor">
-			{ onGenerate && (
-				<MathsGenerator value={ value } onGenerate={ onGenerate } />
-			) }
 			{ value.maths_generator && value.template?.variables?.length ? (
 				<p>
 					{ __(
@@ -118,83 +115,95 @@ export function NumericalEditor( { value, onChange, onGenerate } ) {
 							} )
 						}
 					/>
+				</>
+			) }
+			<details>
+				<summary>
+					{ __( 'Answer settings and generator', 'ohmylms' ) }
+				</summary>
+				{ onGenerate && (
+					<MathsGenerator value={ value } onGenerate={ onGenerate } />
+				) }
+				{ ! (
+					value.maths_generator && value.template?.variables?.length
+				) && (
 					<AcceptedAnswers
 						value={ value }
 						onChange={ onChange }
 						names={ names }
 					/>
-				</>
-			) }
-			<div
-				style={ {
-					display: 'flex',
-					gap: 12,
-				} }
-			>
-				<div>
-					<TextControl
-						label={ __( 'Tolerance', 'ohmylms' ) }
-						{ ...toleranceOrFormula(
-							value.tolerance,
-							( tolerance ) => onChange( { tolerance } )
-						) }
-					/>
-					<VariableChips
-						names={ names }
-						onPick={ ( name ) =>
-							onChange( {
-								tolerance: insertVariable(
-									value.tolerance,
-									name
+				) }
+				<div
+					style={ {
+						display: 'flex',
+						gap: 12,
+					} }
+				>
+					<div>
+						<TextControl
+							label={ __( 'Tolerance', 'ohmylms' ) }
+							{ ...toleranceOrFormula(
+								value.tolerance,
+								( tolerance ) => onChange( { tolerance } )
+							) }
+						/>
+						<VariableChips
+							names={ names }
+							onPick={ ( name ) =>
+								onChange( {
+									tolerance: insertVariable(
+										value.tolerance,
+										name
+									),
+								} )
+							}
+						/>
+					</div>
+					<SelectControl
+						label={ __( 'Tolerance type', 'ohmylms' ) }
+						value={ value.tolerance_type || 'absolute' }
+						options={ [
+							{
+								value: 'absolute',
+								label: __( 'Absolute (± value)', 'ohmylms' ),
+							},
+							{
+								value: 'relative',
+								label: __(
+									'Relative (± fraction of answer)',
+									'ohmylms'
 								),
+							},
+						] }
+						onChange={ ( _toleranceType ) =>
+							onChange( {
+								tolerance_type: _toleranceType,
+							} )
+						}
+					/>
+					<TextControl
+						label={ __( 'Unit shown to learners', 'ohmylms' ) }
+						value={ value.unit || '' }
+						onChange={ ( unit ) =>
+							onChange( {
+								unit,
 							} )
 						}
 					/>
 				</div>
-				<SelectControl
-					label={ __( 'Tolerance type', 'ohmylms' ) }
-					value={ value.tolerance_type || 'absolute' }
-					options={ [
-						{
-							value: 'absolute',
-							label: __( 'Absolute (± value)', 'ohmylms' ),
-						},
-						{
-							value: 'relative',
-							label: __(
-								'Relative (± fraction of answer)',
-								'ohmylms'
-							),
-						},
-					] }
-					onChange={ ( _toleranceType ) =>
+				<CheckboxControl
+					label={ __(
+						'Accept fractions such as 3/4 or 1 1/2',
+						'ohmylms'
+					) }
+					checked={ value.allow_fractions !== false }
+					onChange={ ( _allowFractions ) =>
 						onChange( {
-							tolerance_type: _toleranceType,
+							allow_fractions: _allowFractions,
 						} )
 					}
 				/>
-				<TextControl
-					label={ __( 'Unit shown to learners', 'ohmylms' ) }
-					value={ value.unit || '' }
-					onChange={ ( unit ) =>
-						onChange( {
-							unit,
-						} )
-					}
-				/>
-			</div>
-			<CheckboxControl
-				label={ __(
-					'Accept fractions such as 3/4 or 1 1/2',
-					'ohmylms'
-				) }
-				checked={ value.allow_fractions !== false }
-				onChange={ ( _allowFractions ) =>
-					onChange( {
-						allow_fractions: _allowFractions,
-					} )
-				}
-			/>
+			</details>
 		</div>
 	);
 }

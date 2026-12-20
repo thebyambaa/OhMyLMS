@@ -139,7 +139,7 @@ function QuestionPreviewContent( { question, showNote } ) {
 			{ showNote && (
 				<p className="ohmylms-preview-note">
 					{ __(
-						'Learner preview · responses here are not saved or graded.',
+						'Try this question. Your response is temporary and ungraded.',
 						'ohmylms'
 					) }
 				</p>
@@ -197,7 +197,7 @@ function QuestionPreviewContent( { question, showNote } ) {
 						<label
 							htmlFor={ `${ group.current }-${ option.id }` }
 							key={ option.id }
-							className="ohmylms-preview-choice"
+							className="ohmylms-preview-choice ohmylms-canvas-option"
 						>
 							<input
 								id={ `${ group.current }-${ option.id }` }

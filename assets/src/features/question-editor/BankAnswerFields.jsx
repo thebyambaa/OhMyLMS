@@ -333,7 +333,11 @@ export function BankAnswerFields( {
 			{ options.map( ( option, index ) => (
 				<fieldset
 					key={ option.clientKey ?? option.id ?? index }
-					className="ohmylms-shared-answer-row"
+					className={
+						choices
+							? 'ohmylms-shared-answer-row ohmylms-canvas-option'
+							: 'ohmylms-shared-answer-row'
+					}
 					onDragOver={ ( event ) => event.preventDefault() }
 					onDrop={ ( event ) => {
 						event.preventDefault();

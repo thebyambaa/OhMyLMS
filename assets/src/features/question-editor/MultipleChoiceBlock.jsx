@@ -30,6 +30,8 @@ import { QuestionOptionsBar, QuestionScoreField } from './QuestionOptionsBar';
 import { QuestionTypeMenu } from './QuestionTypeMenu';
 import { VariableChips, variableNames } from './VariableChips';
 import { insertIntoStatement } from './formulaInput.mjs';
+import { VisualPreview } from './VisualEditors';
+import { canDrawAnswer, visualAnswer } from './visualAnswer.mjs';
 import { QuestionLivePreview } from './QuestionLivePreview';
 import { QuestionSourceSwitch } from './QuestionSourceSwitch';
 import { variantSettings } from './variantSettings.mjs';
@@ -91,6 +93,8 @@ export function MultipleChoiceFields( {
 	onRemove,
 } ) {
 	const root = useRef( /** @type {HTMLFieldSetElement|null} */ ( null ) );
+	const [ trying, setTrying ] = useState( false );
+	const [ trial, setTrial ] = useState( 0 );
 	const [ variablesOpen, setVariablesOpen ] = useState( false );
 	useEffect( () => {
 		let disposed = false;
@@ -109,7 +113,7 @@ export function MultipleChoiceFields( {
 			disposed = true;
 			cleanup?.();
 		};
-	}, [] );
+	}, [ trying, trial, readOnly ] );
 	return (
 		<MathVariables.Provider
 			value={ question.settings?.template?.variables || [] }
@@ -119,8 +123,41 @@ export function MultipleChoiceFields( {
 				ref={ root }
 				disabled={ readOnly }
 			>
-				{ readOnly ? (
-					<QuestionLivePreview question={ question } />
+				{ ! readOnly && allowWritten && (
+					<div
+						className="ohmylms-author-modes"
+						role="group"
+						aria-label={ __( 'Question mode', 'ohmylms' ) }
+					>
+						<Button
+							size="small"
+							variant={ ! trying ? 'primary' : 'tertiary' }
+							aria-pressed={ ! trying }
+							onClick={ () => setTrying( false ) }
+						>
+							{ __( 'Edit', 'ohmylms' ) }
+						</Button>
+						<Button
+							size="small"
+							variant={ trying ? 'primary' : 'tertiary' }
+							aria-pressed={ trying }
+							onClick={ () => setTrying( true ) }
+						>
+							{ __( 'Try', 'ohmylms' ) }
+						</Button>
+						{ trying && (
+							<Button
+								size="small"
+								variant="tertiary"
+								onClick={ () => setTrial( ( n ) => n + 1 ) }
+							>
+								{ __( 'Reset answer', 'ohmylms' ) }
+							</Button>
+						) }
+					</div>
+				) }
+				{ readOnly || trying ? (
+					<QuestionLivePreview key={ trial } question={ question } />
 				) : (
 					<>
 						<div className="ohmylms-choice-card-header">
@@ -278,25 +315,48 @@ export function MultipleChoiceFields( {
 										}
 									/>
 								) : (
-									<BankAnswerFields
-										question={ question }
-										mainStatement
-										prompt={ questionPrompt( question ) }
-										compactActions
-										type={ question.settings.type }
-										options={ question.questions || [] }
-										settings={ question.settings }
-										onChange={ (
-											/** @type {Data} */ patch
-										) =>
-											onChange?.(
-												questionAnswerPatch(
-													question,
-													patch
+									<>
+										{ allowWritten &&
+											canDrawAnswer(
+												question.settings
+											) &&
+											window.OhMyLMSInteractive && (
+												<AnswerCanvas
+													settings={
+														question.settings
+													}
+													onApply={ ( patch ) =>
+														onChange?.( {
+															settings: {
+																...question.settings,
+																...patch,
+															},
+														} )
+													}
+												/>
+											) }
+										<BankAnswerFields
+											question={ question }
+											mainStatement
+											prompt={ questionPrompt(
+												question
+											) }
+											compactActions
+											type={ question.settings.type }
+											options={ question.questions || [] }
+											settings={ question.settings }
+											onChange={ (
+												/** @type {Data} */ patch
+											) =>
+												onChange?.(
+													questionAnswerPatch(
+														question,
+														patch
+													)
 												)
-											)
-										}
-									/>
+											}
+										/>
+									</>
 								) }{ ' ' }
 							</>
 						) }
@@ -586,4 +646,43 @@ export function registerMultipleChoiceBlock( LessonEdit ) {
 		edit: Edit,
 		save: () => null,
 	} );
+}
+
+/** @param {{settings:Data,onApply:OnPatch}} props Widget authoring. */
+function AnswerCanvas( { settings, onApply } ) {
+	const holder = useRef( /** @type {HTMLDivElement|null} */ ( null ) );
+	const [ message, setMessage ] = useState( '' );
+	const apply = () => {
+		const fields = Object.fromEntries(
+			Array.from(
+				holder.current?.querySelectorAll( 'input[data-answer-key]' ) ||
+					[],
+				( input ) => [
+					input.getAttribute( 'data-answer-key' ),
+					/** @type {HTMLInputElement} */ ( input ).value,
+				]
+			)
+		);
+		const patch = visualAnswer( settings, fields );
+		if ( patch ) {
+			onApply( patch );
+		}
+		setMessage(
+			patch
+				? __( 'Correct answer updated.', 'ohmylms' )
+				: __(
+						'Complete the interaction first, or enter the answer below.',
+						'ohmylms'
+					)
+		);
+	};
+	return (
+		<div ref={ holder } className="ohmylms-answer-canvas">
+			<VisualPreview type={ settings.type } settings={ settings } />
+			<Button variant="secondary" size="small" onClick={ apply }>
+				{ __( 'Use as correct answer', 'ohmylms' ) }
+			</Button>
+			<span role="status">{ message }</span>
+		</div>
+	);
 }

@@ -1243,3 +1243,37 @@
 	box-sizing: border-box;
 	max-width: 100%;
 }
+
+.ohmylms-choice-card .ohmylms-author-modes {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	margin-bottom: 10px;
+}
+
+.ohmylms-choice-card .ohmylms-canvas-option {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 42px;
+	padding: 6px 10px;
+	border: 1px solid var(--ohmylms-tile-border);
+	border-radius: 6px;
+}
+
+.ohmylms-choice-card .ohmylms-canvas-option:focus-within {
+	border-color: var(--ohmylms-tile-accent);
+}
+
+.ohmylms-answer-canvas {
+	margin-block: 12px;
+}
+
+.ohmylms-answer-canvas [role="status"] {
+	margin-inline-start: 8px;
+}
+
+.ohmylms-shared-choice-block .ohmylms-choice-card .ohmylms-numerical-editor summary {
+	cursor: pointer;
+	margin-block: 8px;
+}
