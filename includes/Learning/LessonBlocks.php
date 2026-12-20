@@ -34,8 +34,11 @@ final class LessonBlocks {
 		'ohmylms/lesson-callout',
 		'ohmylms/lesson-math',
 		'ohmylms/lesson-exercise',
+		'ohmylms/protected-download',
 		// A question from the bank, written in place; also allowed under an interactive activity.
 		'ohmylms/shared-multiple-choice',
+		'ohmylms/question-player',
+		'ohmylms/quiz-player',
 		// Try-and-learn activity: type an equation and watch it graph.
 		'ohmylms/interactive-activity',
 	);
@@ -63,7 +66,7 @@ final class LessonBlocks {
 			'ohmylms-lesson-blocks',
 			plugins_url( 'assets/js/lesson-blocks.js', OHMYLMS_FILE ),
 			array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-i18n' ),
-			OHMYLMS_VERSION,
+			(string) filemtime( OHMYLMS_DIR . '/assets/js/lesson-blocks.js' ),
 			true
 		);
 		wp_register_style(

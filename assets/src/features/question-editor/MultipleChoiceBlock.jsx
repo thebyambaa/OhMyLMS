@@ -81,6 +81,7 @@ function blockQuestionIds() {
  * @param {() => void} [root0.onApprove]
  * @param {() => void} [root0.onDuplicate]
  * @param {() => void} [root0.onRemove]
+ * @param {boolean}    [root0.inlineLesson] Whether this is inline lesson practice.
  * @param {boolean}    [root0.allowWritten]
  * @param {boolean}    [root0.readOnly]
  */
@@ -89,6 +90,7 @@ export function MultipleChoiceFields( {
 	onChange,
 	readOnly = false,
 	allowWritten = true,
+	inlineLesson = false,
 	saving = false,
 	onApprove,
 	onDuplicate,
@@ -392,27 +394,31 @@ export function MultipleChoiceFields( {
 								label={ __( 'Marks', 'ohmylms' ) }
 								onChange={ /** @type {OnPatch} */ ( onChange ) }
 							/>
-							<ToggleControl
-								label={
-									question.settings.type ===
-									'match-table-grid'
-										? __(
-												'Require a response in each row',
-												'ohmylms'
-											)
-										: __( 'Required', 'ohmylms' )
-								}
-								checked={ !! question.settings.required }
-								onChange={ ( required ) =>
-									onChange?.( {
-										settings: {
-											...question.settings,
-											required,
-										},
-									} )
-								}
-								__nextHasNoMarginBottom
-							/>
+							{ ( ! inlineLesson ||
+								question.settings.type ===
+									'match-table-grid' ) && (
+								<ToggleControl
+									label={
+										question.settings.type ===
+										'match-table-grid'
+											? __(
+													'Require a response in each row',
+													'ohmylms'
+												)
+											: __( 'Required', 'ohmylms' )
+									}
+									checked={ !! question.settings.required }
+									onChange={ ( required ) =>
+										onChange?.( {
+											settings: {
+												...question.settings,
+												required,
+											},
+										} )
+									}
+									__nextHasNoMarginBottom
+								/>
+							) }
 							<div className="ohmylms-choice-variables">
 								<ToggleControl
 									label={
@@ -569,7 +575,11 @@ export function registerMultipleChoiceBlock( LessonEdit ) {
 		const expanded = props.isSelected || ( ! paper && focused );
 		const blockProps = useBlockProps( {
 			className: `ohmylms-shared-choice-block${
-				expanded || standalone ? '' : ' is-collapsed'
+				expanded ||
+				standalone ||
+				props.context?.postType === 'ohmylms-lesson'
+					? ''
+					: ' is-collapsed'
 			}`,
 			contentEditable: false,
 		} );

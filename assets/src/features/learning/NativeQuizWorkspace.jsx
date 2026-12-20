@@ -216,6 +216,13 @@ export function NativeQuizWorkspace( { onAdd, onBank } ) {
 	);
 	const [ mode, setMode ] = useState( 'question' );
 	const [ activeId, setActiveId ] = useState( '' );
+	const [ jump, setJump ] = useState( () =>
+		Number(
+			window.location.hash.match(
+				/^#lesson-question-([0-9]+)$/
+			)?.[ 1 ] || 0
+		)
+	);
 	const paper = usePaperView();
 	const setPaper = useSetPaperView();
 	const { setFocusedQuestion } = useDispatch( 'ohmylms/paper' );
@@ -282,6 +289,17 @@ export function NativeQuizWorkspace( { onAdd, onBank } ) {
 	}, [] );
 
 	useEffect( () => {
+		if ( jump && questions.length ) {
+			setJump( 0 );
+			const target = questions[ jump - 1 ]?.clientId;
+			if ( target ) {
+				setPaper( false );
+				setActiveId( target );
+				setMode( 'question' );
+				selectBlock( target );
+				return;
+			}
+		}
 		if (
 			selectedId &&
 			select( 'core/block-editor' ).getBlockName( selectedId ) ===
@@ -307,7 +325,16 @@ export function NativeQuizWorkspace( { onAdd, onBank } ) {
 				selectBlock( next );
 			}
 		}
-	}, [ selectedId, questions, activeId, mode, paper, selectBlock ] );
+	}, [
+		selectedId,
+		questions,
+		activeId,
+		mode,
+		paper,
+		selectBlock,
+		jump,
+		setPaper,
+	] );
 
 	useEffect( () => {
 		/** @type {Document|null} */

@@ -171,7 +171,11 @@ function LessonChoiceEdit( {
 			getStore( 'ohmylms/paper' ).getFocusedQuestion() === clientId,
 		[ clientId ]
 	);
-	const collapsed = ! isSelected && ! standalone && ( paper || ! focused );
+	const collapsed =
+		context.postType !== 'ohmylms-lesson' &&
+		! isSelected &&
+		! standalone &&
+		( paper || ! focused );
 	useEffect( () => {
 		if ( context.postType ) {
 			let delivery = quiz ? 'quiz' : 'inline';
@@ -602,6 +606,7 @@ function LessonChoiceEdit( {
 			<MultipleChoiceFields
 				question={ question }
 				allowWritten
+				inlineLesson={ context.postType === 'ohmylms-lesson' }
 				readOnly={ detail?.can_edit === false }
 				saving={ busy || coreSaving }
 				onRemove={

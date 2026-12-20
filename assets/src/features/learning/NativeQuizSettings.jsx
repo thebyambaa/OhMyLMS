@@ -103,8 +103,16 @@ function NativeQuizSettings() {
 	);
 	const { insertBlocks } = useDispatch( 'core/block-editor' );
 	const { savePost } = useDispatch( 'core/editor' );
-	const [ adding, setAdding ] = useState( false );
-	const [ pickerOpen, setPickerOpen ] = useState( false );
+	const [ adding, setAdding ] = useState(
+		() =>
+			postType === 'ohmylms-quiz' &&
+			window.location.hash === '#lesson-add'
+	);
+	const [ pickerOpen, setPickerOpen ] = useState(
+		() =>
+			postType === 'ohmylms-quiz' &&
+			window.location.hash === '#lesson-skills'
+	);
 	const [ importOpen, setImportOpen ] = useState( false );
 	const [ importJob, setImportJob ] = useState( 0 );
 	const [ error, setError ] = useState( '' );
