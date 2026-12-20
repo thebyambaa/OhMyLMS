@@ -212,7 +212,7 @@ final class QuestionPlayerBlock {
 			foreach ( $terms as $term ) {
 				$result[] = array(
 					'id'    => (int) $term->term_id,
-					'title' => $term->name,
+					'title' => $term->name . ' · #' . (int) $term->term_id,
 				);
 			}
 			return $result;

@@ -337,11 +337,30 @@ export function BankPicker( { quizId, existingIds, onClose, onPick } ) {
 		setBusy( true );
 		setError( '' );
 		try {
-			const pool = [];
-			for ( let i = 1; i <= Math.ceil( total / 100 ); i++ ) {
+			// Reuse a complete page. Larger pools are visited in random page order
+			// until there are enough eligible candidates for the requested draw.
+			const pool = total <= size ? [ ...items ] : [];
+			const pages = Array.from(
+				{ length: Math.ceil( total / 100 ) },
+				( _, index ) => index + 1
+			);
+			while (
+				total > size &&
+				pages.length &&
+				sampleQuestions(
+					selectableResults( pool, existingIds ),
+					chosen,
+					Number( count ),
+					allowed
+				).length < Number( count )
+			) {
+				const [ next ] = pages.splice(
+					Math.floor( Math.random() * pages.length ),
+					1
+				);
 				const data = await libraryPage( {
 					...JSON.parse( filterKey ),
-					page: i,
+					page: next,
 					per_page: 100,
 				} );
 				pool.push( ...data.items );
@@ -438,7 +457,11 @@ export function BankPicker( { quizId, existingIds, onClose, onPick } ) {
 							...flattenTree( skillTree( skills ) ).map(
 								( s ) => ( {
 									value: String( s.id ),
-									label: '– '.repeat( s.depth ) + s.name,
+									label:
+										'– '.repeat( s.depth ) +
+										s.name +
+										' · ' +
+										( s.code || '#' + s.id ),
 								} )
 							),
 						] }
