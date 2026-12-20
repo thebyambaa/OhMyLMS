@@ -165,7 +165,13 @@ function LessonChoiceEdit( {
 	const { lockPostSaving, unlockPostSaving } = useDispatch( 'core/editor' );
 	const printed = usePaperQuestion( clientId, question );
 	const paper = printed.view && ! standalone;
-	const collapsed = ! isSelected && ! standalone;
+	// Toolbar and sidebar focus can clear Gutenberg selection during editing.
+	const focused = useSelect(
+		( getStore ) =>
+			getStore( 'ohmylms/paper' ).getFocusedQuestion() === clientId,
+		[ clientId ]
+	);
+	const collapsed = ! isSelected && ! standalone && ( paper || ! focused );
 	useEffect( () => {
 		if ( context.postType ) {
 			let delivery = quiz ? 'quiz' : 'inline';

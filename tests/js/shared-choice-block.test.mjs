@@ -283,6 +283,7 @@ function lessonHarness( {
 	refreshFailure = false,
 	pauseSave = false,
 	paper = false,
+focusedId = '',
 	context = {},
 } = {} ) {
 	let cursor = 0;
@@ -312,7 +313,8 @@ function lessonHarness( {
 		current_version_id: 7,
 	};
 	const scope = {
-		usePaperQuestion: ( id, draft ) => ( {
+		useSelect: (selector) => selector( () => ({ isSavingPost: () => false, getFocusedQuestion: () => focusedId }) ),
+usePaperQuestion: ( id, draft ) => ( {
 			view: paper,
 			label: '1',
 			settings: {},
@@ -460,6 +462,14 @@ test( 'paper questions remain printed when selected or unselected', () => {
 		)
 	);
 } );
+
+test('only the active digital question stays editable when block focus leaves', () => {
+for (const focusedId of ['placement-a','placement-b','']) {
+const tree = nodes(lessonHarness({focusedId,context:{postType:'ohmylms-quiz'}}).render(false));
+assert.equal(tree.some(node=>node.type==='fields'),focusedId==='placement-a');
+assert.equal(tree.some(node=>node.type==='question-summary'),focusedId!=='placement-a');
+}
+});
 
 test( 'assessment type offers only quiz and exam without changing saved rules on render', () => {
 	const edits = [];
