@@ -63,7 +63,7 @@ final class ReportData {
 			foreach ( Catalog::chapters( $course ) as $chapter ) {
 				$units[] = array(
 					'id'        => (int) $chapter['id'],
-					'name'      => $multi ? $title . ' Â· ' . $chapter['name'] : $chapter['name'],
+					'name'      => $multi ? $title . ' · ' . $chapter['name'] : $chapter['name'],
 					'course_id' => (int) $course,
 				);
 			}

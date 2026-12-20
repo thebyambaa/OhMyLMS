@@ -107,6 +107,9 @@ final class RevisionPublisher {
 			);
 			$total  += $marks;
 		}
+		$raw['paper_content'] = $settings['paper_content'];
+		$slots = self::with_repeats( $quiz_id, $slots, $raw );
+		$total = array_sum( array_column( $slots, 'marks' ) );
 		$slots = self::order_slots( $slots, $raw );
 		$pools = Pools::slots_for( $quiz_id, count( $slots ) );
 		if ( is_wp_error( $pools ) ) {
@@ -215,6 +218,64 @@ final class RevisionPublisher {
 			);
 		}
 		return $approved;
+	}
+
+	/**
+	 * Expand only authorized sources. The placement key identifies a response
+	 * within this quiz. Its version still belongs to the original bank question.
+	 *
+	 * @param int   $quiz_id Quiz ID.
+	 * @param array $slots Frozen slots or preview snapshots.
+	 * @param array $settings Settings including section marks.
+	 * @return array
+	 */
+	public static function with_repeats( $quiz_id, array $slots, array &$settings ) {
+		$content = (string) get_post_field( 'post_content', $quiz_id, 'raw' );
+		if ( false === strpos( $content, '"placementId"' ) ) {
+			return $slots;
+		}
+		$sources = array_column( $slots, null, 'question_id' );
+		$ordered = array();
+		$visit   = static function ( $blocks ) use ( &$visit, &$ordered, &$settings, $sources ) {
+			foreach ( $blocks as $block ) {
+				if ( ! \OhMyLMS\Learning\NativeQuizEditor::is_question( $block ) ) {
+					if ( ! empty( $block['innerBlocks'] ) ) {
+						$visit( $block['innerBlocks'] );
+					}
+					continue;
+				}
+				$attrs = $block['attrs'];
+				$id    = (int) ( $attrs['questionId'] ?? 0 );
+				if ( ! isset( $sources[ $id ] ) ) {
+					continue;
+				}
+				$key = $attrs['placementId'] ?? $id;
+				if ( $key === $id ) {
+					$ordered[ $id ] = $sources[ $id ];
+					continue;
+				}
+				if ( ! is_int( $key ) || $key < 1099511627776 || $key >= 2199023255552 || isset( $sources[ $key ] ) || isset( $ordered[ $key ] ) ) {
+					continue;
+				}
+				$copy                = $sources[ $id ];
+				$copy['question_id'] = $key;
+				$marks               = (float) $attrs['placementMarks'];
+				if ( isset( $copy['slot_no'] ) ) {
+					$copy['marks']   = $marks;
+					$copy['section'] = $settings['paper_content']['sections'][ $key ] ?? '';
+				}
+				$settings['slot_marks'][ $key ] = $marks;
+				$ordered[ $key ]                = $copy;
+			}
+		};
+		$visit( parse_blocks( $content ) );
+		$result = array_values( $ordered + $sources );
+		foreach ( $result as $index => &$slot ) {
+			if ( isset( $slot['slot_no'] ) ) {
+				$slot['slot_no'] = $index + 1;
+			}
+		}
+		return $result;
 	}
 
 	/**

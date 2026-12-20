@@ -12,9 +12,15 @@
 | Students type or tap answers on an exam sheet | Paper |
 | Students move through the online player | Digital |
 | Check the other layout without changing student settings | Switch layouts inside Student preview. This clears preview answers. |
-| Use the same idea twice with independent marks | Duplicate the question as a separate bank copy. Two references to the same bank ID cannot yet have independent answers. |
+| Use the same idea twice with independent marks | Select the saved original and choose **Repeat question** in its toolbar. Set **Marks for this placement**. Each answer saves separately. |
 
 Quizzes and reusable questions now use the native WordPress block editor by default. The Content Hub and question bank remain the management screens. Existing quiz bookmarks and course-builder actions resolve to the WordPress editor; IDs and learner routes do not change.
+
+## Reuse a question
+
+**Repeat question** keeps the wording and answer key linked. Select **Edit shared question** on a repeat to change the original. Keep the original in the document while its repeats exist. Publish the revised exam for future attempts. Attempts already started keep the version and marks they began with.
+
+Use **Duplicate question** when the new question needs its own wording or answer key.
 
 ## Authoring
 

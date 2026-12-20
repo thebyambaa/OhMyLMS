@@ -140,3 +140,39 @@ as_user($student);
 $closed = Submission::start($quiz_id, $student);
 ok(is_wp_error($closed) && $closed->get_error_code() === 'quiz_closed', 'Exam started after closing time');
 ok(AssessmentSettings::feedback_visible($exam), 'after_close feedback hidden after close');
+
+// Linked repeats use one authorized source and distinct response keys.
+as_user($admin);
+[$repeat_course, $repeat_quiz] = course_with_quiz($admin, ['allow_attempts' => 5]);
+$source_id = choice_question($repeat_quiz, 'Repeated choice', 2);
+$repeat_id = 1099511627799;
+$original_block = '<!-- wp:ohmylms/shared-multiple-choice {"questionId":' . $source_id . '} /-->';
+$repeat_block = '<!-- wp:ohmylms/quiz-question-reference {"questionId":' . $source_id . ',"placementId":' . $repeat_id . ',"placementMarks":5} /-->';
+$editor = \OhMyLMS\Learning\NativeQuizEditor::class;
+ok(is_wp_error($editor::prepare_document($repeat_block)), 'Orphan repeat accepted');
+ok(is_wp_error($editor::prepare_document($original_block . $repeat_block . $repeat_block)), 'Duplicate placement keys accepted');
+$plan = $editor::prepare_document($original_block . $repeat_block);
+ok(!is_wp_error($plan) && $plan['ids'] === [(int) $source_id], 'Repeat created a second bank link');
+wp_update_post(['ID' => $repeat_quiz, 'post_content' => wp_slash($plan['content'])]);
+$editor::sync($repeat_quiz, $plan['ids']);
+ok(strpos($editor::editor_content(get_post($repeat_quiz)), (string) $repeat_id) !== false, 'Repeat lost on reopen');
+enroll($student, $repeat_course);
+as_user($student);
+$repeat_attempt = Submission::start($repeat_quiz, $student);
+ok(is_int($repeat_attempt), 'Repeated question attempt failed: ' . wp_json_encode($repeat_attempt));
+$fixture['attempts'][] = $repeat_attempt;
+$placed = AttemptItems::items($repeat_attempt);
+ok(count($placed) === 2 && $placed[0]['version_id'] === $placed[1]['version_id'], 'Placements do not share the frozen version');
+$views = AttemptItems::delivery($repeat_attempt);
+ok(array_column($views, 'id') === [(int) $source_id, $repeat_id] && array_column($views, 'marks') === [2.0, 5.0], 'Repeat response keys or marks did not survive delivery');
+foreach ([$source_id => 'Wrong', $repeat_id => 'Right'] as $key => $answer) {
+    $saved = call('POST', 'attempts/' . $repeat_attempt . '/responses', ['question_id' => $key, 'response' => [$tokens($repeat_attempt, $key)[$answer]], 'sequence' => 1]);
+    ok(status_of($saved) === 200 && $saved->get_data()['accepted'], 'Placement autosave failed: ' . wp_json_encode($saved->get_data()));
+}
+ok(count(\OhMyLMS\Assessment\Responses::for_resume($repeat_attempt)) === 2, 'Repeat overwrote the first draft');
+$graded = Submission::submit($repeat_quiz, $repeat_attempt, $student, []);
+ok(!is_wp_error($graded) && (float) $graded['total'] === 5.0, 'Independent repeat scoring failed: ' . wp_json_encode($graded));
+foreach ($placed as $item) {
+    $event = \OhMyLMS\Assessment\GradeEvents::current('quiz', $repeat_attempt, $item['id']);
+    ok($event && (int) $event['question_id'] === (int) $source_id, 'Evidence lost its bank identity');
+}

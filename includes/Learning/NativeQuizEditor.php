@@ -265,6 +265,8 @@ final class NativeQuizEditor {
 				'api_version'     => 3,
 				'attributes'      => array(
 					'questionId'        => array( 'type' => 'integer' ),
+					'placementId'       => array( 'type' => 'integer' ),
+					'placementMarks'    => array( 'type' => 'number' ),
 					'authoringRevision' => array(
 						'type'    => 'integer',
 						'default' => 0,
@@ -344,7 +346,11 @@ final class NativeQuizEditor {
 	public static function prepare_document( $content ) {
 		$ids = array();
 		try {
-			$blocks = self::normalize( parse_blocks( $content ), $ids );
+			$repeats = array();
+			$blocks  = self::normalize( parse_blocks( $content ), $ids, $repeats );
+			if ( array_diff( $repeats, $ids ) || array_intersect( array_keys( $repeats ), $ids ) ) {
+				return new \WP_Error( 'ohmylms_repeat_source', __( 'Keep the original question in the exam or remove its linked repeats.', 'ohmylms' ), array( 'status' => 400 ) );
+			}
 			return array(
 				'content' => serialize_blocks( $blocks ),
 				'ids'     => $ids,
@@ -358,15 +364,24 @@ final class NativeQuizEditor {
 	 * Resolve references through existing bank permissions before any post is saved.
 	 *
 	 * @param array $blocks Parsed blocks.
+	 * @param array $repeats Placement keys mapped to bank IDs.
 	 * @param array $ids Ordered references, collected recursively.
 	 * @return array Normalized blocks.
 	 * @throws ErrorException When a reference is incomplete, duplicated or unauthorized.
 	 */
-	private static function normalize( $blocks, &$ids ) {
+	private static function normalize( $blocks, &$ids, &$repeats ) {
 		foreach ( $blocks as &$block ) {
 			if ( self::is_question( $block ) ) {
 				$id = absint( $block['attrs']['questionId'] ?? 0 );
-				if ( ! $id || in_array( $id, $ids, true ) ) {
+				$key   = $block['attrs']['placementId'] ?? null;
+				$marks = $block['attrs']['placementMarks'] ?? null;
+				if ( null !== $key ) {
+					if ( self::REFERENCE_BLOCK !== $block['blockName'] || ! is_int( $key ) || $key < 1099511627776 || $key >= 2199023255552 || isset( $repeats[ $key ] ) || ! is_numeric( $marks ) || ! is_finite( (float) $marks ) || $marks < 0 || $marks > 99999999 ) {
+						ErrorException::raise( new \WP_Error( 'ohmylms_repeat_invalid', __( 'Check the marks on the repeated question. Use Repeat question to add a new placement.', 'ohmylms' ), array( 'status' => 400 ) ) );
+					}
+					$repeats[ $key ] = $id;
+				}
+				if ( ! $id || ( null === $key && in_array( $id, $ids, true ) ) ) {
 					ErrorException::raise( new \WP_Error( 'ohmylms_quiz_block_reference', __( 'Save each question before saving the quiz. Each question can appear only once; add a new question block for another question.', 'ohmylms' ), array( 'status' => 400 ) ) );
 				}
 				if ( ! AccessPolicy::can_use_question( $id ) ) {
@@ -377,12 +392,18 @@ final class NativeQuizEditor {
 					ErrorException::raise( new \WP_Error( 'quiz_question_unapproved', __( 'Shared questions must be approved before they can be used in a quiz.', 'ohmylms' ), array( 'status' => 409 ) ) );
 				}
 				$authoring_revision = absint( $block['attrs']['authoringRevision'] ?? 0 );
-				$ids[]              = $id;
+				if ( null === $key ) {
+					$ids[] = $id;
+				}
 				$span               = ! empty( $block['attrs'][ \OhMyLMS\Exams\PaperBlocks::SPAN ] );
 				$block['attrs']     = array(
 					'questionId' => $id,
 					'uuid'       => (string) ( $identity['uuid'] ?? '' ),
 				);
+				if ( null !== $key ) {
+					$block['attrs']['placementId']    = $key;
+					$block['attrs']['placementMarks'] = round( (float) $marks, 4 );
+				}
 				if ( $span ) {
 					// Printable paper layout: this question spans every column of its section.
 					$block['attrs'][ \OhMyLMS\Exams\PaperBlocks::SPAN ] = true;
@@ -395,7 +416,7 @@ final class NativeQuizEditor {
 					$block['attrs']['authoringRevision'] = $authoring_revision;
 				}
 			} else {
-				$block['innerBlocks'] = self::normalize( $block['innerBlocks'] ?? array(), $ids );
+				$block['innerBlocks'] = self::normalize( $block['innerBlocks'] ?? array(), $ids, $repeats );
 			}
 		}
 		unset( $block );
@@ -412,7 +433,9 @@ final class NativeQuizEditor {
 		$ids = array();
 		foreach ( $blocks as $block ) {
 			if ( self::is_question( $block ) ) {
-				$ids[] = absint( $block['attrs']['questionId'] ?? 0 );
+				if ( ! isset( $block['attrs']['placementId'] ) ) {
+					$ids[] = absint( $block['attrs']['questionId'] ?? 0 );
+				}
 			} else {
 				$ids = array_merge( $ids, self::reference_ids( $block['innerBlocks'] ?? array() ) );
 			}
@@ -432,6 +455,10 @@ final class NativeQuizEditor {
 		$result = array();
 		foreach ( $blocks as $block ) {
 			if ( self::is_question( $block ) ) {
+				if ( isset( $block['attrs']['placementId'] ) ) {
+					$result[] = $block;
+					continue;
+				}
 				if ( isset( $questions[ $position ] ) ) {
 					$result[] = self::question_block( $questions[ $position++ ] );
 				}

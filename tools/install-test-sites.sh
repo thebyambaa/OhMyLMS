@@ -56,6 +56,13 @@ exit( $db->query( "SHOW DATABASES LIKE \"" . $db->real_escape_string( getenv( "D
   wp eval '$s = (array) get_option( "ohmylms_subject_profiles", array() ); $s["default"] = "mathematics"; update_option( "ohmylms_subject_profiles", $s );'
   mkdir -p "$root/wp-content/mu-plugins"
   cp "$REPO/tests/fixtures/isolation.php" "$root/wp-content/mu-plugins/isolation.php"
+  # Check both the first install and a real reactivation on the isolated source site.
+  if [ "$name" = source ]; then
+    wp eval-file "$(native "$REPO/tools/check-assessment-install.php")"
+    wp plugin deactivate ohmylms
+    wp plugin activate ohmylms
+    wp eval-file "$(native "$REPO/tools/check-assessment-install.php")"
+  fi
   if wp user get ohmylms-test-admin --field=ID >/dev/null 2>&1; then
     wp user update ohmylms-test-admin --user_pass="$PASSWORD" --role=administrator --skip-email >/dev/null
   else

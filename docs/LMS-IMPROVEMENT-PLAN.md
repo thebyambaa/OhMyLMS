@@ -18,7 +18,7 @@ The [disposable WordPress run](https://github.com/thebyambaa/OhMyLMS/actions/run
 
 Run `node tools/benchmark-quiz-navigation.mjs` to measure the 38-question navigation selector on both unchanged and replaced block arrays. On Node 25.2.1, the median went from 4.39 to 0.035 microseconds for the same array and 4.17 to 1.22 microseconds when replaced. This excludes rendering and network time.
 
-The matrix uses one evidence read for both level and counts. It loads only the name and code of each visible skill. The full skill detail page still loads objectives and related content. Existing published attempts keep their original order. Repeated placements retain document order in the sorter, but separate responses to one bank ID still require independent question copies.
+The matrix uses one evidence read for both level and counts. It loads only the name and code of each visible skill. The full skill detail page still loads objectives and related content. Existing published attempts keep their original order. Linked repeats share a bank version. Each repeat stores a stable numeric placement key and marks on its reference block. The original keeps its question ID as the response key. The frozen item uses the placement key for response storage and the bank ID for skill evidence.
 
 The prior review below is historical. Site-wide speed, scheduler latency under real traffic, physical tablet input and concurrent submissions require separate measurements. A local sorting benchmark cannot establish a site-wide speedup.
 
@@ -30,7 +30,7 @@ The review below records the original baseline. This status supersedes its propo
 | --- | --- | --- |
 | Boundaries and delivery cost | Public eligibility hook, lazy diagram popup, shared canvas observer. The admin editor chunk measured 28,243 bytes gzip against the existing 29,000 limit. | Reconfirm generated assets and browser interactions on desktop and tablet. Measure page transfers separately. |
 | Exam eligibility | Removed the six presets and their selector. Scored extension types can opt in. Existing draft profile restrictions no longer apply. | Check editor, bank and publication against the same optional extension. |
-| Sections | Preview and revision publication share order, breaks, headings and mark overrides. Explicit section membership wins over a heading for digital slots. | Verify printed and digital layouts with a real saved fixture. Question IDs still key membership. Repeated placements need a separate identity design. |
+| Sections | Preview and revision publication share order, breaks, headings and mark overrides. Explicit section membership wins over a heading for digital slots. | Verify printed and digital layouts with a real saved fixture. Verify linked repeats against all external export formats. |
 | Progress | Removed six global queue drains from skill report requests. WordPress Site Health checks for failed and overdue work. Grading shutdown processing and WP-Cron remain active. | Measure freshness and recovery under backlog before changing other readers. |
 | Database and fixtures | Offline checks cover 21 assessment table definitions, key deduplication constraints and a synthetic 38-question placement fixture. | Run a fresh WordPress install in an isolated environment with outbound telemetry disabled. Verify installed columns and indexes, activation twice, fixture creation, grading and cleanup. No site database export is needed. |
 

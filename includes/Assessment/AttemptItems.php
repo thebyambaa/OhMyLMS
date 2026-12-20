@@ -86,6 +86,10 @@ final class AttemptItems {
 				$snapshot->get_questions()
 			);
 			$display    = array();
+			$answer_key = (int) ( $slot['question_id'] ?? 0 );
+			if ( $answer_key && $answer_key !== $snapshot->get_id() ) {
+				$display['bank_question_id'] = $snapshot->get_id();
+			}
 			if ( ! empty( $slot['shuffle_options'] ) || in_array( $snapshot->get_type(), array( 'reorder', 'matching' ), true ) ) {
 				$option_ids = self::unsolved_order( $snapshot->get_type(), self::seeded_ids( $option_ids, $seed, 'options:' . $slot['slot_no'] ), $option_ids );
 			}
@@ -100,7 +104,7 @@ final class AttemptItems {
 				'attempt_id'    => $attempt_id,
 				'position'      => ++$position,
 				'slot_no'       => (int) $slot['slot_no'],
-				'question_id'   => $snapshot->get_id(),
+				'question_id'   => $answer_key ? $answer_key : $snapshot->get_id(),
 				'question_uuid' => $snapshot->get_uuid(),
 				'version_id'    => $version_id,
 				'marks'         => (float) $slot['marks'],
@@ -271,6 +275,7 @@ final class AttemptItems {
 				$snapshot->get_questions()
 			);
 			$view                         = $snapshot->student_view( $item['option_order'], self::tokens( $attempt_id, $ids ), $item['display'], self::tokens( $attempt_id, $ids, 'd' ), $attempt_id );
+			$view['id']                   = (int) $item['question_id'];
 			$view['item_id']              = (int) $item['id'];
 			$view['position']             = (int) $item['position'];
 			$view['marks']                = (float) $item['marks'];
