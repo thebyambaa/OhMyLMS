@@ -23,6 +23,7 @@ import {
 import { defaultTemplate } from '../../assets/src/features/question-editor/templateModel.mjs';
 import { variantSettings } from '../../assets/src/features/question-editor/variantSettings.mjs';
 import { choiceModePatch } from '../../assets/src/features/question-editor/choiceModel.mjs';
+import { canDrawAnswer } from '../../assets/src/features/question-editor/visualAnswer.mjs';
 const element = ( type, props, ...children ) => ( { type, props, children } );
 function compile( file, scope, expression ) {
 	const source = fs
@@ -96,16 +97,22 @@ const marker = '[[ohmylms-math:latex:inline]]x^2[[/ohmylms-math]]';
 test( 'shared block preserves equations without showing prompt or answer format dropdowns', () => {
 	let definition;
 	let opened = false;
+	const state = [];
+	let cursor = 0;
 	const scope = {
 		createElement: element,
 		Fragment: 'fragment',
 		createContext: () => ( {} ),
-		useState: () => [
-			true,
-			( value ) => {
+		canDrawAnswer,
+		window: {},
+		QuestionLivePreview: 'preview',
+		useState: ( initial ) => {
+			const slot = cursor++;
+			return [ state[ slot ] ?? initial, ( value ) => {
+				state[ slot ] = value;
 				opened = value;
-			},
-		],
+			} ];
+		},
 		useRef: () => ( {} ),
 		useEffect: () => {},
 		__: ( text ) => text,
@@ -142,12 +149,17 @@ test( 'shared block preserves equations without showing prompt or answer format 
 		questions: [ { id: 9, answer: marker, is_correct: true } ],
 		settings: { type: 'multiple-choice', partial_credit: true },
 	};
-	const tree = MultipleChoiceFields( {
-		question,
-		onChange: ( value ) => {
-			patch = value;
-		},
-	} );
+	const render = ( current ) => {
+		cursor = 0;
+		return MultipleChoiceFields( { question: current, onChange: ( value ) => { patch = value; } } );
+	};
+	const tree = render( question );
+	nodes( tree ).find( ( node ) => node.children?.includes( 'Try' ) ).props.onClick();
+	const trial = nodes( render( question ) );
+	assert.equal( trial.find( ( node ) => node.type === 'preview' ).props.question, question );
+	assert.equal( trial.some( ( node ) => node.type === 'answers' ), false );
+	trial.find( ( node ) => node.children?.includes( 'Edit' ) ).props.onClick();
+	assert.equal( patch, undefined );
 	const toggle = nodes( tree ).find(
 		( node ) =>
 			node.type === 'toggle' && node.props[ 'aria-label' ] === 'Variables'
@@ -157,12 +169,7 @@ test( 'shared block preserves equations without showing prompt or answer format 
 	assert.deepEqual( patch.settings.template, defaultTemplate() );
 	assert.equal( patch.settings.partial_credit, true );
 	const randomized = { ...question, settings: patch.settings };
-	const enabledTree = MultipleChoiceFields( {
-		question: randomized,
-		onChange: ( value ) => {
-			patch = value;
-		},
-	} );
+	const enabledTree = render( randomized );
 	assert.deepEqual( enabledTree.props.value, defaultTemplate().variables );
 	const modal = nodes( enabledTree ).find(
 		( node ) => node.type === 'modal'
