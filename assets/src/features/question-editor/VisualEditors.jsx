@@ -984,8 +984,8 @@ export function VisualPreview( { type, settings = {}, onApply } ) {
 	const mounted = useRef( { signature: '', id: 0 } );
 	const author = Boolean( onApply );
 	// Preserve the captured pointer when the writer echoes our own patch.
-// External changes (including undo) must recreate the control from its key.
-const revision =
+	// External changes (including undo) must recreate the control from its key.
+	const revision =
 		mounted.current.id +
 		Number(
 			signature !== mounted.current.signature &&
@@ -1044,7 +1044,7 @@ const revision =
 			};
 		}
 		// Restore before listening. Restoring bars emits synchronous change events.
-const initial = widgetAnswer( settings );
+		const initial = widgetAnswer( settings );
 		widget.dispatchEvent(
 			new CustomEvent( 'ohmylms:restore-widget', {
 				detail: initial,
