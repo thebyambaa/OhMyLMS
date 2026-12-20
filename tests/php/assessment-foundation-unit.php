@@ -5,6 +5,7 @@
  * @package OhMyLMS
  */
 
+use OhMyLMS\Assessment\AttemptItems;
 use OhMyLMS\Assessment\RevisionPublisher;
 use OhMyLMS\Assessment\Schema;
 
@@ -87,3 +88,32 @@ if ( array_merge( array( 1 ), range( 20, 38 ), range( 2, 19 ) ) !== array_column
 	throw new RuntimeException( 'Unexpected assessment order or page breaks.' );
 }
 echo count( $definitions ) . " table declarations and 38 synthetic exam placements verified.\n";
+
+// Repeated references must keep their relative order and individual marks.
+$repeat = array(
+	array( 'question_id' => 2, 'marks' => 2 ),
+	array( 'question_id' => 3, 'marks' => 1 ),
+	array( 'question_id' => 2, 'marks' => 4 ),
+);
+if ( array( 2, 1, 4 ) !== array_column( RevisionPublisher::order_slots( $repeat, $settings ), 'marks' ) ) {
+	throw new RuntimeException( 'Repeated slots changed order.' );
+}
+
+$shuffle = new ReflectionMethod( AttemptItems::class, 'seeded_order' );
+$options = new ReflectionMethod( AttemptItems::class, 'seeded_ids' );
+foreach ( array( array(), $repeat, $slots ) as $sample ) {
+	foreach ( range( 1, 30 ) as $seed ) {
+		$expected = $sample;
+		usort(
+			$expected,
+			static function ( $left, $right ) use ( $seed ) {
+				return strcmp( hash( 'sha256', $seed . ':slots:' . $left['question_id'] ), hash( 'sha256', $seed . ':slots:' . $right['question_id'] ) );
+			}
+		);
+		$ids = array_column( $sample, 'question_id' );
+		if ( $expected !== $shuffle->invoke( null, $sample, $seed, 'slots', 'question_id' ) || array_column( $expected, 'question_id' ) !== $options->invoke( null, $ids, $seed, 'slots' ) ) {
+			throw new RuntimeException( 'Saved seed produced a different order.' );
+		}
+	}
+}
+echo "Question and option order match across 30 seeds.\n";

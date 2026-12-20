@@ -79,6 +79,22 @@ $row = $state_row();
 ok($row && $row['policy'] === 'evidence' && $row['level'] === 'proficient' && (int) $row['evidence_count'] === 3 && (int) $row['scored'] === 3 && (float) $row['mastery'] > 0, 'The unified state row is wrong: ' . wp_json_encode($row));
 ok((float) $row['accuracy'] === 1.0, 'The accuracy was not stored');
 $snapshot = Snapshot::student($learner, [$skill, $skill + 1000000]);
+$state_reads = 0;
+$count_reads = static function ($sql) use (&$state_reads) {
+    if (stripos(ltrim($sql), 'SELECT') === 0 && strpos($sql, Schema::table('student_skill_state')) !== false) {
+        ++$state_reads;
+    }
+    return $sql;
+};
+add_filter('query', $count_reads);
+try {
+    $matrix = \OhMyLMS\Skills\ReportData::matrix([$learner], [], 0, [$skill]);
+} finally {
+    remove_filter('query', $count_reads);
+}
+$cells = (array) $matrix['students'][0]['skills'];
+ok($state_reads === 1, 'Class report must read learner state exactly once.');
+ok($cells[$skill]['display'] === $snapshot[$skill]['key'] && $cells[$skill]['label'] === $snapshot[$skill]['label'] && $cells[$skill]['evidence'] === 3, 'Teacher and learner views disagree.');
 ok($snapshot[$skill]['key'] === 'proficient' && $snapshot[$skill]['policy'] === 'evidence' && $snapshot[$skill + 1000000]['key'] === 'not-started', 'The snapshot is wrong: ' . wp_json_encode($snapshot));
 ok(Snapshot::counts($learner)['proficient'] === 1 && Snapshot::started_terms($learner) === [$skill], 'The counts and started skills are wrong');
 $skills = Snapshot::skills($learner);

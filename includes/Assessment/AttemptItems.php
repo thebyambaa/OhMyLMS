@@ -126,16 +126,21 @@ final class AttemptItems {
 	 * @param array $rows Rows.
 	 * @param mixed $seed Seed.
 	 * @param mixed $salt Salt.
-	 * @param mixed $key Lookup key.
+	 * @param mixed $key Lookup key or null for a flat list.
 	 */
 	private static function seeded_order( array $rows, $seed, $salt, $key ) {
-		usort(
-			$rows,
-			static function ( $left, $right ) use ( $seed, $salt, $key ) {
-				return strcmp( hash( 'sha256', $seed . ':' . $salt . ':' . $left[ $key ] ), hash( 'sha256', $seed . ':' . $salt . ':' . $right[ $key ] ) );
-			}
-		);
-		return $rows;
+		$prefix = $seed . ':' . $salt . ':';
+		$ranks  = array();
+		foreach ( $rows as $index => $item ) {
+			$ranks[ $index ] = hash( 'sha256', $prefix . ( null === $key ? $item : $item[ $key ] ) );
+		}
+		// Stable string order preserves the original sequence for equal keys.
+		asort( $ranks, SORT_STRING );
+		$ordered = array();
+		foreach ( $ranks as $index => $rank ) {
+			$ordered[] = $rows[ $index ];
+		}
+		return $ordered;
 	}
 
 	/**
@@ -146,13 +151,7 @@ final class AttemptItems {
 	 * @param mixed $salt Salt.
 	 */
 	private static function seeded_ids( array $ids, $seed, $salt ) {
-		usort(
-			$ids,
-			static function ( $left, $right ) use ( $seed, $salt ) {
-				return strcmp( hash( 'sha256', $seed . ':' . $salt . ':' . $left ), hash( 'sha256', $seed . ':' . $salt . ':' . $right ) );
-			}
-		);
-		return $ids;
+		return self::seeded_order( $ids, $seed, $salt, null );
 	}
 
 	/**

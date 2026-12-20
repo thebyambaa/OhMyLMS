@@ -225,40 +225,38 @@ final class RevisionPublisher {
 	 * @return array
 	 */
 	public static function order_slots( array $slots, array $settings ) {
-		// Sections order the paper: unsectioned questions first, then each section in turn.
-		$section_order = array();
+		// Group once, retaining document order even when question IDs repeat.
+		$membership = array();
+		$breaks     = array();
 		foreach ( (array) ( $settings['sections'] ?? array() ) as $index => $section ) {
 			foreach ( (array) ( $section['questions'] ?? array() ) as $question_id ) {
-				$section_order[ (int) $question_id ] = $index + 1; }
-		}
-		if ( $section_order ) {
-			$position = array_flip( array_column( $slots, 'question_id' ) );
-			usort(
-				$slots,
-				static function ( $left, $right ) use ( $section_order, $position ) {
-					return array( $section_order[ $left['question_id'] ] ?? 0, $position[ $left['question_id'] ] ) <=> array( $section_order[ $right['question_id'] ] ?? 0, $position[ $right['question_id'] ] );
-				}
-			);
-			foreach ( $slots as $index => &$slot ) {
-				$slot['slot_no'] = $index + 1; }
-			unset( $slot );
-			// Page breaks: a section marked "new page" starts a new page of the paper.
-			$breaks = array();
-			foreach ( (array) ( $settings['sections'] ?? array() ) as $index => $section ) {
-				if ( ! empty( $section['new_page'] ) ) {
-					$breaks[ $index + 1 ] = true; }
+				$membership[ (int) $question_id ] = $index + 1;
 			}
-			if ( $breaks ) {
-				$page     = 1;
-				$previous = null;
-				foreach ( $slots as $index => &$slot ) {
-					$current = $section_order[ $slot['question_id'] ] ?? 0;
-					if ( $index > 0 && $current !== $previous && isset( $breaks[ $current ] ) ) {
-						++$page; }
+			if ( ! empty( $section['new_page'] ) ) {
+				$breaks[ $index + 1 ] = true;
+			}
+		}
+		if ( ! $membership ) {
+			return $slots;
+		}
+
+		$groups = array();
+		foreach ( $slots as $slot ) {
+			$groups[ $membership[ $slot['question_id'] ] ?? 0 ][] = $slot;
+		}
+		ksort( $groups, SORT_NUMERIC );
+		$slots = array();
+		$page  = 1;
+		foreach ( $groups as $section => $group ) {
+			if ( $slots && isset( $breaks[ $section ] ) ) {
+				++$page;
+			}
+			foreach ( $group as $slot ) {
+				$slot['slot_no'] = count( $slots ) + 1;
+				if ( $breaks ) {
 					$slot['page'] = $page;
-					$previous     = $current;
 				}
-				unset( $slot );
+				$slots[] = $slot;
 			}
 		}
 		return $slots;
@@ -274,8 +272,10 @@ final class RevisionPublisher {
 		foreach ( (array) ( $settings['sections'] ?? array() ) as $section ) {
 			if ( ! is_array( $section ) ) {
 				continue; }
+			$title = sanitize_text_field( (string) ( $section['title'] ?? '' ) );
 			foreach ( (array) ( $section['questions'] ?? array() ) as $question_id ) {
-				$by_question[ (int) $question_id ] = sanitize_text_field( (string) ( $section['title'] ?? '' ) ); }
+				$by_question[ (int) $question_id ] = $title;
+			}
 			foreach ( (array) ( $section['marks'] ?? array() ) as $question_id => $value ) {
 				if ( is_numeric( $value ) ) {
 					$marks[ (int) $question_id ] = (float) $value; }
