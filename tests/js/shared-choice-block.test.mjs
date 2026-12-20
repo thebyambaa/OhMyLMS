@@ -662,7 +662,7 @@ test( 'lesson blocks edit every native quiz type and flag manual grading', () =>
 for (const [type] of QUESTION_BLOCK_TYPES) {
 const harness=lessonHarness({context:{postType:'ohmylms-lesson'}});
 harness.state[0]={name:'Lesson',settings:{type},questions:[]};
-const tree=nodes(harness.render());
+const tree=nodes(harness.render(false));
 const fields=tree.find(node=>node.type==='fields');
 assert.equal(fields?.props.allowWritten,true,type);
 assert.equal(fields.props.readOnly,false,type);

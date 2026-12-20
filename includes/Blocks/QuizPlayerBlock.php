@@ -112,6 +112,9 @@ final class QuizPlayerBlock {
 		if ( OHMYLMS_QUIZ_CPT !== get_post_type( $quiz_id ) || 'publish' !== get_post_status( $quiz_id ) ) {
 			return '<p>' . esc_html__( 'This quiz is unavailable.', 'ohmylms' ) . '</p>';
 		}
+		if ( 'fullscreen' === ( $attributes['display'] ?? '' ) ) {
+			return '<p><a class="wp-element-button" href="' . esc_url( self::url( $quiz_id ) ) . '" target="_blank" rel="noopener noreferrer">' . esc_html( get_the_title( $quiz_id ) ) . ' — ' . esc_html__( 'Open full quiz', 'ohmylms' ) . '</a></p>';
+		}
 		\OhMyLMS\Extensions\Interactivity::enqueue( 'ohmylms/quiz' );
 		\OhMyLMS\Quiz\PlayerTemplates::enqueue( \OhMyLMS\Quiz\PlayerTemplates::DEFAULT_TEMPLATE );
 		// Loaded up front: the review appears after a submit refreshes only this region, which cannot add stylesheets.
@@ -153,7 +156,11 @@ final class QuizPlayerBlock {
 			}
 		}
 		echo '</div>';
-		return ob_get_clean();
+		$html = ob_get_clean();
+		if ( 'card' === ( $attributes['display'] ?? '' ) ) {
+			return '<details class="ohmylms-quiz-launch"><summary>' . esc_html( get_the_title( $quiz_id ) ) . ' — ' . esc_html__( 'Open quiz', 'ohmylms' ) . '</summary>' . $html . '</details>';
+		}
+		return $html;
 	}
 
 	/**

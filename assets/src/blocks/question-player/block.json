@@ -1,7 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "ohmylms/question-player",
-	"title": "OhMyLMS Question Player",
+	"title": "OhMyLMS Practice Set",
 	"category": "widgets",
 	"icon": "welcome-learn-more",
 	"description": "Play selected bank questions or a random set from skills.",
@@ -61,7 +61,7 @@
 	"usesContext": [ "postType", "postId" ],
 	"supports": {
 		"html": false,
-		"inserter": false
+		"inserter": true
 	},
 	"editorScript": "ohmylms-question-player-block"
 }

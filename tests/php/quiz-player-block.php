@@ -77,6 +77,9 @@ check_embed( str_contains( $html, 'data-wp-router-region="ohmylms-quiz-player-1"
 check_embed( str_contains( $html, 'Log in to take this quiz.' ), 'Guests must get a login prompt, not question data.' );
 check_embed( str_contains( $html, 'inlineEndpoint' ), 'Native player must carry authenticated transport configuration.' );
 check_embed( str_contains( QuizPlayerBlock::render( array( 'quizId' => 7 ) ), 'ohmylms-quiz-player-2' ), 'Repeated quizzes need unique regions.' );
+check_embed( str_contains( QuizPlayerBlock::render( array( 'quizId' => 7, 'display' => 'card' ) ), '<details' ), 'Launch cards must open in place.' );
+check_embed( str_contains( QuizPlayerBlock::render( array( 'quizId' => 7, 'display' => 'fullscreen' ) ), 'ohmylms_quiz_embed=7' ), 'Full quiz opens the existing player.' );
+check_embed( str_contains( QuizPlayerBlock::render( array( 'quizId' => 9, 'display' => 'fullscreen' ) ), 'unavailable' ), 'Draft quizzes stay private in launch mode.' );
 $GLOBALS['logged_in'] = true;
 check_embed( str_contains( QuizPlayerBlock::render( array( 'quizId' => 7 ) ), 'Enrollment required.' ), 'Access failures must render inside the block.' );
 $GLOBALS['logged_in'] = false;
