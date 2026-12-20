@@ -245,6 +245,46 @@ ok(status_of(call('POST', 'reports/skills/students/' . $learner . '/insight', ['
 ok(call('GET', 'reports/skills/students/' . $learner)->get_data()['insights'] === true, 'The report does not say notes are available');
 remove_all_filters('pre_http_request');
 
+// A report cannot drain a class backlog. Interrupt the worker after a small
+// batch and resume through the scheduled hook, using only synthetic grades.
+delete_option(Settings::OPTION);
+Evidence::process(500);
+$batch_ids = [];
+$started_at = microtime(true);
+foreach (range(1, 100) as $i) {
+    $batch_ids[] = GradeEvents::record([
+        'source_type' => 'quiz', 'source_id' => $base + 100 + $i, 'item_id' => 10000 + $i,
+        'student_id' => $learner, 'question_id' => $question, 'version_id' => $version,
+        'awarded' => 1, 'max_marks' => 1, 'fraction' => 1, 'correct' => 1, 'grader' => 'auto', 'reason' => 'submitted',
+    ]);
+}
+$batch_list = implode(',', array_map('intval', $batch_ids));
+$outbox = Schema::table('evidence_outbox');
+$pending = static function () use ($wpdb, $outbox, $batch_list) {
+    return (int) $wpdb->get_var("SELECT COUNT(*) FROM $outbox WHERE grade_event_id IN ($batch_list) AND status='pending'");
+};
+$metrics = [];
+$collect = static function ($sample) use (&$metrics) { $metrics[] = $sample; };
+add_action('ohmylms_evidence_batch_metrics', $collect);
+try {
+    \OhMyLMS\Skills\ReportData::matrix([$learner], [], 0, [$skill]);
+    ok($pending() === 100 && !$metrics, 'Reading the matrix processed queued events.');
+    ok(Evidence::process(17) === 17 && $pending() === 83, 'Worker ignored the batch boundary.');
+    do_action('ohmylms_process_evidence');
+    ok($pending() === 0 && array_sum(array_column($metrics, 'errors')) === 0, 'Scheduled recovery failed.');
+    ok(array_sum(array_column($metrics, 'processed')) === 100, 'Worker metrics lost or duplicated events.');
+    do_action('ohmylms_process_evidence');
+    $evidence_table = Schema::table('skill_evidence');
+    $counts = $wpdb->get_row("SELECT COUNT(*) AS total, COUNT(DISTINCT grade_event_id) AS events FROM $evidence_table WHERE grade_event_id IN ($batch_list) AND term_id=" . (int) $skill, ARRAY_A);
+    ok((int) $counts['total'] === 100 && (int) $counts['events'] === 100, 'Missing or duplicate skill evidence after restart.');
+    $fresh = \OhMyLMS\Skills\ReportData::matrix([$learner], [], 0, [$skill]);
+    $cells = (array) $fresh['students'][0]['skills'];
+    ok($cells[$skill]['display'] === Snapshot::student($learner, [$skill])[$skill]['key'], 'Skill views diverged after recovery.');
+    printf("100 synthetic grades recovered in %.3f seconds.\n", microtime(true) - $started_at);
+} finally {
+    remove_action('ohmylms_evidence_batch_metrics', $collect);
+}
+
 // ---- Rebuilding from the evidence ----
 $processed = Evidence::rebuild($learner);
 ok($processed > 0 && $state_row() && (int) $state_row()['evidence_count'] >= 3, 'Rebuilding the learner left no state: ' . wp_json_encode($state_row()));

@@ -37,13 +37,20 @@ final class Evidence {
 		global $wpdb;
 		if ( ! Schema::ready() ) {
 			return 0; }
-		$lock = self::LOCK . '-' . md5( $wpdb->prefix );
+		$started = microtime( true );
+		$lock    = self::LOCK . '-' . md5( $wpdb->prefix );
 		if ( ! Lock::acquire( $lock, 0 ) ) {
+			self::batch_metrics( $started, true, 0, 0, 0 );
 			return 0; }
-		$done = 0;
+		$done   = 0;
+		$errors = 0;
+		$age    = 0;
 		try {
 			$outbox = Schema::table( 'evidence_outbox' );
-			$rows   = $wpdb->get_results( $wpdb->prepare( 'SELECT id, grade_event_id FROM %i WHERE status=\'pending\' ORDER BY id LIMIT %d', $outbox, max( 1, (int) $limit ) ), ARRAY_A );
+			$rows   = $wpdb->get_results( $wpdb->prepare( 'SELECT id, grade_event_id, created_at FROM %i WHERE status=\'pending\' ORDER BY id LIMIT %d', $outbox, max( 1, (int) $limit ) ), ARRAY_A );
+			if ( ! empty( $rows[0]['created_at'] ) ) {
+				$age = max( 0, time() - strtotime( $rows[0]['created_at'] . ' UTC' ) );
+			}
 			foreach ( $rows as $row ) {
 				try {
 					$status = self::apply( (int) $row['grade_event_id'] );
@@ -58,13 +65,37 @@ final class Evidence {
 					);
 					++$done;
 				} catch ( \Throwable $error ) {
+					++$errors;
 					$wpdb->query( $wpdb->prepare( 'UPDATE %i SET tries=tries+1, last_error=%s, status=IF(tries>=5,\'failed\',\'pending\') WHERE id=%d', $outbox, substr( $error->getMessage(), 0, 500 ), (int) $row['id'] ) );
 				}
 			}
 		} finally {
 			Lock::release( $lock );
+			self::batch_metrics( $started, false, $done, $errors, $age );
 		}
 		return $done;
+	}
+
+	/**
+	 * Emit aggregate worker measurements only. No answer data or user identifiers.
+	 *
+	 * @param float $started Start time in seconds.
+	 * @param bool  $busy    Another worker held the lock.
+	 * @param int   $done    Outbox rows processed.
+	 * @param int   $errors  Failed processing attempts.
+	 * @param int   $age     Age of the first pending event, in seconds.
+	 */
+	private static function batch_metrics( $started, $busy, $done, $errors, $age ) {
+		do_action(
+			'ohmylms_evidence_batch_metrics',
+			array(
+				'duration_ms' => round( ( microtime( true ) - $started ) * 1000, 2 ),
+				'busy'        => $busy,
+				'processed'   => $done,
+				'errors'      => $errors,
+				'age_seconds' => $age,
+			)
+		);
 	}
 
 	/**
