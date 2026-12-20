@@ -12,7 +12,7 @@ import { __, sprintf, _n } from '@wordpress/i18n';
 import { addFilter } from '@wordpress/hooks';
 import { mathEnabled, loadMath } from '../math/public.mjs';
 import { QUESTION_BLOCK_TYPES } from '../question-editor/public.mjs';
-import { QuestionLivePreview } from '../question-editor/public-ui.mjs';
+import { QuestionLivePreview } from '../question-editor/public-preview.mjs';
 import {
 	listSkills,
 	libraryPage,
