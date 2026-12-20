@@ -658,6 +658,18 @@ test( 'native quiz references reopen visual formats and autosave their private s
 	}
 } );
 
+test( 'lesson blocks edit every native quiz type and flag manual grading', () => {
+for (const [type] of QUESTION_BLOCK_TYPES) {
+const harness=lessonHarness({context:{postType:'ohmylms-lesson'}});
+harness.state[0]={name:'Lesson',settings:{type},questions:[]};
+const tree=nodes(harness.render());
+const fields=tree.find(node=>node.type==='fields');
+assert.equal(fields?.props.allowWritten,true,type);
+assert.equal(fields.props.readOnly,false,type);
+assert.equal(tree.some(node=>node.props?.className==='ohmylms-inline-check-note'),['short-text','long-text'].includes(type),type);
+}
+});
+
 test( 'native mathematics questions reopen and save through the existing private writer', async () => {
 	for ( const type of [ 'numerical', 'structured', 'graphing' ] ) {
 		const harness = lessonHarness( {
