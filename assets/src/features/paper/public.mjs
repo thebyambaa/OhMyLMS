@@ -8,6 +8,7 @@ export {
 	PaperViewToggle,
 	usePaperQuestion,
 	usePaperView,
+	useSetPaperView,
 } from './PaperCanvas.jsx';
 export { PaperInserter } from './PaperInserter.jsx';
 export { PaperQuestion } from './PaperQuestion.jsx';
