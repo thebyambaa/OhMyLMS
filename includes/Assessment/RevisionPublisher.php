@@ -108,10 +108,10 @@ final class RevisionPublisher {
 			$total  += $marks;
 		}
 		$raw['paper_content'] = $settings['paper_content'];
-		$slots = self::with_repeats( $quiz_id, $slots, $raw );
-		$total = array_sum( array_column( $slots, 'marks' ) );
-		$slots = self::order_slots( $slots, $raw );
-		$pools = Pools::slots_for( $quiz_id, count( $slots ) );
+		$slots                = self::with_repeats( $quiz_id, $slots, $raw );
+		$total                = array_sum( array_column( $slots, 'marks' ) );
+		$slots                = self::order_slots( $slots, $raw );
+		$pools                = Pools::slots_for( $quiz_id, count( $slots ) );
 		if ( is_wp_error( $pools ) ) {
 			return $pools; }
 		foreach ( $pools as $pool_slot ) {

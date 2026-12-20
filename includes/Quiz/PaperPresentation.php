@@ -359,7 +359,7 @@ final class PaperPresentation {
 					$result['sections'][ (int) ( $attrs['placementId'] ?? $attrs['questionId'] ) ] = $section;
 				}
 				$result[ (int) ( $attrs['placementId'] ?? $attrs['questionId'] ?? 0 ) ] = $pending;
-				$pending                                       = '';
+				$pending = '';
 				continue;
 			}
 			if ( PaperBlocks::HEADER === $name ) {

@@ -364,15 +364,15 @@ final class NativeQuizEditor {
 	 * Resolve references through existing bank permissions before any post is saved.
 	 *
 	 * @param array $blocks Parsed blocks.
-	 * @param array $repeats Placement keys mapped to bank IDs.
 	 * @param array $ids Ordered references, collected recursively.
+	 * @param array $repeats Placement keys mapped to bank IDs.
 	 * @return array Normalized blocks.
 	 * @throws ErrorException When a reference is incomplete, duplicated or unauthorized.
 	 */
 	private static function normalize( $blocks, &$ids, &$repeats ) {
 		foreach ( $blocks as &$block ) {
 			if ( self::is_question( $block ) ) {
-				$id = absint( $block['attrs']['questionId'] ?? 0 );
+				$id    = absint( $block['attrs']['questionId'] ?? 0 );
 				$key   = $block['attrs']['placementId'] ?? null;
 				$marks = $block['attrs']['placementMarks'] ?? null;
 				if ( null !== $key ) {
@@ -395,8 +395,8 @@ final class NativeQuizEditor {
 				if ( null === $key ) {
 					$ids[] = $id;
 				}
-				$span               = ! empty( $block['attrs'][ \OhMyLMS\Exams\PaperBlocks::SPAN ] );
-				$block['attrs']     = array(
+				$span           = ! empty( $block['attrs'][ \OhMyLMS\Exams\PaperBlocks::SPAN ] );
+				$block['attrs'] = array(
 					'questionId' => $id,
 					'uuid'       => (string) ( $identity['uuid'] ?? '' ),
 				);

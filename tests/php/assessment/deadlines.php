@@ -156,6 +156,11 @@ ok(!is_wp_error($plan) && $plan['ids'] === [(int) $source_id], 'Repeat created a
 wp_update_post(['ID' => $repeat_quiz, 'post_content' => wp_slash($plan['content'])]);
 $editor::sync($repeat_quiz, $plan['ids']);
 ok(strpos($editor::editor_content(get_post($repeat_quiz)), (string) $repeat_id) !== false, 'Repeat lost on reopen');
+$printed = array_column(\OhMyLMS\Exams\PrintPaper::items($repeat_quiz, false), 'question');
+ok(array_column($printed, 'id') === [(int) $source_id, $repeat_id] && (float) $printed[1]['settings']['score']['value'] === 5.0, 'Paper lost the repeat or its marks');
+$preview_settings = [];
+$preview_items = \OhMyLMS\Assessment\RevisionPublisher::with_repeats($repeat_quiz, [['question_id' => $source_id]], $preview_settings);
+ok(array_column($preview_items, 'question_id') === [(int) $source_id, $repeat_id] && $preview_settings['slot_marks'][$repeat_id] === 5.0, 'Preview lost the placement key or marks');
 enroll($student, $repeat_course);
 as_user($student);
 $repeat_attempt = Submission::start($repeat_quiz, $student);
@@ -176,3 +181,15 @@ foreach ($placed as $item) {
     $event = \OhMyLMS\Assessment\GradeEvents::current('quiz', $repeat_attempt, $item['id']);
     ok($event && (int) $event['question_id'] === (int) $source_id, 'Evidence lost its bank identity');
 }
+as_user($admin);
+$placement_report = \OhMyLMS\Assessment\AttemptReport::versioned($repeat_quiz, $repeat_attempt);
+ok(array_column($placement_report['questions'], 'id') === [(int) $source_id, $repeat_id], 'Review merged two answers');
+ok(array_column($placement_report['questions'], 'achive_mark') === [0.0, 5.0], 'Review displayed the wrong marks');
+$regraded = \OhMyLMS\Quiz\Review::save($repeat_quiz, $repeat_attempt, [$repeat_id => 3]);
+ok(!is_wp_error($regraded) && (float) $regraded['total_achieved_marks'] === 3.0, 'Manual review did not target the repeat');
+$updated_event = \OhMyLMS\Assessment\GradeEvents::current('quiz', $repeat_attempt, $placed[1]['id']);
+ok((int) $updated_event['question_id'] === (int) $source_id, 'Regrading lost the source skill mapping');
+wp_update_post(['ID' => $repeat_quiz, 'post_content' => wp_slash($original_block . str_replace('"placementMarks":5', '"placementMarks":7', $repeat_block))]);
+$next_revision = \OhMyLMS\Assessment\RevisionPublisher::publish($repeat_quiz);
+ok(!is_wp_error($next_revision) && (float) $next_revision['total_marks'] === 9.0, 'Updated placement marks were not published');
+ok(AttemptItems::delivery($repeat_attempt)[1]['marks'] === 5.0, 'A later revision changed the original attempt');

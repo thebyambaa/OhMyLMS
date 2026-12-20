@@ -124,7 +124,8 @@ final class AttemptReport {
 			$achieved          = $row ? (float) $row['achive_mark'] : 0.0;
 			$total            += $achieved;
 			$questions[]       = array(
-				'id'                       => $snapshot->get_id(),
+				'id'                       => (int) $item['question_id'],
+				'bank_question_id'         => $snapshot->get_id(),
 				'quiz_id'                  => (int) $quiz_id,
 				'name'                     => $snapshot->get_name(),
 				'description'              => $snapshot->get_description(),

@@ -148,10 +148,10 @@ final class ReportData {
 				return strcmp( $left['name'], $right['name'] );
 			}
 		);
-		$term_ids = array_keys( $by_id );
-		$groups   = UnitReport::group( $term_ids, $context['map'], $context['units'], __( 'Other skills', 'ohmylms' ) );
-		$learners = array();
-		$levels   = array();
+		$term_ids       = array_keys( $by_id );
+		$groups         = UnitReport::group( $term_ids, $context['map'], $context['units'], __( 'Other skills', 'ohmylms' ) );
+		$learners       = array();
+		$levels         = array();
 		$display_levels = array();
 		foreach ( Levels::SCALE as $key ) {
 			$display_levels[ $key ] = Levels::label( $key );
