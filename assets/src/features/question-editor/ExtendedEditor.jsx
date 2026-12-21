@@ -1,6 +1,5 @@
 import { GameLevelsEditor } from './GameLevelsEditor';
 import { MatchTableGridEditor } from './MatchTableGridEditor';
-import { HotTextEditor } from './HotTextEditor';
 import { RichContentControl } from '../math/public.mjs';
 import { createElement, useState } from '@wordpress/element';
 import {
@@ -778,7 +777,15 @@ export function ExtendedEditor( {
 				</>
 			) }
 			{ type === 'hot-text' && (
-				<HotTextEditor value={ value } onChange={ onChange } />
+				<Suspense
+					fallback={
+						<p role="status">
+							{ __( 'Loading passage editor…', 'ohmylms' ) }
+						</p>
+					}
+				>
+					<HotTextEditor value={ value } onChange={ onChange } />
+				</Suspense>
 			) }
 			{ type === 'match-table-grid' && (
 				<MatchTableGridEditor value={ value } onChange={ onChange } />
@@ -1341,4 +1348,10 @@ const DiagramPopup = lazy( () =>
 	import(
 		/* webpackChunkName: 'admin-app-diagram-popup' */ './DiagramPopup'
 	).then( ( module ) => ( { default: module.DiagramPopup } ) )
+);
+
+const HotTextEditor = lazy( () =>
+	import(
+		/* webpackChunkName: 'admin-app-hot-text' */ './HotTextEditor'
+	).then( ( module ) => ( { default: module.HotTextEditor } ) )
 );

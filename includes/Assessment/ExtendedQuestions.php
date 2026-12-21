@@ -18,7 +18,7 @@ final class ExtendedQuestions {
 	/** Whether the game gives immediate feedback and cannot award marks.
 	 *
 	 * @param string $type Question type.
-	 * @param array $settings Frozen question settings.
+	 * @param array  $settings Frozen question settings.
 	 */
 	public static function live_game( $type, $settings ) {
 		return ( 'hangman' === $type && ! empty( $settings['live_play'] ) )

@@ -13,7 +13,7 @@ import { hotTextParts, hotTextNormalize } from './hotTextModel.mjs';
  * paragraphs in the passage and make them options.
  * @param {Object}                                       props
  * @param {import('./hotTextModel.mjs').HotTextSettings} props.value    Settings.
- * @param {Function}                                     props.onChange Patch callback.
+ * @param {import('./editorTypes').OnPatch}              props.onChange Patch callback.
  */
 export function HotTextEditor( { value, onChange } ) {
 	/** @type {import('react').MutableRefObject<HTMLDivElement|null>} */
@@ -37,8 +37,10 @@ export function HotTextEditor( { value, onChange } ) {
 			text += part.text || '';
 		}
 	}
-	/** @param {string} next New passage.
-	 * @param {typeof ranges} marks Option positions. */
+	/**
+	 * @param {string}        next  New passage.
+	 * @param {typeof ranges} marks Option positions.
+	 */
 	function save( next, marks ) {
 		let passage = '',
 			last = 0;
@@ -62,15 +64,17 @@ export function HotTextEditor( { value, onChange } ) {
 		while (
 			start < Math.min( text.length, next.length ) &&
 			text[ start ] === next[ start ]
-		)
+		) {
 			start++;
+		}
 		const delta = next.length - text.length;
 		while (
 			end > start &&
 			end + delta > start &&
 			text[ end - 1 ] === next[ end + delta - 1 ]
-		)
+		) {
 			end--;
+		}
 		const kept = ranges.filter( ( r ) => r.end <= start || r.start >= end );
 		setMessage(
 			kept.length === ranges.length
@@ -91,10 +95,16 @@ export function HotTextEditor( { value, onChange } ) {
 	};
 	const addSelection = () => {
 		const area = wrap.current?.querySelector( 'textarea' );
-		if ( ! area ) return;
+		if ( ! area ) {
+			return;
+		}
 		let { selectionStart: start, selectionEnd: end } = area;
-		while ( start < end && /\s/.test( text[ start ] ) ) start++;
-		while ( end > start && /\s/.test( text[ end - 1 ] ) ) end--;
+		while ( start < end && /\s/.test( text[ start ] ) ) {
+			start++;
+		}
+		while ( end > start && /\s/.test( text[ end - 1 ] ) ) {
+			end--;
+		}
 		if (
 			start === end ||
 			ranges.some( ( r ) => r.start < end && r.end > start )
@@ -108,7 +118,9 @@ export function HotTextEditor( { value, onChange } ) {
 			return;
 		}
 		let i = 1;
-		while ( ranges.some( ( r ) => r.id === 't' + i ) ) i++;
+		while ( ranges.some( ( r ) => r.id === 't' + i ) ) {
+			i++;
+		}
 		save(
 			text,
 			[ ...ranges, { id: 't' + i, start, end } ].sort(
@@ -159,7 +171,9 @@ export function HotTextEditor( { value, onChange } ) {
 				} }
 			>
 				{ parts.map( ( { token, text: plain } ) => {
-					if ( ! token ) return plain;
+					if ( ! token ) {
+						return plain;
+					}
 					const active = settings.correct.includes( token.id );
 					return (
 						<button

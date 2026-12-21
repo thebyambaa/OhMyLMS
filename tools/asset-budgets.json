@@ -342,6 +342,10 @@
 			"raw": 5400,
 			"gzip": 2300
 		},
+		"chunks/admin-app-hot-text.js": {
+			"raw": 4700,
+			"gzip": 2200
+		},
 		"chunks/admin-app-question-editors.js": {
 			"raw": 104200,
 			"gzip": 29000
