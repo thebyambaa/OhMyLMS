@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array('ohmylms-jsxgraph', 'ohmylms-mathlive', 'wp-block-editor', 'wp-blocks', 'wp-components', 'wp-data', 'wp-element', 'wp-i18n'), 'version' => '8b50eafb4cd766306ed5');
+<?php return array('dependencies' => array('ohmylms-jsxgraph', 'ohmylms-mathlive', 'wp-block-editor', 'wp-blocks', 'wp-components', 'wp-data', 'wp-element', 'wp-i18n'), 'version' => '40d0c6d136f655455640');

@@ -8,7 +8,7 @@
 
 	registerBlockType( 'ohmylms/protected-download', {
 		title: __( 'Protected Download', 'ohmylms' ),
-		category: 'widgets',
+		category: 'ohmylms-lesson',
 		icon: 'download',
 		attributes: {
 			downloadId: { type: 'integer', default: 0 },

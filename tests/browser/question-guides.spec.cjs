@@ -269,7 +269,36 @@ test( 'dynamic controls keep their answer fields and puzzle loading stays lazy',
 		}
 	);
 	await expect( page.locator( 'input[data-ohmylms-pad]' ) ).toHaveCount( 1 );
-	await page.emulateMedia( { reducedMotion: 'reduce' } );
+	for ( const kind of [ 'flip-tiles', 'flashcards' ] ) {
+		const card = page
+			.locator( '[data-type="' + kind + '"] .ohmylms-turn-card' )
+			.first();
+		const turn = card.locator( '.ohmylms-card-turn' );
+		const back = card.locator( '.is-reverse' );
+		await page.emulateMedia( { reducedMotion: 'no-preference' } );
+		await expect( back ).toHaveCSS( 'backface-visibility', 'hidden' );
+		await card.click();
+		await expect( back ).toHaveAttribute( 'aria-hidden', 'false' );
+		expect(
+			await turn.evaluate( ( el ) =>
+				el
+					.getAnimations()
+					.some( ( a ) => a.transitionProperty === 'transform' )
+			)
+		).toBe( true );
+		await turn.evaluate( ( el ) =>
+			Promise.all( el.getAnimations().map( ( a ) => a.finished ) )
+		);
+		expect(
+			await turn.evaluate(
+				( el ) => new DOMMatrix( getComputedStyle( el ).transform ).m11
+			)
+		).toBe( -1 );
+		await page.emulateMedia( { reducedMotion: 'reduce' } );
+		await card.press( 'Enter' );
+		await expect( back ).toHaveAttribute( 'aria-hidden', 'true' );
+		await expect( turn ).toHaveCSS( 'transform', 'none' );
+	}
 	for ( const kind of [ 'whack-a-mole', 'flying-fruit' ] ) {
 		await page.evaluate( ( type ) => {
 			const host = document.createElement( 'section' );
@@ -309,6 +338,19 @@ test( 'dynamic controls keep their answer fields and puzzle loading stays lazy',
 		await game.getByText( 'Play again' ).click();
 		await expect( targets.last() ).toBeEnabled();
 	}
+	const hot = page.locator( '[data-type="hot-text"]' );
+	const phrase = hot.locator( '.ohmylms-hot-text-option' ).first();
+	await expect( phrase ).toHaveText( '2' );
+	await phrase.click();
+	await expect( phrase ).toHaveAttribute( 'aria-pressed', 'true' );
+	await expect( hot.locator( '[role=status]' ) ).toHaveText(
+		'Highlighted: 1'
+	);
+	await expect( hot.locator( '[data-answer-key=t1]' ) ).toHaveValue( '1' );
+	await phrase.press( 'Space' );
+	await expect( hot.locator( '[role=status]' ) ).toHaveText(
+		'Highlighted: 0'
+	);
 	const graph = page.locator( '[data-type="graphing"]' );
 	await graph.getByLabel( 'x value' ).fill( '2' );
 	await graph.getByLabel( 'y value' ).fill( '3' );
@@ -348,13 +390,11 @@ test( 'dynamic controls keep their answer fields and puzzle loading stays lazy',
 				'[data-type="' + kind + '"]'
 			);
 			window.OhMyLMSInteractive.render( container, kind, {
-				size: 3,
-				grid: [
-					[ 'C', 'A', 'T' ],
-					[ 'D', 'O', 'G' ],
-					[ 'P', 'I', 'G' ],
-				],
-				cells: [ 'r0c0', 'r0c1', 'r0c2' ],
+				size: 8,
+				grid: Array.from( { length: 8 }, () =>
+					Array.from( 'CATDOGAB' )
+				),
+				cells: Array.from( { length: 8 }, ( _, i ) => 'r0c' + i ),
 				clues: [
 					{
 						id: 'w1',
@@ -371,6 +411,37 @@ test( 'dynamic controls keep their answer fields and puzzle loading stays lazy',
 		await expect(
 			page.locator( '[data-type="' + type + '"] .ohmylms-puzzle-grid' )
 		).toBeVisible();
+		const board = page.locator(
+			'[data-type="' + type + '"] .ohmylms-puzzle-scroll'
+		);
+		// Match the available board width in the Gutenberg student preview.
+		await board.evaluate( ( el ) => {
+			el.style.maxWidth = '331px';
+		} );
+		for ( const width of [ 320, 375, 940 ] ) {
+			await page.setViewportSize( { width, height: 800 } );
+			expect(
+				await board.evaluate( ( el ) => {
+					const bounds = el.getBoundingClientRect();
+					const cells = [
+						...el.querySelectorAll( '.ohmylms-puzzle-cell' ),
+					];
+					return (
+						cells.length >= 8 &&
+						el.scrollWidth <= el.clientWidth &&
+						cells.every( ( cell ) => {
+							const rect = cell.getBoundingClientRect();
+							return (
+								rect.width > 0 &&
+								Math.abs( rect.width - rect.height ) < 1 &&
+								rect.left >= bounds.left - 1 &&
+								rect.right <= bounds.right + 1
+							);
+						} )
+					);
+				} )
+			).toBe( true );
+		}
 	}
 	expect( errors ).toEqual( [] );
 } );
@@ -476,17 +547,99 @@ test( 'dynamic answers resume, replace stale fields and save widget and reorder 
 			'a',
 			'3'
 		);
-		document
-			.querySelector( '.quiz-reorder-options' )
-			.dispatchEvent(
-				new CustomEvent( 'ohmylms:question-answer-changed', {
-					bubbles: true,
-				} )
-			);
+		document.querySelector( '.quiz-reorder-options' ).dispatchEvent(
+			new CustomEvent( 'ohmylms:question-answer-changed', {
+				bubbles: true,
+			} )
+		);
 	} );
 	await page.clock.runFor( 700 );
 	expect( await page.evaluate( () => window.posts ) ).toEqual( {
 		7: { a: '3' },
 		9: [ 'first' ],
 	} );
+} );
+
+test( 'coordinate grid keeps equal units when the preview resizes', async ( {
+	page,
+} ) => {
+	await page.setContent(
+		'<div class="ohmylms-jsxgraph jxgbox" id="board"></div>'
+	);
+	await page.addStyleTag( { path: asset( 'css/extended-questions.css' ) } );
+	await page.addScriptTag( {
+		path: asset( 'dist/jsxgraph/jsxgraphcore.js' ),
+	} );
+	await page.evaluate( () => {
+		window.graph = window.JXG.JSXGraph.initBoard( 'board', {
+			boundingbox: [ -5, 5, 5, -5 ],
+			axis: true,
+			grid: true,
+		} );
+	} );
+	for ( const width of [ 1033, 375, 320, 940 ] ) {
+		await page.setViewportSize( { width, height: 901 } );
+		await expect
+			.poll( () =>
+				page.evaluate( () => {
+					const box = document.querySelector( '#board' );
+					const { unitX, unitY } = window.graph;
+					return (
+						box.clientWidth === box.clientHeight &&
+						box.offsetWidth <= document.body.clientWidth &&
+						Math.abs( unitX * 10 - box.clientWidth ) < 1 &&
+						Math.abs( unitX - unitY ) < 0.01
+					);
+				} )
+			)
+			.toBe( true );
+	}
+} );
+
+test( 'live word game reveals immediately and batches guesses into one autosave', async ( {
+	page,
+} ) => {
+	await page.clock.install();
+	await page.setContent(
+		'<div class="ohmylms-quiz" data-attempt-engine="versioned" data-autosave="/attempt/1/responses"><form><div class="ohmylms-quiz-form"><div id="game" data-question-id="46" data-name-prefix="attempt[1][quiz_question][46]"></div></div></form></div>'
+	);
+	await page.evaluate( () => {
+		window.posts = [];
+		window.fetch = async ( url, options ) => {
+			if ( options.body )
+				window.posts.push( JSON.parse( options.body ).response );
+			return { ok: true, json: async () => ( {} ) };
+		};
+	} );
+	await page.addScriptTag( { path: asset( 'js/interactive-controls.js' ) } );
+	await page.addScriptTag( { path: asset( 'js/quiz-autosave.js' ) } );
+	const code = require( 'node:fs' ).readFileSync(
+		asset( 'interactivity/live-hangman.mjs' ),
+		'utf8'
+	);
+	await page.addScriptTag( {
+		type: 'module',
+		content: code + '\nwindow.renderHangman = renderHangman;',
+	} );
+	const states = await page.evaluate( () => {
+		const root = document.querySelector( '#game' );
+		window.renderHangman(
+			root,
+			{ live_letters: [ ...'Ball' ] },
+			window.OhMyLMSInteractive.util,
+			{ __: ( s ) => s, sprintf: ( s ) => s }
+		);
+		const field = root.querySelector( 'input[type=text]' );
+		return [ ...'lxlab' ].map( ( letter ) => {
+			field.value = letter;
+			field.dispatchEvent( new Event( 'input', { bubbles: true } ) );
+			return root.querySelector( '.ohmylms-hangman-shape' ).textContent;
+		} );
+	} );
+	expect( states ).toEqual( [ '__ll', '__ll', '__ll', '_all', 'Ball' ] );
+	expect( await page.evaluate( () => window.posts ) ).toEqual( [] );
+	await page.clock.runFor( 900 );
+	expect( await page.evaluate( () => window.posts ) ).toEqual( [
+		{ guesses: 'lxab' },
+	] );
 } );

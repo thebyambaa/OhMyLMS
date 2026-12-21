@@ -178,10 +178,11 @@ test( 'server drafts restore visible controls and remain editable', async ( {
 		widget( 'open-box' ).locator( 'button' ).last()
 	).toBeDisabled();
 	await expect( widget( 'speaking-cards' ) ).toContainText( 'Card 2' );
-	await expect( widget( 'flip-tiles' ).locator( 'button' ) ).toHaveText( [
-		'Front 1',
-		'Back 2',
-	] );
+	await expect(
+		widget( 'flip-tiles' ).locator(
+			'.ohmylms-card-side[aria-hidden="false"]'
+		)
+	).toHaveText( [ 'Front 1', 'Back 2' ] );
 	await expect(
 		widget( 'flashcards' ).locator( '.ohmylms-flashcard' )
 	).toHaveClass( /is-back/ );

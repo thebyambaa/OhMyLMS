@@ -258,6 +258,27 @@
 		return input;
 	}
 	/**
+	 * Keep both sides in the same grid cell so long answers determine the height before turning.
+	 * @param {HTMLButtonElement} target Stable keyboard and pointer target.
+	 * @param {string}            front  Prompt.
+	 * @param {string}            back   Answer.
+	 */
+	function mountCard( target, front, back ) {
+		target.classList.add( 'ohmylms-turn-card' );
+		const first = el( 'span', { class: 'ohmylms-card-side', text: front } );
+		const second = el( 'span', {
+			class: 'ohmylms-card-side is-reverse',
+			text: back,
+		} );
+		target.replaceChildren(
+			el( 'span', { class: 'ohmylms-card-turn' }, [ first, second ] )
+		);
+		return ( /** @type {boolean} */ flipped ) => {
+			first.setAttribute( 'aria-hidden', String( flipped ) );
+			second.setAttribute( 'aria-hidden', String( ! flipped ) );
+		};
+	}
+	/**
 	 * Ungraded card activities. Every card is public content, so nothing here
 	 * hides an answer key; the answer only records that the learner took part.
 	 * @param {HTMLElement}    root   Question root.
@@ -313,6 +334,12 @@
 					'aria-pressed': 'false',
 					text: String( index + 1 ),
 				} );
+				const front = card.text || String( index + 1 );
+				const turn =
+					type === 'flip-tiles'
+						? mountCard( tile, front, card.back || front )
+						: null;
+				turn?.( false );
 				let shown = false;
 				const reveal = ( /** @type {boolean} */ open ) => {
 					shown = open;
@@ -327,9 +354,7 @@
 						tile.textContent = card.text;
 						tile.disabled = true;
 					} else {
-						tile.textContent = shown
-							? card.back || card.text
-							: card.text || String( index + 1 );
+						turn?.( shown );
 					}
 					mark( card );
 				};
@@ -343,9 +368,7 @@
 						);
 					}
 				} );
-				if ( type === 'flip-tiles' ) {
-					tile.textContent = card.text;
-				}
+
 				grid.appendChild( tile );
 			} );
 			root.append( hint, grid, progress );
@@ -396,9 +419,16 @@
 			class: 'ohmylms-flashcard',
 			'aria-live': 'polite',
 		} );
+		let mounted = -1;
+		/** @type {ReturnType<typeof mountCard>|undefined} */
+		let turn;
 		const paint = () => {
 			const card = cards[ index ];
-			face.textContent = showBack ? card.back || card.text : card.text;
+			if ( mounted !== index ) {
+				turn = mountCard( face, card.text, card.back || card.text );
+				mounted = index;
+			}
+			turn?.( showBack );
 			face.classList.toggle( 'is-back', showBack );
 			face.setAttribute(
 				'aria-label',
@@ -406,7 +436,7 @@
 					? __( 'Back', 'ohmylms' )
 					: __( 'Front', 'ohmylms' ) ) +
 					': ' +
-					face.textContent
+					( showBack ? card.back || card.text : card.text )
 			);
 			previous.disabled = index === 0;
 			next.disabled = index === cards.length - 1;
@@ -1826,14 +1856,11 @@
 					: tokens
 							.map( ( token ) => '[[' + token.id + ']]' )
 							.join( ' ' );
-			const order = [ ...passage.matchAll( /\[\[([A-Za-z0-9_-]+)\]\]/g ) ]
-				.map( ( match ) => match[ 1 ] )
-				.filter( ( id ) => byId.has( id ) );
 			root.appendChild(
 				el( 'p', {
 					class: 'ohmylms-vis-hint',
 					text: __(
-						'Select every highlighted option that answers the question. Select again to undo.',
+						'Tap underlined text to highlight your answers. Tap again to remove a highlight.',
 						'ohmylms'
 					),
 				} )
@@ -1867,7 +1894,7 @@
 					addText( match[ 0 ] );
 					continue;
 				}
-				const position = order.indexOf( token.id ) + 1;
+
 				const item = button( '', () => {
 					const selected =
 						item.getAttribute( 'aria-pressed' ) !== 'true';
@@ -1880,32 +1907,28 @@
 						String( answer[ token.id ] === '1' )
 					);
 				} );
-				item.className +=
-					' ohmylms-hot-text-option ohmylms-ht-color-' +
-					( ( position - 1 ) % 6 );
-				item.appendChild(
-					el( 'span', {
-						class: 'ohmylms-hot-text-num',
-						'aria-hidden': 'true',
-						text: String( position ),
-					} )
-				);
-				item.appendChild( el( 'span', { text: token.text } ) );
-				item.setAttribute(
-					'aria-label',
-					sprintf(
-						/* translators: 1: option number, 2: option count, 3: option text. */
-						__( 'Option %1$d of %2$d: %3$s', 'ohmylms' ),
-						position,
-						order.length,
-						token.text
-					)
-				);
+				item.className = 'ohmylms-hot-text-option';
+				item.textContent = token.text;
 				item.setAttribute( 'aria-pressed', 'false' );
 				body.appendChild( item );
 			}
 			addText( passage.slice( last ) );
 			root.appendChild( body );
+			const status = el( 'p', {
+				class: 'ohmylms-vis-hint',
+				role: 'status',
+			} );
+			const count = () => {
+				status.textContent = sprintf(
+					/* translators: %d: number of highlighted options. */
+					__( 'Highlighted: %d', 'ohmylms' ),
+					body.querySelectorAll( '[aria-pressed="true"]' ).length
+				);
+			};
+			body.addEventListener( 'click', count );
+			resume( root, count );
+			count();
+			root.appendChild( status );
 			return;
 		}
 		if ( type === 'spin-wheel' ) {

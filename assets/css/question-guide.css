@@ -355,7 +355,7 @@
 }
 
 /* Keep spatial controls (pins, grids and canvases) at their measured sizes. */
-.ohmylms-guide ~ .ohmylms-interactive :is(.ohmylms-diagram-enlarge, .ohmylms-hot-text-option, input[type="file"]),
+.ohmylms-guide ~ .ohmylms-interactive :is(.ohmylms-diagram-enlarge, input[type="file"]),
 .ohmylms-guide ~ .quiz-reorder-options .reorder-move,
 .ohmylms-guide:is([data-kind="interactive-video"], [data-kind="draw"]) ~ .ohmylms-interactive button {
 	min-height: 44px;

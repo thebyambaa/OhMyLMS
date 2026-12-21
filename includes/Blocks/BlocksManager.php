@@ -69,7 +69,8 @@ class BlocksManager {
 		$this->include_blocks();
 
 		// Register block category.
-		add_filter( 'block_categories_all', array( $this, 'register_block_category' ) );
+		// Late priority so these categories stay ahead of those other plugins add at the top.
+		add_filter( 'block_categories_all', array( $this, 'register_block_category' ), 99 );
 
 		// Register individual blocks.
 			new CheckoutBlock();
@@ -104,9 +105,24 @@ class BlocksManager {
 	 * @return array Updated block categories
 	 */
 	public function register_block_category( $categories ) {
-		// Add OhMyLMS category at the beginning.
+		// Add the OhMyLMS categories at the beginning, authoring groups first.
 		array_unshift(
 			$categories,
+			array(
+				'slug'  => 'ohmylms-lesson',
+				'title' => esc_html__( 'Lesson content', 'ohmylms' ),
+				'icon'  => 'graduation-cap',
+			),
+			array(
+				'slug'  => 'ohmylms-questions',
+				'title' => esc_html__( 'Questions and quizzes', 'ohmylms' ),
+				'icon'  => 'graduation-cap',
+			),
+			array(
+				'slug'  => 'ohmylms-interactive',
+				'title' => esc_html__( 'Interactive', 'ohmylms' ),
+				'icon'  => 'graduation-cap',
+			),
 			array(
 				'slug'  => 'ohmylms',
 				'title' => esc_html__( 'OhMyLMS', 'ohmylms' ),
