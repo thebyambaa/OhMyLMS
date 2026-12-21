@@ -608,6 +608,8 @@ final class DesignSystem {
 			'oml-secondary-hover'  => Tokens::mix( $c['secondary'], '#000000', 0.15 ),
 			'oml-success'          => $c['success'],
 			'oml-success-soft'     => Tokens::mix( $c['success'], '#ffffff', 0.9 ),
+			'oml-highlighter'      => '#ffe260',
+			'oml-highlighter-ink'  => '#2a220c',
 			'oml-warning'          => $c['warning'],
 			'oml-warning-soft'     => Tokens::mix( $c['warning'], '#ffffff', 0.88 ),
 			'oml-danger'           => $c['danger'],

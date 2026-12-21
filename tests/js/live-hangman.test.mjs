@@ -82,6 +82,17 @@ test( 'live Hangman reveals server results, recovers failures and restarts witho
 	await settle();
 	assert.equal( key.disabled, false );
 	assert.equal( requests.at( -1 ).guesses, '' );
+	const field = root.querySelector( 'input[type=text]' );
+	for ( const letter of [ 'b', 'a' ] ) {
+		field.value = letter;
+		field.dispatchEvent( new dom.window.Event( 'input' ) );
+	}
+	await settle();
+	assert.equal( answers.at( -1 ), 'ba' );
+	assert.equal(
+		root.querySelector( '.ohmylms-hangman-shape' ).textContent,
+		'A'
+	);
 	root.querySelector( 'input[data-answer-key="guesses"]' ).value = 'a';
 	root.closest( 'form' ).dispatchEvent(
 		new dom.window.CustomEvent( 'ohmylms:answer-restored', {

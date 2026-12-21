@@ -1,8 +1,8 @@
 {
 	"apiVersion": 3,
 	"name": "ohmylms/question-player",
-	"title": "OhMyLMS Practice Set",
-	"category": "widgets",
+	"title": "Practice Set",
+	"category": "ohmylms-questions",
 	"icon": "welcome-learn-more",
 	"description": "Play selected bank questions or a random set from skills.",
 	"textdomain": "ohmylms",

@@ -883,7 +883,7 @@ if ( ! getBlockType( 'ohmylms/quiz-question-reference' ) ) {
 	registerBlockType( 'ohmylms/quiz-question-reference', {
 		apiVersion: 3,
 		title: __( 'Existing quiz question', 'ohmylms' ),
-		category: 'text',
+		category: 'ohmylms-questions',
 		icon: 'welcome-learn-more',
 		attributes: {
 			questionId: { type: 'integer', default: 0 },

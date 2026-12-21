@@ -655,8 +655,8 @@ export function registerMultipleChoiceBlock( LessonEdit ) {
 	}
 	registerBlockType( MULTIPLE_CHOICE_BLOCK, {
 		apiVersion: 3,
-		title: __( 'OhMyLMS Question', 'ohmylms' ),
-		category: 'text',
+		title: __( 'Question', 'ohmylms' ),
+		category: 'ohmylms-questions',
 		icon: 'welcome-learn-more',
 		attributes: {
 			questionId: { type: 'integer', default: 0 },

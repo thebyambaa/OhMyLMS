@@ -37,7 +37,7 @@
 		wp.blocks.registerBlockType( name, {
 			title: title,
 			icon: 'welcome-learn-more',
-			category: 'text',
+			category: 'ohmylms-lesson',
 			supports: { inserter: name !== 'ohmylms/lesson-exercise' },
 			attributes: attributes,
 			edit: edit,

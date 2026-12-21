@@ -796,30 +796,52 @@ fieldset.ohmylms-interactive-row {
 	outline-offset: 2px;
 }
 
-/* Hot text: passage with numbered, colour-coded inline options (Design system tokens only). */
+/* Hot text: selectable phrases within the passage. */
 
-/* One colour for every option: green or red before answering would look like a mark. */
-.ohmylms-hot-text { --oml-option-color: var(--oml-primary); line-height: 2.1; font-size: var(--oml-font-size-md, 1.05em); }
+.ohmylms-hot-text {
+	padding: 1em;
+	line-height: 2.2;
+	font-size: 1.125rem;
+	color: var(--oml-text);
+	overflow-wrap: anywhere;
+}
 
-.ohmylms-hot-text-break { display: block; height: var(--oml-space-3, 12px); }
+.ohmylms-hot-text-break { display: block; height: 0.75em; }
 
-.ohmylms-hot-text .ohmylms-hot-text-option {
-	display: inline; margin: 0 var(--oml-space-1, 4px); padding: 2px var(--oml-space-1, 4px); font: inherit; line-height: 1.6;
-	border: 2px solid var(--oml-option-color); border-radius: var(--oml-radius-control);
-	background: color-mix(in srgb, var(--oml-option-color) 10%, var(--oml-surface));
-	color: var(--oml-text); cursor: pointer; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+.ohmylms-interactive .ohmylms-hot-text button.ohmylms-hot-text-option {
+	display: inline;
+	font: inherit;
+	line-height: 1.5;
+	vertical-align: baseline;
+	margin: 0;
+	padding: 0 0.12em;
+	min-height: 0;
+	max-width: 100%;
+	white-space: normal;
+	overflow-wrap: anywhere;
+	text-align: start;
+	border: 0;
+	border-radius: 3px;
+	box-shadow: none;
+	background: transparent;
+	color: inherit;
+	text-decoration: underline dotted var(--oml-primary) 2px;
+	text-underline-offset: 4px;
+	cursor: pointer;
 }
 
 .ohmylms-hot-text .ohmylms-hot-text-option:focus-visible { outline: 3px solid var(--oml-focus); outline-offset: 2px; }
 
-.ohmylms-hot-text .ohmylms-hot-text-option[aria-pressed="true"] { background: var(--oml-option-color); color: var(--oml-on-primary); }
-
-.ohmylms-hot-text-num {
-	display: inline-block; min-width: 1.3em; margin-right: var(--oml-space-1, 4px); border-radius: 50%;
-	background: var(--oml-option-color); color: var(--oml-on-primary); font-size: var(--oml-font-size-xs); font-weight: var(--oml-weight-strong); text-align: center; line-height: 1.3;
+.ohmylms-interactive .ohmylms-hot-text button.ohmylms-hot-text-option:hover {
+	background: var(--oml-primary-soft);
+	text-decoration-style: solid;
 }
 
-.ohmylms-hot-text-option[aria-pressed="true"] .ohmylms-hot-text-num { background: var(--oml-surface); color: var(--oml-option-color); }
+.ohmylms-interactive .ohmylms-hot-text button.ohmylms-hot-text-option[aria-pressed="true"] {
+	background: var(--oml-highlighter, Mark);
+	color: var(--oml-highlighter-ink, MarkText);
+	text-decoration: underline solid currentcolor 2px;
+}
 
 /* Numbered steps: one line per step, the bank below. */
 .ohmylms-build-expression[data-tile-layout="steps"] .ohmylms-build-answer {

@@ -123,20 +123,10 @@ final class ExtendedQuestions {
 			$word          = self::hangman_word( $settings );
 			$view['shape'] = preg_replace( '/[\p{L}\p{N}]/u', '_', preg_replace( '/\p{M}/u', '', $word ) );
 			if ( ! empty( $settings['live_play'] ) && get_current_user_id() ) {
-				$token = wp_generate_uuid4();
-				set_transient(
-					'ohmylms_hangman_' . $token,
-					array(
-						'user'  => get_current_user_id(),
-						'word'  => $word,
-						'limit' => (int) ( $settings['max_misses'] ?? 6 ),
-					),
-					4 * HOUR_IN_SECONDS
-				);
-				$view['live_play']  = true;
-				$view['play_token'] = $token;
-				$view['play_url']   = rest_url( 'ohmylms/v1/hangman/play' );
-				$view['play_nonce'] = wp_create_nonce( 'wp_rest' );
+				// Only ungraded games may send the letter positions to the browser.
+				preg_match_all( '/\X/u', $word, $segments );
+				$view['live_play']    = true;
+				$view['live_letters'] = $segments[0];
 			}
 		}
 		if ( 'labeling' === $type ) {

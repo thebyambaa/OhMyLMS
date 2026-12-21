@@ -1,7 +1,41 @@
 /**
- * Render the ungraded, server-checked Hangman game.
+ * Replay guesses in order, stopping at the first win or loss.
+ * @param {string[]} word Graphemes supplied only for ungraded play.
+ * @param {string[]} letters Guesses, including restored drafts.
+ * @param {number} limit Maximum mistakes.
+ */
+export function liveProgress( word, letters, limit ) {
+	const target = word.map( ( c ) =>
+		/\p{L}/u.test( c ) ? c.toLowerCase() : ''
+	);
+	const remaining = new Set( target.filter( Boolean ) );
+	const used = new Set( /** @type {string[]} */ ( [] ) );
+	let mistakes = 0;
+	for ( const value of letters ) {
+		if ( ! remaining.size || mistakes >= limit ) break;
+		const letter = value.toLowerCase();
+		if ( used.has( letter ) ) continue;
+		used.add( letter );
+		if ( ! remaining.delete( letter ) ) mistakes++;
+	}
+	const solved = ! remaining.size;
+	const done = solved || mistakes >= limit;
+	return {
+		guessed: [ ...used ],
+		mistakes,
+		limit,
+		solved,
+		done,
+		letters: word.map( ( c, i ) =>
+			done || ! remaining.has( target[ i ] ) ? c : null
+		),
+	};
+}
+
+/**
+ * Render the ungraded Hangman game.
  * @param {HTMLElement} root Game container.
- * @param {{max_misses?: number, play_url?: string, play_nonce?: string, play_token?: string}} config Public capability.
+ * @param {{live_letters?: string[], max_misses?: number, play_url?: string, play_nonce?: string, play_token?: string}} config Public capability.
  * @param {{el: <K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, unknown>, children?: HTMLElement[]) => HTMLElementTagNameMap[K], setAnswer: (root: HTMLElement, key: string, value: string) => void}} utils DOM and answer helpers.
  * @param {{__: (text: string, domain: string) => string, sprintf: (format: string, ...args: number[]) => string}} i18n Translations.
  */
@@ -13,6 +47,7 @@ export function renderHangman(
 ) {
 	/** @type {string[]} */
 	let guessed = [];
+	const pending = new Set( /** @type {string[]} */ ( [] ) );
 	let busy = false;
 	let finished = false;
 	/** @type {string[]|null} */
@@ -43,18 +78,17 @@ export function renderHangman(
 		autocomplete: 'off',
 		maxlength: 8,
 	} );
-	const submit = el( 'button', {
-		type: 'button',
-		text: __( 'Guess', 'ohmylms' ),
+	const label = el( 'span', {
+		text: __( 'Type a letter or tap a key', 'ohmylms' ),
 	} );
 	const restart = el( 'button', {
 		type: 'button',
 		text: __( 'Play again', 'ohmylms' ),
 	} );
 	restart.hidden = true;
-	const controls = el( 'div', { class: 'ohmylms-hangman-input' }, [
+	const controls = el( 'label', { class: 'ohmylms-hangman-input' }, [
+		label,
 		input,
-		submit,
 	] );
 	const updateKeys = () => {
 		keys.forEach( ( key, letter ) => {
@@ -64,41 +98,54 @@ export function renderHangman(
 				String( guessed.includes( letter ) )
 			);
 		} );
-		input.disabled = busy || finished;
-		submit.disabled = busy || finished;
+		input.disabled = finished;
 		restart.disabled = busy;
 	};
-	/** @param {string[]} letters Ordered guesses. */
-	const play = async ( letters ) => {
+	/** @param {string[]} letters Guesses from a pre-upgrade preview. */
+	const legacyProgress = async ( letters ) => {
+		const response = await fetch( config.play_url || '', {
+			method: 'POST',
+			credentials: 'same-origin',
+			headers: {
+				'Content-Type': 'application/json',
+				'X-WP-Nonce': config.play_nonce || '',
+			},
+			body: JSON.stringify( {
+				token: config.play_token,
+				guesses: letters.join( '' ),
+			} ),
+		} );
+		/** @type {{guessed: string[], done: boolean, solved: boolean, mistakes: number, limit: number, letters: Array<string|null>, message?: string}} */
+		const data = await response.json();
+		if ( ! response.ok ) {
+			throw new Error(
+				data.message ||
+					__( 'Could not check the letter. Try again.', 'ohmylms' )
+			);
+		}
+		return data;
+	};
+	/** @param {string[]} letters Ordered guesses.
+	 * @param {boolean} save Only user actions go through the quiz background saver.
+	 */
+	const play = async ( letters, save = true ) => {
 		if ( busy ) {
 			return;
 		}
 		busy = true;
-		updateKeys();
+		if ( ! config.live_letters ) updateKeys();
 		try {
-			const response = await fetch( config.play_url || '', {
-				method: 'POST',
-				credentials: 'same-origin',
-				headers: {
-					'Content-Type': 'application/json',
-					'X-WP-Nonce': config.play_nonce || '',
-				},
-				body: JSON.stringify( {
-					token: config.play_token,
-					guesses: letters.join( '' ),
-				} ),
-			} );
-			/** @type {{guessed: string[], done: boolean, solved: boolean, mistakes: number, limit: number, letters: Array<string|null>, message?: string}} */
-			const data = await response.json();
-			if ( ! response.ok ) {
-				throw new Error(
-					data.message ||
-						__(
-							'Could not check the letter. Try again.',
-							'ohmylms'
+			// Older saved previews can still use their server capability.
+			const data = config.live_letters
+				? liveProgress(
+						config.live_letters,
+						letters,
+						Math.min(
+							10,
+							Math.max( 1, Number( config.max_misses ) || 6 )
 						)
-				);
-			}
+					)
+				: await legacyProgress( letters );
 			guessed = data.guessed;
 			finished = data.done;
 			word.replaceChildren(
@@ -124,8 +171,7 @@ export function renderHangman(
 						data.limit
 					);
 			restart.hidden = ! finished;
-			setAnswer( root, 'guesses', guessed.join( '' ) );
-			input.value = '';
+			if ( save ) setAnswer( root, 'guesses', guessed.join( '' ) );
 		} catch ( error ) {
 			status.textContent =
 				error instanceof Error
@@ -137,13 +183,20 @@ export function renderHangman(
 			if ( restored !== null ) {
 				const next = restored;
 				restored = null;
-				void play( next );
+				pending.clear();
+				void play( next, false );
+			} else if ( pending.size ) {
+				const next = [ ...new Set( [ ...guessed, ...pending ] ) ];
+				pending.clear();
+				if ( ! finished && next.length > guessed.length ) {
+					void play( next );
+				}
 			}
 		}
 	};
 	/** @param {string} value Letter to submit. */
 	const guess = ( value ) => {
-		const letter = value.trim().toLocaleLowerCase();
+		const letter = value.trim().toLowerCase();
 		if (
 			! /^\p{L}\p{M}*$/u.test( letter ) ||
 			guessed.includes( letter ) ||
@@ -151,13 +204,29 @@ export function renderHangman(
 		) {
 			return;
 		}
+		if ( busy ) {
+			pending.add( letter );
+			return;
+		}
 		void play( [ ...guessed, letter ] );
 	};
-	submit.addEventListener( 'click', () => guess( input.value ) );
+	const typeLetters = () => {
+		const letters = input.value.match( /\p{L}\p{M}*/gu ) || [];
+		input.value = '';
+		for ( const letter of letters ) {
+			guess( letter );
+		}
+	};
+	input.addEventListener( 'input', ( event ) => {
+		if ( ! ( /** @type {InputEvent} */ ( event ).isComposing ) ) {
+			typeLetters();
+		}
+	} );
+	input.addEventListener( 'compositionend', typeLetters );
 	input.addEventListener( 'keydown', ( event ) => {
 		if ( event.key === 'Enter' ) {
 			event.preventDefault();
-			guess( input.value );
+			typeLetters();
 		}
 	} );
 	restart.addEventListener( 'click', () => void play( [] ) );
@@ -196,8 +265,11 @@ export function renderHangman(
 		tabs.append( tab );
 	} );
 	fill( alphabets[ 0 ][ 1 ] );
-	root.append( word, mistakes, status, tabs, keyboard, controls, restart );
-	if ( ! config.play_url || ! config.play_token ) {
+	root.append( word, mistakes, status, controls, tabs, keyboard, restart );
+	if (
+		! config.live_letters &&
+		( ! config.play_url || ! config.play_token )
+	) {
 		finished = true;
 		updateKeys();
 		status.textContent = __(
@@ -210,7 +282,7 @@ export function renderHangman(
 		const saved = /** @type {HTMLInputElement|null} */ (
 			root.querySelector( 'input[data-answer-key="guesses"]' )
 		);
-		return Array.from( saved?.value || '' );
+		return saved?.value.match( /\p{L}\p{M}*/gu ) || [];
 	};
 	root.closest( 'form' )?.addEventListener(
 		'ohmylms:answer-restored',
@@ -224,9 +296,9 @@ export function renderHangman(
 			if ( busy ) {
 				restored = savedGuesses();
 			} else {
-				void play( savedGuesses() );
+				void play( savedGuesses(), false );
 			}
 		}
 	);
-	void play( savedGuesses() );
+	void play( savedGuesses(), false );
 }
