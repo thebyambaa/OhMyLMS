@@ -119,6 +119,16 @@ final class ReviewLines {
 			case 'timed-true-false':
 			case 'whack-a-mole':
 			case 'flying-fruit':
+				if ( ! empty( $settings['practice_levels'] ) && ExtendedQuestions::live_game( $type, $settings ) ) {
+					$lines = array();
+					$picks = json_decode( (string) ( $given['rounds'] ?? '' ), true );
+					foreach ( $settings['practice_levels'] as $i => $level ) {
+						if ( is_int( $picks[ $i ] ?? null ) ) {
+							$lines[] = $level['prompt'] . ' → ' . ( $level['options'][ $picks[ $i ] ] ?? '' );
+						}
+					}
+					return $lines;
+				}
 				$chosen = array_column( (array) ( $settings['choices'] ?? array() ), 'text', 'id' )[ $given['choice'] ?? '' ] ?? '';
 				return '' === $chosen ? array() : array( $chosen );
 			case 'hangman':
@@ -189,6 +199,9 @@ final class ReviewLines {
 			case 'timed-true-false':
 			case 'whack-a-mole':
 			case 'flying-fruit':
+				if ( ! empty( $settings['practice_levels'] ) && ExtendedQuestions::live_game( $type, $settings ) ) {
+					return array_column( $settings['practice_levels'], 'explanation' );
+				}
 				$correct = array_column( (array) ( $settings['choices'] ?? array() ), 'text', 'id' )[ $settings['correct'] ?? '' ] ?? '';
 				return '' === $correct ? array() : array( $correct );
 			case 'hangman':

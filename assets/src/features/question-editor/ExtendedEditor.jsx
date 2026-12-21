@@ -1,3 +1,4 @@
+import { GameLevelsEditor } from './GameLevelsEditor';
 import { MatchTableGridEditor } from './MatchTableGridEditor';
 import { HotTextEditor } from './HotTextEditor';
 import { RichContentControl } from '../math/public.mjs';
@@ -1115,51 +1116,58 @@ export function ExtendedEditor( {
 					/>
 				</>
 			) }
-			{ CHOICE_GAME_TYPES.includes( type ) && (
-				<>
-					<p className="ohmylms-editor-field-label">
-						{ __(
-							'Answer choices (one per line, 2–6)',
-							'ohmylms'
-						) }
-					</p>
-					<RichContentControl
-						compact
-						html={ false }
-						label={ __(
-							'Answer choices (one per line, 2–6)',
-							'ohmylms'
-						) }
-						value={ rows( 'choices' )
-							.map( ( choice ) => choice.text )
-							.join( '\n' ) }
-						onChange={ ( text ) =>
-							set( {
-								choices: text
-									.split( '\n' )
-									.map( ( line, index ) => ( {
-										id: 'c' + ( index + 1 ),
-										text: line,
-									} ) ),
-							} )
-						}
-					/>
-					<SelectControl
-						label={ __( 'Correct answer', 'ohmylms' ) }
-						value={ value.correct || '' }
-						options={ rows( 'choices' ).map( ( choice ) => ( {
-							value: choice.id,
-							label: choice.text,
-						} ) ) }
-						onChange={ ( correct ) => set( { correct } ) }
-					/>
-					{ number(
-						'seconds',
-						__( 'Seconds to answer (5–120)', 'ohmylms' ),
-						5
-					) }
-				</>
+			{ [ 'whack-a-mole', 'flying-fruit' ].includes( type ) && (
+				<GameLevelsEditor value={ value } onChange={ set } />
 			) }
+			{ CHOICE_GAME_TYPES.includes( type ) &&
+				! (
+					[ 'whack-a-mole', 'flying-fruit' ].includes( type ) &&
+					value.practice_levels?.length
+				) && (
+					<>
+						<p className="ohmylms-editor-field-label">
+							{ __(
+								'Answer choices (one per line, 2–6)',
+								'ohmylms'
+							) }
+						</p>
+						<RichContentControl
+							compact
+							html={ false }
+							label={ __(
+								'Answer choices (one per line, 2–6)',
+								'ohmylms'
+							) }
+							value={ rows( 'choices' )
+								.map( ( choice ) => choice.text )
+								.join( '\n' ) }
+							onChange={ ( text ) =>
+								set( {
+									choices: text
+										.split( '\n' )
+										.map( ( line, index ) => ( {
+											id: 'c' + ( index + 1 ),
+											text: line,
+										} ) ),
+								} )
+							}
+						/>
+						<SelectControl
+							label={ __( 'Correct answer', 'ohmylms' ) }
+							value={ value.correct || '' }
+							options={ rows( 'choices' ).map( ( choice ) => ( {
+								value: choice.id,
+								label: choice.text,
+							} ) ) }
+							onChange={ ( correct ) => set( { correct } ) }
+						/>
+						{ number(
+							'seconds',
+							__( 'Seconds to answer (5–120)', 'ohmylms' ),
+							5
+						) }
+					</>
+				) }
 			{ type === 'hangman' && (
 				<>
 					<CheckboxControl

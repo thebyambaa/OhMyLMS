@@ -222,7 +222,7 @@ final class Composer {
 		$data    = (array) get_post_meta( $id, Library::META, true );
 		$allowed = \OhMyLMS\Assessment\ExamQuestionPolicy::allowed( (int) $data['quiz_id'] );
 		foreach ( array_values( ohmylms_get_quiz( (int) $data['quiz_id'] )->get_questions() ) as $index => $link ) {
-			if ( in_array( $link['settings']['type'] ?? '', ExtendedQuestions::UNSCORED_TYPES, true ) || ( 'hangman' === ( $link['settings']['type'] ?? '' ) && ! empty( $link['settings']['live_play'] ) ) ) {
+			if ( in_array( $link['settings']['type'] ?? '', ExtendedQuestions::UNSCORED_TYPES, true ) || ( \OhMyLMS\Assessment\ExtendedQuestions::live_game( ( $link['settings']['type'] ?? '' ), $link['settings'] ) ) ) {
 				/* translators: 1: question number, 2: question type. */
 				$problems[] = sprintf( __( 'Question %1$d (%2$s) is an ungraded activity that adds no marks. Remove it from the exam.', 'ohmylms' ), $index + 1, $link['settings']['type'] );
 				continue;

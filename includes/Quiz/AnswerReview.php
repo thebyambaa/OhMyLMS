@@ -605,7 +605,7 @@ final class AnswerReview {
 		$present  = Grader::present( $given );
 		if ( ! $present ) {
 			$verdict = 'unanswered';
-		} elseif ( in_array( $type, \OhMyLMS\Assessment\ExtendedQuestions::UNSCORED_TYPES, true ) ) {
+		} elseif ( in_array( $type, \OhMyLMS\Assessment\ExtendedQuestions::UNSCORED_TYPES, true ) || \OhMyLMS\Assessment\ExtendedQuestions::live_game( $type, $settings ) ) {
 			$verdict = 'completed';
 		} elseif ( Grader::manual_type( $type ) && empty( $row['is_manually_reviewed'] ) ) {
 			$verdict = 'pending';

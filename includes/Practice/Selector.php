@@ -210,7 +210,7 @@ final class Selector {
 							}
 						}
 						$settings = json_decode( $row['settings'], true );
-						if ( 'hangman' === $row['type'] && ! empty( $settings['live_play'] ) ) {
+						if ( \OhMyLMS\Assessment\ExtendedQuestions::live_game( $row['type'], $settings ) ) {
 							return null;
 						}
 						$row['is_template'] = \OhMyLMS\Assessment\Template::has( $settings ? $settings : array() );

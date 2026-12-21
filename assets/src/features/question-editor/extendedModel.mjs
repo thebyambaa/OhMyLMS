@@ -335,6 +335,13 @@ export function extendedPublicView( type, settings ) {
 				.map( ( key ) => [ key, settings[ key ] ] )
 		)
 	);
+	if (
+		[ 'whack-a-mole', 'flying-fruit' ].includes( type ) &&
+		settings.practice_levels?.length &&
+		settings.score?.value === 0
+	) {
+		view.practice_levels = structuredClone( settings.practice_levels );
+	}
 	if ( type === 'labeling' && Array.isArray( settings.labels ) ) {
 		// Picture labels: each choice carries its id, words and picture; the key stays out of the view.
 		view.choices = settings.labels.map( ( label ) => ( {
@@ -636,6 +643,28 @@ export function extendedIssues( type, settings = {} ) {
 	}
 	if ( DECK_TYPES.includes( type ) && ( settings.cards || [] ).length < 2 ) {
 		return [ 'cards' ];
+	}
+	if (
+		[ 'whack-a-mole', 'flying-fruit' ].includes( type ) &&
+		settings.practice_levels?.length
+	) {
+		const levels = settings.practice_levels;
+		if (
+			settings.score?.value !== 0 ||
+			levels.length > 10 ||
+			levels.some(
+				( { prompt, options, answer } ) =>
+					! prompt.trim() ||
+					options.length < 2 ||
+					options.length > 4 ||
+					! options[ answer ] ||
+					options.some( ( text ) => ! text.trim() ) ||
+					new Set( options.map( ( text ) => text.trim() ) ).size !==
+						options.length
+			)
+		) {
+			return [ 'practice_levels' ];
+		}
 	}
 	if (
 		CHOICE_GAME_TYPES.includes( type ) &&

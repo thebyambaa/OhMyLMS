@@ -51,7 +51,7 @@ final class ExamQuestionPolicy {
 	 */
 	public static function conflict( array $settings, array $allowed ) {
 		$type = $settings['type'] ?? '';
-		if ( ! is_string( $type ) || '' === $type || ! in_array( $type, $allowed, true ) || ( 'hangman' === $type && ! empty( $settings['live_play'] ) ) ) {
+		if ( ! is_string( $type ) || '' === $type || ! in_array( $type, $allowed, true ) || ( \OhMyLMS\Assessment\ExtendedQuestions::live_game( $type, $settings ) ) ) {
 			return is_string( $type ) && '' !== $type ? $type : 'unknown';
 		}
 		if ( in_array( $type, array( 'structured', 'passage' ), true ) ) {

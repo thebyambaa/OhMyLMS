@@ -143,7 +143,7 @@ final class Evidence {
 		$part_total = array_sum( $parts );
 		$part_total = $part_total ? $part_total : 1;
 		$settings   = json_decode( (string) $version['settings'], true );
-		if ( 'hangman' === ( $settings['type'] ?? '' ) && ! empty( $settings['live_play'] ) ) {
+		if ( \OhMyLMS\Assessment\ExtendedQuestions::live_game( ( $settings['type'] ?? '' ), $settings ) ) {
 			return 'skipped';
 		}
 		$is_template = \OhMyLMS\Assessment\Template::has( $settings ? $settings : array() );

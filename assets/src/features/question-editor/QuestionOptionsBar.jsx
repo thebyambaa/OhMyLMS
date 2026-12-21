@@ -31,6 +31,10 @@ export function QuestionScoreField( { question, onChange, label } ) {
 			disabled={
 				[ 'structured', 'passage' ].includes( settings.type ) ||
 				isUngradedType( settings.type ) ||
+				( [ 'whack-a-mole', 'flying-fruit' ].includes(
+					settings.type
+				) &&
+					!! settings.practice_levels?.length ) ||
 				( settings.type === 'hangman' && !! settings.live_play )
 			}
 			onChange={ ( value ) =>

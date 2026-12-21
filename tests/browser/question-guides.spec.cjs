@@ -269,6 +269,46 @@ test( 'dynamic controls keep their answer fields and puzzle loading stays lazy',
 		}
 	);
 	await expect( page.locator( 'input[data-ohmylms-pad]' ) ).toHaveCount( 1 );
+	await page.emulateMedia( { reducedMotion: 'reduce' } );
+	for ( const kind of [ 'whack-a-mole', 'flying-fruit' ] ) {
+		await page.evaluate( ( type ) => {
+			const host = document.createElement( 'section' );
+			host.id = type;
+			document.body.append( host );
+			window.OhMyLMSInteractive.render( host, type, {
+				practice_levels: [
+					{
+						prompt: '2 + 2',
+						options: [ '3', '4' ],
+						answer: 1,
+						explanation: 'Two pairs make four.',
+					},
+					{
+						prompt: '3 + 3',
+						options: [ '6', '7' ],
+						answer: 0,
+						explanation: 'Double three.',
+					},
+				],
+			} );
+		}, kind );
+		const game = page.locator( '#' + kind );
+		const targets = game.locator( '.ohmylms-pick-target' );
+		await targets.first().press( 'Enter' );
+		await expect( game.getByRole( 'status' ) ).toContainText( 'Not quite' );
+		await expect( game.getByRole( 'status' ) ).toContainText(
+			'Two pairs make four.'
+		);
+		await expect( targets.last() ).toBeDisabled();
+		await game.getByText( 'Next level' ).click();
+		await targets.first().press( 'Space' );
+		await expect( game.getByRole( 'status' ) ).toContainText( 'Correct!' );
+		await expect( game.getByRole( 'status' ) ).toContainText(
+			'1 out of 2'
+		);
+		await game.getByText( 'Play again' ).click();
+		await expect( targets.last() ).toBeEnabled();
+	}
 	const graph = page.locator( '[data-type="graphing"]' );
 	await graph.getByLabel( 'x value' ).fill( '2' );
 	await graph.getByLabel( 'y value' ).fill( '3' );

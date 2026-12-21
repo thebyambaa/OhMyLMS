@@ -626,3 +626,75 @@ body.ohmylms-diagram-open { overflow: hidden; }
 	height: auto;
 	max-height: max(300px, min(480px, 58vh));
 }
+
+.ohmylms-levels .ohmylms-level-summary {
+	color: var(--oml-primary-hover);
+	background: var(--oml-primary-soft);
+	border-radius: 2rem;
+	padding: 6px 16px;
+}
+
+.ohmylms-levels h3 {
+	margin: 0;
+	text-align: center;
+}
+
+.ohmylms-levels .ohmylms-level-result:not(:empty) {
+	padding: 14px;
+	border-radius: 12px;
+	background: var(--oml-success-soft);
+	color: var(--oml-success-text);
+}
+
+.ohmylms-levels .ohmylms-level-result[data-result="miss"]:not(:empty) {
+	background: var(--oml-danger-soft);
+	color: var(--oml-danger-text);
+}
+
+.ohmylms-levels .ohmylms-level-result p {
+	margin: 6px 0 0;
+	font-weight: 700;
+}
+
+.ohmylms-levels button[hidden] {
+	display: none;
+}
+
+.ohmylms-levels.is-flying-fruit .ohmylms-pick-field {
+	min-height: calc(var(--game-rows) * 4rem);
+}
+
+.ohmylms-levels.is-flying-fruit .ohmylms-pick-target {
+	top: calc(var(--ohmylms-slot) * 4rem);
+}
+
+.ohmylms-levels .ohmylms-pick-field .ohmylms-pick-target {
+	min-width: 0;
+	padding: 8px 12px;
+	overflow-wrap: anywhere;
+}
+
+.ohmylms-levels .ohmylms-pick-field.is-answered {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+.ohmylms-levels .is-answered .ohmylms-pick-target:disabled {
+	animation: none;
+	position: static;
+	opacity: 1;
+	cursor: default;
+}
+
+.ohmylms-levels .is-answered .ohmylms-pick-target.is-hit {
+	color: var(--oml-success-text);
+	background: var(--oml-success-soft);
+	border-color: var(--oml-success);
+}
+
+.ohmylms-levels .is-answered .ohmylms-pick-target.is-miss {
+	color: var(--oml-danger-text);
+	background: var(--oml-danger-soft);
+	border-color: var(--oml-danger);
+}

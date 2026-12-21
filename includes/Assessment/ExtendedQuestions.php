@@ -15,6 +15,16 @@ defined( 'ABSPATH' ) || exit;
 final class ExtendedQuestions {
 	const TYPES          = array( 'passage', 'graphing', 'hot-text', 'match-table-grid', 'labeling', 'hotspot', 'draw', 'audio-response', 'video-response', 'poll', 'word-cloud', 'discussion-board', 'slide', 'interactive-video', 'spin-wheel', 'gameshow', 'hangman', 'open-box', 'speaking-cards', 'flip-tiles', 'flashcards', 'timed-true-false', 'whack-a-mole', 'flying-fruit' );
 	const DECK_TYPES     = array( 'spin-wheel', 'open-box', 'speaking-cards', 'flip-tiles', 'flashcards' );
+	/** Whether the game gives immediate feedback and cannot award marks.
+	 *
+	 * @param string $type Question type.
+	 * @param array $settings Frozen question settings.
+	 */
+	public static function live_game( $type, $settings ) {
+		return ( 'hangman' === $type && ! empty( $settings['live_play'] ) )
+			|| ( in_array( $type, array( 'whack-a-mole', 'flying-fruit' ), true ) && ! empty( $settings['practice_levels'] ) );
+	}
+
 	const CHOICE_GAMES   = array( 'gameshow', 'timed-true-false', 'whack-a-mole', 'flying-fruit' );
 	const MANUAL_TYPES   = array( 'draw', 'audio-response', 'video-response', 'discussion-board' );
 	const UNSCORED_TYPES = array( 'poll', 'word-cloud', 'slide', 'spin-wheel', 'open-box', 'speaking-cards', 'flip-tiles', 'flashcards' );
@@ -170,6 +180,9 @@ final class ExtendedQuestions {
 				$settings['checkpoints'] ?? array()
 			);
 		}
+		if ( ! empty( $settings['practice_levels'] ) && 'hangman' !== $type && self::live_game( $type, $settings ) && 0.0 === (float) ( $settings['score']['value'] ?? 0 ) ) {
+			$view['practice_levels'] = $settings['practice_levels'];
+		}
 		return $view;
 	}
 
@@ -302,7 +315,22 @@ final class ExtendedQuestions {
 				}
 			}
 		}
-		if ( in_array( $type, self::UNSCORED_TYPES, true ) || ( 'hangman' === $type && ! empty( $settings['live_play'] ) ) ) {
+		if ( self::live_game( $type, $settings ) && 'hangman' !== $type ) {
+			$levels = $settings['practice_levels'];
+			$valid  = $valid && is_array( $levels ) && 10 >= count( $levels ) && array_values( $levels ) === $levels;
+			foreach ( (array) $levels as $level ) {
+				$options = $level['options'] ?? null;
+				$valid   = $valid && is_array( $options ) && array_values( $options ) === $options && 2 <= count( $options ) && 4 >= count( $options )
+					&& is_int( $level['answer'] ?? null ) && isset( $options[ $level['answer'] ] )
+					&& is_string( $level['prompt'] ?? null ) && '' !== trim( $level['prompt'] ) && 500 >= mb_strlen( $level['prompt'] )
+					&& is_string( $level['explanation'] ?? null ) && 1000 >= mb_strlen( $level['explanation'] );
+				foreach ( (array) $options as $option ) {
+					$valid = $valid && is_string( $option ) && '' !== trim( $option ) && 80 >= mb_strlen( $option );
+				}
+				$valid = $valid && count( array_unique( array_map( 'trim', $options ) ) ) === count( $options );
+			}
+		}
+		if ( in_array( $type, self::UNSCORED_TYPES, true ) || self::live_game( $type, $settings ) ) {
 			$valid = $valid && 0.0 === (float) ( $settings['score']['value'] ?? 0 );
 		}
 		return $valid ? true : new \WP_Error( 'ohmylms_extended_settings', self::settings_hint( $type ), array( 'status' => 400 ) );
@@ -515,7 +543,7 @@ final class ExtendedQuestions {
 	 * @return array
 	 */
 	public static function grade( $type, array $answer, array $settings ) {
-		if ( 'hangman' === $type && ! empty( $settings['live_play'] ) ) {
+		if ( self::live_game( $type, $settings ) ) {
 			return array(
 				'correct'  => false,
 				'fraction' => 0.0,

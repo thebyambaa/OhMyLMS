@@ -91,7 +91,7 @@ final class RevisionPublisher {
 			$slot_marks = $sections['marks'][ (int) $link['id'] ] ?? null;
 			if ( null !== $slot_marks ) {
 				$marks = max( 0, (float) $slot_marks ); }
-			if ( 'hangman' === ( $question_settings['type'] ?? '' ) && ! empty( $question_settings['live_play'] ) ) {
+			if ( \OhMyLMS\Assessment\ExtendedQuestions::live_game( ( $question_settings['type'] ?? '' ), $question_settings ) ) {
 				$marks = 0.0;
 			}
 			$slots[] = array(

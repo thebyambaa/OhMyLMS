@@ -136,28 +136,29 @@
 	 * except for `labeling`, where it is the list of label strings.
 	 *
 	 * @typedef {Object} ExtendedConfig
-	 * @property {DeckCard[]}                                                          [cards]       Deck and wheel cards.
-	 * @property {number|string}                                                       [seconds]     Timed games.
-	 * @property {ChoiceOption[]|string[]}                                             [choices]     Answer options, or labels.
-	 * @property {number|string}                                                       [min]         Graph axis minimum.
-	 * @property {number|string}                                                       [max]         Graph axis maximum.
-	 * @property {string}                                                              [mode]        Graph `line` mode.
-	 * @property {number|string}                                                       [max_seconds] Recording limit.
-	 * @property {string[]}                                                            [sources]     Video recording sources.
-	 * @property {string}                                                              [upload_url]  Same-site journal upload route.
-	 * @property {ChoiceOption[]}                                                      [tokens]      Hot-text tokens.
-	 * @property {number|string}                                                       [max_misses]  Hangman.
-	 * @property {string}                                                              [shape]       Hangman word shape.
-	 * @property {boolean}                                                             [live_play]   Ungraded live Hangman.
-	 * @property {string}                                                              [passage]     Passage text.
-	 * @property {Array<{id: string, label?: string, prompt?: string, kind?: string}>} [parts]       Passage parts.
-	 * @property {boolean}                                                             [multiple]    Match grid: several columns per row.
-	 * @property {Array<{id: string, label: string}>}                                  [columns]     Match grid columns.
-	 * @property {Array<{id: string, label: string}>}                                  [rows]        Match grid rows.
-	 * @property {string}                                                              [image_url]   Diagram image.
-	 * @property {DiagramTarget[]}                                                     [targets]     Labeling pins.
-	 * @property {string}                                                              [video_url]   Interactive video link.
-	 * @property {VideoCheckpoint[]}                                                   [checkpoints] Interactive video checkpoints.
+	 * @property {DeckCard[]}                                                               [cards]           Deck and wheel cards.
+	 * @property {number|string}                                                            [seconds]         Timed games.
+	 * @property {ChoiceOption[]|string[]}                                                  [choices]         Answer options, or labels.
+	 * @property {number|string}                                                            [min]             Graph axis minimum.
+	 * @property {number|string}                                                            [max]             Graph axis maximum.
+	 * @property {string}                                                                   [mode]            Graph `line` mode.
+	 * @property {number|string}                                                            [max_seconds]     Recording limit.
+	 * @property {string[]}                                                                 [sources]         Video recording sources.
+	 * @property {string}                                                                   [upload_url]      Same-site journal upload route.
+	 * @property {ChoiceOption[]}                                                           [tokens]          Hot-text tokens.
+	 * @property {number|string}                                                            [max_misses]      Hangman.
+	 * @property {string}                                                                   [shape]           Hangman word shape.
+	 * @property {Array<{prompt:string,options:string[],answer:number,explanation:string}>} [practice_levels] Ungraded rounds.
+	 * @property {boolean}                                                                  [live_play]       Ungraded live Hangman.
+	 * @property {string}                                                                   [passage]         Passage text.
+	 * @property {Array<{id: string, label?: string, prompt?: string, kind?: string}>}      [parts]           Passage parts.
+	 * @property {boolean}                                                                  [multiple]        Match grid: several columns per row.
+	 * @property {Array<{id: string, label: string}>}                                       [columns]         Match grid columns.
+	 * @property {Array<{id: string, label: string}>}                                       [rows]            Match grid rows.
+	 * @property {string}                                                                   [image_url]       Diagram image.
+	 * @property {DiagramTarget[]}                                                          [targets]         Labeling pins.
+	 * @property {string}                                                                   [video_url]       Interactive video link.
+	 * @property {VideoCheckpoint[]}                                                        [checkpoints]     Interactive video checkpoints.
 	 */
 
 	/*
@@ -456,6 +457,140 @@
 	}
 
 	/**
+	 * One attempt per level, with the explanation left visible until the learner advances.
+	 * @param {HTMLElement}                                    root   Game.
+	 * @param {NonNullable<ExtendedConfig['practice_levels']>} levels Practice prompts.
+	 */
+	function playLevels( root, levels ) {
+		root.classList.add( 'ohmylms-levels' );
+		const summary = el( 'strong', { class: 'ohmylms-level-summary' } );
+		const prompt = el( 'h3', { tabindex: '-1' } );
+		const arena = el( 'div', { class: 'ohmylms-pick-field' } );
+		const feedback = el( 'div', {
+			role: 'status',
+			class: 'ohmylms-level-result',
+		} );
+		let index = 0;
+		/** @type {number[]} */
+		let picks = [];
+		const next = button( '', () => {
+			if ( index === levels.length - 1 ) {
+				index = 0;
+				picks = [];
+				setAnswer( root, 'rounds', '' );
+			} else {
+				index++;
+			}
+			draw();
+			prompt.focus( { preventScroll: true } );
+		} );
+		next.classList.add( 'ohmylms-activity-button' );
+		root.append( summary, prompt, arena, feedback, next );
+		function draw() {
+			const level = levels[ index ];
+			const done = picks.length > index;
+			const hits = picks.filter(
+				( n, i ) => levels[ i ].answer === n
+			).length;
+			const last = index === levels.length - 1;
+			summary.textContent = sprintf(
+				/* translators: 1: current level, 2: total, 3: correct answers. */
+				__( 'Level %1$d of %2$d · %3$d correct', 'ohmylms' ),
+				index + 1,
+				levels.length,
+				hits
+			);
+			prompt.textContent = level.prompt;
+			arena.classList.toggle( 'is-answered', done );
+			arena.style.setProperty(
+				'--game-rows',
+				String( level.options.length )
+			);
+			arena.replaceChildren(
+				...level.options.map( ( text, i ) => {
+					const target = button( text, () => {
+						if ( picks.length !== index ) {
+							return;
+						}
+						picks.push( i );
+						setAnswer( root, 'rounds', JSON.stringify( picks ) );
+						draw();
+						next.focus( { preventScroll: true } );
+					} );
+					target.classList.add( 'ohmylms-pick-target' );
+					target.style.setProperty( '--ohmylms-slot', String( i ) );
+					target.setAttribute(
+						'aria-pressed',
+						String( picks[ index ] === i )
+					);
+					target.disabled = done;
+					if ( done && i === level.answer ) {
+						target.classList.add( 'is-hit' );
+						target.textContent = '✓ ' + text;
+					} else if ( done && picks[ index ] === i ) {
+						target.classList.add( 'is-miss' );
+						target.textContent = '✕ ' + text;
+					}
+					return target;
+				} )
+			);
+			feedback.replaceChildren();
+			if ( done ) {
+				const right = picks[ index ] === level.answer;
+				feedback.dataset.result = right ? 'hit' : 'miss';
+				feedback.append(
+					el( 'strong', {
+						text: right
+							? __( 'Correct!', 'ohmylms' )
+							: sprintf(
+									/* translators: %s: right answer. */
+									__(
+										'Not quite. The answer is %s.',
+										'ohmylms'
+									),
+									level.options[ level.answer ]
+								),
+					} ),
+					document.createTextNode( ' ' + level.explanation )
+				);
+				if ( last ) {
+					feedback.append(
+						el( 'p', {
+							text: sprintf(
+								/* translators: 1: correct answers, 2: total. */
+								__(
+									'Game complete! You got %1$d out of %2$d.',
+									'ohmylms'
+								),
+								hits,
+								levels.length
+							),
+						} )
+					);
+				}
+			}
+			next.hidden = ! done;
+			next.textContent = last
+				? __( 'Play again', 'ohmylms' )
+				: __( 'Next level', 'ohmylms' );
+		}
+		resume( root, ( answer ) => {
+			picks = [];
+			for ( const n of savedList( answer.rounds ) ) {
+				if (
+					! Number.isInteger( n ) ||
+					! levels[ picks.length ]?.options[ Number( n ) ]
+				) {
+					break;
+				}
+				picks.push( Number( n ) );
+			}
+			index = Math.max( 0, picks.length - 1 );
+			draw();
+		} );
+		draw();
+	}
+	/**
 	 * Timed answer-pick games. The learner only chooses an answer; the server
 	 * holds the key and does the grading, as for the gameshow quiz.
 	 * @param {HTMLElement}    root   Question root.
@@ -466,6 +601,10 @@
 		const total = Math.max( 5, Number( config.seconds ) || 20 );
 		const remaining = total;
 		root.classList.add( 'ohmylms-activity', 'is-' + type );
+		if ( config.practice_levels?.length ) {
+			playLevels( root, config.practice_levels );
+			return;
+		}
 		const clock = el( 'p', {
 			class: 'ohmylms-gameshow-clock',
 			role: 'timer',
