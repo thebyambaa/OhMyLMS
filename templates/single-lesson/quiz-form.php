@@ -154,7 +154,8 @@ $questions                = array_values(
 );
 $supported_question_count = count( $questions );
 // Paper View shows the editor's paper; the questions follow its order so the player's numbers match it.
-$paper_student = $paper_presentation ? \OhMyLMS\Quiz\PaperPresentation::student( get_the_ID(), (array) $settings, $ohmylms_player_preview['paper_items'] ?? null ) : null;
+$editor_paper  = $paper_presentation && ! empty( $ohmylms_player_preview['editor_paper'] );
+$paper_student = $paper_presentation ? \OhMyLMS\Quiz\PaperPresentation::student( get_the_ID(), (array) $settings, $ohmylms_player_preview['paper_items'] ?? null, $editor_paper ) : null;
 $paper_entries = array();
 $paper_boxes   = array();
 if ( $paper_student ) {
@@ -468,7 +469,7 @@ if ( $attempt_context ) {
 							</div>
 						<?php
 						$statement_box = ob_get_clean();
-						$paper_head    = $paper_student ? \OhMyLMS\Quiz\PaperPresentation::box_head( $paper_entries[ (int) $question['id'] ] ?? null, $question, $attempt, $paper_settings, $statement_box, $count ) : null;
+						$paper_head    = $paper_student ? \OhMyLMS\Quiz\PaperPresentation::box_head( $paper_entries[ (int) $question['id'] ] ?? null, $question, $attempt, $paper_settings, $statement_box, $count, $editor_paper ) : null;
 						if ( $paper_student ) {
 							ob_start();
 						}
@@ -500,12 +501,24 @@ if ( $attempt_context ) {
 								shuffle( $question['questions'] );
 							}
 
-							if ( $paper_presentation && 'multiple-choice' === $question['settings']['type'] ) {
+							if ( $paper_presentation && ! $editor_paper && 'multiple-choice' === $question['settings']['type'] ) {
 								echo '<p>' . esc_html__( 'Select all that apply.', 'ohmylms' ) . '</p>';
 							}
 							// Printed choices carry the answer fields themselves.
 							if ( ! $paper_head || ! $paper_head['choices'] ) {
+								$expand = $editor_paper && ! empty( $paper_head['classes'] );
+								if ( $expand ) {
+									/* translators: %d: question number. */
+									$answer_label = sprintf( __( 'Answer question %d', 'ohmylms' ), $count );
+									echo '<details class="ohmylms-preview-answer"><summary title="' . esc_attr( $answer_label ) . '" aria-label="' . esc_attr( $answer_label ) . '">✎</summary>';
+									if ( $paper_head['statement'] ) {
+										echo $statement_box; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Same escaped inline fields as above.
+									}
+								}
 								\OhMyLMS\Extensions\QuestionTypes::render( $question, $attempt );
+								if ( $expand ) {
+									echo '</details>';
+								}
 							}
 							?>
 							<?php if ( ! empty( $question['settings']['required'] ) ) : ?>

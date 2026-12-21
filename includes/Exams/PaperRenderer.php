@@ -357,6 +357,9 @@ final class PaperRenderer {
 		}
 		$html .= '</div>';
 		if ( ! $args['head_only'] ) {
+			if ( ! empty( $args['editor_paper'] ) && 'unsupported' === $layout ) {
+				$html .= '<p class="ohmylms-print-note">' . esc_html__( 'This question type has no printed form yet. Its statement prints with blank answer space.', 'ohmylms' ) . '</p>';
+			}
 			$html .= self::body( $paper, $question, $marks, $answers, $args['choice_input'] );
 		}
 		/**

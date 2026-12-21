@@ -43,11 +43,13 @@ final class PaperPresentation {
 	 * @param int        $quiz_id  Quiz ID.
 	 * @param array      $settings Quiz settings in effect for this delivery.
 	 * @param array|null $items Optional learner-safe items for a single question preview.
+	 * @param bool       $editor_paper Use the paginated editor layout.
 	 * @return array Paper data: title, settings, items and timeLimit.
 	 */
-	public static function student( $quiz_id, array $settings, $items = null ) {
+	public static function student( $quiz_id, array $settings, $items = null, $editor_paper = false ) {
 		wp_enqueue_style( PrintPaper::STYLE, plugins_url( 'assets/css/paper.css', OHMYLMS_FILE ), array(), (string) filemtime( OHMYLMS_DIR . '/assets/css/paper.css' ) );
-		wp_enqueue_style( 'ohmylms-paper-view', plugins_url( 'assets/css/paper-view.css', OHMYLMS_FILE ), array( PrintPaper::STYLE, 'ohmylms-player-templates' ), (string) filemtime( OHMYLMS_DIR . '/assets/css/paper-view.css' ) );
+		$style = $editor_paper ? 'assets/css/paper-preview.css' : 'assets/css/paper-view.css';
+		wp_enqueue_style( 'ohmylms-paper-view', plugins_url( $style, OHMYLMS_FILE ), array( PrintPaper::STYLE, 'ohmylms-player-templates' ), (string) filemtime( OHMYLMS_DIR . '/' . $style ) );
 		\OhMyLMS\Extensions\Interactivity::enqueue( 'ohmylms/paper' );
 		if ( null === $items ) {
 			$attempt  = ohmylms_get_quiz( $quiz_id )->get_quiz_attempt( get_current_user_id() );
@@ -103,10 +105,11 @@ final class PaperPresentation {
 			)
 		);
 		return array(
-			'title'     => get_the_title( $quiz_id ),
-			'settings'  => PaperSettings::sanitize( $settings['paper'] ?? array() ),
-			'items'     => null === $items ? PrintPaper::items( $quiz_id, false ) : $items,
-			'timeLimit' => array(
+			'editor_paper' => $editor_paper,
+			'title'        => get_the_title( $quiz_id ),
+			'settings'     => PaperSettings::sanitize( $settings['paper'] ?? array() ),
+			'items'        => null === $items ? PrintPaper::items( $quiz_id, false ) : $items,
+			'timeLimit'    => array(
 				'value' => (float) ( $settings['time_limit']['value'] ?? 0 ),
 				'type'  => sanitize_key( (string) ( $settings['time_limit']['type'] ?? 'minutes' ) ),
 			),
@@ -232,10 +235,11 @@ final class PaperPresentation {
 	 * @param array      $settings  Sanitized paper settings.
 	 * @param string     $statement The player's statement box, used when it holds answer fields.
 	 * @param int        $number    The player's question number.
+	 * @param bool       $editor_paper Print the full body before expandable answer fields.
 	 * @return array{html: string, classes: string[], statement: bool, choices: bool} The head, box
 	 * classes, and whether the head took the statement box or the choice fields.
 	 */
-	public static function box_head( $entry, array $question, array $attempt, array $settings, $statement, $number ) {
+	public static function box_head( $entry, array $question, array $attempt, array $settings, $statement, $number, $editor_paper = false ) {
 		$result = array(
 			'html'      => '',
 			'classes'   => array(),
@@ -245,7 +249,7 @@ final class PaperPresentation {
 		$label  = $entry ? $entry['label'] : (string) $number;
 		if ( $entry ) {
 			$fields = self::choice_fields( $entry['question'], $question, $attempt, $settings );
-			$args   = array( 'head_only' => null === $fields );
+			$args   = array( 'head_only' => ! $editor_paper && null === $fields );
 			if ( $fields ) {
 				$args['choice_input'] = static function ( $option, $index ) use ( $fields ) {
 					return $fields[ $index ];
@@ -254,9 +258,17 @@ final class PaperPresentation {
 				$result['classes'][]  = 'has-paper-choices';
 			} elseif ( preg_match( '/<(input|select|textarea)\b/i', (string) preg_replace( '/<input[^>]+type=["\']?hidden[^>]*>/i', '', $statement ) ) ) {
 				// Blanks typed into the statement need the player's statement, fields and all.
-				$args['prompt']      = $statement;
+				if ( ! $editor_paper ) {
+					$args['prompt'] = $statement;
+				}
 				$result['statement'] = true;
 				$result['classes'][] = 'has-player-statement';
+			}
+			if ( $editor_paper ) {
+				$args['editor_paper'] = true;
+				if ( ! empty( $question['paper_hide_name'] ) ) {
+					$entry['question']['name'] = '';
+				}
 			}
 			$result['classes'][] = 'is-paper-question';
 			$result['html']      = PaperRenderer::question( $entry['question'], $label, $settings, false, 'A', $args );
@@ -295,7 +307,7 @@ final class PaperPresentation {
 				'title'      => $paper['title'],
 				'time_limit' => $paper['timeLimit'],
 				'settings'   => $settings,
-				'continuous' => true,
+				'continuous' => empty( $paper['editor_paper'] ),
 				'slot'       => static function ( $item ) use ( &$boxes ) {
 					$id = (int) ( $item['question']['id'] ?? 0 );
 					if ( ! isset( $boxes[ $id ] ) ) {

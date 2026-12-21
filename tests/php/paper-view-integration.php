@@ -371,6 +371,10 @@ try {
 			// Isolate the learner request from earlier admin and print renders.
 			wp_dequeue_script( 'ohmylms-mathlive' );
 			wp_dequeue_script( 'ohmylms-mathlive-loader' );
+			$preview = \OhMyLMS\Quiz\PaperPresentation::student( $quiz_id, array(), PrintPaper::items( $quiz_id, false ), true );
+			$sheet   = \OhMyLMS\Quiz\PaperPresentation::sheet( $preview, array() );
+			ok( 1 === nodes( $sheet, '//div[' . has_class( 'ohmylms-paper-page-break' ) . ']' )->length, 'editor preview preserves the manual page break' );
+
 			$html = render_quiz( $quiz_id );
 			ok( 1 === nodes( $html, '//section[' . has_class( 'has-paper-sheet' ) . ' and @data-wp-interactive="ohmylms/quiz"]' )->length, 'the quiz section is the player island with the sheet' );
 			$section = nodes( $html, '//section' )->item( 0 );

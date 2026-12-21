@@ -193,6 +193,10 @@ final class PreviewPlayer {
 			shuffle( $definitions );
 			$view            = $snapshot->student_view( $ids, array(), array( 'definitions' => $definitions ), array(), 'preview:' . $session );
 			$question_id     = $snapshot->get_id();
+			// The editor omits generated question names. Keep the private code out of the preview.
+			if ( 'paper' === ( $saved['settings']['presentation'] ?? '' ) && ! empty( $snapshot->get_settings()['question_code'] ) && 'fill-in-the-blank' !== $snapshot->get_type() ) {
+				$view['paper_hide_name'] = true;
+			}
 			$view['section'] = $sections['by_question'][ $question_id ] ?? '';
 			$view['page']    = $data['page'] ?? 0;
 			if ( isset( $sections['marks'][ $question_id ] ) ) {
@@ -212,6 +216,11 @@ final class PreviewPlayer {
 			'session'   => $session,
 			'result'    => $result,
 		);
+		if ( 'paper' === ( $saved['settings']['presentation'] ?? '' ) ) {
+			$preview['editor_paper'] = true;
+			$module                  = 'assets/interactivity/paper/preview.js';
+			wp_enqueue_script_module( 'ohmylms/paper-preview', plugins_url( $module, OHMYLMS_FILE ), array(), (string) filemtime( OHMYLMS_DIR . '/' . $module ) );
+		}
 		show_admin_bar( false );
 		?><!doctype html><html <?php language_attributes(); ?>><head><meta charset="<?php bloginfo( 'charset' ); ?>"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?php echo esc_html( $quiz->get_name() . ' — Preview' ); ?></title><?php wp_head(); ?></head><body <?php body_class( 'ohmylms-page ohmylms-default-quiz-preview' ); ?>>
 		<?php

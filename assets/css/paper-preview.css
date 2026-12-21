@@ -1,0 +1,105 @@
+/* The preview uses the same physical page as the editor. Keep controls in the margins. */
+@media screen {
+	/* stylelint-disable color-no-hex -- Fixed paper and ink regardless of the site palette. */
+	.ohmylms-default-quiz-preview .has-paper-sheet .ohmylms-paper-student {
+		padding: 0;
+		background: #ddd;
+	}
+
+	.ohmylms-default-quiz-preview .has-paper-sheet .ohmylms-print-sheet {
+		--sheet-gap: 32px;
+
+		display: flow-root;
+		margin: 0 auto;
+		padding-bottom: 0;
+		padding-inline: max(34px, var(--ohmylms-paper-margin));
+		background: #fff;
+		color: #1e1e1e;
+	}
+
+	.ohmylms-default-quiz-preview .has-paper-sheet .ohmylms-print-sheet.is-paginated {
+		min-height: var(--sheet-extent);
+		background: repeating-linear-gradient(to bottom, #fff 0 var(--sheet-height), transparent var(--sheet-height) calc(var(--sheet-height) + var(--sheet-gap)));
+	}
+
+	.ohmylms-default-quiz-preview .has-paper-sheet .ohmylms-print-question :is(.ohmylms-print-line, .ohmylms-print-table th, .ohmylms-print-table td, .ohmylms-print-note) {
+		box-sizing: content-box;
+	}
+
+	.ohmylms-default-quiz-preview .has-paper-sheet .ohmylms-preview-answer .question-box {
+		display: block;
+	}
+
+	.ohmylms-default-quiz-preview .has-paper-sheet .ohmylms-print-sheet > .ohmylms-print-block {
+		margin-block: var(--page-spacer, 0) 1.25em;
+	}
+
+	.ohmylms-default-quiz-preview .has-paper-sheet .ohmylms-quiz-box.is-paper-question {
+		position: relative;
+	}
+
+	.ohmylms-default-quiz-preview .has-paper-sheet .is-paper-question > .ohmylms-paper-flag,
+	.ohmylms-default-quiz-preview .has-paper-sheet .ohmylms-preview-answer > summary {
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline-end: -32px;
+		display: grid;
+		place-items: center;
+		width: 28px;
+		height: 28px;
+		padding: 0;
+		margin: 0;
+		border: 0;
+		border-radius: 0;
+		background: transparent;
+		box-shadow: none;
+		color: #555;
+		font-size: 0;
+		cursor: pointer;
+	}
+
+	.ohmylms-default-quiz-preview .has-paper-sheet .ohmylms-paper-flag span,
+	.ohmylms-default-quiz-preview .has-paper-sheet .ohmylms-preview-answer > summary {
+		font-size: 18px;
+	}
+
+	.ohmylms-default-quiz-preview .has-paper-sheet .ohmylms-preview-answer > summary {
+		inset-inline: -32px auto;
+		list-style: none;
+	}
+
+	.ohmylms-default-quiz-preview .has-paper-sheet .ohmylms-paper-flag.is-flagged,
+	.ohmylms-default-quiz-preview .has-paper-sheet .ohmylms-preview-answer[open] > summary {
+		color: #fff;
+		background: #222;
+	}
+
+	/* Closed fields must not trap the final printed element’s collapsing margin. */
+	.ohmylms-default-quiz-preview .has-paper-sheet .ohmylms-preview-answer:not([open]) {
+		position: absolute;
+		inset: 0 0 auto;
+	}
+
+	.ohmylms-default-quiz-preview .has-paper-sheet .ohmylms-preview-answer[open] {
+		margin-block-start: 1em;
+	}
+
+	.ohmylms-default-quiz-preview .has-paper-sheet .ohmylms-print-prompt > p {
+		margin-block: 1em;
+		line-height: inherit;
+	}
+
+	body.ohmylms-page.ohmylms-default-quiz-preview .ohmylms-quiz.has-paper-sheet[data-player-template] :is(.ohmylms-paper-progress, .ohmylms-quiz-footer-right) button.ohmylms-button {
+		border: 1px solid currentcolor;
+		border-radius: 0;
+		background: #fff;
+		color: #222;
+	}
+
+	.ohmylms-default-quiz-preview .has-paper-sheet .ohmylms-print-note {
+		color: inherit;
+		background: transparent;
+	}
+
+	/* stylelint-enable color-no-hex */
+}
