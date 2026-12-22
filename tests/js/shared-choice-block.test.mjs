@@ -332,6 +332,7 @@ usePaperQuestion: ( id, draft ) => ( {
 			title: draft?.description,
 			marks: 2,
 		} ),
+		PaperLayoutTools: 'paper-layout-tools',
 		PaperQuestion: 'paper-question',
 		questionPrompt,
 		createElement: element,
@@ -455,6 +456,9 @@ test( 'paper questions remain printed when selected or unselected', () => {
 	const harness = lessonHarness( { paper: true } );
 	for ( const selected of [ true, false ] ) {
 		const tree = nodes( harness.render( selected ) );
+		const tools = tree.filter( ( node ) => node.type === 'paper-layout-tools' );
+		assert.equal( tools.length, 1 );
+		assert.equal( tools[ 0 ].props.clientId, 'placement-a' );
 		assert.equal(
 			tree.filter( ( node ) => node.type === 'paper-question' ).length,
 			1
@@ -477,6 +481,7 @@ test( 'paper questions remain printed when selected or unselected', () => {
 test('only the active digital question stays editable when block focus leaves', () => {
 for (const focusedId of ['placement-a','placement-b','']) {
 const tree = nodes(lessonHarness({focusedId,context:{postType:'ohmylms-quiz'}}).render(false));
+assert.equal(tree.some(node=>node.type==='paper-layout-tools'),false);
 assert.equal(tree.some(node=>node.type==='fields'),focusedId==='placement-a');
 assert.equal(tree.some(node=>node.type==='question-summary'),focusedId!=='placement-a');
 }
