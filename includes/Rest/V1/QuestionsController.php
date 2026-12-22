@@ -1232,7 +1232,7 @@ class QuestionsController extends RestController {
 
 		$settings = null;
 		if ( $request->has_param( 'settings' ) ) {
-			$settings = (array) $request['settings'];
+			$settings = $this->normalize_legacy_score( (array) $request['settings'] );
 			$type     = $settings['type'] ?? '';
 			if ( ! is_string( $type ) || '' === $type || ! Registry::get( 'question', $type ) ) {
 				return new WP_Error(
@@ -1419,6 +1419,24 @@ class QuestionsController extends RestController {
 			},
 			$question->get_questions()
 		);
+	}
+
+	/**
+	 * Older bank questions stored marks as a number. Keep zero and fractional marks
+	 * intact and let the shared validator enforce the same limits on every save.
+	 *
+	 * @param array $settings Question settings.
+	 * @return array
+	 */
+	private function normalize_legacy_score( array $settings ) {
+		$score = $settings['score'] ?? null;
+		if ( is_numeric( $score ) ) {
+			$settings['score'] = array(
+				'enabled' => true,
+				'value'   => $score + 0,
+			);
+		}
+		return $settings;
 	}
 
 	/**
@@ -1680,7 +1698,7 @@ class QuestionsController extends RestController {
 		foreach ( $posts as $post ) {
 			$identity = $identities[ $post->ID ] ?? array();
 			$settings = get_post_meta( $post->ID, '_question_settings', true );
-			$settings = is_array( $settings ) ? $settings : array();
+			$settings = is_array( $settings ) ? $this->normalize_legacy_score( $settings ) : array();
 			$type     = (string) ( $settings['type'] ?? '' );
 			$data     = array_merge(
 				array(
@@ -1736,7 +1754,7 @@ class QuestionsController extends RestController {
 		$question = ohmylms_get_question( $id );
 		$identity = VersionPublisher::identity( $id, false );
 		$identity = $identity ? $identity : array();
-		$settings = $question ? $question->get_settings() : array();
+		$settings  = $question ? $this->normalize_legacy_score( $question->get_settings() ) : array();
 		$quizzes  = Usage::quizzes( $id );
 		$positions = $quizzes && ! empty( $request['library'] ) ? Usage::positions( $id ) : array();
 		if ( $quizzes ) {
