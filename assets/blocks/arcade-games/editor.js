@@ -1,0 +1,88 @@
+/**
+ * OhMyLMS arcade games block: editor settings and placeholder. No build step.
+ */
+( function ( wp ) {
+	'use strict';
+	const { registerBlockType } = wp.blocks;
+	const { createElement: h } = wp.element;
+	const { InspectorControls, useBlockProps } = wp.blockEditor;
+	const { PanelBody, SelectControl, RangeControl, ToggleControl } = wp.components;
+	const { __ } = wp.i18n;
+	const games = ( window.ohmylmsArcade && window.ohmylmsArcade.games ) || [];
+
+	registerBlockType( 'ohmylms/arcade-games', {
+		edit( { attributes, setAttributes } ) {
+			const current = games.find( ( g ) => g.id === attributes.game );
+			const gameOptions = [ { label: __( 'All games (player picks)', 'ohmylms' ), value: '' } ].concat(
+				games.map( ( g, i ) => ( {
+					label: i + 1 + '. ' + g.name + ' (' + __( 'grades', 'ohmylms' ) + ' ' + g.grades[ 0 ] + '-' + g.grades[ 1 ] + ')',
+					value: g.id,
+				} ) )
+			);
+			const gradeOptions = [];
+			for ( let g = 1; g <= 12; g++ ) {
+				gradeOptions.push( { label: __( 'Grade', 'ohmylms' ) + ' ' + g, value: g } );
+			}
+			const blockProps = useBlockProps( { className: 'oml-arcade-editor' } );
+			return h(
+				'div',
+				blockProps,
+				h(
+					InspectorControls,
+					null,
+					h(
+						PanelBody,
+						{ title: __( 'Game', 'ohmylms' ), initialOpen: true },
+						h( SelectControl, {
+							label: __( 'Game', 'ohmylms' ),
+							value: attributes.game,
+							options: gameOptions,
+							onChange: ( v ) => setAttributes( { game: v } ),
+							__nextHasNoMarginBottom: true,
+						} ),
+						h( SelectControl, {
+							label: __( 'Starting grade', 'ohmylms' ),
+							help: __( 'Players can change the grade while playing.', 'ohmylms' ),
+							value: attributes.grade,
+							options: gradeOptions,
+							onChange: ( v ) => setAttributes( { grade: parseInt( v, 10 ) } ),
+							__nextHasNoMarginBottom: true,
+						} ),
+						! attributes.game &&
+							h( ToggleControl, {
+								label: __( 'Show the game list', 'ohmylms' ),
+								checked: attributes.showPicker,
+								onChange: ( v ) => setAttributes( { showPicker: v } ),
+								__nextHasNoMarginBottom: true,
+							} )
+					),
+					h(
+						PanelBody,
+						{ title: __( 'Visitors', 'ohmylms' ), initialOpen: true },
+						h( RangeControl, {
+							label: __( 'Free minutes per day for guests', 'ohmylms' ),
+							help: __( '0 means no limit. Logged-in users never see the limit. The timer is kept in the visitor\'s browser.', 'ohmylms' ),
+							value: attributes.guestMinutes,
+							min: 0,
+							max: 120,
+							onChange: ( v ) => setAttributes( { guestMinutes: v || 0 } ),
+							__nextHasNoMarginBottom: true,
+						} )
+					)
+				),
+				h( 'strong', null, __( 'Arcade Math Games', 'ohmylms' ) ),
+				h(
+					'p',
+					null,
+					attributes.game && current
+						? current.name + ' \u00b7 ' + __( 'grade', 'ohmylms' ) + ' ' + attributes.grade
+						: __( 'All 20 games', 'ohmylms' ) + ' \u00b7 ' + __( 'grade', 'ohmylms' ) + ' ' + attributes.grade
+				),
+				h( 'p', { className: 'oml-arcade-editor-note' }, __( 'The playable game appears on the published page.', 'ohmylms' ) )
+			);
+		},
+		save() {
+			return null;
+		},
+	} );
+} )( window.wp );
