@@ -1,6 +1,6 @@
 # Arcade math games
 
-The **Arcade Math Games** block (`ohmylms/arcade-games`) puts twenty canvas games for grades 1 to 12 on a page. It is practice for fun: the games write their own questions, and nothing a player does reaches the server, a gradebook or a skill. For games that use the question bank and save scores, use the [question activities](ALL-ACTIVITIES.md).
+The **Arcade Math Games** block (`ohmylms/arcade-games`) puts twenty canvas games for grades 1 to 12 on a page, a post or a lesson. In a lesson it does not affect completion. It is practice for fun: the games write their own questions, and nothing a player does reaches the server, a gradebook or a skill. For games that use the question bank and save scores, use the [question activities](ALL-ACTIVITIES.md).
 
 ## Settings
 
