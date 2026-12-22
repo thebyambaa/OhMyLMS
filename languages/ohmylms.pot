@@ -72548,8 +72548,8 @@ msgstr ""
 msgid "All games"
 msgstr ""
 
-#: assets/blocks/arcade-games/editor.js:136
-msgid "The playable game appears on the published page."
+#: assets/blocks/arcade-games/view.js:136
+msgid "This is a preview, so nothing is saved."
 msgstr ""
 
 #: assets/blocks/arcade-games/engine-core.js:179

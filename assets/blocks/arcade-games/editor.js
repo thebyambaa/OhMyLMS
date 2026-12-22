@@ -1,20 +1,44 @@
 /**
- * OhMyLMS arcade games block: editor settings and placeholder. No build step.
+ * OhMyLMS arcade games block: editor settings and a playable preview. No build step.
  * @param wp
  */
 ( function ( wp ) {
 	'use strict';
 	const { registerBlockType } = wp.blocks;
-	const { createElement: h } = wp.element;
+	const { createElement: h, useEffect, useRef } = wp.element;
 	const { InspectorControls, useBlockProps } = wp.blockEditor;
 	const { PanelBody, SelectControl, RangeControl, ToggleControl } =
 		wp.components;
 	const { __, sprintf } = wp.i18n;
 	const games = ( window.ohmylmsArcade && window.ohmylmsArcade.games ) || [];
 
+	/**
+	 * The player visitors get, started again when a setting changes. Nothing played here is saved.
+	 *
+	 * @param {Object} props        Properties.
+	 * @param {string} props.config Player settings as JSON.
+	 * @return {Object} Element.
+	 */
+	function Preview( { config } ) {
+		const ref = useRef( null );
+		useEffect( () => {
+			const arcade = window.OhMyLMSArcade;
+			if ( ! arcade || ! arcade.mount ) {
+				return undefined;
+			}
+			const host = ref.current.ownerDocument.createElement( 'div' );
+			host.className = 'oml-arcade-block';
+			host.setAttribute( 'data-config', config );
+			ref.current.appendChild( host );
+			arcade.mount( host );
+			// The player removes its listeners once its host leaves the page.
+			return () => host.remove();
+		}, [ config ] );
+		return h( 'div', { ref } );
+	}
+
 	registerBlockType( 'ohmylms/arcade-games', {
 		edit: function Edit( { attributes, setAttributes } ) {
-			const current = games.find( ( g ) => g.id === attributes.game );
 			const gameOptions = [
 				{
 					label: __( 'All games (player picks)', 'ohmylms' ),
@@ -48,9 +72,7 @@
 					value: g,
 				} );
 			}
-			const blockProps = useBlockProps( {
-				className: 'oml-arcade-editor',
-			} );
+			const blockProps = useBlockProps();
 			return h(
 				'div',
 				blockProps,
@@ -116,28 +138,15 @@
 						} )
 					)
 				),
-				h( 'strong', null, __( 'Arcade Math Games', 'ohmylms' ) ),
-				h(
-					'p',
-					null,
-					( current ? current.name : __( 'All games', 'ohmylms' ) ) +
-						' \u00b7 ' +
-						sprintf(
-							/* translators: %d: school grade from 1 to 12. */ __(
-								'Grade %d',
-								'ohmylms'
-							),
-							attributes.grade
-						)
-				),
-				h(
-					'p',
-					{ className: 'oml-arcade-editor-note' },
-					__(
-						'The playable game appears on the published page.',
-						'ohmylms'
-					)
-				)
+				h( Preview, {
+					config: JSON.stringify( {
+						game: attributes.game,
+						grade: attributes.grade,
+						showPicker: attributes.showPicker,
+						loggedIn: true,
+						editor: true,
+					} ),
+				} )
 			);
 		},
 		save() {

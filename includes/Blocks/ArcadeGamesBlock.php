@@ -97,7 +97,7 @@ final class ArcadeGamesBlock {
 			$prev = array( 'wp-i18n', $handle );
 		}
 		wp_register_script( 'ohmylms-arcade-games-view', $base . 'view.js', array( 'ohmylms-arcade-engine-games-b', 'wp-i18n' ), self::ver( 'view.js' ), true );
-		wp_register_script( 'ohmylms-arcade-games-editor', $base . 'editor.js', array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n' ), self::ver( 'editor.js' ), true );
+		wp_register_script( 'ohmylms-arcade-games-editor', $base . 'editor.js', array( 'ohmylms-arcade-games-view', 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n' ), self::ver( 'editor.js' ), true );
 		$games = array();
 		$names = self::names();
 		foreach ( self::GAMES as $id => $grades ) {

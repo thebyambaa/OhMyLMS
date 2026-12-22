@@ -346,6 +346,10 @@
 		} catch {
 			cfg = {};
 		}
+		// The block editor shows this same player, often in an iframe: use the host's own page for events.
+		const inEditor = !! cfg.editor;
+		const doc = root.ownerDocument;
+		const win = doc.defaultView;
 		const loggedIn = !! cfg.loggedIn;
 		// Progress is kept per account, so people who share a browser do not mix their topics.
 		const progressKey =
@@ -526,7 +530,7 @@
 
 		/* ---- helpers ---- */
 		const readTheme = () => {
-			const cs = getComputedStyle( root );
+			const cs = win.getComputedStyle( root );
 			const g = ( n, d ) => cs.getPropertyValue( n ).trim() || d;
 			return {
 				bg: g( '--oml-st-bg', '#0E1A2B' ),
@@ -789,7 +793,18 @@
 				stat( acc + '%', __( 'Accuracy', 'ohmylms' ) );
 			}
 			ovEnd.append( el( 'h4', '', title ), stats );
-			if ( loggedIn ) {
+			if ( inEditor ) {
+				ovEnd.appendChild(
+					el(
+						'p',
+						'note',
+						__(
+							'This is a preview, so nothing is saved.',
+							'ohmylms'
+						)
+					)
+				);
+			} else if ( loggedIn ) {
 				const weak = weakTopics( saveProg( att ) );
 				ovEnd.append(
 					el(
@@ -974,7 +989,7 @@
 			}
 			if (
 				! root.contains( t ) &&
-				! root.contains( document.activeElement )
+				! root.contains( doc.activeElement )
 			) {
 				return;
 			}
@@ -1061,14 +1076,26 @@
 			}
 		};
 		const onVis = () => {
-			if ( document.hidden && running && ! paused ) {
+			if ( doc.hidden && running && ! paused ) {
 				setPause( true );
 			}
 		};
-		window.addEventListener( 'keydown', onKeyDown );
-		window.addEventListener( 'keyup', onKeyUp );
-		window.addEventListener( 'blur', onBlur );
-		document.addEventListener( 'visibilitychange', onVis );
+		// In the editor, keys pressed in the game must not also move, add or delete blocks.
+		const onEditorKey = ( e ) => {
+			if ( e.ctrlKey || e.metaKey || e.altKey ) {
+				return;
+			}
+			onKeyDown( e );
+			e.stopPropagation();
+		};
+		if ( inEditor ) {
+			root.addEventListener( 'keydown', onEditorKey );
+		} else {
+			win.addEventListener( 'keydown', onKeyDown );
+		}
+		win.addEventListener( 'keyup', onKeyUp );
+		win.addEventListener( 'blur', onBlur );
+		doc.addEventListener( 'visibilitychange', onVis );
 		const pos = ( e ) => {
 			const r = cv.getBoundingClientRect();
 			return {
@@ -1325,10 +1352,10 @@
 		let visible = true;
 		function frame( ts ) {
 			if ( ! root.isConnected ) {
-				window.removeEventListener( 'keydown', onKeyDown );
-				window.removeEventListener( 'keyup', onKeyUp );
-				window.removeEventListener( 'blur', onBlur );
-				document.removeEventListener( 'visibilitychange', onVis );
+				win.removeEventListener( 'keydown', onKeyDown );
+				win.removeEventListener( 'keyup', onKeyUp );
+				win.removeEventListener( 'blur', onBlur );
+				doc.removeEventListener( 'visibilitychange', onVis );
 				return;
 			}
 			requestAnimationFrame( frame );
@@ -1375,4 +1402,5 @@
 		init();
 	}
 	A.init = init;
+	A.mount = mount;
 } )();

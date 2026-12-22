@@ -11,6 +11,8 @@ The **Arcade Math Games** block (`ohmylms/arcade-games`) puts twenty canvas game
 | Show the game list | `showPicker` | With all games: a list beside the game, or, when off, a small menu above it. |
 | Free minutes per day for guests | `guestMinutes` | 0 to 120; 0 means no limit. Signed-in users have no limit. |
 
+The editor shows the same player, so authors can try a game while they edit. It starts again when a setting changes, and saves nothing.
+
 ## What is stored
 
 Only the browser's `localStorage` is used:

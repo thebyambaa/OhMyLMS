@@ -77068,9 +77068,9 @@ msgstr "Аркад математик тоглоомууд"
 msgid "All games"
 msgstr "Бүх тоглоом"
 
-#: assets/blocks/arcade-games/editor.js:136
-msgid "The playable game appears on the published page."
-msgstr "Тоглох боломжтой тоглоом нийтлэгдсэн хуудсан дээр харагдана."
+#: assets/blocks/arcade-games/view.js:136
+msgid "This is a preview, so nothing is saved."
+msgstr "Энэ бол урьдчилсан харагдац тул юу ч хадгалагдахгүй."
 
 #: assets/blocks/arcade-games/engine-core.js:179
 msgctxt "math topic"
