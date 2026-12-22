@@ -55,9 +55,51 @@ function layoutPaper( sheet ) {
 	blocks.forEach( ( block ) => observer.observe( block ) );
 }
 
+/**
+ * Reuse native answer fields on matching rules. Rich activities stay in place.
+ * @param {HTMLElement} sheet Preview sheet.
+ */
+function enableAnswerLines( sheet ) {
+	for ( const panel of sheet.querySelectorAll( '.ohmylms-preview-answer' ) ) {
+		const paper = panel.parentElement?.querySelector(
+			':scope > .ohmylms-print-question'
+		);
+		if (
+			! paper?.matches( '.is-answer-line, .is-lines, .is-parts' ) ||
+			panel.querySelector( '.ohmylms-interactive' )
+		) {
+			continue;
+		}
+		const lines = paper.querySelectorAll(
+			'.ohmylms-print-answer-line > .ohmylms-print-line, .ohmylms-print-lines'
+		);
+		const inputs = panel.querySelectorAll(
+			'input[type="text"][name], textarea[name]'
+		);
+		if ( ! lines.length || lines.length !== inputs.length ) {
+			continue;
+		}
+		inputs.forEach( ( input, index ) => {
+			const line = lines[ index ];
+			if ( ! input.hasAttribute( 'aria-label' ) ) {
+				input.setAttribute(
+					'aria-label',
+					panel.getAttribute( 'data-answer-label' ) || ''
+				);
+			}
+			input.removeAttribute( 'placeholder' );
+			line.removeAttribute( 'aria-hidden' );
+			line.classList.add( 'is-editable' );
+			line.append( input );
+		} );
+		panel.remove();
+	}
+}
+
 const sheet = document.querySelector(
 	'.ohmylms-paper-student .ohmylms-print-sheet'
 );
 if ( sheet instanceof HTMLElement ) {
+	enableAnswerLines( sheet );
 	layoutPaper( sheet );
 }

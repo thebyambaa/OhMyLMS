@@ -12,6 +12,9 @@ if ( ! empty( $paper_presentation ) ) {
 		<span><strong data-wp-text="state.answeredCount">0</strong> / <?php echo esc_html( $question_count ); ?> <?php esc_html_e( 'answered', 'ohmylms' ); ?></span>
 		<span data-wp-bind--hidden="!context.timed" hidden><span data-wp-text="state.timeLabel"></span></span>
 		<button type="button" class="ohmylms-button outline" data-wp-on--click="actions.reviewPaper"><?php esc_html_e( 'Review unanswered', 'ohmylms' ); ?></button>
+		<?php if ( ! empty( $editor_paper ) ) { ?>
+			<a href="<?php echo esc_url( \OhMyLMS\Exams\PrintPaper::url( $quiz_id ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Print paper', 'ohmylms' ); ?></a>
+		<?php } ?>
 		<?php if ( ! empty( $paper_outline ) ) { ?>
 			<nav class="ohmylms-paper-nav" aria-label="<?php esc_attr_e( 'Questions on this paper', 'ohmylms' ); ?>" data-wp-interactive="ohmylms/paper" data-wp-context="<?php echo esc_attr( wp_json_encode( array( 'storageKey' => 'ohmylms-paper-flags:' . (int) $quiz_id . ':' . (int) $attempt_id ) ) ); ?>" data-wp-init="callbacks.init" data-wp-watch="callbacks.watchTime" data-wp-on--keydown="actions.navKey">
 				<button type="button" class="ohmylms-button outline ohmylms-paper-nav-toggle" aria-expanded="false" aria-controls="ohmylms-paper-nav-<?php echo esc_attr( (int) $quiz_id ); ?>" data-wp-on--click="actions.toggleNav" data-wp-bind--aria-expanded="state.navOpen">

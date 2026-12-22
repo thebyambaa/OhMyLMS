@@ -38,8 +38,7 @@
 		position: relative;
 	}
 
-	.ohmylms-default-quiz-preview .has-paper-sheet .is-paper-question > .ohmylms-paper-flag,
-	.ohmylms-default-quiz-preview .has-paper-sheet .ohmylms-preview-answer > summary {
+	.ohmylms-default-quiz-preview .has-paper-sheet .is-paper-question > .ohmylms-paper-flag {
 		position: absolute;
 		inset-block-start: 0;
 		inset-inline-end: -32px;
@@ -58,30 +57,24 @@
 		cursor: pointer;
 	}
 
-	.ohmylms-default-quiz-preview .has-paper-sheet .ohmylms-paper-flag span,
-	.ohmylms-default-quiz-preview .has-paper-sheet .ohmylms-preview-answer > summary {
+	.ohmylms-default-quiz-preview .has-paper-sheet .ohmylms-paper-flag span {
 		font-size: 18px;
 	}
 
-	.ohmylms-default-quiz-preview .has-paper-sheet .ohmylms-preview-answer > summary {
-		inset-inline: -32px auto;
-		list-style: none;
-	}
 
-	.ohmylms-default-quiz-preview .has-paper-sheet .ohmylms-paper-flag.is-flagged,
-	.ohmylms-default-quiz-preview .has-paper-sheet .ohmylms-preview-answer[open] > summary {
+	.ohmylms-default-quiz-preview .has-paper-sheet .ohmylms-paper-flag.is-flagged {
 		color: #fff;
 		background: #222;
 	}
 
-	/* Closed fields must not trap the final printed element’s collapsing margin. */
-	.ohmylms-default-quiz-preview .has-paper-sheet .ohmylms-preview-answer:not([open]) {
-		position: absolute;
-		inset: 0 0 auto;
+	.ohmylms-default-quiz-preview .has-paper-sheet .is-paper-question:has(> .ohmylms-preview-answer) > .ohmylms-print-question > :not(.ohmylms-print-head),
+	.ohmylms-default-quiz-preview .has-paper-sheet .has-player-statement:has(> .ohmylms-preview-answer) .ohmylms-print-prompt {
+		display: none;
 	}
 
-	.ohmylms-default-quiz-preview .has-paper-sheet .ohmylms-preview-answer[open] {
-		margin-block-start: 1em;
+	.ohmylms-default-quiz-preview .has-paper-sheet .ohmylms-preview-answer {
+		margin-block-start: 0.5em;
+		min-width: 0;
 	}
 
 	.ohmylms-default-quiz-preview .has-paper-sheet .ohmylms-print-prompt > p {
@@ -102,4 +95,53 @@
 	}
 
 	/* stylelint-enable color-no-hex */
+
+	/* The printed rule owns its dimensions. Typing never reflows the page. */
+	.ohmylms-default-quiz-preview .has-paper-sheet .is-editable {
+		position: relative;
+		cursor: text;
+	}
+
+	.ohmylms-default-quiz-preview .has-paper-sheet .is-editable:focus-within {
+		outline: 1px solid currentcolor;
+		outline-offset: 2px;
+	}
+
+	body.ohmylms-default-quiz-preview .ohmylms-quiz.has-paper-sheet[data-player-template] .ohmylms-paper-student .is-paper-question .is-editable :is(input[type="text"], textarea) {
+		position: absolute;
+		inset: auto 0 -1px;
+		box-sizing: border-box;
+		width: 100%;
+		min-width: 0;
+		height: calc(100% + 4px);
+		min-height: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		outline: none;
+		background: transparent;
+		box-shadow: none;
+		color: inherit;
+		font: inherit;
+	}
+
+	body.ohmylms-default-quiz-preview .ohmylms-quiz.has-paper-sheet[data-player-template] .ohmylms-paper-student .is-paper-question .ohmylms-print-lines.is-editable textarea {
+		inset: 0;
+		height: 100%;
+		--paper-rule-spacing: 8mm;
+
+		line-height: var(--paper-rule-spacing);
+		resize: none;
+	}
+}
+
+@media print {
+
+	.ohmylms-preview-answer,
+	.is-editable > :is(input, textarea),
+	.ohmylms-paper-progress,
+	.ohmylms-paper-flag {
+		display: none !important;
+	}
 }
