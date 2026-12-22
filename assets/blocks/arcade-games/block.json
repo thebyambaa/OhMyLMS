@@ -1,0 +1,20 @@
+{
+	"apiVersion": 3,
+	"name": "ohmylms/arcade-games",
+	"title": "Arcade Math Games",
+	"category": "ohmylms-interactive",
+	"icon": "games",
+	"description": "Twenty arcade-style math games for grades 1 to 12. Show one game, or a picker with all of them, with a grade level and an optional free daily time limit for guests.",
+	"keywords": [ "game", "arcade", "math", "practice", "quiz", "play" ],
+	"textdomain": "ohmylms",
+	"attributes": {
+		"game": { "type": "string", "default": "" },
+		"grade": { "type": "number", "default": 3 },
+		"showPicker": { "type": "boolean", "default": true },
+		"guestMinutes": { "type": "number", "default": 20 }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"editorScript": "ohmylms-arcade-games-editor",
+	"viewScript": "ohmylms-arcade-games-view",
+	"style": "ohmylms-arcade-games"
+}

@@ -429,6 +429,7 @@ class ComposerStaticInitOhMyLMSCore
         'OhMyLMS\\Automation\\RuleStore' => __DIR__ . '/../..' . '/includes/Automation/RuleStore.php',
         'OhMyLMS\\Automation\\Rules' => __DIR__ . '/../..' . '/includes/Automation/Rules.php',
         'OhMyLMS\\Automation\\Triggers\\OhMyLmsTriggers' => __DIR__ . '/../..' . '/includes/Automation/Triggers/OhMyLmsTriggers.php',
+        'OhMyLMS\\Blocks\\ArcadeGamesBlock' => __DIR__ . '/../..' . '/includes/Blocks/ArcadeGamesBlock.php',
         'OhMyLMS\\Blocks\\BlocksManager' => __DIR__ . '/../..' . '/includes/Blocks/BlocksManager.php',
         'OhMyLMS\\Blocks\\Blocks\\BuyNowBlock' => __DIR__ . '/../..' . '/includes/Blocks/Blocks/BuyNowBlock.php',
         'OhMyLMS\\Blocks\\Blocks\\MembershipListBlock' => __DIR__ . '/../..' . '/includes/Blocks/Blocks/MembershipListBlock.php',

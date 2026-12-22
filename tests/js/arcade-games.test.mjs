@@ -1,0 +1,194 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import vm from 'node:vm';
+import { createI18n, sprintf } from '@wordpress/i18n';
+
+const root = path.resolve( import.meta.dirname, '../..' );
+const dir = path.join( root, 'assets/blocks/arcade-games' );
+const php = fs.readFileSync(
+	path.join( root, 'includes/Blocks/ArcadeGamesBlock.php' ),
+	'utf8'
+);
+
+/**
+ * Run the engine scripts the way a page does, optionally with a Jed catalog.
+ *
+ * @param {string} [locale] Bundled locale.
+ * @return {Object} The scripts' shared namespace.
+ */
+function load( locale ) {
+	const i18n = createI18n();
+	const window = {
+		wp: { i18n: { __: i18n.__, _x: i18n._x, sprintf } },
+	};
+	const context = vm.createContext( { window } );
+	[ 'engine-core', 'engine-games-a', 'engine-games-b' ].forEach( ( name ) => {
+		if ( locale ) {
+			const file = path.join(
+				root,
+				`languages/ohmylms-${ locale }-ohmylms-arcade-${ name }.json`
+			);
+			const { locale_data: data } = JSON.parse(
+				fs.readFileSync( file, 'utf8' )
+			);
+			i18n.setLocaleData( data.messages, 'ohmylms' );
+		}
+		vm.runInContext(
+			fs.readFileSync( path.join( dir, `${ name }.js` ), 'utf8' ),
+			context
+		);
+	} );
+	const arcade = window.OhMyLMSArcade;
+	return {
+		core: arcade.core,
+		games: [ ...arcade.gamesA, ...arcade.gamesB ],
+	};
+}
+
+const colors = {
+	bg: '#000',
+	panel: '#111',
+	line: '#222',
+	fg: '#fff',
+	mute: '#888',
+	accent: '#fc0',
+	good: '#0f0',
+	bad: '#f00',
+	f: [ '#100', '#200', '#300', '#400' ],
+};
+
+/** A 2D context that accepts every call and remembers the text drawn. */
+function canvas() {
+	const drawn = new Set();
+	const target = {
+		fillText: ( text ) => drawn.add( text ),
+		measureText: ( text ) => ( { width: text.length * 8 } ),
+	};
+	return {
+		drawn,
+		context: new Proxy( target, {
+			get: ( object, key ) => object[ key ] ?? ( () => {} ),
+		} ),
+	};
+}
+
+test( 'the PHP block lists the same games, names and grades as the scripts', () => {
+	const { games } = load();
+	assert.equal( games.length, 20 );
+	const grades = [
+		...php.matchAll( /'([\w-]+)'\s*=> array\( (\d+), (\d+) \)/g ),
+	].map( ( [ , id, low, high ] ) => [ id, +low, +high ] );
+	assert.deepEqual(
+		grades,
+		games.map( ( game ) => [ game.id, ...game.grades ] )
+	);
+	const names = [
+		...php.matchAll( /'([\w-]+)'\s*=> __\( '([^']+)', 'ohmylms' \)/g ),
+	].map( ( [ , id, name ] ) => [ id, name ] );
+	assert.deepEqual(
+		names,
+		games.map( ( game ) => [ game.id, game.name ] )
+	);
+} );
+
+[ undefined, 'mn' ].forEach( ( locale ) => {
+	const language = locale || 'en';
+
+	test( `questions have four different options including the answer (${ language })`, () => {
+		const { core } = load( locale );
+		for ( let grade = 1; grade <= 12; grade++ ) {
+			for ( let i = 0; i < 1500; i++ ) {
+				const question = core.genQ( grade );
+				const label = `${ grade }: ${ question.text }`;
+				assert.ok( Number.isFinite( question.val ), label );
+				assert.equal( new Set( question.opts ).size, 4, label );
+				assert.ok( question.opts.includes( question.ans ), label );
+				assert.doesNotMatch(
+					question.text + question.short,
+					/undefined|NaN|%[sd]|%\d\$/,
+					label
+				);
+			}
+		}
+	} );
+
+	test( `every game plays at every grade without errors (${ language })`, () => {
+		const { core, games } = load( locale );
+		games.forEach( ( game ) => {
+			for ( let grade = 1; grade <= 12; grade++ ) {
+				const hub = core.createHub( {
+					grade,
+					T: colors,
+					total: game.total,
+					review: true,
+				} );
+				const round = game.make( hub );
+				const { context, drawn } = canvas();
+				round.init();
+				for ( let frame = 0; frame < 1500 && hub.running; frame++ ) {
+					hub.review = null;
+					[ 'l', 'r', 'u', 'd', 'act' ].forEach( ( key ) => {
+						if ( Math.random() < 0.05 ) {
+							hub.inp[ key ] = ! hub.inp[ key ];
+							hub.inp.e[ key ] = hub.inp[ key ] ? 1 : 0;
+						}
+					} );
+					if ( Math.random() < 0.05 ) {
+						hub.inp.taps.push( {
+							x: Math.random() * 640,
+							y: 60 + Math.random() * 340,
+						} );
+					}
+					hub.frame( round, 1 / 60 );
+					if ( frame % 10 === 0 ) {
+						round.draw( context );
+					}
+				}
+				assert.ok( drawn.size > 0, game.id );
+				drawn.forEach( ( text ) =>
+					assert.doesNotMatch(
+						text,
+						/undefined|NaN|%[sd]|%\d\$/,
+						`${ game.id } at grade ${ grade }`
+					)
+				);
+			}
+		} );
+	} );
+} );
+
+test( 'Mongolian covers the games, and topics keep their stored keys', () => {
+	const english = load();
+	const mongolian = load( 'mn' );
+	mongolian.games.forEach( ( game, index ) => {
+		assert.match( game.name, /[а-яөү]/i, game.id );
+		assert.match( game.desc, /[а-яөү]/i, game.id );
+		assert.notEqual( game.name, english.games[ index ].name );
+	} );
+	for ( let grade = 1; grade <= 12; grade++ ) {
+		for ( let i = 0; i < 200; i++ ) {
+			const { topic } = mongolian.core.genQ( grade );
+			assert.equal( english.core.topicLabel( topic ), topic );
+			assert.match( mongolian.core.topicLabel( topic ), /[а-яөү]/i );
+		}
+	}
+} );
+
+test( 'saved progress is kept per account', () => {
+	const view = fs.readFileSync( path.join( dir, 'view.js' ), 'utf8' );
+	assert.match( view, /'omlArcadeProgress:' \+/ );
+	assert.doesNotMatch( view, /'omlArcadeProgress'/ );
+	assert.match( php, /'user'\s*=> get_current_user_id\(\)/ );
+} );
+
+test( 'every script lists wp-i18n, without which WordPress skips its catalog', () => {
+	assert.match( php, /\$prev = array\( 'wp-i18n' \);/ );
+	assert.match( php, /\$prev = array\( 'wp-i18n', \$handle \);/ );
+	assert.match(
+		php,
+		/'view\.js', array\( 'ohmylms-arcade-engine-games-b', 'wp-i18n' \)/
+	);
+	assert.match( php, /'editor\.js', array\( [^)]*'wp-i18n' \)/ );
+} );

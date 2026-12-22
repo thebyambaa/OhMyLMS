@@ -351,6 +351,7 @@ return array(
     'OhMyLMS\\Automation\\RuleStore' => $baseDir . '/includes/Automation/RuleStore.php',
     'OhMyLMS\\Automation\\Rules' => $baseDir . '/includes/Automation/Rules.php',
     'OhMyLMS\\Automation\\Triggers\\OhMyLmsTriggers' => $baseDir . '/includes/Automation/Triggers/OhMyLmsTriggers.php',
+    'OhMyLMS\\Blocks\\ArcadeGamesBlock' => $baseDir . '/includes/Blocks/ArcadeGamesBlock.php',
     'OhMyLMS\\Blocks\\BlocksManager' => $baseDir . '/includes/Blocks/BlocksManager.php',
     'OhMyLMS\\Blocks\\Blocks\\BuyNowBlock' => $baseDir . '/includes/Blocks/Blocks/BuyNowBlock.php',
     'OhMyLMS\\Blocks\\Blocks\\MembershipListBlock' => $baseDir . '/includes/Blocks/Blocks/MembershipListBlock.php',

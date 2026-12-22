@@ -19,6 +19,7 @@ module.exports = [
 			'assets/src/features/**/*.{js,jsx,mjs}',
 			'assets/src/ui/**/*.{js,jsx,mjs}',
 			'assets/src/blocks/**/*.{js,jsx,mjs}',
+			'assets/blocks/arcade-games/*.js',
 			'assets/interactivity/**/*.js',
 			'assets/js/student-hub.js',
 			'assets/js/player-context.js',

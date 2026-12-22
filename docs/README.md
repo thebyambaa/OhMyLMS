@@ -87,6 +87,7 @@ This folder is the single source of truth for how the plugin is built, extended,
 | [PRIVATE-FIGURE-ASSETS.md](PRIVATE-FIGURE-ASSETS.md) | PDF diagrams and native figures |
 | [PRINTABLE-EXAMS.md](PRINTABLE-EXAMS.md) | Printable exams design |
 | [ALL-ACTIVITIES.md](ALL-ACTIVITIES.md) | Activity catalogue |
+| [ARCADE-GAMES.md](ARCADE-GAMES.md) | Arcade math games block |
 | [INTERACTIVE-ACTIVITIES.md](INTERACTIVE-ACTIVITIES.md) | Interactive activities |
 | [WORDWALL-ACTIVITIES.md](WORDWALL-ACTIVITIES.md) | Wordwall-inspired activities |
 | [WORDWALL-PUZZLE-UI.md](WORDWALL-PUZZLE-UI.md) | Puzzle authoring and player interface |
