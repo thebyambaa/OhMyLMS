@@ -66,7 +66,10 @@ final class PaperPresentation {
 							if ( ! isset( $by_id[ $id ] ) ) {
 								continue;
 							}
-							$entry['question'] = $by_id[ $id ] + array( 'public' => true );
+							$entry['question'] = $by_id[ $id ] + array(
+								'public'             => true,
+								'paper_image_widths' => $entry['question']['paper_image_widths'] ?? array(),
+							);
 							$seen[ $id ]       = true;
 						} elseif ( isset( $entry['items'] ) ) {
 							$entry['items'] = $freeze( $entry['items'] );

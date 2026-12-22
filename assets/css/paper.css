@@ -1098,3 +1098,113 @@ html body.editor-styles-wrapper.is-ohmylms-paper {
 	outline: 2px solid var(--oml-focus);
 	outline-offset: 2px;
 }
+
+@media screen {
+
+	.ohmylms-layout-tools {
+		position: absolute;
+		inset-inline-start: -29px;
+		top: 0;
+		z-index: 4;
+		font:
+			13px/1.4 system-ui,
+			sans-serif;
+	}
+
+	.ohmylms-layout-tools:has(.ohmylms-layout-menu) {
+		z-index: 10;
+	}
+
+	.ohmylms-layout-tools button {
+		display: block;
+		border: 1px solid transparent;
+		border-radius: 5px;
+		background: var(--wp-components-color-background, var(--oml-surface));
+		color: var(--wp-admin-theme-color, var(--oml-link));
+		font: inherit;
+		cursor: pointer;
+		padding: 5px 9px;
+	}
+
+	.ohmylms-layout-tools
+		button:is(:hover, :focus-visible, [aria-expanded="true"]) {
+		border-color: currentcolor;
+	}
+
+	.ohmylms-layout-tools [data-paper-grip] {
+		cursor: grab;
+		touch-action: none;
+		font-size: 20px;
+		line-height: 1;
+		padding: 3px;
+	}
+
+	.ohmylms-layout-tools [data-paper-grip]:active {
+		cursor: grabbing;
+	}
+
+	.ohmylms-layout-menu {
+		position: absolute;
+		width: 174px;
+		padding: 6px;
+		background: var(--wp-components-color-background, var(--oml-surface));
+		border: 1px solid var(--wp-admin-theme-color, var(--oml-link));
+		box-shadow: 0 4px 12px var(--oml-border);
+		border-radius: 8px;
+	}
+
+	.ohmylms-layout-menu label {
+		display: block;
+		padding: 6px 9px;
+	}
+
+	.ohmylms-layout-menu input {
+		width: 100%;
+		display: block;
+	}
+
+	[data-paper-drop]::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: var(--wp-admin-theme-color, var(--oml-link));
+		pointer-events: none;
+		z-index: 5;
+	}
+
+	[data-paper-drop="top"]::before {
+		bottom: auto;
+		height: 4px;
+	}
+
+	[data-paper-drop="bottom"]::before {
+		top: auto;
+		height: 4px;
+	}
+
+	[data-paper-drop="left"]::before {
+		right: 50%;
+		opacity: 0.18;
+	}
+
+	[data-paper-drop="right"]::before {
+		left: 50%;
+		opacity: 0.18;
+	}
+}
+
+@media screen and (max-width: 600px) {
+
+	.ohmylms-paper-student
+		.ohmylms-paper-columns.is-grid
+		.ohmylms-paper-columns-body {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media print {
+
+	.ohmylms-layout-tools {
+		display: none;
+	}
+}

@@ -480,6 +480,7 @@ function addSpanAttribute( settings ) {
 		attributes: {
 			...settings.attributes,
 			[ SPAN ]: { type: 'boolean', default: false },
+			ohmylmsImageWidths: { type: 'object' },
 		},
 	};
 }

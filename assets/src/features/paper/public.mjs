@@ -14,3 +14,4 @@ export { PaperInserter } from './PaperInserter.jsx';
 export { PaperQuestion } from './PaperQuestion.jsx';
 export { registerPaperBlocks } from './paperBlocks.jsx';
 export { observeCanvas } from './observeCanvas.mjs';
+export { PaperLayoutTools } from './PaperLayoutTools.jsx';

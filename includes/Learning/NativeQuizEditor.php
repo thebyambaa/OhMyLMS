@@ -395,6 +395,12 @@ final class NativeQuizEditor {
 				if ( null === $key ) {
 					$ids[] = $id;
 				}
+				$widths = array();
+				foreach ( (array) ( $block['attrs']['ohmylmsImageWidths'] ?? array() ) as $image => $width ) {
+					if ( preg_match( '/^img[0-9]+$/D', $image ) && is_numeric( $width ) ) {
+						$widths[ $image ] = max( 10, min( 100, (int) $width ) );
+					}
+				}
 				$span           = ! empty( $block['attrs'][ \OhMyLMS\Exams\PaperBlocks::SPAN ] );
 				$block['attrs'] = array(
 					'questionId' => $id,
@@ -403,6 +409,9 @@ final class NativeQuizEditor {
 				if ( null !== $key ) {
 					$block['attrs']['placementId']    = $key;
 					$block['attrs']['placementMarks'] = round( (float) $marks, 4 );
+				}
+				if ( $widths ) {
+					$block['attrs']['ohmylmsImageWidths'] = $widths;
 				}
 				if ( $span ) {
 					// Printable paper layout: this question spans every column of its section.

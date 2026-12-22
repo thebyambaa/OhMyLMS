@@ -171,7 +171,10 @@ try {
 		}
 		$settings         = $read->get_data()['settings'];
 		$settings['hint'] = 'Think about ' . $type;
-		$edited           = call_api(
+		if ( 'single-choice' === $type ) {
+			$settings['score'] = 1;
+		}
+		$edited = call_api(
 			'PATCH',
 			'/questions/' . $created['id'],
 			array(
@@ -180,6 +183,11 @@ try {
 			)
 		);
 		ok( 200 === $edited->get_status() && 'Think about ' . $type === $edited->get_data()['settings']['hint'], "$type: edited " . wp_json_encode( $edited->get_data() ) );
+		if ( 'single-choice' === $type ) {
+			$reloaded = call_api( 'GET', '/questions/' . $created['id'] )->get_data();
+			$score    = $reloaded['settings']['score'];
+			ok( true === $score['enabled'] && 1.0 === (float) $score['value'], 'Legacy single-choice score saves and reloads as one mark' );
+		}
 		ok( 2 === $edited->get_data()['version'], "$type: the edit is a new version" );
 		$wpdb->update( $wpdb->posts, array( 'post_modified_gmt' => gmdate( 'Y-m-d H:i:s', time() + 120 ) ), array( 'ID' => $created['id'] ) );
 		clean_post_cache( $created['id'] );
@@ -213,6 +221,8 @@ try {
 		array( array( 'explanation' => str_repeat( 'x', 65536 ) ), 'settings.explanation' ),
 		array( array( 'score' => array( 'value' => -1 ) ), 'settings.score' ),
 		array( array( 'score' => array( 'value' => 10001 ) ), 'settings.score' ),
+		array( array( 'score' => -1 ), 'settings.score' ),
+		array( array( 'score' => 10001 ), 'settings.score' ),
 		array( array( 'score' => 'one' ), 'settings.score' ),
 		array( array( 'blank_mode' => 'guess' ), 'settings.blank_mode' ),
 		array( array( 'match_layout' => 'list' ), 'settings.match_layout' ),
