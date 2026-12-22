@@ -206,3 +206,46 @@ test('empty equation remains editable until source exists, then exits to surroun
  await page.locator('#empty-author math-field').press('Escape');
  expect(await page.evaluate(() => document.activeElement.id)).toBe('empty-author');
 });
+
+test('paper lines accept direct text, decimal and math input without moving the next question', async ({page}) => {
+ await page.goto('/fixture');
+ for (const file of ['paper','quiz-player-templates','paper-preview']) {
+  await page.addStyleTag({url:'/assets/css/'+file+'.css'});
+ }
+ await page.evaluate(() => {
+  document.body.classList.add('ohmylms-default-quiz-preview','ohmylms-page');
+  const sheet = document.createElement('section');
+  sheet.className='ohmylms-quiz has-paper-sheet';
+  sheet.dataset.playerTemplate='paper';
+  sheet.innerHTML='<div class="ohmylms-paper-student" style="--ohmylms-paper-width:210mm;--ohmylms-paper-margin:20mm;--ohmylms-paper-font-size:11pt"><div class="ohmylms-print-sheet"></div></div>';
+  const paper=sheet.querySelector('.ohmylms-print-sheet');
+  for(const type of ['text','decimal','expression']){
+   const block=document.createElement('div');
+   block.className='ohmylms-print-block';
+   block.innerHTML='<div class="ohmylms-quiz-box is-paper-question"><div class="ohmylms-print-question is-answer-line"><div class="ohmylms-print-answer-line"><span class="ohmylms-print-line"></span></div></div><div class="ohmylms-preview-answer" data-answer-label="'+type+'"></div></div>';
+   const details=block.querySelector('.ohmylms-preview-answer');
+   if(type==='expression') details.innerHTML='<div class="ohmylms-interactive ohmylms-expression"><input type="text" name="expression" class="ohmylms-expression-input"></div>';
+   else details.insertAdjacentHTML('beforeend','<input class="ohmylms-text-input" type="text" name="'+type+'" inputmode="'+type+'">');
+   paper.append(block);
+  }
+  document.body.prepend(sheet);
+ });
+ await page.addScriptTag({path:require('node:path').resolve('assets/js/number-pad.js')});
+ const lines=page.locator('.ohmylms-print-line');
+ const positions=()=>lines.evaluateAll(nodes=>nodes.map(n=>[n.offsetTop,n.offsetHeight,n.offsetWidth]));
+ await page.addScriptTag({type:'module',url:'/assets/interactivity/paper/preview.js'});
+ await expect(page.locator('.is-editable')).toHaveCount(2);
+ const before=await positions();
+ for(const name of ['text','decimal']){
+  const input=lines.locator('input[name="'+name+'"]');
+  await input.click();
+  await page.keyboard.type('42');
+  await expect(input).toHaveValue('42');
+  await expect(page.locator('.ohmylms-number-pad')).toHaveCount(0);
+ }
+ await page.locator('.ohmylms-preview-answer math-field').click({ position: { x: 12, y: 12 } });
+ await expect(page.locator('.ohmylms-preview-answer math-field')).toBeFocused();
+ await page.keyboard.press('2');
+ await expect(page.locator('.ohmylms-preview-answer input.ohmylms-expression-input')).toHaveValue('2');
+ expect(await positions()).toEqual(before);
+});

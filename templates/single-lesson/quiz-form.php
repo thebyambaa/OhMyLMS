@@ -367,6 +367,7 @@ if ( $attempt_context ) {
 				'layout'             => $quiz_layout,
 				'sections'           => $player_sections,
 				'paper_presentation' => $paper_presentation,
+				'editor_paper'       => $editor_paper,
 				'question_count'     => $supported_question_count,
 				'paper_outline'      => $paper_student ? \OhMyLMS\Quiz\PaperPresentation::outline( $paper_entries, $questions ) : array(),
 				'quiz_id'            => get_the_ID(),
@@ -506,18 +507,18 @@ if ( $attempt_context ) {
 							}
 							// Printed choices carry the answer fields themselves.
 							if ( ! $paper_head || ! $paper_head['choices'] ) {
-								$expand = $editor_paper && ! empty( $paper_head['classes'] );
-								if ( $expand ) {
+								$paper_controls = $editor_paper && ! empty( $paper_head['classes'] );
+								if ( $paper_controls ) {
 									/* translators: %d: question number. */
 									$answer_label = sprintf( __( 'Answer question %d', 'ohmylms' ), $count );
-									echo '<details class="ohmylms-preview-answer"><summary title="' . esc_attr( $answer_label ) . '" aria-label="' . esc_attr( $answer_label ) . '">✎</summary>';
+									echo '<div class="ohmylms-preview-answer" data-answer-label="' . esc_attr( $answer_label ) . '">';
 									if ( $paper_head['statement'] ) {
 										echo $statement_box; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Same escaped inline fields as above.
 									}
 								}
 								\OhMyLMS\Extensions\QuestionTypes::render( $question, $attempt );
-								if ( $expand ) {
-									echo '</details>';
+								if ( $paper_controls ) {
+									echo '</div>';
 								}
 							}
 							?>

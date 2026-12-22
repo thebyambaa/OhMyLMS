@@ -26,6 +26,12 @@
 	var target = null;
 
 	function prepare( input ) {
+		// A paper line has no room for an inline keypad. Keep the native decimal keyboard.
+		if ( input.closest( '.ohmylms-print-line.is-editable' ) ) {
+			input.removeAttribute( 'data-ohmylms-pad' );
+			input.setAttribute( 'inputmode', 'decimal' );
+			return;
+		}
 		if ( input.hasAttribute( 'data-ohmylms-pad' ) ) {
 			return;
 		}
@@ -165,7 +171,11 @@
 		}
 		if ( node.matches( FIELDS ) && ! node.disabled && ! node.readOnly ) {
 			prepare( node );
-			open( node );
+			if ( node.hasAttribute( 'data-ohmylms-pad' ) ) {
+				open( node );
+			} else {
+				close();
+			}
 		} else if ( node.matches( 'input, textarea, select' ) ) {
 			close();
 		}
