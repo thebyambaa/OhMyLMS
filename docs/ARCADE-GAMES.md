@@ -30,6 +30,8 @@ A level sets the questions and the rules. Players choose a level above the game,
 
 Games show four answers. When the right answer is a number, missing wrong answers are made up; otherwise a question with fewer than three wrong answers is unfinished and left out. A level with no finished question is left out too. Questions are plain text drawn on a canvas, so LaTeX is not rendered.
 
+Feedback depends on the question. A right answer plays on. So does a missed quick fact (the four operations, even and odd, or an author's question that fits on one short line), which shows the solved line for a moment. Other mistakes, and the mistake that ends the round, open a card that waits for Next. A question with an explanation (`note`) always opens the card.
+
 Twelve games can ask an author's questions; they have `own: true` in the scripts. The other eight (Number line jump, Bin sorter, Balloon pop, Coordinate hunter, Shape fitter, Graph rider, Chain reaction and Data collector) make questions from their own rules, so they take only the grade, count, lives and speed. When a level has the author's questions, the game list shows only the twelve.
 
 The questions and answers are in the page's HTML, where a curious learner can find them. Do not use this block for tests.

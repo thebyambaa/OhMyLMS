@@ -288,3 +288,32 @@ test( 'every game marked for author questions plays them', () => {
 		assert.doesNotMatch( all, /undefined|NaN/, game.id );
 	} );
 } );
+
+test( 'the answer card shows only when there is something to explain', () => {
+	const { core } = load();
+	const play = ( right, question, lives = 3 ) => {
+		const hub = core.createHub( {
+			questions: [ { answer: '12', ...question } ],
+			review: true,
+			lives,
+		} );
+		hub.newQ();
+		hub.result( right );
+		return { card: !! hub.review, toast: hub.toastMsg };
+	};
+	const fact = { text: '7 + 5 = ?' };
+	assert.equal( play( true, fact ).card, false );
+	assert.equal( play( true, { ...fact, note: 'Because' } ).card, true );
+	assert.deepEqual( play( false, fact ), {
+		card: false,
+		toast: 'Not quite: 7 + 5 = 12',
+	} );
+	assert.equal( play( false, { ...fact, note: 'Because' } ).card, true );
+	assert.equal( play( false, { text: 'Long '.repeat( 12 ) } ).card, true );
+	assert.equal( play( false, fact, 1 ).card, true );
+
+	const hub = core.createHub( { grade: 5, review: true } );
+	hub.newQ();
+	hub.result( false );
+	assert.equal( !! hub.review, true );
+} );

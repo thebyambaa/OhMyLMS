@@ -782,6 +782,33 @@
 			);
 	}
 
+	// Facts that need no discussion: a miss shows the solved line and plays on.
+	const QUICK = [
+		'Addition',
+		'Subtraction',
+		'Multiplication',
+		'Division',
+		'Even and odd',
+		'Own',
+	];
+	/**
+	 * A question with its answer on one short line, or '' when a card explains it better.
+	 *
+	 * @param {Object} q      Question.
+	 * @param {string} topic  Topic of the attempt.
+	 * @param {string} answer Right answer.
+	 * @return {string} Such as "7 + 5 = 12".
+	 */
+	function solvedLine( q, topic, answer ) {
+		if ( q.note || ! q.text || ! answer || ! QUICK.includes( topic ) ) {
+			return '';
+		}
+		const solved = /= \?$/.test( q.text )
+			? q.text.replace( /\?$/, () => answer )
+			: q.text + ' ' + answer;
+		return solved.length <= 44 ? solved : '';
+	}
+
 	/* ---------- hub: state shared by every game ---------- */
 	function createHub( o ) {
 		o = o || {};
@@ -943,11 +970,24 @@
 				K.you = null;
 				K.note = null;
 				const last = K.done >= K.total || K.lives <= 0;
-				// The card also shows after the last answer; the end screen waits for Next.
+				// A right answer plays on unless its question has an explanation; so does a missed quick fact.
+				const quick =
+					ok || last
+						? ''
+						: solvedLine( q, topic || q.topic, rvw.ans );
+				if ( quick && ! free ) {
+					K.toast(
+						__( 'Not quite', 'ohmylms' ) + ': ' + quick,
+						false
+					);
+					K.toastT = 2.6;
+				}
+				// The card also shows after a last answer; the end screen waits for Next.
 				if (
 					K.reviewOn &&
 					! K.noReview &&
 					! free &&
+					( ok ? q.note : ! quick ) &&
 					( last || ! K.skipReview )
 				) {
 					K.review = rvw;
