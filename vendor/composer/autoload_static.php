@@ -896,6 +896,7 @@ class ComposerStaticInitOhMyLMSCore
         'OhMyLMS\\Learning\\CourseStructure' => __DIR__ . '/../..' . '/includes/Learning/CourseStructure.php',
         'OhMyLMS\\Learning\\DripSchedule' => __DIR__ . '/../..' . '/includes/Learning/DripSchedule.php',
         'OhMyLMS\\Learning\\Frontend' => __DIR__ . '/../..' . '/includes/Learning/Frontend.php',
+        'OhMyLMS\\Learning\\KidsLessonEditor' => __DIR__ . '/../..' . '/includes/Learning/KidsLessonEditor.php',
         'OhMyLMS\\Learning\\LearningPath' => __DIR__ . '/../..' . '/includes/Learning/LearningPath.php',
         'OhMyLMS\\Learning\\LessonAuthoring' => __DIR__ . '/../..' . '/includes/Learning/LessonAuthoring.php',
         'OhMyLMS\\Learning\\LessonBlocks' => __DIR__ . '/../..' . '/includes/Learning/LessonBlocks.php',

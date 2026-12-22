@@ -22,6 +22,17 @@ as `_ohmylms_course_experience`. Omitting it during an update preserves its valu
 This first version provides the path and player presentation; it does not generate
 child-oriented lesson content or add narration, rewards or animations.
 
+## Editing a Kids course
+
+The Lessons step of a Kids course opens on a **Kids map**: unit names are edited in
+place, lessons are numbered steps that can be added, renamed, moved or detached,
+and **List** switches to the standard outline (skills, unit numbers and
+descriptions). Order and unit names are saved with the outline draft. A renamed
+lesson title is saved at once through WordPress, including for published lessons.
+
+A lesson of a Kids course opens in the block editor with the Kids title banner,
+card, text size and section headings. Only the editor's appearance changes.
+
 ## Live Hangman
 
 New Hangman questions default to **Live game (no marks)**. Guesses reveal letters

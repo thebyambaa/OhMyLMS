@@ -7,7 +7,14 @@ import { useUnsavedChangesGuard } from '../../hooks/useUnsavedChangesGuard';
 import { isCourseEditorStep } from '../../routing/links';
 import { normalizeApiError, type ApiError } from '../../lib/api';
 
-import { deleteUnit, readOutline, saveOutline, type ResourceType } from './api';
+import {
+	deleteUnit,
+	readOutline,
+	renameLesson,
+	saveOutline,
+	type ResourceType,
+} from './api';
+import { KidsUnit } from './KidsUnit';
 import { ResourcePicker } from './ResourcePicker';
 import { UnitEditor } from './UnitEditor';
 
@@ -45,9 +52,16 @@ function contentLibrary(): readonly { path: string; label: string }[] {
  * (for example from the assignment editor) opens it on that resource's placement.
  *
  * @param root0
- * @param root0.id Course ID.
+ * @param root0.id   Course ID.
+ * @param root0.kids Whether the course uses Kids mode, which adds the map editor.
  */
-export function CourseOutline( { id }: { id: number } ) {
+export function CourseOutline( {
+	id,
+	kids = false,
+}: {
+	id: number;
+	kids?: boolean;
+} ) {
 	const load = useCallback(
 		( signal: AbortSignal ) => readOutline( id, signal ),
 		[ id ]
@@ -91,6 +105,7 @@ export function CourseOutline( { id }: { id: number } ) {
 					initial={ request.data }
 					reload={ request.retry }
 					opening={ params.get( 'focus' ) ?? '' }
+					kids={ kids }
 				/>
 			) }
 		</>
@@ -125,9 +140,11 @@ export function OutlineWorkspace( {
 	initial,
 	reload,
 	opening = '',
+	kids = false,
 }: {
 	initial: Outline;
 	reload: () => void;
+	kids?: boolean;
 	/** `<type>:<content id>` of a placement to open the outline on. */
 	opening?: string;
 } ) {
@@ -137,6 +154,9 @@ export function OutlineWorkspace( {
 		)
 	);
 	const [ draft, setDraft ] = useState( initial );
+	// Kids courses open on the map; the list keeps skills, unit numbers and descriptions.
+	const [ listView, setListView ] = useState( false );
+	const map = kids && ! listView;
 	// What the skill panel follows: a unit, or a lesson or quiz placed in a unit.
 	const [ selection, setSelection ] = useState< PlanSelection | null >( () =>
 		targeted && [ 'lesson', 'quiz' ].includes( targeted.type )
@@ -487,6 +507,43 @@ export function OutlineWorkspace( {
 		setPicker( null );
 		place( unit, type, resources );
 	}
+	/**
+	 * Save a lesson's title at once and show it in the outline without marking the draft changed.
+	 *
+	 * @param item  Lesson placement.
+	 * @param title New title.
+	 * @return Whether it was saved.
+	 */
+	async function rename( item: Activity, title: string ) {
+		setError( '' );
+		try {
+			await renameLesson( item.content_id, title );
+		} catch ( failure ) {
+			setError( normalizeApiError( failure ).message );
+			return false;
+		}
+		const named = < T extends Pick< Outline, 'program' > >(
+			outline: T
+		): T => ( {
+			...outline,
+			program: {
+				...outline.program,
+				items: outline.program.items.map( ( row ) =>
+					'lesson' === row.type && row.content_id === item.content_id
+						? { ...row, name: title }
+						: row
+				),
+			},
+		} );
+		setDraft( named );
+		setSaved( ( current ) =>
+			JSON.stringify( named( JSON.parse( current ) ) )
+		);
+		setMessage( __( 'Lesson title saved.', 'ohmylms' ) );
+		return true;
+	}
+	const inUnit = ( unit: Unit ) =>
+		draft.program.items.filter( ( item ) => item.chapter_id === unit.id );
 	const unplaced = draft.program.items.filter(
 		( item ) =>
 			! draft.units.some( ( unit ) => unit.id === item.chapter_id )
@@ -572,9 +629,37 @@ export function OutlineWorkspace( {
 							) }
 				</Notice>
 			) }
-			<div className={ `oml-plan-grid${ showSkills ? '' : ' is-solo' }` }>
+			{ kids && (
+				<div
+					className="oml-outline-view"
+					role="group"
+					aria-label={ __( 'Lesson editor view', 'ohmylms' ) }
+				>
+					<Button
+						size="small"
+						variant="secondary"
+						isPressed={ map }
+						onClick={ () => setListView( false ) }
+					>
+						{ __( 'Kids map', 'ohmylms' ) }
+					</Button>
+					<Button
+						size="small"
+						variant="secondary"
+						isPressed={ ! map }
+						onClick={ () => setListView( true ) }
+					>
+						{ __( 'List', 'ohmylms' ) }
+					</Button>
+				</div>
+			) }
+			<div
+				className={ `oml-plan-grid${
+					showSkills && ! map ? '' : ' is-solo'
+				}` }
+			>
 				<div className="oml-editor-main">
-					<div className="oml-outline-skills-toggle">
+					<div className="oml-outline-skills-toggle" hidden={ map }>
 						<Button
 							size="small"
 							variant="tertiary"
@@ -587,16 +672,21 @@ export function OutlineWorkspace( {
 						</Button>
 					</div>
 					<p className="oml-editor-hint">
-						{ __(
-							'Add units, then the lessons and quizzes inside them. Changes are saved as a draft; students see them after you publish.',
-							'ohmylms'
-						) }
+						{ map
+							? __(
+									'This is the map the child follows. Order and unit names are saved as a draft; a new lesson title is saved at once.',
+									'ohmylms'
+								)
+							: __(
+									'Add units, then the lessons and quizzes inside them. Changes are saved as a draft; students see them after you publish.',
+									'ohmylms'
+								) }
 					</p>
 					<fieldset className="oml-outline-units" disabled={ busy }>
 						<legend className="screen-reader-text">
 							{ __( 'Units and activities', 'ohmylms' ) }
 						</legend>
-						{ draft.units.length > 1 && (
+						{ ! map && draft.units.length > 1 && (
 							<div className="oml-outline-toolbar">
 								<Button
 									size="small"
@@ -626,67 +716,112 @@ export function OutlineWorkspace( {
 								</Button>
 							</div>
 						) }
-						{ draft.units.map( ( unit ) => (
-							<UnitEditor
-								key={ unit.id }
-								unit={ unit }
-								collapsed={ folded.has( unit.id ) }
-								onToggle={ () => toggleUnit( unit.id ) }
-								units={ draft.units }
-								items={ draft.program.items.filter(
-									( item ) => item.chapter_id === unit.id
-								) }
-								onChange={ ( patch ) =>
-									change( {
-										...draft,
-										units: draft.units.map( ( row ) =>
-											row.id === unit.id
-												? { ...row, ...patch }
-												: row
-										),
-									} )
-								}
-								drag={ drag }
-								handle={ handle }
-								course={ draft.course_id }
-								onReorder={ reorder }
-								onAdd={ ( type ) =>
-									setPicker( { unit: unit.id, type } )
-								}
-								onCreated={ ( type, resource ) =>
-									place( unit.id, type, [ resource ] )
-								}
-								onDelete={ () => setDeleting( unit ) }
-								onDetach={ setDetach }
-								selectedUnit={
-									'unit' === selection?.kind &&
-									selection.id === unit.id
-								}
-								selectedItem={
-									selection && 'unit' !== selection.kind
-										? ( draft.program.items.find(
-												( row ) =>
-													selection.kind ===
-														row.type &&
-													row.content_id ===
-														selection.id
-											)?.id ?? null )
-										: null
-								}
-								onSelectUnit={
-									showSkills
-										? () => selectUnit( unit )
-										: undefined
-								}
-								onSelectItem={ selectContent }
-								skillCounts={ skillCounts }
-								topicCount={
-									'number' === typeof unit.id
-										? ( unitTopics[ unit.id ]?.length ?? 0 )
-										: 0
-								}
-							/>
-						) ) }
+						{ map &&
+							draft.units.map( ( unit, at ) => (
+								<KidsUnit
+									key={ unit.id }
+									unit={ unit }
+									units={ draft.units }
+									items={ inUnit( unit ) }
+									first={
+										1 +
+										draft.units
+											.slice( 0, at )
+											.reduce(
+												( total, row ) =>
+													total +
+													inUnit( row ).length,
+												0
+											)
+									}
+									course={ draft.course_id }
+									drag={ drag }
+									handle={ handle }
+									onChange={ ( patch ) =>
+										change( {
+											...draft,
+											units: draft.units.map( ( row ) =>
+												row.id === unit.id
+													? { ...row, ...patch }
+													: row
+											),
+										} )
+									}
+									onReorder={ reorder }
+									onRename={ rename }
+									onAdd={ ( type ) =>
+										setPicker( { unit: unit.id, type } )
+									}
+									onCreated={ ( type, resource ) =>
+										place( unit.id, type, [ resource ] )
+									}
+									onDelete={ () => setDeleting( unit ) }
+									onDetach={ setDetach }
+								/>
+							) ) }
+						{ ! map &&
+							draft.units.map( ( unit ) => (
+								<UnitEditor
+									key={ unit.id }
+									unit={ unit }
+									collapsed={ folded.has( unit.id ) }
+									onToggle={ () => toggleUnit( unit.id ) }
+									units={ draft.units }
+									items={ draft.program.items.filter(
+										( item ) => item.chapter_id === unit.id
+									) }
+									onChange={ ( patch ) =>
+										change( {
+											...draft,
+											units: draft.units.map( ( row ) =>
+												row.id === unit.id
+													? { ...row, ...patch }
+													: row
+											),
+										} )
+									}
+									drag={ drag }
+									handle={ handle }
+									course={ draft.course_id }
+									onReorder={ reorder }
+									onAdd={ ( type ) =>
+										setPicker( { unit: unit.id, type } )
+									}
+									onCreated={ ( type, resource ) =>
+										place( unit.id, type, [ resource ] )
+									}
+									onDelete={ () => setDeleting( unit ) }
+									onDetach={ setDetach }
+									selectedUnit={
+										'unit' === selection?.kind &&
+										selection.id === unit.id
+									}
+									selectedItem={
+										selection && 'unit' !== selection.kind
+											? ( draft.program.items.find(
+													( row ) =>
+														selection.kind ===
+															row.type &&
+														row.content_id ===
+															selection.id
+												)?.id ?? null )
+											: null
+									}
+									onSelectUnit={
+										showSkills
+											? () => selectUnit( unit )
+											: undefined
+									}
+									onSelectItem={ selectContent }
+									skillCounts={ skillCounts }
+									topicCount={
+										'number' === typeof unit.id
+											? ( unitTopics[ unit.id ]?.length ??
+												0 )
+											: 0
+									}
+								/>
+							) ) }
 
 						<Button
 							className="oml-outline-add-unit"
@@ -753,16 +888,18 @@ export function OutlineWorkspace( {
 						</section>
 					) }
 				</div>
-				<SkillPlan
-					course={ draft.course_id }
-					selection={ selection }
-					onSelect={ revealContent }
-					unsaved={ dirty }
-					refresh={ planVersion }
-					onCounts={ setSkillCounts }
-					onTopics={ setUnitTopics }
-					unitOf={ unitOf }
-				/>
+				<div hidden={ map }>
+					<SkillPlan
+						course={ draft.course_id }
+						selection={ selection }
+						onSelect={ revealContent }
+						unsaved={ dirty }
+						refresh={ planVersion }
+						onCounts={ setSkillCounts }
+						onTopics={ setUnitTopics }
+						unitOf={ unitOf }
+					/>
+				</div>
 			</div>
 
 			{ picker && (

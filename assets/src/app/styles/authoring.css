@@ -43,3 +43,9 @@
 .ohmylms-app .oml-outline-item-tools {
 	flex-wrap: wrap;
 }
+
+.ohmylms-app .oml-outline-view {
+	display: flex;
+	gap: var(--oml-space-2);
+	margin-bottom: var(--oml-space-2);
+}

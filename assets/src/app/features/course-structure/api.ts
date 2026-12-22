@@ -1,4 +1,4 @@
-import { del, get, put } from '../../lib/api';
+import { del, get, post, put } from '../../lib/api';
 import { createAssignment } from '../assignments/public';
 import { createQuiz } from '../quizzes/public';
 import { createLesson } from '../lessons';
@@ -22,6 +22,15 @@ export async function readOutline( id: number, signal?: AbortSignal ) {
 		} )
 	);
 	return result.course_id === id ? result : invalid();
+}
+/**
+ * Change only a lesson's title, through WordPress's own lesson endpoint and its permission checks.
+ *
+ * @param id    Lesson ID.
+ * @param title New title.
+ */
+export async function renameLesson( id: number, title: string ) {
+	await post< unknown >( `/wp/v2/ohmylms-lessons/${ id }`, { title } );
 }
 export async function saveOutline(
 	outline: Outline,

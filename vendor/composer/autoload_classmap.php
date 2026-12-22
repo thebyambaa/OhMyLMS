@@ -818,6 +818,7 @@ return array(
     'OhMyLMS\\Learning\\CourseStructure' => $baseDir . '/includes/Learning/CourseStructure.php',
     'OhMyLMS\\Learning\\DripSchedule' => $baseDir . '/includes/Learning/DripSchedule.php',
     'OhMyLMS\\Learning\\Frontend' => $baseDir . '/includes/Learning/Frontend.php',
+    'OhMyLMS\\Learning\\KidsLessonEditor' => $baseDir . '/includes/Learning/KidsLessonEditor.php',
     'OhMyLMS\\Learning\\LearningPath' => $baseDir . '/includes/Learning/LearningPath.php',
     'OhMyLMS\\Learning\\LessonAuthoring' => $baseDir . '/includes/Learning/LessonAuthoring.php',
     'OhMyLMS\\Learning\\LessonBlocks' => $baseDir . '/includes/Learning/LessonBlocks.php',

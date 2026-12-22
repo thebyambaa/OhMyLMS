@@ -1,5 +1,11 @@
 import { Button, Modal, Notice } from '@wordpress/components';
-import { lazy, Suspense, useEffect, useState } from '@wordpress/element';
+import {
+	lazy,
+	Suspense,
+	useCallback,
+	useEffect,
+	useState,
+} from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useBootstrap } from '../../bootstrap/BootstrapContext';
@@ -53,17 +59,31 @@ function routeId( value: string | undefined ): number | null {
  * @param props         Component props.
  * @param props.id      Course id.
  * @param props.refresh Changes when the course may have changed status.
+ * @param props.onLoad  Receives the loaded course.
  */
-function CourseViewAction( { id, refresh }: { id: number; refresh: number } ) {
+function CourseViewAction( {
+	id,
+	refresh,
+	onLoad,
+}: {
+	id: number;
+	refresh: number;
+	onLoad?: ( course: CourseDetail ) => void;
+} ) {
 	const [ course, setCourse ] = useState< CourseDetail | null >( null );
 	useEffect( () => {
 		const controller = new AbortController();
 		getCourse( id, controller.signal ).then(
-			( loaded ) => ! controller.signal.aborted && setCourse( loaded ),
+			( loaded ) => {
+				if ( ! controller.signal.aborted ) {
+					setCourse( loaded );
+					onLoad?.( loaded );
+				}
+			},
 			() => undefined
 		);
 		return () => controller.abort();
-	}, [ id, refresh ] );
+	}, [ id, refresh, onLoad ] );
 	return course ? <CourseViewLink course={ course } /> : null;
 }
 
@@ -87,6 +107,12 @@ export default function CourseEditorPage() {
 	const { user } = useBootstrap();
 	const admin = hasCapability( user.capabilities, 'manage_options' );
 	const tab = TABS.find( ( row ) => row.id === ( params.tab ?? 'details' ) );
+	const [ loadedKids, setLoadedKids ] = useState( false );
+	const readMode = useCallback(
+		( course: CourseDetail ) =>
+			setLoadedKids( 'kids' === course.course_experience ),
+		[]
+	);
 	// Steps the user has opened stay mounted, hidden, so their edits survive moving between steps.
 	const [ openedOutline, setOpenedOutline ] = useState( false );
 
@@ -173,6 +199,7 @@ export default function CourseEditorPage() {
 										key={ id }
 										id={ id }
 										refresh={ published }
+										onLoad={ readMode }
 									/>
 								)
 							) }
@@ -221,7 +248,17 @@ export default function CourseEditorPage() {
 					>
 						{ ( 'outline' === tab.id || openedOutline ) && (
 							<div hidden={ 'outline' !== tab.id }>
-								<CourseOutline id={ id } />
+								<CourseOutline
+									id={ id }
+									kids={
+										// The Basics form holds the freshest saved course once it has been opened.
+										step?.course
+											? 'kids' ===
+												( step.course as CourseDetail )
+													.course_experience
+											: loadedKids
+									}
+								/>
 							</div>
 						) }
 					</Suspense>
