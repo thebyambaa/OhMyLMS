@@ -371,6 +371,7 @@ class ComposerStaticInitOhMyLMSCore
         'OhMyLMS\\Analytics\\RestSupport' => __DIR__ . '/../..' . '/includes/Analytics/RestSupport.php',
         'OhMyLMS\\Arcade\\Authoring' => __DIR__ . '/../..' . '/includes/Arcade/Authoring.php',
         'OhMyLMS\\Arcade\\Levels' => __DIR__ . '/../..' . '/includes/Arcade/Levels.php',
+        'OhMyLMS\\Arcade\\Topics' => __DIR__ . '/../..' . '/includes/Arcade/Topics.php',
         'OhMyLMS\\Assessment\\AssessmentSettings' => __DIR__ . '/../..' . '/includes/Assessment/AssessmentSettings.php',
         'OhMyLMS\\Assessment\\AttemptItems' => __DIR__ . '/../..' . '/includes/Assessment/AttemptItems.php',
         'OhMyLMS\\Assessment\\AttemptReport' => __DIR__ . '/../..' . '/includes/Assessment/AttemptReport.php',

@@ -755,7 +755,8 @@
 			short: text,
 			ans: answer,
 			val: num( answer ),
-			topic: 'Own',
+			// Questions made from a topic count in the topic report.
+			topic: ( src && src.topic ) || 'Own',
 			opts,
 			vals: opts.map( num ),
 			note: clean( from.note ),
@@ -774,7 +775,8 @@
 	function readLevels( raw, one ) {
 		return ( Array.isArray( raw ) ? raw : [] )
 			.map( ( l, index ) => {
-				const own = 'own' === l.source;
+				// The server turns topics and facts into questions first.
+				const own = [ 'own', 'topic', 'facts' ].includes( l.source );
 				const questions = own
 					? ( Array.isArray( l.questions )
 							? l.questions
@@ -1014,7 +1016,8 @@
 					K.reviewOn &&
 					! K.noReview &&
 					! free &&
-					( ok ? q.note : ! quick ) &&
+					// Steps for a topic help after a mistake; after a right answer they would only slow the game.
+					( ok ? q.note && ! ( q.own && q.own.topic ) : ! quick ) &&
 					( last || ! K.skipReview )
 				) {
 					K.review = rvw;

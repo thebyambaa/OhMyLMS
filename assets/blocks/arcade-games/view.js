@@ -9,7 +9,7 @@
 		return;
 	}
 	const { __, _x, sprintf } = window.wp.i18n;
-	const { W, H, clamp, topicLabel } = A.core;
+	const { W, H, clamp } = A.core;
 	const GAMES = [].concat( A.gamesA, A.gamesB );
 	A.games = GAMES;
 
@@ -382,6 +382,9 @@
 		}
 		// The block editor shows this same player, often in an iframe: use the host's own page for events.
 		const inEditor = !! cfg.editor;
+		const topicLabel = ( key ) =>
+			( cfg.topicNames && cfg.topicNames[ key ] ) ||
+			A.core.topicLabel( key );
 		const doc = root.ownerDocument;
 		// A formula made in another document would lose its styles.
 		const el = elIn.bind( null, doc );
@@ -751,6 +754,9 @@
 		const saveProg = ( att ) => {
 			const p = loadProg();
 			att.forEach( ( a ) => {
+				if ( 'Own' === a.topic ) {
+					return;
+				}
 				const t = p[ a.topic ] || { ok: 0, n: 0 };
 				t.n++;
 				if ( a.ok ) {
@@ -998,8 +1004,8 @@
 						)
 					)
 				);
-			} else if ( levels.length && levels[ li ].own ) {
-				// The topic report covers generated questions only.
+			} else if ( att.every( ( a ) => 'Own' === a.topic ) ) {
+				// The topic report covers questions about a topic only.
 			} else if ( loggedIn ) {
 				const weak = weakTopics( saveProg( att ) );
 				ovEnd.append(

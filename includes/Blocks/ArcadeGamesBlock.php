@@ -8,6 +8,7 @@
 namespace OhMyLMS\Blocks;
 
 use OhMyLMS\Arcade\Levels;
+use OhMyLMS\Arcade\Topics;
 use OhMyLMS\Assessment\MathLive;
 
 defined( 'ABSPATH' ) || exit;
@@ -117,8 +118,14 @@ final class ArcadeGamesBlock {
 			);
 		}
 		wp_add_inline_script( 'ohmylms-arcade-games-editor', 'window.ohmylmsArcade = ' . wp_json_encode( array( 'games' => $games ) ) . ';', 'before' );
+		add_action( 'enqueue_block_editor_assets', array( __CLASS__, 'editor_topics' ) );
 		wp_register_style( 'ohmylms-arcade-games', $base . 'style.css', array(), self::ver( 'style.css' ) );
 		register_block_type( $dir, array( 'render_callback' => array( __CLASS__, 'render' ) ) );
+	}
+
+	/** Give the block editor the topics; later than registration, so that other code can add its own. */
+	public static function editor_topics() {
+		wp_add_inline_script( 'ohmylms-arcade-games-editor', 'window.ohmylmsArcade.topics = ' . wp_json_encode( Topics::summaries() ) . ';', 'before' );
 	}
 
 	/**
@@ -142,6 +149,8 @@ final class ArcadeGamesBlock {
 			'loggedIn'     => is_user_logged_in(),
 			// Only separates saved progress between accounts that share a browser.
 			'user'         => get_current_user_id(),
+			// The report of weak topics can name topics from other pages.
+			'topicNames'   => array_column( Topics::summaries(), 'name', 'id' ),
 			'loginUrl'     => wp_login_url( get_permalink() ? get_permalink() : '' ),
 		);
 		wp_enqueue_style( 'ohmylms-arcade-games' );

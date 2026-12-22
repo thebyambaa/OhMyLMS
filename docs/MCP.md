@@ -154,11 +154,12 @@ Example: organising a course.
 
 ## Arcade games
 
-Three tools make [arcade games](ARCADE-GAMES.md) from questions in any subject:
+Four tools make [arcade games](ARCADE-GAMES.md) from topics, facts or questions in any subject:
 
 | Tool | Arguments |
 | --- | --- |
 | `list_arcade_games` | None; returns each game's `id`, `name`, `grades` and `own_questions` (whether it can ask your questions). |
+| `list_arcade_topics` | None; returns the `id`, `name`, `group` and `grades` of each topic that makes its own questions. |
 | `get_arcade_game` | `id` of a page or lesson; returns the game, its levels and `revision`. |
 | `save_arcade_game` | Creation: `title`, `levels`, optional `type` (`page` or `lesson`) and `game`. Editing: `id`, latest `revision` and the changed fields; content that is not a draft also requires `allow_published: true`. |
 

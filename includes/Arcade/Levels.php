@@ -1,6 +1,6 @@
 <?php // phpcs:ignore WordPress.Files.FileName -- PSR-4 namespace/class filename required by the existing Composer autoloader.
 /**
- * Levels of the arcade games: an author's questions, their random values, and the rules.
+ * Levels of the arcade games: topics, facts or an author's questions, and the rules.
  *
  * @package OhMyLMS
  */
@@ -19,6 +19,13 @@ final class Levels {
 	const MAX_QUESTIONS = 50;
 	/** Versions of one question with random values that a page carries. */
 	const VARIANTS = 12;
+	/** Versions of all questions made from topics that one level carries. */
+	const TOPIC_VARIANTS = 240;
+	/** Where the questions of a level come from. */
+	const SOURCES = array( 'topic', 'facts', 'own', 'auto' );
+	/** Facts per level, and the longest list kept. */
+	const MAX_FACTS    = 60;
+	const FACTS_LENGTH = 6000;
 	/** Longest text kept per question field; LaTeX source is longer than what it shows. */
 	const LENGTHS = array(
 		'text'   => 400,
@@ -48,7 +55,8 @@ final class Levels {
 		$levels = array();
 		foreach ( array_slice( is_array( $saved ) ? array_values( $saved ) : array(), 0, self::MAX_LEVELS ) as $level ) {
 			$level     = is_array( $level ) ? $level : array();
-			$own       = 'own' === ( $level['source'] ?? '' );
+			$source    = in_array( $level['source'] ?? '', self::SOURCES, true ) ? $level['source'] : 'auto';
+			$own       = 'own' === $source;
 			$questions = array();
 			$rows      = $own && is_array( $level['questions'] ?? null ) ? array_values( $level['questions'] ) : array();
 			foreach ( array_slice( $rows, 0, self::MAX_QUESTIONS ) as $row ) {
@@ -66,13 +74,13 @@ final class Levels {
 				$questions[] = $question;
 			}
 			$topics = array();
-			foreach ( ! $own && is_array( $level['topics'] ?? null ) ? $level['topics'] : array() as $topic ) {
+			foreach ( in_array( $source, array( 'topic', 'auto' ), true ) && is_array( $level['topics'] ?? null ) ? array_slice( $level['topics'], 0, 60 ) : array() as $topic ) {
 				$topics[] = self::text( $topic, 40 );
 			}
-			$speed    = $level['speed'] ?? '';
-			$levels[] = array(
+			$speed   = $level['speed'] ?? '';
+			$cleaned = array(
 				'name'      => self::text( $level['name'] ?? '', 60 ),
-				'source'    => $own ? 'own' : 'auto',
+				'source'    => $source,
 				'grade'     => max( 1, min( 12, (int) ( $level['grade'] ?? 3 ) ) ),
 				'topics'    => $topics,
 				'questions' => $questions,
@@ -81,6 +89,12 @@ final class Levels {
 				'lives'     => max( 1, min( 5, (int) ( $level['lives'] ?? 3 ) ) ),
 				'speed'     => in_array( $speed, array( 'slow', 'fast' ), true ) ? $speed : 'normal',
 			);
+			if ( 'topic' === $source ) {
+				$cleaned['difficulty'] = in_array( $level['difficulty'] ?? '', Topics::DIFFICULTIES, true ) ? $level['difficulty'] : 'mixed';
+			} elseif ( 'facts' === $source ) {
+				$cleaned['facts'] = self::text( $level['facts'] ?? '', self::FACTS_LENGTH );
+			}
+			$levels[] = $cleaned;
 		}
 		return $levels;
 	}
@@ -190,9 +204,10 @@ final class Levels {
 	 * Work out versions of a question with random values.
 	 *
 	 * @param array $question Cleaned question.
+	 * @param int   $wanted   How many versions.
 	 * @return array[]|string Versions, or what is wrong.
 	 */
-	private static function variants( array $question ) {
+	private static function variants( array $question, $wanted = self::VARIANTS ) {
 		$template = self::template( $question );
 		$valid    = Template::validate( array( 'template' => $template ), $question['text'], implode( "\n", array_merge( array( $question['answer'], $question['note'] ), $question['wrong'] ) ), array() );
 		if ( true !== $valid ) {
@@ -200,7 +215,7 @@ final class Levels {
 		}
 		$variants = array();
 		$problem  = '';
-		for ( $i = 0; $i < self::VARIANTS * 2; $i++ ) {
+		for ( $i = 0; $i < $wanted * 2; $i++ ) {
 			$drawn = Template::generate( $template, Template::new_seed() );
 			if ( ! $drawn['ok'] ) {
 				continue;
@@ -219,7 +234,7 @@ final class Levels {
 			if ( '' === $problem ) {
 				$variants[ $variant['text'] . "\n" . $variant['answer'] ] = $variant;
 			}
-			if ( self::VARIANTS === count( $variants ) ) {
+			if ( count( $variants ) === $wanted ) {
 				break;
 			}
 		}
@@ -227,7 +242,101 @@ final class Levels {
 	}
 
 	/**
+	 * Fresh questions about the chosen topics.
+	 *
+	 * @param array $level Cleaned level.
+	 * @return array[] Questions with variants, each with its topic.
+	 */
+	private static function from_topics( array $level ) {
+		$makers    = Topics::makers( $level['topics'], $level['difficulty'] );
+		$wanted    = max( 2, min( self::VARIANTS, intdiv( self::TOPIC_VARIANTS, max( 1, count( $makers ) ) ) ) );
+		$questions = array();
+		foreach ( $makers as $maker ) {
+			$question = array( 'wrong' => array_map( 'strval', array_slice( (array) ( $maker['wrong'] ?? array() ), 0, 3 ) ) );
+			foreach ( array_keys( self::LENGTHS ) as $field ) {
+				$question[ $field ] = (string) ( $maker[ $field ] ?? '' );
+			}
+			$variants = self::is_dynamic( $question ) ? self::variants( $question, $wanted ) : array( $question );
+			// A maker added by other code may not work; the others still do.
+			if ( is_array( $variants ) ) {
+				$questions[] = array(
+					'topic'    => $maker['topic'],
+					'variants' => $variants,
+				);
+			}
+		}
+		return $questions;
+	}
+
+	/**
+	 * Read a list of facts: one per line, two sides with a sign between them.
+	 *
+	 * @param string $text Lines such as `Paris = capital of France`; a tab, | or a spaced dash work too.
+	 * @return array<int, string[]> Pairs of sides.
+	 */
+	public static function facts( $text ) {
+		$facts = array();
+		foreach ( preg_split( '/\R/u', $text ) as $line ) {
+			foreach ( array( '/\t+/', '/\|/', '/=/', '/\s[–—-]\s/u' ) as $sign ) {
+				$sides = array_map( 'trim', preg_split( $sign, $line, 2 ) );
+				if ( 2 === count( $sides ) ) {
+					if ( '' !== $sides[0] && '' !== $sides[1] ) {
+						$facts[] = array( self::text( $sides[0], self::LENGTHS['answer'] ), self::text( $sides[1], self::LENGTHS['text'] ) );
+					}
+					break;
+				}
+			}
+		}
+		return array_slice( $facts, 0, self::MAX_FACTS );
+	}
+
+	/**
+	 * Questions from facts: one side is asked, and the wrong answers come from the other facts.
+	 *
+	 * @param array $facts Pairs of sides.
+	 * @return array[] Questions with variants.
+	 */
+	private static function from_facts( array $facts ) {
+		$questions = array();
+		foreach ( array( array( 1, 0 ), array( 0, 1 ) ) as list( $asked, $answered ) ) {
+			foreach ( $facts as $fact ) {
+				// The games have little room for an answer, so a long side is only asked.
+				if ( mb_strlen( $fact[ $answered ] ) > 40 && 1 === $answered ) {
+					continue;
+				}
+				$right = array();
+				$wrong = array();
+				foreach ( $facts as $other ) {
+					if ( $other[ $asked ] === $fact[ $asked ] ) {
+						$right[] = $other[ $answered ];
+					} elseif ( mb_strlen( $other[ $answered ] ) <= 40 || 0 === $answered ) {
+						$wrong[] = $other[ $answered ];
+					}
+				}
+				$wrong = array_values( array_unique( array_diff( $wrong, $right ) ) );
+				if ( ! $wrong ) {
+					continue;
+				}
+				$variants = array();
+				for ( $i = 0; $i < 4; $i++ ) {
+					shuffle( $wrong );
+					$variants[] = array(
+						'text'   => $fact[ $asked ],
+						'answer' => $fact[ $answered ],
+						'wrong'  => array_slice( $wrong, 0, 3 ),
+						'note'   => '',
+					);
+				}
+				$questions[] = array( 'variants' => $variants );
+			}
+		}
+		return $questions;
+	}
+
+	/**
 	 * Levels as the player needs them, and what is wrong with their questions.
+	 *
+	 * The player gets questions made from topics or facts in the same form as an author's own.
 	 *
 	 * @param mixed  $saved The block's `levels` attribute.
 	 * @param string $game  The only game shown, or empty for all.
@@ -237,7 +346,7 @@ final class Levels {
 		$levels   = self::clean( $saved );
 		$problems = array();
 		foreach ( $levels as $l => $level ) {
-			if ( 'own' !== $level['source'] ) {
+			if ( 'auto' === $level['source'] ) {
 				continue;
 			}
 			if ( '' !== $game && ! in_array( $game, ArcadeGamesBlock::OWN, true ) ) {
@@ -246,6 +355,25 @@ final class Levels {
 					'question' => -1,
 					'message'  => __( 'This game makes its questions from its own rules, so it cannot ask your own.', 'ohmylms' ),
 				);
+			}
+			if ( 'own' !== $level['source'] ) {
+				$topical            = 'topic' === $level['source'];
+				$level['questions'] = $topical ? self::from_topics( $level ) : self::from_facts( self::facts( $level['facts'] ) );
+				$level['source']    = 'own';
+				$level['order']     = 'mixed';
+				$level['topics']    = array();
+				unset( $level['facts'], $level['difficulty'] );
+				$levels[ $l ] = $level;
+				if ( ! $level['questions'] ) {
+					$problems[] = array(
+						'level'    => $l,
+						'question' => -1,
+						'message'  => $topical
+							? __( 'Choose at least one topic.', 'ohmylms' )
+							: __( 'Write at least two different facts, one per line, such as: Paris = capital of France', 'ohmylms' ),
+					);
+				}
+				continue;
 			}
 			if ( ! $level['questions'] ) {
 				$problems[] = array(
@@ -281,18 +409,19 @@ final class Levels {
 	}
 
 	/**
-	 * Levels for a page. Random values are kept for a while, so that a page view stays cheap.
+	 * Levels for a page. Made questions are kept for a while, so that a page view stays cheap.
 	 *
 	 * @param mixed  $saved The block's `levels` attribute.
 	 * @param string $game  The only game shown, or empty for all.
 	 * @return array[]
 	 */
 	public static function for_page( $saved, $game ) {
-		$source = wp_json_encode( self::clean( $saved ) );
-		if ( false === strpos( (string) $source, '{{' ) ) {
+		$clean  = self::clean( $saved );
+		$source = wp_json_encode( $clean );
+		if ( ! in_array( 'topic', array_column( $clean, 'source' ), true ) && false === strpos( (string) $source, '{{' ) ) {
 			return self::prepare( $saved, $game )['levels'];
 		}
-		$key    = 'ohmylms_arcade_' . md5( OHMYLMS_VERSION . $game . $source );
+		$key    = 'ohmylms_arcade_' . md5( OHMYLMS_VERSION . determine_locale() . $game . $source );
 		$levels = get_transient( $key );
 		if ( ! is_array( $levels ) ) {
 			$levels = self::prepare( $saved, $game )['levels'];

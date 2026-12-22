@@ -14,7 +14,9 @@
 		Notice,
 		PanelBody,
 		RangeControl,
+		SearchControl,
 		SelectControl,
+		Spinner,
 		TextControl,
 		TextareaControl,
 		ToggleControl,
@@ -22,7 +24,7 @@
 	const { __, sprintf } = wp.i18n;
 	const { core, gamesA, gamesB, read } = window.OhMyLMSArcade;
 	const engines = [ ...gamesA, ...gamesB ];
-	const games = ( window.ohmylmsArcade && window.ohmylmsArcade.games ) || [];
+	const { games = [], topics: allTopics = [] } = window.ohmylmsArcade || {};
 
 	/**
 	 * The player visitors get, started again when a setting changes. Nothing played here is saved.
@@ -83,9 +85,13 @@
 		[ q.text, q.answer, q.note, ...( q.wrong || [] ) ].some( ( t ) =>
 			String( t || '' ).includes( '{{' )
 		);
+	// Levels whose questions the server makes.
+	const isMade = ( l ) =>
+		[ 'topic', 'facts' ].includes( l.source ) ||
+		( 'own' === l.source && l.questions.some( isDynamic ) );
 	const newLevel = ( grade, change ) => ( {
 		name: '',
-		source: 'own',
+		source: 'topic',
 		grade,
 		topics: [],
 		questions: [],
@@ -95,6 +101,30 @@
 		speed: 'normal',
 		...change,
 	} );
+	const sources = {
+		topic: {
+			label: __( 'Topics', 'ohmylms' ),
+			help: __(
+				'The game makes fresh questions with steps about the topics you tick.',
+				'ohmylms'
+			),
+		},
+		facts: {
+			label: __( 'Word or fact list', 'ohmylms' ),
+			help: __(
+				'For any subject: write the facts, and the game makes the questions and the wrong answers.',
+				'ohmylms'
+			),
+		},
+		auto: {
+			label: __( 'Mathematics by grade', 'ohmylms' ),
+			help: __( 'Short sums that suit the grade.', 'ohmylms' ),
+		},
+		own: {
+			label: __( 'My own questions', 'ohmylms' ),
+			help: __( 'Write or upload each question yourself.', 'ohmylms' ),
+		},
+	};
 	const example = {
 		game: 'boss-round',
 		levels: [
@@ -135,6 +165,78 @@
 			},
 		],
 	};
+
+	/**
+	 * Topics to tick, by group, with a search box.
+	 *
+	 * @param {Object}   props          Properties.
+	 * @param {string[]} props.chosen   Ids of the ticked topics.
+	 * @param {Function} props.onChange Called with the new list.
+	 * @return {Object} Element.
+	 */
+	function Topics( { chosen, onChange } ) {
+		const [ search, setSearch ] = useState( '' );
+		const wanted = search.trim().toLowerCase();
+		const groups = [ ...new Set( allTopics.map( ( t ) => t.group ) ) ];
+		const box = ( topic ) =>
+			h( CheckboxControl, {
+				key: topic.id,
+				label: topic.name,
+				help: sprintf(
+					/* translators: 1: lowest school grade, 2: highest school grade. */ __(
+						'Grades %1$s–%2$s',
+						'ohmylms'
+					),
+					topic.grades[ 0 ],
+					topic.grades[ 1 ]
+				),
+				checked: chosen.includes( topic.id ),
+				onChange: ( on ) =>
+					onChange(
+						on
+							? [ ...chosen, topic.id ]
+							: chosen.filter( ( id ) => id !== topic.id )
+					),
+				__nextHasNoMarginBottom: true,
+			} );
+		return h(
+			'div',
+			{ className: 'oml-arc-set' },
+			h( SearchControl, {
+				label: __( 'Find a topic', 'ohmylms' ),
+				placeholder: __( 'Find a topic', 'ohmylms' ),
+				value: search,
+				onChange: setSearch,
+				__nextHasNoMarginBottom: true,
+			} ),
+			groups.map( ( group ) => {
+				const all = allTopics.filter( ( t ) => t.group === group );
+				const shown = all.filter( ( t ) =>
+					t.name.toLowerCase().includes( wanted )
+				);
+				if ( ! shown.length ) {
+					return null;
+				}
+				const ticked = all.filter( ( t ) => chosen.includes( t.id ) );
+				return h(
+					'details',
+					{
+						// A search opens every group that has a match.
+						key: group + ( wanted ? '-found' : '' ),
+						className: 'oml-arc-set-q',
+						open: wanted ? true : undefined,
+					},
+					h(
+						'summary',
+						null,
+						group +
+							( ticked.length ? ' (' + ticked.length + ')' : '' )
+					),
+					h( 'div', { className: 'oml-arc-set' }, shown.map( box ) )
+				);
+			} )
+		);
+	}
 
 	/**
 	 * A file or pasted text with questions.
@@ -481,6 +583,8 @@
 		onRemove,
 	} ) {
 		const own = 'own' === level.source;
+		const auto = 'auto' === level.source;
+		const general = problems.find( ( p ) => p.question < 0 );
 		const fixed = !! engine && ! engine.own;
 		const questions = level.questions || [];
 		const topics = level.topics || [];
@@ -501,7 +605,7 @@
 		).length;
 		const pairs = !! engine && !! engine.moves;
 		let warning = '';
-		if ( own && fixed ) {
+		if ( ! auto && fixed ) {
 			warning = __(
 				'This game makes its questions from its own rules, so visitors do not see this level. Choose another game, or use generated questions.',
 				'ohmylms'
@@ -511,6 +615,8 @@
 				'Visitors do not see this level until it has a finished question.',
 				'ohmylms'
 			);
+		} else if ( ! own && general ) {
+			warning = general.message;
 		} else if ( own && unfinished ) {
 			warning = __(
 				'Questions marked \u26a0 are left out until they are finished.',
@@ -549,29 +655,27 @@
 					field(
 						__( 'Questions', 'ohmylms' ),
 						level.source,
-						( source ) => onChange( { source } ),
+						( source ) =>
+							// Topic names differ between the two makers.
+							onChange( { source, topics: [] } ),
 						{
-							options: [
-								{
-									label: __(
-										'Generated by the game',
-										'ohmylms'
-									),
-									value: 'auto',
-								},
-								{
-									label: __( 'My own questions', 'ohmylms' ),
-									value: 'own',
-									disabled: fixed && ! own,
-								},
-							],
+							options: Object.keys( sources ).map(
+								( value ) => ( {
+									value,
+									label: sources[ value ].label,
+									disabled:
+										fixed &&
+										'auto' !== value &&
+										value !== level.source,
+								} )
+							),
 							help:
-								fixed && ! own
+								fixed && auto
 									? __(
 											'This game makes its questions from its own rules.',
 											'ohmylms'
 										)
-									: undefined,
+									: sources[ level.source ].help,
 						}
 					)
 				),
@@ -580,6 +684,61 @@
 						Notice,
 						{ status: 'warning', isDismissible: false },
 						warning
+					),
+				'topic' === level.source &&
+					h( Topics, {
+						chosen: topics,
+						onChange: ( list ) => onChange( { topics: list } ),
+					} ),
+				'topic' === level.source &&
+					h(
+						SelectControl,
+						field(
+							__( 'Difficulty', 'ohmylms' ),
+							level.difficulty || 'mixed',
+							( difficulty ) => onChange( { difficulty } ),
+							{
+								options: [
+									{
+										label: __( 'Mixed', 'ohmylms' ),
+										value: 'mixed',
+									},
+									{
+										label: __( 'Easy', 'ohmylms' ),
+										value: 'easy',
+									},
+									{
+										label: __( 'Medium', 'ohmylms' ),
+										value: 'medium',
+									},
+									{
+										label: __( 'Hard', 'ohmylms' ),
+										value: 'hard',
+									},
+								],
+							}
+						)
+					),
+				'facts' === level.source &&
+					h(
+						TextareaControl,
+						field(
+							__( 'Words or facts', 'ohmylms' ),
+							level.facts || '',
+							( facts ) => onChange( { facts } ),
+							{
+								maxLength: 6000,
+								rows: 8,
+								placeholder: __(
+									'Paris = capital of France',
+									'ohmylms'
+								),
+								help: __(
+									'One per line, with = between the two sides and the short side first. Four or more work best.',
+									'ohmylms'
+								),
+							}
+						)
 					),
 				own &&
 					h( Questions, {
@@ -612,7 +771,7 @@
 							}
 						)
 					),
-				! own &&
+				auto &&
 					h(
 						SelectControl,
 						field(
@@ -626,7 +785,7 @@
 							{ options: gradeOptions }
 						)
 					),
-				! own &&
+				auto &&
 					! fixed &&
 					h(
 						'fieldset',
@@ -756,11 +915,10 @@
 				source: '',
 				levels: [],
 				problems: [],
+				failed: false,
 			} );
 			const source = JSON.stringify( [ attributes.game, levels ] );
-			const dynamic = levels.some(
-				( l ) => 'own' === l.source && l.questions.some( isDynamic )
-			);
+			const dynamic = levels.some( isMade );
 			useEffect( () => {
 				if ( ! dynamic ) {
 					return undefined;
@@ -774,8 +932,16 @@
 						data: { game: sent[ 0 ], levels: sent[ 1 ] },
 					} ).then(
 						( result ) =>
-							stale || setChecked( { source, ...result } ),
-						() => {}
+							stale ||
+							setChecked( { source, failed: false, ...result } ),
+						() =>
+							stale ||
+							setChecked( {
+								source,
+								levels: [],
+								problems: [],
+								failed: true,
+							} )
 					);
 				}, 500 );
 				return () => {
@@ -859,7 +1025,7 @@
 						{
 							title: levels.length
 								? __( 'Add a level', 'ohmylms' )
-								: __( 'Your questions', 'ohmylms' ),
+								: __( 'What to practise', 'ohmylms' ),
 							initialOpen: true,
 						},
 						h(
@@ -870,7 +1036,7 @@
 									'p',
 									null,
 									__(
-										'Add your own questions in any subject. Until then, the games make mathematics questions for the starting grade.',
+										'Add a level and choose its topics. Until then, the games make short mathematics questions for the starting grade.',
 										'ohmylms'
 									)
 								),
@@ -887,7 +1053,7 @@
 													source:
 														engine && ! engine.own
 															? 'auto'
-															: 'own',
+															: 'topic',
 													count: engine
 														? engine.total
 														: 8,
@@ -898,32 +1064,44 @@
 								},
 								__( 'Add level', 'ohmylms' )
 							),
-							h( Import, {
-								onRead: ( game, found ) => {
-									const asks = engines.find(
-										( g ) => g.id === game && g.own
-									);
-									setLevels(
-										[
-											...levels,
-											...found.map(
-												( { skipped, ...l } ) =>
-													newLevel(
-														attributes.grade,
-														l
-													)
-											),
-										].slice( 0, 20 ),
-										levels.length
-									);
-									if ( asks ) {
-										setAttributes( { game } );
-									} else if ( engine && ! engine.own ) {
-										// The chosen game cannot ask these questions.
-										setAttributes( { game: '' } );
-									}
-								},
-							} )
+							h(
+								'details',
+								{ className: 'oml-arc-set-q' },
+								h(
+									'summary',
+									null,
+									__( 'Upload or paste questions', 'ohmylms' )
+								),
+								h( Import, {
+									onRead: ( game, found ) => {
+										const asks = engines.find(
+											( g ) => g.id === game && g.own
+										);
+										setLevels(
+											[
+												...levels,
+												...found.map(
+													( { skipped, ...l } ) =>
+														newLevel(
+															attributes.grade,
+															{
+																...l,
+																source: 'own',
+															}
+														)
+												),
+											].slice( 0, 20 ),
+											levels.length
+										);
+										if ( asks ) {
+											setAttributes( { game } );
+										} else if ( engine && ! engine.own ) {
+											// The chosen game cannot ask these questions.
+											setAttributes( { game: '' } );
+										}
+									},
+								} )
+							)
 						)
 					),
 					h(
@@ -950,19 +1128,33 @@
 						} )
 					)
 				),
-				h( Preview, {
-					config: JSON.stringify( {
-						game: attributes.game,
-						grade: attributes.grade,
-						// Until the server answers, the last worked-out levels stay in the preview.
-						levels:
-							dynamic && checked.source ? checked.levels : levels,
-						startLevel: active,
-						showPicker: attributes.showPicker,
-						loggedIn: true,
-						editor: true,
-					} ),
-				} )
+				dynamic &&
+					checked.failed &&
+					h(
+						Notice,
+						{ status: 'error', isDismissible: false },
+						__(
+							'The questions could not be made. Check your connection and change a setting to try again.',
+							'ohmylms'
+						)
+					),
+				dynamic && ! checked.source && h( Spinner ),
+				( ! dynamic || checked.source ) &&
+					h( Preview, {
+						config: JSON.stringify( {
+							game: attributes.game,
+							grade: attributes.grade,
+							// Until the server answers, the last worked-out levels stay in the preview.
+							levels:
+								dynamic && checked.source
+									? checked.levels
+									: levels,
+							startLevel: active,
+							showPicker: attributes.showPicker,
+							loggedIn: true,
+							editor: true,
+						} ),
+					} )
 			);
 		},
 		save() {

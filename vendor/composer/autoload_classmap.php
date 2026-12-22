@@ -293,6 +293,7 @@ return array(
     'OhMyLMS\\Analytics\\RestSupport' => $baseDir . '/includes/Analytics/RestSupport.php',
     'OhMyLMS\\Arcade\\Authoring' => $baseDir . '/includes/Arcade/Authoring.php',
     'OhMyLMS\\Arcade\\Levels' => $baseDir . '/includes/Arcade/Levels.php',
+    'OhMyLMS\\Arcade\\Topics' => $baseDir . '/includes/Arcade/Topics.php',
     'OhMyLMS\\Assessment\\AssessmentSettings' => $baseDir . '/includes/Assessment/AssessmentSettings.php',
     'OhMyLMS\\Assessment\\AttemptItems' => $baseDir . '/includes/Assessment/AttemptItems.php',
     'OhMyLMS\\Assessment\\AttemptReport' => $baseDir . '/includes/Assessment/AttemptReport.php',

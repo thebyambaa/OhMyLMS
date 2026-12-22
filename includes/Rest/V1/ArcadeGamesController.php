@@ -10,6 +10,7 @@ namespace OhMyLMS\Rest\V1;
 use OhMyLMS\Abstracts\RestController;
 use OhMyLMS\Arcade\Authoring;
 use OhMyLMS\Arcade\Levels;
+use OhMyLMS\Arcade\Topics;
 use OhMyLMS\Learning\Catalog;
 use OhMyLMS\MCP\ArcadeTools;
 
@@ -51,6 +52,17 @@ class ArcadeGamesController extends RestController {
 				'args'                => $tools['get_arcade_game']['properties'],
 				'callback'            => static function ( $request ) {
 					return rest_ensure_response( Authoring::read( (int) $request['id'] ) );
+				},
+			)
+		);
+		register_rest_route(
+			$this->namespace,
+			'/arcade-games/topics',
+			array(
+				'methods'             => 'GET',
+				'permission_callback' => $allowed,
+				'callback'            => static function () {
+					return rest_ensure_response( Topics::summaries() );
 				},
 			)
 		);

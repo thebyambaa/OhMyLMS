@@ -62,7 +62,7 @@ try {
 	list( $code, $games ) = $call( 'GET', '' );
 	$check( 200 === $code && 20 === count( $games ) && 12 === count( array_filter( array_column( $games, 'own_questions' ) ) ), 'the list of games' );
 	$tools = \OhMyLMS\MCP\Server::tools();
-	$check( isset( $tools['list_arcade_games'], $tools['get_arcade_game'], $tools['save_arcade_game'] ), 'the MCP tools' );
+	$check( isset( $tools['list_arcade_games'], $tools['list_arcade_topics'], $tools['get_arcade_game'], $tools['save_arcade_game'] ), 'the MCP tools' );
 
 	$broken                             = $levels;
 	$broken[0]['questions'][0]['wrong'] = array();
@@ -151,13 +151,50 @@ try {
 		)
 	);
 	$check( 200 === $code && 12 === count( $data['levels'][0]['questions'][0]['variants'] ) && 1 === $data['problems'][0]['question'], 'the editor gets variants and problems' );
+	list( $code, $topics ) = $call( 'GET', '/topics' );
+	$check( 200 === $code && in_array( 'fractions', array_column( $topics, 'id' ), true ), 'the list of topics' );
+	$topical             = array(
+		array(
+			'source'     => 'topic',
+			'topics'     => array( 'fractions' ),
+			'difficulty' => 'easy',
+		),
+		array(
+			'source' => 'facts',
+			'facts'  => "Paris = capital of France\nRome = capital of Italy",
+		),
+	);
+	list( $code, $data ) = $call(
+		'POST',
+		'',
+		array(
+			'title'  => 'Arcade test',
+			'levels' => $topical,
+		)
+	);
+	$created[]           = $data['id'] ?? 0;
+	$check( 200 === $code && 'topic' === $data['levels'][0]['source'] && array( 'fractions' ) === $data['levels'][0]['topics'] && $topical[1]['facts'] === $data['levels'][1]['facts'], 'topics and facts are saved, not questions' );
+	$html = do_blocks( get_post( $data['id'] )->post_content );
+	$check( false !== strpos( $html, 'variants' ) && false !== strpos( $html, 'capital of Italy' ), 'the page gets questions about them' );
+	$topical[0]['topics'] = array( 'unknown' );
+	$check(
+		400 === $call(
+			'POST',
+			'',
+			array(
+				'title'  => 'Arcade test',
+				'levels' => $topical,
+			)
+		)[0],
+		'an unknown topic is refused'
+	);
 	fwrite( STDOUT, "OK arcade-games-rest-integration: {$checks} checks\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 } catch ( Throwable $failure ) {
 	fwrite( STDERR, $failure->getMessage() . ' (line ' . $failure->getLine() . ")\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 	$exit_code = 1;
 } finally {
-	foreach ( $created as $post_id ) {
-		wp_delete_post( $post_id, true );
+	foreach ( $created as $made_id ) {
+		wp_delete_post( $made_id, true );
 	}
 }
 

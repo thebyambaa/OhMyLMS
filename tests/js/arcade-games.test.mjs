@@ -379,3 +379,36 @@ test( 'the answer card shows only when there is something to explain', () => {
 	hub.result( false );
 	assert.equal( !! hub.review, true );
 } );
+
+test( 'a topic question counts in the report and shows its steps only after a mistake', () => {
+	const { core } = load();
+	const made = {
+		topic: 'powers',
+		variants: [ { text: '$3^2 = ?$', answer: '9', note: '$3 \\times 3$' } ],
+	};
+	const [ level ] = core.readLevels( [
+		{ source: 'own', questions: [ made ] },
+	] );
+	for ( const ok of [ true, false ] ) {
+		const hub = core.createHub( {
+			questions: level.questions,
+			review: true,
+			T: colors,
+		} );
+		assert.equal( hub.newQ().topic, 'powers' );
+		hub.result( ok );
+		assert.equal( hub.attempts[ 0 ].topic, 'powers' );
+		assert.equal( hub.review?.note, ok ? undefined : '$3 \\times 3$' );
+	}
+} );
+
+test( 'a level the server has not made yet is left out', () => {
+	const { core } = load();
+	assert.equal(
+		core.readLevels( [
+			{ source: 'topic', topics: [ 'powers' ] },
+			{ source: 'facts', facts: 'a = b' },
+		] ).length,
+		0
+	);
+} );

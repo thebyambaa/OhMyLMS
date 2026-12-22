@@ -4,7 +4,7 @@
 	"title": "Arcade Games",
 	"category": "ohmylms-interactive",
 	"icon": "games",
-	"description": "Arcade games that ask your own questions in any subject, or mathematics questions they make for grades 1 to 12.",
+	"description": "Arcade games that make fresh questions about the topics you choose, or from your own facts and questions in any subject.",
 	"keywords": [ "game", "arcade", "math", "question", "practice", "quiz", "play" ],
 	"textdomain": "ohmylms",
 	"attributes": {

@@ -26,6 +26,7 @@ require dirname(__DIR__, 2) . '/includes/Extensions/Registry.php';
 require dirname(__DIR__, 2) . '/includes/Learning/NativeLessonEditor.php';
 require dirname(__DIR__, 2) . '/includes/Blocks/ArcadeGamesBlock.php';
 require dirname(__DIR__, 2) . '/includes/Arcade/Levels.php';
+require dirname(__DIR__, 2) . '/includes/Arcade/Topics.php';
 // Every tool family, so a new one never makes this test fail for want of a require.
 foreach (glob(dirname(__DIR__, 2) . '/includes/MCP/*Tools.php') as $tools_file) {
     require_once $tools_file;
