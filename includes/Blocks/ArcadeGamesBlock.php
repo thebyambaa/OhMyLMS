@@ -113,6 +113,65 @@ final class ArcadeGamesBlock {
 	}
 
 	/**
+	 * Plain text from a saved level. It is escaped on output, so signs such as < stay as typed.
+	 *
+	 * @param mixed $value  Saved value.
+	 * @param int   $length Longest text kept.
+	 * @return string
+	 */
+	private static function text( $value, $length ) {
+		return is_scalar( $value ) ? mb_substr( trim( wp_check_invalid_utf8( (string) $value ) ), 0, $length ) : '';
+	}
+
+	/**
+	 * Levels written by the author, limited to what the player understands.
+	 *
+	 * @param mixed $saved The block's `levels` attribute.
+	 * @return array[]
+	 */
+	public static function levels( $saved ) {
+		$levels = array();
+		foreach ( array_slice( is_array( $saved ) ? array_values( $saved ) : array(), 0, 20 ) as $level ) {
+			$level     = is_array( $level ) ? $level : array();
+			$own       = 'own' === ( $level['source'] ?? '' );
+			$questions = array();
+			$rows      = $own && is_array( $level['questions'] ?? null ) ? array_values( $level['questions'] ) : array();
+			foreach ( array_slice( $rows, 0, 50 ) as $row ) {
+				if ( ! is_array( $row ) ) {
+					continue;
+				}
+				$wrong = array();
+				foreach ( array_slice( is_array( $row['wrong'] ?? null ) ? array_values( $row['wrong'] ) : array(), 0, 3 ) as $answer ) {
+					$wrong[] = self::text( $answer, 24 );
+				}
+				$questions[] = array(
+					'text'   => self::text( $row['text'] ?? '', 120 ),
+					'answer' => self::text( $row['answer'] ?? '', 24 ),
+					'wrong'  => $wrong,
+					'note'   => self::text( $row['note'] ?? '', 300 ),
+				);
+			}
+			$topics = array();
+			foreach ( ! $own && is_array( $level['topics'] ?? null ) ? $level['topics'] : array() as $topic ) {
+				$topics[] = self::text( $topic, 40 );
+			}
+			$speed    = $level['speed'] ?? '';
+			$levels[] = array(
+				'name'      => self::text( $level['name'] ?? '', 60 ),
+				'source'    => $own ? 'own' : 'auto',
+				'grade'     => max( 1, min( 12, (int) ( $level['grade'] ?? 3 ) ) ),
+				'topics'    => $topics,
+				'questions' => $questions,
+				'order'     => 'mixed' === ( $level['order'] ?? '' ) ? 'mixed' : 'listed',
+				'count'     => max( 1, min( 20, (int) ( $level['count'] ?? 8 ) ) ),
+				'lives'     => max( 1, min( 5, (int) ( $level['lives'] ?? 3 ) ) ),
+				'speed'     => in_array( $speed, array( 'slow', 'fast' ), true ) ? $speed : 'normal',
+			);
+		}
+		return $levels;
+	}
+
+	/**
 	 * Render the player host element.
 	 *
 	 * @param array $attributes Block attributes.
@@ -127,6 +186,7 @@ final class ArcadeGamesBlock {
 		$config = array(
 			'game'         => $game,
 			'grade'        => max( 1, min( 12, (int) ( $attributes['grade'] ?? 3 ) ) ),
+			'levels'       => self::levels( $attributes['levels'] ?? array() ),
 			'showPicker'   => ! isset( $attributes['showPicker'] ) || (bool) $attributes['showPicker'],
 			'guestMinutes' => max( 0, min( 120, (int) ( $attributes['guestMinutes'] ?? 20 ) ) ),
 			'loggedIn'     => is_user_logged_in(),

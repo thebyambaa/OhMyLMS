@@ -358,6 +358,14 @@
 			Math.max( 0, parseInt( cfg.guestMinutes, 10 ) || 0 ) * 60;
 		const uid = 'oml-arc-' + Math.random().toString( 36 ).slice( 2, 8 );
 		const only = GAMES.find( ( g ) => g.id === cfg.game );
+		const levels = A.core.readLevels( cfg.levels, only );
+		let li = Math.max(
+			0,
+			levels.findIndex( ( l ) => l.index === cfg.startLevel )
+		);
+		// Eight games make their questions out of their own rules and cannot ask an author's.
+		const ownOnly = levels.some( ( l ) => l.own );
+		const plays = ( g ) => ! ownOnly || !! g.own;
 		let grade = clamp( parseInt( cfg.grade, 10 ) || 3, 1, 12 );
 		let gi = only ? GAMES.indexOf( only ) : 0;
 		let G = GAMES[ gi ];
@@ -429,6 +437,24 @@
 		gsel.value = grade;
 		const glab = el( 'label', '', __( 'Grade', 'ohmylms' ) );
 		glab.setAttribute( 'for', gsel.id );
+		let lsel = null;
+		if ( levels.length ) {
+			lsel = el( 'select' );
+			lsel.id = uid + '-level';
+			levels.forEach( ( l, i ) => {
+				const o = el( 'option', '', levelName( i ) );
+				o.value = i;
+				lsel.appendChild( o );
+			} );
+			lsel.value = li;
+			lsel.addEventListener( 'change', () => {
+				li = +lsel.value;
+				select( gi );
+			} );
+			const llab = el( 'label', '', __( 'Level', 'ohmylms' ) );
+			llab.setAttribute( 'for', lsel.id );
+			opts.append( llab, lsel );
+		}
 		const chip = el( 'span', 'oml-arc-chip' );
 		// Without the game list, a menu in the header still lets the player choose.
 		let menu = null;
@@ -436,6 +462,9 @@
 			menu = el( 'select' );
 			menu.id = uid + '-game';
 			GAMES.forEach( ( g, i ) => {
+				if ( ! plays( g ) ) {
+					return;
+				}
 				const o = el( 'option', '', g.name );
 				o.value = i;
 				menu.appendChild( o );
@@ -445,7 +474,10 @@
 			menu.addEventListener( 'change', () => select( +menu.value ) );
 			opts.append( mlab, menu );
 		}
-		opts.append( glab, gsel, chip );
+		if ( ! levels.length ) {
+			opts.append( glab, gsel );
+		}
+		opts.append( chip );
 		head.append( titles, opts );
 		const body = el( 'div', 'oml-arc-body' );
 		const stageCol = el( 'div', 'oml-arc-stage' );
@@ -497,7 +529,10 @@
 			aside.appendChild( el( 'h4', '', __( 'Games', 'ohmylms' ) ) );
 			list = el( 'ul' );
 			GAMES.forEach( ( g, i ) => {
-				const li = el( 'li' );
+				if ( ! plays( g ) ) {
+					return;
+				}
+				const item = el( 'li' );
 				const b = el( 'button', 'oml-arc-game' );
 				b.type = 'button';
 				b.dataset.i = i;
@@ -518,8 +553,8 @@
 					)
 				);
 				b.addEventListener( 'click', () => select( i ) );
-				li.appendChild( b );
-				list.appendChild( li );
+				item.appendChild( b );
+				list.appendChild( item );
 			} );
 			aside.appendChild( list );
 			body.appendChild( aside );
@@ -619,17 +654,37 @@
 				);
 
 		/* ---- rounds ---- */
+		// "1. Fractions", or "Level 1" when the author gave no name.
+		function levelName( i ) {
+			return levels[ i ].name
+				? i + 1 + '. ' + levels[ i ].name
+				: sprintf(
+						/* translators: %d: number of a level. */ __(
+							'Level %d',
+							'ohmylms'
+						),
+						i + 1
+					);
+		}
 		function prepare() {
+			const L = levels[ li ];
+			if ( L ) {
+				grade = L.grade;
+			}
 			T = readTheme();
 			K = A.core.createHub( {
 				grade,
 				T,
-				total: G.total,
+				total: L ? L.count : G.total,
+				lives: L && L.lives,
+				speed: L && L.speed,
+				topics: L && L.topics,
+				questions: L && L.questions,
+				mix: L && L.mix,
 				onHud: hud,
 				onEnd: finish,
 				review: true,
 			} );
-			K.total = G.total;
 			game = G.make( K );
 			game.init();
 			running = false;
@@ -699,8 +754,20 @@
 				keyList( h.rows ),
 				el( 'p', 'touch', TOUCH[ G.keys ] )
 			);
-			ovStart.append( el( 'h4', '', G.name ), card );
-			if ( grade < G.grades[ 0 ] || grade > G.grades[ 1 ] ) {
+			ovStart.append(
+				el(
+					'h4',
+					'',
+					levels.length
+						? G.name + ' \u00b7 ' + levelName( li )
+						: G.name
+				),
+				card
+			);
+			if (
+				! ownOnly &&
+				( grade < G.grades[ 0 ] || grade > G.grades[ 1 ] )
+			) {
 				ovStart.appendChild(
 					el(
 						'p',
@@ -727,14 +794,15 @@
 									'Match %s pairs in as few moves as you can. No lives to lose.',
 									'ohmylms'
 								),
-								G.total
+								K.total
 							)
 						: sprintf(
-								/* translators: %s: number of questions. */ __(
-									'Solve %s. You have 3 lives.',
+								/* translators: 1: number of questions, 2: number of lives. */ __(
+									'Solve %1$s. Lives: %2$s.',
 									'ohmylms'
 								),
-								G.total
+								K.total,
+								K.maxLives
 							)
 				)
 			);
@@ -769,7 +837,10 @@
 				? Math.round( ( 100 * ok ) / att.length )
 				: 0;
 			const title = {
-				win: __( 'Round complete', 'ohmylms' ),
+				win:
+					levels.length > 1 && li === levels.length - 1
+						? __( 'Last level complete', 'ohmylms' )
+						: __( 'Round complete', 'ohmylms' ),
 				time: __( 'Free time is up', 'ohmylms' ),
 				lose: __( 'Out of lives', 'ohmylms' ),
 			}[ kind ];
@@ -804,6 +875,8 @@
 						)
 					)
 				);
+			} else if ( levels.length && levels[ li ].own ) {
+				// The topic report covers generated questions only.
 			} else if ( loggedIn ) {
 				const weak = weakTopics( saveProg( att ) );
 				ovEnd.append(
@@ -844,8 +917,23 @@
 					)
 				);
 			}
+			const next = 'win' === kind && li < levels.length - 1;
+			if ( next ) {
+				const go = btn(
+					'oml-arc-btn',
+					__( 'Next level', 'ohmylms' ),
+					() => {
+						li++;
+						lsel.value = li;
+						start();
+					}
+				);
+				go.dataset.role = 'again';
+				tinyKey( go, 'Enter' );
+				ovEnd.appendChild( go );
+			}
 			const again = btn(
-				'oml-arc-btn',
+				next ? 'oml-arc-btn ghost' : 'oml-arc-btn',
 				__( 'Play again', 'ohmylms' ),
 				() => {
 					if ( useLimit && free <= 0 ) {
@@ -855,8 +943,10 @@
 					}
 				}
 			);
-			again.dataset.role = 'again';
-			tinyKey( again, 'Enter' );
+			if ( ! next ) {
+				again.dataset.role = 'again';
+				tinyKey( again, 'Enter' );
+			}
 			ovEnd.appendChild( again );
 			saveFree();
 			updateChip();
@@ -1382,7 +1472,7 @@
 			} ).observe( root );
 		}
 		updateChip();
-		select( gi );
+		select( plays( G ) ? gi : GAMES.findIndex( plays ) );
 		requestAnimationFrame( frame );
 	}
 

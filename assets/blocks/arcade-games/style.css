@@ -460,3 +460,32 @@
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
+
+/* Level settings in the block editor's sidebar. */
+.oml-arc-set {
+	display: grid;
+	gap: 16px;
+}
+
+.oml-arc-set > .components-button {
+	justify-self: start;
+}
+
+.oml-arc-set legend {
+	margin-bottom: 8px;
+}
+
+.oml-arc-set-q {
+	padding: 8px 12px;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+}
+
+.oml-arc-set-q summary {
+	cursor: pointer;
+	overflow-wrap: anywhere;
+}
+
+.oml-arc-set-q > .oml-arc-set {
+	margin-top: 12px;
+}

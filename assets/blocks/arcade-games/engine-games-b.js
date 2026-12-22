@@ -30,6 +30,7 @@
 			name: __( 'Tower defense lite', 'ohmylms' ),
 			grades: [ 3, 12 ],
 			total: 8,
+			own: true,
 			keys: 'moveact',
 			desc: __(
 				'A block with a problem is falling. Fire the tower with the right answer.',
@@ -172,10 +173,12 @@
 						}
 						K.drawQ(
 							c,
-							__(
-								'Stop the block: fire the right tower',
-								'ohmylms'
-							)
+							K.q.own
+								? K.q.text
+								: __(
+										'Stop the block: fire the right tower',
+										'ohmylms'
+									)
 						);
 					},
 				};
@@ -186,6 +189,7 @@
 			name: __( 'Paddle and bricks', 'ohmylms' ),
 			grades: [ 4, 9 ],
 			total: 8,
+			own: true,
 			keys: 'moveact',
 			desc: __(
 				'Bounce the ball and break only the brick with the right answer.',
@@ -381,6 +385,7 @@
 			name: __( 'Slingshot', 'ohmylms' ),
 			grades: [ 6, 12 ],
 			total: 6,
+			own: true,
 			keys: 'aim',
 			desc: __(
 				'Set the angle and power, then launch at the right answer.',
@@ -576,6 +581,7 @@
 			name: __( 'Scale balance', 'ohmylms' ),
 			grades: [ 5, 10 ],
 			total: 8,
+			own: true,
 			keys: 'moveact',
 			desc: __(
 				'The problem sits on the left pan. Drop the number that balances it on the right pan.',
@@ -757,7 +763,12 @@
 						}
 						K.drawQ(
 							c,
-							__( 'Which number balances the scale?', 'ohmylms' )
+							K.q.own
+								? K.q.text
+								: __(
+										'Which number balances the scale?',
+										'ohmylms'
+									)
 						);
 					},
 				};
@@ -1977,6 +1988,7 @@
 			name: __( 'Boss round', 'ohmylms' ),
 			grades: [ 5, 12 ],
 			total: 5,
+			own: true,
 			keys: 'moveact',
 			desc: __(
 				'Beat the boss. Each right answer lands a hit before the timer runs out.',

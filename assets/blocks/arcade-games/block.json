@@ -10,6 +10,7 @@
 	"attributes": {
 		"game": { "type": "string", "default": "" },
 		"grade": { "type": "number", "default": 3 },
+		"levels": { "type": "array", "default": [] },
 		"showPicker": { "type": "boolean", "default": true },
 		"guestMinutes": { "type": "number", "default": 20 }
 	},

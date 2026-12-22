@@ -28,6 +28,7 @@
 			name: __( 'Fruit catch', 'ohmylms' ),
 			grades: [ 1, 5 ],
 			total: 8,
+			own: true,
 			keys: 'move',
 			desc: __(
 				'Slide the basket under the fruit that carries the right answer.',
@@ -118,6 +119,7 @@
 			name: __( 'Flying fruit', 'ohmylms' ),
 			grades: [ 1, 6 ],
 			total: 8,
+			own: true,
 			keys: 'tap',
 			desc: __(
 				'Fruit floats across the screen. Tap the one with the right answer.',
@@ -211,6 +213,7 @@
 			name: __( 'Card flip', 'ohmylms' ),
 			grades: [ 1, 8 ],
 			total: 6,
+			own: true,
 			keys: 'tap',
 			moves: true,
 			desc: __(
@@ -236,7 +239,8 @@
 					const qs = [];
 					const seen = new Set();
 					let n = 0;
-					while ( qs.length < 3 && n++ < 80 ) {
+					const pairs = Math.min( 3, K.total - K.done );
+					while ( qs.length < pairs && n++ < 80 ) {
 						const q = K.gen();
 						if ( seen.has( q.ans ) || seen.has( q.text ) ) {
 							continue;
@@ -386,6 +390,7 @@
 			name: __( 'Target shooter', 'ohmylms' ),
 			grades: [ 2, 8 ],
 			total: 8,
+			own: true,
 			keys: 'moveact',
 			desc: __(
 				'Move the cannon and shoot the target that shows the answer.',
@@ -999,6 +1004,7 @@
 			name: __( 'Lane runner', 'ohmylms' ),
 			grades: [ 1, 6 ],
 			total: 8,
+			own: true,
 			keys: 'moveact',
 			desc: __(
 				'Switch lanes to run through the gate with the right answer.',
@@ -1269,6 +1275,7 @@
 			name: __( 'Bridge builder', 'ohmylms' ),
 			grades: [ 3, 9 ],
 			total: 6,
+			own: true,
 			keys: 'moveact',
 			desc: __(
 				'Pick the plank with the missing number and complete the bridge.',
@@ -1406,6 +1413,7 @@
 			name: __( 'Maze chase', 'ohmylms' ),
 			grades: [ 4, 9 ],
 			total: 8,
+			own: true,
 			keys: 'free',
 			desc: __(
 				'Run through the maze, grab the right answer and dodge the ghost.',

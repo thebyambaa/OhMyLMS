@@ -192,3 +192,99 @@ test( 'every script lists wp-i18n, without which WordPress skips its catalog', (
 	);
 	assert.match( php, /'editor\.js', array\( [^)]*'wp-i18n' \)/ );
 } );
+
+test( 'author questions need four answers, made up only for numbers', () => {
+	const { core } = load();
+	for ( const answer of [ '12', '-3', '2.5', '0' ] ) {
+		for ( let i = 0; i < 200; i++ ) {
+			const question = core.ownQ( { text: 'Q', answer, wrong: [ '7' ] } );
+			assert.equal( new Set( question.opts ).size, 4 );
+			assert.ok( question.opts.includes( answer ) );
+			assert.ok( question.opts.includes( '7' ) );
+		}
+	}
+	const word = { text: 'Q', answer: 'yes', wrong: [ 'no', ' no', 'yes' ] };
+	assert.equal( core.ownQ( word ), null );
+	word.wrong = [ 'no', 'maybe', 'never' ];
+	assert.equal( core.ownQ( word ).opts.length, 4 );
+	assert.equal( core.ownQ( { text: '', answer: '1' } ), null );
+} );
+
+test( 'author questions are asked in order and missed ones come back last', () => {
+	const { core } = load();
+	const questions = [ 'a', 'b', 'c' ].map( ( text ) => ( {
+		text,
+		answer: '1',
+	} ) );
+	const hub = core.createHub( { questions, total: 3, lives: 5 } );
+	const asked = [ true, false, true, true ].map( ( right ) => {
+		const { text } = hub.newQ();
+		hub.result( right );
+		return text;
+	} );
+	assert.deepEqual( asked, [ 'a', 'b', 'c', 'b' ] );
+	assert.equal( hub.lives, 4 );
+	assert.equal( hub.endKind || hub.running, false );
+} );
+
+test( 'levels limit topics, and leave out what cannot be played', () => {
+	const { core, games } = load();
+	const own = { source: 'own', questions: [ { text: 'Q', answer: '1' } ] };
+	const raw = [
+		{ source: 'auto', grade: 5, topics: [ 'Fractions' ], lives: 9 },
+		{ source: 'own', questions: [ { text: 'Q', answer: 'word' } ] },
+		own,
+	];
+	const levels = core.readLevels( raw );
+	assert.equal( levels.map( ( level ) => level.index ).join(), '0,2' );
+	assert.equal( levels[ 0 ].lives, 5 );
+	const hub = core.createHub( { grade: 5, topics: levels[ 0 ].topics } );
+	for ( let i = 0; i < 200; i++ ) {
+		assert.equal( hub.newQ().topic, 'Fractions' );
+	}
+	const fixed = games.find( ( game ) => ! game.own );
+	assert.equal( core.readLevels( [ own ], fixed ).length, 0 );
+	for ( let grade = 1; grade <= 12; grade++ ) {
+		assert.ok( core.topicsFor( grade ).length >= 2 );
+	}
+} );
+
+test( 'every game marked for author questions plays them', () => {
+	const { core, games } = load();
+	const playable = games.filter( ( game ) => game.own );
+	assert.equal( playable.length, 12 );
+	const questions = [ 'x', 'y' ].map( ( text ) => ( {
+		text: 'Pick ' + text,
+		answer: text,
+		wrong: [ 'p', 'q', 'r' ],
+	} ) );
+	playable.forEach( ( game ) => {
+		const hub = core.createHub( {
+			questions,
+			T: colors,
+			total: 20,
+			lives: 5,
+			speed: 1.4,
+		} );
+		const round = game.make( hub );
+		const { context, drawn } = canvas();
+		round.init();
+		for ( let frame = 0; frame < 1200 && hub.running; frame++ ) {
+			hub.review = null;
+			if ( frame % 7 === 0 ) {
+				hub.inp.e.r = 1;
+				hub.inp.taps.push( {
+					x: Math.random() * 640,
+					y: 60 + Math.random() * 340,
+				} );
+			}
+			hub.frame( round, 1 / 60 );
+			if ( frame % 10 === 0 ) {
+				round.draw( context );
+			}
+		}
+		const all = [ ...drawn ].join( ' ' );
+		assert.match( all, /Pick|Match/, game.id );
+		assert.doesNotMatch( all, /undefined|NaN/, game.id );
+	} );
+} );

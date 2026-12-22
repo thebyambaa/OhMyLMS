@@ -642,9 +642,164 @@
 		return mk( 'C(' + n + ', ' + k + ') = ?', v, 'Combinatorics' );
 	}
 
+	/* ---------- levels: questions and rules set by the author ---------- */
+	const SPEEDS = { slow: 0.7, normal: 1, fast: 1.4 };
+	const topicSets = {};
+	/**
+	 * Topics the generator uses for a grade, found by asking it, so the list cannot go stale.
+	 *
+	 * @param {number} grade School grade from 1 to 12.
+	 * @return {string[]} Topic keys.
+	 */
+	function topicsFor( grade ) {
+		if ( ! topicSets[ grade ] ) {
+			const found = new Set();
+			for ( let i = 0; i < 400; i++ ) {
+				found.add( genQ( grade ).topic );
+			}
+			topicSets[ grade ] = Object.keys( TOPICS ).filter( ( k ) =>
+				found.has( k )
+			);
+		}
+		return topicSets[ grade ];
+	}
+	/**
+	 * A generated question about one of the chosen topics.
+	 *
+	 * @param {number}   grade  School grade.
+	 * @param {string[]} topics Topic keys; topics the grade does not have are ignored.
+	 * @return {Object} Question.
+	 */
+	function genFrom( grade, topics ) {
+		const allowed = topicsFor( grade ).filter( ( k ) =>
+			topics.includes( k )
+		);
+		let q = genQ( grade );
+		for (
+			let i = 0;
+			allowed.length && ! allowed.includes( q.topic ) && i < 500;
+			i++
+		) {
+			q = genQ( grade );
+		}
+		return q;
+	}
+	const clean = ( v ) => String( v ?? '' ).trim();
+	/**
+	 * Turn an author's question into one the games can ask.
+	 *
+	 * Games show four answers. Missing wrong answers are made up when the right one is a number.
+	 *
+	 * @param {Object} src Question with text, answer, wrong and note.
+	 * @return {Object|null} Question, or null while it is unfinished.
+	 */
+	function ownQ( src ) {
+		const text = clean( src && src.text );
+		const answer = clean( src && src.answer );
+		if ( ! text || ! answer ) {
+			return null;
+		}
+		const wrong = [
+			...new Set(
+				( Array.isArray( src.wrong ) ? src.wrong : [] ).map( clean )
+			),
+		].filter( ( w ) => w && w !== answer );
+		if (
+			wrong.length < 3 &&
+			/^[-\u2212]?\d+(\.\d{1,2})?$/.test( answer )
+		) {
+			const decimals = ( answer.split( '.' )[ 1 ] || '' ).length;
+			const value = +answer.replace( '\u2212', '-' );
+			const made = mk(
+				text,
+				value,
+				value < 0 ? 'Integers' : '',
+				Math.pow( 10, -decimals )
+			);
+			made.opts.forEach( ( w ) => {
+				if (
+					wrong.length < 3 &&
+					w !== made.ans &&
+					! wrong.includes( w ) &&
+					! wrong.includes( w.replace( '\u2212', '-' ) )
+				) {
+					wrong.push( w );
+				}
+			} );
+		}
+		if ( wrong.length < 3 ) {
+			return null;
+		}
+		const opts = shuffle( [ answer, ...wrong.slice( 0, 3 ) ] );
+		const num = ( s ) => parseFloat( s.replace( '\u2212', '-' ) );
+		return {
+			text,
+			short: text,
+			ans: answer,
+			val: num( answer ),
+			topic: 'Own',
+			opts,
+			vals: opts.map( num ),
+			note: clean( src.note ),
+			own: src,
+		};
+	}
+	const whole = ( v, fallback, lo, hi ) =>
+		clamp( parseInt( v, 10 ) || fallback, lo, hi );
+	/**
+	 * The levels a player can play. Levels without a finished question are left out.
+	 *
+	 * @param {Object[]} raw   Levels as saved in the block.
+	 * @param {Object}   [one] The only game shown, if there is one.
+	 * @return {Object[]} Levels; `index` is the place in the saved list.
+	 */
+	function readLevels( raw, one ) {
+		return ( Array.isArray( raw ) ? raw : [] )
+			.map( ( l, index ) => {
+				const own = 'own' === l.source;
+				const questions = own
+					? ( Array.isArray( l.questions )
+							? l.questions
+							: []
+						).filter( ownQ )
+					: [];
+				return {
+					index,
+					own,
+					questions,
+					name: clean( l.name ),
+					grade: own ? 3 : whole( l.grade, 3, 1, 12 ),
+					topics: Array.isArray( l.topics ) ? l.topics : [],
+					count: whole( l.count, 8, 1, 20 ),
+					lives: whole( l.lives, 3, 1, 5 ),
+					speed: SPEEDS[ l.speed ] || 1,
+					mix: 'mixed' === l.order,
+				};
+			} )
+			.filter(
+				( l ) =>
+					! l.own || ( l.questions.length && ( ! one || one.own ) )
+			);
+	}
+
 	/* ---------- hub: state shared by every game ---------- */
 	function createHub( o ) {
 		o = o || {};
+		const speed = o.speed || 1;
+		const topics = o.topics || [];
+		const own = o.questions || [];
+		let deck = [];
+		const ask = ( g ) => {
+			if ( ! own.length ) {
+				return topics.length
+					? genFrom( K.grade, topics )
+					: genQ( g || K.grade );
+			}
+			if ( ! deck.length ) {
+				deck = o.mix ? shuffle( [ ...own ] ) : [ ...own ];
+			}
+			return ownQ( deck.shift() );
+		};
 		const K = {
 			W,
 			H,
@@ -655,7 +810,8 @@
 			done: 0,
 			total: o.total || 8,
 			score: 0,
-			lives: 3,
+			lives: o.lives || 3,
+			maxLives: o.lives || 3,
 			attempts: [],
 			q: null,
 			running: true,
@@ -705,10 +861,14 @@
 			note: null,
 			endKind: null,
 			gen( g ) {
-				return genQ( g || K.grade );
+				return ask( g );
 			},
 			newQ( g ) {
-				K.q = genQ( g || K.grade );
+				// An author's question that was missed comes back after the others.
+				if ( K.q && K.q.own && ! K.q.solved ) {
+					deck.push( K.q.own );
+				}
+				K.q = ask( g );
 				K.qT = K.t;
 				return K.q;
 			},
@@ -754,10 +914,11 @@
 				K.attempts.push( {
 					topic: topic || q.topic || 'Mixed',
 					ok: !! ok,
-					ms: Math.round( ( K.t - K.qT ) * 1000 ),
+					ms: Math.round( ( ( K.t - K.qT ) * 1000 ) / speed ),
 				} );
 				K.qT = K.t;
 				if ( ok ) {
+					q.solved = true;
 					K.done++;
 					K.score += 10;
 				} else if ( ! free ) {
@@ -772,7 +933,7 @@
 				const rvw = {
 					ok: !! ok,
 					you: String( K.you ?? '' ),
-					note: K.note ? String( K.note ) : '',
+					note: String( K.note || q.note || '' ),
 					head: K._head,
 					text: String( q.text || '' ),
 					ans: String( K.ansText ?? q.ans ?? '' ),
@@ -892,7 +1053,7 @@
 					return;
 				}
 				const l = Math.max( 0, K.lives );
-				for ( let k = 0; k < 3; k++ ) {
+				for ( let k = 0; k < K.maxLives; k++ ) {
 					c.globalAlpha = k < l ? 1 : 0.25;
 					txt(
 						c,
@@ -944,7 +1105,7 @@
 					j.up = false;
 					return;
 				}
-				K.t += dt;
+				K.t += dt * speed;
 				const i = K.inp;
 				if ( game.cross ) {
 					const sp = 290;
@@ -966,7 +1127,7 @@
 						i.taps.push( { x: K.cross.x, y: K.cross.y } );
 					}
 				}
-				game.update( dt );
+				game.update( dt * speed );
 				i.e.l = i.e.r = i.e.u = i.e.d = i.e.act = 0;
 				i.up = false;
 				i.taps.length = 0;
@@ -989,6 +1150,9 @@
 		H,
 		FONT,
 		topicLabel,
+		topicsFor,
+		ownQ,
+		readLevels,
 		point,
 		genQ,
 		createHub,
