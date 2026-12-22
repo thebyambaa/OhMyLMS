@@ -40,7 +40,10 @@
 				const spawn = () => {
 					const q = K.newQ();
 					fr = q.opts.map( ( s, i ) => ( {
-						x: 62 + i * ( ( W - 124 ) / 3 ) + rnd( -10, 10 ),
+						x:
+							62 +
+							i * ( ( W - 124 ) / ( q.opts.length - 1 ) ) +
+							rnd( -10, 10 ),
 						y: 70 - i * 52,
 						s,
 						ok: s === q.ans,
@@ -1014,9 +1017,12 @@
 				let lane;
 				let vx;
 				let gate;
+				let n;
 				const spawn = () => {
 					const q = K.newQ();
 					gate = { y: 70, opts: three( q ), v: 70 + K.grade * 6 };
+					n = gate.opts.length;
+					lane = Math.min( lane, n - 1 );
 				};
 				return {
 					init() {
@@ -1029,21 +1035,25 @@
 							lane = Math.max( 0, lane - 1 );
 						}
 						if ( K.inp.e.r ) {
-							lane = Math.min( 2, lane + 1 );
+							lane = Math.min( n - 1, lane + 1 );
 						}
 						const pt = K.inp.ptr;
 						if ( pt.down || pt.hover ) {
 							lane = clamp(
-								Math.floor( pt.x / ( W / 3 ) ),
+								Math.floor( pt.x / ( W / n ) ),
 								0,
-								2
+								n - 1
 							);
 						}
 						for ( const t of K.takeTaps() ) {
-							lane = clamp( Math.floor( t.x / ( W / 3 ) ), 0, 2 );
+							lane = clamp(
+								Math.floor( t.x / ( W / n ) ),
+								0,
+								n - 1
+							);
 						}
 						vx +=
-							( ( lane + 0.5 ) * ( W / 3 ) - vx ) *
+							( ( lane + 0.5 ) * ( W / n ) - vx ) *
 							Math.min( 1, dt * 12 );
 						gate.y += gate.v * dt * K.fall();
 						if ( gate.y >= H - 78 ) {
@@ -1056,13 +1066,23 @@
 					},
 					draw( c ) {
 						const T = K.T;
-						const lw = W / 3;
-						for ( let i = 0; i < 3; i++ ) {
+						const lw = W / n;
+						for ( let i = 0; i < n; i++ ) {
 							c.fillStyle = i % 2 ? T.bg : T.panel;
 							c.fillRect( i * lw, 54, lw, H - 54 );
 						}
-						line( c, lw, 54, lw, H, T.line, 2, [ 10, 12 ] );
-						line( c, 2 * lw, 54, 2 * lw, H, T.line, 2, [ 10, 12 ] );
+						for ( let i = 1; i < n; i++ ) {
+							line(
+								c,
+								i * lw,
+								54,
+								i * lw,
+								H,
+								T.line,
+								2,
+								[ 10, 12 ]
+							);
+						}
 						gate.opts.forEach( ( s, i ) => {
 							box(
 								c,
@@ -1278,11 +1298,13 @@
 			own: true,
 			keys: 'moveact',
 			desc: __(
-				'Pick the plank with the missing number and complete the bridge.',
+				'Pick the plank with the right answer and complete the bridge.',
 				'ohmylms'
 			),
 			make( K ) {
 				let sel;
+				// Answers fill the row from the middle: there are two to four.
+				const x0 = () => ( W - K.q.opts.length * 150 ) / 2;
 				let ph;
 				let t;
 				let ok;
@@ -1305,7 +1327,13 @@
 					},
 					update( dt ) {
 						if ( ph === 'pick' ) {
-							sel = K.pickNav( sel, 4, H - 120, 20, 150 );
+							sel = K.pickNav(
+								sel,
+								K.q.opts.length,
+								H - 120,
+								x0(),
+								150
+							);
 							if ( K.inp.e.act && sel >= 0 ) {
 								place( sel );
 							}
@@ -1313,9 +1341,9 @@
 								if ( tp.y > H - 120 ) {
 									place(
 										clamp(
-											Math.floor( ( tp.x - 20 ) / 150 ),
+											Math.floor( ( tp.x - x0() ) / 150 ),
 											0,
-											3
+											K.q.opts.length - 1
 										)
 									);
 								}
@@ -1377,8 +1405,8 @@
 							);
 							dot( c, 100, 168, 14, T.accent );
 						}
-						for ( let i = 0; i < 4; i++ ) {
-							const x = 20 + i * 150;
+						for ( let i = 0; i < K.q.opts.length; i++ ) {
+							const x = x0() + i * 150;
 							const on = i === sel && ph === 'pick';
 							box(
 								c,

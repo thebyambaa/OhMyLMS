@@ -125,10 +125,7 @@
 			act: _x( 'Pop', 'game button', 'ohmylms' ),
 		},
 		'bridge-builder': {
-			goal: __(
-				'Complete the bridge with the missing number.',
-				'ohmylms'
-			),
+			goal: __( 'Complete the bridge with the right answer.', 'ohmylms' ),
 			rows: [
 				[ LR, __( 'Choose a plank', 'ohmylms' ) ],
 				[ SPACE, __( 'Place the plank', 'ohmylms' ) ],
@@ -187,7 +184,7 @@
 		},
 		'scale-balance': {
 			goal: __(
-				'Put the number on the right pan that balances the problem on the left pan.',
+				'Put the answer on the right pan that balances the question on the left pan.',
 				'ohmylms'
 			),
 			rows: [
@@ -284,8 +281,8 @@
 		[ 'r', '\u25b6', __( 'Move right', 'ohmylms' ) ],
 	];
 
-	const el = ( tag, cls, text ) => {
-		const n = document.createElement( tag );
+	const elIn = ( doc, tag, cls, text ) => {
+		const n = doc.createElement( tag );
 		if ( cls ) {
 			n.className = cls;
 		}
@@ -295,7 +292,7 @@
 		return n;
 	};
 	const btn = ( cls, text, onClick ) => {
-		const b = el( 'button', cls, text );
+		const b = elIn( document, 'button', cls, text );
 		b.type = 'button';
 		if ( onClick ) {
 			b.addEventListener( 'click', onClick );
@@ -318,26 +315,63 @@
 		}
 	};
 	const keyList = ( rows ) => {
-		const ul = el( 'ul', 'oml-arc-kl' );
+		const ul = elIn( document, 'ul', 'oml-arc-kl' );
 		rows.forEach( ( r ) => {
-			const li = el( 'li' );
-			const caps = el( 'span', 'oml-arc-kcs' );
+			const li = elIn( document, 'li' );
+			const caps = elIn( document, 'span', 'oml-arc-kcs' );
 			r[ 0 ]
 				.split( ' ' )
 				.forEach( ( k ) =>
 					caps.appendChild(
-						el(
+						elIn(
+							document,
 							'kbd',
 							'oml-arc-kc' + ( k.length > 2 ? ' wide' : '' ),
 							k
 						)
 					)
 				);
-			li.append( caps, el( 'span', 'oml-arc-kt', r[ 1 ] ) );
+			li.append( caps, elIn( document, 'span', 'oml-arc-kt', r[ 1 ] ) );
 			ul.appendChild( li );
 		} );
 		return ul;
 	};
+
+	/**
+	 * The plugin's MathLive runtime, loaded in the player's own window: the editor's canvas is an iframe.
+	 *
+	 * @param {Window} win Window of the player.
+	 * @return {Promise<Object>} Runtime; never settles when math is switched off or cannot load.
+	 */
+	function loadMath( win ) {
+		const config = window.ohmylmsMath;
+		if ( ! config || ! config.enabled ) {
+			return new Promise( () => {} );
+		}
+		if ( win.OhMyLMSMath ) {
+			return Promise.resolve( win.OhMyLMSMath );
+		}
+		win.ohmylmsMath = win.ohmylmsMath || config;
+		return new Promise( ( resolve ) => {
+			const doc = win.document;
+			let script = doc.querySelector(
+				'script[src^="' + config.runtime + '"]'
+			);
+			if ( ! script ) {
+				const style = doc.createElement( 'link' );
+				style.rel = 'stylesheet';
+				style.href = config.style;
+				script = doc.createElement( 'script' );
+				script.src = config.runtime;
+				doc.head.append( style, script );
+			}
+			script.addEventListener( 'load', () => {
+				if ( win.OhMyLMSMath ) {
+					resolve( win.OhMyLMSMath );
+				}
+			} );
+		} );
+	}
 
 	function mount( root ) {
 		let cfg = {};
@@ -349,6 +383,8 @@
 		// The block editor shows this same player, often in an iframe: use the host's own page for events.
 		const inEditor = !! cfg.editor;
 		const doc = root.ownerDocument;
+		// A formula made in another document would lose its styles.
+		const el = elIn.bind( null, doc );
 		const win = doc.defaultView;
 		const loggedIn = !! cfg.loggedIn;
 		// Progress is kept per account, so people who share a browser do not mix their topics.
@@ -491,11 +527,96 @@
 			__( 'Game area. Controls are listed below the game.', 'ohmylms' )
 		);
 		const ctx = cv.getContext( '2d' );
+		// LaTeX labels, placed over the canvas in its own 640 by 400 coordinates.
+		const layer = el( 'div', 'oml-arc-labels' );
+		// Without this a click selects a formula instead of reaching the game.
+		layer.inert = true;
+		let pool = new Map();
+		let math = null;
+		const typeset = ( node, text ) => {
+			node.textContent = text;
+			if ( A.core.isMath( text ) ) {
+				node.setAttribute( 'data-ohmylms-latex', '' );
+				if ( math ) {
+					math.renderContent( node );
+				}
+			}
+			return node;
+		};
+		const freshLabels = () => {
+			layer.textContent = '';
+			pool = new Map();
+		};
+		ctx.omlLabel = ( text, x, y, w, h, size, color, align, wrap ) => {
+			const key = [ text, w, h, size, wrap ].join( '|' );
+			const same = pool.get( key ) || [];
+			let label = same.find( ( l ) => ! l.used );
+			if ( ! label ) {
+				const node = typeset( el( 'span', 'oml-arc-label' ), text );
+				if ( wrap ) {
+					node.style.maxWidth = w + 'px';
+				} else {
+					node.style.whiteSpace = 'nowrap';
+				}
+				layer.appendChild( node );
+				label = {
+					node,
+					age: 0,
+					fit() {
+						let z = size;
+						const fits = () =>
+							node.scrollWidth <= w + 1 &&
+							node.offsetHeight <= h + 1;
+						do {
+							node.style.fontSize = z + 'px';
+						} while ( ! fits() && --z >= 11 );
+						label.scale = Math.min(
+							1,
+							w / ( node.scrollWidth || 1 ),
+							h / ( node.offsetHeight || 1 )
+						);
+					},
+				};
+				same.push( label );
+				pool.set( key, same );
+			}
+			label.used = true;
+			// A formula reaches its size a few frames after it is added.
+			if ( [ 0, 1, 3, 10 ].includes( label.age++ ) ) {
+				label.fit();
+			}
+			const shift = { left: '0', right: '-100%' }[ align ] || '-50%';
+			Object.assign( label.node.style, {
+				color,
+				opacity: ctx.globalAlpha,
+				visibility: 'visible',
+				transform: `translate(${ x }px, ${ y }px) translate(${ shift }, -50%) scale(${ label.scale })`,
+			} );
+		};
+		const startLabels = () => {
+			if ( pool.size > 60 ) {
+				freshLabels();
+			}
+			pool.forEach( ( same ) =>
+				same.forEach( ( l ) => {
+					l.used = false;
+				} )
+			);
+			layer.style.transform = `scale(${ cv.clientWidth / W })`;
+		};
+		const endLabels = () =>
+			pool.forEach( ( same ) =>
+				same.forEach( ( l ) => {
+					if ( ! l.used ) {
+						l.node.style.visibility = 'hidden';
+					}
+				} )
+			);
 		const ovStart = el( 'div', 'oml-arc-ov' );
 		const ovPause = el( 'div', 'oml-arc-ov' );
 		const ovEnd = el( 'div', 'oml-arc-ov' );
 		const ovRev = el( 'div', 'oml-arc-ov rev' );
-		screen.append( cv, ovStart, ovPause, ovEnd, ovRev );
+		screen.append( cv, layer, ovStart, ovPause, ovEnd, ovRev );
 		const pad = el( 'div', 'oml-arc-pad' );
 		pad.setAttribute( 'aria-label', __( 'On-screen controls', 'ohmylms' ) );
 		const padBtns = {};
@@ -542,14 +663,16 @@
 					el(
 						'span',
 						'gr',
-						sprintf(
-							/* translators: 1: lowest school grade, 2: highest school grade. Keep it very short. */ __(
-								'Gr %1$s–%2$s',
-								'ohmylms'
-							),
-							g.grades[ 0 ],
-							g.grades[ 1 ]
-						)
+						ownOnly
+							? ''
+							: sprintf(
+									/* translators: 1: lowest school grade, 2: highest school grade. Keep it very short. */ __(
+										'Gr %1$s–%2$s',
+										'ohmylms'
+									),
+									g.grades[ 0 ],
+									g.grades[ 1 ]
+								)
 					)
 				);
 				b.addEventListener( 'click', () => select( i ) );
@@ -961,7 +1084,9 @@
 					? __( 'Correct', 'ohmylms' )
 					: __( 'Not quite', 'ohmylms' ) );
 			const q =
-				r.text.length > 90 ? r.text.slice( 0, 88 ) + '\u2026' : r.text;
+				r.text.length > 90 && ! A.core.isMath( r.text )
+					? r.text.slice( 0, 88 ) + '\u2026'
+					: r.text;
 			ovRev.hidden = false;
 			ovRev.textContent = '';
 			const card = el( 'div', 'card rv' );
@@ -969,19 +1094,19 @@
 				el( 'p', 'verdict ' + ( r.ok ? 'good' : 'bad' ), msg )
 			);
 			if ( q ) {
-				card.appendChild( el( 'p', 'rq', q ) );
+				card.appendChild( typeset( el( 'p', 'rq' ), q ) );
 			}
 			if ( ! r.ok && r.you !== '' ) {
 				const p = el( 'p', 'ra', __( 'You chose:', 'ohmylms' ) + ' ' );
-				p.appendChild( el( 'b', 'no', r.you ) );
+				p.appendChild( typeset( el( 'b', 'no' ), r.you ) );
 				card.appendChild( p );
 			}
 			if ( r.note ) {
-				card.appendChild( el( 'p', 'ra', r.note ) );
+				card.appendChild( typeset( el( 'p', 'ra steps' ), r.note ) );
 			}
 			if ( r.ans !== '' ) {
 				const p = el( 'p', 'ra', __( 'Answer:', 'ohmylms' ) + ' ' );
-				p.appendChild( el( 'b', '', r.ans ) );
+				p.appendChild( typeset( el( 'b' ), r.ans ) );
 				card.appendChild( p );
 			}
 			const nb = btn( 'oml-arc-btn', __( 'Next', 'ohmylms' ), nextQ );
@@ -1327,7 +1452,7 @@
 		} );
 
 		/* ---- loop ---- */
-		const snap = document.createElement( 'canvas' );
+		const snap = doc.createElement( 'canvas' );
 		snap.width = W * 2;
 		snap.height = H * 2;
 		const sctx = snap.getContext( '2d' );
@@ -1442,6 +1567,7 @@
 		let visible = true;
 		function frame( ts ) {
 			if ( ! root.isConnected ) {
+				doc.fonts.removeEventListener( 'loadingdone', freshLabels );
 				win.removeEventListener( 'keydown', onKeyDown );
 				win.removeEventListener( 'keyup', onKeyUp );
 				win.removeEventListener( 'blur', onBlur );
@@ -1456,7 +1582,9 @@
 			}
 			const dt = Math.min( 0.05, ( ts - since ) / 1000 || 0 );
 			tick( dt );
+			startLabels();
 			draw();
+			endLabels();
 			chipT += dt;
 			if ( chipT > 0.5 ) {
 				chipT = 0;
@@ -1471,6 +1599,16 @@
 				}
 			} ).observe( root );
 		}
+		if (
+			A.core.isMath( JSON.stringify( levels ).replace( /\\\\/g, '\\' ) )
+		) {
+			loadMath( win ).then( ( runtime ) => {
+				math = runtime;
+				freshLabels();
+			} );
+		}
+		// Sizes change once the math fonts are in.
+		doc.fonts.addEventListener( 'loadingdone', freshLabels );
 		updateChip();
 		select( plays( G ) ? gi : GAMES.findIndex( plays ) );
 		requestAnimationFrame( frame );

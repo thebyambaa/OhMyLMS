@@ -1,18 +1,21 @@
 <?php // phpcs:ignore WordPress.Files.FileName -- PSR-4 namespace/class filename required by the existing Composer autoloader.
 /**
- * Arcade math games block: twenty canvas games for grades 1 to 12.
+ * Arcade games block: canvas games for questions in any subject, or generated mathematics.
  *
  * @package OhMyLMS
  */
 
 namespace OhMyLMS\Blocks;
 
+use OhMyLMS\Arcade\Levels;
+use OhMyLMS\Assessment\MathLive;
+
 defined( 'ABSPATH' ) || exit;
 
 /** Server-rendered host for the client-side arcade games. Nothing a player does is stored on the server. */
 final class ArcadeGamesBlock {
 	/** Lowest and highest school grade each game suits; the games themselves are in assets/blocks/arcade-games. */
-	const GAMES   = array(
+	const GAMES = array(
 		'fruit-catch'       => array( 1, 5 ),
 		'flying-fruit'      => array( 1, 6 ),
 		'card-flip'         => array( 1, 8 ),
@@ -34,6 +37,8 @@ final class ArcadeGamesBlock {
 		'data-collector'    => array( 3, 12 ),
 		'boss-round'        => array( 5, 12 ),
 	);
+	/** Games that ask an author's questions, in any subject. The others make questions from their own rules. */
+	const OWN     = array( 'fruit-catch', 'flying-fruit', 'card-flip', 'target-shooter', 'lane-runner', 'bridge-builder', 'maze-chase', 'tower-defense', 'paddle-bricks', 'slingshot', 'scale-balance', 'boss-round' );
 	const SCRIPTS = array( 'engine-core', 'engine-games-a', 'engine-games-b' );
 
 	/** Register the block. */
@@ -97,7 +102,10 @@ final class ArcadeGamesBlock {
 			$prev = array( 'wp-i18n', $handle );
 		}
 		wp_register_script( 'ohmylms-arcade-games-view', $base . 'view.js', array( 'ohmylms-arcade-engine-games-b', 'wp-i18n' ), self::ver( 'view.js' ), true );
-		wp_register_script( 'ohmylms-arcade-games-editor', $base . 'editor.js', array( 'ohmylms-arcade-games-view', 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n' ), self::ver( 'editor.js' ), true );
+		// The player loads the math runtime itself, only when a question has LaTeX.
+		wp_add_inline_script( 'ohmylms-arcade-games-view', 'window.ohmylmsMath = window.ohmylmsMath || ' . wp_json_encode( MathLive::config() ) . ';', 'before' );
+		wp_register_script( 'ohmylms-arcade-games-import', $base . 'import.js', array(), self::ver( 'import.js' ), true );
+		wp_register_script( 'ohmylms-arcade-games-editor', $base . 'editor.js', array( 'ohmylms-arcade-games-view', 'ohmylms-arcade-games-import', 'wp-api-fetch', 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n' ), self::ver( 'editor.js' ), true );
 		$games = array();
 		$names = self::names();
 		foreach ( self::GAMES as $id => $grades ) {
@@ -105,70 +113,12 @@ final class ArcadeGamesBlock {
 				'id'     => $id,
 				'name'   => $names[ $id ],
 				'grades' => $grades,
+				'own'    => in_array( $id, self::OWN, true ),
 			);
 		}
 		wp_add_inline_script( 'ohmylms-arcade-games-editor', 'window.ohmylmsArcade = ' . wp_json_encode( array( 'games' => $games ) ) . ';', 'before' );
 		wp_register_style( 'ohmylms-arcade-games', $base . 'style.css', array(), self::ver( 'style.css' ) );
 		register_block_type( $dir, array( 'render_callback' => array( __CLASS__, 'render' ) ) );
-	}
-
-	/**
-	 * Plain text from a saved level. It is escaped on output, so signs such as < stay as typed.
-	 *
-	 * @param mixed $value  Saved value.
-	 * @param int   $length Longest text kept.
-	 * @return string
-	 */
-	private static function text( $value, $length ) {
-		return is_scalar( $value ) ? mb_substr( trim( wp_check_invalid_utf8( (string) $value ) ), 0, $length ) : '';
-	}
-
-	/**
-	 * Levels written by the author, limited to what the player understands.
-	 *
-	 * @param mixed $saved The block's `levels` attribute.
-	 * @return array[]
-	 */
-	public static function levels( $saved ) {
-		$levels = array();
-		foreach ( array_slice( is_array( $saved ) ? array_values( $saved ) : array(), 0, 20 ) as $level ) {
-			$level     = is_array( $level ) ? $level : array();
-			$own       = 'own' === ( $level['source'] ?? '' );
-			$questions = array();
-			$rows      = $own && is_array( $level['questions'] ?? null ) ? array_values( $level['questions'] ) : array();
-			foreach ( array_slice( $rows, 0, 50 ) as $row ) {
-				if ( ! is_array( $row ) ) {
-					continue;
-				}
-				$wrong = array();
-				foreach ( array_slice( is_array( $row['wrong'] ?? null ) ? array_values( $row['wrong'] ) : array(), 0, 3 ) as $answer ) {
-					$wrong[] = self::text( $answer, 24 );
-				}
-				$questions[] = array(
-					'text'   => self::text( $row['text'] ?? '', 120 ),
-					'answer' => self::text( $row['answer'] ?? '', 24 ),
-					'wrong'  => $wrong,
-					'note'   => self::text( $row['note'] ?? '', 300 ),
-				);
-			}
-			$topics = array();
-			foreach ( ! $own && is_array( $level['topics'] ?? null ) ? $level['topics'] : array() as $topic ) {
-				$topics[] = self::text( $topic, 40 );
-			}
-			$speed    = $level['speed'] ?? '';
-			$levels[] = array(
-				'name'      => self::text( $level['name'] ?? '', 60 ),
-				'source'    => $own ? 'own' : 'auto',
-				'grade'     => max( 1, min( 12, (int) ( $level['grade'] ?? 3 ) ) ),
-				'topics'    => $topics,
-				'questions' => $questions,
-				'order'     => 'mixed' === ( $level['order'] ?? '' ) ? 'mixed' : 'listed',
-				'count'     => max( 1, min( 20, (int) ( $level['count'] ?? 8 ) ) ),
-				'lives'     => max( 1, min( 5, (int) ( $level['lives'] ?? 3 ) ) ),
-				'speed'     => in_array( $speed, array( 'slow', 'fast' ), true ) ? $speed : 'normal',
-			);
-		}
-		return $levels;
 	}
 
 	/**
@@ -186,7 +136,7 @@ final class ArcadeGamesBlock {
 		$config = array(
 			'game'         => $game,
 			'grade'        => max( 1, min( 12, (int) ( $attributes['grade'] ?? 3 ) ) ),
-			'levels'       => self::levels( $attributes['levels'] ?? array() ),
+			'levels'       => Levels::for_page( $attributes['levels'] ?? array(), $game ),
 			'showPicker'   => ! isset( $attributes['showPicker'] ) || (bool) $attributes['showPicker'],
 			'guestMinutes' => max( 0, min( 120, (int) ( $attributes['guestMinutes'] ?? 20 ) ) ),
 			'loggedIn'     => is_user_logged_in(),

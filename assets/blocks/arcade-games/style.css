@@ -461,6 +461,43 @@
 	}
 }
 
+/* LaTeX labels over the canvas. */
+.oml-arc-labels {
+	position: absolute;
+	inset: 0 auto auto 0;
+	width: 640px;
+	height: 400px;
+	overflow: hidden;
+	transform-origin: 0 0;
+	pointer-events: none;
+}
+
+.oml-arc-label {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: max-content;
+	font-weight: 700;
+	line-height: 1.2;
+	text-align: center;
+	white-space: normal;
+}
+
+.oml-arcade-block math-field {
+	display: inline-block;
+	min-width: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font-size: inherit;
+	pointer-events: none;
+}
+
+.oml-arc-ov .steps {
+	white-space: pre-line;
+}
+
 /* Level settings in the block editor's sidebar. */
 .oml-arc-set {
 	display: grid;

@@ -152,9 +152,23 @@ Example: organising a course.
 > It finishes with `save_course_links` (`{course_id: 17, type: "prerequisite"}`) and reports that the
 > changes are drafts for a person to review and publish.
 
+## Arcade games
+
+Three tools make [arcade games](ARCADE-GAMES.md) from questions in any subject:
+
+| Tool | Arguments |
+| --- | --- |
+| `list_arcade_games` | None; returns each game's `id`, `name`, `grades` and `own_questions` (whether it can ask your questions). |
+| `get_arcade_game` | `id` of a page or lesson; returns the game, its levels and `revision`. |
+| `save_arcade_game` | Creation: `title`, `levels`, optional `type` (`page` or `lesson`) and `game`. Editing: `id`, latest `revision` and the changed fields; content that is not a draft also requires `allow_published: true`. |
+
+A question has `text`, `answer`, `wrong`, `note` and `vars`. LaTeX goes between `$` signs, and `{{a}}` puts in random values. New games are drafts, with an `edit_url` and a `preview_url` for a person to review. If any question cannot be asked, nothing is saved and the error names it.
+
+For example: "Make an arcade game about the water cycle for grade 5, with two levels of six questions."
+
 ## Lesson and question authoring
 
-The server exposes 50 tools, including these eight authoring and review operations. Refresh
+The server's tools include these eight authoring and review operations. Refresh
 tool discovery or reconnect after updating; clients with tool allowlists must add their names.
 The endpoint and existing administrator token remain the same.
 

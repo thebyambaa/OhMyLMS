@@ -193,7 +193,7 @@ test( 'every script lists wp-i18n, without which WordPress skips its catalog', (
 	assert.match( php, /'editor\.js', array\( [^)]*'wp-i18n' \)/ );
 } );
 
-test( 'author questions need four answers, made up only for numbers', () => {
+test( 'author questions need a wrong answer, made up only for numbers', () => {
 	const { core } = load();
 	for ( const answer of [ '12', '-3', '2.5', '0' ] ) {
 		for ( let i = 0; i < 200; i++ ) {
@@ -203,8 +203,10 @@ test( 'author questions need four answers, made up only for numbers', () => {
 			assert.ok( question.opts.includes( '7' ) );
 		}
 	}
-	const word = { text: 'Q', answer: 'yes', wrong: [ 'no', ' no', 'yes' ] };
+	const word = { text: 'Q', answer: 'yes', wrong: [ ' yes', '' ] };
 	assert.equal( core.ownQ( word ), null );
+	word.wrong = [ 'no', ' no', 'yes' ];
+	assert.equal( core.ownQ( word ).opts.length, 2 );
 	word.wrong = [ 'no', 'maybe', 'never' ];
 	assert.equal( core.ownQ( word ).opts.length, 4 );
 	assert.equal( core.ownQ( { text: '', answer: '1' } ), null );
@@ -249,44 +251,104 @@ test( 'levels limit topics, and leave out what cannot be played', () => {
 	}
 } );
 
-test( 'every game marked for author questions plays them', () => {
-	const { core, games } = load();
-	const playable = games.filter( ( game ) => game.own );
-	assert.equal( playable.length, 12 );
-	const questions = [ 'x', 'y' ].map( ( text ) => ( {
-		text: 'Pick ' + text,
-		answer: text,
-		wrong: [ 'p', 'q', 'r' ],
-	} ) );
-	playable.forEach( ( game ) => {
-		const hub = core.createHub( {
-			questions,
-			T: colors,
-			total: 20,
-			lives: 5,
-			speed: 1.4,
+[ 2, 3, 4 ].forEach( ( size ) => {
+	test( `every game marked for author questions plays them with ${ size } answers`, () => {
+		const { core, games } = load();
+		const playable = games.filter( ( game ) => game.own );
+		assert.equal( playable.length, 12 );
+		const questions = [ 'x', 'y' ].map( ( text ) => ( {
+			text: `Pick $\\frac{${ text }}{2}$`,
+			answer: `$${ text }$`,
+			wrong: [ 'p', 'q', 'r' ].slice( 0, size - 1 ),
+		} ) );
+		playable.forEach( ( game ) => {
+			const hub = core.createHub( {
+				questions,
+				T: colors,
+				total: 20,
+				lives: 5,
+				speed: 1.4,
+			} );
+			const round = game.make( hub );
+			const { context, drawn } = canvas();
+			const labels = new Set();
+			context.omlLabel = ( text, x, y, w, h, fontSize ) => {
+				assert.ok(
+					[ x, y, w, h, fontSize ].every( Number.isFinite ),
+					game.id
+				);
+				labels.add( text );
+			};
+			round.init();
+			let results = 0;
+			const result = hub.result;
+			hub.result = ( ...given ) => {
+				results++;
+				return result.apply( hub, given );
+			};
+			for ( let frame = 0; frame < 40000 && hub.running && results < 3; frame++ ) {
+				// Hazards must not end the round before an answer.
+				hub.lives = 5;
+				hub.review = null;
+				if ( frame % 7 === 0 ) {
+					// Steer at random: the maze needs every direction.
+					[ 'l', 'r', 'u', 'd', 'act' ].forEach( ( key ) => {
+						hub.inp[ key ] = Math.random() < 0.4;
+						hub.inp.e[ key ] = hub.inp[ key ] ? 1 : 0;
+					} );
+					hub.inp.taps.push( {
+						x: Math.random() * 640,
+						y: 60 + Math.random() * 340,
+					} );
+				}
+				hub.frame( round, 1 / 60 );
+				if ( frame % 10 === 0 ) {
+					round.draw( context );
+				}
+			}
+			const all = [ ...drawn, ...labels ].join( ' ' );
+			assert.match( all, /Pick|Match/, game.id );
+			assert.doesNotMatch( all, /undefined|NaN/, game.id );
+			assert.ok( labels.size > 0, game.id );
+			assert.doesNotMatch( [ ...drawn ].join( ' ' ), /\$/, game.id );
+			assert.ok( results > 0, `${ game.id } never took an answer` );
 		} );
-		const round = game.make( hub );
-		const { context, drawn } = canvas();
-		round.init();
-		for ( let frame = 0; frame < 1200 && hub.running; frame++ ) {
-			hub.review = null;
-			if ( frame % 7 === 0 ) {
-				hub.inp.e.r = 1;
-				hub.inp.taps.push( {
-					x: Math.random() * 640,
-					y: 60 + Math.random() * 340,
-				} );
-			}
-			hub.frame( round, 1 / 60 );
-			if ( frame % 10 === 0 ) {
-				round.draw( context );
-			}
-		}
-		const all = [ ...drawn ].join( ' ' );
-		assert.match( all, /Pick|Match/, game.id );
-		assert.doesNotMatch( all, /undefined|NaN/, game.id );
 	} );
+} );
+
+test( 'LaTeX is told apart from prices', () => {
+	const { core } = load();
+	[ 'Find $x$', '$$a$$', '\\(a+b\\)', '\\[a\\]', '$5 + 6$' ].forEach( ( t ) =>
+		assert.ok( core.isMath( t ), t )
+	);
+	[ 'It costs $5', '$5 and $6', '\\$5 and \\$6$', '' ].forEach( ( t ) =>
+		assert.ok( ! core.isMath( t ), t )
+	);
+} );
+
+test( 'a question with random values asks one of its variants', () => {
+	const { core } = load();
+	const variants = [ 1, 2, 3 ].map( ( n ) => ( {
+		text: `${ n } + 1 = ?`,
+		answer: String( n + 1 ),
+	} ) );
+	const seen = new Set();
+	for ( let i = 0; i < 200; i++ ) {
+		const { text, ans } = core.ownQ( { variants } );
+		assert.equal( parseInt( text ) + 1, +ans );
+		seen.add( text );
+	}
+	assert.equal( seen.size, 3 );
+	assert.equal( core.ownQ( { text: '{{a}} + 1', answer: '{{a+1}}' } ), null );
+} );
+
+test( 'the block and the scripts agree on which games ask author questions', () => {
+	const { games } = load();
+	const [ , list ] = php.match( /const OWN\s*= array\(([^)]*)\)/ );
+	assert.deepEqual(
+		[ ...list.matchAll( /'([\w-]+)'/g ) ].map( ( [ , id ] ) => id ),
+		games.filter( ( game ) => game.own ).map( ( game ) => game.id )
+	);
 } );
 
 test( 'the answer card shows only when there is something to explain', () => {

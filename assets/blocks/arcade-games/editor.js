@@ -10,6 +10,7 @@
 	const {
 		Button,
 		CheckboxControl,
+		FormFileUpload,
 		Notice,
 		PanelBody,
 		RangeControl,
@@ -19,7 +20,7 @@
 		ToggleControl,
 	} = wp.components;
 	const { __, sprintf } = wp.i18n;
-	const { core, gamesA, gamesB } = window.OhMyLMSArcade;
+	const { core, gamesA, gamesB, read } = window.OhMyLMSArcade;
 	const engines = [ ...gamesA, ...gamesB ];
 	const games = ( window.ohmylmsArcade && window.ohmylmsArcade.games ) || [];
 
@@ -78,17 +79,199 @@
 		} );
 	}
 
+	const isDynamic = ( q ) =>
+		[ q.text, q.answer, q.note, ...( q.wrong || [] ) ].some( ( t ) =>
+			String( t || '' ).includes( '{{' )
+		);
+	const newLevel = ( grade, change ) => ( {
+		name: '',
+		source: 'own',
+		grade,
+		topics: [],
+		questions: [],
+		order: 'listed',
+		count: 8,
+		lives: 3,
+		speed: 'normal',
+		...change,
+	} );
+	const example = {
+		game: 'boss-round',
+		levels: [
+			{
+				name: 'Any subject',
+				count: 2,
+				questions: [
+					{
+						question: 'Which word is a verb?',
+						choices: [ 'quickly', 'run', 'blue' ],
+						answer: 'run',
+						explanation: 'A verb is an action.',
+					},
+					{
+						question: 'What is $\\frac{1}{2} + \\frac{1}{4}$?',
+						choices: [
+							'$\\frac{3}{4}$',
+							'$\\frac{2}{6}$',
+							'$\\frac{1}{8}$',
+						],
+						answer: '$\\frac{3}{4}$',
+					},
+				],
+			},
+			{
+				name: 'Random numbers',
+				questions: [
+					{
+						question: 'Solve ${{a}}x + {{b}} = {{a*x+b}}$. $x = ?$',
+						answer: '{{x}}',
+						variables: 'a = 2..9\nb = 1..20\nx = 2..9',
+						steps: [
+							'${{a}}x = {{a*x+b}} - {{b}} = {{a*x}}$',
+							'$x = {{a*x}} \\div {{a}} = {{x}}$',
+						],
+					},
+				],
+			},
+		],
+	};
+
+	/**
+	 * A file or pasted text with questions.
+	 *
+	 * @param {Object}   props        Properties.
+	 * @param {Function} props.onRead Called with the game and the levels found.
+	 * @return {Object} Element.
+	 */
+	function Import( { onRead } ) {
+		const [ pasted, setPasted ] = useState( '' );
+		const [ notice, setNotice ] = useState( null );
+		const take = ( source ) => {
+			let found = { levels: [] };
+			try {
+				found = read( source );
+			} catch {}
+			const levels = found.levels.filter( ( l ) => l.questions.length );
+			const count = ( name ) =>
+				found.levels.reduce(
+					( sum, l ) =>
+						sum +
+						( 'skipped' === name ? l.skipped : l.questions.length ),
+					0
+				);
+			if ( ! levels.length ) {
+				setNotice( {
+					status: 'error',
+					text: __(
+						'No questions were found. Check that each question has a right answer.',
+						'ohmylms'
+					),
+				} );
+				return;
+			}
+			const text = sprintf(
+				/* translators: %d: number of questions. */ __(
+					'Questions added: %d.',
+					'ohmylms'
+				),
+				count( 'questions' )
+			);
+			setNotice( {
+				status: count( 'skipped' ) ? 'warning' : 'success',
+				text: count( 'skipped' )
+					? text +
+						' ' +
+						sprintf(
+							/* translators: %d: number of questions. */ __(
+								'Left out, because they have no single right answer: %d.',
+								'ohmylms'
+							),
+							count( 'skipped' )
+						)
+					: text,
+			} );
+			setPasted( '' );
+			onRead( found.game, levels );
+		};
+		return h(
+			'div',
+			{ className: 'oml-arc-set' },
+			h(
+				FormFileUpload,
+				{
+					accept: '.json,.csv,.tsv,.txt,.md',
+					variant: 'secondary',
+					onChange: ( event ) => {
+						const input = event.currentTarget;
+						const file = input.files[ 0 ];
+						if ( file ) {
+							file.text().then( take );
+						}
+						input.value = '';
+					},
+				},
+				__( 'Upload a file (JSON, CSV or text)', 'ohmylms' )
+			),
+			h(
+				TextareaControl,
+				field(
+					__( 'Or paste questions', 'ohmylms' ),
+					pasted,
+					setPasted,
+					{
+						rows: 4,
+						help: __(
+							'The same formats work here, or one question per line: question | right answer | wrong | wrong',
+							'ohmylms'
+						),
+					}
+				)
+			),
+			h(
+				Button,
+				{
+					variant: 'secondary',
+					disabled: ! pasted.trim(),
+					onClick: () => take( pasted ),
+				},
+				__( 'Add pasted questions', 'ohmylms' )
+			),
+			notice &&
+				h(
+					Notice,
+					{
+						status: notice.status,
+						onRemove: () => setNotice( null ),
+					},
+					notice.text
+				),
+			h(
+				'a',
+				{
+					href:
+						'data:application/json;charset=utf-8,' +
+						encodeURIComponent(
+							JSON.stringify( example, null, 2 )
+						),
+					download: 'arcade-example.json',
+				},
+				__( 'Download an example file', 'ohmylms' )
+			)
+		);
+	}
+
 	/**
 	 * One question of the author's own.
 	 *
 	 * @param {Object}   props          Properties.
 	 * @param {Object}   props.question Question.
 	 * @param {number}   props.number   Place in the level, from 1.
+	 * @param {string}   props.problem  What is wrong with it, or empty.
 	 * @param {Function} props.onChange Called with the changed fields.
 	 * @param {Function} props.onRemove Called to remove the question.
 	 * @return {Object} Element.
 	 */
-	function Question( { question, number, onChange, onRemove } ) {
+	function Question( { question, number, problem, onChange, onRemove } ) {
 		// Only the first state: a question must not close while its text is typed.
 		const [ open ] = useState( ! question.text );
 		const wrong = question.wrong || [];
@@ -101,21 +284,29 @@
 				number +
 					'. ' +
 					( question.text || __( 'New question', 'ohmylms' ) ) +
-					( core.ownQ( question ) ? '' : ' \u26a0' )
+					( problem ? ' \u26a0' : '' )
 			),
 			h(
 				'div',
 				{ className: 'oml-arc-set' },
+				problem &&
+					question.text &&
+					h(
+						Notice,
+						{ status: 'warning', isDismissible: false },
+						problem
+					),
 				h(
-					TextControl,
+					TextareaControl,
 					field(
 						__( 'Question', 'ohmylms' ),
 						question.text || '',
 						( text ) => onChange( { text } ),
 						{
-							maxLength: 120,
+							maxLength: 400,
+							rows: 2,
 							help: __(
-								'Plain text, for example 3/4 of 20 = ?',
+								'Write LaTeX between $ signs. Write {{a}} for a random number and {{a+b}} to calculate with it.',
 								'ohmylms'
 							),
 						}
@@ -128,7 +319,7 @@
 						question.answer || '',
 						( answer ) => onChange( { answer } ),
 						{
-							maxLength: 24,
+							maxLength: 160,
 							help: __(
 								'Short answers are easiest to read in the games.',
 								'ohmylms'
@@ -156,11 +347,11 @@
 								} ),
 							{
 								key: i,
-								maxLength: 24,
+								maxLength: 160,
 								help:
 									i === 2
 										? __(
-												'Wrong answers can stay empty when the right answer is a number.',
+												'One is enough. When the right answer is a number, you can leave all of them empty.',
 												'ohmylms'
 											)
 										: undefined,
@@ -168,13 +359,38 @@
 						)
 					)
 				),
+				isDynamic( question ) &&
+					h(
+						TextareaControl,
+						field(
+							__( 'Random values', 'ohmylms' ),
+							question.vars || '',
+							( vars ) => onChange( { vars } ),
+							{
+								maxLength: 600,
+								rows: 3,
+								placeholder: 'a = 2..9\nw = cat | dog\na > b',
+								help: __(
+									'One rule per line. Letters without a rule are whole numbers from 1 to 10.',
+									'ohmylms'
+								),
+							}
+						)
+					),
 				h(
-					TextControl,
+					TextareaControl,
 					field(
-						__( 'Explanation after answering', 'ohmylms' ),
+						__( 'Steps or explanation', 'ohmylms' ),
 						question.note || '',
 						( note ) => onChange( { note } ),
-						{ maxLength: 300 }
+						{
+							maxLength: 1500,
+							rows: 3,
+							help: __(
+								'One step per line. When filled in, players see it after answering.',
+								'ohmylms'
+							),
+						}
 					)
 				),
 				h(
@@ -187,22 +403,15 @@
 	}
 
 	/**
-	 * The questions of a level: one by one, or many pasted at once.
+	 * The questions of a level: one by one, or many from a file.
 	 *
 	 * @param {Object}   props           Properties.
 	 * @param {Object[]} props.questions Questions.
+	 * @param {Function} props.problemOf Tells what is wrong with a question, by its place.
 	 * @param {Function} props.onChange  Called with the new list.
 	 * @return {Object} Element.
 	 */
-	function Questions( { questions, onChange } ) {
-		const [ pasted, setPasted ] = useState( '' );
-		const rows = pasted
-			.split( '\n' )
-			.map( ( line ) =>
-				line.split( /[|\t]/ ).map( ( part ) => part.trim() )
-			)
-			.filter( ( parts ) => parts[ 0 ] );
-		const free = 50 - questions.length;
+	function Questions( { questions, problemOf, onChange } ) {
 		return h(
 			'div',
 			{ className: 'oml-arc-set' },
@@ -212,6 +421,7 @@
 					key: questions.length + '-' + i,
 					question,
 					number: i + 1,
+					problem: problemOf( i ),
 					onChange: ( change ) =>
 						onChange( replace( questions, i, change ) ),
 					onRemove: () => onChange( without( questions, i ) ),
@@ -221,54 +431,30 @@
 				Button,
 				{
 					variant: 'secondary',
-					disabled: free < 1,
+					disabled: questions.length >= 50,
 					onClick: () =>
 						onChange( [
 							...questions,
-							{ text: '', answer: '', wrong: [], note: '' },
+							{
+								text: '',
+								answer: '',
+								wrong: [],
+								note: '',
+								vars: '',
+							},
 						] ),
 				},
 				__( 'Add question', 'ohmylms' )
 			),
-			h(
-				TextareaControl,
-				field(
-					__( 'Paste many questions', 'ohmylms' ),
-					pasted,
-					setPasted,
-					{
-						rows: 4,
-						help: __(
-							'One question per line: question | right answer | wrong | wrong | wrong',
-							'ohmylms'
-						),
-					}
-				)
-			),
-			h(
-				Button,
-				{
-					variant: 'secondary',
-					disabled: ! rows.length || rows.length > free,
-					onClick: () => {
-						onChange( [
+			h( Import, {
+				onRead: ( game, levels ) =>
+					onChange(
+						[
 							...questions,
-							...rows.map(
-								( [ text, answer = '', ...wrong ] ) => ( {
-									text: text.slice( 0, 120 ),
-									answer: answer.slice( 0, 24 ),
-									wrong: wrong
-										.slice( 0, 3 )
-										.map( ( w ) => w.slice( 0, 24 ) ),
-									note: '',
-								} )
-							),
-						] );
-						setPasted( '' );
-					},
-				},
-				__( 'Add pasted questions', 'ohmylms' )
-			)
+							...levels.flatMap( ( l ) => l.questions ),
+						].slice( 0, 50 )
+					),
+			} )
 		);
 	}
 
@@ -280,16 +466,39 @@
 	 * @param {number}      props.number   Place in the block, from 1.
 	 * @param {Object|null} props.engine   The only game shown, or null for all games.
 	 * @param {boolean}     props.open     Whether the panel starts open.
+	 * @param {Object[]}    props.problems What the server found wrong in this level.
 	 * @param {Function}    props.onChange Called with the changed fields.
 	 * @param {Function}    props.onRemove Called to remove the level.
 	 * @return {Object} Element.
 	 */
-	function Level( { level, number, engine, open, onChange, onRemove } ) {
+	function Level( {
+		level,
+		number,
+		engine,
+		open,
+		problems,
+		onChange,
+		onRemove,
+	} ) {
 		const own = 'own' === level.source;
 		const fixed = !! engine && ! engine.own;
 		const questions = level.questions || [];
 		const topics = level.topics || [];
-		const unfinished = questions.filter( ( q ) => ! core.ownQ( q ) ).length;
+		const problemOf = ( i ) => {
+			const found = problems.find( ( p ) => p.question === i );
+			if ( found ) {
+				return found.message;
+			}
+			return isDynamic( questions[ i ] ) || core.ownQ( questions[ i ] )
+				? ''
+				: __(
+						'This question needs a right answer and a wrong one.',
+						'ohmylms'
+					);
+		};
+		const unfinished = questions.filter( ( q, i ) =>
+			problemOf( i )
+		).length;
 		const pairs = !! engine && !! engine.moves;
 		let warning = '';
 		if ( own && fixed ) {
@@ -304,7 +513,7 @@
 			);
 		} else if ( own && unfinished ) {
 			warning = __(
-				'Questions marked \u26a0 are left out: they need a right answer, and three wrong answers unless the right one is a number.',
+				'Questions marked \u26a0 are left out until they are finished.',
 				'ohmylms'
 			);
 		}
@@ -375,6 +584,7 @@
 				own &&
 					h( Questions, {
 						questions,
+						problemOf,
 						onChange: ( list ) => onChange( { questions: list } ),
 					} ),
 				own &&
@@ -514,16 +724,25 @@
 				},
 			].concat(
 				games.map( ( g, i ) => ( {
-					label: sprintf(
-						/* translators: 1: position in the list, 2: name of a game, 3: lowest school grade, 4: highest school grade. */ __(
-							'%1$s. %2$s (grades %3$s–%4$s)',
-							'ohmylms'
-						),
-						i + 1,
-						g.name,
-						g.grades[ 0 ],
-						g.grades[ 1 ]
-					),
+					label: g.own
+						? sprintf(
+								/* translators: 1: position in the list, 2: name of a game. */ __(
+									'%1$s. %2$s (any subject)',
+									'ohmylms'
+								),
+								i + 1,
+								g.name
+							)
+						: sprintf(
+								/* translators: 1: position in the list, 2: name of a game, 3: lowest school grade, 4: highest school grade. */ __(
+									'%1$s. %2$s (mathematics, grades %3$s–%4$s)',
+									'ohmylms'
+								),
+								i + 1,
+								g.name,
+								g.grades[ 0 ],
+								g.grades[ 1 ]
+							),
 					value: g.id,
 				} ) )
 			);
@@ -532,6 +751,39 @@
 				engines.find( ( g ) => g.id === attributes.game ) || null;
 			// The preview shows the level changed last.
 			const [ active, setActive ] = useState( 0 );
+			// The server works out random values, with the engine that quizzes use.
+			const [ checked, setChecked ] = useState( {
+				source: '',
+				levels: [],
+				problems: [],
+			} );
+			const source = JSON.stringify( [ attributes.game, levels ] );
+			const dynamic = levels.some(
+				( l ) => 'own' === l.source && l.questions.some( isDynamic )
+			);
+			useEffect( () => {
+				if ( ! dynamic ) {
+					return undefined;
+				}
+				let stale = false;
+				const sent = JSON.parse( source );
+				const timer = setTimeout( () => {
+					wp.apiFetch( {
+						path: '/ohmylms/v1/arcade-games/levels',
+						method: 'POST',
+						data: { game: sent[ 0 ], levels: sent[ 1 ] },
+					} ).then(
+						( result ) =>
+							stale || setChecked( { source, ...result } ),
+						() => {}
+					);
+				}, 500 );
+				return () => {
+					stale = true;
+					clearTimeout( timer );
+				};
+			}, [ source, dynamic ] );
+			const current = dynamic && checked.source === source;
 			const setLevels = ( list, i ) => {
 				setAttributes( { levels: list } );
 				setActive( i );
@@ -588,6 +840,11 @@
 							number: i + 1,
 							engine,
 							open: i === active,
+							problems: current
+								? checked.problems.filter(
+										( p ) => p.level === i
+									)
+								: [],
 							onChange: ( change ) =>
 								setLevels( replace( levels, i, change ), i ),
 							onRemove: () =>
@@ -600,7 +857,9 @@
 					h(
 						PanelBody,
 						{
-							title: __( 'Add a level', 'ohmylms' ),
+							title: levels.length
+								? __( 'Add a level', 'ohmylms' )
+								: __( 'Your questions', 'ohmylms' ),
 							initialOpen: true,
 						},
 						h(
@@ -611,7 +870,7 @@
 									'p',
 									null,
 									__(
-										'Add levels to choose the questions, lives and speed yourself. Without levels, the game writes questions for the starting grade.',
+										'Add your own questions in any subject. Until then, the games make mathematics questions for the starting grade.',
 										'ohmylms'
 									)
 								),
@@ -624,25 +883,47 @@
 										setLevels(
 											[
 												...levels,
-												{
-													name: '',
-													source: 'auto',
-													grade: attributes.grade,
-													topics: [],
-													questions: [],
-													order: 'listed',
+												newLevel( attributes.grade, {
+													source:
+														engine && ! engine.own
+															? 'auto'
+															: 'own',
 													count: engine
 														? engine.total
 														: 8,
-													lives: 3,
-													speed: 'normal',
-												},
+												} ),
 											],
 											levels.length
 										),
 								},
 								__( 'Add level', 'ohmylms' )
-							)
+							),
+							h( Import, {
+								onRead: ( game, found ) => {
+									const asks = engines.find(
+										( g ) => g.id === game && g.own
+									);
+									setLevels(
+										[
+											...levels,
+											...found.map(
+												( { skipped, ...l } ) =>
+													newLevel(
+														attributes.grade,
+														l
+													)
+											),
+										].slice( 0, 20 ),
+										levels.length
+									);
+									if ( asks ) {
+										setAttributes( { game } );
+									} else if ( engine && ! engine.own ) {
+										// The chosen game cannot ask these questions.
+										setAttributes( { game: '' } );
+									}
+								},
+							} )
 						)
 					),
 					h(
@@ -673,7 +954,9 @@
 					config: JSON.stringify( {
 						game: attributes.game,
 						grade: attributes.grade,
-						levels,
+						// Until the server answers, the last worked-out levels stay in the preview.
+						levels:
+							dynamic && checked.source ? checked.levels : levels,
 						startLevel: active,
 						showPicker: attributes.showPicker,
 						loggedIn: true,

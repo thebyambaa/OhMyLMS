@@ -40,6 +40,7 @@
 				let blk;
 				let sel;
 				let boom;
+				const n = () => blk.opts.length;
 				const spawn = () => {
 					const q = K.newQ();
 					blk = { y: 80, v: 26 + K.grade * 2, opts: three( q ) };
@@ -73,7 +74,7 @@
 							}
 							return;
 						}
-						sel = K.pickNav( sel, 3, H - 110, 0, W / 3 );
+						sel = K.pickNav( sel, n(), H - 110, 0, W / n() );
 						if ( K.inp.e.act && sel >= 0 ) {
 							fire( sel );
 							return;
@@ -81,7 +82,11 @@
 						for ( const t of K.takeTaps() ) {
 							if ( t.y > H - 110 ) {
 								fire(
-									clamp( Math.floor( t.x / ( W / 3 ) ), 0, 2 )
+									clamp(
+										Math.floor( t.x / ( W / n() ) ),
+										0,
+										n() - 1
+									)
 								);
 								return;
 							}
@@ -135,14 +140,14 @@
 								T.bg
 							);
 						}
-						for ( let i = 0; i < 3; i++ ) {
-							const x = i * ( W / 3 ) + 14;
+						for ( let i = 0; i < n(); i++ ) {
+							const x = i * ( W / n() ) + 14;
 							const on = i === sel;
 							box(
 								c,
 								x,
 								H - 100,
-								W / 3 - 28,
+								W / n() - 28,
 								66,
 								on ? T.accent : T.panel,
 								on ? T.accent : T.mute,
@@ -152,17 +157,17 @@
 							txt(
 								c,
 								blk.opts[ i ],
-								x + ( W / 3 - 28 ) / 2,
+								x + ( W / n() - 28 ) / 2,
 								H - 67,
 								26,
 								on ? T.bg : T.fg,
 								'center',
 								700,
-								W / 3 - 60
+								W / n() - 60
 							);
 							line(
 								c,
-								x + ( W / 3 - 28 ) / 2,
+								x + ( W / n() - 28 ) / 2,
 								H - 100,
 								W / 2,
 								blk.y + 30,
@@ -207,7 +212,7 @@
 				const setup = () => {
 					const q = K.newQ();
 					bricks = q.opts.map( ( s, i ) => ( {
-						x: 24 + i * 152,
+						x: ( W - q.opts.length * 152 ) / 2 + 8 + i * 152,
 						y: 90,
 						w: 140,
 						h: 40,
@@ -584,11 +589,13 @@
 			own: true,
 			keys: 'moveact',
 			desc: __(
-				'The problem sits on the left pan. Drop the number that balances it on the right pan.',
+				'The question sits on the left pan. Drop the right answer on the other pan to balance it.',
 				'ohmylms'
 			),
 			make( K ) {
 				let sel;
+				// Answers fill the row from the middle: there are two to four.
+				const x0 = () => ( W - K.q.opts.length * 150 ) / 2;
 				let ph;
 				let t;
 				let ok;
@@ -613,7 +620,13 @@
 					},
 					update( dt ) {
 						if ( ph === 'pick' ) {
-							sel = K.pickNav( sel, 4, H - 112, 20, 150 );
+							sel = K.pickNav(
+								sel,
+								K.q.opts.length,
+								H - 112,
+								x0(),
+								150
+							);
 							if ( K.inp.e.act && sel >= 0 ) {
 								go( sel );
 							}
@@ -621,9 +634,9 @@
 								if ( tp.y > H - 112 ) {
 									go(
 										clamp(
-											Math.floor( ( tp.x - 20 ) / 150 ),
+											Math.floor( ( tp.x - x0() ) / 150 ),
 											0,
-											3
+											K.q.opts.length - 1
 										)
 									);
 								}
@@ -735,8 +748,8 @@
 								74
 							);
 						}
-						for ( let i = 0; i < 4; i++ ) {
-							const x = 20 + i * 150;
+						for ( let i = 0; i < K.q.opts.length; i++ ) {
+							const x = x0() + i * 150;
 							const on = i === sel && ph === 'pick';
 							box(
 								c,
@@ -1996,6 +2009,8 @@
 			),
 			make( K ) {
 				let sel;
+				// Answers fill the row from the middle: there are two to four.
+				const x0 = () => ( W - K.q.opts.length * 155 ) / 2;
 				let tl;
 				let an;
 				const setup = () => {
@@ -2026,7 +2041,13 @@
 							return;
 						}
 						tl -= dt;
-						sel = K.pickNav( sel, 4, H - 112, 10, 155 );
+						sel = K.pickNav(
+							sel,
+							K.q.opts.length,
+							H - 112,
+							x0(),
+							155
+						);
 						if ( K.inp.e.act && sel >= 0 ) {
 							fire( sel );
 							return;
@@ -2035,9 +2056,9 @@
 							if ( t.y > H - 112 ) {
 								fire(
 									clamp(
-										Math.floor( ( t.x - 10 ) / 155 ),
+										Math.floor( ( t.x - x0() ) / 155 ),
 										0,
-										3
+										K.q.opts.length - 1
 									)
 								);
 								return;
@@ -2162,8 +2183,8 @@
 						c.fillRect( 0, 214, W, 6 );
 						c.fillStyle = tl < 4 ? T.bad : T.accent;
 						c.fillRect( 0, 214, ( W * Math.max( 0, tl ) ) / 14, 6 );
-						for ( let i = 0; i < 4; i++ ) {
-							const x = 10 + i * 155;
+						for ( let i = 0; i < K.q.opts.length; i++ ) {
+							const x = x0() + i * 155;
 							const on = i === sel;
 							const mark = good ? T.good : T.bad;
 							const col = on && an ? mark : T.accent;

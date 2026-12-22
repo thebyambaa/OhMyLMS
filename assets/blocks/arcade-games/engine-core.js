@@ -61,8 +61,19 @@
 		return true;
 	};
 
+	/* ---------- LaTeX ---------- */
+	// The delimiters of assets/src/features/math/content.mjs; "$5 and $6" stays text.
+	const MATH =
+		/(?<!\\)\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([^\n]+?\\\)|(?<![\\$])\$(?![\s$])(?:\\.|[^$\n])+?(?<!\s)\$(?!\$)/;
+	const isMath = ( s ) => MATH.test( String( s ) );
+
 	/* ---------- drawing helpers ---------- */
 	function txt( c, s, x, y, size, col, al, wt, mw ) {
+		// A canvas cannot typeset LaTeX, so the player lays such labels over it.
+		if ( c.omlLabel && isMath( s ) ) {
+			c.omlLabel( String( s ), x, y, mw || W, size * 2.2, size, col, al );
+			return;
+		}
 		c.font = ( wt || 600 ) + ' ' + size + 'px ' + FONT;
 		c.fillStyle = col;
 		c.textAlign = al || 'center';
@@ -96,6 +107,10 @@
 	// Wrap text inside a box, shrinking until it fits.
 	function wrapTxt( c, s, x, y, w, h, size, col, wt ) {
 		s = String( s );
+		if ( c.omlLabel && isMath( s ) ) {
+			c.omlLabel( s, x, y, w, h, size, col, 'center', true );
+			return;
+		}
 		let lines;
 		let z = size;
 		for ( ; z >= 11; z-- ) {
@@ -686,22 +701,25 @@
 	}
 	const clean = ( v ) => String( v ?? '' ).trim();
 	/**
-	 * Turn an author's question into one the games can ask.
+	 * Turn an author's question into one the games can ask, with two to four answers.
 	 *
-	 * Games show four answers. Missing wrong answers are made up when the right one is a number.
+	 * Missing wrong answers are made up when the right one is a number. A question with random values
+	 * arrives with `variants`, worked out by the server; one of them is asked each time.
 	 *
-	 * @param {Object} src Question with text, answer, wrong and note.
+	 * @param {Object} src Question with text, answer, wrong and note, or variants of these.
 	 * @return {Object|null} Question, or null while it is unfinished.
 	 */
 	function ownQ( src ) {
-		const text = clean( src && src.text );
-		const answer = clean( src && src.answer );
-		if ( ! text || ! answer ) {
+		const from =
+			src && Array.isArray( src.variants ) ? pick( src.variants ) : src;
+		const text = clean( from && from.text );
+		const answer = clean( from && from.answer );
+		if ( ! text || ! answer || ( text + answer ).includes( '{{' ) ) {
 			return null;
 		}
 		const wrong = [
 			...new Set(
-				( Array.isArray( src.wrong ) ? src.wrong : [] ).map( clean )
+				( Array.isArray( from.wrong ) ? from.wrong : [] ).map( clean )
 			),
 		].filter( ( w ) => w && w !== answer );
 		if (
@@ -727,7 +745,7 @@
 				}
 			} );
 		}
-		if ( wrong.length < 3 ) {
+		if ( ! wrong.length ) {
 			return null;
 		}
 		const opts = shuffle( [ answer, ...wrong.slice( 0, 3 ) ] );
@@ -740,7 +758,7 @@
 			topic: 'Own',
 			opts,
 			vals: opts.map( num ),
-			note: clean( src.note ),
+			note: clean( from.note ),
 			own: src,
 		};
 	}
@@ -800,7 +818,13 @@
 	 * @return {string} Such as "7 + 5 = 12".
 	 */
 	function solvedLine( q, topic, answer ) {
-		if ( q.note || ! q.text || ! answer || ! QUICK.includes( topic ) ) {
+		if (
+			q.note ||
+			! q.text ||
+			! answer ||
+			isMath( q.text + answer ) ||
+			! QUICK.includes( topic )
+		) {
 			return '';
 		}
 		const solved = /= \?$/.test( q.text )
@@ -960,7 +984,10 @@
 				const rvw = {
 					ok: !! ok,
 					you: String( K.you ?? '' ),
-					note: String( K.note || q.note || '' ),
+					// What went wrong, then the author's steps.
+					note: [ K.note, q.own || ! K.note ? q.note : '' ]
+						.filter( Boolean )
+						.join( '\n' ),
 					head: K._head,
 					text: String( q.text || '' ),
 					ans: String( K.ansText ?? q.ans ?? '' ),
@@ -1191,6 +1218,7 @@
 		FONT,
 		topicLabel,
 		topicsFor,
+		isMath,
 		ownQ,
 		readLevels,
 		point,
