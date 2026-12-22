@@ -362,6 +362,18 @@ final class PaperRenderer {
 			}
 			$html .= self::body( $paper, $question, $marks, $answers, $args['choice_input'] );
 		}
+		if ( ! empty( $question['paper_image_widths'] ) ) {
+			$tags  = new \WP_HTML_Tag_Processor( $html );
+			$index = 0;
+			while ( $tags->next_tag( 'IMG' ) ) {
+				$width = $question['paper_image_widths'][ 'img' . $index ] ?? null;
+				if ( is_numeric( $width ) ) {
+					$tags->set_attribute( 'style', 'width:' . max( 10, min( 100, (int) $width ) ) . '%;height:auto' );
+				}
+				++$index;
+			}
+			$html = $tags->get_updated_html();
+		}
 		/**
 		 * Filters the printed form of a question on the print page and in the learner's Paper View.
 		 *

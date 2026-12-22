@@ -216,6 +216,7 @@ try {
 					'content' => array(
 						array(
 							'name'         => 'Which planet is red?',
+							'description'  => '<img src="/planet.png" alt="Planet">',
 							'order_number' => 1,
 							'settings'     => array(
 								'type'  => 'single-choice',
@@ -294,7 +295,10 @@ try {
 					'ID'           => $quiz_id,
 					'post_content' => '<!-- wp:ohmylms/paper-header {"school":"<b>West</b> High","subtitle":"Paper 1"} /-->'
 						. '<!-- wp:ohmylms/paper-section {"title":"Section A"} /-->'
-						. $block( $choice ) . $block( $multiple )
+						. '<!-- wp:ohmylms/paper-columns {"flow":"grid"} -->'
+						. '<!-- wp:ohmylms/shared-multiple-choice {"questionId":' . $choice . ',"ohmylmsImageWidths":{"img0":35}} /-->'
+						. $block( $multiple )
+						. '<!-- /wp:ohmylms/paper-columns -->'
 						. '<!-- wp:ohmylms/paper-page-break /-->'
 						. '<!-- wp:ohmylms/paper-section {"title":"Section B"} /-->'
 						. $block( $written )
@@ -315,6 +319,8 @@ try {
 
 			// ---- Print page ----
 			$paper = PrintPaper::document( $quiz_id, 'paper' );
+			ok( 2 === nodes( $paper, '//div[' . has_class( 'ohmylms-paper-columns-body' ) . ']//div[' . has_class( 'ohmylms-print-question' ) . ']' )->length, 'paper keeps a pair of questions together' );
+			ok( 1 === nodes( $paper, '//img[@alt="Planet" and contains(@style,"width:35%")]' )->length, 'paper preserves the image percentage' );
 			ok( false !== strpos( $paper, 'assets/css/paper.css' ) && false !== strpos( $paper, 'assets/interactivity/paper-print.js' ) && false !== strpos( $paper, 'type="module"' ), 'print page loads paper.css and the print module' );
 			ok( false === strpos( $paper, 'paper-print.js?' ) || false === strpos( $paper, 'dist/admin/paper-print' ), 'no React print bundle' );
 			ok( false === strpos( $paper, 'ohmylms-print-data' ) && false === strpos( $paper, 'ohmylms-mathlive-loader' ), 'the paper is markup, not data, and loads no math without math' );
@@ -376,6 +382,8 @@ try {
 			ok( 1 === nodes( $sheet, '//div[' . has_class( 'ohmylms-paper-page-break' ) . ']' )->length, 'editor preview preserves the manual page break' );
 
 			$html = render_quiz( $quiz_id );
+			ok( 2 === nodes( $html, '//div[' . has_class( 'ohmylms-paper-columns-body' ) . ']//div[' . has_class( 'ohmylms-print-question' ) . ']' )->length, 'html keeps a pair of questions together' );
+			ok( 1 === nodes( $html, '//img[@alt="Planet" and contains(@style,"width:35%")]' )->length, 'html preserves the image percentage' );
 			ok( 1 === nodes( $html, '//section[' . has_class( 'has-paper-sheet' ) . ' and @data-wp-interactive="ohmylms/quiz"]' )->length, 'the quiz section is the player island with the sheet' );
 			$section = nodes( $html, '//section' )->item( 0 );
 			ok( rest_url( 'ohmylms/v1/attempts/' . $attempt . '/responses' ) === $section->getAttribute( 'data-autosave' ), 'autosave posts to the attempt responses endpoint' );

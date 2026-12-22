@@ -48,7 +48,11 @@ import {
 	MultipleChoiceFields,
 	registerMultipleChoiceBlock,
 } from '../question-editor/public-ui.mjs';
-import { PaperQuestion, usePaperQuestion } from '../paper/public.mjs';
+import {
+	PaperLayoutTools,
+	PaperQuestion,
+	usePaperQuestion,
+} from '../paper/public.mjs';
 import { QuestionBlockSummary } from './QuestionBlockSummary';
 
 /**
@@ -81,13 +85,14 @@ function QuestionFieldsSlot( { paper, children } ) {
  * Attributes of a question placement.
  *
  * @typedef {Object} LessonChoiceAttributes
- * @property {number} questionId          Bank question ID, 0 until the draft is first saved.
- * @property {string} uuid                Question UUID.
- * @property {string} delivery            `inline`, `quiz` or `bank`.
- * @property {number} [placementId]       Stable answer key for a linked repeat.
- * @property {number} [placementMarks]    Marks for this placement only.
- * @property {string} [initialType]       Type chosen in the assessment inserter.
- * @property {number} [authoringRevision] Counts private writes so the next document save carries them.
+ * @property {Record<string,number>} [ohmylmsImageWidths] Exam image percentages.
+ * @property {number}                questionId           Bank question ID, 0 until the draft is first saved.
+ * @property {string}                uuid                 Question UUID.
+ * @property {string}                delivery             `inline`, `quiz` or `bank`.
+ * @property {number}                [placementId]        Stable answer key for a linked repeat.
+ * @property {number}                [placementMarks]     Marks for this placement only.
+ * @property {string}                [initialType]        Type chosen in the assessment inserter.
+ * @property {number}                [authoringRevision]  Counts private writes so the next document save carries them.
  */
 
 /**
@@ -723,6 +728,13 @@ function LessonChoiceEdit( {
 				</Notice>
 			) }
 			{ paper && (
+				<PaperLayoutTools
+					clientId={ clientId }
+					widths={ attributes.ohmylmsImageWidths }
+					setAttributes={ setAttributes }
+				/>
+			) }
+			{ paper && (
 				<PaperQuestion
 					question={ question }
 					prompt={ questionPrompt( question ) }
@@ -837,6 +849,11 @@ function QuizQuestionReferenceEdit( props ) {
 	if ( attributes.placementId ) {
 		return (
 			<div { ...blockProps }>
+				<PaperLayoutTools
+					clientId={ props.clientId }
+					widths={ attributes.ohmylmsImageWidths }
+					setAttributes={ setAttributes }
+				/>
 				<strong>{ __( 'Repeated question', 'ohmylms' ) }</strong>
 				{ source ? (
 					<button
