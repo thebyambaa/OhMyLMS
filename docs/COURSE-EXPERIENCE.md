@@ -25,13 +25,22 @@ child-oriented lesson content or add narration, rewards or animations.
 ## Editing a Kids course
 
 The Lessons step of a Kids course opens on a **Kids map**, drawn with the same
-styles as the child's map (all steps shown open). Unit names are edited in place;
-each step has controls to rename (lessons), move or detach it. **+** under a unit
-opens a pop-up to create a lesson or quiz, or choose an existing one. A new one
-is placed, the outline draft is saved and its editor opens in a new tab.
+components as the child's map (all steps shown open).
+
+Each chapter is a grid of three columns. Drag a lesson or quiz to a place: a
+step already there swaps with it. **Position sets the order**, left to right and
+then top to bottom, so it also sets the numbers and what unlocks next. The
+chapter menu picks a preset color and step shape; quizzes are always diamonds.
+Empty places offer animated pictures, which only decorate the map. These choices
+are saved with the draft program (`kids`, and each item's `cell`) and reach
+students after publishing.
+
+Hovering a step shows rename (lessons and quizzes), move and detach. **+** under
+a unit opens a pop-up to create a lesson or quiz, or choose an existing one. A
+new one is placed, the outline draft is saved and its editor opens in a new tab.
 **List** switches to the standard outline (skills, unit numbers and
-descriptions). A renamed lesson title is saved at once through WordPress,
-including for published lessons.
+descriptions). A renamed title is saved at once through WordPress, including for
+published lessons and quizzes.
 
 A lesson or quiz opened from the map returns to it after **Save draft**,
 **Publish**/**Save** or Ctrl/Cmd+S. Autosaves do not leave the editor.

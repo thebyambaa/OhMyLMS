@@ -145,6 +145,9 @@ final class CourseOutline {
 					'items'       => array(),
 				);
 			}
+			if ( isset( $item['cell'] ) ) {
+				$row['cell'] = $item['cell'];
+			}
 			$units[ $chapter ]['items'][] = $row;
 			if ( 'practice' === $row['kind'] ) {
 				$skills[ $row['term_id'] ] = $row['level'];
@@ -218,6 +221,7 @@ final class CourseOutline {
 				'links'     => self::links( $course_id ),
 				'summary'   => $summary,
 				'skills'    => $lesson_skills,
+				'kids'      => $program['kids'] ?? array(),
 				'continue'  => self::continue_action( $course, $student, $state, (bool) $enrollment, $summary ),
 			)
 		);
