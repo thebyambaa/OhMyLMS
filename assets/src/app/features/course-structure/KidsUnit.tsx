@@ -3,18 +3,12 @@ import { useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import { Link } from 'react-router-dom';
 import { rememberCourse } from '../../lib/courseReturn';
-import type { ResourceType } from './api';
+import { openEditor } from './kidsEditor';
 import type { Activity, Unit } from './model';
-import { QuickAdd } from './QuickAdd';
 import { unitKey } from './reorder';
 import { dragStyle, type DragState, type useDragMove } from './useDragMove';
 
 import './KidsUnit.css';
-
-const EDIT_ROUTES: Record< string, string > = {
-	quiz: '/quizzes/',
-	assignment: '/assignments/',
-};
 
 /**
  * One lesson or other activity as a step on the map.
@@ -67,7 +61,9 @@ function KidsStep( {
 	const [ saving, setSaving ] = useState( false );
 	const name = item.name || String( item.content_id );
 	const index = items.indexOf( item );
-	const route = EDIT_ROUTES[ item.type ];
+	// Lessons and quizzes are written in the block editor; assignments keep their own screen.
+	const written = 'lesson' === item.type || 'quiz' === item.type;
+	const route = 'assignment' === item.type ? '/assignments/' : null;
 	const editLabel = sprintf(
 		/* translators: %s: activity name. */
 		__( 'Edit %s', 'ohmylms' ),
@@ -87,67 +83,50 @@ function KidsStep( {
 		setSaving( false );
 	}
 
+	const face = (
+		<>
+			<span className="oml-kids-node" aria-hidden="true">
+				{ number }
+			</span>
+			<span className="oml-kids-step-title">{ name }</span>
+		</>
+	);
 	return (
 		<li
-			className="oml-kids-builder-step"
+			className="oml-kids-step is-ready"
 			data-oml-drop={ item.id }
 			tabIndex={ -1 }
 			style={ dragStyle( drag, item.id ) }
 		>
-			<span
-				className="oml-kids-builder-node"
-				aria-hidden="true"
-				title={ __( 'Drag to reorder', 'ohmylms' ) }
-				{ ...handle( item.id ) }
-			>
-				{ number }
-			</span>
-			{ null === title ? (
-				<span className="oml-kids-builder-name">
-					{ 'lesson' === item.type && (
-						<a
-							href={ `post.php?post=${
-								item.content_id
-							}&action=edit&ohmylms_return=${ encodeURIComponent(
-								`/course-edit/${ course }/outline`
-							) }` }
-							aria-label={ editLabel }
-						>
-							{ name }
-						</a>
-					) }
-					{ route && (
-						<Link
-							to={ `${ route }${ item.content_id }` }
-							aria-label={ editLabel }
-							onClick={ () =>
-								rememberCourse(
-									course,
-									item.type,
-									item.content_id
-								)
-							}
-						>
-							{ name }
-						</Link>
-					) }
-					{ 'lesson' !== item.type && ! route && name }
-					{ 'lesson' === item.type && (
-						<Button
-							size="small"
-							icon="edit"
-							label={ sprintf(
-								/* translators: %s: activity name. */
-								__( 'Rename %s', 'ohmylms' ),
-								name
-							) }
-							onClick={ () => setTitle( name ) }
-						/>
-					) }
-				</span>
-			) : (
+			{ written && (
+				<a
+					href={ openEditor.url( item.content_id, course ) }
+					aria-label={ editLabel }
+					onClick={ ( event ) => {
+						event.preventDefault();
+						openEditor.open(
+							openEditor.url( item.content_id, course )
+						);
+					} }
+				>
+					{ face }
+				</a>
+			) }
+			{ route && (
+				<Link
+					to={ `${ route }${ item.content_id }` }
+					aria-label={ editLabel }
+					onClick={ () =>
+						rememberCourse( course, item.type, item.content_id )
+					}
+				>
+					{ face }
+				</Link>
+			) }
+			{ ! written && ! route && <div>{ face }</div> }
+			{ null !== title && (
 				<form
-					className="oml-kids-builder-name"
+					className="oml-kids-builder-rename"
 					onSubmit={ ( event ) => {
 						event.preventDefault();
 						void rename();
@@ -179,6 +158,26 @@ function KidsStep( {
 				</form>
 			) }
 			<span className="oml-kids-builder-tools">
+				<span
+					className="oml-kids-builder-grip"
+					aria-hidden="true"
+					title={ __( 'Drag to reorder', 'ohmylms' ) }
+					{ ...handle( item.id ) }
+				>
+					⠿
+				</span>
+				{ 'lesson' === item.type && (
+					<Button
+						size="small"
+						icon="edit"
+						label={ sprintf(
+							/* translators: %s: activity name. */
+							__( 'Rename %s', 'ohmylms' ),
+							name
+						) }
+						onClick={ () => setTitle( name ) }
+					/>
+				) }
 				{ units.length > 1 && (
 					<SelectControl< string >
 						__nextHasNoMarginBottom
@@ -257,8 +256,7 @@ function KidsStep( {
  * @param props.onChange  Changes unit fields in the draft.
  * @param props.onReorder Moves a unit or step.
  * @param props.onRename  Saves a new lesson title.
- * @param props.onAdd     Opens the picker for existing resources.
- * @param props.onCreated Places a draft that Quick add just created.
+ * @param props.onAdd     Opens the Add pop-up for this unit.
  * @param props.onDelete  Asks to delete the unit.
  * @param props.onDetach  Asks to take a step out of the course.
  */
@@ -274,7 +272,6 @@ export function KidsUnit( {
 	onReorder,
 	onRename,
 	onAdd,
-	onCreated,
 	onDelete,
 	onDetach,
 }: {
@@ -293,17 +290,17 @@ export function KidsUnit( {
 		control: string
 	) => void;
 	onRename: ( item: Activity, title: string ) => Promise< boolean >;
-	onAdd: ( type: ResourceType ) => void;
-	onCreated: (
-		type: ResourceType,
-		resource: { id: number; title: string }
-	) => void;
+	onAdd: () => void;
 	onDelete: () => void;
 	onDetach: ( item: Activity ) => void;
 } ) {
 	const key = unitKey( unit.id );
 	const at = units.indexOf( unit );
-	const unitName = unit.title.trim() || __( 'New unit', 'ohmylms' );
+	// The server names a course's first unit "Untitled"; show it as unnamed until the author names it.
+	const unnamed = [ '', 'Untitled', __( 'Untitled', 'ohmylms' ) ].includes(
+		unit.title.trim()
+	);
+	const unitName = unnamed ? __( 'New unit', 'ohmylms' ) : unit.title;
 	const neighbour = ( offset: number ) =>
 		onReorder(
 			key,
@@ -313,7 +310,7 @@ export function KidsUnit( {
 		);
 	return (
 		<section
-			className="oml-kids-builder-unit"
+			className="oml-kids-unit"
 			aria-label={ unitName }
 			data-oml-drop={ key }
 			tabIndex={ -1 }
@@ -332,7 +329,7 @@ export function KidsUnit( {
 					type="text"
 					aria-label={ __( 'Unit title', 'ohmylms' ) }
 					placeholder={ __( 'Name this unit', 'ohmylms' ) }
-					value={ unit.title }
+					value={ unnamed ? '' : unit.title }
 					onChange={ ( event ) =>
 						onChange( { title: event.target.value } )
 					}
@@ -361,7 +358,7 @@ export function KidsUnit( {
 					onClick={ onDelete }
 				/>
 			</header>
-			<ol className="oml-kids-builder-path">
+			<ol className="oml-kids-path">
 				{ items.map( ( item, index ) => (
 					<KidsStep
 						key={ item.id }
@@ -379,26 +376,17 @@ export function KidsUnit( {
 					/>
 				) ) }
 			</ol>
-			<QuickAdd unitName={ unitName } onCreated={ onCreated } />
-			<div className="oml-kids-builder-existing">
-				<span>{ __( 'Or add existing:', 'ohmylms' ) }</span>
+			<div className="oml-kids-builder-add">
 				<Button
-					size="small"
-					variant="tertiary"
-					icon="plus"
-					aria-label={ __( 'Attach lesson to unit', 'ohmylms' ) }
-					onClick={ () => onAdd( 'lesson' ) }
+					className="oml-kids-builder-plus"
+					label={ sprintf(
+						/* translators: %s: unit name. */
+						__( 'Add a lesson or quiz to %s', 'ohmylms' ),
+						unitName
+					) }
+					onClick={ onAdd }
 				>
-					{ __( 'Lesson', 'ohmylms' ) }
-				</Button>
-				<Button
-					size="small"
-					variant="tertiary"
-					icon="plus"
-					aria-label={ __( 'Add quiz to unit', 'ohmylms' ) }
-					onClick={ () => onAdd( 'quiz' ) }
-				>
-					{ __( 'Quiz', 'ohmylms' ) }
+					+
 				</Button>
 			</div>
 		</section>

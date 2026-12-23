@@ -24,11 +24,17 @@ child-oriented lesson content or add narration, rewards or animations.
 
 ## Editing a Kids course
 
-The Lessons step of a Kids course opens on a **Kids map**: unit names are edited in
-place, lessons are numbered steps that can be added, renamed, moved or detached,
-and **List** switches to the standard outline (skills, unit numbers and
-descriptions). Order and unit names are saved with the outline draft. A renamed
-lesson title is saved at once through WordPress, including for published lessons.
+The Lessons step of a Kids course opens on a **Kids map**, drawn with the same
+styles as the child's map (all steps shown open). Unit names are edited in place;
+each step has controls to rename (lessons), move or detach it. **+** under a unit
+opens a pop-up to create a lesson or quiz, or choose an existing one. A new one
+is placed, the outline draft is saved and its editor opens in a new tab.
+**List** switches to the standard outline (skills, unit numbers and
+descriptions). A renamed lesson title is saved at once through WordPress,
+including for published lessons.
+
+A lesson or quiz opened from the map returns to it after **Save draft**,
+**Publish**/**Save** or Ctrl/Cmd+S. Autosaves do not leave the editor.
 
 A lesson of a Kids course opens in the block editor with the Kids title banner,
 card, text size and section headings. Only the editor's appearance changes.

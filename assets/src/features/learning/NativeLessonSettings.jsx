@@ -3,6 +3,7 @@ import { LibraryPreview, searchBank } from '../question-bank/public.mjs';
 import { QuestionLivePreview } from '../question-editor/public-ui.mjs';
 import './NativeSkillConnections';
 import './NativeAutoSave';
+import './NativeKidsReturn';
 import './nativeAuthoringBootstrap';
 // Before the question blocks register, so they also receive the paper span attribute.
 import './paperRegistration.mjs';

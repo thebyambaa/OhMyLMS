@@ -8,12 +8,16 @@ import { isCourseEditorStep } from '../../routing/links';
 import { normalizeApiError, type ApiError } from '../../lib/api';
 
 import {
+	createResource,
 	deleteUnit,
 	readOutline,
 	renameLesson,
 	saveOutline,
 	type ResourceType,
 } from './api';
+import { KidsAddDialog, type KidsKind } from './KidsAddDialog';
+import { openEditor, SAVED_KEY } from './kidsEditor';
+import { KidsHeading } from './KidsHeading';
 import { KidsUnit } from './KidsUnit';
 import { ResourcePicker } from './ResourcePicker';
 import { UnitEditor } from './UnitEditor';
@@ -52,15 +56,18 @@ function contentLibrary(): readonly { path: string; label: string }[] {
  * (for example from the assignment editor) opens it on that resource's placement.
  *
  * @param root0
- * @param root0.id   Course ID.
- * @param root0.kids Whether the course uses Kids mode, which adds the map editor.
+ * @param root0.id    Course ID.
+ * @param root0.kids  Whether the course uses Kids mode, which adds the map editor.
+ * @param root0.title Course title, shown at the top of the map.
  */
 export function CourseOutline( {
 	id,
 	kids = false,
+	title = '',
 }: {
 	id: number;
 	kids?: boolean;
+	title?: string;
 } ) {
 	const load = useCallback(
 		( signal: AbortSignal ) => readOutline( id, signal ),
@@ -106,6 +113,7 @@ export function CourseOutline( {
 					reload={ request.retry }
 					opening={ params.get( 'focus' ) ?? '' }
 					kids={ kids }
+					title={ title }
 				/>
 			) }
 		</>
@@ -118,6 +126,44 @@ function snapshot( outline: Outline ) {
 		units: outline.units,
 		program: outline.program,
 	} );
+}
+
+/**
+ * The outline with resources added at the end of a unit.
+ *
+ * @param outline   Outline.
+ * @param unit      Unit ID.
+ * @param type      Resource type.
+ * @param resources Resources to place.
+ */
+function withPlaced(
+	outline: Outline,
+	unit: Unit[ 'id' ],
+	type: ResourceType,
+	resources: ReadonlyArray< { id: number; title: string } >
+): Outline {
+	return {
+		...outline,
+		program: {
+			...outline.program,
+			items: resources.reduce( ( items, resource ) => {
+				const item: Activity = {
+					id: newId(),
+					type,
+					content_id: resource.id,
+					chapter_id: 0,
+					required: true,
+					name: resource.title,
+				};
+				return placeActivity(
+					[ ...items, item ],
+					item.id,
+					unit,
+					Infinity
+				);
+			}, outline.program.items ),
+		},
+	};
 }
 
 /** Conflicts that are not stale reads: a busy lock, or a unit the server refuses to delete. */
@@ -141,10 +187,12 @@ export function OutlineWorkspace( {
 	reload,
 	opening = '',
 	kids = false,
+	title = '',
 }: {
 	initial: Outline;
 	reload: () => void;
 	kids?: boolean;
+	title?: string;
 	/** `<type>:<content id>` of a placement to open the outline on. */
 	opening?: string;
 } ) {
@@ -466,28 +514,7 @@ export function OutlineWorkspace( {
 			return;
 		}
 		setMessage( '' );
-		setDraft( ( current ) => ( {
-			...current,
-			program: {
-				...current.program,
-				items: fresh.reduce( ( items, resource ) => {
-					const item: Activity = {
-						id: newId(),
-						type,
-						content_id: resource.id,
-						chapter_id: 0,
-						required: true,
-						name: resource.title,
-					};
-					return placeActivity(
-						[ ...items, item ],
-						item.id,
-						unit,
-						Infinity
-					);
-				}, current.program.items ),
-			},
-		} ) );
+		setDraft( ( current ) => withPlaced( current, unit, type, fresh ) );
 	}
 	function add( resource: { id: number; title: string } ) {
 		if ( ! picker ) {
@@ -508,37 +535,127 @@ export function OutlineWorkspace( {
 		place( unit, type, resources );
 	}
 	/**
+	 * Show a title that is already saved, without marking the draft changed.
+	 *
+	 * @param type    Activity type.
+	 * @param content Lesson or quiz ID.
+	 * @param name    New title.
+	 */
+	const applyName = useCallback(
+		( type: string, content: number, name: string ) => {
+			const named = < T extends Pick< Outline, 'program' > >(
+				outline: T
+			): T => ( {
+				...outline,
+				program: {
+					...outline.program,
+					items: outline.program.items.map( ( row ) =>
+						type === row.type && row.content_id === content
+							? { ...row, name }
+							: row
+					),
+				},
+			} );
+			setDraft( named );
+			setSaved( ( current ) =>
+				JSON.stringify( named( JSON.parse( current ) ) )
+			);
+		},
+		[]
+	);
+	// The block editor tab reports the saved title, so the map follows without a reload.
+	useEffect( () => {
+		const heard = ( event: StorageEvent ) => {
+			if ( SAVED_KEY !== event.key || ! event.newValue ) {
+				return;
+			}
+			try {
+				const post = JSON.parse( event.newValue );
+				const type = 'ohmylms-quiz' === post.type ? 'quiz' : 'lesson';
+				if ( post.id && post.title ) {
+					applyName( type, post.id, post.title );
+				}
+			} catch {
+				// A message this page cannot read changes nothing.
+			}
+		};
+		window.addEventListener( 'storage', heard );
+		return () => window.removeEventListener( 'storage', heard );
+	}, [ applyName ] );
+	const latest = useRef( draft );
+	latest.current = draft;
+	const [ adding, setAdding ] = useState< Unit | null >( null );
+	const [ addError, setAddError ] = useState( '' );
+	const [ creating, setCreating ] = useState( false );
+	/**
+	 * Create a lesson or quiz from the map, place and save it, then write it in a new tab.
+	 *
+	 * @param type Resource type.
+	 * @param name Title.
+	 */
+	async function createStep( type: KidsKind, name: string ) {
+		if ( ! adding ) {
+			return;
+		}
+		// Opened during the click, before any waiting, so the browser does not block it.
+		const tab = openEditor.open( '' );
+		setCreating( true );
+		setAddError( '' );
+		let resource: { id: number; title: string };
+		try {
+			resource = await createResource( type, name, undefined, newId() );
+		} catch ( failure ) {
+			tab?.close();
+			setAddError( normalizeApiError( failure ).message );
+			setCreating( false );
+			return;
+		}
+		const next = withPlaced( latest.current, adding.id, type, [
+			resource,
+		] );
+		setDraft( next );
+		setAdding( null );
+		setCreating( false );
+		try {
+			const payload = savePayload( next );
+			await write(
+				( signal ) => saveOutline( next, payload, signal ),
+				__(
+					'Draft saved. Students see it after you publish.',
+					'ohmylms'
+				)
+			);
+		} catch ( failure ) {
+			setError( normalizeApiError( failure ).message );
+		}
+		const url = openEditor.url( resource.id, next.course_id );
+		if ( tab ) {
+			tab.location.href = url;
+		} else {
+			setError(
+				__(
+					'Your browser blocked the new tab. Select the new step on the map to open its editor.',
+					'ohmylms'
+				)
+			);
+		}
+	}
+	/**
 	 * Save a lesson's title at once and show it in the outline without marking the draft changed.
 	 *
-	 * @param item  Lesson placement.
-	 * @param title New title.
+	 * @param item Lesson placement.
+	 * @param name New title.
 	 * @return Whether it was saved.
 	 */
-	async function rename( item: Activity, title: string ) {
+	async function rename( item: Activity, name: string ) {
 		setError( '' );
 		try {
-			await renameLesson( item.content_id, title );
+			await renameLesson( item.content_id, name );
 		} catch ( failure ) {
 			setError( normalizeApiError( failure ).message );
 			return false;
 		}
-		const named = < T extends Pick< Outline, 'program' > >(
-			outline: T
-		): T => ( {
-			...outline,
-			program: {
-				...outline.program,
-				items: outline.program.items.map( ( row ) =>
-					'lesson' === row.type && row.content_id === item.content_id
-						? { ...row, name: title }
-						: row
-				),
-			},
-		} );
-		setDraft( named );
-		setSaved( ( current ) =>
-			JSON.stringify( named( JSON.parse( current ) ) )
-		);
+		applyName( 'lesson', item.content_id, name );
 		setMessage( __( 'Lesson title saved.', 'ohmylms' ) );
 		return true;
 	}
@@ -659,18 +776,20 @@ export function OutlineWorkspace( {
 				}` }
 			>
 				<div className="oml-editor-main">
-					<div className="oml-outline-skills-toggle" hidden={ map }>
-						<Button
-							size="small"
-							variant="tertiary"
-							aria-expanded={ showSkills }
-							onClick={ () => setShowSkills( ! showSkills ) }
-						>
-							{ showSkills
-								? __( 'Hide skills', 'ohmylms' )
-								: __( 'Connect skills', 'ohmylms' ) }
-						</Button>
-					</div>
+					{ ! map && (
+						<div className="oml-outline-skills-toggle">
+							<Button
+								size="small"
+								variant="tertiary"
+								aria-expanded={ showSkills }
+								onClick={ () => setShowSkills( ! showSkills ) }
+							>
+								{ showSkills
+									? __( 'Hide skills', 'ohmylms' )
+									: __( 'Connect skills', 'ohmylms' ) }
+							</Button>
+						</div>
+					) }
 					<p className="oml-editor-hint">
 						{ map
 							? __(
@@ -682,7 +801,12 @@ export function OutlineWorkspace( {
 									'ohmylms'
 								) }
 					</p>
-					<fieldset className="oml-outline-units" disabled={ busy }>
+					<fieldset
+						className={ `oml-outline-units${
+							map ? ' oml-kids-map' : ''
+						}` }
+						disabled={ busy }
+					>
 						<legend className="screen-reader-text">
 							{ __( 'Units and activities', 'ohmylms' ) }
 						</legend>
@@ -715,6 +839,20 @@ export function OutlineWorkspace( {
 									{ __( 'Collapse all', 'ohmylms' ) }
 								</Button>
 							</div>
+						) }
+						{ map && (
+							<KidsHeading
+								title={ title }
+								total={ draft.units.reduce(
+									( total, unit ) =>
+										total + inUnit( unit ).length,
+									0
+								) }
+								first={
+									draft.units.flatMap( inUnit )[ 0 ]?.name ??
+									''
+								}
+							/>
 						) }
 						{ map &&
 							draft.units.map( ( unit, at ) => (
@@ -749,12 +887,10 @@ export function OutlineWorkspace( {
 									}
 									onReorder={ reorder }
 									onRename={ rename }
-									onAdd={ ( type ) =>
-										setPicker( { unit: unit.id, type } )
-									}
-									onCreated={ ( type, resource ) =>
-										place( unit.id, type, [ resource ] )
-									}
+									onAdd={ () => {
+										setAddError( '' );
+										setAdding( unit );
+									} }
 									onDelete={ () => setDeleting( unit ) }
 									onDetach={ setDetach }
 								/>
@@ -888,7 +1024,7 @@ export function OutlineWorkspace( {
 						</section>
 					) }
 				</div>
-				<div hidden={ map }>
+				{ ! map && (
 					<SkillPlan
 						course={ draft.course_id }
 						selection={ selection }
@@ -899,9 +1035,22 @@ export function OutlineWorkspace( {
 						onTopics={ setUnitTopics }
 						unitOf={ unitOf }
 					/>
-				</div>
+				) }
 			</div>
 
+			{ adding && (
+				<KidsAddDialog
+					unitName={ adding.title || __( 'New unit', 'ohmylms' ) }
+					error={ addError }
+					busy={ creating }
+					onCreate={ createStep }
+					onExisting={ ( type ) => {
+						setPicker( { unit: adding.id, type } );
+						setAdding( null );
+					} }
+					onClose={ () => setAdding( null ) }
+				/>
+			) }
 			{ picker && (
 				<ResourcePicker
 					course={ draft.course_id }

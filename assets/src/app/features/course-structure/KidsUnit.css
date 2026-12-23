@@ -1,98 +1,69 @@
-/* Kids mode course map editor; colors follow the learner map using the site's theme tokens. */
-.ohmylms-app .oml-kids-builder-unit {
-	margin-bottom: var(--oml-space-3);
-	padding: var(--oml-space-3);
-	border: 3px solid var(--oml-border);
-	border-radius: var(--oml-radius-card);
-}
-
+/* Editing controls only: the map itself is drawn by assets/css/learner-journey.css, as the child sees it. */
 .ohmylms-app .oml-kids-builder-header {
 	display: flex;
 	align-items: center;
-	gap: var(--oml-space-2);
+	justify-content: center;
+	gap: var(--oml-space-1);
 }
 
 .ohmylms-app .oml-kids-builder-header input {
-	flex: 1;
 	min-width: 0;
-	border-radius: var(--oml-radius-pill);
-	font-size: 18px;
-	font-weight: 700;
+	border-color: transparent;
+	background: transparent;
+	font-size: 24px;
+	font-weight: 600;
 	text-align: center;
 }
 
-.ohmylms-app .oml-kids-builder-grip,
-.ohmylms-app .oml-kids-builder-node {
+.ohmylms-app .oml-kids-builder-header input:is(:hover, :focus) {
+	border-color: var(--oml-border);
+}
+
+.ohmylms-app .oml-kids-builder-grip {
 	cursor: grab;
 	touch-action: none;
 }
 
-.ohmylms-app .oml-kids-builder-path {
-	margin: var(--oml-space-3) 0;
-	padding: 0;
-	list-style: none;
-}
-
-.ohmylms-app .oml-kids-builder-step {
-	--oml-kids-color: var(--oml-primary);
-
+.ohmylms-app .oml-kids-builder-tools {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: var(--oml-space-2);
-	width: min(100%, 560px);
-	margin: 0 auto var(--oml-space-3);
-}
-
-.ohmylms-app .oml-kids-builder-step:nth-child(3n + 2) {
-	--oml-kids-color: var(--oml-warning);
-
-	transform: translateX(5%);
-}
-
-.ohmylms-app .oml-kids-builder-step:nth-child(3n) {
-	--oml-kids-color: var(--oml-success);
-
-	transform: translateX(-5%);
-}
-
-.ohmylms-app .oml-kids-builder-node {
-	display: grid;
-	flex: none;
-	place-items: center;
-	width: 56px;
-	height: 56px;
-	border-radius: 50%;
-	background: var(--oml-kids-color);
-	box-shadow: 0 5px 0
-		color-mix(in srgb, var(--oml-kids-color) 65%, var(--oml-heading));
-	color: var(--oml-on-primary);
-	font-size: 22px;
-	font-weight: 800;
-}
-
-.ohmylms-app .oml-kids-builder-name {
-	display: flex;
-	flex: 1;
-	align-items: center;
-	gap: var(--oml-space-2);
-	min-width: 0;
-	font-size: 16px;
-	font-weight: 600;
-}
-
-.ohmylms-app .oml-kids-builder-name input {
-	flex: 1;
-	min-width: 0;
-}
-
-.ohmylms-app .oml-kids-builder-tools,
-.ohmylms-app .oml-kids-builder-existing {
-	display: flex;
-	align-items: center;
+	justify-content: center;
 	gap: var(--oml-space-1);
 }
 
-.ohmylms-app .oml-kids-builder-existing {
+.ohmylms-app .oml-kids-builder-rename {
+	display: flex;
+	gap: var(--oml-space-1);
+}
+
+.ohmylms-app .oml-kids-builder-add {
+	display: flex;
 	justify-content: center;
+}
+
+.ohmylms-app .oml-kids-builder-plus {
+	justify-content: center;
+	width: 72px;
+	height: 72px;
+	border: 4px dashed var(--oml-border);
+	border-radius: var(--oml-radius-pill);
+	font-size: 36px;
+}
+
+.oml-kids-add-kinds,
+.oml-kids-add-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--oml-space-3);
+	margin-bottom: var(--oml-space-3);
+}
+
+.ohmylms-app .oml-kids-step .oml-kids-builder-tools {
+	opacity: 0.45;
+}
+
+.ohmylms-app .oml-kids-step:is(:hover, :focus-within) .oml-kids-builder-tools {
+	opacity: 1;
 }

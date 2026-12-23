@@ -107,3 +107,37 @@ it( 'keeps the title box open with the reason when renaming fails', async () => 
 		screen.getByRole( 'textbox', { name: 'Lesson title' } )
 	).toHaveValue( `${ lesson.name } 2` );
 } );
+
+it( 'creates a step from the pop-up, saves it and writes it in a new tab', async () => {
+	const user = userEvent.setup();
+	const tab = { location: { href: '' }, close: vi.fn() };
+	const opened = vi
+		.spyOn( window, 'open' )
+		.mockReturnValue( tab as unknown as Window );
+	vi.mocked( api.createResource ).mockResolvedValue( {
+		id: 77,
+		title: 'Triangles',
+	} );
+	vi.mocked( api.saveOutline ).mockResolvedValue( outline );
+	open( true );
+	await user.click(
+		screen.getAllByRole( 'button', {
+			name: /^Add a lesson or quiz to/,
+		} )[ 0 ]!
+	);
+	await user.click( screen.getByRole( 'button', { name: 'Quiz' } ) );
+	await user.type(
+		screen.getByRole( 'textbox', { name: 'Title' } ),
+		'Triangles{Enter}'
+	);
+	await waitFor( () =>
+		expect( tab.location.href ).toContain( 'post=77&action=edit' )
+	);
+	expect( tab.location.href ).toContain( 'ohmylms_close=map' );
+	expect( opened ).toHaveBeenCalledWith( '', '_blank' );
+	expect( vi.mocked( api.createResource ).mock.calls[ 0 ]![ 0 ] ).toBe(
+		'quiz'
+	);
+	expect( api.saveOutline ).toHaveBeenCalledOnce();
+	opened.mockRestore();
+} );
