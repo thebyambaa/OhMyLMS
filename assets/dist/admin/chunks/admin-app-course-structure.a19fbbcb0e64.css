@@ -97,7 +97,7 @@
 	min-width: 72px;
 	height: 72px;
 	border: 4px dashed var(--oml-border);
-	border-radius: var(--oml-radius-pill);
+	border-radius: 50%;
 	font-size: 36px;
 }
 
@@ -344,4 +344,4 @@ body.oml-builder-fullscreen .oml-outline-actions {
 }
 
 
-/*# sourceMappingURL=admin-app-course-structure.db9dfb24e673.css.map*/
+/*# sourceMappingURL=admin-app-course-structure.a19fbbcb0e64.css.map*/
