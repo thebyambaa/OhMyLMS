@@ -1,0 +1,528 @@
+.oml-arcade-block {
+	--oml-st-bg: #0e1a2b;
+	--oml-st-panel: #16273d;
+	--oml-st-line: #2a4262;
+	--oml-st-fg: #eaf0f8;
+	--oml-st-mute: #8fa5c0;
+	--oml-st-accent: #ffc233;
+	--oml-st-good: #4bd68a;
+	--oml-st-bad: #ff6e6e;
+	--oml-f1: #ff8f5a;
+	--oml-f2: #5bc7f0;
+	--oml-f3: #b79cff;
+	--oml-f4: #6ee0a8;
+	--oml-rule: #d2dcd7;
+	--oml-surface: #fff;
+	--oml-ink: #12231f;
+	--oml-ink2: #4a5f59;
+	--oml-accent: #0b7a66;
+
+	/* The layout follows the block's own width: themes often give content a narrow column. */
+	container-type: inline-size;
+	box-sizing: border-box;
+	max-width: 1100px;
+	margin: 1.5em auto;
+	color: var(--oml-ink);
+}
+
+.oml-arcade-block *,
+.oml-arcade-block *::before,
+.oml-arcade-block *::after {
+	box-sizing: border-box;
+}
+
+.oml-arcade-block [hidden] {
+	display: none !important;
+}
+
+.oml-arc-head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+	align-items: flex-end;
+	justify-content: space-between;
+	padding-bottom: 12px;
+}
+
+.oml-arc-title {
+	margin: 0;
+	font-size: 1.4em;
+}
+
+.oml-arc-desc {
+	margin: 2px 0 0;
+	color: var(--oml-ink2);
+	max-width: 52ch;
+}
+
+.oml-arc-opts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	align-items: center;
+}
+
+.oml-arc-opts select {
+	min-height: 40px;
+	padding: 4px 8px;
+}
+
+.oml-arc-chip {
+	padding: 6px 12px;
+	border-radius: 999px;
+	background: #e1eae6;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.oml-arc-chip.low {
+	background: #ffd9d9;
+}
+
+.oml-arc-body {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 280px;
+	gap: 20px;
+	align-items: start;
+}
+
+.oml-arc-body.single {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.oml-arc-screen {
+	position: relative;
+	overflow: hidden;
+	border-radius: 16px;
+	background: var(--oml-st-bg);
+	border: 1px solid var(--oml-st-line);
+	aspect-ratio: 8 / 5;
+}
+
+.oml-arc-screen canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+	touch-action: none;
+	user-select: none;
+	-webkit-user-select: none;
+}
+
+.oml-arc-ov {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: safe center;
+	gap: 10px;
+	padding: 16px;
+	text-align: center;
+	overflow: auto;
+	background: rgba(14, 26, 43, 0.92);
+	color: var(--oml-st-fg);
+}
+
+.oml-arc-ov.rev {
+	background: transparent;
+	justify-content: flex-start;
+	padding-top: 64px;
+	pointer-events: none;
+}
+
+.oml-arc-ov h4 {
+	margin: 0;
+	font-size: clamp(20px, 4vw, 28px);
+	color: var(--oml-st-fg);
+}
+
+.oml-arc-ov p {
+	margin: 0;
+	color: var(--oml-st-mute);
+	max-width: 46ch;
+	font-size: 14px;
+}
+
+.oml-arc-ov .card {
+	width: min(100%, 460px);
+	padding: 12px 14px;
+	border-radius: 12px;
+	background: var(--oml-st-panel);
+	border: 1px solid var(--oml-st-line);
+	display: grid;
+	gap: 10px;
+}
+
+.oml-arc-ov.rev .card {
+	pointer-events: auto;
+	box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+.oml-arc-ov .goal,
+.oml-arc-ov .rq,
+.oml-arc-ov .ra,
+.oml-arc-ov .note,
+.oml-arc-ov .weak {
+	color: var(--oml-st-fg);
+	max-width: none;
+}
+
+.oml-arc-ov .goal {
+	font-weight: 600;
+	text-align: left;
+}
+
+.oml-arc-ov .touch {
+	text-align: left;
+	font-size: 12px;
+	max-width: none;
+}
+
+.oml-arc-ov .ra b {
+	color: var(--oml-st-accent);
+}
+
+.oml-arc-ov .ra b.no {
+	color: var(--oml-st-bad);
+}
+
+.oml-arc-ov .verdict {
+	font-weight: 700;
+	font-size: 24px;
+	max-width: none;
+}
+
+.oml-arc-ov .verdict.good {
+	color: var(--oml-st-good);
+}
+
+.oml-arc-ov .verdict.bad {
+	color: var(--oml-st-bad);
+}
+
+.oml-arc-ov .stats {
+	display: flex;
+	gap: 22px;
+}
+
+.oml-arc-ov .stats div {
+	display: grid;
+}
+
+.oml-arc-ov .stats b {
+	font-size: 28px;
+	color: var(--oml-st-accent);
+}
+
+.oml-arc-ov .stats span {
+	font-size: 12px;
+	color: var(--oml-st-mute);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+}
+
+.oml-arc-btn {
+	display: inline-block;
+	border: 2px solid var(--oml-st-accent);
+	background: var(--oml-st-accent);
+	color: #14120a;
+	font-weight: 700;
+	font-size: 16px;
+	padding: 10px 22px;
+	border-radius: 10px;
+	min-height: 44px;
+	cursor: pointer;
+	text-decoration: none;
+}
+
+.oml-arc-btn.ghost {
+	background: transparent;
+	color: var(--oml-st-fg);
+	border-color: var(--oml-st-line);
+}
+
+.oml-arc-hint {
+	font-weight: 500;
+	font-size: 12px;
+	opacity: 0.7;
+}
+
+.oml-arc-kl {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 6px;
+}
+
+.oml-arc-kl li {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	text-align: left;
+}
+
+.oml-arc-kcs {
+	display: inline-flex;
+	gap: 4px;
+	flex: none;
+}
+
+.oml-arc-kc {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 30px;
+	height: 30px;
+	padding: 0 6px;
+	border-radius: 7px;
+	border: 1px solid var(--oml-rule);
+	border-bottom-width: 3px;
+	background: var(--oml-surface);
+	color: var(--oml-ink);
+	font-weight: 700;
+	font-size: 14px;
+}
+
+.oml-arc-kc.wide {
+	min-width: 58px;
+}
+
+.oml-arc-ov .oml-arc-kc {
+	background: var(--oml-st-bg);
+	border-color: var(--oml-st-line);
+	color: var(--oml-st-accent);
+}
+
+.oml-arc-kt {
+	font-size: 14px;
+}
+
+.oml-arc-ov .oml-arc-kt {
+	color: var(--oml-st-fg);
+	font-size: 13px;
+}
+
+.oml-arc-pad {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	margin-top: 12px;
+}
+
+.oml-arc-pad button {
+	min-width: 48px;
+	min-height: 48px;
+	padding: 0 14px;
+	border-radius: 12px;
+	border: 1px solid var(--oml-rule);
+	background: var(--oml-surface);
+	color: var(--oml-ink);
+	font-weight: 700;
+	font-size: 18px;
+	touch-action: none;
+	user-select: none;
+	-webkit-user-select: none;
+	cursor: pointer;
+}
+
+.oml-arc-pad button.on {
+	background: var(--oml-accent);
+	color: #fff;
+}
+
+.oml-arc-pad .act {
+	min-width: 92px;
+	margin-left: auto;
+	font-size: 15px;
+}
+
+.oml-arc-how {
+	margin-top: 12px;
+	padding: 10px 12px;
+	border: 1px solid var(--oml-rule);
+	border-radius: 12px;
+	background: var(--oml-surface);
+}
+
+.oml-arc-howh {
+	margin-bottom: 8px;
+	font-size: 12px;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	font-weight: 600;
+	color: var(--oml-ink2);
+}
+
+.oml-arc-picker h4 {
+	margin: 0 0 8px;
+}
+
+.oml-arc-picker ul {
+	list-style: none;
+	margin: 0;
+	padding: 0 4px 0 0;
+	display: grid;
+	gap: 6px;
+	max-height: 640px;
+	overflow: auto;
+}
+
+.oml-arc-game {
+	width: 100%;
+	text-align: left;
+	display: grid;
+	grid-template-columns: 26px minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 10px;
+	border-radius: 10px;
+	border: 1px solid var(--oml-rule);
+	background: var(--oml-surface);
+	color: var(--oml-ink);
+	cursor: pointer;
+}
+
+.oml-arc-game[aria-pressed="true"] {
+	border-color: var(--oml-accent);
+	box-shadow: inset 0 0 0 2px var(--oml-accent);
+}
+
+.oml-arc-game .n {
+	font-weight: 700;
+	color: var(--oml-ink2);
+}
+
+.oml-arc-game .nm {
+	font-weight: 600;
+	font-size: 14px;
+}
+
+.oml-arc-game .gr {
+	font-size: 12px;
+	color: var(--oml-ink2);
+	white-space: nowrap;
+}
+
+.oml-arc-sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.oml-arcade-block :focus-visible {
+	outline: 3px solid var(--oml-accent);
+	outline-offset: 2px;
+}
+
+@container (max-width: 860px) {
+
+	.oml-arc-body {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.oml-arc-picker ul {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		max-height: none;
+	}
+
+	.oml-arc-game .gr {
+		display: none;
+	}
+}
+
+@container (max-width: 640px) {
+
+	.oml-arc-ov {
+		gap: 6px;
+		padding: 10px;
+	}
+
+	.oml-arc-ov .touch,
+	.oml-arc-ov .oml-arc-kl {
+		display: none;
+	}
+
+	.oml-arc-ov .oml-arc-btn {
+		padding: 6px 14px;
+		min-height: 36px;
+		font-size: 14px;
+	}
+}
+
+@container (max-width: 480px) {
+
+	.oml-arc-picker ul {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* LaTeX labels over the canvas. */
+.oml-arc-labels {
+	position: absolute;
+	inset: 0 auto auto 0;
+	width: 640px;
+	height: 400px;
+	overflow: hidden;
+	transform-origin: 0 0;
+	pointer-events: none;
+}
+
+.oml-arc-label {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: max-content;
+	font-weight: 700;
+	line-height: 1.2;
+	text-align: center;
+	white-space: normal;
+}
+
+.oml-arcade-block math-field {
+	display: inline-block;
+	min-width: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font-size: inherit;
+	pointer-events: none;
+}
+
+.oml-arc-ov .steps {
+	white-space: pre-line;
+}
+
+/* Level settings in the block editor's sidebar. */
+.oml-arc-set {
+	display: grid;
+	gap: 16px;
+}
+
+.oml-arc-set > .components-button {
+	justify-self: start;
+}
+
+.oml-arc-set legend {
+	margin-bottom: 8px;
+}
+
+.oml-arc-set-q {
+	padding: 8px 12px;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+}
+
+.oml-arc-set-q summary {
+	cursor: pointer;
+	overflow-wrap: anywhere;
+}
+
+.oml-arc-set-q > .oml-arc-set {
+	margin-top: 12px;
+}

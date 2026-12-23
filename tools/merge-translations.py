@@ -61,6 +61,11 @@ SCRIPT_HANDLES = {
     "ohmylms-buy-now-block": ["assets/blocks/js/buy-now.js"],
     "ohmylms-offer-button-block": ["assets/blocks/js/offer-button.js"],
     "ohmylms-membership-list-block": ["assets/blocks/js/membership-list.js"],
+    "ohmylms-arcade-engine-core": ["assets/blocks/arcade-games/engine-core.js"],
+    "ohmylms-arcade-engine-games-a": ["assets/blocks/arcade-games/engine-games-a.js"],
+    "ohmylms-arcade-engine-games-b": ["assets/blocks/arcade-games/engine-games-b.js"],
+    "ohmylms-arcade-games-view": ["assets/blocks/arcade-games/view.js"],
+    "ohmylms-arcade-games-editor": ["assets/blocks/arcade-games/editor.js"],
     "ohmylms-school-blocks": ["assets/schools/blocks.js"],
 }
 CHUNKS = "assets/dist/admin/chunks"
