@@ -97,7 +97,7 @@
 	min-width: 72px;
 	height: 72px;
 	border: 4px dashed var(--oml-border);
-	border-radius: var(--oml-radius-pill);
+	border-radius: 50%;
 	font-size: 36px;
 }
 
