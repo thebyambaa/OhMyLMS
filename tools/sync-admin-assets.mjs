@@ -42,6 +42,7 @@ for ( const entry of [
 	'interactive-activity-view',
 	'native-lesson-editor',
 	'math-runtime',
+	'kids-map',
 ] ) {
 	for ( const suffix of [ '.js', '.js.map', '.asset.php' ] ) {
 		// math-runtime is loaded by URL, so its dependency file is not shipped.

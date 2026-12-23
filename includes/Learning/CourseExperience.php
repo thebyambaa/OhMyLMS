@@ -22,6 +22,21 @@ final class CourseExperience {
 	}
 
 	/**
+	 * Load the script that draws the student's Kids map.
+	 *
+	 * @return void
+	 */
+	public static function enqueue_map() {
+		$directory  = defined( 'OHMYLMS_SOURCE_ASSETS' ) && OHMYLMS_SOURCE_ASSETS ? 'build/sdk' : 'assets/dist/admin';
+		$asset_file = OHMYLMS_DIR . '/' . $directory . '/kids-map.asset.php';
+		if ( ! is_file( $asset_file ) ) {
+			return;
+		}
+		$asset = require $asset_file;
+		wp_enqueue_script( 'ohmylms-kids-map', plugins_url( $directory . '/kids-map.js', OHMYLMS_FILE ), $asset['dependencies'], $asset['version'], true );
+	}
+
+	/**
 	 * Decide access from the ordered published steps, keeping completed steps replayable.
 	 *
 	 * @param array  $items Ordered items with complete and available flags.

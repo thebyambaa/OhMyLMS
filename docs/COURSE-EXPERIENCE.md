@@ -36,6 +36,12 @@ including for published lessons.
 A lesson or quiz opened from the map returns to it after **Save draft**,
 **Publish**/**Save** or Ctrl/Cmd+S. Autosaves do not leave the editor.
 
+The student page and the editor draw the map with the same components
+(`assets/src/app/components/kids-map`). The template
+`student-hub/kids-course.php` decides access and sends the steps to the
+`kids-map` script; a locked step is sent without an address. Without JavaScript
+the page lists the open steps as links.
+
 A lesson of a Kids course opens in the block editor with the Kids title banner,
 card, text size and section headings. Only the editor's appearance changes.
 
