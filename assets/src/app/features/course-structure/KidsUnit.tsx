@@ -2,6 +2,11 @@ import { Button, SelectControl } from '@wordpress/components';
 import { useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import { Link } from 'react-router-dom';
+import {
+	KidsStepFace,
+	KidsStepView,
+	KidsUnitView,
+} from '../../components/kids-map/KidsMapView';
 import { rememberCourse } from '../../lib/courseReturn';
 import { openEditor } from './kidsEditor';
 import type { Activity, Unit } from './model';
@@ -84,16 +89,17 @@ function KidsStep( {
 	}
 
 	const face = (
-		<>
-			<span className="oml-kids-node" aria-hidden="true">
-				{ number }
-			</span>
-			<span className="oml-kids-step-title">{ name }</span>
-		</>
+		<KidsStepFace
+			mark={ number }
+			name={ name }
+			status={ __( 'Ready to start', 'ohmylms' ) }
+		/>
 	);
+	// The child's map marks the first unfinished step; a new child starts at the first one.
+	const current = 1 === number ? 'step' : undefined;
 	return (
-		<li
-			className="oml-kids-step is-ready"
+		<KidsStepView
+			status="ready"
 			data-oml-drop={ item.id }
 			tabIndex={ -1 }
 			style={ dragStyle( drag, item.id ) }
@@ -102,6 +108,7 @@ function KidsStep( {
 				<a
 					href={ openEditor.url( item.content_id, course ) }
 					aria-label={ editLabel }
+					aria-current={ current }
 					onClick={ ( event ) => {
 						event.preventDefault();
 						openEditor.open(
@@ -116,6 +123,7 @@ function KidsStep( {
 				<Link
 					to={ `${ route }${ item.content_id }` }
 					aria-label={ editLabel }
+					aria-current={ current }
 					onClick={ () =>
 						rememberCourse( course, item.type, item.content_id )
 					}
@@ -238,7 +246,7 @@ function KidsStep( {
 					onClick={ onRemove }
 				/>
 			</span>
-		</li>
+		</KidsStepView>
 	);
 }
 
@@ -309,86 +317,89 @@ export function KidsUnit( {
 			offset > 0 ? 'unit-down' : 'unit-up'
 		);
 	return (
-		<section
-			className="oml-kids-unit"
+		<KidsUnitView
 			aria-label={ unitName }
-			data-oml-drop={ key }
+			{ ...{ 'data-oml-drop': key } }
 			tabIndex={ -1 }
 			style={ dragStyle( drag, key ) }
-		>
-			<header className="oml-kids-builder-header">
-				<span
-					className="oml-kids-builder-grip"
-					aria-hidden="true"
-					title={ __( 'Drag to reorder', 'ohmylms' ) }
-					{ ...handle( key ) }
-				>
-					⠿
-				</span>
-				<input
-					type="text"
-					aria-label={ __( 'Unit title', 'ohmylms' ) }
-					placeholder={ __( 'Name this unit', 'ohmylms' ) }
-					value={ unnamed ? '' : unit.title }
-					onChange={ ( event ) =>
-						onChange( { title: event.target.value } )
-					}
-				/>
-				<Button
-					size="small"
-					icon="arrow-up-alt2"
-					label={ __( 'Move unit up', 'ohmylms' ) }
-					disabled={ 0 === at }
-					data-oml-control="unit-up"
-					onClick={ () => neighbour( -1 ) }
-				/>
-				<Button
-					size="small"
-					icon="arrow-down-alt2"
-					label={ __( 'Move unit down', 'ohmylms' ) }
-					disabled={ at === units.length - 1 }
-					data-oml-control="unit-down"
-					onClick={ () => neighbour( 1 ) }
-				/>
-				<Button
-					size="small"
-					icon="trash"
-					isDestructive
-					label={ __( 'Delete unit', 'ohmylms' ) }
-					onClick={ onDelete }
-				/>
-			</header>
-			<ol className="oml-kids-path">
-				{ items.map( ( item, index ) => (
-					<KidsStep
-						key={ item.id }
-						item={ item }
-						number={ first + index }
-						items={ items }
-						units={ units }
-						unit={ unit }
-						course={ course }
-						drag={ drag }
-						handle={ handle }
-						onMove={ onReorder }
-						onRename={ onRename }
-						onRemove={ () => onDetach( item ) }
+			header={
+				<header className="oml-kids-builder-header">
+					<span
+						className="oml-kids-builder-grip"
+						aria-hidden="true"
+						title={ __( 'Drag to reorder', 'ohmylms' ) }
+						{ ...handle( key ) }
+					>
+						⠿
+					</span>
+					<input
+						type="text"
+						aria-label={ __( 'Unit title', 'ohmylms' ) }
+						placeholder={ __( 'Name this unit', 'ohmylms' ) }
+						value={ unnamed ? '' : unit.title }
+						onChange={ ( event ) =>
+							onChange( { title: event.target.value } )
+						}
 					/>
-				) ) }
-			</ol>
-			<div className="oml-kids-builder-add">
-				<Button
-					className="oml-kids-builder-plus"
-					label={ sprintf(
-						/* translators: %s: unit name. */
-						__( 'Add a lesson or quiz to %s', 'ohmylms' ),
-						unitName
-					) }
-					onClick={ onAdd }
-				>
-					+
-				</Button>
-			</div>
-		</section>
+					<span className="oml-kids-builder-unit-tools">
+						<Button
+							size="small"
+							icon="arrow-up-alt2"
+							label={ __( 'Move unit up', 'ohmylms' ) }
+							disabled={ 0 === at }
+							data-oml-control="unit-up"
+							onClick={ () => neighbour( -1 ) }
+						/>
+						<Button
+							size="small"
+							icon="arrow-down-alt2"
+							label={ __( 'Move unit down', 'ohmylms' ) }
+							disabled={ at === units.length - 1 }
+							data-oml-control="unit-down"
+							onClick={ () => neighbour( 1 ) }
+						/>
+						<Button
+							size="small"
+							icon="trash"
+							isDestructive
+							label={ __( 'Delete unit', 'ohmylms' ) }
+							onClick={ onDelete }
+						/>
+					</span>
+				</header>
+			}
+			footer={
+				<div className="oml-kids-builder-add">
+					<Button
+						className="oml-kids-builder-plus"
+						label={ sprintf(
+							/* translators: %s: unit name. */
+							__( 'Add a lesson or quiz to %s', 'ohmylms' ),
+							unitName
+						) }
+						onClick={ onAdd }
+					>
+						+
+					</Button>
+				</div>
+			}
+		>
+			{ items.map( ( item, index ) => (
+				<KidsStep
+					key={ item.id }
+					item={ item }
+					number={ first + index }
+					items={ items }
+					units={ units }
+					unit={ unit }
+					course={ course }
+					drag={ drag }
+					handle={ handle }
+					onMove={ onReorder }
+					onRename={ onRename }
+					onRemove={ () => onDetach( item ) }
+				/>
+			) ) }
+		</KidsUnitView>
 	);
 }

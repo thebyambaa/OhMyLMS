@@ -32,54 +32,78 @@ foreach ( $kids_units as $kids_unit ) {
 		}
 	}
 }
+$kids_data = array(
+	'back'          => array(
+		'url'   => esc_url_raw( $kids_back ),
+		'label' => __( 'My courses', 'ohmylms' ),
+	),
+	'eyebrow'       => __( 'My learning adventure', 'ohmylms' ),
+	'title'         => $kids_outline['title'],
+	'intro'         => __( 'One little step at a time. You can replay any finished step.', 'ohmylms' ),
+	'done'          => $kids_done,
+	'total'         => $kids_total,
+	'progressLabel' => __( 'Finished steps', 'ohmylms' ),
+	/* translators: 1: finished steps, 2: total steps. */
+	'summary'       => sprintf( __( '%1$d of %2$d steps finished', 'ohmylms' ), $kids_done, $kids_total ),
+	'next'          => $kids_next ? array(
+		'url'  => esc_url_raw( $kids_next['url'] ),
+		'name' => $kids_next['name'],
+	) : null,
+	'continueLabel' => __( 'Continue', 'ohmylms' ),
+	'message'       => __( 'Your next step is not open yet. Ask your teacher for help.', 'ohmylms' ),
+	'units'         => array(),
+);
+if ( $kids_total && $kids_done === $kids_total ) {
+	$kids_data['message'] = __( 'You finished every step! Pick a favorite to play again.', 'ohmylms' );
+} elseif ( ! $kids_total ) {
+	$kids_data['message'] = __( 'Your teacher is getting your adventure ready.', 'ohmylms' );
+}
+$kids_number = 0;
+foreach ( $kids_units as $kids_unit ) {
+	$kids_items = array();
+	foreach ( $kids_unit['items'] as $kids_item ) {
+		$kids_open   = ! empty( $kids_item['available'] );
+		$kids_status = 'locked';
+		$kids_label  = __( 'Locked — finish earlier steps', 'ohmylms' );
+		if ( $kids_item['complete'] ) {
+			$kids_status = 'complete';
+			$kids_label  = __( 'Finished — play again', 'ohmylms' );
+		} elseif ( $kids_open ) {
+			$kids_status = 'ready';
+			$kids_label  = __( 'Ready to start', 'ohmylms' );
+		}
+		$kids_items[] = array(
+			'number'      => ++$kids_number,
+			'name'        => $kids_item['name'],
+			// A locked step carries no address.
+			'url'         => $kids_open ? esc_url_raw( $kids_item['url'] ) : '',
+			'status'      => $kids_open ? $kids_status : 'locked',
+			'statusLabel' => $kids_label,
+			'current'     => $kids_next && $kids_next['id'] === $kids_item['id'],
+		);
+	}
+	$kids_data['units'][] = array(
+		'title' => $kids_unit['title'],
+		'items' => $kids_items,
+	);
+}
+\OhMyLMS\Learning\CourseExperience::enqueue_map();
 ?>
-<main class="oml-kids-map">
-	<header class="oml-kids-heading">
-		<a href="<?php echo esc_url( $kids_back ); ?>">&larr; <?php esc_html_e( 'My courses', 'ohmylms' ); ?></a>
-		<p class="oml-kids-eyebrow"><?php esc_html_e( 'My learning adventure', 'ohmylms' ); ?></p>
+<main class="oml-kids-map" data-oml-kids-map="<?php echo esc_attr( wp_json_encode( $kids_data ) ); ?>">
+	<noscript>
 		<h1><?php echo esc_html( $kids_outline['title'] ); ?></h1>
-		<p><?php esc_html_e( 'One little step at a time. You can replay any finished step.', 'ohmylms' ); ?></p>
-		<progress value="<?php echo esc_attr( $kids_done ); ?>" max="<?php echo esc_attr( max( 1, $kids_total ) ); ?>" aria-label="<?php esc_attr_e( 'Finished steps', 'ohmylms' ); ?>"></progress>
-		<p><?php /* translators: 1: finished steps, 2: total steps. */ echo esc_html( sprintf( __( '%1$d of %2$d steps finished', 'ohmylms' ), $kids_done, $kids_total ) ); ?></p>
-		<?php if ( $kids_next ) : ?>
-			<a class="oml-kids-continue" href="<?php echo esc_url( $kids_next['url'] ); ?>"><?php esc_html_e( 'Continue', 'ohmylms' ); ?> <span aria-hidden="true">&rarr;</span><small><?php echo esc_html( $kids_next['name'] ); ?></small></a>
-		<?php elseif ( $kids_total && $kids_done === $kids_total ) : ?>
-			<p class="oml-kids-celebrate"><?php esc_html_e( 'You finished every step! Pick a favorite to play again.', 'ohmylms' ); ?></p>
-		<?php elseif ( ! $kids_total ) : ?>
-			<p><?php esc_html_e( 'Your teacher is getting your adventure ready.', 'ohmylms' ); ?></p>
-		<?php else : ?>
-			<p><?php esc_html_e( 'Your next step is not open yet. Ask your teacher for help.', 'ohmylms' ); ?></p>
-		<?php endif; ?>
-	</header>
-	<?php $kids_number = 0; ?>
-	<?php foreach ( $kids_units as $kids_index => $kids_unit ) : ?>
-		<section class="oml-kids-unit" id="hub-unit-<?php echo esc_attr( $kids_index + 1 ); ?>" aria-labelledby="kids-unit-<?php echo esc_attr( $kids_index ); ?>">
-			<h2 id="kids-unit-<?php echo esc_attr( $kids_index ); ?>"><?php echo esc_html( $kids_unit['title'] ); ?></h2>
-			<ol class="oml-kids-path">
+		<ol>
+			<?php foreach ( $kids_data['units'] as $kids_unit ) : ?>
 				<?php foreach ( $kids_unit['items'] as $kids_item ) : ?>
-					<?php
-					++$kids_number;
-					$kids_open    = ! empty( $kids_item['available'] );
-					$kids_current = $kids_next && $kids_next['id'] === $kids_item['id'];
-					$kids_status  = $kids_item['complete'] ? __( 'Finished — play again', 'ohmylms' ) : ( $kids_open ? __( 'Ready to start', 'ohmylms' ) : __( 'Locked — finish earlier steps', 'ohmylms' ) );
-					?>
-					<li class="oml-kids-step <?php echo $kids_item['complete'] ? 'is-complete' : ( $kids_open ? 'is-ready' : 'is-locked' ); ?>">
-						<?php if ( $kids_open ) : ?>
-							<a href="<?php echo esc_url( $kids_item['url'] ); ?>" <?php echo $kids_current ? 'aria-current="step"' : ''; ?>>
+					<li>
+						<?php if ( $kids_item['url'] ) : ?>
+							<a href="<?php echo esc_url( $kids_item['url'] ); ?>"><?php echo esc_html( $kids_item['name'] ); ?></a>
 						<?php else : ?>
-							<div aria-disabled="true">
-						<?php endif; ?>
-							<span class="oml-kids-node" aria-hidden="true"><?php echo $kids_item['complete'] ? '✓' : esc_html( $kids_number ); ?></span>
-							<span class="oml-kids-step-title"><?php echo esc_html( $kids_item['name'] ); ?></span>
-							<small><?php echo esc_html( $kids_status ); ?></small>
-						<?php if ( $kids_open ) : ?>
-							</a>
-						<?php else : ?>
-							</div>
+							<?php echo esc_html( $kids_item['name'] . ' (' . $kids_item['statusLabel'] . ')' ); ?>
 						<?php endif; ?>
 					</li>
 				<?php endforeach; ?>
-			</ol>
-		</section>
-	<?php endforeach; ?>
+			<?php endforeach; ?>
+		</ol>
+	</noscript>
 </main>
