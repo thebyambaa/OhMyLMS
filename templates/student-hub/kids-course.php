@@ -80,11 +80,26 @@ foreach ( $kids_units as $kids_unit ) {
 			'status'      => $kids_open ? $kids_status : 'locked',
 			'statusLabel' => $kids_label,
 			'current'     => $kids_next && $kids_next['id'] === $kids_item['id'],
+			'quiz'        => 'quiz' === ( $kids_item['kind'] ?? '' ),
+			'cell'        => $kids_item['cell'] ?? null,
 		);
 	}
+	$kids_id   = (int) ( $kids_unit['id'] ?? 0 );
+	$kids_look = $kids_outline['kids'] ?? array();
+
 	$kids_data['units'][] = array(
 		'title' => $kids_unit['title'],
 		'items' => $kids_items,
+		'color' => $kids_look['units'][ $kids_id ]['color'] ?? '',
+		'shape' => $kids_look['units'][ $kids_id ]['shape'] ?? '',
+		'decor' => $kids_id ? array_values(
+			array_filter(
+				$kids_look['decor'] ?? array(),
+				static function ( $decor ) use ( $kids_id ) {
+					return (int) $decor['chapter_id'] === $kids_id;
+				}
+			)
+		) : array(),
 	);
 }
 \OhMyLMS\Learning\CourseExperience::enqueue_map();

@@ -2,9 +2,62 @@
  * The Kids map, shared by the student's course page and the course editor. The markup is styled by
  * assets/css/learner-journey.css; labels come from the caller.
  */
-import type { HTMLAttributes, ReactNode } from 'react';
+import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
+import { COLUMNS, ROW, toCell } from './layout';
 
 export type KidsStatus = 'ready' | 'complete' | 'locked';
+
+/** Preset chapter colors and step shapes; the server accepts the same lists. */
+export const COLORS = [
+	'pink',
+	'orange',
+	'green',
+	'purple',
+	'blue',
+	'teal',
+] as const;
+export const SHAPES = [ 'round', 'square', 'hexagon', 'star' ] as const;
+
+/** Animated pictures an author can put between steps. */
+export const DECORATIONS: Record< string, string > = {
+	owl: '🦉',
+	frog: '🐸',
+	turtle: '🐢',
+	butterfly: '🦋',
+	tree: '🌳',
+	flower: '🌻',
+	rocket: '🚀',
+	star: '🌟',
+};
+
+/**
+ * Grid placement of the item at a position.
+ *
+ * @param position Position, left to right then top to bottom.
+ */
+export function gridPlace( position: number ): CSSProperties {
+	const { row, col } = toCell( position );
+	return { gridRow: row + 1, gridColumn: col + 1 };
+}
+
+const middle = ( position: number ) => ( {
+	x: `${ ( ( toCell( position ).col + 0.5 ) / COLUMNS ) * 100 }%`,
+	y: toCell( position ).row * ROW + 56,
+} );
+
+/**
+ * A moving picture that only decorates the map.
+ *
+ * @param props      Component props.
+ * @param props.kind One of DECORATIONS.
+ */
+export function KidsPicture( { kind }: { kind: string } ) {
+	return (
+		<span className={ `oml-kids-picture is-${ kind }` } aria-hidden="true">
+			{ DECORATIONS[ kind ] }
+		</span>
+	);
+}
 
 /**
  * Top of the map.
@@ -91,45 +144,103 @@ export function KidsContinue( {
 }
 
 /**
- * One unit: its heading and the path of steps.
+ * One unit: its heading and the grid of steps, linked in order by a dotted line.
  *
  * @param props          Component props; the rest goes to the section.
  * @param props.header   Unit heading.
- * @param props.children Steps.
- * @param props.footer   Content under the path.
+ * @param props.color    Chapter color, when one was chosen.
+ * @param props.shape    Step shape, when one was chosen.
+ * @param props.path     Positions of the steps in order.
+ * @param props.rows     Rows of the grid.
+ * @param props.children List items placed on the grid, the steps first.
+ * @param props.footer   Content under the grid.
  */
 export function KidsUnitView( {
 	header,
+	color,
+	shape,
+	path,
+	rows,
 	children,
 	footer,
 	...section
-}: HTMLAttributes< HTMLElement > & {
+}: Omit< HTMLAttributes< HTMLElement >, 'color' > & {
 	header: ReactNode;
+	color?: string;
+	shape?: string;
+	path: number[];
+	rows: number;
 	footer?: ReactNode;
 } ) {
+	const classes = [
+		'oml-kids-unit',
+		color && `is-color-${ color }`,
+		shape && `is-shape-${ shape }`,
+	];
 	return (
-		<section className="oml-kids-unit" { ...section }>
+		<section
+			className={ classes.filter( Boolean ).join( ' ' ) }
+			{ ...section }
+		>
 			{ header }
-			<ol className="oml-kids-path">{ children }</ol>
+			<div className="oml-kids-board">
+				<svg
+					className="oml-kids-lines"
+					width="100%"
+					height={ rows * ROW }
+					aria-hidden="true"
+				>
+					{ path.slice( 1 ).map( ( position, index ) => {
+						const from = middle( path[ index ]! );
+						const to = middle( position );
+						return (
+							<line
+								key={ position }
+								x1={ from.x }
+								y1={ from.y }
+								x2={ to.x }
+								y2={ to.y }
+							/>
+						);
+					} ) }
+				</svg>
+				<ol className="oml-kids-path">{ children }</ol>
+			</div>
 			{ footer }
 		</section>
 	);
 }
 
 /**
- * One step on the path.
+ * One step on the grid.
  *
- * @param props        Component props; the rest goes to the list item.
- * @param props.status What the child can do with the step.
+ * @param props          Component props; the rest goes to the list item.
+ * @param props.status   What the child can do with the step.
+ * @param props.position Place on the grid.
+ * @param props.quiz     Quizzes have their own shape.
+ * @param props.style
  */
 export function KidsStepView( {
 	status,
+	position,
+	quiz,
+	style,
 	...item
 }: HTMLAttributes< HTMLLIElement > & {
 	status: KidsStatus;
+	position: number;
+	quiz?: boolean;
 	'data-oml-drop'?: string;
 } ) {
-	return <li className={ `oml-kids-step is-${ status }` } { ...item } />;
+	return (
+		<li
+			className={ `oml-kids-step is-${ status }${
+				quiz ? ' is-quiz' : ''
+			}` }
+			style={ { ...gridPlace( position ), ...style } }
+			{ ...item }
+		/>
+	);
 }
 
 /**

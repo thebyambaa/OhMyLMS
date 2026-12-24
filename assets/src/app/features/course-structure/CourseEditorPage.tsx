@@ -11,7 +11,7 @@ import {
 	createResource,
 	deleteUnit,
 	readOutline,
-	renameLesson,
+	renameContent,
 	saveOutline,
 	type ResourceType,
 } from './api';
@@ -19,6 +19,14 @@ import { KidsAddDialog, type KidsKind } from './KidsAddDialog';
 import { openEditor, SAVED_KEY } from './kidsEditor';
 import { KidsHeading } from './KidsHeading';
 import { KidsUnit } from './KidsUnit';
+import {
+	dropOnMap,
+	lookOf,
+	unitLayout,
+	withLook,
+	type UnitLook,
+} from './kidsLayout';
+import { toCell } from '../../components/kids-map/layout';
 import { ResourcePicker } from './ResourcePicker';
 import { UnitEditor } from './UnitEditor';
 
@@ -407,12 +415,23 @@ export function OutlineWorkspace( {
 		after: boolean,
 		control = ''
 	) {
-		const next = dropOn( draft, source, target, after );
+		const next = map
+			? dropOnMap( draft, source, target, after )
+			: dropOn( draft, source, target, after );
 		if ( next === draft ) {
 			return;
 		}
 		say( describeMove( next, source ) );
 		setFocus( [ source, control ] );
+		keep( next );
+	}
+
+	/**
+	 * Store a move or a new look: at once when nothing else is waiting, else with the other changes.
+	 *
+	 * @param next Changed outline.
+	 */
+	function keep( next: Outline ) {
 		if ( dirty ) {
 			change( next );
 			return;
@@ -444,7 +463,49 @@ export function OutlineWorkspace( {
 			}
 		);
 	}
-	const { drag, handle } = useDragMove( reorder, busy );
+	const { drag, handle, surface } = useDragMove( reorder, busy );
+	const mapLayout = ( unit: number | string ) => {
+		const { path, decor, pictures } = unitLayout( draft, unit );
+		return { path, decor, pictures };
+	};
+	function restyle( unit: number | string, patch: UnitLook ) {
+		const look = lookOf( draft );
+		const id = String( unit );
+		keep(
+			withLook( draft, {
+				...look,
+				units: {
+					...look.units,
+					[ id ]: { ...look.units?.[ id ], ...patch },
+				},
+			} )
+		);
+	}
+	function decorate(
+		unit: number | string,
+		action: { add: string; at: number } | { remove: number }
+	) {
+		const look = lookOf( draft );
+		const decor = look.decor ?? [];
+		keep(
+			withLook( draft, {
+				...look,
+				decor:
+					'remove' in action
+						? decor.filter(
+								( _, index ) => index !== action.remove
+							)
+						: [
+								...decor,
+								{
+									chapter_id: unit,
+									kind: action.add,
+									...toCell( action.at ),
+								},
+							],
+			} )
+		);
+	}
 	function save() {
 		let payload: ReturnType< typeof savePayload >;
 		try {
@@ -650,13 +711,13 @@ export function OutlineWorkspace( {
 	async function rename( item: Activity, name: string ) {
 		setError( '' );
 		try {
-			await renameLesson( item.content_id, name );
+			await renameContent( item.type, item.content_id, name );
 		} catch ( failure ) {
 			setError( normalizeApiError( failure ).message );
 			return false;
 		}
-		applyName( 'lesson', item.content_id, name );
-		setMessage( __( 'Lesson title saved.', 'ohmylms' ) );
+		applyName( item.type, item.content_id, name );
+		setMessage( __( 'Title saved.', 'ohmylms' ) );
 		return true;
 	}
 	const inUnit = ( unit: Unit ) =>
@@ -875,6 +936,19 @@ export function OutlineWorkspace( {
 									course={ draft.course_id }
 									drag={ drag }
 									handle={ handle }
+									surface={ surface }
+									{ ...mapLayout( unit.id ) }
+									look={
+										lookOf( draft ).units?.[
+											String( unit.id )
+										] ?? {}
+									}
+									onLook={ ( patch ) =>
+										restyle( unit.id, patch )
+									}
+									onDecor={ ( action ) =>
+										decorate( unit.id, action )
+									}
 									onChange={ ( patch ) =>
 										change( {
 											...draft,

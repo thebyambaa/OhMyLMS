@@ -99,12 +99,12 @@
 			"gzip": 5700
 		},
 		"chunks/admin-app-course-structure.css": {
-			"raw": 8200,
-			"gzip": 2100
+			"raw": 9900,
+			"gzip": 2350
 		},
 		"chunks/admin-app-course-structure.js": {
-			"raw": 57000,
-			"gzip": 16600
+			"raw": 69000,
+			"gzip": 19900
 		},
 		"chunks/admin-app-courses.css": {
 			"raw": 2200,

@@ -1,11 +1,19 @@
 import {
 	KidsContinue,
 	KidsHeading,
+	KidsPicture,
+	gridPlace,
 	KidsStepFace,
 	KidsStepView,
 	KidsUnitView,
 	type KidsStatus,
 } from '../components/kids-map/KidsMapView';
+import {
+	layoutDecor,
+	layoutSteps,
+	toCell,
+	type Cell,
+} from '../components/kids-map/layout';
 
 /** What templates/student-hub/kids-course.php sends. Locked steps have no address. */
 export interface KidsMapData {
@@ -22,6 +30,9 @@ export interface KidsMapData {
 	message: string;
 	units: {
 		title: string;
+		color?: string;
+		shape?: string;
+		decor?: ( Cell & { kind: string } )[];
 		items: {
 			number: number;
 			name: string;
@@ -29,6 +40,8 @@ export interface KidsMapData {
 			status: KidsStatus;
 			statusLabel: string;
 			current: boolean;
+			quiz?: boolean;
+			cell?: Cell | null;
 		}[];
 	}[];
 }
@@ -64,49 +77,77 @@ export function KidsMapStudent( { data }: { data: KidsMapData } ) {
 					<p className="oml-kids-celebrate">{ data.message }</p>
 				) }
 			</KidsHeading>
-			{ data.units.map( ( unit, index ) => (
-				<KidsUnitView
-					key={ index }
-					id={ `hub-unit-${ index + 1 }` }
-					aria-labelledby={ `kids-unit-${ index }` }
-					header={
-						<h2 id={ `kids-unit-${ index }` }>{ unit.title }</h2>
-					}
-				>
-					{ unit.items.map( ( item ) => {
-						const face = (
-							<KidsStepFace
-								mark={
-									'complete' === item.status
-										? '✓'
-										: item.number
-								}
-								name={ item.name }
-								status={ item.statusLabel }
-							/>
-						);
-						return (
-							<KidsStepView
-								key={ item.number }
-								status={ item.status }
+			{ data.units.map( ( unit, index ) => {
+				const path = layoutSteps( unit.items );
+				const decor = unit.decor ?? [];
+				const pictures = layoutDecor( decor, path );
+				return (
+					<KidsUnitView
+						key={ index }
+						id={ `hub-unit-${ index + 1 }` }
+						aria-labelledby={ `kids-unit-${ index }` }
+						color={ unit.color }
+						shape={ unit.shape }
+						path={ path }
+						rows={
+							toCell( Math.max( 0, ...path, ...pictures ) ).row +
+							1
+						}
+						header={
+							<h2 id={ `kids-unit-${ index }` }>
+								{ unit.title }
+							</h2>
+						}
+					>
+						{ unit.items.map( ( item, at ) => {
+							const face = (
+								<KidsStepFace
+									mark={
+										'complete' === item.status
+											? '✓'
+											: item.number
+									}
+									name={ item.name }
+									status={ item.statusLabel }
+								/>
+							);
+							return (
+								<KidsStepView
+									key={ item.number }
+									status={ item.status }
+									position={ path[ at ]! }
+									quiz={ item.quiz }
+								>
+									{ 'locked' === item.status ? (
+										<div aria-disabled="true">{ face }</div>
+									) : (
+										<a
+											href={ item.url }
+											aria-current={
+												item.current
+													? 'step'
+													: undefined
+											}
+										>
+											{ face }
+										</a>
+									) }
+								</KidsStepView>
+							);
+						} ) }
+						{ decor.map( ( item, at ) => (
+							<li
+								key={ `decor-${ at }` }
+								className="oml-kids-decor"
+								style={ gridPlace( pictures[ at ]! ) }
+								aria-hidden="true"
 							>
-								{ 'locked' === item.status ? (
-									<div aria-disabled="true">{ face }</div>
-								) : (
-									<a
-										href={ item.url }
-										aria-current={
-											item.current ? 'step' : undefined
-										}
-									>
-										{ face }
-									</a>
-								) }
-							</KidsStepView>
-						);
-					} ) }
-				</KidsUnitView>
-			) ) }
+								<KidsPicture kind={ item.kind } />
+							</li>
+						) ) }
+					</KidsUnitView>
+				);
+			} ) }
 		</>
 	);
 }

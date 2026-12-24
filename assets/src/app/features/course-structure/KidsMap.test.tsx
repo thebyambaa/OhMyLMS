@@ -12,7 +12,7 @@ vi.mock( './api', () => ( {
 	deleteUnit: vi.fn(),
 	findResources: vi.fn(),
 	createResource: vi.fn(),
-	renameLesson: vi.fn(),
+	renameContent: vi.fn(),
 } ) );
 vi.mock( './skill-plan-api', () => ( {
 	getSkillPlan: vi.fn(),
@@ -76,7 +76,8 @@ it( 'renames a lesson at once without leaving the outline unsaved', async () => 
 	await user.clear( input );
 	await user.type( input, 'Count apples{Enter}' );
 	await waitFor( () =>
-		expect( api.renameLesson ).toHaveBeenCalledWith(
+		expect( api.renameContent ).toHaveBeenCalledWith(
+			'lesson',
 			lesson.content_id,
 			'Count apples'
 		)
@@ -91,7 +92,7 @@ it( 'renames a lesson at once without leaving the outline unsaved', async () => 
 
 it( 'keeps the title box open with the reason when renaming fails', async () => {
 	const user = userEvent.setup();
-	vi.mocked( api.renameLesson ).mockRejectedValue(
+	vi.mocked( api.renameContent ).mockRejectedValue(
 		new Error( 'Not allowed' )
 	);
 	open( true );
@@ -102,7 +103,7 @@ it( 'keeps the title box open with the reason when renaming fails', async () => 
 		screen.getByRole( 'textbox', { name: 'Lesson title' } ),
 		' 2{Enter}'
 	);
-	await waitFor( () => expect( api.renameLesson ).toHaveBeenCalledOnce() );
+	await waitFor( () => expect( api.renameContent ).toHaveBeenCalledOnce() );
 	expect(
 		screen.getByRole( 'textbox', { name: 'Lesson title' } )
 	).toHaveValue( `${ lesson.name } 2` );
@@ -140,4 +141,32 @@ it( 'creates a step from the pop-up, saves it and writes it in a new tab', async
 	);
 	expect( api.saveOutline ).toHaveBeenCalledOnce();
 	opened.mockRestore();
+} );
+
+it( 'renames a quiz from the map', async () => {
+	const user = userEvent.setup();
+	const quiz = { ...lesson, type: 'quiz', name: 'Check' };
+	render(
+		<MemoryRouter>
+			<OutlineWorkspace
+				initial={ {
+					...outline,
+					program: { ...outline.program, items: [ quiz ] },
+				} }
+				reload={ vi.fn() }
+				kids
+			/>
+		</MemoryRouter>
+	);
+	await user.click( screen.getByRole( 'button', { name: 'Rename Check' } ) );
+	const input = screen.getByRole( 'textbox', { name: 'Quiz title' } );
+	await user.clear( input );
+	await user.type( input, 'Final check{Enter}' );
+	await waitFor( () =>
+		expect( api.renameContent ).toHaveBeenCalledWith(
+			'quiz',
+			quiz.content_id,
+			'Final check'
+		)
+	);
 } );

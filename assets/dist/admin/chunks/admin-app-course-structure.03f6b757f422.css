@@ -110,6 +110,79 @@
 	margin-bottom: var(--oml-space-3);
 }
 
+.ohmylms-app .oml-kids-unit [data-oml-drop] {
+	touch-action: none;
+}
+
+.ohmylms-app .oml-kids-step {
+	cursor: grab;
+}
+
+.ohmylms-app .oml-kids-cell {
+	display: grid;
+	place-items: center;
+	height: 112px;
+	margin: 0;
+	border: 2px dashed transparent;
+	border-radius: var(--oml-radius-pill);
+}
+
+.ohmylms-app .oml-kids-unit:is(:hover, :focus-within) .oml-kids-cell {
+	border-color: var(--oml-border);
+}
+
+.ohmylms-app .oml-kids-builder-remove {
+	position: absolute;
+	top: 0;
+	inset-inline-end: 0;
+}
+
+.ohmylms-app .oml-kids-cell > div,
+.ohmylms-app .oml-kids-builder-remove {
+	opacity: 0;
+}
+
+.ohmylms-app .oml-kids-cell:is(:hover, :focus-within) > div,
+.ohmylms-app
+	.oml-kids-decor:is(:hover, :focus-within)
+	.oml-kids-builder-remove {
+	opacity: 1;
+}
+
+.ohmylms-app .oml-kids-decor {
+	position: relative;
+	cursor: grab;
+}
+
+.oml-kids-look {
+	display: grid;
+	gap: var(--oml-space-3);
+	min-width: 200px;
+}
+
+.oml-kids-look-colors,
+.oml-kids-look-pictures {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--oml-space-1);
+}
+
+.oml-kids-look-pictures {
+	max-width: 200px;
+}
+
+.oml-kids-swatch {
+	width: 32px;
+	height: 32px;
+	border: 3px solid transparent;
+	border-radius: 50%;
+	cursor: pointer;
+}
+
+.oml-kids-swatch[aria-pressed="true"] {
+	border-color: var(--oml-text);
+}
+
 .ohmylms-app .oml-plan-grid {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) minmax(340px, 1fr);
@@ -344,4 +417,4 @@ body.oml-builder-fullscreen .oml-outline-actions {
 }
 
 
-/*# sourceMappingURL=admin-app-course-structure.a19fbbcb0e64.css.map*/
+/*# sourceMappingURL=admin-app-course-structure.03f6b757f422.css.map*/
