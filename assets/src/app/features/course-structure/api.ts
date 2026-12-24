@@ -1,4 +1,4 @@
-import { del, get, put } from '../../lib/api';
+import { del, get, post, put } from '../../lib/api';
 import { createAssignment } from '../assignments/public';
 import { createQuiz } from '../quizzes/public';
 import { createLesson } from '../lessons';
@@ -22,6 +22,17 @@ export async function readOutline( id: number, signal?: AbortSignal ) {
 		} )
 	);
 	return result.course_id === id ? result : invalid();
+}
+/**
+ * Change only a lesson's or quiz's title, through WordPress's own endpoint and its permission checks.
+ *
+ * @param type  `lesson` or `quiz`.
+ * @param id    Lesson or quiz ID.
+ * @param title New title.
+ */
+export async function renameContent( type: string, id: number, title: string ) {
+	const base = 'quiz' === type ? 'ohmylms-quizzes' : 'ohmylms-lessons';
+	await post< unknown >( `/wp/v2/${ base }/${ id }`, { title } );
 }
 export async function saveOutline(
 	outline: Outline,

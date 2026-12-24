@@ -299,6 +299,7 @@ msgstr ""
 #: assets/src/features/content-hub/ExamsPage.jsx:129
 #: assets/src/features/content-hub/ImportDialog.jsx:35
 #: assets/src/features/learning/NativeQuizWorkspace.jsx:213
+#: assets/blocks/arcade-games/editor.js:673
 msgid "Questions"
 msgstr ""
 
@@ -890,6 +891,7 @@ msgstr ""
 #: includes/Admin/Commands.php:155
 #: assets/dist/admin/chunks/5706.cbd3d3c9ca68.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
+#: assets/blocks/arcade-games/editor.js:389
 msgid "New question"
 msgstr ""
 
@@ -13280,6 +13282,8 @@ msgstr ""
 #: assets/src/blocks/question-player/index.jsx:46
 #: assets/src/features/question-editor/registerCoreEditors.js:126
 #: assets/dist/admin/question-player-block.js:315
+#: includes/Blocks/ArcadeGamesBlock.php:58
+#: assets/blocks/arcade-games/engine-games-a.js:139
 msgid "Flying fruit"
 msgstr ""
 
@@ -15037,6 +15041,7 @@ msgstr ""
 #: assets/src/blocks/interactive-activity/settings.jsx:410
 #: assets/dist/admin/interactive-activity-block.js:3792
 #: assets/dist/admin/interactive-activity-block.js:4031
+#: assets/blocks/arcade-games/view.js:179
 msgid "Angle"
 msgstr ""
 
@@ -15164,6 +15169,8 @@ msgstr ""
 #: assets/interactivity/question-player.js:324
 #: assets/src/blocks/interactive-activity/index.jsx:85
 #: assets/dist/admin/interactive-activity-block.js:4046
+#: assets/blocks/arcade-games/engine-core.js:1034
+#: assets/blocks/arcade-games/view.js:1152
 msgid "Correct"
 msgstr ""
 
@@ -15274,6 +15281,7 @@ msgstr ""
 #: includes/Utility/template-functions.php:2204
 #: templates/checkout/form-checkout.php:40
 #: templates/global/form-login.php:193
+#: assets/blocks/arcade-games/view.js:917
 msgid "Log in"
 msgstr ""
 
@@ -18872,6 +18880,8 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-automations.6bce45f226dc.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-classes.b5e846fd1450.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
+#: assets/blocks/arcade-games/editor.js:795
+#: assets/blocks/arcade-games/view.js:500
 msgid "Grade"
 msgstr ""
 
@@ -19835,6 +19845,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
 #: assets/interactivity/question-player.js:396
+#: assets/blocks/arcade-games/view.js:1180
 msgid "Next"
 msgstr ""
 
@@ -20200,6 +20211,7 @@ msgstr ""
 #: includes/Elementor/Widgets/CheckoutWidget.php:288
 #: includes/Elementor/Widgets/CheckoutWidget.php:765
 #: includes/Elementor/Widgets/CourseListWidget.php:1094
+#: assets/blocks/arcade-games/editor.js:874
 msgid "Normal"
 msgstr ""
 
@@ -22403,6 +22415,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/paper/PaperVisualViews.jsx:621
+#: assets/blocks/arcade-games/view.js:1176
 msgid "Answer:"
 msgstr ""
 
@@ -22959,6 +22972,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-content-hub.6d32369348d4.js:1
 #: assets/dist/admin/chunks/admin-app-curriculum-subjects.42d6eb673fe8.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-feature.89f48c013a92.js:1
+#: assets/blocks/arcade-games/view.js:202
 msgid "Confirm"
 msgstr ""
 
@@ -23373,6 +23387,7 @@ msgstr ""
 
 #: includes/Extensions/Video.php:283
 #: assets/dist/admin/chunks/admin-app-automations.6bce45f226dc.js:1
+#: assets/blocks/arcade-games/view.js:670
 msgid "Pause"
 msgstr ""
 
@@ -23387,6 +23402,8 @@ msgstr ""
 
 #: includes/Extensions/Video.php:286
 #: includes/Extensions/Video.php:759
+#: assets/blocks/arcade-games/view.js:679
+#: assets/blocks/arcade-games/view.js:680
 msgid "Full screen"
 msgstr ""
 
@@ -27013,10 +27030,13 @@ msgid "Editable content was not found."
 msgstr ""
 
 #: includes/MCP/ContentAuthoring.php:46
+#: includes/Arcade/Authoring.php:62
+#: includes/Rest/V1/ArcadeGamesController.php:101
 msgid "You cannot edit this content."
 msgstr ""
 
 #: includes/MCP/ContentAuthoring.php:90
+#: includes/Arcade/Authoring.php:129
 msgid "Content changed. Read the latest content before saving."
 msgstr ""
 
@@ -27025,6 +27045,7 @@ msgid "Editing a published lesson changes live content. Set allow_published expl
 msgstr ""
 
 #: includes/MCP/ContentAuthoring.php:96
+#: includes/Arcade/Authoring.php:136
 msgid "New content requires a name."
 msgstr ""
 
@@ -28254,6 +28275,7 @@ msgstr ""
 #: assets/src/features/learning/LessonChoiceBlock.jsx:67
 #: assets/src/features/learning/QuestionBlockPreview.jsx:214
 #: assets/src/features/paper/PaperInserter.jsx:70
+#: assets/blocks/arcade-games/editor.js:405
 msgid "Question"
 msgstr ""
 
@@ -28581,6 +28603,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-dashboard-review-sets.ae15fa5c3dd2.js:1
 #: assets/dist/admin/chunks/admin-app-gamification.1bc919d41a2c.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
+#: assets/blocks/arcade-games/view.js:516
 msgid "Level"
 msgstr ""
 
@@ -36335,6 +36358,8 @@ msgstr ""
 #. translators: %d: school grade number from 1 to 12.
 #: includes/Skills/SubjectProfiles.php:49
 #: includes/Student/LearnerProfile.php:83
+#: assets/blocks/arcade-games/editor.js:74
+#: assets/blocks/arcade-games/view.js:489
 #, php-format
 msgid "Grade %d"
 msgstr ""
@@ -36345,6 +36370,8 @@ msgstr ""
 
 #. translators: %d: level number.
 #: includes/Skills/SubjectProfiles.php:55
+#: assets/blocks/arcade-games/editor.js:648
+#: assets/blocks/arcade-games/view.js:835
 #, php-format
 msgid "Level %d"
 msgstr ""
@@ -37119,6 +37146,7 @@ msgstr ""
 
 #: includes/Student/ProfileHome.php:92
 #: includes/Student/ProfileHome.php:112
+#: assets/blocks/arcade-games/view.js:989
 msgid "Start"
 msgstr ""
 
@@ -43877,6 +43905,7 @@ msgstr ""
 #: assets/src/features/question-editor/QuestionLivePreview.jsx:280
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:9731
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:9736
+#: assets/blocks/arcade-games/view.js:280
 msgid "Move up"
 msgstr ""
 
@@ -43896,6 +43925,7 @@ msgstr ""
 #: assets/src/features/question-editor/QuestionLivePreview.jsx:286
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:9744
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:9749
+#: assets/blocks/arcade-games/view.js:281
 msgid "Move down"
 msgstr ""
 
@@ -43956,6 +43986,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/question-editor/QuestionOptionsBar.jsx:26
+#: assets/blocks/arcade-games/view.js:1053
 msgid "Score"
 msgstr ""
 
@@ -49605,6 +49636,7 @@ msgid "Maths and graphs"
 msgstr ""
 
 #: assets/dist/admin/chunks/5706.cbd3d3c9ca68.js:1
+#: assets/blocks/arcade-games/view.js:697
 msgid "Games"
 msgstr ""
 
@@ -49695,6 +49727,7 @@ msgstr ""
 #: assets/dist/admin/chunks/5706.cbd3d3c9ca68.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/learning/NativeQuestionDetails.jsx:263
+#: assets/blocks/arcade-games/editor.js:724
 msgid "Easy"
 msgstr ""
 
@@ -52856,6 +52889,7 @@ msgid "Any status"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-automations.6bce45f226dc.js:1
+#: assets/blocks/arcade-games/view.js:1215
 msgid "Paused"
 msgstr ""
 
@@ -57834,6 +57868,7 @@ msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-dashboard-review-prompts.138a4d7b0079.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
+#: assets/blocks/arcade-games/editor.js:940
 msgid "Remove level"
 msgstr ""
 
@@ -57846,6 +57881,7 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-dashboard-review-prompts.138a4d7b0079.js:1
 #: assets/dist/admin/chunks/admin-app-gamification.1bc919d41a2c.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
+#: assets/blocks/arcade-games/editor.js:1134
 msgid "Add level"
 msgstr ""
 
@@ -58148,6 +58184,7 @@ msgid "Small"
 msgstr ""
 
 #: assets/dist/admin/chunks/admin-app-dashboard-showcase.2afca9fb9c83.js:1
+#: assets/blocks/arcade-games/editor.js:728
 msgid "Medium"
 msgstr ""
 
@@ -63769,6 +63806,7 @@ msgstr ""
 #: assets/src/features/assessment/PoolsEditor.jsx:220
 #: assets/src/features/learning/NativeQuestionDetails.jsx:258
 #: assets/src/features/question-bank/BankPicker.jsx:141
+#: assets/blocks/arcade-games/editor.js:714
 msgid "Difficulty"
 msgstr ""
 
@@ -68188,6 +68226,7 @@ msgstr ""
 #: assets/dist/admin/interactive-activity-block.js:1
 #: assets/src/blocks/interactive-activity/settings.jsx:532
 #: assets/dist/admin/interactive-activity-block.js:3914
+#: assets/blocks/arcade-games/view.js:1047
 msgid "Pairs"
 msgstr ""
 
@@ -70683,6 +70722,7 @@ msgstr ""
 
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/learning/NativeQuizWorkspace.jsx:280
+#: assets/blocks/arcade-games/editor.js:550
 msgid "Add question"
 msgstr ""
 
@@ -71018,6 +71058,8 @@ msgstr ""
 #: assets/dist/admin/question-player-block.js:1
 #: assets/src/blocks/question-player/index.jsx:41
 #: assets/dist/admin/question-player-block.js:310
+#: includes/Blocks/ArcadeGamesBlock.php:64
+#: assets/blocks/arcade-games/engine-games-a.js:1343
 msgid "Balloon pop"
 msgstr ""
 
@@ -71030,6 +71072,8 @@ msgstr ""
 #: assets/dist/admin/question-player-block.js:1
 #: assets/src/blocks/question-player/index.jsx:45
 #: assets/dist/admin/question-player-block.js:314
+#: includes/Blocks/ArcadeGamesBlock.php:66
+#: assets/blocks/arcade-games/engine-games-a.js:1761
 msgid "Maze chase"
 msgstr ""
 
@@ -71723,6 +71767,7 @@ msgstr ""
 #: assets/interactivity/recall-player.js:239
 #: assets/interactivity/study-player.js:115
 #: assets/interactivity/word-player.js:157
+#: assets/blocks/arcade-games/view.js:1128
 msgid "Play again"
 msgstr ""
 
@@ -72314,6 +72359,7 @@ msgid "function"
 msgstr ""
 
 #: assets/src/blocks/interactive-activity/block.json
+#: assets/blocks/arcade-games/block.json
 msgctxt "block keyword"
 msgid "math"
 msgstr ""
@@ -72401,4 +72447,2093 @@ msgstr ""
 #: assets/src/blocks/quiz-player/block.json
 msgctxt "block description"
 msgid "Embed an existing OhMyLMS quiz in a lesson or WordPress page."
+msgstr ""
+
+#: includes/Blocks/ArcadeGamesBlock.php:57
+#: assets/blocks/arcade-games/engine-games-a.js:29
+msgid "Fruit catch"
+msgstr ""
+
+#: includes/Blocks/ArcadeGamesBlock.php:59
+#: assets/blocks/arcade-games/engine-games-a.js:238
+msgid "Card flip"
+msgstr ""
+
+#: includes/Blocks/ArcadeGamesBlock.php:60
+#: assets/blocks/arcade-games/engine-games-a.js:455
+msgid "Target shooter"
+msgstr ""
+
+#: includes/Blocks/ArcadeGamesBlock.php:61
+#: assets/blocks/arcade-games/engine-games-a.js:614
+msgid "Number line jump"
+msgstr ""
+
+#: includes/Blocks/ArcadeGamesBlock.php:62
+#: assets/blocks/arcade-games/engine-games-a.js:898
+msgid "Bin sorter"
+msgstr ""
+
+#: includes/Blocks/ArcadeGamesBlock.php:63
+#: assets/blocks/arcade-games/engine-games-a.js:1186
+msgid "Lane runner"
+msgstr ""
+
+#: includes/Blocks/ArcadeGamesBlock.php:65
+#: assets/blocks/arcade-games/engine-games-a.js:1529
+msgid "Bridge builder"
+msgstr ""
+
+#: includes/Blocks/ArcadeGamesBlock.php:67
+#: assets/blocks/arcade-games/engine-games-b.js:31
+msgid "Tower defense lite"
+msgstr ""
+
+#: includes/Blocks/ArcadeGamesBlock.php:68
+#: assets/blocks/arcade-games/engine-games-b.js:289
+msgid "Paddle and bricks"
+msgstr ""
+
+#: includes/Blocks/ArcadeGamesBlock.php:69
+#: assets/blocks/arcade-games/engine-games-b.js:507
+msgid "Slingshot"
+msgstr ""
+
+#: includes/Blocks/ArcadeGamesBlock.php:70
+#: assets/blocks/arcade-games/engine-games-b.js:792
+msgid "Scale balance"
+msgstr ""
+
+#: includes/Blocks/ArcadeGamesBlock.php:71
+#: assets/blocks/arcade-games/engine-games-b.js:994
+msgid "Coordinate hunter"
+msgstr ""
+
+#: includes/Blocks/ArcadeGamesBlock.php:72
+#: assets/blocks/arcade-games/engine-games-b.js:1278
+msgid "Shape fitter"
+msgstr ""
+
+#: includes/Blocks/ArcadeGamesBlock.php:73
+#: assets/blocks/arcade-games/engine-games-b.js:1518
+msgid "Graph rider"
+msgstr ""
+
+#: includes/Blocks/ArcadeGamesBlock.php:74
+#: assets/blocks/arcade-games/engine-games-b.js:1842
+msgid "Chain reaction"
+msgstr ""
+
+#: includes/Blocks/ArcadeGamesBlock.php:75
+#: assets/blocks/arcade-games/engine-games-b.js:2097
+msgid "Data collector"
+msgstr ""
+
+#: includes/Blocks/ArcadeGamesBlock.php:76
+#: assets/blocks/arcade-games/engine-games-b.js:2355
+msgid "Boss round"
+msgstr ""
+
+#: includes/Blocks/ArcadeGamesBlock.php:162
+msgid "These games need JavaScript."
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:950
+msgid "All games (player picks)"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:1035
+#: assets/blocks/arcade-games/editor.js:1037
+#: assets/blocks/arcade-games/view.js:534
+msgid "Game"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:1045
+msgid "Starting grade"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:1046
+msgid "Players can change the grade while playing."
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:1060
+msgid "Show the game list"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:1061
+msgid "When this is off, players choose a game from a small menu."
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:1179
+msgid "Visitors"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:1183
+msgid "Free minutes per day for guests"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:1187
+msgid "0 means no limit. Logged-in users never see the limit. The timer is kept in the visitor’s browser, so clearing it starts the time again."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:1063
+msgid "This is a preview, so nothing is saved."
+msgstr ""
+
+#: includes/Arcade/Topics.php:144
+#: assets/blocks/arcade-games/engine-core.js:194
+msgctxt "math topic"
+msgid "Addition"
+msgstr ""
+
+#: includes/Arcade/Topics.php:156
+#: assets/blocks/arcade-games/engine-core.js:195
+msgctxt "math topic"
+msgid "Subtraction"
+msgstr ""
+
+#: includes/Arcade/Topics.php:167
+#: assets/blocks/arcade-games/engine-core.js:196
+msgctxt "math topic"
+msgid "Multiplication"
+msgstr ""
+
+#: includes/Arcade/Topics.php:177
+#: assets/blocks/arcade-games/engine-core.js:197
+msgctxt "math topic"
+msgid "Division"
+msgstr ""
+
+#: includes/Arcade/Topics.php:187
+#: assets/blocks/arcade-games/engine-core.js:198
+msgctxt "math topic"
+msgid "Order of operations"
+msgstr ""
+
+#: includes/Arcade/Topics.php:280
+#: assets/blocks/arcade-games/engine-core.js:203
+msgctxt "math topic"
+msgid "Fractions"
+msgstr ""
+
+#: includes/Arcade/Topics.php:310
+#: assets/blocks/arcade-games/engine-core.js:204
+msgctxt "math topic"
+msgid "Decimals"
+msgstr ""
+
+#: includes/Arcade/Topics.php:321
+#: assets/blocks/arcade-games/engine-core.js:205
+msgctxt "math topic"
+msgid "Percentages"
+msgstr ""
+
+#: includes/Arcade/Topics.php:331
+#: assets/blocks/arcade-games/engine-core.js:206
+msgctxt "math topic"
+msgid "Ratios"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-core.js:207
+msgctxt "math topic"
+msgid "Integers"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-core.js:208
+msgctxt "math topic"
+msgid "Equations"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-core.js:209
+msgctxt "math topic"
+msgid "Exponents"
+msgstr ""
+
+#: includes/Arcade/Topics.php:406
+#: assets/blocks/arcade-games/engine-core.js:210
+msgctxt "math topic"
+msgid "Linear functions"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-core.js:211
+msgctxt "math topic"
+msgid "Quadratics"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-core.js:212
+msgctxt "math topic"
+msgid "Slope"
+msgstr ""
+
+#: includes/Arcade/Topics.php:544
+#: assets/blocks/arcade-games/engine-core.js:213
+msgctxt "math topic"
+msgid "Pythagoras"
+msgstr ""
+
+#: includes/Arcade/Topics.php:241
+#: assets/blocks/arcade-games/engine-core.js:214
+msgctxt "math topic"
+msgid "Roots"
+msgstr ""
+
+#: includes/Arcade/Topics.php:458
+#: assets/blocks/arcade-games/engine-core.js:215
+msgctxt "math topic"
+msgid "Sequences"
+msgstr ""
+
+#: includes/Arcade/Topics.php:438
+#: assets/blocks/arcade-games/engine-core.js:216
+msgctxt "math topic"
+msgid "Logarithms"
+msgstr ""
+
+#: includes/Arcade/Topics.php:677
+#: assets/blocks/arcade-games/engine-core.js:217
+msgctxt "math topic"
+msgid "Derivatives"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-core.js:218
+msgctxt "math topic"
+msgid "Series"
+msgstr ""
+
+#: includes/Arcade/Topics.php:644
+#: assets/blocks/arcade-games/engine-core.js:219
+msgctxt "math topic"
+msgid "Combinatorics"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-core.js:220
+msgctxt "math topic"
+msgid "Mixed"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-core.js:221
+msgctxt "math topic"
+msgid "Matching"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-core.js:222
+msgctxt "math topic"
+msgid "Number line"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-core.js:223
+msgctxt "math topic"
+msgid "Even and odd"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-core.js:224
+msgctxt "math topic"
+msgid "Multiples"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-core.js:225
+msgctxt "math topic"
+msgid "Prime numbers"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-core.js:226
+msgctxt "math topic"
+msgid "Squares"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-core.js:227
+msgctxt "math topic"
+msgid "Ordering"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-core.js:228
+msgctxt "math topic"
+msgid "Transformations"
+msgstr ""
+
+#: includes/Arcade/Topics.php:575
+#: assets/blocks/arcade-games/engine-core.js:229
+msgctxt "math topic"
+msgid "Coordinates"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-core.js:230
+msgctxt "math topic"
+msgid "Area"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-core.js:231
+msgctxt "math topic"
+msgid "Perimeter"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-core.js:232
+msgctxt "math topic"
+msgid "Triangle area"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-core.js:233
+msgctxt "math topic"
+msgid "Graphs"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-core.js:234
+msgctxt "math topic"
+msgid "Multi-step"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-core.js:235
+msgctxt "math topic"
+msgid "Mean"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-core.js:236
+msgctxt "math topic"
+msgid "Sums"
+msgstr ""
+
+#. translators: %s: an equation in x.
+#: assets/blocks/arcade-games/engine-core.js:284
+#, js-format
+msgid "%s, so x = ?"
+msgstr ""
+
+#. translators: 1: a fraction or a percentage, 2: a number.
+#: assets/blocks/arcade-games/engine-core.js:362
+#: assets/blocks/arcade-games/engine-core.js:388
+#, js-format
+msgid "%1$s of %2$s = ?"
+msgstr ""
+
+#. translators: 1: the equation of a line, 2: a number.
+#: assets/blocks/arcade-games/engine-core.js:457
+#, js-format
+msgid "%1$s. Find y when x = %2$s"
+msgstr ""
+
+#. translators: 1: a function such as f(x) = 2x, 2: a value such as f(3).
+#: assets/blocks/arcade-games/engine-core.js:475
+#: assets/blocks/arcade-games/engine-core.js:588
+#: assets/blocks/arcade-games/engine-core.js:622
+#, js-format
+msgid "%1$s. Find %2$s"
+msgstr ""
+
+#. translators: 1 and 2: points such as (1, 2).
+#: assets/blocks/arcade-games/engine-core.js:493
+#, js-format
+msgid "Slope through %1$s and %2$s"
+msgstr ""
+
+#. translators: %s: a quadratic equation.
+#: includes/Arcade/Topics.php:357
+#: assets/blocks/arcade-games/engine-core.js:511
+#, js-format
+msgid "Larger root of %s"
+msgstr ""
+
+#. translators: 1 and 2: side lengths.
+#: assets/blocks/arcade-games/engine-core.js:531
+#, js-format
+msgid "Right triangle, legs %1$s and %2$s. Hypotenuse = ?"
+msgstr ""
+
+#. translators: 1: first term, 2: common difference, 3: position of the term.
+#: assets/blocks/arcade-games/engine-core.js:551
+#, js-format
+msgid "Arithmetic sequence, first term %1$s, difference %2$s. Term %3$s = ?"
+msgstr ""
+
+#. translators: 1: base of the logarithm, 2: a number.
+#: assets/blocks/arcade-games/engine-core.js:572
+#, js-format
+msgid "log base %1$s of %2$s = ?"
+msgstr ""
+
+#. translators: 1: number of terms, 2: first term, 3: common difference.
+#: assets/blocks/arcade-games/engine-core.js:604
+#, js-format
+msgid "Sum of the first %1$s terms: first term %2$s, difference %3$s"
+msgstr ""
+
+#. translators: 1: number of terms, 2: first term, 3: common ratio.
+#: assets/blocks/arcade-games/engine-core.js:639
+#, js-format
+msgid "Sum of the first %1$s terms: first term %2$s, ratio %3$s"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-core.js:1035
+#: assets/blocks/arcade-games/engine-core.js:1061
+#: assets/blocks/arcade-games/view.js:1153
+msgid "Not quite"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-core.js:1088
+msgid "Ouch"
+msgstr ""
+
+#. translators: %s: number of moves made.
+#: assets/blocks/arcade-games/engine-core.js:1165
+#, js-format
+msgid "Moves %s"
+msgstr ""
+
+#. translators: 1: pairs found, 2: pairs in the round.
+#: assets/blocks/arcade-games/engine-core.js:1173
+#, js-format
+msgid "Pairs %1$s/%2$s"
+msgstr ""
+
+#. translators: 1: questions solved, 2: questions in the round.
+#: assets/blocks/arcade-games/engine-core.js:1215
+#, js-format
+msgid "Solved %1$s/%2$s"
+msgstr ""
+
+#. translators: %s: points.
+#: assets/blocks/arcade-games/engine-core.js:1224
+#, js-format
+msgid "Score %s"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-a.js:35
+msgid "Slide the basket under the fruit that carries the right answer."
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-a.js:88
+msgid "The right fruit got past you."
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-a.js:144
+msgid "Fruit floats across the screen. Tap the one with the right answer."
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-a.js:244
+msgid "Flip two cards at a time and match each problem with its answer. Fewer moves earn more stars."
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-a.js:295
+msgid "Match each problem with its answer"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-a.js:354
+msgid "No match"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-a.js:460
+msgid "Move the cannon and shoot the target that shows the answer."
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-a.js:618
+msgid "Jump to where the number belongs on the line. Only the ends and a few ticks are marked, so you have to estimate."
+msgstr ""
+
+#. translators: %s: a number.
+#: assets/blocks/arcade-games/engine-games-a.js:711
+#, js-format
+msgid "Jump to %s"
+msgstr ""
+
+#. translators: %s: a number.
+#: assets/blocks/arcade-games/engine-games-a.js:754
+#, js-format
+msgid "The green marker shows where %s belongs."
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-a.js:761
+msgid "Too far off"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-a.js:765
+msgid "Right on"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-a.js:766
+msgid "Close enough"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-a.js:903
+msgid "Steer each falling number into the bin where it belongs."
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-a.js:914
+msgctxt "number sorting bin"
+msgid "Even"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-a.js:915
+msgctxt "number sorting bin"
+msgid "Odd"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-a.js:919
+msgid "Even or odd?"
+msgstr ""
+
+#. translators: %s: a number.
+#: assets/blocks/arcade-games/engine-games-a.js:923
+#, js-format
+msgid "%s is even"
+msgstr ""
+
+#. translators: %s: a number.
+#: assets/blocks/arcade-games/engine-games-a.js:930
+#, js-format
+msgid "%s is odd"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-a.js:940
+msgctxt "number sorting bin"
+msgid "Multiple of 4"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-a.js:945
+msgctxt "number sorting bin"
+msgid "Not a multiple"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-a.js:953
+msgid "Is it a multiple of 4?"
+msgstr ""
+
+#. translators: %s: a number.
+#: assets/blocks/arcade-games/engine-games-a.js:957
+#, js-format
+msgid "%s is a multiple of 4"
+msgstr ""
+
+#. translators: %s: a number.
+#: assets/blocks/arcade-games/engine-games-a.js:964
+#, js-format
+msgid "%s is not a multiple of 4"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-a.js:974
+msgctxt "number sorting bin"
+msgid "Prime"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-a.js:975
+msgctxt "number sorting bin"
+msgid "Composite"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-a.js:983
+msgid "Prime or composite?"
+msgstr ""
+
+#. translators: %s: a number.
+#: assets/blocks/arcade-games/engine-games-a.js:987
+#, js-format
+msgid "%s is prime"
+msgstr ""
+
+#. translators: %s: a number.
+#: assets/blocks/arcade-games/engine-games-a.js:994
+#, js-format
+msgid "%s is composite"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-a.js:1003
+msgctxt "number sorting bin"
+msgid "Perfect square"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-a.js:1008
+msgctxt "number sorting bin"
+msgid "Not a square"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-a.js:1016
+msgid "Is it a perfect square?"
+msgstr ""
+
+#. translators: %s: a number.
+#: assets/blocks/arcade-games/engine-games-a.js:1020
+#, js-format
+msgid "%s is a perfect square"
+msgstr ""
+
+#. translators: %s: a number.
+#: assets/blocks/arcade-games/engine-games-a.js:1027
+#, js-format
+msgid "%s is not a perfect square"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-a.js:1192
+msgid "Switch lanes to run through the gate with the right answer."
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-a.js:1347
+msgid "Pop the balloons in order, from the smallest value to the largest."
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-a.js:1400
+msgid "Pop the balloons from smallest to largest"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-a.js:1457
+msgid "There is still a smaller number on the screen."
+msgstr ""
+
+#. translators: 1: balloons popped, 2: balloons in the round.
+#: assets/blocks/arcade-games/engine-games-a.js:1508
+#, js-format
+msgid "%1$s of %2$s popped"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-a.js:1766
+msgid "Run through the maze, grab the right answer and dodge the ghost."
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-a.js:1803
+msgid "The ghost got you"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-b.js:37
+msgid "A block with a problem is falling. Fire the tower with the right answer."
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-b.js:99
+msgid "The block landed before you fired."
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-b.js:278
+msgid "Stop the block: fire the right tower"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-b.js:294
+msgid "Bounce the ball and break only the brick with the right answer."
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-b.js:397
+msgid "Ball lost"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-b.js:487
+msgid "Line up with a brick, then Space or tap to launch"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-b.js:512
+msgid "Set the angle and power, then launch at the right answer."
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-b.js:608
+msgid "The shot missed every target."
+msgstr ""
+
+#. translators: %s: an angle in degrees.
+#: assets/blocks/arcade-games/engine-games-b.js:741
+#, js-format
+msgid "Angle %s"
+msgstr ""
+
+#. translators: %s: a percentage.
+#: assets/blocks/arcade-games/engine-games-b.js:749
+#, js-format
+msgid "Power %s"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-b.js:983
+msgid "Which number balances the scale?"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-b.js:998
+msgid "Move the point to the target coordinates, then confirm."
+msgstr ""
+
+#. translators: %s: a point such as (1, 2).
+#: assets/blocks/arcade-games/engine-games-b.js:1024
+#, js-format
+msgid "Reflect %s in the x-axis"
+msgstr ""
+
+#. translators: %s: a point such as (1, 2).
+#: includes/Arcade/Topics.php:512
+#: assets/blocks/arcade-games/engine-games-b.js:1036
+#, js-format
+msgid "Reflect %s in the y-axis"
+msgstr ""
+
+#. translators: %s: a point such as (1, 2).
+#: assets/blocks/arcade-games/engine-games-b.js:1048
+#, js-format
+msgid "Rotate %s 90° anticlockwise about the origin"
+msgstr ""
+
+#. translators: 1: a point such as (1, 2), 2: a vector such as (1, 2).
+#: assets/blocks/arcade-games/engine-games-b.js:1062
+#, js-format
+msgid "Translate %1$s by %2$s"
+msgstr ""
+
+#. translators: %s: a point such as (1, 2).
+#: assets/blocks/arcade-games/engine-games-b.js:1077
+#, js-format
+msgid "Go to %s"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-b.js:1259
+msgid "Space, or tap the point again, to confirm"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-b.js:1283
+msgid "Steer the falling shape into the outline that matches its measure."
+msgstr ""
+
+#. translators: 1 and 2: side lengths.
+#: assets/blocks/arcade-games/engine-games-b.js:1303
+#, js-format
+msgid "Area of this %1$s × %2$s rectangle"
+msgstr ""
+
+#. translators: 1 and 2: side lengths.
+#: assets/blocks/arcade-games/engine-games-b.js:1314
+#, js-format
+msgid "Perimeter of this %1$s × %2$s rectangle"
+msgstr ""
+
+#. translators: 1: base, 2: height.
+#: assets/blocks/arcade-games/engine-games-b.js:1329
+#, js-format
+msgid "Triangle area: base %1$s, height %2$s"
+msgstr ""
+
+#. translators: 1 and 2: side lengths.
+#: assets/blocks/arcade-games/engine-games-b.js:1347
+#, js-format
+msgid "Hypotenuse: legs %1$s and %2$s"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-b.js:1522
+msgid "Steer the cart up and down to collect coins that sit on the graph."
+msgstr ""
+
+#. translators: %s: the equation of a graph.
+#: assets/blocks/arcade-games/engine-games-b.js:1579
+#, js-format
+msgid "%s (collect the coins on the graph)"
+msgstr ""
+
+#. translators: 1: coins collected, 2: all coins, 3: coins needed.
+#: assets/blocks/arcade-games/engine-games-b.js:1620
+#, js-format
+msgid "You collected %1$s of %2$s coins. You need %3$s."
+msgstr ""
+
+#. translators: 1: coins collected, 2: all coins.
+#: assets/blocks/arcade-games/engine-games-b.js:1821
+#, js-format
+msgid "Coins %1$s/%2$s"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-b.js:1846
+msgid "Follow the chain of steps. Tap the result after each one."
+msgstr ""
+
+#. translators: %s: a number to multiply by itself.
+#: assets/blocks/arcade-games/engine-games-b.js:1916
+#, js-format
+msgid "square %s"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-b.js:1922
+msgctxt "step in a calculation"
+msgid "square"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-b.js:1943
+msgid "Follow the chain: tap the result of each step"
+msgstr ""
+
+#. translators: %s: one step of a calculation.
+#: assets/blocks/arcade-games/engine-games-b.js:1984
+#, js-format
+msgid "Try this step again: %s"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-b.js:2029
+msgctxt "first number of a calculation"
+msgid "Start"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-b.js:2101
+msgid "Catch three falling numbers that fit the rule, then press Space to submit. A fourth number pushes out the oldest one."
+msgstr ""
+
+#. translators: %s: a number.
+#: assets/blocks/arcade-games/engine-games-b.js:2126
+#, js-format
+msgid "Catch 3 numbers with a mean of %s, then submit"
+msgstr ""
+
+#. translators: %s: a number.
+#: assets/blocks/arcade-games/engine-games-b.js:2139
+#, js-format
+msgid "Catch 3 numbers that add up to %s, then submit"
+msgstr ""
+
+#. translators: %s: a number.
+#: assets/blocks/arcade-games/engine-games-b.js:2156
+#, js-format
+msgid "Mean %s"
+msgstr ""
+
+#. translators: %s: a number.
+#: assets/blocks/arcade-games/engine-games-b.js:2165
+#, js-format
+msgid "Total %s"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-b.js:2177
+msgid "Basket emptied"
+msgstr ""
+
+#. translators: 1: a sum such as 1 + 2 + 3 = 6, 2: the mean of its numbers.
+#: assets/blocks/arcade-games/engine-games-b.js:2187
+#, js-format
+msgid "%1$s, mean %2$s"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-b.js:2361
+msgid "Beat the boss. Each right answer lands a hit before the timer runs out."
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-b.js:2425
+msgid "Time ran out."
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-b.js:2558
+msgid "Hit!"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-b.js:2570
+msgctxt "an attack that failed"
+msgid "Blocked"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:20
+msgctxt "how a game is controlled"
+msgid "Move"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:21
+msgctxt "how a game is controlled"
+msgid "Tap"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:22
+msgctxt "how a game is controlled"
+msgid "Move + act"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:23
+msgctxt "how a game is controlled"
+msgid "Free move"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:24
+msgctxt "how a game is controlled"
+msgid "Aim"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:26
+msgctxt "keyboard key"
+msgid "Space"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:28
+msgid "Touch: drag across the game, or use the buttons below."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:32
+msgid "Touch: tap the game, or use the buttons below."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:33
+msgid "Touch: drag to move and tap to act, or use the buttons below."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:37
+msgid "Touch: drag, or use the buttons below."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:38
+msgid "Touch: press and drag on the game to aim, then let go to launch."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:44
+msgid "Hold ↓ to speed up, ↑ to slow down"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:47
+msgid "Move the crosshair, or use the mouse"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:51
+msgid "Catch the fruit that shows the right answer."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:55
+#: assets/blocks/arcade-games/view.js:240
+msgid "Move the basket"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:59
+msgid "Hit the fruit that shows the right answer."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:62
+msgid "Tap the fruit under it"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:65
+#: assets/blocks/arcade-games/view.js:235
+msgctxt "game button"
+msgid "Tap"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:68
+msgid "Match each problem with its answer in as few moves as you can. A move is two flipped cards."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:74
+msgid "Flip the card under it"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:77
+msgctxt "game button"
+msgid "Flip"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:80
+msgid "Shoot the target that shows the answer."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:82
+msgid "Move the cannon"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:83
+msgid "Shoot"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:86
+msgctxt "game button"
+msgid "Shoot"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:89
+msgid "Jump to where the number belongs. Only the ends and a few ticks are marked, so estimate. Within 5% of the line counts."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:94
+msgid "Walk along the line"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:95
+msgid "Jump"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:98
+msgctxt "game button"
+msgid "Jump"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:101
+msgid "Put each falling number in the correct bin, left or right."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:105
+msgid "Steer the number"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:109
+msgid "Run through the gate with the right answer."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:114
+msgid "Switch lane (one press, one lane)"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:120
+msgid "Pop the balloons in order, smallest first."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:123
+msgid "Pop the balloon under it"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:126
+msgctxt "game button"
+msgid "Pop"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:131
+msgid "Choose a plank"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:132
+msgid "Place the plank"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:135
+msgctxt "game button"
+msgid "Place"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:138
+msgid "Reach the right answer and dodge the ghost."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:142
+msgid "Run through the maze"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:146
+msgid "Fire the tower that holds the right answer."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:151
+msgid "Choose a tower"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:152
+msgid "Fire"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:156
+msgctxt "game button"
+msgid "Fire"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:159
+msgid "Break only the brick with the right answer."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:166
+msgid "Line the paddle up with a brick, then catch the ball if it comes back"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:171
+msgid "Launch the ball"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:174
+#: assets/blocks/arcade-games/view.js:184
+msgctxt "game button"
+msgid "Launch"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:177
+msgid "Hit the right answer."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:180
+msgid "Power"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:181
+msgid "Launch"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:192
+msgid "Choose a weight"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:193
+msgid "Drop it"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:196
+#: assets/blocks/arcade-games/view.js:218
+msgctxt "game button"
+msgid "Drop"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:199
+msgid "Put the point on the target coordinates."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:201
+msgid "Move the point one step"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:205
+msgctxt "game button"
+msgid "Confirm"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:208
+msgid "Fit the shape into the outline with the same measure."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:213
+msgid "Steer the shape"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:214
+msgid "Drop quickly"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:221
+msgid "Collect the coins that sit on the graph."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:222
+msgid "Move the cart up and down"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:226
+msgid "Work through the steps, then tap each result."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:232
+msgid "Tap the result under it"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:238
+msgid "Catch 3 numbers that fit the rule."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:243
+msgid "Submit 3 numbers (with fewer, it empties the basket). A 4th number pushes out the oldest"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:251
+msgctxt "game button"
+msgid "Submit"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:254
+msgid "Hit the boss with right answers before the timer ends."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:259
+msgid "Choose an answer"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:260
+msgid "Attack"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:263
+msgctxt "game button"
+msgid "Attack"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:279
+msgid "Move left"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:282
+msgid "Move right"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:553
+msgid "Game area. Controls are listed below the game."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:650
+msgid "On-screen controls"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:686
+msgid "Keys for this game"
+msgstr ""
+
+#. translators: 1: lowest school grade, 2: highest school grade. Keep it very short.
+#: assets/blocks/arcade-games/view.js:716
+#, js-format
+msgid "Gr %1$s–%2$s"
+msgstr ""
+
+#. translators: %s: minutes and seconds.
+#: assets/blocks/arcade-games/view.js:764
+#, js-format
+msgid "Free time left %s"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:906
+msgid "Free time used"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:910
+msgid "Free time resets tomorrow. Log in to keep playing without a daily limit."
+msgstr ""
+
+#. translators: 1: lowest school grade, 2: highest school grade, 3: chosen school grade.
+#: assets/blocks/arcade-games/view.js:956
+#, js-format
+msgid "This game fits grades %1$s–%2$s best. It still plays at grade %3$s."
+msgstr ""
+
+#. translators: %s: number of pairs.
+#: assets/blocks/arcade-games/view.js:973
+#, js-format
+msgid "Match %s pairs in as few moves as you can. No lives to lose."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:1034
+msgid "Round complete"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:1035
+msgid "Free time is up"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:1036
+msgid "Out of lives"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:1046
+msgid "Moves"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:1050
+msgid "Stars"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:1054
+msgid "Solved"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:1055
+msgid "Accuracy"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:1077
+msgid "Your topic report is saved in this browser only."
+msgstr ""
+
+#. translators: %s: list of math topics.
+#: assets/blocks/arcade-games/view.js:1087
+#, js-format
+msgid "Weak topics: %s"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:1093
+msgid "No weak topics yet. Keep playing to build your report."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:1104
+msgid "Your score is not saved. Log in to get a report of your weak topics in this browser."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:1168
+msgid "You chose:"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:1220
+msgid "Your free time is not counting down."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:1224
+msgid "Take a break."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:669
+#: assets/blocks/arcade-games/view.js:1227
+msgid "Resume"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:1236
+msgid "Quit round"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:1630
+msgid "This game hit a problem"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:1634
+msgid "Pick another game or start again."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:1636
+msgid "Start again"
+msgstr ""
+
+#: assets/blocks/arcade-games/block.json
+msgctxt "block keyword"
+msgid "game"
+msgstr ""
+
+#: assets/blocks/arcade-games/block.json
+msgctxt "block keyword"
+msgid "arcade"
+msgstr ""
+
+#: assets/blocks/arcade-games/block.json
+msgctxt "block keyword"
+msgid "practice"
+msgstr ""
+
+#: assets/blocks/arcade-games/block.json
+msgctxt "block keyword"
+msgid "quiz"
+msgstr ""
+
+#: assets/blocks/arcade-games/block.json
+msgctxt "block keyword"
+msgid "play"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:421
+msgid "Right answer"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:426
+msgid "Short answers are easiest to read in the games."
+msgstr ""
+
+#. translators: %d: number of a wrong answer, 1 to 3.
+#: assets/blocks/arcade-games/editor.js:438
+#, js-format
+msgid "Wrong answer %d"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:502
+msgid "Remove question"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:340
+msgid "Add pasted questions"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:626
+msgid "This game makes its questions from its own rules, so visitors do not see this level. Choose another game, or use generated questions."
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:631
+msgid "Visitors do not see this level until it has a finished question."
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:662
+msgid "Level name"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:125
+msgid "My own questions"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:691
+msgid "This game makes its questions from its own rules."
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:770
+msgid "Question order"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:776
+msgid "As listed"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:720
+#: assets/blocks/arcade-games/editor.js:780
+msgid "Mixed"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:784
+msgid "A missed question comes back after the others."
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:813
+msgid "Topics (none ticked means all)"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:836
+msgid "Pairs to match"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:837
+msgid "Right answers to finish"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:847
+msgid "Lives"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:853
+msgid "Each wrong answer costs one."
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:864
+msgid "Speed"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:870
+msgid "Slow"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:878
+msgid "Fast"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:1096
+msgid "Add a level"
+msgstr ""
+
+#. translators: 1: number of questions, 2: number of lives.
+#: assets/blocks/arcade-games/view.js:980
+#, js-format
+msgid "Solve %1$s. Lives: %2$s."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:1033
+msgid "Last level complete"
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:1115
+msgid "Next level"
+msgstr ""
+
+#: includes/Arcade/Authoring.php:59
+msgid "The page or lesson was not found."
+msgstr ""
+
+#: includes/Arcade/Authoring.php:132
+msgid "This page or lesson is not a draft, so visitors may see the change. Set allow_published to proceed."
+msgstr ""
+
+#: includes/Arcade/Authoring.php:140
+msgid "There is no such arcade game."
+msgstr ""
+
+#: includes/Arcade/Authoring.php:180
+msgid "You cannot create pages."
+msgstr ""
+
+#. translators: 1: level number, 2: what is wrong.
+#: includes/Arcade/Authoring.php:207
+#, php-format
+msgid "Level %1$d: %2$s"
+msgstr ""
+
+#. translators: 1: level number, 2: question number, 3: what is wrong.
+#: includes/Arcade/Authoring.php:213
+#, php-format
+msgid "Level %1$d, question %2$d: %3$s"
+msgstr ""
+
+#: includes/Arcade/Levels.php:193
+msgid "It needs a question and a right answer."
+msgstr ""
+
+#: includes/Arcade/Levels.php:196
+msgid "A random value starts with {{ and must end with }}."
+msgstr ""
+
+#: includes/Arcade/Levels.php:200
+msgid "It needs a wrong answer that differs from the right one. Only a number with at most two decimals can do without."
+msgstr ""
+
+#: includes/Arcade/Levels.php:359
+msgid "This game makes its questions from its own rules, so it cannot ask your own."
+msgstr ""
+
+#: includes/Arcade/Levels.php:385
+msgid "This level has no questions."
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:268
+msgid "No questions were found. Check that each question has a right answer."
+msgstr ""
+
+#. translators: %d: number of questions.
+#: assets/blocks/arcade-games/editor.js:276
+#, js-format
+msgid "Questions added: %d."
+msgstr ""
+
+#. translators: %d: number of questions.
+#: assets/blocks/arcade-games/editor.js:288
+#, js-format
+msgid "Left out, because they have no single right answer: %d."
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:316
+msgid "Upload a file (JSON, CSV or text)"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:321
+msgid "Or paste questions"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:326
+msgid "The same formats work here, or one question per line: question | right answer | wrong | wrong"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:361
+msgid "Download an example file"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:411
+msgid "Write LaTeX between $ signs. Write {{a}} for a random number and {{a+b}} to calculate with it."
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:456
+msgid "One is enough. When the right answer is a number, you can leave all of them empty."
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:469
+msgid "Random values"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:476
+msgid "One rule per line. Letters without a rule are whole numbers from 1 to 10."
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:486
+msgid "Steps or explanation"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:492
+msgid "One step per line. When filled in, players see it after answering."
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:599
+msgid "This question needs a right answer and a wrong one."
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:638
+msgid "Questions marked ⚠ are left out until they are finished."
+msgstr ""
+
+#. translators: 1: position in the list, 2: name of a game.
+#: assets/blocks/arcade-games/editor.js:957
+#, js-format
+msgid "%1$s. %2$s (any subject)"
+msgstr ""
+
+#. translators: 1: position in the list, 2: name of a game, 3: lowest school grade, 4: highest school grade.
+#: assets/blocks/arcade-games/editor.js:965
+#, js-format
+msgid "%1$s. %2$s (mathematics, grades %3$s–%4$s)"
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-a.js:1534
+msgid "Pick the plank with the right answer and complete the bridge."
+msgstr ""
+
+#: assets/blocks/arcade-games/engine-games-b.js:797
+msgid "The question sits on the left pan. Drop the right answer on the other pan to balance it."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:129
+msgid "Complete the bridge with the right answer."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:187
+msgid "Put the answer on the right pan that balances the question on the left pan."
+msgstr ""
+
+#: assets/blocks/arcade-games/block.json
+msgctxt "block title"
+msgid "Arcade Games"
+msgstr ""
+
+#: assets/blocks/arcade-games/block.json
+msgctxt "block keyword"
+msgid "question"
+msgstr ""
+
+#: includes/Arcade/Levels.php:375
+msgid "Choose at least one topic."
+msgstr ""
+
+#: includes/Arcade/Levels.php:376
+msgid "Write at least two different facts, one per line, such as: Paris = capital of France"
+msgstr ""
+
+#: includes/Arcade/Topics.php:133
+msgctxt "group of math topics"
+msgid "Numbers"
+msgstr ""
+
+#. translators: 1: a number, 2: a place value such as 10 or 0.1.
+#: includes/Arcade/Topics.php:135
+#, php-format
+msgid "Round %1$s to the nearest %2$s"
+msgstr ""
+
+#. translators: 1 and 2: numbers.
+#: includes/Arcade/Topics.php:137
+#, php-format
+msgid "Greatest common factor of %1$s and %2$s"
+msgstr ""
+
+#. translators: 1 and 2: numbers.
+#: includes/Arcade/Topics.php:139
+#, php-format
+msgid "Least common multiple of %1$s and %2$s"
+msgstr ""
+
+#. translators: %s: a number.
+#: includes/Arcade/Topics.php:141
+#, php-format
+msgid "Which number is a multiple of %s?"
+msgstr ""
+
+#: includes/Arcade/Topics.php:198
+msgctxt "math topic"
+msgid "Rounding"
+msgstr ""
+
+#: includes/Arcade/Topics.php:208
+msgctxt "math topic"
+msgid "Factors and multiples"
+msgstr ""
+
+#: includes/Arcade/Topics.php:219
+msgctxt "math topic"
+msgid "Negative numbers"
+msgstr ""
+
+#: includes/Arcade/Topics.php:231
+msgctxt "math topic"
+msgid "Powers"
+msgstr ""
+
+#: includes/Arcade/Topics.php:251
+msgctxt "math topic"
+msgid "Units"
+msgstr ""
+
+#: includes/Arcade/Topics.php:271
+msgctxt "group of math topics"
+msgid "Fractions and percentages"
+msgstr ""
+
+#. translators: 1: a number, 2: a percentage.
+#: includes/Arcade/Topics.php:273
+#, php-format
+msgid "Increase %1$s by %2$s"
+msgstr ""
+
+#. translators: 1: a percentage, 2: a number.
+#: includes/Arcade/Topics.php:275
+#, php-format
+msgid "After a %1$s discount the price is %2$s. What was it before?"
+msgstr ""
+
+#. translators: 1: a number, 2: a ratio such as 2 : 3.
+#: includes/Arcade/Topics.php:277
+#, php-format
+msgid "Share %1$s in the ratio %2$s. How big is the larger part?"
+msgstr ""
+
+#: includes/Arcade/Topics.php:290
+msgctxt "math topic"
+msgid "Adding and subtracting fractions"
+msgstr ""
+
+#: includes/Arcade/Topics.php:300
+msgctxt "math topic"
+msgid "Multiplying and dividing fractions"
+msgstr ""
+
+#: includes/Arcade/Topics.php:349
+msgctxt "group of math topics"
+msgid "Algebra"
+msgstr ""
+
+#. translators: %s: the equation of a line.
+#: includes/Arcade/Topics.php:351
+#, php-format
+msgid "Slope of the line %s"
+msgstr ""
+
+#. translators: 1 and 2: points such as (1, 2).
+#: includes/Arcade/Topics.php:353
+#, php-format
+msgid "Slope of the line through %1$s and %2$s"
+msgstr ""
+
+#. translators: 1: a number, 2: a point such as (1, 2).
+#: includes/Arcade/Topics.php:355
+#, php-format
+msgid "Which line has slope %1$s and goes through %2$s?"
+msgstr ""
+
+#. translators: %s: a quadratic equation.
+#: includes/Arcade/Topics.php:359
+#, php-format
+msgid "Discriminant of %s"
+msgstr ""
+
+#. translators: %s: the first terms of a sequence.
+#: includes/Arcade/Topics.php:361
+#, php-format
+msgid "Formula for term n of %s"
+msgstr ""
+
+#: includes/Arcade/Topics.php:364
+msgctxt "math topic"
+msgid "Algebraic expressions"
+msgstr ""
+
+#: includes/Arcade/Topics.php:374
+msgctxt "math topic"
+msgid "Linear equations"
+msgstr ""
+
+#: includes/Arcade/Topics.php:386
+msgctxt "math topic"
+msgid "Inequalities"
+msgstr ""
+
+#: includes/Arcade/Topics.php:396
+msgctxt "math topic"
+msgid "Systems of equations"
+msgstr ""
+
+#: includes/Arcade/Topics.php:416
+msgctxt "math topic"
+msgid "Quadratic equations"
+msgstr ""
+
+#: includes/Arcade/Topics.php:427
+msgctxt "math topic"
+msgid "Laws of exponents"
+msgstr ""
+
+#: includes/Arcade/Topics.php:448
+msgctxt "math topic"
+msgid "Functions"
+msgstr ""
+
+#: includes/Arcade/Topics.php:478
+msgctxt "group of math topics"
+msgid "Geometry"
+msgstr ""
+
+#. translators: 1 and 2: side lengths.
+#: includes/Arcade/Topics.php:480
+#, php-format
+msgid "Rectangle %1$s by %2$s. Area?"
+msgstr ""
+
+#. translators: 1 and 2: side lengths.
+#: includes/Arcade/Topics.php:482
+#, php-format
+msgid "Rectangle %1$s by %2$s. Perimeter?"
+msgstr ""
+
+#. translators: 1: length of the base, 2: height.
+#: includes/Arcade/Topics.php:484
+#, php-format
+msgid "Triangle with base %1$s and height %2$s. Area?"
+msgstr ""
+
+#. translators: 1 and 2: lengths of the parallel sides, 3: height.
+#: includes/Arcade/Topics.php:486
+#, php-format
+msgid "Trapezium with parallel sides %1$s and %2$s and height %3$s. Area?"
+msgstr ""
+
+#. translators: %s: an angle.
+#: includes/Arcade/Topics.php:488
+#, php-format
+msgid "Two angles make a straight line. One is %s. The other?"
+msgstr ""
+
+#. translators: 1 and 2: angles.
+#: includes/Arcade/Topics.php:490
+#, php-format
+msgid "Two angles of a triangle are %1$s and %2$s. The third?"
+msgstr ""
+
+#. translators: %s: number of sides.
+#: includes/Arcade/Topics.php:492
+#, php-format
+msgid "Sum of the inside angles of a polygon with %s sides"
+msgstr ""
+
+#. translators: 1 and 2: side lengths.
+#: includes/Arcade/Topics.php:494
+#, php-format
+msgid "Right triangle with legs %1$s and %2$s. Hypotenuse?"
+msgstr ""
+
+#. translators: 1 and 2: side lengths.
+#: includes/Arcade/Topics.php:496
+#, php-format
+msgid "Right triangle with hypotenuse %1$s and one leg %2$s. The other leg?"
+msgstr ""
+
+#. translators: %s: radius.
+#: includes/Arcade/Topics.php:498
+#, php-format
+msgid "Circle with radius %s. Circumference?"
+msgstr ""
+
+#. translators: %s: radius.
+#: includes/Arcade/Topics.php:500
+#, php-format
+msgid "Circle with radius %s. Area?"
+msgstr ""
+
+#. translators: %s: diameter.
+#: includes/Arcade/Topics.php:502
+#, php-format
+msgid "Circle with diameter %s. Area?"
+msgstr ""
+
+#. translators: 1: radius, 2: an angle.
+#: includes/Arcade/Topics.php:504
+#, php-format
+msgid "Circle with radius %1$s. Area of a sector of %2$s?"
+msgstr ""
+
+#. translators: 1, 2 and 3: side lengths.
+#: includes/Arcade/Topics.php:506
+#, php-format
+msgid "Box %1$s by %2$s by %3$s. Volume?"
+msgstr ""
+
+#. translators: 1: radius, 2: height.
+#: includes/Arcade/Topics.php:508
+#, php-format
+msgid "Cylinder with radius %1$s and height %2$s. Volume?"
+msgstr ""
+
+#. translators: 1: radius, 2: height.
+#: includes/Arcade/Topics.php:510
+#, php-format
+msgid "Cone with radius %1$s and height %2$s. Volume?"
+msgstr ""
+
+#. translators: 1 and 2: points such as (1, 2).
+#: includes/Arcade/Topics.php:514
+#, php-format
+msgid "Midpoint of %1$s and %2$s"
+msgstr ""
+
+#. translators: 1 and 2: points such as (1, 2).
+#: includes/Arcade/Topics.php:516
+#, php-format
+msgid "Distance from %1$s to %2$s"
+msgstr ""
+
+#. translators: 1: length of the opposite side, 2: length of the hypotenuse.
+#: includes/Arcade/Topics.php:518
+#, php-format
+msgid "Right triangle: side opposite the angle %1$s, hypotenuse %2$s. Sine of the angle?"
+msgstr ""
+
+#: includes/Arcade/Topics.php:523
+msgctxt "math topic"
+msgid "Area and perimeter"
+msgstr ""
+
+#: includes/Arcade/Topics.php:534
+msgctxt "math topic"
+msgid "Angles"
+msgstr ""
+
+#: includes/Arcade/Topics.php:554
+msgctxt "math topic"
+msgid "Circles"
+msgstr ""
+
+#: includes/Arcade/Topics.php:565
+msgctxt "math topic"
+msgid "Volume"
+msgstr ""
+
+#: includes/Arcade/Topics.php:585
+msgctxt "math topic"
+msgid "Trigonometry"
+msgstr ""
+
+#: includes/Arcade/Topics.php:604
+msgctxt "group of math topics"
+msgid "Data and probability"
+msgstr ""
+
+#. translators: %s: list of numbers.
+#: includes/Arcade/Topics.php:606
+#, php-format
+msgid "Mean of %s"
+msgstr ""
+
+#. translators: %s: list of numbers.
+#: includes/Arcade/Topics.php:608
+#, php-format
+msgid "Median of %s"
+msgstr ""
+
+#. translators: %s: list of numbers.
+#: includes/Arcade/Topics.php:610
+#, php-format
+msgid "Range of %s"
+msgstr ""
+
+#. translators: 1: list of numbers, 2: a number.
+#: includes/Arcade/Topics.php:612
+#, php-format
+msgid "The mean of %1$s and x is %2$s. What is x?"
+msgstr ""
+
+#. translators: 1 and 2: numbers of balls.
+#: includes/Arcade/Topics.php:614
+#, php-format
+msgid "A bag has %1$s red and %2$s blue balls. Probability of red?"
+msgstr ""
+
+#. translators: 1 and 2: numbers of balls.
+#: includes/Arcade/Topics.php:616
+#, php-format
+msgid "A bag has %1$s red and %2$s blue balls. Two are taken together. Probability that both are red?"
+msgstr ""
+
+#. translators: 1: how many are chosen, 2: how many there are.
+#: includes/Arcade/Topics.php:618
+#, php-format
+msgid "Ways to choose %1$s people out of %2$s"
+msgstr ""
+
+#. translators: %s: number of books.
+#: includes/Arcade/Topics.php:620
+#, php-format
+msgid "Ways to put %s books in a row"
+msgstr ""
+
+#: includes/Arcade/Topics.php:623
+msgctxt "math topic"
+msgid "Mean, median and range"
+msgstr ""
+
+#: includes/Arcade/Topics.php:634
+msgctxt "math topic"
+msgid "Probability"
+msgstr ""
+
+#: includes/Arcade/Topics.php:663
+msgctxt "group of math topics"
+msgid "Calculus"
+msgstr ""
+
+#: includes/Arcade/Topics.php:666
+msgctxt "math topic"
+msgid "Limits"
+msgstr ""
+
+#: includes/Arcade/Topics.php:688
+msgctxt "math topic"
+msgid "Integrals"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:107
+msgid "Topics"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:108
+msgid "The game makes fresh questions with steps about the topics you tick."
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:114
+msgid "Word or fact list"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:115
+msgid "For any subject: write the facts, and the game makes the questions and the wrong answers."
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:121
+msgid "Mathematics by grade"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:122
+msgid "Short sums that suit the grade."
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:126
+msgid "Write or upload each question yourself."
+msgstr ""
+
+#. translators: 1: lowest school grade, 2: highest school grade.
+#: assets/blocks/arcade-games/editor.js:187
+#, js-format
+msgid "Grades %1$s–%2$s"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:207
+#: assets/blocks/arcade-games/editor.js:208
+msgid "Find a topic"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:732
+msgid "Hard"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:743
+msgid "Words or facts"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:749
+msgid "Paris = capital of France"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:753
+msgid "One per line, with = between the two sides and the short side first. Four or more work best."
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:1097
+msgid "What to practise"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:1107
+msgid "Add a level and choose its topics. Until then, the games make short mathematics questions for the starting grade."
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:1142
+msgid "Upload or paste questions"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:1205
+msgid "The questions could not be made. Check your connection and change a setting to try again."
+msgstr ""
+
+#: assets/blocks/arcade-games/block.json
+msgctxt "block description"
+msgid "Arcade games that make fresh questions about the topics you choose, or from your own facts and questions in any subject."
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:889
+msgid "Answer time"
+msgstr ""
+
+#. translators: %d: number of seconds, 5 to 120.
+#: assets/blocks/arcade-games/editor.js:896
+#, js-format
+msgid "%d seconds"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:902
+msgid "Automatic"
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:907
+msgid "Time for each question. The speed setting does not change it."
+msgstr ""
+
+#: assets/blocks/arcade-games/editor.js:911
+msgid "Medium topic questions get about 20 seconds and hard ones 30. Others follow the pace of the game."
+msgstr ""
+
+#. translators: %s: names of games, separated by commas.
+#: assets/blocks/arcade-games/editor.js:919
+#, js-format
+msgid "Used in: %s."
+msgstr ""
+
+#: assets/blocks/arcade-games/view.js:43
+msgid "Full screen on or off"
+msgstr ""
+
+#. translators: %s: number of right answers one after another.
+#: assets/blocks/arcade-games/engine-core.js:997
+#, js-format
+msgid "%s in a row!"
 msgstr ""

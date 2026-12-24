@@ -96,6 +96,9 @@ final class OutlineEditor {
 				$program[ $key ] = array_values( $program[ $key ] );
 			}
 		}
+		if ( is_array( $program['kids'] ?? null ) ) {
+			$program['kids'] = CourseExperience::remap_look( $program['kids'], $map, true );
+		}
 		$saved = CourseProgram::save( $course_id, $program );
 		if ( ! is_wp_error( $saved ) && true === ( $data['activate'] ?? false ) ) {
 			$saved = self::activate( $course_id, $program );

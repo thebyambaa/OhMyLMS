@@ -302,7 +302,7 @@ final class Catalog {
 	private static function fingerprint( $program ) {
 		if ( ! is_array( $program ) ) {
 			return ''; }
-		$keep = array( 'mode', 'recognize_prior', 'evidence_days', 'bank_ids', 'outcomes', 'items', 'groups', 'units' );
+		$keep = array( 'mode', 'recognize_prior', 'evidence_days', 'bank_ids', 'outcomes', 'items', 'groups', 'units', 'kids' );
 		return md5( wp_json_encode( array_intersect_key( $program, array_flip( $keep ) ) ) );
 	}
 

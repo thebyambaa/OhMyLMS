@@ -1,0 +1,21 @@
+{
+	"apiVersion": 3,
+	"name": "ohmylms/arcade-games",
+	"title": "Arcade Games",
+	"category": "ohmylms-interactive",
+	"icon": "games",
+	"description": "Arcade games that make fresh questions about the topics you choose, or from your own facts and questions in any subject.",
+	"keywords": [ "game", "arcade", "math", "question", "practice", "quiz", "play" ],
+	"textdomain": "ohmylms",
+	"attributes": {
+		"game": { "type": "string", "default": "" },
+		"grade": { "type": "number", "default": 3 },
+		"levels": { "type": "array", "default": [] },
+		"showPicker": { "type": "boolean", "default": true },
+		"guestMinutes": { "type": "number", "default": 20 }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"editorScript": "ohmylms-arcade-games-editor",
+	"viewScript": "ohmylms-arcade-games-view",
+	"style": "ohmylms-arcade-games"
+}

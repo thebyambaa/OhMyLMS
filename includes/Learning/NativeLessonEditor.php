@@ -414,7 +414,7 @@ final class NativeLessonEditor {
 		if ( ! $screen || ! in_array( $screen->post_type, array( 'ohmylms-quiz', 'ohmylms-question' ), true ) || ! $screen->is_block_editor() ) {
 			return;
 		}
-		foreach ( array( 'ohmylms-interactive-activity-block', 'ohmylms-interactive-activity-view', 'ohmylms-checkout-block', 'ohmylms-dashboard-block', 'ohmylms-profile-block', 'ohmylms-buy-now-block', 'ohmylms-offer-button-block', 'ohmylms-membership-list-block' ) as $handle ) {
+		foreach ( array( 'ohmylms-interactive-activity-block', 'ohmylms-interactive-activity-view', 'ohmylms-arcade-games-editor', 'ohmylms-arcade-games-view', 'ohmylms-checkout-block', 'ohmylms-dashboard-block', 'ohmylms-profile-block', 'ohmylms-buy-now-block', 'ohmylms-offer-button-block', 'ohmylms-membership-list-block' ) as $handle ) {
 			wp_dequeue_script( $handle );
 		}
 	}

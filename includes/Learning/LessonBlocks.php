@@ -41,6 +41,8 @@ final class LessonBlocks {
 		'ohmylms/quiz-player',
 		// Try-and-learn activity: type an equation and watch it graph.
 		'ohmylms/interactive-activity',
+		// Math games for a break or extra practice; they are never graded.
+		'ohmylms/arcade-games',
 	);
 
 	/** Register the blocks, the allowlist and the starter template. */

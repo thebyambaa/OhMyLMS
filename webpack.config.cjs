@@ -19,6 +19,11 @@ module.exports = {
 			__dirname,
 			'assets/src/app/extensions/registration-entry.ts'
 		),
+		// The student's Kids map, drawn with the same components as the course editor's.
+		'kids-map': path.resolve(
+			__dirname,
+			'assets/src/app/learner/kids-map.tsx'
+		),
 		'math-runtime': path.resolve(
 			__dirname,
 			'assets/src/features/math/runtime.mjs'

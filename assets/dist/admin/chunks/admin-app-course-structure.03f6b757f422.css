@@ -1,3 +1,188 @@
+/* Editing controls only: the map itself is drawn by assets/css/learner-journey.css, as the child sees it. */
+.ohmylms-app .oml-kids-map {
+	margin-inline: auto;
+	border: 0;
+}
+
+/* wp-admin colours links and lightens headings; the child's page does neither. */
+.ohmylms-app .oml-kids-map .oml-kids-step > a {
+	color: inherit;
+	box-shadow: none;
+}
+
+.ohmylms-app .oml-kids-map :is(h1, h2) {
+	font-weight: 700;
+}
+
+.ohmylms-app .oml-kids-builder-header {
+	position: relative;
+	display: flex;
+	justify-content: center;
+}
+
+.ohmylms-app .oml-kids-builder-header input[type="text"] {
+	width: 100%;
+	max-width: 520px;
+	border-color: transparent;
+	background: transparent;
+	box-shadow: none;
+	font-size: 24px;
+	font-weight: 700;
+	text-align: center;
+}
+
+.ohmylms-app .oml-kids-builder-header input[type="text"]:is(:hover, :focus) {
+	border-color: var(--oml-border);
+}
+
+.ohmylms-app .oml-kids-builder-grip {
+	cursor: grab;
+	touch-action: none;
+}
+
+/* Editing controls float over the map and take no room, so its spacing matches the child's. */
+.ohmylms-app .oml-kids-builder-header > .oml-kids-builder-grip,
+.ohmylms-app .oml-kids-builder-unit-tools,
+.ohmylms-app .oml-kids-builder-tools {
+	position: absolute;
+	display: flex;
+	align-items: center;
+	gap: var(--oml-space-1);
+	opacity: 0;
+}
+
+.ohmylms-app .oml-kids-builder-header > .oml-kids-builder-grip {
+	top: var(--oml-space-2);
+	inset-inline-start: 0;
+}
+
+.ohmylms-app .oml-kids-builder-unit-tools {
+	top: var(--oml-space-1);
+	inset-inline-end: 0;
+}
+
+.ohmylms-app .oml-kids-builder-tools {
+	bottom: 0;
+	inset-inline: 0;
+	z-index: 1;
+	justify-content: center;
+	width: max-content;
+	margin-inline: auto;
+	padding: var(--oml-space-1);
+	border: 1px solid var(--oml-border);
+	border-radius: var(--oml-radius-pill);
+	background: var(--oml-surface);
+	translate: 0 50%;
+}
+
+.ohmylms-app .oml-kids-builder-header:is(:hover, :focus-within) > span,
+.ohmylms-app .oml-kids-step:is(:hover, :focus-within) .oml-kids-builder-tools {
+	opacity: 1;
+}
+
+.ohmylms-app .oml-kids-builder-rename {
+	display: flex;
+	justify-content: center;
+	gap: var(--oml-space-1);
+}
+
+.ohmylms-app .oml-kids-builder-add {
+	display: flex;
+	justify-content: center;
+}
+
+.ohmylms-app .oml-kids-builder-add .oml-kids-builder-plus.components-button {
+	justify-content: center;
+	width: 72px;
+	min-width: 72px;
+	height: 72px;
+	border: 4px dashed var(--oml-border);
+	border-radius: 50%;
+	font-size: 36px;
+}
+
+.oml-kids-add-kinds,
+.oml-kids-add-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--oml-space-3);
+	margin-bottom: var(--oml-space-3);
+}
+
+.ohmylms-app .oml-kids-unit [data-oml-drop] {
+	touch-action: none;
+}
+
+.ohmylms-app .oml-kids-step {
+	cursor: grab;
+}
+
+.ohmylms-app .oml-kids-cell {
+	display: grid;
+	place-items: center;
+	height: 112px;
+	margin: 0;
+	border: 2px dashed transparent;
+	border-radius: var(--oml-radius-pill);
+}
+
+.ohmylms-app .oml-kids-unit:is(:hover, :focus-within) .oml-kids-cell {
+	border-color: var(--oml-border);
+}
+
+.ohmylms-app .oml-kids-builder-remove {
+	position: absolute;
+	top: 0;
+	inset-inline-end: 0;
+}
+
+.ohmylms-app .oml-kids-cell > div,
+.ohmylms-app .oml-kids-builder-remove {
+	opacity: 0;
+}
+
+.ohmylms-app .oml-kids-cell:is(:hover, :focus-within) > div,
+.ohmylms-app
+	.oml-kids-decor:is(:hover, :focus-within)
+	.oml-kids-builder-remove {
+	opacity: 1;
+}
+
+.ohmylms-app .oml-kids-decor {
+	position: relative;
+	cursor: grab;
+}
+
+.oml-kids-look {
+	display: grid;
+	gap: var(--oml-space-3);
+	min-width: 200px;
+}
+
+.oml-kids-look-colors,
+.oml-kids-look-pictures {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--oml-space-1);
+}
+
+.oml-kids-look-pictures {
+	max-width: 200px;
+}
+
+.oml-kids-swatch {
+	width: 32px;
+	height: 32px;
+	border: 3px solid transparent;
+	border-radius: 50%;
+	cursor: pointer;
+}
+
+.oml-kids-swatch[aria-pressed="true"] {
+	border-color: var(--oml-text);
+}
+
 .ohmylms-app .oml-plan-grid {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) minmax(340px, 1fr);
@@ -225,5 +410,11 @@ body.oml-builder-fullscreen .oml-outline-actions {
 	flex-wrap: wrap;
 }
 
+.ohmylms-app .oml-outline-view {
+	display: flex;
+	gap: var(--oml-space-2);
+	margin-bottom: var(--oml-space-2);
+}
 
-/*# sourceMappingURL=admin-app-course-structure.83df398bb813.css.map*/
+
+/*# sourceMappingURL=admin-app-course-structure.03f6b757f422.css.map*/

@@ -134,15 +134,58 @@
 	flex-wrap: wrap;
 	justify-content: center;
 	gap: 8px;
-	min-width: 180px;
+	min-width: 240px;
 	max-width: 100%;
-	padding: 14px 24px;
-	border-radius: 16px;
-	background: var(--oml-primary, #2563eb);
-	color: var(--oml-on-primary, #fff);
-	font-size: 20px;
-	font-weight: 700;
+	margin-bottom: 8px;
+	padding: 18px 36px;
+	border: 4px solid color-mix(in srgb, hsl(340 75% 46%) 30%, #fff);
+	border-radius: 999px;
+	background: hsl(340 75% 46%);
+	box-shadow: 0 8px 0 color-mix(in srgb, hsl(340 75% 46%) 65%, #000);
+	color: #fff;
+	font-size: 24px;
+	font-weight: 800;
 	text-decoration: none;
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.oml-kids-continue::before {
+	display: inline-block;
+	content: "\1F680" / "";
+}
+
+.oml-kids-continue:is(:hover, :focus-visible) {
+	color: #fff;
+	transform: translateY(-2px) scale(1.04);
+}
+
+.oml-kids-continue:active {
+	box-shadow: 0 2px 0 color-mix(in srgb, hsl(340 75% 46%) 65%, #000);
+	transform: translateY(6px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	.oml-kids-continue::before {
+		animation: oml-kids-wiggle 1.8s ease-in-out infinite;
+	}
+}
+
+@keyframes oml-kids-wiggle {
+
+	0%,
+	70%,
+	100% {
+		rotate: 0deg;
+	}
+
+	78% {
+		rotate: -16deg;
+	}
+
+	86% {
+		rotate: 16deg;
+	}
 }
 
 .oml-kids-continue small {
@@ -160,34 +203,71 @@
 	font-size: 24px;
 }
 
-.oml-kids-path {
-	display: grid;
-	gap: 20px;
-	max-width: 520px;
+.oml-kids-board {
+	position: relative;
+	max-width: 600px;
 	margin: 24px auto;
+}
+
+/* Three columns; the row height matches ROW in the map's layout script. */
+.oml-kids-path {
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-auto-rows: 190px;
+	align-items: start;
+	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
+.oml-kids-lines {
+	position: absolute;
+	top: 0;
+	inset-inline-start: 0;
+	overflow: visible;
+	pointer-events: none;
+}
+
+.oml-kids-lines line {
+	stroke: var(--oml-border, #c3cad9);
+	stroke-width: 5;
+	stroke-dasharray: 1 12;
+	stroke-linecap: round;
+}
+
+/* Playful step bubbles: each step takes the next cheerful color, dark enough for its white number. */
 .oml-kids-step {
+	--oml-kids-color: hsl(340 75% 46%);
+	--oml-kids-tilt: -6deg;
 	position: relative;
-	width: 76%;
+	min-width: 0;
 	margin: 0;
 	text-align: center;
 }
 
-.oml-kids-step:nth-child(even) {
-	justify-self: end;
+.oml-kids-step:nth-child(4n + 2) {
+	--oml-kids-color: hsl(24 92% 39%);
+	--oml-kids-tilt: 6deg;
 }
 
-.oml-kids-step:not(:last-child)::after {
-	position: absolute;
-	inset-inline-start: 50%;
-	bottom: -22px;
-	width: 0;
-	height: 24px;
-	border-inline-start: 4px dotted var(--oml-border, #c3cad9);
-	content: "";
+.oml-kids-step:nth-child(4n + 3) {
+	--oml-kids-color: hsl(152 72% 28%);
+	--oml-kids-tilt: -4deg;
+}
+
+.oml-kids-step:nth-child(4n) {
+	--oml-kids-color: hsl(262 62% 52%);
+	--oml-kids-tilt: 5deg;
+}
+
+/* Every second unit starts on the other two colors, so short units do not all look alike. */
+.oml-kids-unit:nth-of-type(even) .oml-kids-step:nth-child(odd) {
+	--oml-kids-color: hsl(152 72% 28%);
+}
+
+.oml-kids-unit:nth-of-type(even) .oml-kids-step:nth-child(even) {
+	--oml-kids-color: hsl(262 62% 52%);
 }
 
 .oml-kids-step > :is(a, div) {
@@ -195,7 +275,7 @@
 	flex-direction: column;
 	align-items: center;
 	gap: 6px;
-	padding: 14px;
+	padding: 14px 4px;
 	border: 2px solid transparent;
 	border-radius: 20px;
 	color: inherit;
@@ -208,35 +288,217 @@
 }
 
 .oml-kids-node {
+	position: relative;
 	display: grid;
 	place-items: center;
-	width: 64px;
-	height: 64px;
-	border: 3px solid var(--oml-primary, #2563eb);
-	border-radius: 50%;
-	background: var(--oml-primary, #2563eb);
-	box-shadow: 0 5px 0 color-mix(in srgb, var(--oml-primary, #2563eb) 70%, #000);
-	color: var(--oml-on-primary, #fff);
-	font-size: 26px;
-	font-weight: 700;
+	width: 84px;
+	height: 84px;
+	border: 5px solid color-mix(in srgb, var(--oml-kids-color) 30%, #fff);
+	border-radius: 46% 54% 50% 50% / 52% 48% 52% 48%;
+	background: var(--oml-kids-color);
+	box-shadow: 0 7px 0 color-mix(in srgb, var(--oml-kids-color) 65%, #000);
+	color: #fff;
+	font-size: 36px;
+	font-weight: 800;
+	transform: rotate(var(--oml-kids-tilt));
+	transition: transform 0.2s ease;
 }
 
-.oml-kids-step.is-complete .oml-kids-node {
-	background: var(--oml-surface, #fff);
-	color: var(--oml-primary, #2563eb);
+.oml-kids-node::after {
+	position: absolute;
+	top: -12px;
+	inset-inline-end: -12px;
+	font-size: 26px;
+	line-height: 1;
+}
+
+.oml-kids-step.is-ready .oml-kids-node::after {
+	content: "\2B50";
+}
+
+.oml-kids-step.is-complete .oml-kids-node::after {
+	content: "\1F389";
 }
 
 .oml-kids-step.is-locked .oml-kids-node {
-	border-color: var(--oml-border, #c3cad9);
-	background: var(--oml-subtle, #f3f5fb);
+	border-color: color-mix(in srgb, var(--oml-kids-color) 25%, #fff);
+	background: color-mix(in srgb, var(--oml-kids-color) 14%, #fff);
+	box-shadow: 0 5px 0 color-mix(in srgb, var(--oml-kids-color) 30%, #fff);
+	color: var(--oml-kids-color);
+}
+
+.oml-kids-step.is-locked .oml-kids-node::after {
+	content: "\1F512";
+	font-size: 22px;
+}
+
+.oml-kids-step a:is(:hover, :focus-visible) .oml-kids-node {
+	transform: rotate(0deg) scale(1.1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	.oml-kids-step [aria-current="step"] .oml-kids-node {
+		animation: oml-kids-bounce 1.6s ease-in-out infinite;
+	}
+}
+
+@keyframes oml-kids-bounce {
+
+	0%,
+	100% {
+		translate: 0 0;
+	}
+
+	50% {
+		translate: 0 -8px;
+	}
+}
+
+.oml-kids-swatch.is-pink {
+	background: hsl(340 75% 46%);
+}
+
+.oml-kids-swatch.is-orange {
+	background: hsl(24 92% 39%);
+}
+
+.oml-kids-swatch.is-green {
+	background: hsl(152 72% 28%);
+}
+
+.oml-kids-swatch.is-purple {
+	background: hsl(262 62% 52%);
+}
+
+.oml-kids-swatch.is-blue {
+	background: hsl(215 80% 45%);
+}
+
+.oml-kids-swatch.is-teal {
+	background: hsl(186 85% 28%);
+}
+
+/* Chapter colors chosen by the author win over the rotating ones. */
+.oml-kids-map .oml-kids-unit.is-color-pink .oml-kids-step:nth-child(n) {
+	--oml-kids-color: hsl(340 75% 46%);
+}
+
+.oml-kids-map .oml-kids-unit.is-color-orange .oml-kids-step:nth-child(n) {
+	--oml-kids-color: hsl(24 92% 39%);
+}
+
+.oml-kids-map .oml-kids-unit.is-color-green .oml-kids-step:nth-child(n) {
+	--oml-kids-color: hsl(152 72% 28%);
+}
+
+.oml-kids-map .oml-kids-unit.is-color-purple .oml-kids-step:nth-child(n) {
+	--oml-kids-color: hsl(262 62% 52%);
+}
+
+.oml-kids-map .oml-kids-unit.is-color-blue .oml-kids-step:nth-child(n) {
+	--oml-kids-color: hsl(215 80% 45%);
+}
+
+.oml-kids-map .oml-kids-unit.is-color-teal .oml-kids-step:nth-child(n) {
+	--oml-kids-color: hsl(186 85% 28%);
+}
+
+.oml-kids-unit.is-shape-square .oml-kids-step:not(.is-quiz) .oml-kids-node {
+	border-radius: 18px;
+}
+
+/* Cut-out shapes are painted behind the number, so the corner badge is not cut off. */
+.oml-kids-unit.is-shape-hexagon .oml-kids-step:not(.is-quiz) .oml-kids-node,
+.oml-kids-unit.is-shape-star .oml-kids-step:not(.is-quiz) .oml-kids-node,
+.oml-kids-unit .oml-kids-board .oml-kids-step.is-quiz .oml-kids-node {
+	width: 92px;
+	height: 92px;
+	border: 0;
+	background: transparent;
 	box-shadow: none;
-	color: var(--oml-muted, #5a6478);
+	filter: drop-shadow(0 6px 0 color-mix(in srgb, var(--oml-kids-color) 55%, #000));
+}
+
+.oml-kids-unit.is-shape-hexagon .oml-kids-step:not(.is-quiz) .oml-kids-node::before,
+.oml-kids-unit.is-shape-star .oml-kids-step:not(.is-quiz) .oml-kids-node::before,
+.oml-kids-unit .oml-kids-board .oml-kids-step.is-quiz .oml-kids-node::before {
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	background: var(--oml-kids-color);
+	content: "";
+}
+
+.oml-kids-unit.is-shape-hexagon .oml-kids-step:not(.is-quiz) .oml-kids-node::before {
+	clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%);
+}
+
+.oml-kids-unit.is-shape-star .oml-kids-step:not(.is-quiz) .oml-kids-node::before {
+	clip-path: polygon(50% 0, 65% 28%, 98% 35%, 76% 60%, 81% 95%, 50% 80%, 19% 95%, 24% 60%, 2% 35%, 35% 28%);
+}
+
+.oml-kids-unit .oml-kids-board .oml-kids-step.is-quiz .oml-kids-node::before {
+	clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.oml-kids-unit .oml-kids-board .oml-kids-step.is-locked .oml-kids-node::before {
+	opacity: 0.25;
+}
+
+.oml-kids-decor {
+	display: grid;
+	place-items: center;
+	height: 112px;
+	margin: 0;
+}
+
+.oml-kids-picture {
+	display: inline-block;
+	font-size: 56px;
+	line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	.oml-kids-picture {
+		animation: oml-kids-bounce 2s ease-in-out infinite;
+	}
+
+	.oml-kids-picture:is(.is-tree, .is-flower) {
+		animation: oml-kids-wiggle 2.4s ease-in-out infinite;
+		transform-origin: bottom center;
+	}
+
+	.oml-kids-picture:is(.is-butterfly, .is-rocket, .is-star) {
+		animation: oml-kids-float 3s ease-in-out infinite;
+	}
+}
+
+@keyframes oml-kids-float {
+
+	0%,
+	100% {
+		translate: 0 0;
+		rotate: -6deg;
+	}
+
+	50% {
+		translate: 0 -14px;
+		rotate: 8deg;
+	}
 }
 
 .oml-kids-step-title {
-	font-size: 18px;
+	display: -webkit-box;
+	overflow: hidden;
+	background: var(--oml-surface, #fff);
+	font-size: 16px;
 	font-weight: 700;
 	line-height: 1.35;
+	overflow-wrap: anywhere;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
 }
 
 .oml-kids-step small {
@@ -268,13 +530,94 @@
 	align-content: center;
 }
 
+/* Kids lesson page: the same chunky, colorful shapes as the map. Quizzes keep their own design. */
+.oml-kids-player:not(.oml-player-taking-quiz) .ohmylms-lesson-content-body {
+	border: 4px solid color-mix(in srgb, hsl(262 62% 52%) 30%, var(--player-surface, #fff));
+	border-radius: 28px;
+	font-size: 20px;
+	line-height: 1.6;
+}
+
+.oml-kids-player:not(.oml-player-taking-quiz) .ohmylms-lesson-content-body h1 {
+	margin-bottom: 24px;
+	padding: 16px 20px;
+	border-radius: 20px;
+	background: hsl(262 62% 52%);
+	box-shadow: 0 6px 0 color-mix(in srgb, hsl(262 62% 52%) 65%, #000);
+	color: #fff;
+	text-align: center;
+}
+
+.oml-kids-player:not(.oml-player-taking-quiz) .ohmylms-lesson-content-body h2 {
+	display: table;
+	padding: 6px 18px;
+	border-radius: 999px;
+	background: color-mix(in srgb, hsl(24 92% 39%) 14%, var(--player-surface, #fff));
+	font-size: 24px;
+}
+
+.oml-kids-player:not(.oml-player-taking-quiz) .ohmylms-lesson-content-body h2::before {
+	content: "\2728\00a0" / "";
+}
+
+body.ohmylms-page .oml-kids-player:not(.oml-player-taking-quiz) .ohmylms-lesson-details .ohmylms-lesson-navigation {
+	border: 0;
+	background: transparent;
+	text-align: center;
+}
+
+body.ohmylms-page .oml-kids-player:not(.oml-player-taking-quiz) .ohmylms-lesson-details .ohmylms-lesson-navigation .default-navigation {
+	justify-content: center;
+	gap: 16px;
+}
+
+body.ohmylms-page .oml-kids-player:not(.oml-player-taking-quiz) .ohmylms-lesson-details .ohmylms-lesson-navigation :is(.ohmylms-checkbox, .next-lesson),
+.oml-kids-player:not(.oml-player-taking-quiz) .oml-player-journey a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 56px;
+	padding: 14px 28px;
+	border: 0;
+	border-radius: 999px;
+	background: hsl(152 72% 28%);
+	box-shadow: 0 6px 0 color-mix(in srgb, hsl(152 72% 28%) 65%, #000);
+	color: #fff;
+	font-size: 20px;
+	font-weight: 800;
+	text-align: center;
+	text-decoration: none;
+}
+
+body.ohmylms-page .oml-kids-player:not(.oml-player-taking-quiz) .ohmylms-lesson-details .ohmylms-lesson-navigation .next-lesson,
+.oml-kids-player:not(.oml-player-taking-quiz) .oml-player-journey a {
+	background: hsl(340 75% 46%);
+	box-shadow: 0 6px 0 color-mix(in srgb, hsl(340 75% 46%) 65%, #000);
+}
+
+.oml-kids-player:not(.oml-player-taking-quiz) .oml-player-journey {
+	justify-content: center;
+	border-top: 0;
+}
+
+.oml-kids-player:not(.oml-player-taking-quiz) .oml-player-journey a:is(:hover, :focus-visible) {
+	color: #fff;
+	transform: translateY(-2px);
+}
+
 @media (max-width: 480px) {
 
 	.oml-kids-heading {
 		padding: 20px 12px;
 	}
 
-	.oml-kids-step {
-		width: 88%;
+	.oml-kids-node {
+		width: 68px;
+		height: 68px;
+		font-size: 28px;
+	}
+
+	.oml-kids-step-title {
+		font-size: 14px;
 	}
 }

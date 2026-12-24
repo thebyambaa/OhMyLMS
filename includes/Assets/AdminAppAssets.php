@@ -109,6 +109,9 @@ final class AdminAppAssets {
 			wp_enqueue_style( self::HANDLE, $build['url'] . '/admin-app.css', $style_deps, $build['asset']['version'] );
 		}
 
+		// The Kids map editor draws the course with the learner's own map styles.
+		wp_enqueue_style( 'ohmylms-learner-journey', plugins_url( 'assets/css/learner-journey.css', OHMYLMS_FILE ), array(), (string) filemtime( OHMYLMS_DIR . '/assets/css/learner-journey.css' ) );
+
 		$host         = self::enqueue_extension_host( $build );
 		$dependencies = array_merge( $build['asset']['dependencies'], $host );
 		wp_enqueue_script( self::HANDLE, $build['url'] . '/admin-app.js', array_values( array_unique( $dependencies ) ), $build['asset']['version'], true );

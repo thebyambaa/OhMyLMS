@@ -1,5 +1,5 @@
-import { useEffect, useState } from '@wordpress/element';
-import type { CSSProperties, PointerEvent } from 'react';
+import { useEffect, useRef, useState } from '@wordpress/element';
+import type { CSSProperties, DragEvent, MouseEvent, PointerEvent } from 'react';
 import { unitKey } from './reorder';
 
 export interface DragState {
@@ -22,6 +22,8 @@ export function useDragMove(
 ) {
 	const [ drag, setDrag ] = useState< DragState | null >( null );
 	const active = !! drag;
+	const start = useRef< { x: number; y: number } | null >( null );
+	const dragged = useRef( false );
 	useEffect( () => {
 		if ( ! active ) {
 			return;
@@ -67,7 +69,60 @@ export function useDragMove(
 		},
 		onPointerCancel: () => setDrag( null ),
 	} );
-	return { drag, handle };
+	/**
+	 * Let a whole element be dragged while it stays clickable: the drag starts only after the pointer
+	 * has moved, and the click that ends a drag is swallowed.
+	 *
+	 * @param source Key of the element.
+	 */
+	const surface = ( source: string ) => {
+		const grip = handle( source );
+		return {
+			onPointerDown( event: PointerEvent< HTMLElement > ) {
+				const control = ( event.target as HTMLElement ).closest(
+					'button, input, select, .oml-kids-builder-tools'
+				);
+				if ( disabled || event.button > 0 || control ) {
+					return;
+				}
+				start.current = { x: event.clientX, y: event.clientY };
+				dragged.current = false;
+			},
+			onPointerMove( event: PointerEvent< HTMLElement > ) {
+				if ( drag?.source === source ) {
+					grip.onPointerMove( event );
+				} else if (
+					start.current &&
+					Math.hypot(
+						event.clientX - start.current.x,
+						event.clientY - start.current.y
+					) > 6
+				) {
+					dragged.current = true;
+					event.currentTarget.setPointerCapture?.( event.pointerId );
+					setDrag( { source } );
+				}
+			},
+			onPointerUp() {
+				start.current = null;
+				grip.onPointerUp();
+			},
+			onPointerCancel() {
+				start.current = null;
+				setDrag( null );
+			},
+			onClickCapture( event: MouseEvent< HTMLElement > ) {
+				if ( dragged.current ) {
+					dragged.current = false;
+					event.preventDefault();
+					event.stopPropagation();
+				}
+			},
+			onDragStart: ( event: DragEvent< HTMLElement > ) =>
+				event.preventDefault(),
+		};
+	};
+	return { drag, handle, surface };
 }
 
 /**

@@ -11,6 +11,95 @@ defined( 'ABSPATH' ) || exit;
 
 /** Switching modes never rewrites content, enrollment or completion records. */
 final class CourseExperience {
+	/** Preset chapter colors of the Kids map; the stylesheet defines each. */
+	const COLORS = array( 'pink', 'orange', 'green', 'purple', 'blue', 'teal' );
+
+	/** Preset step shapes of a chapter. */
+	const SHAPES = array( 'round', 'square', 'hexagon', 'star' );
+
+	/** Animated pictures an author can put between steps. */
+	const DECORATIONS = array( 'owl', 'frog', 'turtle', 'butterfly', 'tree', 'flower', 'rocket', 'star' );
+
+	/**
+	 * A step's place on a chapter's three-column grid.
+	 *
+	 * @param mixed $cell Submitted place.
+	 * @return array{row:int,col:int}|null Null when it is not a valid place.
+	 */
+	public static function cell( $cell ) {
+		if ( ! is_array( $cell ) || ! is_numeric( $cell['row'] ?? null ) || ! is_numeric( $cell['col'] ?? null ) ) {
+			return null;
+		}
+		$row = (int) $cell['row'];
+		$col = (int) $cell['col'];
+		return $row >= 0 && $row < 500 && $col >= 0 && $col < 3 ? array(
+			'row' => $row,
+			'col' => $col,
+		) : null;
+	}
+
+	/**
+	 * Keep only known colors, shapes and decorations of the course's own chapters.
+	 *
+	 * @param mixed      $look     Submitted look: units keyed by chapter ID, and a decoration list.
+	 * @param int[]|null $chapters Chapter IDs of the course.
+	 * @return array Empty when nothing was chosen.
+	 */
+	public static function look( $look, array $chapters ) {
+		$clean = array();
+		foreach ( (array) ( $look['units'] ?? array() ) as $id => $unit ) {
+			if ( ! in_array( (int) $id, $chapters, true ) || ! is_array( $unit ) ) {
+				continue;
+			}
+			$choice = array();
+			if ( in_array( $unit['color'] ?? '', self::COLORS, true ) ) {
+				$choice['color'] = $unit['color'];
+			}
+			if ( in_array( $unit['shape'] ?? '', self::SHAPES, true ) ) {
+				$choice['shape'] = $unit['shape'];
+			}
+			if ( $choice ) {
+				$clean['units'][ (int) $id ] = $choice;
+			}
+		}
+		foreach ( array_slice( (array) ( $look['decor'] ?? array() ), 0, 200 ) as $decor ) {
+			$cell = self::cell( $decor );
+			if ( ! $cell || ! in_array( (int) ( $decor['chapter_id'] ?? 0 ), $chapters, true ) || ! in_array( $decor['kind'] ?? '', self::DECORATIONS, true ) ) {
+				continue;
+			}
+			$clean['decor'][] = array(
+				'chapter_id' => (int) $decor['chapter_id'],
+				'kind'       => $decor['kind'],
+			) + $cell;
+		}
+		return $clean;
+	}
+
+	/**
+	 * Re-point a look at other chapter IDs, such as a copied course or newly saved units.
+	 *
+	 * @param array $look Look.
+	 * @param array $map  Old chapter ID => new chapter ID.
+	 * @param bool  $keep Keep chapters the map does not list.
+	 * @return array
+	 */
+	public static function remap_look( array $look, array $map, $keep = false ) {
+		$next = array();
+		foreach ( (array) ( $look['units'] ?? array() ) as $id => $unit ) {
+			if ( isset( $map[ (string) $id ] ) || $keep ) {
+				$next['units'][ $map[ (string) $id ] ?? $id ] = $unit;
+			}
+		}
+		foreach ( (array) ( $look['decor'] ?? array() ) as $decor ) {
+			$id = $decor['chapter_id'] ?? 0;
+			if ( is_array( $decor ) && ( isset( $map[ (string) $id ] ) || $keep ) ) {
+				$decor['chapter_id'] = $map[ (string) $id ] ?? $id;
+				$next['decor'][]     = $decor;
+			}
+		}
+		return $next;
+	}
+
 	/**
 	 * Saved presentation; old courses keep their existing layout.
 	 *
@@ -19,6 +108,21 @@ final class CourseExperience {
 	 */
 	public static function mode( $course_id ) {
 		return 'kids' === get_post_meta( $course_id, '_ohmylms_course_experience', true ) ? 'kids' : 'book';
+	}
+
+	/**
+	 * Load the script that draws the student's Kids map.
+	 *
+	 * @return void
+	 */
+	public static function enqueue_map() {
+		$directory  = defined( 'OHMYLMS_SOURCE_ASSETS' ) && OHMYLMS_SOURCE_ASSETS ? 'build/sdk' : 'assets/dist/admin';
+		$asset_file = OHMYLMS_DIR . '/' . $directory . '/kids-map.asset.php';
+		if ( ! is_file( $asset_file ) ) {
+			return;
+		}
+		$asset = require $asset_file;
+		wp_enqueue_script( 'ohmylms-kids-map', plugins_url( $directory . '/kids-map.js', OHMYLMS_FILE ), $asset['dependencies'], $asset['version'], true );
 	}
 
 	/**

@@ -368,6 +368,11 @@ final class CourseProgram {
 				return self::group_error( $member ); }
 			if ( ! empty( $item['group_id'] ) ) {
 				$entry['group_id'] = $item['group_id']; }
+			// Where the step sits on the Kids map.
+			$cell = CourseExperience::cell( $item['cell'] ?? null );
+			if ( $cell ) {
+				$entry['cell'] = $cell;
+			}
 			// Content attaches to a whole chapter (no skills) or to chosen skills of this program.
 			$scope = array_values( array_unique( array_map( 'intval', (array) ( $item['skill_ids'] ?? array() ) ) ) );
 			if ( $scope && array_diff( $scope, array_keys( $skills ) ) ) {
@@ -407,6 +412,10 @@ final class CourseProgram {
 		$program['items'] = StructurePlan::order_activities( $program['items'], $groups, $chapters );
 		if ( $groups ) {
 			$program['groups'] = $groups; }
+		$look = CourseExperience::look( $data['kids'] ?? null, $chapters );
+		if ( $look ) {
+			$program['kids'] = $look;
+		}
 		return $program;
 	}
 
@@ -450,6 +459,9 @@ final class CourseProgram {
 				}
 			}
 			$program['units'] = $copied_units;
+		}
+		if ( isset( $program['kids'] ) ) {
+			$program['kids'] = CourseExperience::remap_look( (array) $program['kids'], $chapters );
 		}
 		$groups = array();
 		foreach ( (array) ( $program['groups'] ?? array() ) as $group ) {

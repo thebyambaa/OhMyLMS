@@ -53,17 +53,31 @@ function routeId( value: string | undefined ): number | null {
  * @param props         Component props.
  * @param props.id      Course id.
  * @param props.refresh Changes when the course may have changed status.
+ * @param props.onLoad  Receives the loaded course.
  */
-function CourseViewAction( { id, refresh }: { id: number; refresh: number } ) {
+function CourseViewAction( {
+	id,
+	refresh,
+	onLoad,
+}: {
+	id: number;
+	refresh: number;
+	onLoad?: ( course: CourseDetail ) => void;
+} ) {
 	const [ course, setCourse ] = useState< CourseDetail | null >( null );
 	useEffect( () => {
 		const controller = new AbortController();
 		getCourse( id, controller.signal ).then(
-			( loaded ) => ! controller.signal.aborted && setCourse( loaded ),
+			( loaded ) => {
+				if ( ! controller.signal.aborted ) {
+					setCourse( loaded );
+					onLoad?.( loaded );
+				}
+			},
 			() => undefined
 		);
 		return () => controller.abort();
-	}, [ id, refresh ] );
+	}, [ id, refresh, onLoad ] );
 	return course ? <CourseViewLink course={ course } /> : null;
 }
 
@@ -87,6 +101,7 @@ export default function CourseEditorPage() {
 	const { user } = useBootstrap();
 	const admin = hasCapability( user.capabilities, 'manage_options' );
 	const tab = TABS.find( ( row ) => row.id === ( params.tab ?? 'details' ) );
+	const [ loaded, setLoaded ] = useState< CourseDetail | null >( null );
 	// Steps the user has opened stay mounted, hidden, so their edits survive moving between steps.
 	const [ openedOutline, setOpenedOutline ] = useState( false );
 
@@ -125,190 +140,216 @@ export default function CourseEditorPage() {
 	}
 	return (
 		<BuilderSaveProvider
-			render={ ( step ) => (
-				<div className="oml-editor" key={ id }>
-					<header className="oml-builder-bar">
-						<div className="oml-builder-lead">
-							<p className="oml-editor-breadcrumb">
-								<Link to="/courses">
-									{ __( 'Back to courses', 'ohmylms' ) }
-								</Link>
-							</p>
-							<strong className="oml-builder-title">
-								{ __( 'Course builder', 'ohmylms' ) }
-							</strong>
-						</div>
-						<nav
-							className="oml-editor-tabs oml-editor-steps"
-							aria-label={ __(
-								'Course editor sections',
-								'ohmylms'
-							) }
-						>
-							{ TABS.map( ( row ) => (
-								<Link
-									key={ row.id }
-									to={ stepLink( id, row.id ) }
-									className={
-										row.id === tab.id
-											? 'oml-editor-tab is-active'
-											: 'oml-editor-tab'
-									}
-									aria-current={
-										row.id === tab.id ? 'page' : undefined
-									}
-								>
-									{ row.label() }
-								</Link>
-							) ) }
-						</nav>
-						<div className="oml-builder-end">
-							{ step?.course && 0 === published ? (
-								<CourseViewLink
-									course={ step.course as CourseDetail }
-								/>
-							) : (
-								( 'outline' === tab.id || published > 0 ) && (
-									<CourseViewAction
-										key={ id }
-										id={ id }
-										refresh={ published }
-									/>
-								)
-							) }
-							<Button
-								variant="secondary"
-								disabled={ ! step || ! step.dirty || step.busy }
-								isBusy={ Boolean( step?.busy ) }
-								onClick={ () => step?.save() }
-							>
-								{ __( 'Save', 'ohmylms' ) }
-							</Button>
-							{ admin && (
-								<Button
-									variant="primary"
-									onClick={ () => {
-										// Publishing uses the saved course, so save what is open first.
-										if ( step?.dirty && ! step.busy ) {
-											step.save();
-										}
-										setPublishing( true );
-									} }
-								>
-									{ __( 'Publish', 'ohmylms' ) }
-								</Button>
-							) }
-						</div>
-					</header>
-					{ ( formStep || openedForm ) && (
-						<div hidden={ ! formStep }>
-							<CourseForm id={ id } />
-							<details className="oml-course-placement">
-								<summary>
-									{ __(
-										'Show in the student library (optional)',
-										'ohmylms'
-									) }
-								</summary>
-								<CoursePlacement course={ id } />
-							</details>
-						</div>
-					) }
-					<Suspense
-						fallback={
-							<p role="status">{ __( 'Loading…', 'ohmylms' ) }</p>
-						}
-					>
-						{ ( 'outline' === tab.id || openedOutline ) && (
-							<div hidden={ 'outline' !== tab.id }>
-								<CourseOutline id={ id } />
-							</div>
-						) }
-					</Suspense>
-					{ previous || next ? (
-						<nav
-							className="oml-editor-stepnav"
-							aria-label={ __(
-								'Course editor steps',
-								'ohmylms'
-							) }
-						>
-							{ previous ? (
-								<Link to={ stepLink( id, previous.id ) }>
-									{ sprintf(
-										/* translators: %s: name of the previous step. */
-										__( 'Previous: %s', 'ohmylms' ),
-										previous.label()
-									) }
-								</Link>
-							) : (
-								<span />
-							) }
-							{ next && (
-								<Link to={ stepLink( id, next.id ) }>
-									{ sprintf(
-										/* translators: %s: name of the next step. */
-										__( 'Next: %s', 'ohmylms' ),
-										next.label()
-									) }
-								</Link>
-							) }
-						</nav>
-					) : null }
-					{ publishing && admin && (
-						<Modal
-							title={ __( 'Publish course', 'ohmylms' ) }
-							onRequestClose={ () => setPublishing( false ) }
-							shouldCloseOnClickOutside={ false }
-						>
-							{ step?.busy && (
-								<p role="status">
-									{ __( 'Saving your changes…', 'ohmylms' ) }
+			render={ ( step ) => {
+				// The Basics form holds the freshest saved course once it has been opened.
+				const saved =
+					( step?.course as CourseDetail | undefined ) ?? loaded;
+				return (
+					<div className="oml-editor" key={ id }>
+						<header className="oml-builder-bar">
+							<div className="oml-builder-lead">
+								<p className="oml-editor-breadcrumb">
+									<Link to="/courses">
+										{ __( 'Back to courses', 'ohmylms' ) }
+									</Link>
 								</p>
-							) }
-							{ step?.dirty && ! step.busy && (
-								<Notice
-									status="warning"
-									isDismissible={ false }
-								>
-									{ __(
-										'Some changes could not be saved. Close this, fix the highlighted fields and save; publishing uses the saved course.',
-										'ohmylms'
-									) }
-								</Notice>
-							) }
-							<Suspense
-								fallback={
-									<p role="status">
-										{ __( 'Loading…', 'ohmylms' ) }
-									</p>
-								}
+								<strong className="oml-builder-title">
+									{ __( 'Course builder', 'ohmylms' ) }
+								</strong>
+							</div>
+							<nav
+								className="oml-editor-tabs oml-editor-steps"
+								aria-label={ __(
+									'Course editor sections',
+									'ohmylms'
+								) }
 							>
-								<PublicationPanel
-									course={ id }
-									disabled={ Boolean(
-										step?.dirty || step?.busy
-									) }
-									onPublished={ () =>
-										setPublished( ( count ) => count + 1 )
-									}
-									onClose={ () => setPublishing( false ) }
-									onEdit={ () => {
-										setPublishing( false );
-										navigate( stepLink( id, 'outline' ) );
-									} }
-									viewLink={
+								{ TABS.map( ( row ) => (
+									<Link
+										key={ row.id }
+										to={ stepLink( id, row.id ) }
+										className={
+											row.id === tab.id
+												? 'oml-editor-tab is-active'
+												: 'oml-editor-tab'
+										}
+										aria-current={
+											row.id === tab.id
+												? 'page'
+												: undefined
+										}
+									>
+										{ row.label() }
+									</Link>
+								) ) }
+							</nav>
+							<div className="oml-builder-end">
+								{ step?.course && 0 === published ? (
+									<CourseViewLink
+										course={ step.course as CourseDetail }
+									/>
+								) : (
+									( 'outline' === tab.id ||
+										published > 0 ) && (
 										<CourseViewAction
+											key={ id }
 											id={ id }
 											refresh={ published }
+											onLoad={ setLoaded }
 										/>
+									)
+								) }
+								<Button
+									variant="secondary"
+									disabled={
+										! step || ! step.dirty || step.busy
 									}
-								/>
-							</Suspense>
-						</Modal>
-					) }
-				</div>
-			) }
+									isBusy={ Boolean( step?.busy ) }
+									onClick={ () => step?.save() }
+								>
+									{ __( 'Save', 'ohmylms' ) }
+								</Button>
+								{ admin && (
+									<Button
+										variant="primary"
+										onClick={ () => {
+											// Publishing uses the saved course, so save what is open first.
+											if ( step?.dirty && ! step.busy ) {
+												step.save();
+											}
+											setPublishing( true );
+										} }
+									>
+										{ __( 'Publish', 'ohmylms' ) }
+									</Button>
+								) }
+							</div>
+						</header>
+						{ ( formStep || openedForm ) && (
+							<div hidden={ ! formStep }>
+								<CourseForm id={ id } />
+								<details className="oml-course-placement">
+									<summary>
+										{ __(
+											'Show in the student library (optional)',
+											'ohmylms'
+										) }
+									</summary>
+									<CoursePlacement course={ id } />
+								</details>
+							</div>
+						) }
+						<Suspense
+							fallback={
+								<p role="status">
+									{ __( 'Loading…', 'ohmylms' ) }
+								</p>
+							}
+						>
+							{ ( 'outline' === tab.id || openedOutline ) && (
+								<div hidden={ 'outline' !== tab.id }>
+									<CourseOutline
+										id={ id }
+										kids={
+											'kids' === saved?.course_experience
+										}
+										title={ saved?.title }
+									/>
+								</div>
+							) }
+						</Suspense>
+						{ previous || next ? (
+							<nav
+								className="oml-editor-stepnav"
+								aria-label={ __(
+									'Course editor steps',
+									'ohmylms'
+								) }
+							>
+								{ previous ? (
+									<Link to={ stepLink( id, previous.id ) }>
+										{ sprintf(
+											/* translators: %s: name of the previous step. */
+											__( 'Previous: %s', 'ohmylms' ),
+											previous.label()
+										) }
+									</Link>
+								) : (
+									<span />
+								) }
+								{ next && (
+									<Link to={ stepLink( id, next.id ) }>
+										{ sprintf(
+											/* translators: %s: name of the next step. */
+											__( 'Next: %s', 'ohmylms' ),
+											next.label()
+										) }
+									</Link>
+								) }
+							</nav>
+						) : null }
+						{ publishing && admin && (
+							<Modal
+								title={ __( 'Publish course', 'ohmylms' ) }
+								onRequestClose={ () => setPublishing( false ) }
+								shouldCloseOnClickOutside={ false }
+							>
+								{ step?.busy && (
+									<p role="status">
+										{ __(
+											'Saving your changes…',
+											'ohmylms'
+										) }
+									</p>
+								) }
+								{ step?.dirty && ! step.busy && (
+									<Notice
+										status="warning"
+										isDismissible={ false }
+									>
+										{ __(
+											'Some changes could not be saved. Close this, fix the highlighted fields and save; publishing uses the saved course.',
+											'ohmylms'
+										) }
+									</Notice>
+								) }
+								<Suspense
+									fallback={
+										<p role="status">
+											{ __( 'Loading…', 'ohmylms' ) }
+										</p>
+									}
+								>
+									<PublicationPanel
+										course={ id }
+										disabled={ Boolean(
+											step?.dirty || step?.busy
+										) }
+										onPublished={ () =>
+											setPublished(
+												( count ) => count + 1
+											)
+										}
+										onClose={ () => setPublishing( false ) }
+										onEdit={ () => {
+											setPublishing( false );
+											navigate(
+												stepLink( id, 'outline' )
+											);
+										} }
+										viewLink={
+											<CourseViewAction
+												id={ id }
+												refresh={ published }
+											/>
+										}
+									/>
+								</Suspense>
+							</Modal>
+						) }
+					</div>
+				);
+			} }
 		/>
 	);
 }
