@@ -276,11 +276,21 @@
 	};
 	const DIRS = [ 'l', 'r', 'u', 'd', 'act' ];
 	const PAD = [
-		[ 'l', '\u25c0', __( 'Move left', 'ohmylms' ) ],
-		[ 'u', '\u25b2', __( 'Move up', 'ohmylms' ) ],
-		[ 'd', '\u25bc', __( 'Move down', 'ohmylms' ) ],
-		[ 'r', '\u25b6', __( 'Move right', 'ohmylms' ) ],
+		[ 'l', 'left', __( 'Move left', 'ohmylms' ) ],
+		[ 'u', 'up', __( 'Move up', 'ohmylms' ) ],
+		[ 'd', 'down', __( 'Move down', 'ohmylms' ) ],
+		[ 'r', 'right', __( 'Move right', 'ohmylms' ) ],
 	];
+	const ICONS = {
+		left: 'M15 5 7 12l8 7z',
+		up: 'M5 15 12 7l7 8z',
+		down: 'M5 9l7 8 7-8z',
+		right: 'M9 5l8 7-8 7z',
+		pause: 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z',
+		play: 'M8 5l11 7-11 7z',
+		full: 'M4 4h6v2.5H6.5V10H4zM14 4h6v6h-2.5V6.5H14zM4 14h2.5v3.5H10V20H4zM17.5 14H20v6h-6v-2.5h3.5z',
+		small: 'M7.5 4H10v6H4V7.5h3.5zM14 4h2.5v3.5H20V10h-6zM4 14h6v6H7.5v-3.5H4zM14 14h6v2.5h-3.5V20H14z',
+	};
 
 	const elIn = ( doc, tag, cls, text ) => {
 		const n = doc.createElement( tag );
@@ -299,6 +309,18 @@
 			b.addEventListener( 'click', onClick );
 		}
 		return b;
+	};
+	const setIcon = ( b, name ) => {
+		const svg = document.createElementNS(
+			'http://www.w3.org/2000/svg',
+			'svg'
+		);
+		svg.setAttribute( 'viewBox', '0 0 24 24' );
+		svg.setAttribute( 'aria-hidden', 'true' );
+		const path = document.createElementNS( svg.namespaceURI, 'path' );
+		path.setAttribute( 'd', ICONS[ name ] );
+		svg.appendChild( path );
+		b.replaceChildren( svg );
 	};
 	const mmss = ( s ) => {
 		s = Math.max( 0, Math.ceil( s ) );
@@ -606,7 +628,9 @@
 					l.used = false;
 				} )
 			);
-			layer.style.transform = `scale(${ cv.clientWidth / W })`;
+			const z = cv.clientWidth / W;
+			const at = K.fx.offset();
+			layer.style.transform = `translate(${ at.x * z }px, ${ at.y * z }px) scale(${ z })`;
 		};
 		const endLabels = () =>
 			pool.forEach( ( same ) =>
@@ -622,28 +646,41 @@
 		const ovRev = el( 'div', 'oml-arc-ov rev' );
 		screen.append( cv, layer, ovStart, ovPause, ovEnd, ovRev );
 		const pad = el( 'div', 'oml-arc-pad' );
+		pad.setAttribute( 'role', 'group' );
 		pad.setAttribute( 'aria-label', __( 'On-screen controls', 'ohmylms' ) );
+		const dirs = el( 'div', 'dirs' );
+		const tools = el( 'div', 'tools' );
 		const padBtns = {};
 		PAD.forEach( ( p ) => {
-			const b = el( 'button', '', p[ 1 ] );
+			const b = el( 'button', 'dir ' + p[ 1 ] );
 			b.type = 'button';
+			setIcon( b, p[ 1 ] );
 			b.setAttribute( 'aria-label', p[ 2 ] );
 			padBtns[ p[ 0 ] ] = b;
-			pad.appendChild( b );
+			dirs.appendChild( b );
 		} );
 		const bAct = el( 'button', 'act' );
 		bAct.type = 'button';
 		padBtns.act = bAct;
-		const bPause = el( 'button', '', 'II' );
+		const bPause = el( 'button', 'tool' );
 		bPause.type = 'button';
-		bPause.setAttribute( 'aria-label', __( 'Pause', 'ohmylms' ) );
-		const bFull = el( 'button', 'tool', '\u26f6' );
+		const showPause = ( on ) => {
+			const label = on
+				? __( 'Resume', 'ohmylms' )
+				: __( 'Pause', 'ohmylms' );
+			setIcon( bPause, on ? 'play' : 'pause' );
+			bPause.title = label;
+			bPause.setAttribute( 'aria-label', label );
+		};
+		showPause( false );
+		const bFull = el( 'button', 'tool' );
 		bFull.type = 'button';
+		setIcon( bFull, 'full' );
 		bFull.title = __( 'Full screen', 'ohmylms' ) + ' (F)';
 		bFull.setAttribute( 'aria-label', __( 'Full screen', 'ohmylms' ) );
 		bFull.setAttribute( 'aria-pressed', 'false' );
-		bPause.className = 'tool';
-		pad.append( bAct, bPause, bFull );
+		tools.append( bPause, bFull );
+		pad.append( dirs, tools, bAct );
 		const how = el( 'div', 'oml-arc-how' );
 		how.appendChild(
 			el( 'div', 'oml-arc-howh', __( 'Keys for this game', 'ohmylms' ) )
@@ -826,6 +863,7 @@
 			game.init();
 			running = false;
 			paused = false;
+			showPause( false );
 			hud();
 		}
 		function select( i ) {
@@ -850,8 +888,13 @@
 			[ 'l', 'r', 'u', 'd' ].forEach( ( k ) => {
 				padBtns[ k ].hidden = ! h.pad.includes( k );
 			} );
-			padBtns.act.hidden = ! h.act;
-			bAct.textContent = h.act || '';
+			dirs.classList.toggle( 'four', 'lrud' === h.pad );
+			stageCol.classList.toggle( 'wide-pad', 'lrud' === h.pad );
+			bAct.hidden = ! h.act;
+			bAct.replaceChildren(
+				el( 'span', '', h.act || '' ),
+				el( 'kbd', '', SPACE )
+			);
 			prepare();
 			setCursor();
 			showStart();
@@ -963,6 +1006,17 @@
 		}
 		function finish( kind ) {
 			running = false;
+			if ( 'win' === kind ) {
+				[ 0.2, 0.5, 0.8 ].forEach( ( at ) =>
+					K.fx.burst(
+						W * at,
+						170,
+						[ T.accent, T.good, ...T.f ],
+						34,
+						340
+					)
+				);
+			}
 			endAt = performance.now();
 			setCursor();
 			hideAll();
@@ -1152,6 +1206,7 @@
 				return;
 			}
 			paused = p;
+			showPause( p );
 			setCursor();
 			ovPause.hidden = ! p;
 			if ( p ) {
@@ -1204,6 +1259,7 @@
 			full = on;
 			stageCol.classList.toggle( 'full', on );
 			bFull.setAttribute( 'aria-pressed', String( on ) );
+			setIcon( bFull, on ? 'small' : 'full' );
 			if ( ! on ) {
 				body.style.minHeight = '';
 				doc.documentElement.classList.remove( 'oml-arc-noscroll' );
@@ -1516,13 +1572,11 @@
 				if ( running && ! paused ) {
 					press( k, true );
 				}
-				b.classList.add( 'on' );
 			} );
 			const off = () => {
 				if ( K ) {
 					K.inp[ k ] = false;
 				}
-				b.classList.remove( 'on' );
 			};
 			b.addEventListener( 'pointerup', off );
 			b.addEventListener( 'pointercancel', off );
@@ -1583,37 +1637,75 @@
 				);
 			}
 		}
+		// The scenery moves slowly, so it is painted less often than the game.
+		const back = doc.createElement( 'canvas' );
+		back.width = W * 1.5;
+		back.height = H * 1.5;
+		const bctx = back.getContext( '2d' );
+		bctx.setTransform( 1.5, 0, 0, 1.5, 0, 0 );
+		let painted = { K: null, t: 0 };
+		const drawBack = () => {
+			if (
+				painted.K !== K ||
+				( ! K.fx.calm && Math.abs( K.t - painted.t ) > 0.045 )
+			) {
+				painted = { K, t: K.t };
+				A.art.scene( bctx, K, G.id );
+			}
+			ctx.drawImage( back, 0, 0, W, H );
+		};
 		function draw() {
 			if ( ! game ) {
 				return;
 			}
-			if ( K.review && ! K.review.live ) {
-				ctx.setTransform( 1, 0, 0, 1, 0, 0 );
-				ctx.drawImage( snap, 0, 0 );
-				ctx.setTransform( 2, 0, 0, 2, 0, 0 );
-				ctx.fillStyle = 'rgba(8,16,28,0.45)';
-				ctx.fillRect( 0, 0, W, H );
-				K.drawQ( ctx, K.review.head );
-				return;
-			}
+			const move = K.fx.offset();
 			ctx.setTransform( 2, 0, 0, 2, 0, 0 );
 			ctx.fillStyle = T.bg;
 			ctx.fillRect( 0, 0, W, H );
+			ctx.translate( move.x, move.y );
+			if ( K.review && ! K.review.live ) {
+				ctx.drawImage( snap, 0, 0, W, H );
+				ctx.fillStyle = 'rgba(8,16,28,0.45)';
+				ctx.fillRect( 0, 0, W, H );
+				K.fx.draw( ctx );
+				K.drawQ( ctx, K.review.head );
+				return;
+			}
+			drawBack();
 			game.draw( ctx );
 			if ( running && game.cross ) {
 				const c = K.cross;
-				ctx.lineWidth = 3;
-				ctx.strokeStyle = T.accent;
-				ctx.beginPath();
-				ctx.arc( c.x, c.y, 14, 0, Math.PI * 2 );
-				ctx.stroke();
-				ctx.beginPath();
-				ctx.moveTo( c.x - 22, c.y );
-				ctx.lineTo( c.x + 22, c.y );
-				ctx.moveTo( c.x, c.y - 22 );
-				ctx.lineTo( c.x, c.y + 22 );
-				ctx.stroke();
+				const r = 14 + A.art.sway( K, 5, 1.2 );
+				// A dark edge keeps it visible on every color.
+				[
+					[ 'rgba(8,16,28,0.7)', 6 ],
+					[ T.accent, 3 ],
+				].forEach( ( [ color, width ] ) => {
+					A.core.dot( ctx, c.x, c.y, r, null, color, width );
+					[
+						[ 1, 0 ],
+						[ -1, 0 ],
+						[ 0, 1 ],
+						[ 0, -1 ],
+					].forEach( ( [ dx, dy ] ) =>
+						A.core.line(
+							ctx,
+							c.x + dx * ( r - 5 ),
+							c.y + dy * ( r - 5 ),
+							c.x + dx * ( r + 8 ),
+							c.y + dy * ( r + 8 ),
+							color,
+							width
+						)
+					);
+				} );
+				A.core.dot( ctx, c.x, c.y, 2.5, T.accent );
 			}
+			if ( running && ! K.review ) {
+				sctx.setTransform( 1, 0, 0, 1, 0, 0 );
+				sctx.drawImage( cv, 0, 0 );
+			}
+			K.fx.draw( ctx );
 			if ( K.toastT > 0 && ! K.review ) {
 				ctx.globalAlpha = Math.min( 1, K.toastT * 3 );
 				ctx.font = '700 15px ' + A.core.FONT;
@@ -1644,10 +1736,6 @@
 				);
 				ctx.globalAlpha = 1;
 			}
-			if ( running && ! K.review ) {
-				sctx.setTransform( 1, 0, 0, 1, 0, 0 );
-				sctx.drawImage( cv, 0, 0 );
-			}
 		}
 		let last = 0;
 		let chipT = 0;
@@ -1671,6 +1759,16 @@
 			}
 			const dt = Math.min( 0.05, ( ts - since ) / 1000 || 0 );
 			tick( dt );
+			if ( ! paused ) {
+				K.fx.update( dt );
+			}
+			// Keys light the buttons too, so that players learn which is which.
+			DIRS.forEach( ( k ) =>
+				padBtns[ k ].classList.toggle(
+					'on',
+					running && ! paused && K.inp[ k ]
+				)
+			);
 			// Cards and buttons grow with the picture.
 			const grown = full ? clamp( cv.clientWidth / 800, 1, 2.5 ) : 1;
 			if ( grown !== zoom ) {

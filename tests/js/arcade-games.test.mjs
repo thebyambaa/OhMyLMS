@@ -15,34 +15,40 @@ const php = fs.readFileSync(
 /**
  * Run the engine scripts the way a page does, optionally with a Jed catalog.
  *
- * @param {string} [locale] Bundled locale.
+ * @param {string}  [locale] Bundled locale.
+ * @param {boolean} [calm]   Whether the device asks for reduced motion.
  * @return {Object} The scripts' shared namespace.
  */
-function load( locale ) {
+function load( locale, calm ) {
 	const i18n = createI18n();
 	const window = {
 		wp: { i18n: { __: i18n.__, _x: i18n._x, sprintf } },
+		matchMedia: () => ( { matches: !! calm } ),
 	};
 	const context = vm.createContext( { window } );
-	[ 'engine-core', 'engine-games-a', 'engine-games-b' ].forEach( ( name ) => {
-		if ( locale ) {
-			const file = path.join(
-				root,
-				`languages/ohmylms-${ locale }-ohmylms-arcade-${ name }.json`
+	[ 'engine-core', 'engine-art', 'engine-games-a', 'engine-games-b' ].forEach(
+		( name ) => {
+			// The scenery script has no texts, so no catalog either.
+			if ( locale && 'engine-art' !== name ) {
+				const file = path.join(
+					root,
+					`languages/ohmylms-${ locale }-ohmylms-arcade-${ name }.json`
+				);
+				const { locale_data: data } = JSON.parse(
+					fs.readFileSync( file, 'utf8' )
+				);
+				i18n.setLocaleData( data.messages, 'ohmylms' );
+			}
+			vm.runInContext(
+				fs.readFileSync( path.join( dir, `${ name }.js` ), 'utf8' ),
+				context
 			);
-			const { locale_data: data } = JSON.parse(
-				fs.readFileSync( file, 'utf8' )
-			);
-			i18n.setLocaleData( data.messages, 'ohmylms' );
 		}
-		vm.runInContext(
-			fs.readFileSync( path.join( dir, `${ name }.js` ), 'utf8' ),
-			context
-		);
-	} );
+	);
 	const arcade = window.OhMyLMSArcade;
 	return {
 		core: arcade.core,
+		art: arcade.art,
 		games: [ ...arcade.gamesA, ...arcade.gamesB ],
 	};
 }
@@ -480,4 +486,53 @@ test( 'a level the server has not made yet is left out', () => {
 		] ).length,
 		0
 	);
+} );
+
+test( 'effects follow the answers and stay still for reduced motion', () => {
+	const { core, art } = load();
+	const make = () =>
+		core.createHub( { grade: 5, T: colors, total: 8, lives: 5 } );
+	const hub = make();
+	const { context, drawn } = canvas();
+	for ( let i = 0; i < 3; i++ ) {
+		hub.newQ();
+		hub.result( true );
+	}
+	hub.fx.draw( context );
+	assert.equal( hub.streak, 3 );
+	assert.ok( drawn.has( '+10' ) );
+	assert.ok( drawn.has( '3 in a row!' ) );
+	assert.equal( hub.fx.offset().x, 0 );
+	hub.newQ();
+	hub.result( false );
+	assert.equal( hub.streak, 0 );
+	assert.notEqual( hub.fx.offset().x, 0 );
+	for ( let i = 0; i < 200; i++ ) {
+		hub.fx.update( 0.05 );
+	}
+	assert.equal( hub.fx.offset().x, 0 );
+
+	const still = load( undefined, true );
+	const calm = still.core.createHub( { grade: 5, T: colors, total: 8 } );
+	calm.newQ();
+	calm.result( false );
+	assert.equal( calm.fx.offset().x, 0 );
+	assert.equal( still.art.sway( calm, 3, 9, 1 ), 0 );
+	assert.equal( art.sway( hub, 3, 9, 1 ) === 0, false );
+} );
+
+test( 'every game has its own scenery and says where answers happen', () => {
+	const { core, games, art } = load();
+	games.forEach( ( game ) => {
+		const hub = core.createHub( { grade: 9, T: colors, total: 8 } );
+		const round = game.make( hub );
+		round.init();
+		art.scene( canvas().context, hub, game.id );
+		const at = round.at ? round.at() : hub.cross;
+		assert.ok( round.at || round.cross, game.id );
+		assert.ok(
+			Number.isFinite( at.x ) && Number.isFinite( at.y ),
+			game.id
+		);
+	} );
 } );

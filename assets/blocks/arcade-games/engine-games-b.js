@@ -23,6 +23,7 @@
 		line,
 		three,
 	} = root.OhMyLMSArcade.core;
+	const { art } = root.OhMyLMSArcade;
 
 	root.OhMyLMSArcade.gamesB = [
 		{
@@ -105,77 +106,169 @@
 							}
 						}
 					},
+					at() {
+						return { x: W / 2, y: blk.y };
+					},
 					draw( c ) {
 						const T = K.T;
 						const label = K.q.short;
+						const tw = W / n();
+						for ( let i = 0; i < n(); i++ ) {
+							const mid = i * tw + tw / 2;
+							const on = i === sel;
+							const aim = Math.atan2(
+								blk.y + 30 - ( H - 104 ),
+								W / 2 - mid
+							);
+							if ( on && boom <= 0 ) {
+								line(
+									c,
+									mid,
+									H - 108,
+									W / 2,
+									blk.y + 34,
+									T.accent,
+									2,
+									[ 4, 8 ]
+								);
+							}
+							if ( on && boom > 0 ) {
+								art.withAlpha(
+									c,
+									Math.min( 1, boom * 3 ),
+									() => {
+										line(
+											c,
+											mid,
+											H - 108,
+											W / 2,
+											blk.y,
+											T.accent,
+											12
+										);
+										line(
+											c,
+											mid,
+											H - 108,
+											W / 2,
+											blk.y,
+											'#fff',
+											5
+										);
+									}
+								);
+							}
+							c.save();
+							c.translate( mid, H - 104 );
+							c.rotate( aim );
+							art.plate(
+								c,
+								0,
+								-6,
+								34,
+								12,
+								on ? T.accent : T.mute,
+								5,
+								2
+							);
+							c.restore();
+							art.ball(
+								c,
+								mid,
+								H - 100,
+								17,
+								on ? T.accent : T.mute
+							);
+							art.option(
+								c,
+								K,
+								i,
+								[ i * tw + 14, H - 88, tw - 28, 62 ],
+								blk.opts[ i ],
+								on
+							);
+						}
 						if ( boom > 0 ) {
-							dot(
+							const p = clamp( 1 - boom / 0.4, 0, 1 );
+							art.glow(
 								c,
 								W / 2,
 								blk.y,
-								30 + ( 0.4 - boom ) * 120,
-								T.accent
+								60 + p * 110,
+								T.accent,
+								1 - p
 							);
-							c.globalAlpha = 0.5;
-							dot( c, W / 2, blk.y, 18, T.fg );
-							c.globalAlpha = 1;
+							art.withAlpha( c, 1 - p, () => {
+								dot( c, W / 2, blk.y, 26 + p * 46, T.accent );
+								dot( c, W / 2, blk.y, 16 + p * 24, '#fff' );
+							} );
 						} else {
-							box(
+							const y = blk.y;
+							const near = clamp( ( y - 150 ) / 120, 0, 1 );
+							art.glow(
+								c,
+								W / 2,
+								y,
+								190,
+								near > 0.5 ? T.bad : T.f[ 1 ],
+								0.3 + near * 0.3
+							);
+							for ( const side of [ -1, 1 ] ) {
+								// Legs and eyes make the block a creature.
+								const kick = art.sway( K, 7, 4, side );
+								line(
+									c,
+									W / 2 + side * 100,
+									y + 28,
+									W / 2 + side * 116,
+									y + 44 + kick,
+									T.f[ 1 ],
+									7
+								);
+								line(
+									c,
+									W / 2 + side * 62,
+									y + 28,
+									W / 2 + side * 70,
+									y + 44 - kick,
+									T.f[ 1 ],
+									7
+								);
+								dot(
+									c,
+									W / 2 + side * 34,
+									y - 32,
+									15,
+									T.f[ 1 ]
+								);
+								dot( c, W / 2 + side * 34, y - 34, 10, '#fff' );
+								dot(
+									c,
+									W / 2 + side * 32,
+									y - 31,
+									5,
+									near > 0.5 ? T.bad : T.bg
+								);
+							}
+							art.plate(
 								c,
 								W / 2 - 150,
-								blk.y - 28,
+								y - 28,
 								300,
 								56,
 								T.f[ 1 ],
-								null,
-								0,
-								12
+								16,
+								6
 							);
 							wrapTxt(
 								c,
 								label,
 								W / 2,
-								blk.y + 1,
+								y + 1,
 								276,
 								50,
 								22,
 								T.bg
-							);
-						}
-						for ( let i = 0; i < n(); i++ ) {
-							const x = i * ( W / n() ) + 14;
-							const on = i === sel;
-							box(
-								c,
-								x,
-								H - 100,
-								W / n() - 28,
-								66,
-								on ? T.accent : T.panel,
-								on ? T.accent : T.mute,
-								3,
-								12
-							);
-							txt(
-								c,
-								blk.opts[ i ],
-								x + ( W / n() - 28 ) / 2,
-								H - 67,
-								26,
-								on ? T.bg : T.fg,
-								'center',
-								700,
-								W / n() - 60
-							);
-							line(
-								c,
-								x + ( W / n() - 28 ) / 2,
-								H - 100,
-								W / 2,
-								blk.y + 30,
-								on ? T.accent : T.line,
-								on ? 2 : 1,
-								[ 4, 6 ]
 							);
 						}
 						K.drawQ(
@@ -307,65 +400,87 @@
 							}
 						}
 					},
+					at() {
+						return ball;
+					},
 					draw( c ) {
 						const T = K.T;
-						for ( const b of bricks ) {
-							box(
-								c,
-								b.x,
-								b.y,
-								b.w,
-								b.h,
-								T.f[ b.c % 4 ],
-								null,
-								0,
-								8
-							);
-							txt(
-								c,
-								b.s,
-								b.x + b.w / 2,
-								b.y + b.h / 2 + 1,
-								22,
-								T.bg,
-								'center',
-								700,
-								b.w - 20
-							);
-						}
-						box(
+						bricks.forEach( ( b, i ) => {
+							const come = art.intro( K, i * 0.06 );
+							const y = b.y - ( 1 - come ) * 30;
+							art.withAlpha( c, come, () => {
+								art.plate(
+									c,
+									b.x,
+									y,
+									b.w,
+									b.h,
+									T.f[ b.c % 4 ],
+									9,
+									6
+								);
+								txt(
+									c,
+									b.s,
+									b.x + b.w / 2,
+									y + b.h / 2 + 1,
+									22,
+									T.bg,
+									'center',
+									700,
+									b.w - 20
+								);
+							} );
+						} );
+						art.glow( c, px, H - 24, 80, T.accent, 0.35 );
+						art.plate(
 							c,
 							px - 56,
 							H - 32,
 							112,
 							14,
 							T.accent,
-							null,
-							0,
-							7
+							7,
+							4
 						);
-						dot( c, ball.x, ball.y, 8, T.fg );
+						box( c, px - 56, H - 32, 18, 14, T.f[ 0 ], null, 0, 7 );
+						box( c, px + 38, H - 32, 18, 14, T.f[ 0 ], null, 0, 7 );
+						if ( ! stuck && ! K.fx.calm ) {
+							for ( let k = 6; k > 0; k-- ) {
+								art.withAlpha( c, 0.32 - k * 0.045, () =>
+									dot(
+										c,
+										ball.x - ball.vx * 0.014 * k,
+										ball.y - ball.vy * 0.014 * k,
+										8 - k * 0.7,
+										T.f[ 1 ]
+									)
+								);
+							}
+						}
+						art.glow( c, ball.x, ball.y, 24, '#fff', 0.5 );
+						art.ball( c, ball.x, ball.y, 8, T.fg );
 						if ( stuck ) {
 							line(
 								c,
 								ball.x,
 								ball.y - 14,
 								ball.x,
-								138,
-								T.mute,
+								146,
+								T.fg,
 								2,
 								[ 3, 9 ]
 							);
 							box(
 								c,
 								W / 2 - 190,
-								H / 2 + 26,
+								H / 2 + 24,
 								380,
-								28,
-								T.bg,
+								32,
+								'rgba(8,18,32,0.85)',
 								null,
 								0,
-								6
+								16
 							);
 							txt(
 								c,
@@ -374,12 +489,12 @@
 									'ohmylms'
 								),
 								W / 2,
-								H / 2 + 40,
+								H / 2 + 41,
 								16,
-								T.mute,
+								T.fg,
 								'center',
 								600,
-								364
+								356
 							);
 						}
 						K.drawQ( c );
@@ -500,32 +615,53 @@
 							}
 						}
 					},
+					at() {
+						return proj || { x: cxs, y: cys };
+					},
 					draw( c ) {
 						const T = K.T;
-						c.fillStyle = T.line;
-						c.fillRect( 0, H - 14, W, 14 );
+						art.plate(
+							c,
+							-10,
+							H - 14,
+							W + 20,
+							24,
+							'#2f8a63',
+							4,
+							6
+						);
 						for ( const t of ts ) {
-							box(
+							art.plate(
 								c,
 								t.x - 32,
 								t.y - 24,
 								64,
-								48,
+								44,
 								T.f[ t.c % 4 ],
+								8,
+								4
+							);
+							box(
+								c,
+								t.x - 28,
+								t.y - 20,
+								56,
+								36,
 								null,
-								0,
-								10
+								'rgba(0,0,0,0.22)',
+								2,
+								5
 							);
 							txt(
 								c,
 								t.s,
 								t.x,
-								t.y + 1,
+								t.y - 1,
 								19,
 								T.bg,
 								'center',
 								700,
-								56
+								52
 							);
 						}
 						if ( ! proj ) {
@@ -541,19 +677,64 @@
 									break;
 								}
 								if ( s % 2 ) {
-									dot( c, x, y, 2.4, T.mute );
+									dot(
+										c,
+										x,
+										y,
+										Math.max( 1.6, 4 - s * 0.05 ),
+										T.fg
+									);
 								}
 							}
 						}
 						c.save();
 						c.translate( cxs, cys );
 						c.rotate( -ang );
-						box( c, -6, -9, 58, 18, T.accent, null, 0, 6 );
+						art.plate( c, -14, -12, 66, 24, T.accent, 9, 3 );
+						box( c, 44, -14, 10, 28, T.f[ 0 ], null, 0, 4 );
 						c.restore();
-						dot( c, cxs, cys, 15, T.panel, T.accent, 3 );
-						if ( proj ) {
-							dot( c, proj.x, proj.y, 8, T.fg );
+						art.ball( c, cxs, cys + 14, 21, '#6b4a3a' );
+						for ( let k = 0; k < 4; k++ ) {
+							const a = ( k * Math.PI ) / 4;
+							line(
+								c,
+								cxs - Math.cos( a ) * 16,
+								cys + 14 - Math.sin( a ) * 16,
+								cxs + Math.cos( a ) * 16,
+								cys + 14 + Math.sin( a ) * 16,
+								'#a87b5c',
+								3
+							);
 						}
+						dot( c, cxs, cys + 14, 5, T.accent );
+						if ( proj ) {
+							for ( let k = K.fx.calm ? 0 : 7; k > 0; k-- ) {
+								const back = k * 0.022;
+								art.withAlpha( c, 0.4 - k * 0.05, () =>
+									dot(
+										c,
+										proj.x - proj.vx * back,
+										proj.y -
+											proj.vy * back +
+											( G * back * back ) / 2,
+										9 - k * 0.7,
+										T.accent
+									)
+								);
+							}
+							art.ball( c, proj.x, proj.y, 10, T.f[ 0 ] );
+						}
+						box(
+							c,
+							10,
+							64,
+							176,
+							40,
+							'rgba(8,18,32,0.7)',
+							null,
+							0,
+							10
+						);
 						txt(
 							c,
 							sprintf(
@@ -571,12 +752,35 @@
 									),
 									Math.round( ( pow - 200 ) / 3.2 ) + '%'
 								),
-							16,
-							76,
-							14,
-							T.mute,
+							20,
+							78,
+							13,
+							T.fg,
 							'left',
-							600
+							600,
+							156
+						);
+						box(
+							c,
+							20,
+							90,
+							156,
+							7,
+							'rgba(255,255,255,0.18)',
+							null,
+							0,
+							3
+						);
+						box(
+							c,
+							20,
+							90,
+							8 + ( ( pow - 200 ) / 320 ) * 148,
+							7,
+							pow > 430 ? T.f[ 0 ] : T.accent,
+							null,
+							0,
+							3
 						);
 						K.drawQ( c );
 					},
@@ -659,67 +863,79 @@
 							}
 						}
 					},
+					at() {
+						return { x: W / 2 + 196, y: 230 };
+					},
 					draw( c ) {
 						const T = K.T;
 						const px = W / 2;
 						const py = 168;
 						const L = 200;
-						const co = Math.cos( ang );
-						const si = Math.sin( ang );
+						const tilt =
+							ang +
+							( ph === 'pick' ? art.sway( K, 1.6, 0.012 ) : 0 );
+						const co = Math.cos( tilt );
+						const si = Math.sin( tilt );
 						const lx = px - L * co;
 						const ly = py - L * si;
 						const rx = px + L * co;
 						const ry = py + L * si;
-						c.beginPath();
-						c.moveTo( px - 30, 290 );
-						c.lineTo( px + 30, 290 );
-						c.lineTo( px, py );
-						c.closePath();
-						c.fillStyle = T.line;
-						c.fill();
-						line( c, lx, ly, rx, ry, T.fg, 8 );
-						dot( c, px, py, 9, T.accent );
+						const brass = '#c9963f';
+						art.oval( c, px, 292, 90, 7, 'rgba(0,0,0,0.4)' );
+						art.shape(
+							c,
+							[
+								[ px - 12, 280 ],
+								[ px + 12, 280 ],
+								[ px + 5, py ],
+								[ px - 5, py ],
+							],
+							brass
+						);
+						art.plate( c, px - 62, 276, 124, 12, brass, 6, 4 );
+						line( c, lx, ly, rx, ry, '#6e4d1c', 12 );
+						line( c, lx, ly - 1, rx, ry - 1, brass, 8 );
+						line(
+							c,
+							lx,
+							ly - 3,
+							rx,
+							ry - 3,
+							'rgba(255,255,255,0.4)',
+							2
+						);
+						art.ball( c, px, py, 13, T.accent );
 						for ( const [ x, y ] of [
 							[ lx, ly ],
 							[ rx, ry ],
 						] ) {
 							line( c, x, y, x - 50, y + 56, T.mute, 2 );
 							line( c, x, y, x + 50, y + 56, T.mute, 2 );
-							box(
-								c,
-								x - 56,
-								y + 54,
-								112,
-								10,
-								T.mute,
-								null,
-								0,
-								5
-							);
+							art.ball( c, x, y, 6, brass );
+							art.plate( c, x - 60, y + 54, 120, 9, brass, 5, 4 );
 						}
 						const ex = K.q.short;
 						const ew = ex.length > 16 ? 200 : 148;
-						box(
+						art.plate(
 							c,
 							lx - ew / 2,
-							ly + 16,
+							ly + 14,
 							ew,
 							38,
 							T.f[ 2 ],
-							null,
-							0,
-							8
+							8,
+							3
 						);
-						wrapTxt( c, ex, lx, ly + 36, ew - 12, 36, 22, T.bg );
+						wrapTxt( c, ex, lx, ly + 34, ew - 12, 36, 22, T.bg );
 						if ( ph === 'pick' ) {
 							box(
 								c,
 								rx - 40,
-								ry + 20,
+								ry + 18,
 								80,
 								34,
-								null,
-								T.mute,
+								'rgba(8,18,32,0.5)',
+								T.fg,
 								2,
 								8
 							);
@@ -727,17 +943,17 @@
 								c,
 								'?',
 								rx,
-								ry + 38,
+								ry + 36,
 								22,
-								T.mute,
+								T.accent,
 								'center',
 								700
 							);
 						}
 						if ( ph === 'drop' ) {
 							const p = Math.min( 1, t / 0.6 );
-							const wy = 70 + ( ry + 20 - 70 ) * p * p;
-							box( c, rx - 44, wy, 88, 34, T.accent, null, 0, 8 );
+							const wy = 70 + ( ry + 16 - 70 ) * p * p;
+							art.plate( c, rx - 44, wy, 88, 34, T.accent, 8, 4 );
 							txt(
 								c,
 								K.q.opts[ sel ],
@@ -751,29 +967,13 @@
 							);
 						}
 						for ( let i = 0; i < K.q.opts.length; i++ ) {
-							const x = x0() + i * 150;
-							const on = i === sel && ph === 'pick';
-							box(
+							art.option(
 								c,
-								x,
-								H - 90,
-								130,
-								56,
-								on ? T.accent : T.panel,
-								on ? T.accent : T.mute,
-								3,
-								12
-							);
-							txt(
-								c,
+								K,
+								i,
+								[ x0() + i * 150 + 10, H - 84, 130, 56 ],
 								K.q.opts[ i ],
-								x + 65,
-								H - 62,
-								24,
-								on ? T.bg : T.fg,
-								'center',
-								700,
-								110
+								i === sel && ph === 'pick'
 							);
 						}
 						K.drawQ(
@@ -957,8 +1157,22 @@
 							}
 						}
 					},
+					at() {
+						return { x: sx( p.x ), y: sy( p.y ) };
+					},
 					draw( c ) {
 						const T = K.T;
+						box(
+							c,
+							sx( -6 ) - 8,
+							sy( 6 ) - 4,
+							12 * u + 16,
+							12 * u + 12,
+							'rgba(8,18,32,0.72)',
+							T.line,
+							2,
+							10
+						);
 						for ( let k = -6; k <= 6; k++ ) {
 							line(
 								c,
@@ -966,7 +1180,7 @@
 								sy( -6 ),
 								sx( k ),
 								sy( 6 ),
-								k ? T.line : T.mute,
+								k ? T.line : T.fg,
 								k ? 1 : 2
 							);
 							line(
@@ -975,7 +1189,7 @@
 								sy( k ),
 								sx( 6 ),
 								sy( k ),
-								k ? T.line : T.mute,
+								k ? T.line : T.fg,
 								k ? 1 : 2
 							);
 							if ( k && k % 2 === 0 ) {
@@ -985,7 +1199,7 @@
 									sx( k ),
 									oy + 12,
 									11,
-									T.mute,
+									T.fg,
 									'center',
 									600
 								);
@@ -995,22 +1209,50 @@
 									ox - 12,
 									sy( k ),
 									11,
-									T.mute,
+									T.fg,
 									'center',
 									600
 								);
 							}
 						}
-						dot( c, sx( p.x ), sy( p.y ), 10, T.accent, T.fg, 2 );
+						const ax = art.ease( K, 'px', sx( p.x ), 22 );
+						const ay = art.ease( K, 'py', sy( p.y ), 22 );
+						// Guides show both coordinates of the point.
+						line( c, ax, ay, ax, oy, T.accent, 2, [ 5, 5 ] );
+						line( c, ax, ay, ox, ay, T.accent, 2, [ 5, 5 ] );
+						dot( c, ax, oy, 3.5, T.accent );
+						dot( c, ox, ay, 3.5, T.accent );
+						art.glow(
+							c,
+							ax,
+							ay,
+							30 + art.sway( K, 4, 4 ),
+							T.accent,
+							0.6
+						);
+						art.ball( c, ax, ay, 11, T.accent );
+						dot( c, ax, ay, 11, null, T.fg, 2 );
+						box(
+							c,
+							24,
+							80,
+							116,
+							40,
+							'rgba(8,18,32,0.72)',
+							T.accent,
+							2,
+							12
+						);
 						txt(
 							c,
 							point( p.x, p.y ),
-							100,
-							100,
-							18,
+							82,
+							101,
+							20,
 							T.accent,
 							'center',
-							700
+							700,
+							104
 						);
 						wrapTxt(
 							c,
@@ -1020,10 +1262,10 @@
 							),
 							W - 74,
 							100,
-							140,
+							130,
 							64,
 							13,
-							T.mute,
+							T.fg,
 							600
 						);
 						K.drawQ( c );
@@ -1166,60 +1408,104 @@
 							}
 						}
 					},
+					at() {
+						return { x, y: H - 90 };
+					},
 					draw( c ) {
 						const T = K.T;
 						const s = pc.shape;
-						for ( let i = 0; i < 3; i++ ) {
-							const on = Math.floor( x / ( W / 3 ) ) === i;
-							box(
-								c,
-								i * ( W / 3 ) + 12,
-								H - 92,
-								W / 3 - 24,
-								80,
-								on ? T.panel : null,
-								on ? T.accent : T.mute,
-								3,
-								12
-							);
-							txt(
-								c,
-								pc.opts[ i ],
-								i * ( W / 3 ) + W / 6,
-								H - 52,
-								28,
-								on ? T.accent : T.fg,
-								'center',
-								700
-							);
-						}
 						const w = pc.sw;
 						const h = pc.sh;
+						const at = clamp( Math.floor( x / ( W / 3 ) ), 0, 2 );
+						const beam = art.ease(
+							K,
+							'beam',
+							at * ( W / 3 ) + W / 6,
+							14
+						);
+						c.fillStyle = art.linear( c, 0, 80, 0, H - 92, [
+							[ 0, 'rgba(255,194,51,0)' ],
+							[ 1, 'rgba(255,194,51,0.22)' ],
+						] );
+						c.fillRect(
+							beam - W / 6 + 14,
+							80,
+							W / 3 - 28,
+							H - 172
+						);
+						for ( let i = 0; i < 3; i++ ) {
+							art.option(
+								c,
+								K,
+								i,
+								[ i * ( W / 3 ) + 12, H - 88, W / 3 - 24, 68 ],
+								pc.opts[ i ],
+								i === at
+							);
+						}
 						const lab = ( t, lx, ly, al ) =>
 							txt( c, t, lx, ly, 20, T.fg, al, 700 );
 						if ( s.k === 'rect' ) {
-							box(
+							art.plate(
 								c,
 								x - w / 2,
 								pc.y - h / 2,
 								w,
 								h,
 								T.f[ 0 ],
-								null,
-								0,
-								4
+								4,
+								5
 							);
-							lab( s.a, x, pc.y - h / 2 - 12, 'center' );
+							lab( s.a, x, pc.y - h / 2 - 14, 'center' );
 							lab( s.b, x + w / 2 + 14, pc.y, 'left' );
 						} else {
-							c.beginPath();
-							c.moveTo( x - w / 2, pc.y + h / 2 );
-							c.lineTo( x + w / 2, pc.y + h / 2 );
-							c.lineTo( x - w / 2, pc.y - h / 2 );
-							c.closePath();
-							c.fillStyle = T.f[ 1 ];
-							c.fill();
-							lab( s.a, x, pc.y + h / 2 + 16, 'center' );
+							const corners = [
+								[ x - w / 2, pc.y + h / 2 ],
+								[ x + w / 2, pc.y + h / 2 ],
+								[ x - w / 2, pc.y - h / 2 ],
+							];
+							art.shape(
+								c,
+								corners.map( ( [ a, b ] ) => [ a + 3, b + 6 ] ),
+								'rgba(0,0,0,0.4)'
+							);
+							art.shape( c, corners, T.f[ 1 ] );
+							art.shape(
+								c,
+								corners,
+								art.linear(
+									c,
+									0,
+									pc.y - h / 2,
+									0,
+									pc.y + h / 2,
+									[
+										[ 0, 'rgba(255,255,255,0.35)' ],
+										[ 1, 'rgba(0,0,0,0.16)' ],
+									]
+								)
+							);
+							// The mark of a right angle.
+							const m = Math.min( 11, w / 3, h / 3 );
+							line(
+								c,
+								x - w / 2 + m,
+								pc.y + h / 2,
+								x - w / 2 + m,
+								pc.y + h / 2 - m,
+								T.bg,
+								2
+							);
+							line(
+								c,
+								x - w / 2,
+								pc.y + h / 2 - m,
+								x - w / 2 + m,
+								pc.y + h / 2 - m,
+								T.bg,
+								2
+							);
+							lab( s.a, x, pc.y + h / 2 + 18, 'center' );
 							lab( s.b, x - w / 2 - 14, pc.y, 'right' );
 						}
 						K.drawQ( c );
@@ -1345,10 +1631,24 @@
 							}
 						}
 					},
+					at() {
+						return { x: OX + cx * U, y: cy };
+					},
 					draw( c ) {
 						const T = K.T;
 						const sx = ( x ) => OX + x * U;
 						const sy = ( y ) => OY - y * S;
+						box(
+							c,
+							sx( -5.5 ) - 8,
+							sy( 5.5 ) - 4,
+							11 * U + 16,
+							11 * S + 8,
+							'rgba(8,18,32,0.66)',
+							T.line,
+							2,
+							10
+						);
 						for ( let k = -5; k <= 5; k++ ) {
 							if ( k ) {
 								line(
@@ -1418,19 +1718,22 @@
 							700
 						);
 						if ( trail.length > 1 ) {
-							c.beginPath();
-							trail.forEach( ( p, n ) => {
-								if ( n ) {
-									c.lineTo( sx( p[ 0 ] ), p[ 1 ] );
-								} else {
-									c.moveTo( sx( p[ 0 ] ), p[ 1 ] );
-								}
-							} );
-							c.strokeStyle = T.f[ 0 ];
-							c.globalAlpha = 0.5;
-							c.lineWidth = 3;
-							c.stroke();
-							c.globalAlpha = 1;
+							for ( const [ wide, alpha ] of [
+								[ 11, 0.2 ],
+								[ 4, 0.9 ],
+							] ) {
+								c.beginPath();
+								trail.forEach( ( p, n ) => {
+									if ( n ) {
+										c.lineTo( sx( p[ 0 ] ), p[ 1 ] );
+									} else {
+										c.moveTo( sx( p[ 0 ] ), p[ 1 ] );
+									}
+								} );
+								c.strokeStyle = T.f[ 0 ];
+								c.lineWidth = wide;
+								art.withAlpha( c, alpha, () => c.stroke() );
+							}
 						}
 						if ( K.grade <= 9 ) {
 							c.save();
@@ -1457,31 +1760,46 @@
 							if ( k.hit ) {
 								continue;
 							}
-							c.globalAlpha = k.miss ? 0.3 : 1;
-							dot(
-								c,
-								sx( k.x ),
-								sy( k.y ),
-								10,
-								T.accent,
-								T.fg,
-								2
-							);
-							c.globalAlpha = 1;
+							art.withAlpha( c, k.miss ? 0.3 : 1, () => {
+								art.glow(
+									c,
+									sx( k.x ),
+									sy( k.y ),
+									26,
+									T.accent,
+									0.5
+								);
+								art.coin( c, K, sx( k.x ), sy( k.y ), 12, k.x );
+							} );
 						}
+						const back = trail[ trail.length - 3 ];
+						const slope = back
+							? Math.atan2(
+									cy - back[ 1 ],
+									sx( cx ) - sx( back[ 0 ] )
+								)
+							: 0;
+						c.save();
+						c.translate( sx( cx ), cy );
+						c.rotate( clamp( slope, -1, 1 ) );
+						art.glow( c, 0, 0, 44, T.f[ 0 ], 0.4 );
+						art.plate( c, -22, -12, 44, 20, T.f[ 0 ], 8, 3 );
 						box(
 							c,
-							sx( cx ) - 20,
-							cy - 11,
-							40,
-							22,
-							T.f[ 0 ],
+							2,
+							-19,
+							15,
+							13,
+							'rgba(200,230,255,0.9)',
 							null,
 							0,
-							8
+							5
 						);
-						dot( c, sx( cx ) - 11, cy + 12, 5, T.fg );
-						dot( c, sx( cx ) + 11, cy + 12, 5, T.fg );
+						for ( const side of [ -1, 1 ] ) {
+							art.ball( c, side * 12, 12, 6, T.fg );
+							dot( c, side * 12, 12, 2, T.bg );
+						}
+						c.restore();
 						txt(
 							c,
 							'x = ' +
@@ -1681,19 +1999,30 @@
 						const x0 = ( W - ( 4 * cw + 3 * gap ) ) / 2;
 						for ( let i = 0; i < 4; i++ ) {
 							const x = x0 + i * ( cw + gap );
-							const y = 120;
 							const shown = i <= step;
-							box(
-								c,
-								x,
-								y,
-								cw,
-								76,
-								shown ? T.panel : null,
-								shown ? T.good : T.mute,
-								3,
-								14
-							);
+							const now = i === step + 1;
+							const y = 120 + ( now ? art.sway( K, 3, 3 ) : 0 );
+							const mid = x + cw / 2;
+							if ( i ) {
+								line(
+									c,
+									x - gap - 2,
+									158,
+									x + 2,
+									158,
+									shown ? T.good : T.mute,
+									7
+								);
+							}
+							if ( now ) {
+								art.glow( c, mid, y + 38, 96, T.accent, 0.4 );
+							}
+							let edge = shown ? T.good : T.mute;
+							if ( now ) {
+								edge = T.accent;
+							}
+							art.plate( c, x, y, cw, 76, T.panel, 14, 6 );
+							box( c, x, y, cw, 76, null, edge, 3, 14 );
 							if ( i === 0 ) {
 								txt(
 									c,
@@ -1702,17 +2031,17 @@
 										'first number of a calculation',
 										'ohmylms'
 									),
-									x + cw / 2,
+									mid,
 									y + 22,
 									14,
-									T.mute,
+									T.fg,
 									'center',
 									600
 								);
 								txt(
 									c,
 									vals[ 0 ],
-									x + cw / 2,
+									mid,
 									y + 50,
 									28,
 									T.fg,
@@ -1723,7 +2052,7 @@
 								txt(
 									c,
 									ops[ i - 1 ],
-									x + cw / 2,
+									mid,
 									y + 22,
 									18,
 									T.accent,
@@ -1734,47 +2063,30 @@
 								txt(
 									c,
 									shown ? vals[ i ] : '?',
-									x + cw / 2,
+									mid,
 									y + 52,
 									28,
 									shown ? T.fg : T.mute,
 									'center',
 									700
 								);
-								line(
-									c,
-									x - gap,
-									y + 38,
-									x,
-									y + 38,
-									T.mute,
-									2
-								);
 							}
 						}
-						for ( const o of opts ) {
-							box(
+						opts.forEach( ( o, i ) => {
+							const on =
+								K.cross.x >= o.x &&
+								K.cross.x <= o.x + o.w &&
+								K.cross.y >= o.y &&
+								K.cross.y <= o.y + o.h;
+							art.option(
 								c,
-								o.x,
-								o.y,
-								o.w,
-								o.h,
-								T.panel,
-								T.accent,
-								3,
-								14
+								K,
+								i,
+								[ o.x, o.y, o.w, o.h - 6 ],
+								String( o.n ),
+								on
 							);
-							txt(
-								c,
-								o.n,
-								o.x + o.w / 2,
-								o.y + o.h / 2 + 1,
-								32,
-								T.fg,
-								'center',
-								700
-							);
-						}
+						} );
 						K.drawQ( c );
 					},
 				};
@@ -1935,25 +2247,27 @@
 							submit();
 						}
 					},
+					at() {
+						return { x, y: H - 76 };
+					},
 					draw( c ) {
 						const T = K.T;
 						for ( const it of items ) {
-							box(
+							art.plate(
 								c,
-								it.x - 24,
-								it.y - 18,
-								48,
+								it.x - 25,
+								it.y - 19,
+								50,
 								36,
 								T.f[ it.v % 4 ],
-								null,
-								0,
-								10
+								9,
+								5
 							);
 							txt(
 								c,
 								it.v,
 								it.x,
-								it.y + 1,
+								it.y,
 								18,
 								T.bg,
 								'center',
@@ -1961,36 +2275,72 @@
 								42
 							);
 						}
-						c.beginPath();
-						c.moveTo( x - 46, H - 72 );
-						c.lineTo( x + 46, H - 72 );
-						c.lineTo( x + 38, H - 16 );
-						c.lineTo( x - 38, H - 16 );
-						c.closePath();
-						c.fillStyle = T.panel;
-						c.fill();
-						c.lineWidth = 3;
-						c.strokeStyle = T.accent;
-						c.stroke();
-						basket.forEach( ( v, i ) =>
-							txt(
-								c,
-								v,
-								x - 26 + i * 26,
-								H - 44,
-								16,
-								T.fg,
-								'center',
-								700,
-								26
-							)
+						const lean =
+							( x - art.ease( K, 'lean', x, 9 ) ) * 0.004;
+						c.save();
+						c.translate( x, H - 72 );
+						c.rotate( clamp( lean, -0.16, 0.16 ) );
+						art.oval( c, 0, 60, 46, 5, 'rgba(0,0,0,0.4)' );
+						const crate = [
+							[ -48, 0 ],
+							[ 48, 0 ],
+							[ 40, 52 ],
+							[ -40, 52 ],
+						];
+						art.shape( c, crate, T.panel );
+						art.shape(
+							c,
+							crate,
+							art.linear( c, 0, 0, 0, 52, [
+								[ 0, 'rgba(0,0,0,0.35)' ],
+								[ 1, 'rgba(255,255,255,0.12)' ],
+							] )
 						);
+						line( c, -48, 0, -40, 52, T.accent, 4 );
+						line( c, 48, 0, 40, 52, T.accent, 4 );
+						line( c, -40, 52, 40, 52, T.accent, 5 );
+						for ( const side of [ -1, 1 ] ) {
+							art.ball( c, side * 26, 57, 7, T.mute );
+						}
+						art.plate( c, -54, -5, 108, 9, T.accent, 4, 2 );
+						c.restore();
+						// Three places show how many numbers the basket takes.
+						for ( let i = 0; i < 3; i++ ) {
+							const bx = x + ( i - 1 ) * 26;
+							const v = basket[ i ];
+							box(
+								c,
+								bx - 12,
+								H - 57,
+								24,
+								27,
+								undefined === v
+									? 'rgba(255,255,255,0.08)'
+									: T.f[ v % 4 ],
+								null,
+								0,
+								6
+							);
+							if ( undefined !== v ) {
+								txt(
+									c,
+									v,
+									bx,
+									H - 43,
+									15,
+									T.bg,
+									'center',
+									700,
+									22
+								);
+							}
+						}
 						txt(
 							c,
 							tally(),
 							W - 16,
 							78,
-							15,
+							16,
 							T.accent,
 							'right',
 							700
@@ -2079,6 +2429,9 @@
 							}
 						}
 					},
+					at() {
+						return { x: W / 2, y: 150 };
+					},
 					draw( c ) {
 						const T = K.T;
 						const good = an && an.ok;
@@ -2096,16 +2449,64 @@
 							150 -
 							land * 10 -
 							( bad ? Math.abs( Math.sin( an.t * 12 ) ) * 9 : 0 );
+						const angry = ! good && tl < 4;
+						const eye = angry || bad ? T.bad : T.bg;
+						art.oval( c, bx, 206, 78, 6, 'rgba(0,0,0,0.45)' );
+						art.glow(
+							c,
+							bx,
+							by,
+							150,
+							angry ? T.bad : T.f[ 3 ],
+							0.35
+						);
 						c.save();
-						c.translate( bx, by );
+						c.translate(
+							bx,
+							by + ( an ? 0 : art.sway( K, 2.6, 3 ) )
+						);
 						c.rotate( land * 0.16 );
-						box( c, -70, -46, 140, 92, T.f[ 3 ], null, 0, 22 );
+						for ( const side of [ -1, 1 ] ) {
+							const wave = art.sway( K, 3, 6, side );
+							line(
+								c,
+								side * 66,
+								4,
+								side * 92,
+								18 + wave,
+								T.mute,
+								9
+							);
+							art.ball( c, side * 97, 20 + wave, 12, T.f[ 3 ] );
+							art.shape(
+								c,
+								[
+									[ side * 40, -40 ],
+									[ side * 62, -34 ],
+									[ side * 66, -64 ],
+								],
+								T.accent
+							);
+						}
+						art.plate( c, -70, -46, 140, 88, T.f[ 3 ], 24, 7 );
+						box(
+							c,
+							-50,
+							-27,
+							100,
+							38,
+							'rgba(255,255,255,0.3)',
+							null,
+							0,
+							16
+						);
 						for ( const e of [ -26, 26 ] ) {
 							if ( land > 0 ) {
-								line( c, e - 8, -16, e + 8, 0, T.bg, 4 );
-								line( c, e + 8, -16, e - 8, 0, T.bg, 4 );
+								line( c, e - 8, -16, e + 8, 0, T.bg, 5 );
+								line( c, e + 8, -16, e - 8, 0, T.bg, 5 );
 							} else {
-								dot( c, e, -8, 9, T.bg );
+								dot( c, e, -8, 11, '#fff' );
+								dot( c, e + art.sway( K, 1.1, 3 ), -7, 6, eye );
 							}
 						}
 						if ( land > 0 ) {
@@ -2120,17 +2521,23 @@
 						}
 						c.restore();
 						if ( good && an.t < 0.25 ) {
-							const p = an.t / 0.25;
-							const sx = 82 + sel * 155;
-							dot(
-								c,
-								sx + ( bx - sx ) * p,
-								H - 100 + ( by - H + 100 ) * p,
-								11,
-								T.accent,
-								T.fg,
-								2
-							);
+							const sx = x0() + 72 + sel * 155;
+							for ( let k = 5; k >= 0; k-- ) {
+								const p = Math.max( 0, an.t / 0.25 - k * 0.07 );
+								const fx = sx + ( bx - sx ) * p;
+								const fy = H - 100 + ( by - H + 100 ) * p;
+								art.glow(
+									c,
+									fx,
+									fy,
+									34 - k * 4,
+									T.accent,
+									0.8 - k * 0.12
+								);
+								if ( ! k ) {
+									art.ball( c, fx, fy, 12, T.accent );
+								}
+							}
 						}
 						if ( good && land > 0 ) {
 							const q = clamp( ( an.t - 0.25 ) / 0.5, 0, 1 );
@@ -2173,54 +2580,72 @@
 								700
 							);
 						}
-						for ( let i = 0; i < K.total; i++ ) {
-							box(
+						const life = art.ease( K, 'boss', hp / K.total, 6 );
+						box(
+							c,
+							bx - 122,
+							64,
+							244,
+							16,
+							'rgba(8,18,32,0.8)',
+							T.fg,
+							2,
+							8
+						);
+						if ( life > 0.02 ) {
+							art.plate(
 								c,
-								bx - ( K.total * 30 ) / 2 + i * 30 + 2,
-								74,
-								26,
+								bx - 119,
+								67,
+								238 * life,
 								10,
-								i < hp ? T.bad : T.line,
-								null,
-								0,
-								4
+								T.bad,
+								5,
+								0
 							);
 						}
-						c.fillStyle = T.line;
-						c.fillRect( 0, 214, W, 6 );
-						c.fillStyle = tl < 4 ? T.bad : T.accent;
-						c.fillRect(
+						for ( let i = 1; i < K.total; i++ ) {
+							const nx = bx - 119 + ( 238 * i ) / K.total;
+							line( c, nx, 66, nx, 78, 'rgba(8,18,32,0.8)', 2 );
+						}
+						const left = clamp( tl / limit, 0, 1 );
+						box(
+							c,
+							14,
+							222,
+							W - 28,
+							12,
+							'rgba(8,18,32,0.75)',
+							null,
 							0,
-							214,
-							( W * Math.max( 0, tl ) ) / limit,
 							6
 						);
-						for ( let i = 0; i < K.q.opts.length; i++ ) {
-							const x = x0() + i * 155;
-							const on = i === sel;
-							const mark = good ? T.good : T.bad;
-							const col = on && an ? mark : T.accent;
-							box(
-								c,
-								x,
-								H - 100,
-								145,
-								68,
-								on ? col : T.panel,
-								on ? col : T.mute,
-								3,
-								14
+						if ( left > 0.01 ) {
+							const flash =
+								tl < 4 ? 0.8 + art.sway( K, 12, 0.2 ) : 1;
+							art.withAlpha( c, flash, () =>
+								art.plate(
+									c,
+									16,
+									224,
+									( W - 32 ) * left,
+									8,
+									tl < 4 ? T.bad : T.accent,
+									4,
+									0
+								)
 							);
-							txt(
+						}
+						for ( let i = 0; i < K.q.opts.length; i++ ) {
+							const mark = good ? T.good : T.bad;
+							art.option(
 								c,
+								K,
+								i,
+								[ x0() + i * 155 + 5, H - 98, 145, 68 ],
 								K.q.opts[ i ],
-								x + 72,
-								H - 66,
-								26,
-								on ? T.bg : T.fg,
-								'center',
-								700,
-								124
+								i === sel,
+								an ? mark : T.accent
 							);
 						}
 						K.drawQ( c );

@@ -867,6 +867,9 @@
 			done: 0,
 			total: o.total || 8,
 			score: 0,
+			streak: 0,
+			lostT: -9,
+			game: null,
 			lives: o.lives || 3,
 			maxLives: o.lives || 3,
 			attempts: [],
@@ -979,6 +982,29 @@
 				K.toastOk = ok;
 				K.toastT = 0.9;
 			},
+			// Effects where it happened: the game says where, or it is under the crosshair.
+			show( ok ) {
+				if ( ! K.T ) {
+					return;
+				}
+				const at = ( K.game && K.game.at && K.game.at() ) || K.cross;
+				K.fx.answer( !! ok, at, ok ? '+10' : '' );
+				if ( ok && K.streak >= 3 ) {
+					K.fx.word(
+						W / 2,
+						288,
+						sprintf(
+							/* translators: %s: number of right answers one after another. */ __(
+								'%s in a row!',
+								'ohmylms'
+							),
+							K.streak
+						),
+						K.T.accent,
+						26
+					);
+				}
+			},
 			result( ok, topic, free ) {
 				if ( ! K.running ) {
 					return;
@@ -994,9 +1020,15 @@
 					q.solved = true;
 					K.done++;
 					K.score += 10;
-				} else if ( ! free ) {
-					K.lives--;
+					K.streak++;
+				} else {
+					K.streak = 0;
+					if ( ! free ) {
+						K.lives--;
+						K.lostT = K.t;
+					}
 				}
+				K.show( ok );
 				K.toast(
 					ok
 						? __( 'Correct', 'ohmylms' )
@@ -1050,6 +1082,9 @@
 					return;
 				}
 				K.lives--;
+				K.lostT = K.t;
+				K.streak = 0;
+				K.show( false );
 				K.toast( msg || __( 'Ouch', 'ohmylms' ), false );
 				K.end();
 			},
@@ -1075,8 +1110,18 @@
 				const T = K.T;
 				c.fillStyle = T.panel;
 				c.fillRect( 0, 0, W, 52 );
+				// The thin bar fills with every solved question.
 				c.fillStyle = T.line;
-				c.fillRect( 0, 52, W, 2 );
+				c.fillRect( 0, 50, W, 4 );
+				const { ease, intro } = root.OhMyLMSArcade.art;
+				c.fillStyle = T.good;
+				c.fillRect(
+					0,
+					50,
+					W * ease( K, 'done', K.done / K.total, 6 ),
+					4
+				);
+				const come = intro( K );
 				const qt = text || ( K.q && K.q.text ) || '';
 				const RW = 150;
 				K._head = qt;
@@ -1090,14 +1135,14 @@
 					c,
 					qt,
 					( W - RW ) / 2,
-					27,
+					26 - ( 1 - come ) * 8,
 					W - RW - 24,
 					46,
 					size,
 					T.fg
 				);
 				c.fillStyle = T.line;
-				c.fillRect( W - RW, 8, 2, 36 );
+				c.fillRect( W - RW, 8, 2, 34 );
 				if ( K.mode === 'moves' ) {
 					const s = K.starsNow();
 					for ( let k = 0; k < 3; k++ ) {
@@ -1143,14 +1188,21 @@
 					return;
 				}
 				const l = Math.max( 0, K.lives );
+				const lost = clamp( ( K.t - K.lostT ) / 0.6, 0, 1 );
 				for ( let k = 0; k < K.maxLives; k++ ) {
 					c.globalAlpha = k < l ? 1 : 0.25;
+					// The heart that was just lost swells and fades.
+					let grow = 0;
+					if ( k === l && lost < 1 && ! K.fx.calm ) {
+						c.globalAlpha = 1 - lost * 0.75;
+						grow = Math.sin( lost * Math.PI ) * 14;
+					}
 					txt(
 						c,
 						'\u2665',
 						W - 18 - k * 24,
 						19,
-						22,
+						22 + grow,
 						T.bad,
 						'center',
 						700
@@ -1173,7 +1225,7 @@
 								'Score %s',
 								'ohmylms'
 							),
-							K.score
+							Math.round( ease( K, 'score', K.score, 9 ) )
 						),
 					W - 12,
 					41,
@@ -1195,6 +1247,7 @@
 					j.up = false;
 					return;
 				}
+				K.game = game;
 				K.t += dt * speed;
 				const i = K.inp;
 				if ( game.cross ) {
@@ -1226,6 +1279,7 @@
 				}
 			},
 		};
+		K.fx = root.OhMyLMSArcade.art.createFx( K );
 		return K;
 	}
 	const three = ( q ) =>

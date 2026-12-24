@@ -40,7 +40,7 @@ final class ArcadeGamesBlock {
 	);
 	/** Games that ask an author's questions, in any subject. The others make questions from their own rules. */
 	const OWN     = array( 'fruit-catch', 'flying-fruit', 'card-flip', 'target-shooter', 'lane-runner', 'bridge-builder', 'maze-chase', 'tower-defense', 'paddle-bricks', 'slingshot', 'scale-balance', 'boss-round' );
-	const SCRIPTS = array( 'engine-core', 'engine-games-a', 'engine-games-b' );
+	const SCRIPTS = array( 'engine-core', 'engine-art', 'engine-games-a', 'engine-games-b' );
 
 	/** Register the block. */
 	public static function init() {

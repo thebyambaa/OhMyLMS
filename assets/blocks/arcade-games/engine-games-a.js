@@ -21,6 +21,7 @@
 		line,
 		three,
 	} = root.OhMyLMSArcade.core;
+	const { art } = root.OhMyLMSArcade;
 
 	root.OhMyLMSArcade.gamesA = [
 		{
@@ -94,10 +95,21 @@
 							}
 						}
 					},
+					at() {
+						return { x, y: H - 50 };
+					},
 					draw( c ) {
 						const T = K.T;
 						for ( const f of fr ) {
-							dot( c, f.x, f.y, 25, T.f[ f.c % 4 ] );
+							art.fruit(
+								c,
+								f.x,
+								f.y,
+								25,
+								T.f[ f.c % 4 ],
+								f.c,
+								T
+							);
 							txt(
 								c,
 								f.s,
@@ -110,15 +122,13 @@
 								42
 							);
 						}
-						c.beginPath();
-						c.moveTo( x - 54, H - 50 );
-						c.lineTo( x + 54, H - 50 );
-						c.lineTo( x + 40, H - 16 );
-						c.lineTo( x - 40, H - 16 );
-						c.closePath();
-						c.fillStyle = T.accent;
-						c.fill();
-						line( c, x - 34, H - 42, x + 34, H - 42, T.bg, 2 );
+						const lean =
+							( x - art.ease( K, 'lean', x, 9 ) ) * 0.005;
+						c.save();
+						c.translate( x, H - 50 );
+						c.rotate( clamp( lean, -0.22, 0.22 ) );
+						art.basket( c, 0, 0, 54, 40, 34, T );
+						c.restore();
 						K.drawQ( c );
 					},
 				};
@@ -191,16 +201,21 @@
 						const T = K.T;
 						for ( const f of fr ) {
 							const y = f.y + Math.sin( f.ph ) * 4;
-							dot( c, f.x, y, 30, T.f[ f.c % 4 ] );
-							line(
-								c,
-								f.x - 20,
-								y - 26,
-								f.x - 34,
-								y - 38,
-								T.mute,
-								2
-							);
+							const flap = K.fx.calm
+								? 0.2
+								: Math.sin( f.ph * 9 ) * 0.5;
+							for ( const side of [ -1, 1 ] ) {
+								art.oval(
+									c,
+									f.x + side * 33,
+									y - 14,
+									17,
+									8,
+									'rgba(255,255,255,0.6)',
+									side * ( flap - 0.4 )
+								);
+							}
+							art.fruit( c, f.x, y, 30, T.f[ f.c % 4 ], f.c, T );
 							txt(
 								c,
 								f.s,
@@ -345,51 +360,91 @@
 					},
 					draw( c ) {
 						const T = K.T;
-						for ( const cd of cards ) {
-							if ( cd.up || cd.done ) {
-								box(
+						cards.forEach( ( cd, i ) => {
+							const open = cd.up || cd.done;
+							const p = art.ease(
+								K,
+								'card' + i,
+								open ? 1 : 0,
+								13
+							);
+							const w = Math.max(
+								4,
+								cd.w * Math.abs( Math.cos( p * Math.PI ) )
+							);
+							const x = cd.x + ( cd.w - w ) / 2;
+							const over =
+								! open &&
+								K.cross.x >= cd.x &&
+								K.cross.x <= cd.x + cd.w &&
+								K.cross.y >= cd.y &&
+								K.cross.y <= cd.y + cd.h;
+							const y = cd.y - ( over ? 4 : 0 );
+							const r = Math.min( 14, w / 2 );
+							const mx = cd.x + cd.w / 2;
+							const my = y + cd.h / 2;
+							if ( p > 0.5 ) {
+								art.plate(
 									c,
-									cd.x,
-									cd.y,
-									cd.w,
+									x,
+									y,
+									w,
 									cd.h,
 									cd.done ? T.good : T.panel,
-									cd.done ? T.good : T.accent,
-									3
+									r,
+									6
 								);
-								wrapTxt(
-									c,
-									cd.s,
-									cd.x + cd.w / 2,
-									cd.y + cd.h / 2,
-									cd.w - 20,
-									cd.h - 16,
-									24,
-									cd.done ? T.bg : T.fg
-								);
-							} else {
 								box(
 									c,
-									cd.x,
-									cd.y,
-									cd.w,
+									x,
+									y,
+									w,
 									cd.h,
-									T.line,
-									T.mute,
-									2
+									null,
+									cd.done ? T.good : T.accent,
+									3,
+									r
 								);
+								if ( p > 0.85 ) {
+									wrapTxt(
+										c,
+										cd.s,
+										mx,
+										my,
+										cd.w - 20,
+										cd.h - 16,
+										24,
+										cd.done ? T.bg : T.fg
+									);
+								}
+								return;
+							}
+							art.plate( c, x, y, w, cd.h, '#5a4bb0', r, 6 );
+							if ( w > 40 ) {
+								box(
+									c,
+									x + 9,
+									y + 9,
+									w - 18,
+									cd.h - 18,
+									null,
+									over ? T.accent : 'rgba(255,255,255,0.35)',
+									2,
+									9
+								);
+								dot( c, mx, my, 25, 'rgba(0,0,0,0.25)' );
 								txt(
 									c,
 									'?',
-									cd.x + cd.w / 2,
-									cd.y + cd.h / 2,
+									mx,
+									my + 1,
 									34,
-									T.mute,
+									'#fff',
 									'center',
 									700
 								);
 							}
-						}
+						} );
 						K.drawQ( c );
 					},
 				};
@@ -470,25 +525,46 @@
 							}
 						}
 					},
+					at() {
+						return bul || { x, y: H - 60 };
+					},
 					draw( c ) {
 						const T = K.T;
 						for ( const t of tg ) {
-							box(
+							const y = t.y + art.sway( K, 3, 2, t.c );
+							for ( const side of [ -1, 1 ] ) {
+								art.glow(
+									c,
+									t.x + side * 26,
+									y + 32,
+									14,
+									T.f[ t.c % 4 ],
+									0.7
+								);
+							}
+							art.oval(
+								c,
+								t.x,
+								y - 24,
+								22,
+								13,
+								'rgba(200,225,255,0.45)'
+							);
+							art.plate(
 								c,
 								t.x - 44,
-								t.y - 24,
+								y - 24,
 								88,
 								48,
 								T.f[ t.c % 4 ],
-								null,
-								0,
-								12
+								18,
+								5
 							);
 							txt(
 								c,
 								t.s,
 								t.x,
-								t.y + 1,
+								y + 1,
 								20,
 								T.bg,
 								'center',
@@ -497,26 +573,37 @@
 							);
 						}
 						if ( bul ) {
+							art.glow( c, bul.x, bul.y, 26, T.accent, 0.8 );
 							box(
 								c,
 								bul.x - 3,
-								bul.y - 10,
+								bul.y - 12,
 								6,
-								20,
+								30,
 								T.accent,
 								null,
 								0,
 								3
 							);
+							box(
+								c,
+								bul.x - 1.5,
+								bul.y - 10,
+								3,
+								18,
+								'#fff',
+								null,
+								0,
+								2
+							);
 						}
-						c.beginPath();
-						c.moveTo( x - 30, H - 14 );
-						c.lineTo( x + 30, H - 14 );
-						c.lineTo( x + 12, H - 52 );
-						c.lineTo( x - 12, H - 52 );
-						c.closePath();
-						c.fillStyle = T.accent;
-						c.fill();
+						const lean =
+							( x - art.ease( K, 'lean', x, 9 ) ) * 0.006;
+						c.save();
+						c.translate( x, H - 38 );
+						c.rotate( clamp( lean, -0.3, 0.3 ) );
+						art.ship( c, K, 0, 0 );
+						c.restore();
 						K.drawQ( c );
 					},
 				};
@@ -684,29 +771,47 @@
 							}
 						}
 					},
+					at() {
+						return { x, y: 262 };
+					},
 					draw( c ) {
 						const T = K.T;
 						const ly = 290;
-						line(
+						const from = X( spec.lo );
+						const to = X( spec.hi );
+						box(
 							c,
-							X( spec.lo ),
-							ly,
-							X( spec.hi ),
-							ly,
+							from - 22,
+							ly + 14,
+							to - from + 44,
+							44,
+							'rgba(8,18,32,0.62)',
+							null,
+							0,
+							12
+						);
+						art.plate(
+							c,
+							from - 14,
+							ly - 5,
+							to - from + 28,
+							10,
 							T.mute,
-							3
+							5,
+							4
 						);
 						spec.ticks.forEach( ( v, n ) => {
 							const px = X( v );
 							const end = n === 0 || n === spec.ticks.length - 1;
+							const half = end ? 14 : 9;
 							line(
 								c,
 								px,
-								ly - ( end ? 14 : 9 ),
+								ly - half,
 								px,
-								ly + ( end ? 14 : 9 ),
+								ly + half,
 								T.fg,
-								end ? 3 : 2
+								end ? 4 : 2
 							);
 							txt(
 								c,
@@ -714,45 +819,74 @@
 								px,
 								ly + 34,
 								end ? 20 : 16,
-								end ? T.fg : T.mute,
+								T.fg,
 								'center',
 								700
 							);
 						} );
 						if ( rv > 0 && land ) {
 							const tx = X( spec.val );
-							c.globalAlpha = 0.25;
-							c.fillStyle = T.good;
-							c.fillRect(
-								X( spec.val - tol() * ( spec.hi - spec.lo ) ),
-								ly - 22,
-								X( spec.val + tol() * ( spec.hi - spec.lo ) ) -
-									X(
-										spec.val - tol() * ( spec.hi - spec.lo )
-									),
-								44
+							const wide = tol() * ( spec.hi - spec.lo );
+							const left = X( spec.val - wide );
+							art.withAlpha( c, 0.35, () => {
+								c.fillStyle = T.good;
+								c.fillRect(
+									left,
+									ly - 22,
+									X( spec.val + wide ) - left,
+									44
+								);
+							} );
+							line( c, tx, ly - 44, tx, ly + 12, T.good, 4 );
+							art.shape(
+								c,
+								[
+									[ tx, ly - 44 ],
+									[ tx + 22, ly - 37 ],
+									[ tx, ly - 29 ],
+								],
+								T.good
 							);
-							c.globalAlpha = 1;
-							line( c, tx, ly - 40, tx, ly + 12, T.good, 3 );
 							txt(
 								c,
 								spec.label,
 								tx,
-								ly - 52,
+								ly - 60,
 								20,
 								T.good,
 								'center',
 								700
 							);
 						}
-						const jy = jump
-							? Math.sin( Math.PI * Math.min( 1, jump.t ) ) * 80
-							: 0;
-						dot( c, x, ly - 24 - jy, 16, T.accent );
-						dot( c, x - 5, ly - 28 - jy, 3, T.bg );
-						dot( c, x + 5, ly - 28 - jy, 3, T.bg );
+						const p = jump ? Math.min( 1, jump.t ) : 0;
+						const jy = Math.sin( Math.PI * p ) * 80;
+						art.oval(
+							c,
+							x,
+							ly - 5,
+							16 - jy * 0.08,
+							4,
+							'rgba(0,0,0,0.4)'
+						);
+						// The hero stretches on the way up and squashes when it lands.
+						const pull =
+							jump && ! K.fx.calm
+								? Math.cos( Math.PI * p ) * 0.16
+								: 0;
+						let mood = '';
+						if ( rv > 0 && land ) {
+							mood = land.ok ? 'happy' : 'sad';
+						}
+						c.save();
+						c.translate(
+							x,
+							ly - 24 - jy + ( jump ? 0 : art.sway( K, 4, 1.5 ) )
+						);
+						c.scale( 1 - pull * 0.5, 1 + Math.abs( pull ) );
+						art.hero( c, K, 0, 0, 18, 0, mood );
+						c.restore();
 						if ( ! jump && rv <= 0 ) {
-							line( c, x, ly - 4, x, ly + 4, T.accent, 3 );
+							line( c, x, ly - 5, x, ly + 5, T.accent, 4 );
 						}
 						K.drawQ( c );
 					},
@@ -939,72 +1073,108 @@
 							}
 						}
 					},
+					at() {
+						return { x: item.x, y: item.y };
+					},
 					draw( c ) {
 						const T = K.T;
-						box(
+						line(
 							c,
-							12,
-							ry,
-							W / 2 - 18,
-							H - ry - 10,
-							T.panel,
-							T.f[ 0 ],
-							3
+							W / 2,
+							70,
+							W / 2,
+							ry - 8,
+							'rgba(255,255,255,0.22)',
+							2,
+							[ 6, 8 ]
 						);
-						box(
-							c,
-							W / 2 + 6,
-							ry,
-							W / 2 - 18,
-							H - ry - 10,
-							T.panel,
-							T.f[ 1 ],
-							3
-						);
-						txt(
-							c,
-							rule.a,
-							W / 4 - 3,
-							ry + 36,
-							20,
-							T.f[ 0 ],
-							'center',
-							700,
-							W / 2 - 40
-						);
-						txt(
-							c,
-							rule.b,
-							( W * 3 ) / 4 + 3,
-							ry + 36,
-							20,
-							T.f[ 1 ],
-							'center',
-							700,
-							W / 2 - 40
-						);
-						line( c, W / 2, 70, W / 2, ry, T.line, 2, [ 6, 8 ] );
-						box(
-							c,
-							item.x - 32,
-							item.y - 22,
-							64,
-							44,
-							T.accent,
-							null,
-							0,
-							12
-						);
+						[ rule.a, rule.b ].forEach( ( name, i ) => {
+							const x = i ? W / 2 + 6 : 12;
+							const w = W / 2 - 18;
+							const col = T.f[ i ];
+							const near = art.ease(
+								K,
+								'bin' + i,
+								item.x < W / 2 - 4 === ! i &&
+									Math.abs( item.x - W / 2 ) > 4
+									? 1
+									: 0
+							);
+							art.glow( c, x + w / 2, ry, 150, col, near * 0.5 );
+							art.plate(
+								c,
+								x,
+								ry,
+								w,
+								H - ry - 14,
+								T.panel,
+								14,
+								5
+							);
+							box(
+								c,
+								x,
+								ry,
+								w,
+								H - ry - 14,
+								null,
+								col,
+								3 + near * 2,
+								14
+							);
+							// The opening of the bin.
+							box(
+								c,
+								x + 18,
+								ry - 5,
+								w - 36,
+								13,
+								col,
+								null,
+								0,
+								6
+							);
+							box(
+								c,
+								x + 23,
+								ry - 2,
+								w - 46,
+								7,
+								'rgba(0,0,0,0.6)',
+								null,
+								0,
+								4
+							);
+							txt(
+								c,
+								name,
+								x + w / 2,
+								ry + 37,
+								20,
+								col,
+								'center',
+								700,
+								w - 22
+							);
+						} );
+						const lean =
+							( item.x - art.ease( K, 'lean', item.x, 9 ) ) *
+							0.004;
+						c.save();
+						c.translate( item.x, item.y );
+						c.rotate( clamp( lean, -0.2, 0.2 ) );
+						art.plate( c, -34, -24, 68, 46, T.accent, 12, 6 );
+						c.restore();
 						txt(
 							c,
 							item.n,
 							item.x,
-							item.y + 1,
+							item.y,
 							24,
 							T.bg,
 							'center',
 							700,
-							56
+							58
 						);
 						K.drawQ( c );
 					},
@@ -1075,36 +1245,56 @@
 							}
 						}
 					},
+					at() {
+						return { x: vx, y: H - 60 };
+					},
 					draw( c ) {
 						const T = K.T;
 						const lw = W / n;
+						const at = clamp( Math.floor( vx / lw ), 0, n - 1 );
 						for ( let i = 0; i < n; i++ ) {
-							c.fillStyle = i % 2 ? T.bg : T.panel;
+							c.fillStyle =
+								i % 2
+									? 'rgba(255,255,255,0.03)'
+									: 'rgba(0,0,0,0.22)';
 							c.fillRect( i * lw, 54, lw, H - 54 );
 						}
-						for ( let i = 1; i < n; i++ ) {
+						c.fillStyle = art.linear( c, 0, 54, 0, H, [
+							[ 0, 'rgba(255,194,51,0)' ],
+							[ 1, 'rgba(255,194,51,0.2)' ],
+						] );
+						c.fillRect( at * lw, 54, lw, H - 54 );
+						// The road moves with the gates.
+						c.lineDashOffset = -gate.y;
+						for ( let i = 0; i <= n; i++ ) {
+							const x = clamp( i * lw, 5, W - 5 );
 							line(
 								c,
-								i * lw,
+								x,
 								54,
-								i * lw,
+								x,
 								H,
-								T.line,
-								2,
-								[ 10, 12 ]
+								i % n ? T.mute : T.f[ i ? 1 : 0 ],
+								i % n ? 3 : 6,
+								[ 22, 18 ]
 							);
 						}
+						c.lineDashOffset = 0;
 						gate.opts.forEach( ( s, i ) => {
-							box(
+							const x = i * lw + 24;
+							const w = lw - 48;
+							c.fillStyle = T.mute;
+							c.fillRect( x + 10, gate.y + 20, 6, 32 );
+							c.fillRect( x + w - 16, gate.y + 20, 6, 32 );
+							art.plate(
 								c,
-								i * lw + 24,
+								x,
 								gate.y - 28,
-								lw - 48,
+								w,
 								56,
 								T.f[ i % 4 ],
-								null,
-								0,
-								12
+								12,
+								6
 							);
 							txt(
 								c,
@@ -1118,9 +1308,31 @@
 								lw - 70
 							);
 						} );
-						dot( c, vx, H - 56, 20, T.accent );
-						dot( c, vx - 6, H - 61, 3.5, T.bg );
-						dot( c, vx + 6, H - 61, 3.5, T.bg );
+						const lag = clamp(
+							( vx - art.ease( K, 'lag', vx, 10 ) ) * 0.05,
+							-1,
+							1
+						);
+						const step = art.sway( K, 16, 1 );
+						art.oval( c, vx, H - 25, 19, 5, 'rgba(0,0,0,0.45)' );
+						for ( const side of [ -1, 1 ] ) {
+							art.oval(
+								c,
+								vx + side * 9,
+								H - 32 + side * step * 4,
+								7,
+								5,
+								T.f[ 0 ]
+							);
+						}
+						art.hero(
+							c,
+							K,
+							vx,
+							H - 56 - Math.abs( step ) * 4,
+							22,
+							lag
+						);
 						K.drawQ( c );
 					},
 				};
@@ -1220,6 +1432,12 @@
 							}
 							if ( b.v === order[ nx ] ) {
 								b.done = true;
+								K.fx.burst(
+									b.x,
+									b.y,
+									[ K.T.f[ b.c % 4 ], K.T.fg ],
+									12
+								);
 								nx++;
 								if ( nx >= bl.length ) {
 									K.ansText = bl
@@ -1253,20 +1471,25 @@
 							}
 							const y = b.y + Math.sin( b.ph ) * 8;
 							const sx =
-								shake > 0 ? Math.sin( shake * 60 ) * 3 : 0;
-							line(
+								shake > 0 && ! K.fx.calm
+									? Math.sin( shake * 60 ) * 3
+									: 0;
+							const over =
+								Math.hypot( K.cross.x - b.x, K.cross.y - y ) <
+								36;
+							if ( over ) {
+								art.glow( c, b.x, y, 66, T.f[ b.c % 4 ], 0.55 );
+							}
+							art.balloon(
 								c,
 								b.x + sx,
-								y + 34,
-								b.x + sx + Math.sin( b.ph ) * 4,
-								y + 66,
-								T.mute,
-								2
+								y,
+								over ? 34 : 32,
+								over ? 41 : 38,
+								T.f[ b.c % 4 ],
+								Math.sin( b.ph ) * 5,
+								T
 							);
-							c.beginPath();
-							c.ellipse( b.x + sx, y, 31, 37, 0, 0, Math.PI * 2 );
-							c.fillStyle = T.f[ b.c % 4 ];
-							c.fill();
 							txt(
 								c,
 								b.s,
@@ -1292,7 +1515,7 @@
 							W - 20,
 							78,
 							14,
-							T.mute,
+							T.fg,
 							'right',
 							600
 						);
@@ -1370,76 +1593,162 @@
 							}
 						}
 					},
+					at() {
+						return { x: W / 2, y: 190 };
+					},
 					draw( c ) {
 						const T = K.T;
-						c.fillStyle = T.panel;
-						c.fillRect( 0, 190, 150, 100 );
-						c.fillRect( W - 150, 190, 150, 100 );
-						c.fillStyle = T.line;
-						c.fillRect( 0, 290, W, 110 );
-						box( c, 150, 186, 340, 12, null, T.line, 2, 4 );
-						const pk = Math.min( 1, t / 0.4 );
-						if ( ph === 'anim' ) {
-							if ( ok ) {
-								box( c, 150, 190, 340, 16, T.good, null, 0, 4 );
+						// The gap, the water and the two cliffs.
+						c.fillStyle = 'rgba(6,14,28,0.6)';
+						c.fillRect( 150, 190, 340, 100 );
+						for ( const left of [ 0, W - 150 ] ) {
+							c.fillStyle = art.linear( c, 0, 190, 0, 300, [
+								[ 0, '#6b5268' ],
+								[ 1, '#33304f' ],
+							] );
+							c.fillRect( left, 190, 150, 110 );
+							for ( let k = 0; k < 9; k++ ) {
+								box(
+									c,
+									left + 8 + art.noise( k + left ) * 108,
+									212 + art.noise( k + 9 + left ) * 66,
+									16 + art.noise( k + 4 ) * 14,
+									5,
+									'rgba(0,0,0,0.2)',
+									null,
+									0,
+									3
+								);
+							}
+							art.plate(
+								c,
+								left - 6,
+								184,
+								162,
+								12,
+								T.f[ 3 ],
+								6,
+								4
+							);
+						}
+						c.fillStyle = art.linear( c, 0, 284, 0, H, [
+							[ 0, '#2f7fb5' ],
+							[ 1, '#163a63' ],
+						] );
+						c.fillRect( 0, 286, W, H - 286 );
+						for ( let k = 0; k < 9; k++ ) {
+							const wx = k * 76 + art.sway( K, 1.3, 14, k );
+							line(
+								c,
+								wx,
+								292 + ( k % 3 ) * 3,
+								wx + 30,
+								292 + ( k % 3 ) * 3,
+								'rgba(255,255,255,0.35)',
+								2
+							);
+						}
+						const plank = ( y, col ) => {
+							art.plate( c, 146, y, 348, 16, col, 4, 5 );
+							for ( let k = 1; k < 10; k++ ) {
+								line(
+									c,
+									146 + k * 34.8,
+									y + 2,
+									146 + k * 34.8,
+									y + 14,
+									'rgba(0,0,0,0.28)',
+									2
+								);
+							}
+						};
+						for ( const px of [ 144, W - 144 ] ) {
+							line( c, px, 188, px, 150, '#8a5a3c', 6 );
+							dot( c, px, 148, 5, T.accent );
+						}
+						let hx = 84;
+						let hy = 0;
+						if ( ph === 'anim' && ok ) {
+							const fall = art.out( Math.min( 1, t / 0.4 ) );
+							plank( 90 + fall * 98, T.good );
+							if ( t > 0.4 ) {
 								txt(
 									c,
 									K.q.opts[ sel ],
 									W / 2,
-									198,
+									196,
 									16,
 									T.bg,
 									'center',
 									700
 								);
-								const hx =
-									100 +
-									clamp( ( t - 0.4 ) / 1.0, 0, 1 ) * 440;
-								dot( c, hx, 168, 14, T.accent );
-							} else {
-								const fy = 190 + pk * pk * 160;
-								c.globalAlpha = 1 - pk * 0.6;
-								box( c, 150, fy, 340, 16, T.bad, null, 0, 4 );
-								c.globalAlpha = 1;
-								dot( c, 100, 168, 14, T.accent );
 							}
+							hx += clamp( ( t - 0.4 ) / 1.0, 0, 1 ) * 472;
+							hy =
+								t > 0.4 && ! K.fx.calm
+									? Math.abs( Math.sin( t * 14 ) ) * 6
+									: 0;
+						} else if ( ph === 'anim' ) {
+							const pk = Math.min( 1, t / 0.5 );
+							art.withAlpha( c, 1 - pk * 0.7, () => {
+								c.save();
+								c.translate( W / 2, 188 + pk * pk * 100 );
+								c.rotate( pk * 0.22 );
+								art.plate( c, -174, 0, 348, 16, T.bad, 4, 5 );
+								c.restore();
+							} );
 						} else {
+							box(
+								c,
+								150,
+								186,
+								340,
+								14,
+								null,
+								'rgba(255,255,255,0.45)',
+								2,
+								4
+							);
+							const beat = art.sway( K, 3, 3 );
+							art.glow( c, W / 2, 192, 60, T.accent, 0.35 );
+							dot(
+								c,
+								W / 2,
+								192,
+								25 + beat * 0.4,
+								T.panel,
+								T.accent,
+								3
+							);
 							txt(
 								c,
 								'?',
 								W / 2,
-								200,
-								34,
+								194,
+								32,
 								T.accent,
 								'center',
 								700
 							);
-							dot( c, 100, 168, 14, T.accent );
 						}
+						art.oval( c, hx, 185, 15, 4, 'rgba(0,0,0,0.35)' );
+						art.hero(
+							c,
+							K,
+							hx,
+							165 - hy,
+							18,
+							0.6,
+							ph === 'anim' && ! ok ? 'sad' : ''
+						);
 						for ( let i = 0; i < K.q.opts.length; i++ ) {
-							const x = x0() + i * 150;
-							const on = i === sel && ph === 'pick';
-							box(
+							art.option(
 								c,
-								x,
-								H - 100,
-								130,
-								58,
-								on ? T.accent : T.panel,
-								on ? T.accent : T.mute,
-								3,
-								12
-							);
-							txt(
-								c,
+								K,
+								i,
+								[ x0() + i * 150 + 10, H - 92, 130, 58 ],
 								K.q.opts[ i ],
-								x + 65,
-								H - 70,
-								24,
-								on ? T.bg : T.fg,
-								'center',
-								700,
-								112
+								i === sel && ph === 'pick'
 							);
 						}
 						K.drawQ( c );
@@ -1637,49 +1946,76 @@
 						}
 						caught();
 					},
+					at() {
+						return { x: cx( p.c ), y: cy( p.r ) };
+					},
 					draw( c ) {
 						const T = K.T;
 						for ( let r = 0; r < R; r++ ) {
 							for ( let q = 0; q < C; q++ ) {
+								const x = ox + q * cs + 3;
+								const y = oy + r * cs + 3;
 								if ( wall( q, r ) ) {
-									box(
+									art.plate(
 										c,
-										ox + q * cs + 2,
-										oy + r * cs + 2,
-										cs - 4,
-										cs - 4,
-										T.line,
-										null,
-										0,
-										6
+										x,
+										y,
+										cs - 6,
+										cs - 8,
+										'#4d5fc9',
+										9,
+										4
+									);
+								} else {
+									dot(
+										c,
+										cx( q ),
+										cy( r ),
+										2,
+										'rgba(255,255,255,0.16)'
 									);
 								}
 							}
 						}
 						for ( const it of items ) {
-							dot(
+							const y = cy( it.r ) + art.sway( K, 3, 2, it.k );
+							art.glow(
 								c,
 								cx( it.c ),
-								cy( it.r ),
-								16,
-								T.f[ it.k % 4 ]
+								y,
+								34,
+								T.f[ it.k % 4 ],
+								0.5
 							);
+							art.ball( c, cx( it.c ), y, 18, T.f[ it.k % 4 ] );
 							txt(
 								c,
 								it.s,
 								cx( it.c ),
-								cy( it.r ) + 1,
-								15,
+								y + 1,
+								16,
 								T.bg,
 								'center',
 								700,
-								30
+								33
 							);
 						}
-						dot( c, cx( gh.c ), cy( gh.r ), 15, T.bad );
-						dot( c, cx( gh.c ) - 5, cy( gh.r ) - 3, 3, T.bg );
-						dot( c, cx( gh.c ) + 5, cy( gh.r ) - 3, 3, T.bg );
-						dot( c, cx( p.c ), cy( p.r ), 15, T.accent );
+						// Steps from cell to cell become one smooth run.
+						const px = art.ease( K, 'px', cx( p.c ), 20 );
+						const py = art.ease( K, 'py', cy( p.r ), 20 );
+						const gx = art.ease( K, 'gx', cx( gh.c ), 12 );
+						const gy = art.ease( K, 'gy', cy( gh.r ), 12 );
+						art.glow( c, gx, gy, 38, T.bad, 0.45 );
+						art.ghost( c, K, gx, gy, 16, T.bad );
+						art.glow( c, px, py, 38, T.accent, 0.4 );
+						art.hero(
+							c,
+							K,
+							px,
+							py,
+							16,
+							clamp( ( cx( p.c ) - px ) / 10, -1, 1 )
+						);
 						K.drawQ( c );
 					},
 				};

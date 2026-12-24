@@ -115,6 +115,10 @@ MCP clients use `list_arcade_games`, `list_arcade_topics`, `get_arcade_game` and
 
 **Full screen:** the ⛶ button beside Pause, or the F key while the player has the focus, fills the screen with the game and its buttons; the same again leaves it. Escape leaves full screen and pauses. Where a browser has no full screen for pages (iPhone), the game fills the window instead.
 
+**Controls:** the direction buttons are on the left, the action on the right, Pause and full screen between them. Only the buttons a game uses appear, and they light up when their keys are pressed. On touch screens they are larger; on a phone held sideways in full screen they stand at both sides of the picture.
+
+**Effects:** a right answer bursts and shows its points, three or more in a row are counted, and a miss shakes the picture. For people whose device asks for reduced motion, the shake, sparks and idle movement are off.
+
 Feedback depends on the question. A right answer plays on. So does a missed quick fact (the four operations, even and odd, or an author's question that fits on one short line), which shows the solved line for a moment. Other mistakes, and the mistake that ends the round, open a card that waits for Next. An author's question with an explanation (`note`) always opens the card; a question made from a topic opens it only after a mistake.
 
 Twelve games can ask an author's questions; they have `own: true` in the scripts. The other eight (Number line jump, Bin sorter, Balloon pop, Coordinate hunter, Shape fitter, Graph rider, Chain reaction and Data collector) make questions from their own rules, so they take only the grade, count, lives, speed and, in the timed ones, answer time. When a level uses topics, facts or the author's questions, the game list shows only the twelve.
@@ -132,7 +136,7 @@ Only the browser's `localStorage` is used:
 
 - `includes/Blocks/ArcadeGamesBlock.php` registers the block and renders its host element.
 - `includes/Arcade/Topics.php` has the topics; `includes/Arcade/Levels.php` limits saved levels and makes their questions; `includes/Arcade/Authoring.php` reads and saves games for REST and MCP.
-- `assets/blocks/arcade-games/` holds plain scripts with no build step: `engine-core.js` (drawing, questions, round state), `engine-games-a.js` and `engine-games-b.js` (the games), `view.js` (the player), `import.js` (reads files) and `editor.js`.
+- `assets/blocks/arcade-games/` holds plain scripts with no build step: `engine-core.js` (drawing, questions, round state), `engine-art.js` (scenery, shaded objects and effects; no rules and no texts), `engine-games-a.js` and `engine-games-b.js` (the games), `view.js` (the player), `import.js` (reads files) and `editor.js`. A game can have `at()`, which says where an answer happened, so that the effects appear there; without it they appear at the crosshair.
 
 Game ids, names and grades appear in both the PHP class and the scripts; `tests/js/arcade-games.test.mjs` checks that they match, that every game runs at every grade and with two to four answers, and that made questions have four different options including the answer, in English and Mongolian. `tests/js/arcade-import.test.mjs`, `tests/php/arcade-levels-unit.php`, `tests/php/arcade-topics-unit.php` and `tests/php/arcade-games-rest-integration.php` cover files, random values and saving.
 

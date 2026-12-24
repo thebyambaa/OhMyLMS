@@ -108,6 +108,18 @@
 	-webkit-user-select: none;
 }
 
+@keyframes oml-arc-in {
+
+	from {
+		opacity: 0;
+		transform: translateY(10px) scale(0.97);
+	}
+}
+
+.oml-arc-ov > * {
+	animation: oml-arc-in 0.28s ease-out;
+}
+
 .oml-arc-ov {
 	position: absolute;
 	inset: 0;
@@ -120,7 +132,7 @@
 	padding: 16px;
 	text-align: center;
 	overflow: auto;
-	background: rgba(14, 26, 43, 0.92);
+	background: rgba(8, 18, 34, 0.8);
 	color: var(--oml-st-fg);
 }
 
@@ -139,7 +151,7 @@
 
 .oml-arc-ov p {
 	margin: 0;
-	color: var(--oml-st-mute);
+	color: #b9c8dc;
 	max-width: 46ch;
 	font-size: 14px;
 }
@@ -234,10 +246,21 @@
 	min-height: 44px;
 	cursor: pointer;
 	text-decoration: none;
+	box-shadow: 0 4px 0 rgba(0, 0, 0, 0.4);
+	transition: transform 0.08s, box-shadow 0.08s, filter 0.12s;
+}
+
+.oml-arc-btn:hover {
+	filter: brightness(1.08);
+}
+
+.oml-arc-btn:active {
+	transform: translateY(3px);
+	box-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
 }
 
 .oml-arc-btn.ghost {
-	background: transparent;
+	background: var(--oml-st-panel);
 	color: var(--oml-st-fg);
 	border-color: var(--oml-st-line);
 }
@@ -304,39 +327,153 @@
 	font-size: 13px;
 }
 
+/* Controls: directions on the left, the action on the right, tools between them. */
 .oml-arc-pad {
+	--oml-key: 50px;
+	--oml-key-gap: 8px;
+
 	display: flex;
-	flex-wrap: wrap;
-	gap: 8px;
+	gap: 12px;
 	align-items: center;
 	margin-top: 12px;
+	padding: 12px 14px 16px;
+	border: 1px solid var(--oml-st-line);
+	border-radius: 18px;
+	background: linear-gradient(var(--oml-st-panel), var(--oml-st-bg));
+}
+
+.oml-arc-pad .dirs,
+.oml-arc-pad .tools {
+	display: flex;
+	gap: var(--oml-key-gap);
+}
+
+.oml-arc-pad .tools {
+	margin-left: auto;
 }
 
 .oml-arc-pad button {
-	min-width: 48px;
-	min-height: 48px;
-	padding: 0 14px;
-	border-radius: 12px;
-	border: 1px solid var(--oml-rule);
-	background: var(--oml-surface);
-	color: var(--oml-ink);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	flex: none;
+	min-width: var(--oml-key);
+	height: var(--oml-key);
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 14px;
+	background: var(--oml-st-line);
+	box-shadow: 0 5px 0 rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+	color: var(--oml-st-fg);
 	font-weight: 700;
 	font-size: 18px;
+	line-height: 1;
 	touch-action: none;
 	user-select: none;
 	-webkit-user-select: none;
 	cursor: pointer;
+	transition: transform 0.08s, box-shadow 0.08s, background-color 0.12s, filter 0.12s;
 }
 
-.oml-arc-pad button.on {
-	background: var(--oml-accent);
-	color: #fff;
+.oml-arc-pad svg {
+	width: 56%;
+	max-width: 30px;
+	aspect-ratio: 1;
+	fill: currentcolor;
+}
+
+.oml-arc-pad button:hover {
+	filter: brightness(1.15);
+}
+
+.oml-arc-pad button.on,
+.oml-arc-pad button:active {
+	transform: translateY(4px);
+	box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45), 0 0 18px var(--oml-st-accent);
+}
+
+.oml-arc-pad .dir.on,
+.oml-arc-pad .dir:active {
+	background: var(--oml-st-accent);
+	color: #14120a;
+}
+
+.oml-arc-pad .tool {
+	background: transparent;
+	box-shadow: inset 0 0 0 2px var(--oml-st-line);
+	color: var(--oml-st-mute);
+}
+
+.oml-arc-pad .tool:hover {
+	color: var(--oml-st-fg);
 }
 
 .oml-arc-pad .act {
-	min-width: 92px;
-	margin-left: auto;
-	font-size: 15px;
+	min-width: 132px;
+	max-width: 240px;
+	padding: 0 20px;
+	background: var(--oml-st-accent);
+	color: #14120a;
+}
+
+.oml-arc-pad .act kbd {
+	padding: 4px 7px;
+	border-radius: 6px;
+	background: rgba(0, 0, 0, 0.16);
+	color: inherit;
+	font: inherit;
+	font-size: 12px;
+}
+
+.oml-arcade-block .oml-arc-pad :focus-visible {
+	outline-color: var(--oml-st-fg);
+}
+
+/* Fingers get larger keys, laid out like the arrow keys of a keyboard. */
+@media (pointer: coarse) {
+
+	.oml-arc-pad {
+		--oml-key: clamp(44px, 14vw, 58px);
+	}
+
+	.oml-arc-pad .dirs.four + .tools {
+		flex-direction: column;
+	}
+
+	.oml-arc-pad .dirs.four {
+		display: grid;
+		grid-template-columns: repeat(3, var(--oml-key));
+	}
+
+	.oml-arc-pad .four .up {
+		grid-area: 1 / 2;
+	}
+
+	.oml-arc-pad .four .left {
+		grid-area: 2 / 1;
+	}
+
+	.oml-arc-pad .four .down {
+		grid-area: 2 / 2;
+	}
+
+	.oml-arc-pad .four .right {
+		grid-area: 2 / 3;
+	}
+
+	.oml-arc-pad .act {
+		flex: 0 1 auto;
+		min-width: 70px;
+		height: 92px;
+		padding: 0 14px;
+		border-radius: 46px;
+	}
+
+	.oml-arc-pad .act kbd {
+		display: none;
+	}
 }
 
 .oml-arc-how {
@@ -345,6 +482,12 @@
 	border: 1px solid var(--oml-rule);
 	border-radius: 12px;
 	background: var(--oml-surface);
+}
+
+.oml-arc-how .oml-arc-kl {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 24px;
 }
 
 .oml-arc-howh {
@@ -434,23 +577,131 @@
 	height: 100%;
 	padding: 12px;
 	background: var(--oml-st-bg);
+	--oml-pad-room: 116px;
 }
 
 .oml-arc-stage.full .oml-arc-screen {
 	container-type: inline-size;
 	flex: none;
-	width: min(100%, (100vh - 84px) * 1.6);
-	width: min(100%, (100dvh - 84px) * 1.6);
+	width: min(100%, (100vh - var(--oml-pad-room)) * 1.6);
+	width: min(100%, (100dvh - var(--oml-pad-room)) * 1.6);
 }
 
 .oml-arc-stage.full .oml-arc-pad {
 	flex: none;
-	width: min(100%, (100vh - 84px) * 1.6);
+	width: min(100%, (100vh - var(--oml-pad-room)) * 1.6);
+	min-width: min(100%, 340px);
 	margin: 0;
 }
 
 .oml-arc-stage.full .oml-arc-how {
 	display: none;
+}
+
+@media (pointer: coarse) {
+
+	.oml-arc-stage.full {
+		--oml-pad-room: 188px;
+	}
+}
+
+/* A phone on its side: the controls stand at both sides, under the thumbs. */
+@media (orientation: landscape) and (max-height: 540px) {
+
+	.oml-arc-stage.full {
+		--oml-sides: 244px;
+
+		display: grid;
+		grid-template: "dirs game tools" auto "dirs game act" 1fr / auto auto auto;
+		gap: 8px 10px;
+		padding: 8px max(8px, env(safe-area-inset-right)) 8px max(8px, env(safe-area-inset-left));
+	}
+
+	.oml-arc-stage.full.wide-pad {
+		--oml-sides: 300px;
+	}
+
+	.oml-arc-stage.full .oml-arc-screen {
+		grid-area: game;
+		align-self: center;
+		width: min(100vw - var(--oml-sides), (100vh - 16px) * 1.6);
+		width: min(100vw - var(--oml-sides), (100dvh - 16px) * 1.6);
+	}
+
+	.oml-arc-stage.full .oml-arc-pad {
+		--oml-key: 44px;
+		--oml-key-gap: 6px;
+
+		display: contents;
+	}
+
+	.oml-arc-stage.full .dirs {
+		grid-area: dirs;
+		align-self: end;
+		padding-bottom: 14px;
+	}
+
+	.oml-arc-stage.full .dirs:not(.four) {
+		width: 96px;
+		justify-content: center;
+	}
+
+	.oml-arc-stage.full .dirs.four {
+		display: grid;
+		grid-template-columns: repeat(3, var(--oml-key));
+		grid-template-areas: ". u ." "l d r";
+	}
+
+	.oml-arc-stage.full .four .up {
+		grid-area: u;
+	}
+
+	.oml-arc-stage.full .four .left {
+		grid-area: l;
+	}
+
+	.oml-arc-stage.full .four .down {
+		grid-area: d;
+	}
+
+	.oml-arc-stage.full .four .right {
+		grid-area: r;
+	}
+
+	.oml-arc-stage.full .tools {
+		grid-area: tools;
+		flex-direction: row;
+		margin: 0;
+		justify-self: center;
+	}
+
+	.oml-arc-stage.full .act {
+		grid-area: act;
+		align-self: end;
+		justify-self: center;
+		width: 104px;
+		min-width: 0;
+		height: 88px;
+		margin-bottom: 14px;
+		padding: 0 8px;
+		border-radius: 44px;
+	}
+
+	.oml-arc-stage.full .act kbd {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.oml-arc-ov > * {
+		animation: none;
+	}
+
+	.oml-arc-btn,
+	.oml-arc-pad button {
+		transition: none;
+	}
 }
 
 .oml-arc-noscroll {
@@ -483,6 +734,19 @@
 	.oml-arc-ov .touch,
 	.oml-arc-ov .oml-arc-kl {
 		display: none;
+	}
+
+	.oml-arc-pad {
+		--oml-key-gap: 6px;
+
+		gap: 8px;
+		padding: 10px 10px 14px;
+	}
+
+	.oml-arc-pad .act {
+		min-width: 84px;
+		padding: 0 12px;
+		font-size: 16px;
 	}
 
 	.oml-arc-ov .oml-arc-btn {
