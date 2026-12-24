@@ -28,6 +28,7 @@
 		{
 			id: 'tower-defense',
 			name: __( 'Tower defense lite', 'ohmylms' ),
+			timed: true,
 			grades: [ 3, 12 ],
 			total: 8,
 			own: true,
@@ -44,6 +45,7 @@
 				const spawn = () => {
 					const q = K.newQ();
 					blk = { y: 80, v: 26 + K.grade * 2, opts: three( q ) };
+					blk.v *= K.pace( ( H - 130 - blk.y ) / blk.v );
 					sel = -1;
 					boom = 0;
 				};
@@ -1032,6 +1034,7 @@
 		{
 			id: 'shape-fitter',
 			name: __( 'Shape fitter', 'ohmylms' ),
+			timed: true,
 			grades: [ 2, 9 ],
 			total: 8,
 			keys: 'moveact',
@@ -1135,6 +1138,7 @@
 						y: 54 + sh / 2 + 26,
 						v: 46 + K.grade * 3,
 					};
+					pc.v *= K.pace( ( H - 100 - pc.y ) / pc.v );
 					x = W / 2;
 					fast = false;
 				};
@@ -1999,6 +2003,7 @@
 		{
 			id: 'boss-round',
 			name: __( 'Boss round', 'ohmylms' ),
+			timed: true,
 			grades: [ 5, 12 ],
 			total: 5,
 			own: true,
@@ -2012,11 +2017,13 @@
 				// Answers fill the row from the middle: there are two to four.
 				const x0 = () => ( W - K.q.opts.length * 155 ) / 2;
 				let tl;
+				let limit;
 				let an;
 				const setup = () => {
 					K.newQ( clamp( K.grade - rnd( 0, 2 ), 1, 12 ) );
 					sel = -1;
-					tl = 14;
+					limit = 14 / K.pace( 14 );
+					tl = limit;
 					an = null;
 				};
 				const fire = ( i ) => {
@@ -2182,7 +2189,12 @@
 						c.fillStyle = T.line;
 						c.fillRect( 0, 214, W, 6 );
 						c.fillStyle = tl < 4 ? T.bad : T.accent;
-						c.fillRect( 0, 214, ( W * Math.max( 0, tl ) ) / 14, 6 );
+						c.fillRect(
+							0,
+							214,
+							( W * Math.max( 0, tl ) ) / limit,
+							6
+						);
 						for ( let i = 0; i < K.q.opts.length; i++ ) {
 							const x = x0() + i * 155;
 							const on = i === sel;

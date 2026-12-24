@@ -659,6 +659,8 @@
 
 	/* ---------- levels: questions and rules set by the author ---------- */
 	const SPEEDS = { slow: 0.7, normal: 1, fast: 1.4 };
+	// Least seconds to answer a question made from a topic; easy ones keep the game's pace.
+	const ANSWER_TIME = { medium: 20, hard: 30 };
 	const topicSets = {};
 	/**
 	 * Topics the generator uses for a grade, found by asking it, so the list cannot go stale.
@@ -753,6 +755,7 @@
 		return {
 			text,
 			short: text,
+			difficulty: src.difficulty,
 			ans: answer,
 			val: num( answer ),
 			// Questions made from a topic count in the topic report.
@@ -793,6 +796,7 @@
 					count: whole( l.count, 8, 1, 20 ),
 					lives: whole( l.lives, 3, 1, 5 ),
 					speed: SPEEDS[ l.speed ] || 1,
+					time: +l.time ? whole( l.time, 0, 5, 120 ) : 0,
 					mix: 'mixed' === l.order,
 				};
 			} )
@@ -928,6 +932,22 @@
 			setQ( text, topic ) {
 				K.q = { text, topic, ans: '', opts: [], vals: [] };
 				K.qT = K.t;
+			},
+			/**
+			 * How much faster or slower than its own pace a game runs for this question.
+			 *
+			 * @param {number} seconds Time the game gives at its own pace.
+			 * @return {number} Factor for its speed; 1 keeps the pace.
+			 */
+			pace( seconds ) {
+				// The author's time is in real seconds, whatever the level's speed.
+				const limit = o.time
+					? o.time * speed
+					: Math.max(
+							seconds,
+							( K.q && ANSWER_TIME[ K.q.difficulty ] ) || 0
+						);
+				return seconds / limit;
 			},
 			alive() {
 				return K.running;

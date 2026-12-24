@@ -286,7 +286,11 @@ test( 'levels limit topics, and leave out what cannot be played', () => {
 				results++;
 				return result.apply( hub, given );
 			};
-			for ( let frame = 0; frame < 40000 && hub.running && results < 3; frame++ ) {
+			for (
+				let frame = 0;
+				frame < 40000 && hub.running && results < 3;
+				frame++
+			) {
 				// Hazards must not end the round before an answer.
 				hub.lives = 5;
 				hub.review = null;
@@ -314,6 +318,71 @@ test( 'levels limit topics, and leave out what cannot be played', () => {
 			assert.ok( results > 0, `${ game.id } never took an answer` );
 		} );
 	} );
+} );
+
+test( 'timed games give the answer time of the level or the question', () => {
+	const { core, games } = load();
+	const timed = games.filter( ( game ) => game.timed );
+	assert.equal(
+		timed.map( ( game ) => game.id ).join(),
+		'fruit-catch,bin-sorter,lane-runner,tower-defense,shape-fitter,boss-round'
+	);
+	// Seconds until an untouched question is over; steering clear of the falling fruit.
+	const wait = ( game, options ) => {
+		const hub = core.createHub( { T: colors, grade: 3, ...options } );
+		const round = game.make( hub );
+		round.init();
+		let frames = 0;
+		let over = false;
+		hub.result = () => {
+			over = true;
+		};
+		while ( ! over && frames < 60 * 200 ) {
+			hub.inp.l = 'fruit-catch' === game.id;
+			hub.frame( round, 1 / 60 );
+			frames++;
+		}
+		return frames / 60;
+	};
+	const ask = ( difficulty ) => [
+		{ text: 'Q', answer: 'a', wrong: [ 'b', 'c' ], difficulty },
+	];
+	timed.forEach( ( game ) => {
+		const falls = 'fruit-catch' === game.id;
+		[ 0.7, 1, 1.4 ].forEach( ( speed ) => {
+			const seconds = wait( game, { time: 40, speed } );
+			// A fruit may be caught by the resting basket, or fall on below it.
+			assert.ok(
+				falls
+					? seconds > 20 && seconds < 60
+					: Math.abs( seconds - 40 ) < 0.5,
+				`${ game.id } took ${ seconds } s at speed ${ speed }`
+			);
+		} );
+		assert.ok( wait( game, {} ) < 15, game.id );
+		if ( ! game.own || falls ) {
+			return;
+		}
+		const quick = wait( game, { questions: ask( 'easy' ) } );
+		assert.equal( quick, wait( game, { questions: ask() } ), game.id );
+		assert.ok( quick < 15, game.id );
+		[
+			[ 'medium', 20 ],
+			[ 'hard', 30 ],
+		].forEach( ( [ name, least ] ) => {
+			const seconds = wait( game, { questions: ask( name ) } );
+			assert.ok(
+				Math.abs( seconds - least ) < 0.5,
+				`${ game.id } gave ${ seconds } s for a ${ name } question`
+			);
+		} );
+	} );
+	const read = ( time ) =>
+		core.readLevels( [ { source: 'auto', time } ] )[ 0 ].time;
+	assert.equal(
+		[ undefined, 0, 2, 25, 999 ].map( read ).join(),
+		'0,0,5,25,120'
+	);
 } );
 
 test( 'LaTeX is told apart from prices', () => {

@@ -78,6 +78,7 @@ final class Levels {
 				$topics[] = self::text( $topic, 40 );
 			}
 			$speed   = $level['speed'] ?? '';
+			$time    = (int) ( $level['time'] ?? 0 );
 			$cleaned = array(
 				'name'      => self::text( $level['name'] ?? '', 60 ),
 				'source'    => $source,
@@ -88,6 +89,7 @@ final class Levels {
 				'count'     => max( 1, min( 20, (int) ( $level['count'] ?? 8 ) ) ),
 				'lives'     => max( 1, min( 5, (int) ( $level['lives'] ?? 3 ) ) ),
 				'speed'     => in_array( $speed, array( 'slow', 'fast' ), true ) ? $speed : 'normal',
+				'time'      => $time > 0 ? max( 5, min( 120, $time ) ) : 0,
 			);
 			if ( 'topic' === $source ) {
 				$cleaned['difficulty'] = in_array( $level['difficulty'] ?? '', Topics::DIFFICULTIES, true ) ? $level['difficulty'] : 'mixed';
@@ -260,8 +262,9 @@ final class Levels {
 			// A maker added by other code may not work; the others still do.
 			if ( is_array( $variants ) ) {
 				$questions[] = array(
-					'topic'    => $maker['topic'],
-					'variants' => $variants,
+					'topic'      => $maker['topic'],
+					'difficulty' => (string) ( $maker['difficulty'] ?? '' ),
+					'variants'   => $variants,
 				);
 			}
 		}

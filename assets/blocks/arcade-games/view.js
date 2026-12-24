@@ -807,6 +807,7 @@
 				total: L ? L.count : G.total,
 				lives: L && L.lives,
 				speed: L && L.speed,
+				time: L && L.time,
 				topics: L && L.topics,
 				questions: L && L.questions,
 				mix: L && L.mix,

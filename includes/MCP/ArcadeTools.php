@@ -100,6 +100,12 @@ final class ArcadeTools {
 						'type' => 'string',
 						'enum' => array( 'slow', 'normal', 'fast' ),
 					),
+					'time'       => array(
+						'type'        => 'integer',
+						'minimum'     => 0,
+						'maximum'     => 120,
+						'description' => 'Seconds to answer each question in the timed games (Fruit catch, Bin sorter, Lane runner, Tower defense lite, Shape fitter and Boss round), 5 to 120. Default 0 is automatic: about 20 for medium and 30 for hard topic questions, otherwise the pace of the game.',
+					),
 				),
 			),
 		);

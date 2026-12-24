@@ -115,6 +115,8 @@ $clean = Levels::clean(
 $check( 'auto' === $clean[0]['source'] && 5 === $clean[1]['lives'] && 'normal' === $clean[1]['speed'], 'limits' );
 $check( 50 === count( $clean[1]['questions'] ) && 3 === count( $clean[1]['questions'][0]['wrong'] ), 'list limits' );
 $check( 'a < b' === $clean[1]['questions'][0]['text'], 'signs stay as typed' );
+$times = array_column( Levels::clean( array( array(), array( 'time' => -4 ), array( 'time' => '2' ), array( 'time' => 25 ), array( 'time' => 999 ) ) ), 'time' );
+$check( array( 0, 0, 5, 25, 120 ) === $times, 'answer time limits' );
 $check( array() === Levels::clean( 'x' ), 'junk' );
 
 echo 'OK arcade-levels-unit: ' . (int) $checks . " checks\n";

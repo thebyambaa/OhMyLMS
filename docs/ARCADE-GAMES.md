@@ -29,6 +29,7 @@ A level sets the questions and the rules. Players choose a level above the game,
 | `count` | Right answers (or pairs, in Card flip) needed to finish, 1 to 20. |
 | `lives` | 1 to 5. Card flip has none. |
 | `speed` | `slow`, `normal` or `fast`. Card flip shows no speed setting. |
+| `time` | Seconds to answer a question, 5 to 120, in the games with `timed: true`: Fruit catch, Bin sorter, Lane runner, Tower defense lite, Shape fitter and Boss round. `speed` does not change it. `0` (the default) is automatic: at least 20 for a medium and 30 for a hard topic question at normal speed; other questions follow the pace of the game. Players can still hold ↑ or ↓ where things fall. |
 
 ### Topics
 
@@ -114,7 +115,7 @@ MCP clients use `list_arcade_games`, `list_arcade_topics`, `get_arcade_game` and
 
 Feedback depends on the question. A right answer plays on. So does a missed quick fact (the four operations, even and odd, or an author's question that fits on one short line), which shows the solved line for a moment. Other mistakes, and the mistake that ends the round, open a card that waits for Next. An author's question with an explanation (`note`) always opens the card; a question made from a topic opens it only after a mistake.
 
-Twelve games can ask an author's questions; they have `own: true` in the scripts. The other eight (Number line jump, Bin sorter, Balloon pop, Coordinate hunter, Shape fitter, Graph rider, Chain reaction and Data collector) make questions from their own rules, so they take only the grade, count, lives and speed. When a level uses topics, facts or the author's questions, the game list shows only the twelve.
+Twelve games can ask an author's questions; they have `own: true` in the scripts. The other eight (Number line jump, Bin sorter, Balloon pop, Coordinate hunter, Shape fitter, Graph rider, Chain reaction and Data collector) make questions from their own rules, so they take only the grade, count, lives, speed and, in the timed ones, answer time. When a level uses topics, facts or the author's questions, the game list shows only the twelve.
 
 The questions and answers are in the page's HTML, where a curious learner can find them. Do not use this block for tests.
 

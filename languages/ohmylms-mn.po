@@ -283,7 +283,7 @@ msgstr "Даалгаврууд"
 #: assets/src/features/content-hub/ExamsPage.jsx:129
 #: assets/src/features/content-hub/ImportDialog.jsx:35
 #: assets/src/features/learning/NativeQuizWorkspace.jsx:213
-#: assets/blocks/arcade-games/editor.js:656
+#: assets/blocks/arcade-games/editor.js:673
 msgid "Questions"
 msgstr "Асуултууд"
 
@@ -827,7 +827,7 @@ msgstr "Шалгалт импортлох"
 #: includes/Admin/Commands.php:155
 #: assets/dist/admin/chunks/5706.cbd3d3c9ca68.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/blocks/arcade-games/editor.js:388
+#: assets/blocks/arcade-games/editor.js:389
 msgid "New question"
 msgstr "Шинэ асуулт"
 
@@ -13176,7 +13176,7 @@ msgstr "Мэнгэ цохих"
 #: assets/src/features/question-editor/registerCoreEditors.js:126
 #: assets/dist/admin/question-player-block.js:315
 #: includes/Blocks/ArcadeGamesBlock.php:58
-#: assets/blocks/arcade-games/engine-games-a.js:122
+#: assets/blocks/arcade-games/engine-games-a.js:129
 msgid "Flying fruit"
 msgstr "Нисдэг жимс"
 
@@ -15178,8 +15178,8 @@ msgstr "Буцаах"
 #: assets/interactivity/question-player.js:324
 #: assets/src/blocks/interactive-activity/index.jsx:85
 #: assets/dist/admin/interactive-activity-block.js:4046
-#: assets/blocks/arcade-games/engine-core.js:982
-#: assets/blocks/arcade-games/view.js:1090
+#: assets/blocks/arcade-games/engine-core.js:1002
+#: assets/blocks/arcade-games/view.js:1091
 msgid "Correct"
 msgstr "Зөв"
 
@@ -15292,7 +15292,7 @@ msgstr "Энэ богино шалгалтыг өгөхийн тулд нэвт�
 #: includes/Placement/PlacementPage.php:89 includes/Practice/Inline.php:327
 #: includes/Utility/template-functions.php:2204
 #: templates/checkout/form-checkout.php:40 templates/global/form-login.php:193
-#: assets/blocks/arcade-games/view.js:866
+#: assets/blocks/arcade-games/view.js:867
 msgid "Log in"
 msgstr "Нэвтрэх"
 
@@ -19045,7 +19045,7 @@ msgstr "Анги"
 #: assets/dist/admin/chunks/admin-app-automations.6bce45f226dc.js:1
 #: assets/dist/admin/chunks/admin-app-dashboard-classes.b5e846fd1450.js:1
 #: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
-#: assets/blocks/arcade-games/editor.js:778
+#: assets/blocks/arcade-games/editor.js:795
 #: assets/blocks/arcade-games/view.js:477
 msgid "Grade"
 msgstr "Анги түвшин"
@@ -20111,7 +20111,7 @@ msgstr "Өмнөх"
 #: assets/dist/admin/chunks/admin-app-exams.b7bc0db8e1cc.js:1
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
 #: assets/interactivity/question-player.js:396
-#: assets/blocks/arcade-games/view.js:1118
+#: assets/blocks/arcade-games/view.js:1119
 msgid "Next"
 msgstr "Дараах"
 
@@ -20492,7 +20492,7 @@ msgstr "\"Сургалт үзэх\" товч"
 #: includes/Elementor/Widgets/CheckoutWidget.php:288
 #: includes/Elementor/Widgets/CheckoutWidget.php:765
 #: includes/Elementor/Widgets/CourseListWidget.php:1094
-#: assets/blocks/arcade-games/editor.js:857
+#: assets/blocks/arcade-games/editor.js:874
 msgid "Normal"
 msgstr "Энгийн"
 
@@ -22895,7 +22895,7 @@ msgstr "Нүднүүд нэг холбоотой дүрс үүсгэнэ."
 #: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/paper/PaperVisualViews.jsx:621
-#: assets/blocks/arcade-games/view.js:1114
+#: assets/blocks/arcade-games/view.js:1115
 msgid "Answer:"
 msgstr "Хариулт:"
 
@@ -29002,7 +29002,7 @@ msgstr "Асуулт"
 #: assets/src/features/learning/LessonChoiceBlock.jsx:67
 #: assets/src/features/learning/QuestionBlockPreview.jsx:214
 #: assets/src/features/paper/PaperInserter.jsx:70
-#: assets/blocks/arcade-games/editor.js:404
+#: assets/blocks/arcade-games/editor.js:405
 msgid "Question"
 msgstr "Асуулт"
 
@@ -37832,7 +37832,7 @@ msgstr "12-р ангиас дээш"
 
 #. translators: %d: level number.
 #: includes/Skills/SubjectProfiles.php:55
-#: assets/blocks/arcade-games/editor.js:631
+#: assets/blocks/arcade-games/editor.js:648
 #: assets/blocks/arcade-games/view.js:791
 #, php-format
 msgid "Level %d"
@@ -38609,7 +38609,7 @@ msgid "Due %s"
 msgstr "Эцсийн хугацаа %s"
 
 #: includes/Student/ProfileHome.php:92 includes/Student/ProfileHome.php:112
-#: assets/blocks/arcade-games/view.js:938
+#: assets/blocks/arcade-games/view.js:939
 msgid "Start"
 msgstr "Эхлэх"
 
@@ -45883,7 +45883,7 @@ msgstr "%2$s оноо дотор %1$s"
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/question-editor/QuestionOptionsBar.jsx:26
-#: assets/blocks/arcade-games/view.js:991
+#: assets/blocks/arcade-games/view.js:992
 msgid "Score"
 msgstr "Оноо"
 
@@ -52037,7 +52037,7 @@ msgstr ""
 #: assets/dist/admin/chunks/5706.cbd3d3c9ca68.js:1
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/learning/NativeQuestionDetails.jsx:263
-#: assets/blocks/arcade-games/editor.js:707
+#: assets/blocks/arcade-games/editor.js:724
 msgid "Easy"
 msgstr "Хялбар"
 
@@ -55449,7 +55449,7 @@ msgid "Any status"
 msgstr "Аль ч төлөв"
 
 #: assets/dist/admin/chunks/admin-app-automations.6bce45f226dc.js:1
-#: assets/blocks/arcade-games/view.js:1152
+#: assets/blocks/arcade-games/view.js:1153
 msgid "Paused"
 msgstr "Түр зогсоосон"
 
@@ -60846,7 +60846,7 @@ msgstr "%s-ийн тайлбар"
 
 #: assets/dist/admin/chunks/admin-app-dashboard-review-prompts.138a4d7b0079.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/blocks/arcade-games/editor.js:871
+#: assets/blocks/arcade-games/editor.js:940
 msgid "Remove level"
 msgstr "Түвшинг хасах"
 
@@ -60859,7 +60859,7 @@ msgstr "%d-р шалгуурт түвшин нэмэх"
 #: assets/dist/admin/chunks/admin-app-dashboard-review-prompts.138a4d7b0079.js:1
 #: assets/dist/admin/chunks/admin-app-gamification.1bc919d41a2c.js:1
 #: assets/dist/admin/chunks/admin-app-questions.4089aacdd62c.js:1
-#: assets/blocks/arcade-games/editor.js:1065
+#: assets/blocks/arcade-games/editor.js:1134
 msgid "Add level"
 msgstr "Түвшин нэмэх"
 
@@ -61212,7 +61212,7 @@ msgid "Small"
 msgstr "Жижиг"
 
 #: assets/dist/admin/chunks/admin-app-dashboard-showcase.2afca9fb9c83.js:1
-#: assets/blocks/arcade-games/editor.js:711
+#: assets/blocks/arcade-games/editor.js:728
 msgid "Medium"
 msgstr "Дунд"
 
@@ -67307,7 +67307,7 @@ msgstr ""
 #: assets/src/features/assessment/PoolsEditor.jsx:220
 #: assets/src/features/learning/NativeQuestionDetails.jsx:258
 #: assets/src/features/question-bank/BankPicker.jsx:141
-#: assets/blocks/arcade-games/editor.js:697
+#: assets/blocks/arcade-games/editor.js:714
 msgid "Difficulty"
 msgstr "Хүндрэлийн түвшин"
 
@@ -72247,7 +72247,7 @@ msgstr ""
 #: assets/dist/admin/interactive-activity-block.js:1
 #: assets/src/blocks/interactive-activity/settings.jsx:532
 #: assets/dist/admin/interactive-activity-block.js:3914
-#: assets/blocks/arcade-games/view.js:985
+#: assets/blocks/arcade-games/view.js:986
 msgid "Pairs"
 msgstr "Хосууд"
 
@@ -75016,7 +75016,7 @@ msgstr "Энэ богино шалгалтыг бүтээж эхлэхийн т�
 
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/learning/NativeQuizWorkspace.jsx:280
-#: assets/blocks/arcade-games/editor.js:549
+#: assets/blocks/arcade-games/editor.js:550
 msgid "Add question"
 msgstr "Асуулт нэмэх"
 
@@ -75378,7 +75378,7 @@ msgstr "Хос уу, биш үү"
 #: assets/src/blocks/question-player/index.jsx:41
 #: assets/dist/admin/question-player-block.js:310
 #: includes/Blocks/ArcadeGamesBlock.php:64
-#: assets/blocks/arcade-games/engine-games-a.js:1120
+#: assets/blocks/arcade-games/engine-games-a.js:1131
 msgid "Balloon pop"
 msgstr "Бөмбөлөг хагалах"
 
@@ -75392,7 +75392,7 @@ msgstr "Хожих эсвэл хожигдох богино шалгалт"
 #: assets/src/blocks/question-player/index.jsx:45
 #: assets/dist/admin/question-player-block.js:314
 #: includes/Blocks/ArcadeGamesBlock.php:66
-#: assets/blocks/arcade-games/engine-games-a.js:1441
+#: assets/blocks/arcade-games/engine-games-a.js:1452
 msgid "Maze chase"
 msgstr "Төөрдөг байшингийн хөөцөлдөөн"
 
@@ -76201,7 +76201,7 @@ msgstr "Зургийн богино шалгалт дууслаа. Хичээл�
 #: assets/interactivity/recall-player.js:239
 #: assets/interactivity/study-player.js:115
 #: assets/interactivity/word-player.js:157
-#: assets/blocks/arcade-games/view.js:1066
+#: assets/blocks/arcade-games/view.js:1067
 msgid "Play again"
 msgstr "Дахин тоглох"
 
@@ -76942,32 +76942,32 @@ msgid "Fruit catch"
 msgstr "Жимс барих"
 
 #: includes/Blocks/ArcadeGamesBlock.php:59
-#: assets/blocks/arcade-games/engine-games-a.js:216
+#: assets/blocks/arcade-games/engine-games-a.js:223
 msgid "Card flip"
 msgstr "Карт эргүүлэх"
 
 #: includes/Blocks/ArcadeGamesBlock.php:60
-#: assets/blocks/arcade-games/engine-games-a.js:393
+#: assets/blocks/arcade-games/engine-games-a.js:400
 msgid "Target shooter"
 msgstr "Бай буудагч"
 
 #: includes/Blocks/ArcadeGamesBlock.php:61
-#: assets/blocks/arcade-games/engine-games-a.js:520
+#: assets/blocks/arcade-games/engine-games-a.js:527
 msgid "Number line jump"
 msgstr "Тоон шулуун дээрх үсрэлт"
 
 #: includes/Blocks/ArcadeGamesBlock.php:62
-#: assets/blocks/arcade-games/engine-games-a.js:757
+#: assets/blocks/arcade-games/engine-games-a.js:764
 msgid "Bin sorter"
 msgstr "Савлаж ангилах"
 
 #: includes/Blocks/ArcadeGamesBlock.php:63
-#: assets/blocks/arcade-games/engine-games-a.js:1007
+#: assets/blocks/arcade-games/engine-games-a.js:1016
 msgid "Lane runner"
 msgstr "Эгнээний гүйгч"
 
 #: includes/Blocks/ArcadeGamesBlock.php:65
-#: assets/blocks/arcade-games/engine-games-a.js:1295
+#: assets/blocks/arcade-games/engine-games-a.js:1306
 msgid "Bridge builder"
 msgstr "Гүүр баригч"
 
@@ -76977,47 +76977,47 @@ msgid "Tower defense lite"
 msgstr "Цамхгийн хамгаалалт"
 
 #: includes/Blocks/ArcadeGamesBlock.php:68
-#: assets/blocks/arcade-games/engine-games-b.js:194
+#: assets/blocks/arcade-games/engine-games-b.js:196
 msgid "Paddle and bricks"
 msgstr "Цохиур ба тоосго"
 
 #: includes/Blocks/ArcadeGamesBlock.php:69
-#: assets/blocks/arcade-games/engine-games-b.js:390
+#: assets/blocks/arcade-games/engine-games-b.js:392
 msgid "Slingshot"
 msgstr "Чавх"
 
 #: includes/Blocks/ArcadeGamesBlock.php:70
-#: assets/blocks/arcade-games/engine-games-b.js:586
+#: assets/blocks/arcade-games/engine-games-b.js:588
 msgid "Scale balance"
 msgstr "Жин тэнцүүлэх"
 
 #: includes/Blocks/ArcadeGamesBlock.php:71
-#: assets/blocks/arcade-games/engine-games-b.js:792
+#: assets/blocks/arcade-games/engine-games-b.js:794
 msgid "Coordinate hunter"
 msgstr "Координатын анчин"
 
 #: includes/Blocks/ArcadeGamesBlock.php:72
-#: assets/blocks/arcade-games/engine-games-b.js:1034
+#: assets/blocks/arcade-games/engine-games-b.js:1036
 msgid "Shape fitter"
 msgstr "Дүрс тааруулагч"
 
 #: includes/Blocks/ArcadeGamesBlock.php:73
-#: assets/blocks/arcade-games/engine-games-b.js:1228
+#: assets/blocks/arcade-games/engine-games-b.js:1232
 msgid "Graph rider"
 msgstr "График дээгүүр аялагч"
 
 #: includes/Blocks/ArcadeGamesBlock.php:74
-#: assets/blocks/arcade-games/engine-games-b.js:1520
+#: assets/blocks/arcade-games/engine-games-b.js:1524
 msgid "Chain reaction"
 msgstr "Гинжин урвал"
 
 #: includes/Blocks/ArcadeGamesBlock.php:75
-#: assets/blocks/arcade-games/engine-games-b.js:1781
+#: assets/blocks/arcade-games/engine-games-b.js:1785
 msgid "Data collector"
 msgstr "Өгөгдөл цуглуулагч"
 
 #: includes/Blocks/ArcadeGamesBlock.php:76
-#: assets/blocks/arcade-games/engine-games-b.js:2001
+#: assets/blocks/arcade-games/engine-games-b.js:2005
 msgid "Boss round"
 msgstr "Аваргын тулаан"
 
@@ -77025,41 +77025,41 @@ msgstr "Аваргын тулаан"
 msgid "These games need JavaScript."
 msgstr "Эдгээр тоглоомд JavaScript шаардлагатай."
 
-#: assets/blocks/arcade-games/editor.js:881
+#: assets/blocks/arcade-games/editor.js:950
 msgid "All games (player picks)"
 msgstr "Бүх тоглоом (тоглогч сонгоно)"
 
-#: assets/blocks/arcade-games/editor.js:966
-#: assets/blocks/arcade-games/editor.js:968
+#: assets/blocks/arcade-games/editor.js:1035
+#: assets/blocks/arcade-games/editor.js:1037
 #: assets/blocks/arcade-games/view.js:511
 msgid "Game"
 msgstr "Тоглоом"
 
-#: assets/blocks/arcade-games/editor.js:976
+#: assets/blocks/arcade-games/editor.js:1045
 msgid "Starting grade"
 msgstr "Эхлэх анги"
 
-#: assets/blocks/arcade-games/editor.js:977
+#: assets/blocks/arcade-games/editor.js:1046
 msgid "Players can change the grade while playing."
 msgstr "Тоглогчид тоглож байхдаа ангиа сольж болно."
 
-#: assets/blocks/arcade-games/editor.js:991
+#: assets/blocks/arcade-games/editor.js:1060
 msgid "Show the game list"
 msgstr "Тоглоомын жагсаалтыг харуулах"
 
-#: assets/blocks/arcade-games/editor.js:992
+#: assets/blocks/arcade-games/editor.js:1061
 msgid "When this is off, players choose a game from a small menu."
 msgstr "Үүнийг унтраавал тоглогчид жижиг цэснээс тоглоом сонгоно."
 
-#: assets/blocks/arcade-games/editor.js:1110
+#: assets/blocks/arcade-games/editor.js:1179
 msgid "Visitors"
 msgstr "Зочид"
 
-#: assets/blocks/arcade-games/editor.js:1114
+#: assets/blocks/arcade-games/editor.js:1183
 msgid "Free minutes per day for guests"
 msgstr "Зочдын өдөрт үнэгүй тоглох минут"
 
-#: assets/blocks/arcade-games/editor.js:1118
+#: assets/blocks/arcade-games/editor.js:1187
 msgid ""
 "0 means no limit. Logged-in users never see the limit. The timer is kept in "
 "the visitor’s browser, so clearing it starts the time again."
@@ -77067,7 +77067,7 @@ msgstr ""
 "0 бол хязгааргүй. Нэвтэрсэн хэрэглэгчид хязгаар үйлчлэхгүй. Хугацаа зочны "
 "хөтөч дээр хадгалагддаг тул хөтчийн өгөгдлийг цэвэрлэвэл дахин эхэлнэ."
 
-#: assets/blocks/arcade-games/view.js:1001
+#: assets/blocks/arcade-games/view.js:1002
 msgid "This is a preview, so nothing is saved."
 msgstr "Энэ бол урьдчилсан харагдац тул юу ч хадгалагдахгүй."
 
@@ -77354,53 +77354,53 @@ msgstr "Эхний %1$s гишүүний нийлбэр: эхний гишүүн
 msgid "Sum of the first %1$s terms: first term %2$s, ratio %3$s"
 msgstr "Эхний %1$s гишүүний нийлбэр: эхний гишүүн %2$s, хуваарь %3$s"
 
-#: assets/blocks/arcade-games/engine-core.js:983
-#: assets/blocks/arcade-games/engine-core.js:1009
-#: assets/blocks/arcade-games/view.js:1091
+#: assets/blocks/arcade-games/engine-core.js:1003
+#: assets/blocks/arcade-games/engine-core.js:1029
+#: assets/blocks/arcade-games/view.js:1092
 msgid "Not quite"
 msgstr "Арай биш"
 
-#: assets/blocks/arcade-games/engine-core.js:1033
+#: assets/blocks/arcade-games/engine-core.js:1053
 msgid "Ouch"
 msgstr "Өө!"
 
 #. translators: %s: number of moves made.
-#: assets/blocks/arcade-games/engine-core.js:1100
+#: assets/blocks/arcade-games/engine-core.js:1120
 #, js-format
 msgid "Moves %s"
 msgstr "Нүүдэл %s"
 
 #. translators: 1: pairs found, 2: pairs in the round.
-#: assets/blocks/arcade-games/engine-core.js:1108
+#: assets/blocks/arcade-games/engine-core.js:1128
 #, js-format
 msgid "Pairs %1$s/%2$s"
 msgstr "Хос %1$s/%2$s"
 
 #. translators: 1: questions solved, 2: questions in the round.
-#: assets/blocks/arcade-games/engine-core.js:1143
+#: assets/blocks/arcade-games/engine-core.js:1163
 #, js-format
 msgid "Solved %1$s/%2$s"
 msgstr "Бодсон %1$s/%2$s"
 
 #. translators: %s: points.
-#: assets/blocks/arcade-games/engine-core.js:1152
+#: assets/blocks/arcade-games/engine-core.js:1172
 #, js-format
 msgid "Score %s"
 msgstr "Оноо %s"
 
-#: assets/blocks/arcade-games/engine-games-a.js:33
+#: assets/blocks/arcade-games/engine-games-a.js:34
 msgid "Slide the basket under the fruit that carries the right answer."
 msgstr "Зөв хариулттай жимсний доор сагсаа аваач."
 
-#: assets/blocks/arcade-games/engine-games-a.js:80
+#: assets/blocks/arcade-games/engine-games-a.js:87
 msgid "The right fruit got past you."
 msgstr "Зөв жимс өнгөрөөд явчихлаа."
 
-#: assets/blocks/arcade-games/engine-games-a.js:127
+#: assets/blocks/arcade-games/engine-games-a.js:134
 msgid "Fruit floats across the screen. Tap the one with the right answer."
 msgstr "Жимснүүд дэлгэцээр хөвнө. Зөв хариулттайг нь дар."
 
-#: assets/blocks/arcade-games/engine-games-a.js:222
+#: assets/blocks/arcade-games/engine-games-a.js:229
 msgid ""
 "Flip two cards at a time and match each problem with its answer. Fewer moves"
 " earn more stars."
@@ -77408,19 +77408,19 @@ msgstr ""
 "Хоёр хоёр карт эргүүлж, бодлого бүрийг хариутай нь тааруул. Цөөн нүүдэл "
 "хийвэл олон од авна."
 
-#: assets/blocks/arcade-games/engine-games-a.js:273
+#: assets/blocks/arcade-games/engine-games-a.js:280
 msgid "Match each problem with its answer"
 msgstr "Бодлого бүрийг хариутай нь тааруул"
 
-#: assets/blocks/arcade-games/engine-games-a.js:332
+#: assets/blocks/arcade-games/engine-games-a.js:339
 msgid "No match"
 msgstr "Таарсангүй"
 
-#: assets/blocks/arcade-games/engine-games-a.js:398
+#: assets/blocks/arcade-games/engine-games-a.js:405
 msgid "Move the cannon and shoot the target that shows the answer."
 msgstr "Их буугаа хөдөлгөж, хариулттай байг бууд."
 
-#: assets/blocks/arcade-games/engine-games-a.js:524
+#: assets/blocks/arcade-games/engine-games-a.js:531
 msgid ""
 "Jump to where the number belongs on the line. Only the ends and a few ticks "
 "are marked, so you have to estimate."
@@ -77429,338 +77429,338 @@ msgstr ""
 "ба цөөн хуваарь тэмдэглэгдсэн тул баримжаалах хэрэгтэй."
 
 #. translators: %s: a number.
-#: assets/blocks/arcade-games/engine-games-a.js:617
+#: assets/blocks/arcade-games/engine-games-a.js:624
 #, js-format
 msgid "Jump to %s"
 msgstr "%s руу үсэр"
 
 #. translators: %s: a number.
-#: assets/blocks/arcade-games/engine-games-a.js:660
+#: assets/blocks/arcade-games/engine-games-a.js:667
 #, js-format
 msgid "The green marker shows where %s belongs."
 msgstr "Ногоон тэмдэг %s хаана байхыг заана."
 
-#: assets/blocks/arcade-games/engine-games-a.js:667
+#: assets/blocks/arcade-games/engine-games-a.js:674
 msgid "Too far off"
 msgstr "Хэт хол байна"
 
-#: assets/blocks/arcade-games/engine-games-a.js:671
+#: assets/blocks/arcade-games/engine-games-a.js:678
 msgid "Right on"
 msgstr "Яг таг"
 
-#: assets/blocks/arcade-games/engine-games-a.js:672
+#: assets/blocks/arcade-games/engine-games-a.js:679
 msgid "Close enough"
 msgstr "Хангалттай ойрхон"
 
-#: assets/blocks/arcade-games/engine-games-a.js:761
+#: assets/blocks/arcade-games/engine-games-a.js:769
 msgid "Steer each falling number into the bin where it belongs."
 msgstr "Унаж буй тоо бүрийг тохирох сав руу нь чиглүүл."
 
-#: assets/blocks/arcade-games/engine-games-a.js:772
+#: assets/blocks/arcade-games/engine-games-a.js:780
 msgctxt "number sorting bin"
 msgid "Even"
 msgstr "Тэгш"
 
-#: assets/blocks/arcade-games/engine-games-a.js:773
+#: assets/blocks/arcade-games/engine-games-a.js:781
 msgctxt "number sorting bin"
 msgid "Odd"
 msgstr "Сондгой"
 
-#: assets/blocks/arcade-games/engine-games-a.js:777
+#: assets/blocks/arcade-games/engine-games-a.js:785
 msgid "Even or odd?"
 msgstr "Тэгш үү, сондгой юу?"
 
 #. translators: %s: a number.
-#: assets/blocks/arcade-games/engine-games-a.js:781
+#: assets/blocks/arcade-games/engine-games-a.js:789
 #, js-format
 msgid "%s is even"
 msgstr "%s бол тэгш тоо"
 
 #. translators: %s: a number.
-#: assets/blocks/arcade-games/engine-games-a.js:788
+#: assets/blocks/arcade-games/engine-games-a.js:796
 #, js-format
 msgid "%s is odd"
 msgstr "%s бол сондгой тоо"
 
-#: assets/blocks/arcade-games/engine-games-a.js:798
+#: assets/blocks/arcade-games/engine-games-a.js:806
 msgctxt "number sorting bin"
 msgid "Multiple of 4"
 msgstr "4-т хуваагдана"
 
-#: assets/blocks/arcade-games/engine-games-a.js:803
+#: assets/blocks/arcade-games/engine-games-a.js:811
 msgctxt "number sorting bin"
 msgid "Not a multiple"
 msgstr "Хуваагдахгүй"
 
-#: assets/blocks/arcade-games/engine-games-a.js:811
+#: assets/blocks/arcade-games/engine-games-a.js:819
 msgid "Is it a multiple of 4?"
 msgstr "4-т хуваагдах уу?"
 
 #. translators: %s: a number.
-#: assets/blocks/arcade-games/engine-games-a.js:815
+#: assets/blocks/arcade-games/engine-games-a.js:823
 #, js-format
 msgid "%s is a multiple of 4"
 msgstr "%s нь 4-т хуваагдана"
 
 #. translators: %s: a number.
-#: assets/blocks/arcade-games/engine-games-a.js:822
+#: assets/blocks/arcade-games/engine-games-a.js:830
 #, js-format
 msgid "%s is not a multiple of 4"
 msgstr "%s нь 4-т хуваагдахгүй"
 
-#: assets/blocks/arcade-games/engine-games-a.js:832
+#: assets/blocks/arcade-games/engine-games-a.js:840
 msgctxt "number sorting bin"
 msgid "Prime"
 msgstr "Анхны"
 
-#: assets/blocks/arcade-games/engine-games-a.js:833
+#: assets/blocks/arcade-games/engine-games-a.js:841
 msgctxt "number sorting bin"
 msgid "Composite"
 msgstr "Зохиомол"
 
-#: assets/blocks/arcade-games/engine-games-a.js:841
+#: assets/blocks/arcade-games/engine-games-a.js:849
 msgid "Prime or composite?"
 msgstr "Анхны тоо юу, зохиомол тоо юу?"
 
 #. translators: %s: a number.
-#: assets/blocks/arcade-games/engine-games-a.js:845
+#: assets/blocks/arcade-games/engine-games-a.js:853
 #, js-format
 msgid "%s is prime"
 msgstr "%s бол анхны тоо"
 
 #. translators: %s: a number.
-#: assets/blocks/arcade-games/engine-games-a.js:852
+#: assets/blocks/arcade-games/engine-games-a.js:860
 #, js-format
 msgid "%s is composite"
 msgstr "%s бол зохиомол тоо"
 
-#: assets/blocks/arcade-games/engine-games-a.js:861
+#: assets/blocks/arcade-games/engine-games-a.js:869
 msgctxt "number sorting bin"
 msgid "Perfect square"
 msgstr "Бүтэн квадрат"
 
-#: assets/blocks/arcade-games/engine-games-a.js:866
+#: assets/blocks/arcade-games/engine-games-a.js:874
 msgctxt "number sorting bin"
 msgid "Not a square"
 msgstr "Квадрат биш"
 
-#: assets/blocks/arcade-games/engine-games-a.js:874
+#: assets/blocks/arcade-games/engine-games-a.js:882
 msgid "Is it a perfect square?"
 msgstr "Бүтэн квадрат мөн үү?"
 
 #. translators: %s: a number.
-#: assets/blocks/arcade-games/engine-games-a.js:878
+#: assets/blocks/arcade-games/engine-games-a.js:886
 #, js-format
 msgid "%s is a perfect square"
 msgstr "%s бол бүтэн квадрат"
 
 #. translators: %s: a number.
-#: assets/blocks/arcade-games/engine-games-a.js:885
+#: assets/blocks/arcade-games/engine-games-a.js:893
 #, js-format
 msgid "%s is not a perfect square"
 msgstr "%s бол бүтэн квадрат биш"
 
-#: assets/blocks/arcade-games/engine-games-a.js:1012
+#: assets/blocks/arcade-games/engine-games-a.js:1022
 msgid "Switch lanes to run through the gate with the right answer."
 msgstr "Эгнээгээ сольж, зөв хариулттай хаалгаар гүйж гар."
 
-#: assets/blocks/arcade-games/engine-games-a.js:1124
+#: assets/blocks/arcade-games/engine-games-a.js:1135
 msgid "Pop the balloons in order, from the smallest value to the largest."
 msgstr ""
 "Бөмбөлгүүдийг хамгийн бага утгаас нь эхлэн их рүү нь дарааллаар нь хагал."
 
-#: assets/blocks/arcade-games/engine-games-a.js:1177
+#: assets/blocks/arcade-games/engine-games-a.js:1188
 msgid "Pop the balloons from smallest to largest"
 msgstr "Бөмбөлгүүдийг багаас их рүү хагал"
 
-#: assets/blocks/arcade-games/engine-games-a.js:1228
+#: assets/blocks/arcade-games/engine-games-a.js:1239
 msgid "There is still a smaller number on the screen."
 msgstr "Дэлгэц дээр үүнээс бага тоо байсаар байна."
 
 #. translators: 1: balloons popped, 2: balloons in the round.
-#: assets/blocks/arcade-games/engine-games-a.js:1274
+#: assets/blocks/arcade-games/engine-games-a.js:1285
 #, js-format
 msgid "%1$s of %2$s popped"
 msgstr "%2$s-аас %1$s хагалсан"
 
-#: assets/blocks/arcade-games/engine-games-a.js:1446
+#: assets/blocks/arcade-games/engine-games-a.js:1457
 msgid "Run through the maze, grab the right answer and dodge the ghost."
 msgstr "Төөрдөг байшингаар гүйж, зөв хариултыг авч, сүнснээс зугт."
 
-#: assets/blocks/arcade-games/engine-games-a.js:1483
+#: assets/blocks/arcade-games/engine-games-a.js:1494
 msgid "The ghost got you"
 msgstr "Сүнс чамайг барилаа"
 
-#: assets/blocks/arcade-games/engine-games-b.js:35
+#: assets/blocks/arcade-games/engine-games-b.js:36
 msgid ""
 "A block with a problem is falling. Fire the tower with the right answer."
 msgstr "Бодлоготой блок унаж байна. Зөв хариулттай цамхгаар бууд."
 
-#: assets/blocks/arcade-games/engine-games-b.js:96
+#: assets/blocks/arcade-games/engine-games-b.js:98
 msgid "The block landed before you fired."
 msgstr "Чамайг буудахаас өмнө блок газардлаа."
 
-#: assets/blocks/arcade-games/engine-games-b.js:183
+#: assets/blocks/arcade-games/engine-games-b.js:185
 msgid "Stop the block: fire the right tower"
 msgstr "Блокийг зогсоо: зөв цамхгаар бууд"
 
-#: assets/blocks/arcade-games/engine-games-b.js:199
+#: assets/blocks/arcade-games/engine-games-b.js:201
 msgid "Bounce the ball and break only the brick with the right answer."
 msgstr "Бөмбөгийг ойлгож, зөвхөн зөв хариулттай тоосгыг хагал."
 
-#: assets/blocks/arcade-games/engine-games-b.js:302
+#: assets/blocks/arcade-games/engine-games-b.js:304
 msgid "Ball lost"
 msgstr "Бөмбөг алдлаа"
 
-#: assets/blocks/arcade-games/engine-games-b.js:370
+#: assets/blocks/arcade-games/engine-games-b.js:372
 msgid "Line up with a brick, then Space or tap to launch"
 msgstr "Тоосготой эгнүүлээд Зай товч эсвэл дэлгэцийг дарж хөөргө"
 
-#: assets/blocks/arcade-games/engine-games-b.js:395
+#: assets/blocks/arcade-games/engine-games-b.js:397
 msgid "Set the angle and power, then launch at the right answer."
 msgstr "Өнцөг ба хүчээ тохируулаад зөв хариулт руу харва."
 
-#: assets/blocks/arcade-games/engine-games-b.js:491
+#: assets/blocks/arcade-games/engine-games-b.js:493
 msgid "The shot missed every target."
 msgstr "Нэг ч байг оносонгүй."
 
 #. translators: %s: an angle in degrees.
-#: assets/blocks/arcade-games/engine-games-b.js:558
+#: assets/blocks/arcade-games/engine-games-b.js:560
 #, js-format
 msgid "Angle %s"
 msgstr "Өнцөг %s"
 
 #. translators: %s: a percentage.
-#: assets/blocks/arcade-games/engine-games-b.js:566
+#: assets/blocks/arcade-games/engine-games-b.js:568
 #, js-format
 msgid "Power %s"
 msgstr "Хүч %s"
 
-#: assets/blocks/arcade-games/engine-games-b.js:781
+#: assets/blocks/arcade-games/engine-games-b.js:783
 msgid "Which number balances the scale?"
 msgstr "Аль тоо жинг тэнцүүлэх вэ?"
 
-#: assets/blocks/arcade-games/engine-games-b.js:796
+#: assets/blocks/arcade-games/engine-games-b.js:798
 msgid "Move the point to the target coordinates, then confirm."
 msgstr "Цэгийг өгсөн координат руу зөөгөөд баталгаажуул."
 
 #. translators: %s: a point such as (1, 2).
-#: assets/blocks/arcade-games/engine-games-b.js:822
+#: assets/blocks/arcade-games/engine-games-b.js:824
 #, js-format
 msgid "Reflect %s in the x-axis"
 msgstr "%s цэгийг x тэнхлэгийн хувьд тэгш хэмтэй хувирга"
 
 #. translators: %s: a point such as (1, 2).
 #: includes/Arcade/Topics.php:512
-#: assets/blocks/arcade-games/engine-games-b.js:834
+#: assets/blocks/arcade-games/engine-games-b.js:836
 #, js-format
 msgid "Reflect %s in the y-axis"
 msgstr "%s цэгийг y тэнхлэгийн хувьд тэгш хэмтэй хувирга"
 
 #. translators: %s: a point such as (1, 2).
-#: assets/blocks/arcade-games/engine-games-b.js:846
+#: assets/blocks/arcade-games/engine-games-b.js:848
 #, js-format
 msgid "Rotate %s 90° anticlockwise about the origin"
 msgstr "%s цэгийг координатын эхийг тойруулан цагийн зүүний эсрэг 90° эргүүл"
 
 #. translators: 1: a point such as (1, 2), 2: a vector such as (1, 2).
-#: assets/blocks/arcade-games/engine-games-b.js:860
+#: assets/blocks/arcade-games/engine-games-b.js:862
 #, js-format
 msgid "Translate %1$s by %2$s"
 msgstr "%1$s цэгийг %2$s вектороор параллел зөө"
 
 #. translators: %s: a point such as (1, 2).
-#: assets/blocks/arcade-games/engine-games-b.js:875
+#: assets/blocks/arcade-games/engine-games-b.js:877
 #, js-format
 msgid "Go to %s"
 msgstr "%s цэг рүү оч"
 
-#: assets/blocks/arcade-games/engine-games-b.js:1015
+#: assets/blocks/arcade-games/engine-games-b.js:1017
 msgid "Space, or tap the point again, to confirm"
 msgstr "Баталгаажуулах бол Зай товч эсвэл цэгийг дахин дар"
 
-#: assets/blocks/arcade-games/engine-games-b.js:1038
+#: assets/blocks/arcade-games/engine-games-b.js:1041
 msgid "Steer the falling shape into the outline that matches its measure."
 msgstr "Унаж буй дүрсийг хэмжээнд нь тохирох хүрээ рүү чиглүүл."
 
 #. translators: 1 and 2: side lengths.
-#: assets/blocks/arcade-games/engine-games-b.js:1058
+#: assets/blocks/arcade-games/engine-games-b.js:1061
 #, js-format
 msgid "Area of this %1$s × %2$s rectangle"
 msgstr "Энэ %1$s × %2$s тэгш өнцөгтийн талбай"
 
 #. translators: 1 and 2: side lengths.
-#: assets/blocks/arcade-games/engine-games-b.js:1069
+#: assets/blocks/arcade-games/engine-games-b.js:1072
 #, js-format
 msgid "Perimeter of this %1$s × %2$s rectangle"
 msgstr "Энэ %1$s × %2$s тэгш өнцөгтийн периметр"
 
 #. translators: 1: base, 2: height.
-#: assets/blocks/arcade-games/engine-games-b.js:1084
+#: assets/blocks/arcade-games/engine-games-b.js:1087
 #, js-format
 msgid "Triangle area: base %1$s, height %2$s"
 msgstr "Гурвалжны талбай: суурь %1$s, өндөр %2$s"
 
 #. translators: 1 and 2: side lengths.
-#: assets/blocks/arcade-games/engine-games-b.js:1102
+#: assets/blocks/arcade-games/engine-games-b.js:1105
 #, js-format
 msgid "Hypotenuse: legs %1$s and %2$s"
 msgstr "Гипотенуз: катетууд %1$s ба %2$s"
 
-#: assets/blocks/arcade-games/engine-games-b.js:1232
+#: assets/blocks/arcade-games/engine-games-b.js:1236
 msgid "Steer the cart up and down to collect coins that sit on the graph."
 msgstr "Тэргийг дээш доош жолоодож, график дээрх зоосыг цуглуул."
 
 #. translators: %s: the equation of a graph.
-#: assets/blocks/arcade-games/engine-games-b.js:1289
+#: assets/blocks/arcade-games/engine-games-b.js:1293
 #, js-format
 msgid "%s (collect the coins on the graph)"
 msgstr "%s (график дээрх зоосыг цуглуул)"
 
 #. translators: 1: coins collected, 2: all coins, 3: coins needed.
-#: assets/blocks/arcade-games/engine-games-b.js:1330
+#: assets/blocks/arcade-games/engine-games-b.js:1334
 #, js-format
 msgid "You collected %1$s of %2$s coins. You need %3$s."
 msgstr "Нийт %2$s зоосноос %1$s-ийг цуглууллаа. %3$s хэрэгтэй."
 
 #. translators: 1: coins collected, 2: all coins.
-#: assets/blocks/arcade-games/engine-games-b.js:1499
+#: assets/blocks/arcade-games/engine-games-b.js:1503
 #, js-format
 msgid "Coins %1$s/%2$s"
 msgstr "Зоос %1$s/%2$s"
 
-#: assets/blocks/arcade-games/engine-games-b.js:1524
+#: assets/blocks/arcade-games/engine-games-b.js:1528
 msgid "Follow the chain of steps. Tap the result after each one."
 msgstr ""
 "Гинжин үйлдлүүдийг дараалан хий. Алхам бүрийн дараа гарсан хариуг дар."
 
 #. translators: %s: a number to multiply by itself.
-#: assets/blocks/arcade-games/engine-games-b.js:1594
+#: assets/blocks/arcade-games/engine-games-b.js:1598
 #, js-format
 msgid "square %s"
 msgstr "%s-ийн квадрат"
 
-#: assets/blocks/arcade-games/engine-games-b.js:1600
+#: assets/blocks/arcade-games/engine-games-b.js:1604
 msgctxt "step in a calculation"
 msgid "square"
 msgstr "квадрат"
 
-#: assets/blocks/arcade-games/engine-games-b.js:1621
+#: assets/blocks/arcade-games/engine-games-b.js:1625
 msgid "Follow the chain: tap the result of each step"
 msgstr "Гинжийг дага: алхам бүрийн хариуг дар"
 
 #. translators: %s: one step of a calculation.
-#: assets/blocks/arcade-games/engine-games-b.js:1662
+#: assets/blocks/arcade-games/engine-games-b.js:1666
 #, js-format
 msgid "Try this step again: %s"
 msgstr "Энэ алхмыг дахин бод: %s"
 
-#: assets/blocks/arcade-games/engine-games-b.js:1696
+#: assets/blocks/arcade-games/engine-games-b.js:1700
 msgctxt "first number of a calculation"
 msgid "Start"
 msgstr "Эхлэл"
 
-#: assets/blocks/arcade-games/engine-games-b.js:1785
+#: assets/blocks/arcade-games/engine-games-b.js:1789
 msgid ""
 "Catch three falling numbers that fit the rule, then press Space to submit. A"
 " fourth number pushes out the oldest one."
@@ -77769,54 +77769,54 @@ msgstr ""
 "хамгийн эхнийхийг шахаж гаргана."
 
 #. translators: %s: a number.
-#: assets/blocks/arcade-games/engine-games-b.js:1810
+#: assets/blocks/arcade-games/engine-games-b.js:1814
 #, js-format
 msgid "Catch 3 numbers with a mean of %s, then submit"
 msgstr "Дундаж нь %s байх 3 тоо бариад илгээ"
 
 #. translators: %s: a number.
-#: assets/blocks/arcade-games/engine-games-b.js:1823
+#: assets/blocks/arcade-games/engine-games-b.js:1827
 #, js-format
 msgid "Catch 3 numbers that add up to %s, then submit"
 msgstr "Нийлбэр нь %s байх 3 тоо бариад илгээ"
 
 #. translators: %s: a number.
-#: assets/blocks/arcade-games/engine-games-b.js:1840
+#: assets/blocks/arcade-games/engine-games-b.js:1844
 #, js-format
 msgid "Mean %s"
 msgstr "Дундаж %s"
 
 #. translators: %s: a number.
-#: assets/blocks/arcade-games/engine-games-b.js:1849
+#: assets/blocks/arcade-games/engine-games-b.js:1853
 #, js-format
 msgid "Total %s"
 msgstr "Нийлбэр %s"
 
-#: assets/blocks/arcade-games/engine-games-b.js:1861
+#: assets/blocks/arcade-games/engine-games-b.js:1865
 msgid "Basket emptied"
 msgstr "Сагсыг хоослов"
 
 #. translators: 1: a sum such as 1 + 2 + 3 = 6, 2: the mean of its numbers.
-#: assets/blocks/arcade-games/engine-games-b.js:1871
+#: assets/blocks/arcade-games/engine-games-b.js:1875
 #, js-format
 msgid "%1$s, mean %2$s"
 msgstr "%1$s, дундаж %2$s"
 
-#: assets/blocks/arcade-games/engine-games-b.js:2006
+#: assets/blocks/arcade-games/engine-games-b.js:2011
 msgid ""
 "Beat the boss. Each right answer lands a hit before the timer runs out."
 msgstr ""
 "Аваргыг ял. Хугацаа дуусахаас өмнө өгсөн зөв хариулт бүр нэг цохилт болно."
 
-#: assets/blocks/arcade-games/engine-games-b.js:2068
+#: assets/blocks/arcade-games/engine-games-b.js:2075
 msgid "Time ran out."
 msgstr "Хугацаа дууслаа."
 
-#: assets/blocks/arcade-games/engine-games-b.js:2144
+#: assets/blocks/arcade-games/engine-games-b.js:2151
 msgid "Hit!"
 msgstr "Оносон!"
 
-#: assets/blocks/arcade-games/engine-games-b.js:2156
+#: assets/blocks/arcade-games/engine-games-b.js:2163
 msgctxt "an attack that failed"
 msgid "Blocked"
 msgstr "Хаалаа"
@@ -78178,11 +78178,11 @@ msgstr "%1$s–%2$s-р анги"
 msgid "Free time left %s"
 msgstr "Үлдсэн үнэгүй хугацаа %s"
 
-#: assets/blocks/arcade-games/view.js:855
+#: assets/blocks/arcade-games/view.js:856
 msgid "Free time used"
 msgstr "Үнэгүй хугацаа дууссан"
 
-#: assets/blocks/arcade-games/view.js:859
+#: assets/blocks/arcade-games/view.js:860
 msgid ""
 "Free time resets tomorrow. Log in to keep playing without a daily limit."
 msgstr ""
@@ -78191,7 +78191,7 @@ msgstr ""
 
 #. translators: 1: lowest school grade, 2: highest school grade, 3: chosen
 #. school grade.
-#: assets/blocks/arcade-games/view.js:905
+#: assets/blocks/arcade-games/view.js:906
 #, js-format
 msgid "This game fits grades %1$s–%2$s best. It still plays at grade %3$s."
 msgstr ""
@@ -78199,55 +78199,55 @@ msgstr ""
 "тоглож болно."
 
 #. translators: %s: number of pairs.
-#: assets/blocks/arcade-games/view.js:922
+#: assets/blocks/arcade-games/view.js:923
 #, js-format
 msgid "Match %s pairs in as few moves as you can. No lives to lose."
 msgstr "%s хосыг аль болох цөөн нүүдлээр тааруул. Амь хасагдахгүй."
 
-#: assets/blocks/arcade-games/view.js:972
+#: assets/blocks/arcade-games/view.js:973
 msgid "Round complete"
 msgstr "Тойрог дууслаа"
 
-#: assets/blocks/arcade-games/view.js:973
+#: assets/blocks/arcade-games/view.js:974
 msgid "Free time is up"
 msgstr "Үнэгүй хугацаа дууслаа"
 
-#: assets/blocks/arcade-games/view.js:974
+#: assets/blocks/arcade-games/view.js:975
 msgid "Out of lives"
 msgstr "Амь дууслаа"
 
-#: assets/blocks/arcade-games/view.js:984
+#: assets/blocks/arcade-games/view.js:985
 msgid "Moves"
 msgstr "Нүүдэл"
 
-#: assets/blocks/arcade-games/view.js:988
+#: assets/blocks/arcade-games/view.js:989
 msgid "Stars"
 msgstr "Од"
 
-#: assets/blocks/arcade-games/view.js:992
+#: assets/blocks/arcade-games/view.js:993
 msgid "Solved"
 msgstr "Бодсон"
 
-#: assets/blocks/arcade-games/view.js:993
+#: assets/blocks/arcade-games/view.js:994
 msgid "Accuracy"
 msgstr "Нарийвчлал"
 
-#: assets/blocks/arcade-games/view.js:1015
+#: assets/blocks/arcade-games/view.js:1016
 msgid "Your topic report is saved in this browser only."
 msgstr "Сэдвийн тайлан зөвхөн энэ хөтөч дээр хадгалагдана."
 
 #. translators: %s: list of math topics.
-#: assets/blocks/arcade-games/view.js:1025
+#: assets/blocks/arcade-games/view.js:1026
 #, js-format
 msgid "Weak topics: %s"
 msgstr "Сул сэдвүүд: %s"
 
-#: assets/blocks/arcade-games/view.js:1031
+#: assets/blocks/arcade-games/view.js:1032
 msgid "No weak topics yet. Keep playing to build your report."
 msgstr ""
 "Одоогоор сул сэдэв алга. Тайлангаа бүрдүүлэхийн тулд үргэлжлүүлэн тогло."
 
-#: assets/blocks/arcade-games/view.js:1042
+#: assets/blocks/arcade-games/view.js:1043
 msgid ""
 "Your score is not saved. Log in to get a report of your weak topics in this "
 "browser."
@@ -78255,35 +78255,35 @@ msgstr ""
 "Оноо хадгалагдаагүй. Сул сэдвийнхээ тайланг энэ хөтөч дээр авахын тулд "
 "нэвтэрнэ үү."
 
-#: assets/blocks/arcade-games/view.js:1106
+#: assets/blocks/arcade-games/view.js:1107
 msgid "You chose:"
 msgstr "Таны сонголт:"
 
-#: assets/blocks/arcade-games/view.js:1157
+#: assets/blocks/arcade-games/view.js:1158
 msgid "Your free time is not counting down."
 msgstr "Үнэгүй хугацаа тоологдохгүй байна."
 
-#: assets/blocks/arcade-games/view.js:1161
+#: assets/blocks/arcade-games/view.js:1162
 msgid "Take a break."
 msgstr "Түр амраарай."
 
-#: assets/blocks/arcade-games/view.js:1164
+#: assets/blocks/arcade-games/view.js:1165
 msgid "Resume"
 msgstr "Үргэлжлүүлэх"
 
-#: assets/blocks/arcade-games/view.js:1173
+#: assets/blocks/arcade-games/view.js:1174
 msgid "Quit round"
 msgstr "Тойргоос гарах"
 
-#: assets/blocks/arcade-games/view.js:1495
+#: assets/blocks/arcade-games/view.js:1496
 msgid "This game hit a problem"
 msgstr "Тоглоомд алдаа гарлаа"
 
-#: assets/blocks/arcade-games/view.js:1499
+#: assets/blocks/arcade-games/view.js:1500
 msgid "Pick another game or start again."
 msgstr "Өөр тоглоом сонгох эсвэл дахин эхлүүлнэ үү."
 
-#: assets/blocks/arcade-games/view.js:1501
+#: assets/blocks/arcade-games/view.js:1502
 msgid "Start again"
 msgstr "Дахин эхлэх"
 
@@ -78312,29 +78312,29 @@ msgctxt "block keyword"
 msgid "play"
 msgstr "тоглох"
 
-#: assets/blocks/arcade-games/editor.js:420
+#: assets/blocks/arcade-games/editor.js:421
 msgid "Right answer"
 msgstr "Зөв хариулт"
 
-#: assets/blocks/arcade-games/editor.js:425
+#: assets/blocks/arcade-games/editor.js:426
 msgid "Short answers are easiest to read in the games."
 msgstr "Богино хариулт тоглоомд хамгийн сайн уншигдана."
 
 #. translators: %d: number of a wrong answer, 1 to 3.
-#: assets/blocks/arcade-games/editor.js:437
+#: assets/blocks/arcade-games/editor.js:438
 #, js-format
 msgid "Wrong answer %d"
 msgstr "Буруу хариулт %d"
 
-#: assets/blocks/arcade-games/editor.js:501
+#: assets/blocks/arcade-games/editor.js:502
 msgid "Remove question"
 msgstr "Асуултыг хасах"
 
-#: assets/blocks/arcade-games/editor.js:339
+#: assets/blocks/arcade-games/editor.js:340
 msgid "Add pasted questions"
 msgstr "Буулгасан асуултуудыг нэмэх"
 
-#: assets/blocks/arcade-games/editor.js:609
+#: assets/blocks/arcade-games/editor.js:626
 msgid ""
 "This game makes its questions from its own rules, so visitors do not see "
 "this level. Choose another game, or use generated questions."
@@ -78342,86 +78342,86 @@ msgstr ""
 "Энэ тоглоом асуултаа өөрийн дүрмээр үүсгэдэг тул зочид энэ түвшнийг "
 "харахгүй. Өөр тоглоом сонгох эсвэл автомат асуулт ашиглана уу."
 
-#: assets/blocks/arcade-games/editor.js:614
+#: assets/blocks/arcade-games/editor.js:631
 msgid "Visitors do not see this level until it has a finished question."
 msgstr "Бүрэн бөглөсөн асуулттай болтол зочид энэ түвшнийг харахгүй."
 
-#: assets/blocks/arcade-games/editor.js:645
+#: assets/blocks/arcade-games/editor.js:662
 msgid "Level name"
 msgstr "Түвшний нэр"
 
-#: assets/blocks/arcade-games/editor.js:124
+#: assets/blocks/arcade-games/editor.js:125
 msgid "My own questions"
 msgstr "Миний өөрийн асуултууд"
 
-#: assets/blocks/arcade-games/editor.js:674
+#: assets/blocks/arcade-games/editor.js:691
 msgid "This game makes its questions from its own rules."
 msgstr "Энэ тоглоом асуултаа өөрийн дүрмээр үүсгэдэг."
 
-#: assets/blocks/arcade-games/editor.js:753
+#: assets/blocks/arcade-games/editor.js:770
 msgid "Question order"
 msgstr "Асуултын дараалал"
 
-#: assets/blocks/arcade-games/editor.js:759
+#: assets/blocks/arcade-games/editor.js:776
 msgid "As listed"
 msgstr "Жагсаалтын дагуу"
 
-#: assets/blocks/arcade-games/editor.js:703
-#: assets/blocks/arcade-games/editor.js:763
+#: assets/blocks/arcade-games/editor.js:720
+#: assets/blocks/arcade-games/editor.js:780
 msgid "Mixed"
 msgstr "Холимог"
 
-#: assets/blocks/arcade-games/editor.js:767
+#: assets/blocks/arcade-games/editor.js:784
 msgid "A missed question comes back after the others."
 msgstr "Алдсан асуулт бусдын дараа дахин гарна."
 
-#: assets/blocks/arcade-games/editor.js:796
+#: assets/blocks/arcade-games/editor.js:813
 msgid "Topics (none ticked means all)"
 msgstr "Сэдвүүд (сонгоогүй бол бүгд)"
 
-#: assets/blocks/arcade-games/editor.js:819
+#: assets/blocks/arcade-games/editor.js:836
 msgid "Pairs to match"
 msgstr "Тааруулах хосын тоо"
 
-#: assets/blocks/arcade-games/editor.js:820
+#: assets/blocks/arcade-games/editor.js:837
 msgid "Right answers to finish"
 msgstr "Дуусгахад хэрэгтэй зөв хариулт"
 
-#: assets/blocks/arcade-games/editor.js:830
+#: assets/blocks/arcade-games/editor.js:847
 msgid "Lives"
 msgstr "Амь"
 
-#: assets/blocks/arcade-games/editor.js:836
+#: assets/blocks/arcade-games/editor.js:853
 msgid "Each wrong answer costs one."
 msgstr "Буруу хариулт бүр нэг амь хасна."
 
-#: assets/blocks/arcade-games/editor.js:847
+#: assets/blocks/arcade-games/editor.js:864
 msgid "Speed"
 msgstr "Хурд"
 
-#: assets/blocks/arcade-games/editor.js:853
+#: assets/blocks/arcade-games/editor.js:870
 msgid "Slow"
 msgstr "Удаан"
 
-#: assets/blocks/arcade-games/editor.js:861
+#: assets/blocks/arcade-games/editor.js:878
 msgid "Fast"
 msgstr "Хурдан"
 
-#: assets/blocks/arcade-games/editor.js:1027
+#: assets/blocks/arcade-games/editor.js:1096
 msgid "Add a level"
 msgstr "Түвшин нэмэх"
 
 #. translators: 1: number of questions, 2: number of lives.
-#: assets/blocks/arcade-games/view.js:929
+#: assets/blocks/arcade-games/view.js:930
 #, js-format
 msgid "Solve %1$s. Lives: %2$s."
 msgstr "%1$s асуулт бод. Амь: %2$s."
 
-#: assets/blocks/arcade-games/view.js:971
+#: assets/blocks/arcade-games/view.js:972
 msgid "Last level complete"
 msgstr "Сүүлийн түвшин дууслаа"
 
-#: assets/blocks/arcade-games/view.js:1053
+#: assets/blocks/arcade-games/view.js:1054
 msgid "Next level"
 msgstr "Дараагийн түвшин"
 
@@ -78457,15 +78457,15 @@ msgstr "%1$d-р түвшин: %2$s"
 msgid "Level %1$d, question %2$d: %3$s"
 msgstr "%1$d-р түвшин, %2$d-р асуулт: %3$s"
 
-#: includes/Arcade/Levels.php:191
+#: includes/Arcade/Levels.php:193
 msgid "It needs a question and a right answer."
 msgstr "Асуулт болон зөв хариулт хэрэгтэй."
 
-#: includes/Arcade/Levels.php:194
+#: includes/Arcade/Levels.php:196
 msgid "A random value starts with {{ and must end with }}."
 msgstr "Санамсаргүй утга {{ тэмдгээр эхэлж, }} тэмдгээр төгсөх ёстой."
 
-#: includes/Arcade/Levels.php:198
+#: includes/Arcade/Levels.php:200
 msgid ""
 "It needs a wrong answer that differs from the right one. Only a number with "
 "at most two decimals can do without."
@@ -78473,42 +78473,42 @@ msgstr ""
 "Зөв хариултаас өөр буруу хариулт хэрэгтэй. Зөвхөн таслалаас хойш хоёр "
 "хүртэлх оронтой тоон хариулт буруу хариултгүй байж болно."
 
-#: includes/Arcade/Levels.php:356
+#: includes/Arcade/Levels.php:359
 msgid ""
 "This game makes its questions from its own rules, so it cannot ask your own."
 msgstr ""
 "Энэ тоглоом асуултаа өөрийн дүрмээр зохиодог тул таны асуултыг асуух "
 "боломжгүй."
 
-#: includes/Arcade/Levels.php:382
+#: includes/Arcade/Levels.php:385
 msgid "This level has no questions."
 msgstr "Энэ түвшинд асуулт алга."
 
-#: assets/blocks/arcade-games/editor.js:267
+#: assets/blocks/arcade-games/editor.js:268
 msgid "No questions were found. Check that each question has a right answer."
 msgstr "Асуулт олдсонгүй. Асуулт бүр зөв хариулттай эсэхийг шалгана уу."
 
 #. translators: %d: number of questions.
-#: assets/blocks/arcade-games/editor.js:275
+#: assets/blocks/arcade-games/editor.js:276
 #, js-format
 msgid "Questions added: %d."
 msgstr "Нэмсэн асуулт: %d."
 
 #. translators: %d: number of questions.
-#: assets/blocks/arcade-games/editor.js:287
+#: assets/blocks/arcade-games/editor.js:288
 #, js-format
 msgid "Left out, because they have no single right answer: %d."
 msgstr "Ганц зөв хариултгүй тул орхисон: %d."
 
-#: assets/blocks/arcade-games/editor.js:315
+#: assets/blocks/arcade-games/editor.js:316
 msgid "Upload a file (JSON, CSV or text)"
 msgstr "Файл оруулах (JSON, CSV эсвэл текст)"
 
-#: assets/blocks/arcade-games/editor.js:320
+#: assets/blocks/arcade-games/editor.js:321
 msgid "Or paste questions"
 msgstr "Эсвэл асуултаа буулгаж тавина уу"
 
-#: assets/blocks/arcade-games/editor.js:325
+#: assets/blocks/arcade-games/editor.js:326
 msgid ""
 "The same formats work here, or one question per line: question | right "
 "answer | wrong | wrong"
@@ -78516,11 +78516,11 @@ msgstr ""
 "Энд ижил форматууд ажиллана, эсвэл мөр бүрд нэг асуулт бичнэ үү: асуулт | "
 "зөв хариулт | буруу | буруу"
 
-#: assets/blocks/arcade-games/editor.js:360
+#: assets/blocks/arcade-games/editor.js:361
 msgid "Download an example file"
 msgstr "Жишээ файл татах"
 
-#: assets/blocks/arcade-games/editor.js:410
+#: assets/blocks/arcade-games/editor.js:411
 msgid ""
 "Write LaTeX between $ signs. Write {{a}} for a random number and {{a+b}} to "
 "calculate with it."
@@ -78528,58 +78528,58 @@ msgstr ""
 "LaTeX-ийг $ тэмдгийн хооронд бичнэ үү. Санамсаргүй тоонд {{a}}, түүгээр "
 "тооцоолоход {{a+b}} гэж бичнэ үү."
 
-#: assets/blocks/arcade-games/editor.js:455
+#: assets/blocks/arcade-games/editor.js:456
 msgid ""
 "One is enough. When the right answer is a number, you can leave all of them "
 "empty."
 msgstr "Нэг нь хангалттай. Зөв хариулт тоо бол бүгдийг хоосон үлдээж болно."
 
-#: assets/blocks/arcade-games/editor.js:468
+#: assets/blocks/arcade-games/editor.js:469
 msgid "Random values"
 msgstr "Санамсаргүй утгууд"
 
-#: assets/blocks/arcade-games/editor.js:475
+#: assets/blocks/arcade-games/editor.js:476
 msgid ""
 "One rule per line. Letters without a rule are whole numbers from 1 to 10."
 msgstr ""
 "Мөр бүрд нэг дүрэм бичнэ үү. Дүрэмгүй үсэг нь 1-ээс 10 хүртэлх бүхэл тоо "
 "байна."
 
-#: assets/blocks/arcade-games/editor.js:485
+#: assets/blocks/arcade-games/editor.js:486
 msgid "Steps or explanation"
 msgstr "Алхмууд эсвэл тайлбар"
 
-#: assets/blocks/arcade-games/editor.js:491
+#: assets/blocks/arcade-games/editor.js:492
 msgid "One step per line. When filled in, players see it after answering."
 msgstr ""
 "Мөр бүрд нэг алхам бичнэ үү. Бөглөсөн бол тоглогч хариулсныхаа дараа харна."
 
-#: assets/blocks/arcade-games/editor.js:598
+#: assets/blocks/arcade-games/editor.js:599
 msgid "This question needs a right answer and a wrong one."
 msgstr "Энэ асуултад зөв болон буруу хариулт хэрэгтэй."
 
-#: assets/blocks/arcade-games/editor.js:621
+#: assets/blocks/arcade-games/editor.js:638
 msgid "Questions marked ⚠ are left out until they are finished."
 msgstr "⚠ тэмдэгтэй асуултыг дуусгах хүртэл оруулахгүй."
 
 #. translators: 1: position in the list, 2: name of a game.
-#: assets/blocks/arcade-games/editor.js:888
+#: assets/blocks/arcade-games/editor.js:957
 #, js-format
 msgid "%1$s. %2$s (any subject)"
 msgstr "%1$s. %2$s (дурын хичээл)"
 
 #. translators: 1: position in the list, 2: name of a game, 3: lowest school
 #. grade, 4: highest school grade.
-#: assets/blocks/arcade-games/editor.js:896
+#: assets/blocks/arcade-games/editor.js:965
 #, js-format
 msgid "%1$s. %2$s (mathematics, grades %3$s–%4$s)"
 msgstr "%1$s. %2$s (математик, %3$s–%4$s-р анги)"
 
-#: assets/blocks/arcade-games/engine-games-a.js:1300
+#: assets/blocks/arcade-games/engine-games-a.js:1311
 msgid "Pick the plank with the right answer and complete the bridge."
 msgstr "Зөв хариулттай банзыг сонгож, гүүрийг гүйцээ."
 
-#: assets/blocks/arcade-games/engine-games-b.js:591
+#: assets/blocks/arcade-games/engine-games-b.js:593
 msgid ""
 "The question sits on the left pan. Drop the right answer on the other pan to"
 " balance it."
@@ -78607,11 +78607,11 @@ msgctxt "block keyword"
 msgid "question"
 msgstr "асуулт"
 
-#: includes/Arcade/Levels.php:372
+#: includes/Arcade/Levels.php:375
 msgid "Choose at least one topic."
 msgstr "Дор хаяж нэг сэдэв сонгоно уу."
 
-#: includes/Arcade/Levels.php:373
+#: includes/Arcade/Levels.php:376
 msgid ""
 "Write at least two different facts, one per line, such as: Paris = capital "
 "of France"
@@ -79007,19 +79007,19 @@ msgctxt "math topic"
 msgid "Integrals"
 msgstr "Интеграл"
 
-#: assets/blocks/arcade-games/editor.js:106
+#: assets/blocks/arcade-games/editor.js:107
 msgid "Topics"
 msgstr "Сэдвүүд"
 
-#: assets/blocks/arcade-games/editor.js:107
+#: assets/blocks/arcade-games/editor.js:108
 msgid "The game makes fresh questions with steps about the topics you tick."
 msgstr "Тоглоом таны сонгосон сэдвүүдээр алхамтай шинэ асуулт зохионо."
 
-#: assets/blocks/arcade-games/editor.js:113
+#: assets/blocks/arcade-games/editor.js:114
 msgid "Word or fact list"
 msgstr "Үг эсвэл баримтын жагсаалт"
 
-#: assets/blocks/arcade-games/editor.js:114
+#: assets/blocks/arcade-games/editor.js:115
 msgid ""
 "For any subject: write the facts, and the game makes the questions and the "
 "wrong answers."
@@ -79027,42 +79027,42 @@ msgstr ""
 "Дурын хичээлд: баримтуудаа бичээрэй, тоглоом асуулт болон буруу хариултыг нь"
 " зохионо."
 
-#: assets/blocks/arcade-games/editor.js:120
+#: assets/blocks/arcade-games/editor.js:121
 msgid "Mathematics by grade"
 msgstr "Ангиар нь математик"
 
-#: assets/blocks/arcade-games/editor.js:121
+#: assets/blocks/arcade-games/editor.js:122
 msgid "Short sums that suit the grade."
 msgstr "Ангид тохирсон богино бодлого."
 
-#: assets/blocks/arcade-games/editor.js:125
+#: assets/blocks/arcade-games/editor.js:126
 msgid "Write or upload each question yourself."
 msgstr "Асуулт бүрийг өөрөө бичих эсвэл файлаар оруулна."
 
 #. translators: 1: lowest school grade, 2: highest school grade.
-#: assets/blocks/arcade-games/editor.js:186
+#: assets/blocks/arcade-games/editor.js:187
 #, js-format
 msgid "Grades %1$s–%2$s"
 msgstr "%1$s–%2$s-р анги"
 
-#: assets/blocks/arcade-games/editor.js:206
 #: assets/blocks/arcade-games/editor.js:207
+#: assets/blocks/arcade-games/editor.js:208
 msgid "Find a topic"
 msgstr "Сэдэв хайх"
 
-#: assets/blocks/arcade-games/editor.js:715
+#: assets/blocks/arcade-games/editor.js:732
 msgid "Hard"
 msgstr "Хүнд"
 
-#: assets/blocks/arcade-games/editor.js:726
+#: assets/blocks/arcade-games/editor.js:743
 msgid "Words or facts"
 msgstr "Үг эсвэл баримтууд"
 
-#: assets/blocks/arcade-games/editor.js:732
+#: assets/blocks/arcade-games/editor.js:749
 msgid "Paris = capital of France"
 msgstr "Парис = Францын нийслэл"
 
-#: assets/blocks/arcade-games/editor.js:736
+#: assets/blocks/arcade-games/editor.js:753
 msgid ""
 "One per line, with = between the two sides and the short side first. Four or"
 " more work best."
@@ -79070,11 +79070,11 @@ msgstr ""
 "Мөр бүрд нэгийг бичиж, хоёр талын хооронд = тавина. Богино талыг нь эхэнд "
 "бичнэ. Дөрөв ба түүнээс олон бол хамгийн сайн."
 
-#: assets/blocks/arcade-games/editor.js:1028
+#: assets/blocks/arcade-games/editor.js:1097
 msgid "What to practise"
 msgstr "Юу дасгалжуулах вэ"
 
-#: assets/blocks/arcade-games/editor.js:1038
+#: assets/blocks/arcade-games/editor.js:1107
 msgid ""
 "Add a level and choose its topics. Until then, the games make short "
 "mathematics questions for the starting grade."
@@ -79082,11 +79082,11 @@ msgstr ""
 "Түвшин нэмээд сэдвүүдийг нь сонгоно уу. Түүнээс өмнө тоглоомууд эхлэх ангид "
 "тохирсон математикийн богино асуулт зохионо."
 
-#: assets/blocks/arcade-games/editor.js:1073
+#: assets/blocks/arcade-games/editor.js:1142
 msgid "Upload or paste questions"
 msgstr "Асуулт файлаар оруулах эсвэл буулгах"
 
-#: assets/blocks/arcade-games/editor.js:1136
+#: assets/blocks/arcade-games/editor.js:1205
 msgid ""
 "The questions could not be made. Check your connection and change a setting "
 "to try again."
@@ -79102,6 +79102,38 @@ msgid ""
 msgstr ""
 "Таны сонгосон сэдвээр, эсвэл дурын хичээлийн таны баримт, асуултаар шинэ "
 "асуулт зохиодог аркад тоглоомууд."
+
+#: assets/blocks/arcade-games/editor.js:889
+msgid "Answer time"
+msgstr "Хариулах хугацаа"
+
+#. translators: %d: number of seconds, 5 to 120.
+#: assets/blocks/arcade-games/editor.js:896
+#, js-format
+msgid "%d seconds"
+msgstr "%d секунд"
+
+#: assets/blocks/arcade-games/editor.js:902
+msgid "Automatic"
+msgstr "Автомат"
+
+#: assets/blocks/arcade-games/editor.js:907
+msgid "Time for each question. The speed setting does not change it."
+msgstr "Асуулт бүрийн хугацаа. Хурдны тохиргоо үүнийг өөрчлөхгүй."
+
+#: assets/blocks/arcade-games/editor.js:911
+msgid ""
+"Medium topic questions get about 20 seconds and hard ones 30. Others follow "
+"the pace of the game."
+msgstr ""
+"Сэдвийн дунд түвшний асуултад 20 орчим, хэцүү асуултад 30 орчим секунд өгнө."
+" Бусад нь тоглоомын хэмнэлийг дагана."
+
+#. translators: %s: names of games, separated by commas.
+#: assets/blocks/arcade-games/editor.js:919
+#, js-format
+msgid "Used in: %s."
+msgstr "Ашиглагдах тоглоомууд: %s."
 
 #~ msgid ""
 #~ "Set up quizzes, review attempts and grade written answers. Questions are "

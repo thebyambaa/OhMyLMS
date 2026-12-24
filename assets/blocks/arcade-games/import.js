@@ -257,6 +257,8 @@
 		};
 	}
 
+	const clampTime = ( seconds ) =>
+		Math.round( Math.min( 120, Math.max( 5, seconds ) ) );
 	const level = ( raw, rows ) => {
 		const made = rows.map( question );
 		const questions = made.filter( Boolean );
@@ -268,6 +270,7 @@
 			speed: [ 'slow', 'fast' ].includes( raw.speed )
 				? raw.speed
 				: 'normal',
+			time: +raw.time > 0 ? clampTime( +raw.time ) : 0,
 			questions,
 			skipped: made.length - questions.length,
 		};

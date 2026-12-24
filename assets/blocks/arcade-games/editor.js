@@ -99,6 +99,7 @@
 		count: 8,
 		lives: 3,
 		speed: 'normal',
+		time: 0,
 		...change,
 	} );
 	const sources = {
@@ -604,6 +605,22 @@
 			problemOf( i )
 		).length;
 		const pairs = !! engine && !! engine.moves;
+		// A time set by an import or an AI tool may not be in the list.
+		const times = [
+			...new Set( [
+				0,
+				5,
+				10,
+				15,
+				20,
+				30,
+				45,
+				60,
+				90,
+				120,
+				level.time || 0,
+			] ),
+		].sort( ( a, b ) => a - b );
 		let warning = '';
 		if ( ! auto && fixed ) {
 			warning = __(
@@ -862,6 +879,58 @@
 										value: 'fast',
 									},
 								],
+							}
+						)
+					),
+				( ! engine || engine.timed ) &&
+					h(
+						SelectControl,
+						field(
+							__( 'Answer time', 'ohmylms' ),
+							String( level.time || 0 ),
+							( v ) => onChange( { time: parseInt( v, 10 ) } ),
+							{
+								options: times.map( ( seconds ) => ( {
+									label: seconds
+										? sprintf(
+												/* translators: %d: number of seconds, 5 to 120. */ __(
+													'%d seconds',
+													'ohmylms'
+												),
+												seconds
+											)
+										: __( 'Automatic', 'ohmylms' ),
+									value: String( seconds ),
+								} ) ),
+								help:
+									( level.time
+										? __(
+												'Time for each question. The speed setting does not change it.',
+												'ohmylms'
+											)
+										: __(
+												'Medium topic questions get about 20 seconds and hard ones 30. Others follow the pace of the game.',
+												'ohmylms'
+											) ) +
+									( engine
+										? ''
+										: ' ' +
+											sprintf(
+												/* translators: %s: names of games, separated by commas. */ __(
+													'Used in: %s.',
+													'ohmylms'
+												),
+												engines
+													.filter(
+														( g ) =>
+															g.timed &&
+															( g.own ||
+																'auto' ===
+																	level.source )
+													)
+													.map( ( g ) => g.name )
+													.join( ', ' )
+											) ),
 							}
 						)
 					),

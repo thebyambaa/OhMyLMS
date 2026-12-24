@@ -26,6 +26,7 @@
 		{
 			id: 'fruit-catch',
 			name: __( 'Fruit catch', 'ohmylms' ),
+			timed: true,
 			grades: [ 1, 5 ],
 			total: 8,
 			own: true,
@@ -50,6 +51,12 @@
 						v: 46 + K.grade * 3 + rnd( 0, 8 ),
 						c: i,
 					} ) );
+					// The time runs until the right fruit is low enough to catch.
+					const right = fr.find( ( f ) => f.ok );
+					const pace = K.pace( ( H - 62 - right.y ) / right.v );
+					fr.forEach( ( f ) => {
+						f.v *= pace;
+					} );
 				};
 				return {
 					init() {
@@ -755,6 +762,7 @@
 		{
 			id: 'bin-sorter',
 			name: __( 'Bin sorter', 'ohmylms' ),
+			timed: true,
 			grades: [ 1, 8 ],
 			total: 8,
 			keys: 'move',
@@ -907,6 +915,7 @@
 					}
 					item = { n, x: W / 2, y: 70, v: 52 + K.grade * 4 };
 					K.setQ( rule.ask, rule.topic );
+					item.v *= K.pace( ( ry - item.y ) / item.v );
 				};
 				return {
 					init() {
@@ -1005,6 +1014,7 @@
 		{
 			id: 'lane-runner',
 			name: __( 'Lane runner', 'ohmylms' ),
+			timed: true,
 			grades: [ 1, 6 ],
 			total: 8,
 			own: true,
@@ -1021,6 +1031,7 @@
 				const spawn = () => {
 					const q = K.newQ();
 					gate = { y: 70, opts: three( q ), v: 70 + K.grade * 6 };
+					gate.v *= K.pace( ( H - 78 - gate.y ) / gate.v );
 					n = gate.opts.length;
 					lane = Math.min( lane, n - 1 );
 				};

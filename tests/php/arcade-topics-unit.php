@@ -132,6 +132,7 @@ $easy = $level(
 		'difficulty' => 'easy',
 	)
 );
+$check( array( 'easy' ) === array_unique( array_column( $easy['levels'][0]['questions'], 'difficulty' ) ), 'questions tell their difficulty' );
 $check( array( 'powers' ) === array_column( $easy['levels'][0]['questions'], 'topic' ) && 6 <= count( $easy['levels'][0]['questions'][0]['variants'] ), 'one difficulty' );
 $check( -1 === $level( array( 'source' => 'topic' ) )['problems'][0]['question'], 'no topic chosen' );
 $check(
