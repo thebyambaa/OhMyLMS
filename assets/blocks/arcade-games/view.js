@@ -40,6 +40,7 @@
 			'ohmylms'
 		),
 	};
+	const FULL = [ 'F', __( 'Full screen on or off', 'ohmylms' ) ];
 	const SPEED = [ UD, __( 'Hold ↓ to speed up, ↑ to slow down', 'ohmylms' ) ];
 	const MOUSE = [
 		ALL,
@@ -636,7 +637,13 @@
 		const bPause = el( 'button', '', 'II' );
 		bPause.type = 'button';
 		bPause.setAttribute( 'aria-label', __( 'Pause', 'ohmylms' ) );
-		pad.append( bAct, bPause );
+		const bFull = el( 'button', 'tool', '\u26f6' );
+		bFull.type = 'button';
+		bFull.title = __( 'Full screen', 'ohmylms' ) + ' (F)';
+		bFull.setAttribute( 'aria-label', __( 'Full screen', 'ohmylms' ) );
+		bFull.setAttribute( 'aria-pressed', 'false' );
+		bPause.className = 'tool';
+		pad.append( bAct, bPause, bFull );
 		const how = el( 'div', 'oml-arc-how' );
 		how.appendChild(
 			el( 'div', 'oml-arc-howh', __( 'Keys for this game', 'ohmylms' ) )
@@ -839,7 +846,7 @@
 			gdesc.textContent = G.desc;
 			const h = HOW[ G.id ];
 			howBody.textContent = '';
-			howBody.appendChild( keyList( h.rows ) );
+			howBody.appendChild( keyList( [ ...h.rows, FULL ] ) );
 			[ 'l', 'r', 'u', 'd' ].forEach( ( k ) => {
 				padBtns[ k ].hidden = ! h.pad.includes( k );
 			} );
@@ -1185,6 +1192,67 @@
 			}
 		}
 
+		/* ---- full screen ---- */
+		// The stage fills the screen, or only the page where the browser has no full screen (iPhone).
+		let full = false;
+		let leaving = false;
+		let zoom = 1;
+		const showFull = ( on ) => {
+			if ( on === full ) {
+				return;
+			}
+			full = on;
+			stageCol.classList.toggle( 'full', on );
+			bFull.setAttribute( 'aria-pressed', String( on ) );
+			if ( ! on ) {
+				body.style.minHeight = '';
+				doc.documentElement.classList.remove( 'oml-arc-noscroll' );
+			}
+			// Enter then starts, resumes or continues instead of pressing the button again.
+			cv.focus( { preventScroll: true } );
+		};
+		const toggleFull = () => {
+			if ( full ) {
+				if ( doc.fullscreenElement === stageCol ) {
+					leaving = true;
+					doc.exitFullscreen();
+				} else {
+					showFull( false );
+				}
+				return;
+			}
+			// Keep the block's height, so that the page does not jump.
+			body.style.minHeight = body.offsetHeight + 'px';
+			const fillPage = () => {
+				doc.documentElement.classList.add( 'oml-arc-noscroll' );
+				showFull( true );
+			};
+			if ( doc.fullscreenEnabled && stageCol.requestFullscreen ) {
+				// Some embedded browsers never answer the request.
+				const wait = setTimeout( fillPage, 700 );
+				stageCol.requestFullscreen().then(
+					() => clearTimeout( wait ),
+					() => {
+						clearTimeout( wait );
+						fillPage();
+					}
+				);
+			} else {
+				fillPage();
+			}
+		};
+		const onFull = () => {
+			const on = doc.fullscreenElement === stageCol;
+			// Escape also leaves full screen; the player then expects a pause.
+			if ( full && ! on && ! leaving && running && ! paused ) {
+				setPause( true );
+			}
+			leaving = false;
+			showFull( on );
+		};
+		doc.addEventListener( 'fullscreenchange', onFull );
+		bFull.addEventListener( 'click', toggleFull );
+
 		/* ---- input ---- */
 		const press = ( k, on ) => {
 			if ( ! K ) {
@@ -1263,6 +1331,18 @@
 				b.click();
 				return;
 			}
+			if ( 'KeyF' === e.code ) {
+				e.preventDefault();
+				if ( ! e.repeat ) {
+					toggleFull();
+				}
+				return;
+			}
+			if ( 'Escape' === e.key && full && ( ! running || paused ) ) {
+				e.preventDefault();
+				toggleFull();
+				return;
+			}
 			if ( 'Escape' === e.key || 'KeyP' === e.code ) {
 				if ( running ) {
 					setPause( ! paused );
@@ -1334,7 +1414,7 @@
 				if (
 					e.target.closest &&
 					e.target.closest(
-						'.oml-arc-btn, select, a, .oml-arc-picker, .oml-arc-pad button:last-child'
+						'.oml-arc-btn, select, a, .oml-arc-picker, .oml-arc-pad .tool'
 					)
 				) {
 					return;
@@ -1579,16 +1659,24 @@
 				win.removeEventListener( 'keyup', onKeyUp );
 				win.removeEventListener( 'blur', onBlur );
 				doc.removeEventListener( 'visibilitychange', onVis );
+				doc.removeEventListener( 'fullscreenchange', onFull );
+				showFull( false );
 				return;
 			}
 			requestAnimationFrame( frame );
 			const since = last;
 			last = ts;
-			if ( ! visible && ! running ) {
+			if ( ! visible && ! running && ! full ) {
 				return;
 			}
 			const dt = Math.min( 0.05, ( ts - since ) / 1000 || 0 );
 			tick( dt );
+			// Cards and buttons grow with the picture.
+			const grown = full ? clamp( cv.clientWidth / 800, 1, 2.5 ) : 1;
+			if ( grown !== zoom ) {
+				zoom = grown;
+				screen.style.setProperty( '--oml-arc-zoom', zoom );
+			}
 			startLabels();
 			draw();
 			endLabels();
@@ -1601,7 +1689,7 @@
 		if ( 'IntersectionObserver' in window ) {
 			new IntersectionObserver( ( en ) => {
 				visible = en[ 0 ].isIntersecting;
-				if ( ! visible && running && ! paused ) {
+				if ( ! visible && running && ! paused && ! full ) {
 					setPause( true );
 				}
 			} ).observe( root );

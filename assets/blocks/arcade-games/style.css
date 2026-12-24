@@ -111,6 +111,7 @@
 .oml-arc-ov {
 	position: absolute;
 	inset: 0;
+	zoom: var(--oml-arc-zoom, 1);
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -417,6 +418,43 @@
 .oml-arcade-block :focus-visible {
 	outline: 3px solid var(--oml-accent);
 	outline-offset: 2px;
+}
+
+/* Full screen: the picture as large as it fits, with the buttons below it. */
+.oml-arc-stage.full {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	width: 100%;
+	height: 100%;
+	padding: 12px;
+	background: var(--oml-st-bg);
+}
+
+.oml-arc-stage.full .oml-arc-screen {
+	container-type: inline-size;
+	flex: none;
+	width: min(100%, (100vh - 84px) * 1.6);
+	width: min(100%, (100dvh - 84px) * 1.6);
+}
+
+.oml-arc-stage.full .oml-arc-pad {
+	flex: none;
+	width: min(100%, (100vh - 84px) * 1.6);
+	margin: 0;
+}
+
+.oml-arc-stage.full .oml-arc-how {
+	display: none;
+}
+
+.oml-arc-noscroll {
+	overflow: hidden;
 }
 
 @container (max-width: 860px) {
