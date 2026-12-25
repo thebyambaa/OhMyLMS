@@ -10,7 +10,9 @@
 			"points": [
 				0
 			],
-			"snap": true
+			"snap": true,
+			"prompt": "",
+			"mode": "explore"
 		}
 	},
 	{
@@ -39,7 +41,9 @@
 				5,
 				1
 			],
-			"snap": false
+			"snap": false,
+			"prompt": "",
+			"mode": "explore"
 		}
 	},
 	{
@@ -54,11 +58,13 @@
 			"version": 1,
 			"min": 0,
 			"max": 10,
-			"step": 0.000001,
+			"step": 1e-06,
 			"points": [
 				0
 			],
-			"snap": true
+			"snap": true,
+			"prompt": "",
+			"mode": "explore"
 		}
 	},
 	{
@@ -81,7 +87,9 @@
 				0.5,
 				0
 			],
-			"snap": true
+			"snap": true,
+			"prompt": "",
+			"mode": "explore"
 		}
 	},
 	{
@@ -92,7 +100,9 @@
 			"shape": "bar",
 			"parts": 4,
 			"shaded": 1,
-			"allowParts": true
+			"allowParts": true,
+			"prompt": "",
+			"mode": "explore"
 		}
 	},
 	{
@@ -108,7 +118,9 @@
 			"shape": "circle",
 			"parts": 12,
 			"shaded": 5,
-			"allowParts": false
+			"allowParts": false,
+			"prompt": "",
+			"mode": "explore"
 		}
 	},
 	{
@@ -123,7 +135,9 @@
 			"shape": "bar",
 			"parts": 24,
 			"shaded": 24,
-			"allowParts": true
+			"allowParts": true,
+			"prompt": "",
+			"mode": "explore"
 		}
 	},
 	{
@@ -137,7 +151,9 @@
 			"shape": "bar",
 			"parts": 4,
 			"shaded": 0,
-			"allowParts": true
+			"allowParts": true,
+			"prompt": "",
+			"mode": "explore"
 		}
 	},
 	{
@@ -149,7 +165,9 @@
 			"minute": 0,
 			"snap": 5,
 			"showDigital": true,
-			"format24": false
+			"format24": false,
+			"prompt": "",
+			"mode": "explore"
 		}
 	},
 	{
@@ -167,7 +185,9 @@
 			"minute": 45,
 			"snap": 15,
 			"showDigital": false,
-			"format24": true
+			"format24": true,
+			"prompt": "",
+			"mode": "explore"
 		}
 	},
 	{
@@ -184,7 +204,9 @@
 			"minute": 0,
 			"snap": 5,
 			"showDigital": true,
-			"format24": false
+			"format24": false,
+			"prompt": "",
+			"mode": "explore"
 		}
 	},
 	{
@@ -196,7 +218,8 @@
 			"from": "m",
 			"to": "cm",
 			"value": 1,
-			"allowQuantity": true
+			"allowQuantity": true,
+			"prompt": ""
 		}
 	},
 	{
@@ -214,7 +237,8 @@
 			"from": "lb",
 			"to": "kg",
 			"value": 2.5,
-			"allowQuantity": false
+			"allowQuantity": false,
+			"prompt": ""
 		}
 	},
 	{
@@ -231,7 +255,8 @@
 			"from": "h",
 			"to": "min",
 			"value": 1000000000,
-			"allowQuantity": true
+			"allowQuantity": true,
+			"prompt": ""
 		}
 	},
 	{
@@ -245,7 +270,8 @@
 			"from": "m",
 			"to": "cm",
 			"value": 1,
-			"allowQuantity": true
+			"allowQuantity": true,
+			"prompt": ""
 		}
 	},
 	{
@@ -257,19 +283,21 @@
 			"title": "",
 			"items": [
 				{
-					"label": "Red",
+					"label": "Apples",
 					"value": 4
 				},
 				{
-					"label": "Blue",
+					"label": "Bananas",
 					"value": 7
 				},
 				{
-					"label": "Green",
+					"label": "Oranges",
 					"value": 3
 				}
 			],
-			"allowEdit": true
+			"allowEdit": true,
+			"allowKind": false,
+			"prompt": ""
 		}
 	},
 	{
@@ -311,7 +339,9 @@
 					"value": 0
 				}
 			],
-			"allowEdit": false
+			"allowEdit": false,
+			"allowKind": false,
+			"prompt": ""
 		}
 	},
 	{
@@ -331,19 +361,21 @@
 			"title": "",
 			"items": [
 				{
-					"label": "Red",
+					"label": "Apples",
 					"value": 4
 				},
 				{
-					"label": "Blue",
+					"label": "Bananas",
 					"value": 7
 				},
 				{
-					"label": "Green",
+					"label": "Oranges",
 					"value": 3
 				}
 			],
-			"allowEdit": true
+			"allowEdit": true,
+			"allowKind": false,
+			"prompt": ""
 		}
 	},
 	{
@@ -353,7 +385,8 @@
 			"version": 1,
 			"shape": "triangle",
 			"snap": true,
-			"showMeasures": true
+			"showMeasures": true,
+			"prompt": ""
 		}
 	},
 	{
@@ -367,7 +400,8 @@
 			"version": 1,
 			"shape": "angle",
 			"snap": false,
-			"showMeasures": false
+			"showMeasures": false,
+			"prompt": ""
 		}
 	},
 	{
@@ -379,7 +413,8 @@
 			"version": 1,
 			"shape": "triangle",
 			"snap": true,
-			"showMeasures": true
+			"showMeasures": true,
+			"prompt": ""
 		}
 	},
 	{
@@ -700,6 +735,113 @@
 				}
 			],
 			"mode": "practice"
+		}
+	},
+	{
+		"activity": "clock",
+		"input": {
+			"mode": "practice",
+			"prompt": "<b>What time</b> is it?"
+		},
+		"expected": {
+			"version": 1,
+			"hour": 3,
+			"minute": 0,
+			"snap": 5,
+			"showDigital": true,
+			"format24": false,
+			"prompt": "What time is it?",
+			"mode": "practice"
+		}
+	},
+	{
+		"activity": "fractions",
+		"input": {
+			"mode": "quiz",
+			"prompt": 7
+		},
+		"expected": {
+			"version": 1,
+			"shape": "bar",
+			"parts": 4,
+			"shaded": 1,
+			"allowParts": true,
+			"prompt": "",
+			"mode": "explore"
+		}
+	},
+	{
+		"activity": "number-line",
+		"input": {
+			"mode": "practice"
+		},
+		"expected": {
+			"version": 1,
+			"min": 0,
+			"max": 10,
+			"step": 1,
+			"points": [
+				0
+			],
+			"snap": true,
+			"prompt": "",
+			"mode": "practice"
+		}
+	},
+	{
+		"activity": "chart",
+		"input": {
+			"allowKind": true
+		},
+		"expected": {
+			"version": 1,
+			"kind": "bar",
+			"title": "",
+			"items": [
+				{
+					"label": "Apples",
+					"value": 4
+				},
+				{
+					"label": "Bananas",
+					"value": 7
+				},
+				{
+					"label": "Oranges",
+					"value": 3
+				}
+			],
+			"allowEdit": true,
+			"allowKind": true,
+			"prompt": ""
+		}
+	},
+	{
+		"activity": "chart",
+		"input": {
+			"allowKind": "yes"
+		},
+		"expected": {
+			"version": 1,
+			"kind": "bar",
+			"title": "",
+			"items": [
+				{
+					"label": "Apples",
+					"value": 4
+				},
+				{
+					"label": "Bananas",
+					"value": 7
+				},
+				{
+					"label": "Oranges",
+					"value": 3
+				}
+			],
+			"allowEdit": true,
+			"allowKind": false,
+			"prompt": ""
 		}
 	}
 ]

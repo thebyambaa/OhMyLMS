@@ -27,8 +27,13 @@ export const CLOCK_SNAPS = [ 1, 5, 15 ];
 export const CHART_KINDS = [ 'bar', 'pie', 'line' ];
 export const SHAPES = [ 'triangle', 'quadrilateral', 'circle', 'angle' ];
 export const FRACTION_SHAPES = [ 'bar', 'circle' ];
-/** Language activities: `explore` lets learners move things freely, `practice` adds a Check button. */
+/**
+ * `explore` lets learners move things freely, `practice` adds tasks or a Check button. Language
+ * activities practise by default, the others explore.
+ */
 export const LANGUAGE_MODES = [ 'explore', 'practice' ];
+/** Longest instruction above an activity. */
+export const MAX_PROMPT = 120;
 export const MAX_GROUPS = 4;
 export const MAX_GROUP_WORDS = 8;
 export const MAX_SENTENCE_WORDS = 16;
@@ -85,6 +90,8 @@ export const DEFAULTS = {
 		step: 1,
 		points: [ 0 ],
 		snap: true,
+		prompt: '',
+		mode: 'explore',
 	},
 	fractions: {
 		version: ACTIVITY_VERSION,
@@ -92,6 +99,8 @@ export const DEFAULTS = {
 		parts: 4,
 		shaded: 1,
 		allowParts: true,
+		prompt: '',
+		mode: 'explore',
 	},
 	clock: {
 		version: ACTIVITY_VERSION,
@@ -100,6 +109,8 @@ export const DEFAULTS = {
 		snap: 5,
 		showDigital: true,
 		format24: false,
+		prompt: '',
+		mode: 'explore',
 	},
 	converter: {
 		version: ACTIVITY_VERSION,
@@ -108,23 +119,27 @@ export const DEFAULTS = {
 		to: 'cm',
 		value: 1,
 		allowQuantity: true,
+		prompt: '',
 	},
 	chart: {
 		version: ACTIVITY_VERSION,
 		kind: 'bar',
 		title: '',
 		items: [
-			{ label: 'Red', value: 4 },
-			{ label: 'Blue', value: 7 },
-			{ label: 'Green', value: 3 },
+			{ label: 'Apples', value: 4 },
+			{ label: 'Bananas', value: 7 },
+			{ label: 'Oranges', value: 3 },
 		],
 		allowEdit: true,
+		allowKind: true,
+		prompt: '',
 	},
 	geometry: {
 		version: ACTIVITY_VERSION,
 		shape: 'triangle',
 		snap: true,
 		showMeasures: true,
+		prompt: '',
 	},
 	'word-sort': {
 		version: ACTIVITY_VERSION,
@@ -294,6 +309,8 @@ export function normalizeActivity( type, input ) {
 				step,
 				points: points.length ? points : [ min ],
 				snap: source.snap !== false,
+				prompt: text( source.prompt, MAX_PROMPT ),
+				mode: choice( source.mode, LANGUAGE_MODES, 'explore' ),
 			};
 		}
 		case 'fractions': {
@@ -304,6 +321,8 @@ export function normalizeActivity( type, input ) {
 				parts,
 				shaded: whole( source.shaded, 1, 0, parts ),
 				allowParts: source.allowParts !== false,
+				prompt: text( source.prompt, MAX_PROMPT ),
+				mode: choice( source.mode, LANGUAGE_MODES, 'explore' ),
 			};
 		}
 		case 'clock':
@@ -314,6 +333,8 @@ export function normalizeActivity( type, input ) {
 				snap: CLOCK_SNAPS.includes( source.snap ) ? source.snap : 5,
 				showDigital: source.showDigital !== false,
 				format24: source.format24 === true,
+				prompt: text( source.prompt, MAX_PROMPT ),
+				mode: choice( source.mode, LANGUAGE_MODES, 'explore' ),
 			};
 		case 'converter': {
 			const quantity = choice(
@@ -333,6 +354,7 @@ export function normalizeActivity( type, input ) {
 				to: choice( source.to, names, DEFAULT_UNITS[ quantity ][ 1 ] ),
 				value: limit( source.value, 1, -1e9, 1e9 ),
 				allowQuantity: source.allowQuantity !== false,
+				prompt: text( source.prompt, MAX_PROMPT ),
 			};
 		}
 		case 'chart': {
@@ -343,6 +365,9 @@ export function normalizeActivity( type, input ) {
 				title: text( source.title, 80 ),
 				items: items.length >= 2 ? items : DEFAULTS.chart.items,
 				allowEdit: source.allowEdit !== false,
+				// Blocks saved before this option existed keep their one kind of chart.
+				allowKind: source.allowKind === true,
+				prompt: text( source.prompt, MAX_PROMPT ),
 			};
 		}
 		case 'geometry':
@@ -351,12 +376,13 @@ export function normalizeActivity( type, input ) {
 				shape: choice( source.shape, SHAPES, 'triangle' ),
 				snap: source.snap !== false,
 				showMeasures: source.showMeasures !== false,
+				prompt: text( source.prompt, MAX_PROMPT ),
 			};
 		case 'word-sort': {
 			const groups = LISTS[ 'word-sort' ]( source );
 			return {
 				version: ACTIVITY_VERSION,
-				prompt: text( source.prompt, 120 ),
+				prompt: text( source.prompt, MAX_PROMPT ),
 				groups: ( groups.length >= 2
 					? groups
 					: DEFAULTS[ 'word-sort' ].groups
@@ -393,7 +419,7 @@ export function normalizeActivity( type, input ) {
 			}
 			return {
 				version: ACTIVITY_VERSION,
-				prompt: text( source.prompt, 120 ),
+				prompt: text( source.prompt, MAX_PROMPT ),
 				sentence,
 				alternatives,
 				mode: choice( source.mode, LANGUAGE_MODES, 'practice' ),
@@ -403,7 +429,7 @@ export function normalizeActivity( type, input ) {
 			const pairs = LISTS[ 'match-pairs' ]( source );
 			return {
 				version: ACTIVITY_VERSION,
-				prompt: text( source.prompt, 120 ),
+				prompt: text( source.prompt, MAX_PROMPT ),
 				pairs:
 					pairs.length >= 2 ? pairs : DEFAULTS[ 'match-pairs' ].pairs,
 				mode: choice( source.mode, LANGUAGE_MODES, 'practice' ),
@@ -432,6 +458,92 @@ export function formatNumber( value ) {
 	}
 	const rounded = Math.round( value * 1e4 ) / 1e4;
 	return String( Object.is( rounded, -0 ) ? 0 : rounded );
+}
+
+/**
+ * @param {number} value Amount to show.
+ * @return {string} Like formatNumber, but a small amount keeps four digits instead of becoming 0.
+ */
+export function formatAmount( value ) {
+	const size = Math.abs( value );
+	if ( ! Number.isFinite( value ) || size === 0 || size >= 0.1 ) {
+		return formatNumber( value );
+	}
+	if ( size < 1e-9 ) {
+		return String( Number( value.toPrecision( 4 ) ) );
+	}
+	return value
+		.toFixed( Math.min( 20, 3 - Math.floor( Math.log10( size ) ) ) )
+		.replace( /0+$/, '' );
+}
+
+/**
+ * @param {number} min  Smallest number.
+ * @param {number} max  Largest number.
+ * @param {number} step Distance between ticks.
+ * @return {number} Whole steps that fit, so that no tick falls past the end.
+ */
+export function stepCount( min, max, step ) {
+	return Math.floor( ( max - min ) / step + 1e-9 );
+}
+
+/**
+ * @param {number} top   Largest value to show.
+ * @param {number} lines Wanted number of steps.
+ * @return {{max:number, step:number}} A rounded axis that starts at 0 and holds the value.
+ */
+export function niceScale( top, lines = 4 ) {
+	const rough = Math.max( top, 1e-6 ) / lines;
+	const power = 10 ** Math.floor( Math.log10( rough ) );
+	const step =
+		[ 1, 2, 2.5, 5, 10 ].find( ( size ) => size * power >= rough - 1e-12 ) *
+		power;
+	return { max: Math.ceil( top / step - 1e-9 ) * step || step, step };
+}
+
+/**
+ * A new task for an activity in practice mode. It is drawn on the page and never graded.
+ *
+ * @param {string}            type     `number-line`, `fractions` or `clock`.
+ * @param {Object}            config   Normalized configuration.
+ * @param {Object|null}       previous Task, or start position, that must not come next when there is another.
+ * @param {function():number} random   Random source.
+ * @return {Object} `{ value }`, `{ numerator, denominator }` or `{ hour, minute }`.
+ */
+export function nextTask( type, config, previous, random = Math.random ) {
+	const pick = ( from, to ) =>
+		from + Math.floor( random() * ( to - from + 1 ) );
+	const draw = () => {
+		if ( type === 'number-line' ) {
+			const { min, max, step } = config;
+			const value = min + pick( 0, stepCount( min, max, step ) ) * step;
+			return { value: Number( value.toFixed( 9 ) ) };
+		}
+		if ( type === 'fractions' ) {
+			const denominator = config.allowParts
+				? pick( 2, 10 )
+				: config.parts;
+			return {
+				numerator: pick( 1, Math.max( 1, denominator - 1 ) ),
+				denominator,
+			};
+		}
+		return {
+			hour: pick( 1, 12 ),
+			minute: pick( 0, 60 / config.snap - 1 ) * config.snap,
+		};
+	};
+	let task = draw();
+	for ( let attempt = 0; previous && attempt < 12; attempt++ ) {
+		const same = Object.keys( task ).every(
+			( key ) => task[ key ] === previous[ key ]
+		);
+		if ( ! same ) {
+			break;
+		}
+		task = draw();
+	}
+	return task;
 }
 
 /**

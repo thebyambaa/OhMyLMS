@@ -1,7 +1,17 @@
-import { createActivity, fill, html, shuffled } from './kit.mjs';
+import {
+	actionButton,
+	celebrate,
+	createActivity,
+	dragTile,
+	fill,
+	html,
+	markWord,
+	shuffled,
+} from './kit.mjs';
 
 /**
- * Build a sentence from word tiles: tap a tile to add it, tap it in the sentence to take it back.
+ * Build a sentence from word tiles: tap a tile to add it, tap it in the sentence to take it back, or
+ * drag tiles into place.
  *
  * @param {Element} container Empty host element.
  * @param {Object}  raw       Stored configuration.
@@ -21,17 +31,21 @@ export function mountSentenceBuilder( container, raw, options = {} ) {
 			let built = [];
 			let checked = false;
 
-			const prompt = html( doc, 'p', 'ohmylms-lang-prompt' );
 			const answer = html( doc, 'div', 'ohmylms-lang-bank is-sentence', {
 				'aria-label': labels.yourSentence,
 				role: 'group',
+				'data-drop': 'sentence',
 			} );
-			const bank = html( doc, 'div', 'ohmylms-lang-bank' );
+			const bank = html( doc, 'div', 'ohmylms-lang-bank is-source', {
+				'aria-label': labels.wordBank,
+				role: 'group',
+				'data-drop': 'bank',
+			} );
 			const actions = html( doc, 'div', 'ohmylms-lang-actions' );
 			const status = html( doc, 'p', 'ohmylms-activity-facts', {
 				'aria-live': 'polite',
 			} );
-			root.append( prompt, answer, bank, actions, status );
+			root.append( answer, bank, actions, status );
 
 			// The accepted order closest to what was built: the sentence itself, then the others.
 			const closest = () => {
@@ -57,116 +71,142 @@ export function mountSentenceBuilder( container, raw, options = {} ) {
 				);
 			};
 
-			const tile = ( item, position, marks ) => {
+			const change = ( next ) => {
+				built = next;
+				checked = false;
+				ctx.changed();
+			};
+			/**
+			 * @param {number}       id    Dragged tile.
+			 * @param {PointerEvent} event Where it was let go.
+			 * @return {number} Number of other tiles in the sentence that come before that place.
+			 */
+			const positionAt = ( id, event ) =>
+				[ ...answer.querySelectorAll( '[data-key]' ) ].filter(
+					( node ) => {
+						if ( node.dataset.key === `tile-${ id }` ) {
+							return false;
+						}
+						const box = node.getBoundingClientRect();
+						return (
+							event.clientY > box.bottom ||
+							( event.clientY >= box.top &&
+								event.clientX > box.left + box.width / 2 )
+						);
+					}
+				).length;
+			const tile = ( item, onClick ) => {
 				const button = html(
 					doc,
 					'button',
 					'ohmylms-lang-word',
-					{ type: 'button' },
+					{ type: 'button', 'data-key': `tile-${ item.id }` },
 					item.text
 				);
-				if ( checked && position !== undefined ) {
-					const right = marks[ position ];
-					button.classList.add( right ? 'is-correct' : 'is-wrong' );
-					button.append(
-						html(
-							doc,
-							'span',
-							'ohmylms-lang-mark',
-							{
-								'aria-label': right
-									? labels.correct
-									: labels.incorrect,
-							},
-							right ? ' ✓' : ' ✗'
-						)
-					);
-				}
+				button.addEventListener( 'click', onClick );
+				dragTile( button, root, ( zone, event ) => {
+					const others = built.filter( ( id ) => id !== item.id );
+					if ( zone === 'sentence' ) {
+						others.splice(
+							positionAt( item.id, event ),
+							0,
+							item.id
+						);
+					}
+					change( others );
+				} );
 				return button;
 			};
 
 			const render = () => {
 				const total = ctx.config.sentence.split( ' ' ).length;
-				prompt.textContent = ctx.config.prompt;
-				prompt.hidden = ! ctx.config.prompt;
 				const marks = checked ? closest() : [];
+				const correct = marks.filter( Boolean ).length;
+				answer.classList.toggle(
+					'is-right',
+					checked && correct === total
+				);
 				answer.replaceChildren(
 					...built.map( ( id, position ) => {
-						const button = tile( tiles[ id ], position, marks );
-						button.addEventListener( 'click', () => {
-							built = built.filter( ( other ) => other !== id );
-							checked = false;
-							render();
-						} );
+						const button = tile( tiles[ id ], () =>
+							change( built.filter( ( other ) => other !== id ) )
+						);
+						if ( checked ) {
+							markWord( ctx, button, marks[ position ] );
+						}
 						return button;
 					} )
 				);
+				if ( ! built.length ) {
+					answer.append(
+						html(
+							doc,
+							'span',
+							'ohmylms-tool-hint',
+							null,
+							labels.sentenceHint
+						)
+					);
+				}
 				bank.replaceChildren(
 					...mixed
 						.filter( ( item ) => ! built.includes( item.id ) )
-						.map( ( item ) => {
-							const button = tile( item );
-							button.addEventListener( 'click', () => {
-								built = [ ...built, item.id ];
-								checked = false;
-								render();
-							} );
-							return button;
-						} )
+						.map( ( item ) =>
+							tile( item, () => change( [ ...built, item.id ] ) )
+						)
 				);
+				bank.classList.toggle( 'is-empty', built.length === total );
 				actions.replaceChildren();
 				if ( ctx.config.mode === 'practice' ) {
-					const check = html(
-						doc,
-						'button',
-						'ohmylms-lang-button',
-						{ type: 'button' },
-						labels.check
-					);
-					check.disabled = built.length !== total;
-					check.addEventListener( 'click', () => {
-						checked = true;
-						render();
-					} );
-					actions.append( check );
+					if ( checked && correct < total ) {
+						actions.append(
+							// The words before the first wrong one stay.
+							actionButton( ctx, labels.tryAgain, 'act', () =>
+								change(
+									built.slice( 0, marks.indexOf( false ) )
+								)
+							)
+						);
+					} else {
+						const check = actionButton(
+							ctx,
+							labels.check,
+							'act',
+							() => {
+								checked = true;
+								ctx.changed();
+								if ( closest().every( Boolean ) ) {
+									celebrate( ctx.root );
+								}
+							}
+						);
+						check.disabled = built.length !== total || checked;
+						actions.append( check );
+					}
 				}
-				const undo = html(
-					doc,
-					'button',
-					'ohmylms-lang-button is-secondary',
-					{ type: 'button' },
-					labels.undo
+				const undo = actionButton(
+					ctx,
+					labels.undo,
+					'undo',
+					() => change( built.slice( 0, -1 ) ),
+					true
 				);
 				undo.disabled = ! built.length;
-				undo.addEventListener( 'click', () => {
-					built = built.slice( 0, -1 );
-					checked = false;
-					render();
-				} );
-				const again = html(
-					doc,
-					'button',
-					'ohmylms-lang-button is-secondary',
-					{ type: 'button' },
-					labels.startOver
-				);
-				again.addEventListener( 'click', () => {
-					activity.reset();
-					render();
-				} );
-				actions.append( undo, again );
+				actions.append( undo );
+				status.className = 'ohmylms-activity-facts';
+				status.textContent = '';
 				if ( checked ) {
-					const correct = marks.filter( Boolean ).length;
+					status.classList.add(
+						correct === total ? 'is-right' : 'is-partial'
+					);
 					status.textContent =
 						correct === total
 							? labels.allCorrect
 							: fill( labels.score, { n: correct, total } );
-				} else {
-					status.textContent = '';
 				}
 			};
 
-			const activity = {
+			return {
 				reset() {
 					tiles = ctx.config.sentence
 						.split( ' ' )
@@ -178,7 +218,6 @@ export function mountSentenceBuilder( container, raw, options = {} ) {
 				},
 				render,
 			};
-			return activity;
 		}
 	);
 }

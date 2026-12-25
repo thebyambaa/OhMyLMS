@@ -58,7 +58,8 @@ export function ActivityLibrary( { title, groups, choose, close, preview } ) {
 					( filter === 'recent' && recent.includes( item.value ) );
 				return (
 					show &&
-					( group.title + ' ' + item.label )
+					[ group.title, item.label, item.help ]
+						.join( ' ' )
 						.toLowerCase()
 						.includes( search.trim().toLowerCase() )
 				);
@@ -148,7 +149,30 @@ export function ActivityLibrary( { title, groups, choose, close, preview } ) {
 												choose( item.value );
 											} }
 										>
-											{ item.label }
+											{ item.help ? (
+												<span
+													style={ {
+														lineHeight: 1.35,
+													} }
+												>
+													<strong>
+														{ item.label }
+													</strong>
+													<br />
+													<span
+														style={ {
+															color: '#50575e',
+															fontSize: 12,
+															whiteSpace:
+																'normal',
+														} }
+													>
+														{ item.help }
+													</span>
+												</span>
+											) : (
+												item.label
+											) }
 										</Button>
 										{ preview && (
 											<Button

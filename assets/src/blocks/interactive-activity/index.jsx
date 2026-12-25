@@ -2,6 +2,7 @@
 import { createElement, useEffect, useRef, useState } from '@wordpress/element';
 import { registerBlockType } from '@wordpress/blocks';
 import {
+	BlockControls,
 	InnerBlocks,
 	InspectorControls,
 	useBlockProps,
@@ -12,8 +13,10 @@ import {
 	SelectControl,
 	TextControl,
 	ToggleControl,
+	ToolbarButton,
+	ToolbarGroup,
 } from '@wordpress/components';
-import { __ } from '@wordpress/i18n';
+import { __, _x } from '@wordpress/i18n';
 import { MathfieldElement } from 'ohmylms/mathlive';
 import { ActivityLibrary } from '../ActivityLibrary';
 import { select } from '@wordpress/data';
@@ -21,7 +24,8 @@ import metadata from './block.json';
 import { COLORS, MAX_FUNCTIONS, MAX_PARAMS } from './config.mjs';
 import { GRAPH, defaultConfig, normalizeActivity } from './activities.mjs';
 import { MOUNTERS } from './registry.mjs';
-import { ActivitySettings } from './settings.jsx';
+import { ICONS } from './icons.mjs';
+import { ActivitySettings, InstructionField } from './settings.jsx';
 
 /**
  * @return {Object} Interface text for the activity, translated for the editor.
@@ -49,10 +53,10 @@ function labels() {
 		hours: __( 'Hours', 'ohmylms' ),
 		minutes: __( 'Minutes', 'ohmylms' ),
 		converter: __( 'Unit converter', 'ohmylms' ),
-		quantity: __( 'Quantity', 'ohmylms' ),
-		amount: __( 'Amount', 'ohmylms' ),
-		from: __( 'From', 'ohmylms' ),
-		to: __( 'To', 'ohmylms' ),
+		quantity: _x( 'Quantity', 'measurement', 'ohmylms' ),
+		amount: _x( 'Amount', 'measurement', 'ohmylms' ),
+		from: _x( 'From', 'measurement', 'ohmylms' ),
+		to: _x( 'To', 'measurement', 'ohmylms' ),
 		length: __( 'Length', 'ohmylms' ),
 		mass: __( 'Mass', 'ohmylms' ),
 		time: __( 'Time', 'ohmylms' ),
@@ -62,13 +66,13 @@ function labels() {
 		total: __( 'Total', 'ohmylms' ),
 		mean: __( 'Mean', 'ohmylms' ),
 		median: __( 'Median', 'ohmylms' ),
-		mode: __( 'Mode', 'ohmylms' ),
+		mode: _x( 'Mode', 'statistics', 'ohmylms' ),
 		noMode: __( 'none', 'ohmylms' ),
 		range: __( 'Range', 'ohmylms' ),
 		geometry: __( 'Geometry', 'ohmylms' ),
 		side: __( 'Side', 'ohmylms' ),
 		perimeter: __( 'Perimeter', 'ohmylms' ),
-		area: __( 'Area', 'ohmylms' ),
+		area: _x( 'Area', 'measurement', 'ohmylms' ),
 		angle: __( 'Angle', 'ohmylms' ),
 		radius: __( 'Radius', 'ohmylms' ),
 		circumference: __( 'Circumference', 'ohmylms' ),
@@ -89,26 +93,168 @@ function labels() {
 		score: __( '{n} of {total} correct', 'ohmylms' ),
 		allCorrect: __( 'All correct. Well done!', 'ohmylms' ),
 		chosen: __( 'Chosen: {item}', 'ohmylms' ),
+		functionGraph: __( 'Function graph', 'ohmylms' ),
+		fullScreen: __( 'Full screen', 'ohmylms' ),
+		exitFullScreen: __( 'Exit full screen', 'ohmylms' ),
+		decrease: __( 'Decrease {name}', 'ohmylms' ),
+		increase: __( 'Increase {name}', 'ohmylms' ),
+		next: __( 'Next', 'ohmylms' ),
+		tryAgain: __( 'Try again', 'ohmylms' ),
+		solved: __( 'Solved: {n}', 'ohmylms' ),
+		taskClock: __( 'Set the clock to {time}', 'ohmylms' ),
+		taskNumber: __( 'Move the point to {value}', 'ohmylms' ),
+		taskFraction: __( 'Shade {fraction}', 'ohmylms' ),
+		distance: __( 'Distance {name}', 'ohmylms' ),
+		swap: __( 'Swap the units', 'ohmylms' ),
+		chartKind: __( 'Kind of chart', 'ohmylms' ),
+		barChart: __( 'Bar chart', 'ohmylms' ),
+		lineChart: __( 'Line chart', 'ohmylms' ),
+		pieChart: __( 'Pie chart', 'ohmylms' ),
+		sortHint: __(
+			'Drag a word to its group, or tap the word and then the group.',
+			'ohmylms'
+		),
+		sentenceHint: __(
+			'Tap the words in order, or drag them here.',
+			'ohmylms'
+		),
+		matchHint: __(
+			'Tap a word and then its partner, or drag from one to the other.',
+			'ohmylms'
+		),
+		zoomIn: __( 'Zoom in', 'ohmylms' ),
+		zoomOut: __( 'Zoom out', 'ohmylms' ),
+		resetView: __( 'Reset view', 'ohmylms' ),
+		play: __( 'Play {name}', 'ohmylms' ),
+		pause: __( 'Pause {name}', 'ohmylms' ),
 	};
 }
 
 /** @return {Object[]} Picker choices, one per activity type. */
 function activityChoices() {
 	return [
-		{ value: GRAPH, label: __( 'Function graph', 'ohmylms' ) },
-		{ value: 'number-line', label: __( 'Number line', 'ohmylms' ) },
-		{ value: 'fractions', label: __( 'Fractions', 'ohmylms' ) },
-		{ value: 'clock', label: __( 'Clock', 'ohmylms' ) },
-		{ value: 'converter', label: __( 'Unit converter', 'ohmylms' ) },
-		{ value: 'chart', label: __( 'Chart', 'ohmylms' ) },
-		{ value: 'geometry', label: __( 'Geometry', 'ohmylms' ) },
-		{ value: 'word-sort', label: __( 'Word sort', 'ohmylms' ) },
+		{
+			value: GRAPH,
+			label: __( 'Function graph', 'ohmylms' ),
+			help: __( 'Type equations and move sliders.', 'ohmylms' ),
+		},
+		{
+			value: 'number-line',
+			label: __( 'Number line', 'ohmylms' ),
+			help: __( 'Drag points along a line.', 'ohmylms' ),
+		},
+		{
+			value: 'fractions',
+			label: __( 'Fractions', 'ohmylms' ),
+			help: __( 'Shade parts of a bar or circle.', 'ohmylms' ),
+		},
+		{
+			value: 'clock',
+			label: __( 'Clock', 'ohmylms' ),
+			help: __( 'Turn the hands to set the time.', 'ohmylms' ),
+		},
+		{
+			value: 'converter',
+			label: __( 'Unit converter', 'ohmylms' ),
+			help: __( 'Change metres to centimetres and more.', 'ohmylms' ),
+		},
+		{
+			value: 'chart',
+			label: __( 'Chart', 'ohmylms' ),
+			help: __( 'Drag bars and see mean and median.', 'ohmylms' ),
+		},
+		{
+			value: 'geometry',
+			label: __( 'Geometry', 'ohmylms' ),
+			help: __( 'Move corners and measure a shape.', 'ohmylms' ),
+		},
+		{
+			value: 'word-sort',
+			label: __( 'Word sort', 'ohmylms' ),
+			help: __( 'Put words into the right groups.', 'ohmylms' ),
+		},
 		{
 			value: 'sentence-builder',
 			label: __( 'Sentence builder', 'ohmylms' ),
+			help: __( 'Put mixed-up words in order.', 'ohmylms' ),
 		},
-		{ value: 'match-pairs', label: __( 'Match pairs', 'ohmylms' ) },
-	];
+		{
+			value: 'match-pairs',
+			label: __( 'Match pairs', 'ohmylms' ),
+			help: __( 'Join words that belong together.', 'ohmylms' ),
+		},
+	].map( ( item ) => ( {
+		...item,
+		icon: <ToolIcon name={ item.value } />,
+	} ) );
+}
+
+/**
+ * @param {Object} props      Properties.
+ * @param {string} props.name Activity type.
+ * @return {Element} The icon the activity also shows on the page.
+ */
+function ToolIcon( { name } ) {
+	return (
+		<svg
+			viewBox="0 0 24 24"
+			width="24"
+			height="24"
+			// Block editor styles fill icons, which would turn these lines into shapes.
+			style={ { fill: 'none' } }
+			stroke="currentColor"
+			strokeWidth="1.8"
+			strokeLinecap="round"
+			strokeLinejoin="round"
+			aria-hidden="true"
+			focusable="false"
+		>
+			{ ICONS[ name ].map( ( d ) => (
+				<path key={ d } d={ d } fill="none" />
+			) ) }
+		</svg>
+	);
+}
+
+/**
+ * The configuration a newly chosen tool starts with, its sample text in the editor's language.
+ *
+ * @param {string} type Activity type.
+ * @return {Object} Configuration.
+ */
+function sampleConfig( type ) {
+	const config = defaultConfig( type );
+	switch ( type ) {
+		case 'chart':
+			return {
+				...config,
+				items: [
+					{ label: __( 'Apples', 'ohmylms' ), value: 4 },
+					{ label: __( 'Bananas', 'ohmylms' ), value: 7 },
+					{ label: __( 'Oranges', 'ohmylms' ), value: 3 },
+				],
+			};
+		case 'word-sort':
+			return {
+				...config,
+				prompt: __( 'Sort the words into the right group.', 'ohmylms' ),
+			};
+		case 'sentence-builder':
+			return {
+				...config,
+				prompt: __(
+					'Put the words in order to make a sentence.',
+					'ohmylms'
+				),
+			};
+		case 'match-pairs':
+			return {
+				...config,
+				prompt: __( 'Match each word with its opposite.', 'ohmylms' ),
+			};
+		default:
+			return config;
+	}
 }
 
 /**
@@ -208,14 +354,6 @@ function ActivityPreview( { activity, config } ) {
 }
 
 /**
- * Editor for the interactive activity block.
- *
- * @param {Object}                props               Block editor properties.
- * @param {Object}                props.attributes    Saved activity and configuration.
- * @param {function(Object):void} props.setAttributes Update saved attributes.
- * @return {Element} Editor.
- */
-/**
  * Blocks that can sit under an activity: questions to answer about it, and text to frame them.
  */
 const ACTIVITY_CONTENT_BLOCKS = [
@@ -227,6 +365,16 @@ const ACTIVITY_CONTENT_BLOCKS = [
 	'core/image',
 ];
 
+/**
+ * Editor for the interactive activity block.
+ *
+ * @param {Object}                props               Block editor properties.
+ * @param {Object}                props.attributes    Saved activity and configuration.
+ * @param {function(Object):void} props.setAttributes Update saved attributes.
+ * @param {string}                props.clientId      Block identifier.
+ * @param {boolean}               props.isSelected    Whether the block is selected.
+ * @return {Element} Editor.
+ */
 export function InteractiveActivityEdit( {
 	attributes,
 	setAttributes,
@@ -250,6 +398,14 @@ export function InteractiveActivityEdit( {
 		: defaultConfig( activity );
 	const blockProps = useBlockProps( { className: 'ohmylms-activity' } );
 	const save = ( next ) => setAttributes( { config: next } );
+	const choose = ( value ) => {
+		if ( value !== activity ) {
+			setAttributes( {
+				activity: value,
+				config: sampleConfig( value ),
+			} );
+		}
+	};
 	const setView = ( key, value ) =>
 		save( { ...config, view: { ...config.view, [ key ]: value } } );
 	const setParam = ( index, key, value ) =>
@@ -295,14 +451,16 @@ export function InteractiveActivityEdit( {
 		.find( ( name ) => ! usedNames.includes( name ) );
 	return (
 		<div { ...blockProps }>
-			{ isSelected && (
-				<Button
-					variant="secondary"
-					onClick={ () => setLibrary( true ) }
-				>
-					{ __( 'Browse tools', 'ohmylms' ) }
-				</Button>
-			) }
+			<BlockControls>
+				<ToolbarGroup>
+					<ToolbarButton
+						icon={ <ToolIcon name={ activity } /> }
+						onClick={ () => setLibrary( true ) }
+					>
+						{ __( 'Change tool', 'ohmylms' ) }
+					</ToolbarButton>
+				</ToolbarGroup>
+			</BlockControls>
 			{ library && (
 				<ActivityLibrary
 					title={ __( 'Choose an interactive tool', 'ohmylms' ) }
@@ -312,16 +470,11 @@ export function InteractiveActivityEdit( {
 						<ActivityPreview
 							key={ value }
 							activity={ value }
-							config={ defaultConfig( value ) }
+							config={ sampleConfig( value ) }
 						/>
 					) }
 					choose={ ( value ) => {
-						if ( value !== activity ) {
-							setAttributes( {
-								activity: value,
-								config: defaultConfig( value ),
-							} );
-						}
+						choose( value );
 						setLibrary( false );
 					} }
 				/>
@@ -330,13 +483,26 @@ export function InteractiveActivityEdit( {
 				<PanelBody title={ __( 'Activity', 'ohmylms' ) }>
 					<SelectControl
 						label={ __( 'Type', 'ohmylms' ) }
+						help={
+							activityChoices().find(
+								( item ) => item.value === activity
+							).help
+						}
 						value={ activity }
-						options={ activityChoices() }
-						onChange={ ( next ) =>
-							setAttributes( {
-								activity: next,
-								config: defaultConfig( next ),
-							} )
+						options={ activityChoices().map(
+							( { value, label } ) => ( { value, label } )
+						) }
+						onChange={ choose }
+					/>
+					<InstructionField
+						value={ config.prompt }
+						onCommit={ ( prompt ) =>
+							save(
+								normalizeActivity( activity, {
+									...config,
+									prompt,
+								} )
+							)
 						}
 					/>
 				</PanelBody>

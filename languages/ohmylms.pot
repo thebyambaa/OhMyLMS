@@ -15202,6 +15202,434 @@ msgstr ""
 msgid "Chosen: {item}"
 msgstr ""
 
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx
+#: includes/Blocks/InteractiveActivityBlock.php
+msgctxt "statistics"
+msgid "Mode"
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx
+#: includes/Blocks/InteractiveActivityBlock.php
+msgctxt "measurement"
+msgid "Area"
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx
+#: includes/Blocks/InteractiveActivityBlock.php
+msgctxt "measurement"
+msgid "Quantity"
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx
+#: includes/Blocks/InteractiveActivityBlock.php
+msgctxt "measurement"
+msgid "Amount"
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx
+#: includes/Blocks/InteractiveActivityBlock.php
+msgctxt "measurement"
+msgid "From"
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx
+#: includes/Blocks/InteractiveActivityBlock.php
+msgctxt "measurement"
+msgid "To"
+msgstr ""
+
+#: includes/Blocks/InteractiveActivityBlock.php:499
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:99
+#: assets/dist/admin/interactive-activity-block.js:6173
+msgid "Decrease {name}"
+msgstr ""
+
+#: includes/Blocks/InteractiveActivityBlock.php:500
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:100
+#: assets/dist/admin/interactive-activity-block.js:6174
+msgid "Increase {name}"
+msgstr ""
+
+#: includes/Blocks/InteractiveActivityBlock.php:503
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:103
+#: assets/dist/admin/interactive-activity-block.js:6177
+msgid "Solved: {n}"
+msgstr ""
+
+#: includes/Blocks/InteractiveActivityBlock.php:504
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:104
+#: assets/dist/admin/interactive-activity-block.js:6178
+msgid "Set the clock to {time}"
+msgstr ""
+
+#: includes/Blocks/InteractiveActivityBlock.php:505
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:105
+#: assets/dist/admin/interactive-activity-block.js:6179
+msgid "Move the point to {value}"
+msgstr ""
+
+#: includes/Blocks/InteractiveActivityBlock.php:506
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:106
+#: assets/dist/admin/interactive-activity-block.js:6180
+msgid "Shade {fraction}"
+msgstr ""
+
+#: includes/Blocks/InteractiveActivityBlock.php:507
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:107
+#: assets/dist/admin/interactive-activity-block.js:6181
+msgid "Distance {name}"
+msgstr ""
+
+#: includes/Blocks/InteractiveActivityBlock.php:508
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:108
+#: assets/dist/admin/interactive-activity-block.js:6182
+msgid "Swap the units"
+msgstr ""
+
+#: includes/Blocks/InteractiveActivityBlock.php:509
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:109
+#: assets/dist/admin/interactive-activity-block.js:6183
+msgid "Kind of chart"
+msgstr ""
+
+#: includes/Blocks/InteractiveActivityBlock.php:513
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:113
+#: assets/dist/admin/interactive-activity-block.js:6187
+msgid "Drag a word to its group, or tap the word and then the group."
+msgstr ""
+
+#: includes/Blocks/InteractiveActivityBlock.php:514
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:117
+#: assets/dist/admin/interactive-activity-block.js:6191
+msgid "Tap the words in order, or drag them here."
+msgstr ""
+
+#: includes/Blocks/InteractiveActivityBlock.php:515
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:121
+#: assets/dist/admin/interactive-activity-block.js:6195
+msgid "Tap a word and then its partner, or drag from one to the other."
+msgstr ""
+
+#: includes/Blocks/InteractiveActivityBlock.php:516
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:125
+#: assets/dist/admin/interactive-activity-block.js:6199
+msgid "Zoom in"
+msgstr ""
+
+#: includes/Blocks/InteractiveActivityBlock.php:517
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:126
+#: assets/dist/admin/interactive-activity-block.js:6200
+msgid "Zoom out"
+msgstr ""
+
+#: includes/Blocks/InteractiveActivityBlock.php:518
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:127
+#: assets/dist/admin/interactive-activity-block.js:6201
+msgid "Reset view"
+msgstr ""
+
+#: includes/Blocks/InteractiveActivityBlock.php:519
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:128
+#: assets/dist/admin/interactive-activity-block.js:6202
+msgid "Play {name}"
+msgstr ""
+
+#: includes/Blocks/InteractiveActivityBlock.php:520
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:129
+#: assets/dist/admin/interactive-activity-block.js:6203
+msgid "Pause {name}"
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/dist/admin/native-lesson-editor.js:1
+#: assets/dist/admin/question-player-block.js:1
+#: assets/src/blocks/ActivityLibrary.jsx:46
+#: assets/src/features/question-bank/BankPicker.jsx:533
+#: assets/dist/admin/interactive-activity-block.js:52
+#: assets/dist/admin/question-player-block.js:75
+msgid "Favourites"
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/dist/admin/question-player-block.js:1
+#: assets/src/blocks/ActivityLibrary.jsx:47
+#: assets/dist/admin/interactive-activity-block.js:53
+#: assets/dist/admin/question-player-block.js:76
+msgid "Recent"
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/dist/admin/question-player-block.js:1
+#: assets/src/blocks/ActivityLibrary.jsx:73
+#: assets/dist/admin/interactive-activity-block.js:79
+#: assets/dist/admin/question-player-block.js:102
+msgid "Search activities"
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/dist/admin/question-player-block.js:1
+#: assets/src/blocks/ActivityLibrary.jsx:95
+#: assets/dist/admin/interactive-activity-block.js:101
+#: assets/dist/admin/question-player-block.js:124
+msgid "No activities here yet. Try All or change your search."
+msgstr ""
+
+#. translators: %s: activity title.
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/dist/admin/question-player-block.js:1
+#: assets/src/blocks/ActivityLibrary.jsx:205
+#: assets/dist/admin/interactive-activity-block.js:211
+#: assets/dist/admin/question-player-block.js:234
+#, js-format
+msgid "Favourite %s"
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/settings.jsx:114
+#: assets/dist/admin/interactive-activity-block.js:5467
+msgid "Optional. Tells learners what to do; shown above the activity."
+msgstr ""
+
+#. translators: %d: row number.
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/settings.jsx:223
+#: assets/dist/admin/interactive-activity-block.js:5576
+#, js-format
+msgid "Remove row %d"
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/settings.jsx:316
+#: assets/dist/admin/interactive-activity-block.js:5669
+msgid "Learners get one random task after another and check each answer. Nothing is graded; use a question block for marks."
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/settings.jsx:320
+#: assets/dist/admin/interactive-activity-block.js:5673
+msgid "Learners try things freely and see the values."
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/settings.jsx:328
+#: assets/dist/admin/interactive-activity-block.js:5681
+msgid "Practice with random tasks"
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/settings.jsx:580
+#: assets/dist/admin/interactive-activity-block.js:5933
+msgid "Learners can switch the kind of chart"
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/settings.jsx:615
+#: assets/dist/admin/interactive-activity-block.js:5968
+msgid "Two to four groups. Separate the words with commas, up to eight in a group."
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/settings.jsx:631
+#: assets/dist/admin/interactive-activity-block.js:5984
+msgid "Not saved yet: at least two groups need words."
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/settings.jsx:694
+#: assets/dist/admin/interactive-activity-block.js:6047
+msgid "Two to eight pairs. Learners get the partners mixed up."
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/settings.jsx:700
+#: assets/dist/admin/interactive-activity-block.js:6053
+msgid "Word"
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/settings.jsx:701
+#: assets/dist/admin/interactive-activity-block.js:6054
+msgid "Partner"
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/settings.jsx:706
+#: assets/dist/admin/interactive-activity-block.js:6059
+msgid "Not saved yet: at least two pairs need both words."
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:139
+#: assets/dist/admin/interactive-activity-block.js:6213
+msgid "Type equations and move sliders."
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:144
+#: assets/dist/admin/interactive-activity-block.js:6218
+msgid "Drag points along a line."
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:149
+#: assets/dist/admin/interactive-activity-block.js:6223
+msgid "Shade parts of a bar or circle."
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:154
+#: assets/dist/admin/interactive-activity-block.js:6228
+msgid "Turn the hands to set the time."
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:159
+#: assets/dist/admin/interactive-activity-block.js:6233
+msgid "Change metres to centimetres and more."
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:164
+#: assets/dist/admin/interactive-activity-block.js:6238
+msgid "Drag bars and see mean and median."
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:169
+#: assets/dist/admin/interactive-activity-block.js:6243
+msgid "Move corners and measure a shape."
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:174
+#: assets/dist/admin/interactive-activity-block.js:6248
+msgid "Put words into the right groups."
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:179
+#: assets/dist/admin/interactive-activity-block.js:6253
+msgid "Put mixed-up words in order."
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:184
+#: assets/dist/admin/interactive-activity-block.js:6258
+msgid "Join words that belong together."
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:232
+#: assets/dist/admin/interactive-activity-block.js:6306
+msgid "Apples"
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:233
+#: assets/dist/admin/interactive-activity-block.js:6307
+msgid "Bananas"
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:234
+#: assets/dist/admin/interactive-activity-block.js:6308
+msgid "Oranges"
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:240
+#: assets/dist/admin/interactive-activity-block.js:6314
+msgid "Sort the words into the right group."
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:245
+#: assets/dist/admin/interactive-activity-block.js:6319
+msgid "Put the words in order to make a sentence."
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:253
+#: assets/dist/admin/interactive-activity-block.js:6327
+msgid "Match each word with its opposite."
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:460
+#: assets/dist/admin/interactive-activity-block.js:6534
+msgid "Change tool"
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:466
+#: assets/dist/admin/interactive-activity-block.js:6540
+msgid "Choose an interactive tool"
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:702
+#: assets/dist/admin/interactive-activity-block.js:6776
+msgid "Explore functions, numbers, fractions and shapes."
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:711
+#: assets/dist/admin/interactive-activity-block.js:6785
+msgid "Build a chart and explore data."
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:715
+#: assets/dist/admin/interactive-activity-block.js:6789
+msgid "Languages"
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:717
+#: assets/dist/admin/interactive-activity-block.js:6791
+msgid "Sort words, build sentences and match pairs."
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:721
+#: assets/dist/admin/interactive-activity-block.js:6795
+msgid "Time and measurement"
+msgstr ""
+
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:723
+#: assets/dist/admin/interactive-activity-block.js:6797
+msgid "Read a clock or convert between units."
+msgstr ""
+
+#: assets/src/blocks/interactive-activity/block.json
+msgctxt "block title"
+msgid "Interactive Tools"
+msgstr ""
+
 #: includes/Blocks/InteractiveActivityBlock.php:512
 msgid "This interactive activity needs JavaScript."
 msgstr ""
@@ -19846,6 +20274,9 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-syllabus.a8497008a850.js:1
 #: assets/interactivity/question-player.js:396
 #: assets/blocks/arcade-games/view.js:1180
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:101
+#: assets/dist/admin/interactive-activity-block.js:6175
 msgid "Next"
 msgstr ""
 
@@ -23404,10 +23835,16 @@ msgstr ""
 #: includes/Extensions/Video.php:759
 #: assets/blocks/arcade-games/view.js:679
 #: assets/blocks/arcade-games/view.js:680
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:97
+#: assets/dist/admin/interactive-activity-block.js:6171
 msgid "Full screen"
 msgstr ""
 
 #: includes/Extensions/Video.php:287
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:98
+#: assets/dist/admin/interactive-activity-block.js:6172
 msgid "Exit full screen"
 msgstr ""
 
@@ -28837,6 +29274,9 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
 #: assets/dist/admin/chunks/admin-app-webhooks.f6a4a0022e16.js:1
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:102
+#: assets/dist/admin/interactive-activity-block.js:6176
 msgid "Try again"
 msgstr ""
 
@@ -36409,6 +36849,9 @@ msgid "Vectors and matrices"
 msgstr ""
 
 #: includes/Skills/SubjectProfiles.php:66
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:709
+#: assets/dist/admin/interactive-activity-block.js:6783
 msgid "Statistics"
 msgstr ""
 
@@ -36433,6 +36876,9 @@ msgid "Generic"
 msgstr ""
 
 #: includes/Skills/SubjectProfiles.php:90
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/index.jsx:700
+#: assets/dist/admin/interactive-activity-block.js:6774
 msgid "Mathematics"
 msgstr ""
 
@@ -38956,6 +39402,9 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-quizzes.14bf3e440369.js:1
 #: assets/dist/admin/chunks/admin-app-skill-workspace.86ec847b0908.js:1
 #: assets/dist/admin/chunks/admin-app-students.000251b2f2de.js:1
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/ActivityLibrary.jsx:45
+#: assets/dist/admin/interactive-activity-block.js:51
 msgid "All"
 msgstr ""
 
@@ -51489,6 +51938,9 @@ msgstr ""
 #: assets/dist/admin/chunks/admin-app-certificates.86bf5cbefcb0.js:1
 #: assets/dist/admin/chunks/admin-app-courses.4c7fddc9383b.js:1
 #: assets/dist/admin/chunks/admin-app-emails.a5f5192b8433.js:1
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/ActivityLibrary.jsx:180
+#: assets/dist/admin/interactive-activity-block.js:186
 msgid "Preview"
 msgstr ""
 
@@ -53555,6 +54007,9 @@ msgstr ""
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/question-editor/InteractiveEditors.jsx:711
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:8454
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/settings.jsx:630
+#: assets/dist/admin/interactive-activity-block.js:5983
 msgid "Add group"
 msgstr ""
 
@@ -61497,6 +61952,9 @@ msgstr ""
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/question-editor/MatchTableGridEditor.jsx:217
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:2498
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/settings.jsx:571
+#: assets/dist/admin/interactive-activity-block.js:5924
 msgid "Add row"
 msgstr ""
 
@@ -63489,6 +63947,9 @@ msgstr ""
 #: assets/dist/admin/native-lesson-editor.js:1
 #: assets/src/features/question-editor/BankAnswerFields.jsx:629
 #: assets/dist/admin/chunks/admin-app-question-editors.a143c4e039f2.js:9867
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/settings.jsx:705
+#: assets/dist/admin/interactive-activity-block.js:6058
 msgid "Add pair"
 msgstr ""
 
@@ -68134,18 +68595,6 @@ msgid "Data"
 msgstr ""
 
 #: assets/dist/admin/interactive-activity-block.js:1
-#: assets/src/blocks/interactive-activity/settings.jsx:353
-#: assets/dist/admin/interactive-activity-block.js:3735
-msgid "One row per line: a label, a comma, then a number. Two rows at least."
-msgstr ""
-
-#: assets/dist/admin/interactive-activity-block.js:1
-#: assets/src/blocks/interactive-activity/settings.jsx:386
-#: assets/dist/admin/interactive-activity-block.js:3768
-msgid "Not saved: the data needs at least two rows. Your previous rows are back."
-msgstr ""
-
-#: assets/dist/admin/interactive-activity-block.js:1
 #: assets/src/blocks/interactive-activity/settings.jsx:395
 #: assets/dist/admin/interactive-activity-block.js:3777
 msgid "Learners can change the numbers"
@@ -68179,18 +68628,6 @@ msgstr ""
 #: assets/src/blocks/interactive-activity/settings.jsx:435
 #: assets/dist/admin/interactive-activity-block.js:3817
 msgid "Groups and words"
-msgstr ""
-
-#: assets/dist/admin/interactive-activity-block.js:1
-#: assets/src/blocks/interactive-activity/settings.jsx:436
-#: assets/dist/admin/interactive-activity-block.js:3818
-msgid "One group per line: its name, a colon, then its words separated by commas. Two groups at least."
-msgstr ""
-
-#: assets/dist/admin/interactive-activity-block.js:1
-#: assets/src/blocks/interactive-activity/settings.jsx:470
-#: assets/dist/admin/interactive-activity-block.js:3852
-msgid "Not saved: at least two groups with words are needed. Your previous groups are back."
 msgstr ""
 
 #: assets/dist/admin/interactive-activity-block.js:1
@@ -68228,18 +68665,6 @@ msgstr ""
 #: assets/dist/admin/interactive-activity-block.js:3914
 #: assets/blocks/arcade-games/view.js:1047
 msgid "Pairs"
-msgstr ""
-
-#: assets/dist/admin/interactive-activity-block.js:1
-#: assets/src/blocks/interactive-activity/settings.jsx:533
-#: assets/dist/admin/interactive-activity-block.js:3915
-msgid "One pair per line: the left word, an equals sign, then its partner. Two pairs at least."
-msgstr ""
-
-#: assets/dist/admin/interactive-activity-block.js:1
-#: assets/src/blocks/interactive-activity/settings.jsx:563
-#: assets/dist/admin/interactive-activity-block.js:3945
-msgid "Not saved: at least two complete pairs are needed. Your previous pairs are back."
 msgstr ""
 
 #: assets/dist/admin/interactive-activity-block.js:1
@@ -72207,6 +72632,9 @@ msgid "You can also focus a tab and press Alt + Left or Right to move it."
 msgstr ""
 
 #: assets/src/features/navigation/MovableTabs.jsx:360
+#: assets/dist/admin/interactive-activity-block.js:1
+#: assets/src/blocks/interactive-activity/settings.jsx:623
+#: assets/dist/admin/interactive-activity-block.js:5976
 msgid "Group name"
 msgstr ""
 
@@ -72336,11 +72764,6 @@ msgstr ""
 #: assets/src/blocks/explore-menu/block.json
 msgctxt "block description"
 msgid "An Explore item for the site navigation that opens every subject across the full width of the screen."
-msgstr ""
-
-#: assets/src/blocks/interactive-activity/block.json
-msgctxt "block title"
-msgid "OhMyLMS Interactive Activity"
 msgstr ""
 
 #: assets/src/blocks/interactive-activity/block.json
