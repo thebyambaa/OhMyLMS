@@ -22,6 +22,7 @@ export const DEFAULT_CONFIG = {
 	functions: [ { id: 'f1', latex: 'x^2', color: COLORS[ 0 ] } ],
 	allowAdd: true,
 	allowEdit: true,
+	prompt: '',
 };
 
 /**
@@ -101,5 +102,9 @@ export function normalizeConfig( input ) {
 		functions,
 		allowAdd: source.allowAdd !== false,
 		allowEdit: source.allowEdit !== false,
+		prompt:
+			typeof source.prompt === 'string'
+				? source.prompt.replace( /<[^>]*>/g, '' ).slice( 0, 120 )
+				: '',
 	};
 }

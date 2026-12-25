@@ -1,12 +1,24 @@
 import { COLORS } from './config.mjs';
-import { formatNumber, statistics } from './activities.mjs';
-import { createActivity, html, svg } from './kit.mjs';
+import {
+	CHART_KINDS,
+	formatNumber,
+	niceScale,
+	statistics,
+} from './activities.mjs';
+import {
+	createActivity,
+	followPointer,
+	html,
+	icon,
+	showFacts,
+	svg,
+} from './kit.mjs';
 
-const WIDTH = 480;
-const HEIGHT = 280;
-const LEFT = 44;
-const TOP = 28;
-const BOTTOM = 40;
+const LEFT = 46;
+const RIGHT = 12;
+const TOP = 30;
+const BOTTOM = 34;
+const KIND_LABELS = { bar: 'barChart', line: 'lineChart', pie: 'pieChart' };
 
 /**
  * Bar, line or pie chart of a small table the learner can edit.
@@ -18,220 +30,325 @@ const BOTTOM = 40;
  */
 export function mountChart( container, raw, options = {} ) {
 	return createActivity( 'chart', container, raw, options, ( root, ctx ) => {
-		const { doc } = ctx;
+		const { doc, labels } = ctx;
 		let values = [];
+		let kind = 'bar';
+		let width = 480;
+		let height = 300;
+		let inputs = [];
+		let marks = [];
+		// While a bar is dragged the axis stays as it was, so the bar follows the finger.
+		let held = null;
+		const colour = ( index ) => COLORS[ index % COLORS.length ];
 		const title = html( doc, 'h4', 'ohmylms-activity-title' );
-		const view = svg( doc, 'svg', {
-			viewBox: `0 0 ${ WIDTH } ${ HEIGHT }`,
-			class: 'ohmylms-activity-svg is-chart',
-			role: 'img',
+		const kinds = html( doc, 'div', 'ohmylms-tool-choices', {
+			role: 'group',
+			'aria-label': labels.chartKind,
 		} );
+		const view = svg( doc, 'svg', { role: 'img' } );
 		const table = html( doc, 'table', 'ohmylms-activity-table' );
-		const stats = html( doc, 'p', 'ohmylms-activity-facts', {
+		const readout = html( doc, 'ul', 'ohmylms-activity-readout', {
 			'aria-live': 'polite',
 		} );
-		root.append( title, view, table, stats );
+		root.append( title, kinds, view, table, readout );
+		const kindButtons = CHART_KINDS.map( ( name ) => {
+			const label = labels[ KIND_LABELS[ name ] ];
+			const button = html( doc, 'button', 'ohmylms-tool-choice', {
+				type: 'button',
+			} );
+			button.append(
+				icon( doc, name ),
+				html( doc, 'span', '', null, label )
+			);
+			button.addEventListener( 'click', () => {
+				kind = name;
+				build();
+				ctx.changed();
+			} );
+			return [ name, button ];
+		} );
+		kinds.append( ...kindButtons.map( ( entry ) => entry[ 1 ] ) );
 
-		const plot = () => {
-			const { kind, items } = ctx.config;
-			view.replaceChildren();
-			if ( kind === 'pie' ) {
-				const total = values.reduce( ( sum, value ) => sum + value, 0 );
-				const centre = [ HEIGHT / 2, HEIGHT / 2 ];
-				const radius = HEIGHT / 2 - 16;
-				if ( total === 0 ) {
-					view.append(
-						svg( doc, 'circle', {
-							cx: centre[ 0 ],
-							cy: centre[ 1 ],
-							r: radius,
-							class: 'ohmylms-activity-part',
-							fill: 'none',
-						} )
-					);
-				}
-				let from = -Math.PI / 2;
-				values.forEach( ( value, index ) => {
-					if ( value <= 0 ) {
-						return;
-					}
-					const to = from + ( value / total ) * Math.PI * 2;
-					const colour = COLORS[ index % COLORS.length ];
-					if ( value === total ) {
-						view.append(
-							svg( doc, 'circle', {
-								cx: centre[ 0 ],
-								cy: centre[ 1 ],
-								r: radius,
-								fill: colour,
-							} )
-						);
-					} else {
-						const at = ( angle ) =>
-							`${ centre[ 0 ] + radius * Math.cos( angle ) } ${ centre[ 1 ] + radius * Math.sin( angle ) }`;
-						view.append(
-							svg( doc, 'path', {
-								d: `M ${ centre[ 0 ] } ${ centre[ 1 ] } L ${ at( from ) } A ${ radius } ${ radius } 0 ${ to - from > Math.PI ? 1 : 0 } 1 ${ at( to ) } Z`,
-								fill: colour,
-							} )
-						);
-					}
-					from = to;
+		const slot = () => ( width - LEFT - RIGHT ) / values.length;
+		const middle = ( index ) => LEFT + slot() * ( index + 0.5 );
+		const floor = () => height - BOTTOM;
+		const axis = () => held || niceScale( Math.max( 1, ...values ) );
+		const y = ( value ) =>
+			floor() - ( value / axis().max ) * ( floor() - TOP );
+		const setValue = ( index, value ) => {
+			if ( value !== values[ index ] ) {
+				values[ index ] = value;
+				ctx.changed();
+			}
+		};
+
+		const drag = ( index, event ) => {
+			event.preventDefault();
+			held = axis();
+			// A tenth of a grid line, but whole numbers stay whole.
+			const fine = held.step / 10;
+			const whole = values.every( Number.isInteger );
+			const step = whole ? Math.max( 1, Math.round( fine ) ) : fine;
+			const move = ( at ) => {
+				const box = view.getBoundingClientRect();
+				const py = ( ( at.clientY - box.top ) / box.height ) * height;
+				const value =
+					( ( floor() - py ) / ( floor() - TOP ) ) * held.max;
+				const snapped = Math.round( value / step ) * step;
+				setValue(
+					index,
+					Number(
+						Math.min( held.max, Math.max( 0, snapped ) ).toFixed(
+							6
+						)
+					)
+				);
+			};
+			view.classList.add( 'is-dragging' );
+			move( event );
+			followPointer( event, move, () => {
+				held = null;
+				view.classList.remove( 'is-dragging' );
+				ctx.render();
+			} );
+		};
+
+		const grid = svg( doc, 'g' );
+		const lineMark = svg( doc, 'polyline', {
+			fill: 'none',
+			class: 'ohmylms-tool-line',
+		} );
+		/** Make the marks once per kind and size; `plot()` moves them, so changes can be animated. */
+		const build = () => {
+			const pie = kind === 'pie';
+			width = Math.max( 280, Math.min( 900, root.clientWidth || 480 ) );
+			height = pie ? 260 : Math.round( Math.min( 340, width * 0.62 ) );
+			view.setAttribute(
+				'viewBox',
+				pie ? '0 0 260 260' : `0 0 ${ width } ${ height }`
+			);
+			view.setAttribute(
+				'class',
+				`ohmylms-activity-svg is-chart is-${ kind }${ ctx.config.allowEdit && ! pie ? ' is-editable' : '' }`
+			);
+			marks = [];
+			if ( pie ) {
+				view.replaceChildren();
+				return;
+			}
+			const room = Math.max( 1, Math.floor( slot() / 7.5 ) );
+			marks = values.map( ( unused, index ) => {
+				const { label } = ctx.config.items[ index ];
+				const caption = svg(
+					doc,
+					'text',
+					{
+						x: middle( index ),
+						y: floor() + 21,
+						'text-anchor': 'middle',
+						class: 'ohmylms-activity-tick-label',
+					},
+					label.length > room
+						? `${ label.slice( 0, Math.max( 1, room - 1 ) ) }…`
+						: label
+				);
+				const amount = svg( doc, 'text', {
+					x: middle( index ),
+					'text-anchor': 'middle',
+					class: 'ohmylms-tool-amount',
 				} );
-				items.forEach( ( item, index ) => {
-					const y = 30 + index * 20;
-					view.append(
-						svg( doc, 'rect', {
-							x: HEIGHT + 20,
-							y: y - 11,
-							width: 12,
-							height: 12,
-							fill: COLORS[ index % COLORS.length ],
-						} ),
+				const mark =
+					kind === 'bar'
+						? svg( doc, 'rect', {
+								x: middle( index ) - slot() * 0.34,
+								width: slot() * 0.68,
+								rx: Math.min( 6, slot() * 0.1 ),
+								fill: colour( index ),
+								class: 'ohmylms-tool-bar',
+							} )
+						: svg( doc, 'circle', {
+								cx: middle( index ),
+								r: 7,
+								fill: colour( index ),
+								class: 'ohmylms-tool-node',
+							} );
+				const column = svg( doc, 'g' );
+				column.append( mark, amount, caption );
+				if ( ctx.config.allowEdit ) {
+					const hit = svg( doc, 'rect', {
+						x: middle( index ) - slot() / 2,
+						y: TOP - 22,
+						width: slot(),
+						height: floor() - TOP + 22,
+						fill: 'transparent',
+						class: 'ohmylms-tool-hit',
+					} );
+					hit.addEventListener( 'pointerdown', ( event ) => {
+						if ( ! event.button ) {
+							drag( index, event );
+						}
+					} );
+					column.append( hit );
+				}
+				return { column, mark, amount };
+			} );
+			view.replaceChildren(
+				grid,
+				...( kind === 'line' ? [ lineMark ] : [] ),
+				...marks.map( ( mark ) => mark.column )
+			);
+		};
+
+		const plotPie = () => {
+			const total = values.reduce( ( sum, value ) => sum + value, 0 );
+			const centre = 130;
+			const radius = 118;
+			const at = ( angle, reach = radius ) => [
+				centre + reach * Math.cos( angle ),
+				centre + reach * Math.sin( angle ),
+			];
+			const nodes = [
+				svg( doc, 'circle', {
+					cx: centre,
+					cy: centre,
+					r: radius,
+					class: 'ohmylms-tool-empty',
+				} ),
+			];
+			const texts = [];
+			let from = -Math.PI / 2;
+			values.forEach( ( value, index ) => {
+				if ( value <= 0 ) {
+					return;
+				}
+				const to = from + ( value / total ) * Math.PI * 2;
+				const share = value / total;
+				nodes.push(
+					share === 1
+						? svg( doc, 'circle', {
+								cx: centre,
+								cy: centre,
+								r: radius,
+								fill: colour( index ),
+							} )
+						: svg( doc, 'path', {
+								d: `M ${ centre } ${ centre } L ${ at( from ).join( ' ' ) } A ${ radius } ${ radius } 0 ${ share > 0.5 ? 1 : 0 } 1 ${ at( to ).join( ' ' ) } Z`,
+								fill: colour( index ),
+								class: 'ohmylms-tool-slice',
+							} )
+				);
+				if ( share >= 0.06 ) {
+					const [ x, top ] =
+						share === 1
+							? [ centre, centre ]
+							: at( ( from + to ) / 2, radius * 0.66 );
+					texts.push(
 						svg(
 							doc,
 							'text',
 							{
-								x: HEIGHT + 38,
-								y,
-								class: 'ohmylms-activity-tick-label',
+								x,
+								y: top + 5,
+								'text-anchor': 'middle',
+								class: 'ohmylms-tool-share',
 							},
-							`${ item.label } (${ formatNumber( values[ index ] ) })`
+							`${ Math.round( share * 1000 ) / 10 }%`
 						)
 					);
-				} );
+				}
+				from = to;
+			} );
+			view.replaceChildren( ...nodes, ...texts );
+		};
+
+		const plot = () => {
+			if ( kind === 'pie' ) {
+				plotPie();
 				return;
 			}
-			const max = Math.max( 1, ...values );
-			const plotWidth = WIDTH - LEFT - 12;
-			const plotHeight = HEIGHT - TOP - BOTTOM;
-			const slot = plotWidth / items.length;
-			const y = ( value ) =>
-				TOP + plotHeight - ( value / max ) * plotHeight;
-			view.append(
-				svg( doc, 'line', {
-					x1: LEFT,
-					y1: TOP,
-					x2: LEFT,
-					y2: TOP + plotHeight,
-					class: 'ohmylms-activity-axis',
-				} ),
-				svg( doc, 'line', {
-					x1: LEFT,
-					y1: TOP + plotHeight,
-					x2: WIDTH - 12,
-					y2: TOP + plotHeight,
-					class: 'ohmylms-activity-axis',
-				} ),
-				svg(
-					doc,
-					'text',
-					{
-						x: LEFT - 6,
-						y: TOP + 4,
-						'text-anchor': 'end',
-						class: 'ohmylms-activity-tick-label',
-					},
-					formatNumber( max )
-				),
-				svg(
-					doc,
-					'text',
-					{
-						x: LEFT - 6,
-						y: TOP + plotHeight + 4,
-						'text-anchor': 'end',
-						class: 'ohmylms-activity-tick-label',
-					},
-					'0'
-				)
-			);
-			items.forEach( ( item, index ) => {
-				const centre = LEFT + slot * index + slot / 2;
-				view.append(
+			const { max, step } = axis();
+			grid.replaceChildren();
+			for ( let value = 0; value <= max + step / 2; value += step ) {
+				grid.append(
+					svg( doc, 'line', {
+						x1: LEFT,
+						x2: width - RIGHT,
+						y1: y( value ),
+						y2: y( value ),
+						class: value
+							? 'ohmylms-tool-grid'
+							: 'ohmylms-activity-axis',
+					} ),
 					svg(
 						doc,
 						'text',
 						{
-							x: centre,
-							y: TOP + plotHeight + 18,
-							'text-anchor': 'middle',
+							x: LEFT - 8,
+							y: y( value ) + 4,
+							'text-anchor': 'end',
 							class: 'ohmylms-activity-tick-label',
 						},
-						item.label.slice( 0, 12 )
-					)
-				);
-				if ( kind === 'bar' ) {
-					view.append(
-						svg( doc, 'rect', {
-							x: centre - slot * 0.35,
-							y: y( values[ index ] ),
-							width: slot * 0.7,
-							height: TOP + plotHeight - y( values[ index ] ),
-							fill: COLORS[ index % COLORS.length ],
-						} ),
-						svg(
-							doc,
-							'text',
-							{
-								x: centre,
-								y: y( values[ index ] ) - 5,
-								'text-anchor': 'middle',
-								class: 'ohmylms-activity-tick-label',
-							},
-							formatNumber( values[ index ] )
-						)
-					);
-				}
-			} );
-			if ( kind === 'line' ) {
-				const points = values.map( ( value, index ) => [
-					LEFT + slot * index + slot / 2,
-					y( value ),
-				] );
-				view.append(
-					svg( doc, 'polyline', {
-						points: points
-							.map( ( point ) => point.join( ',' ) )
-							.join( ' ' ),
-						fill: 'none',
-						stroke: COLORS[ 0 ],
-						'stroke-width': 3,
-					} ),
-					...points.map( ( point ) =>
-						svg( doc, 'circle', {
-							cx: point[ 0 ],
-							cy: point[ 1 ],
-							r: 5,
-							fill: COLORS[ 0 ],
-						} )
+						formatNumber( value )
 					)
 				);
 			}
+			marks.forEach( ( { mark, amount }, index ) => {
+				const top = y( values[ index ] );
+				if ( kind === 'bar' ) {
+					mark.setAttribute( 'y', top );
+					mark.setAttribute( 'height', floor() - top );
+				} else {
+					mark.setAttribute( 'cy', top );
+				}
+				amount.setAttribute( 'y', top - ( kind === 'bar' ? 7 : 13 ) );
+				amount.textContent = formatNumber( values[ index ] );
+			} );
+			lineMark.setAttribute(
+				'points',
+				values
+					.map(
+						( value, index ) =>
+							`${ middle( index ) },${ y( value ) }`
+					)
+					.join( ' ' )
+			);
 		};
 
 		const render = () => {
 			title.textContent = ctx.config.title;
 			title.hidden = ! ctx.config.title;
-			view.setAttribute(
-				'aria-label',
-				ctx.config.title || ctx.labels.chart
+			kinds.hidden = ! ctx.config.allowKind;
+			kindButtons.forEach( ( [ name, button ] ) =>
+				button.setAttribute( 'aria-pressed', String( name === kind ) )
 			);
+			view.setAttribute( 'aria-label', ctx.config.title || labels.chart );
 			plot();
+			inputs.forEach( ( input, index ) => {
+				if ( doc.activeElement !== input ) {
+					input.value = values[ index ];
+				}
+			} );
 			const summary = statistics( values );
-			stats.textContent = [
-				`${ ctx.labels.total }: ${ formatNumber( summary.total ) }`,
-				`${ ctx.labels.mean }: ${ formatNumber( summary.mean ) }`,
-				`${ ctx.labels.median }: ${ formatNumber( summary.median ) }`,
-				`${ ctx.labels.mode }: ${ summary.modes.length ? summary.modes.map( formatNumber ).join( ', ' ) : ctx.labels.noMode }`,
-				`${ ctx.labels.range }: ${ formatNumber( summary.range ) }`,
-			].join( ' · ' );
+			showFacts( readout, [
+				[ labels.total, formatNumber( summary.total ) ],
+				[ labels.mean, formatNumber( summary.mean ) ],
+				[ labels.median, formatNumber( summary.median ) ],
+				[
+					labels.mode,
+					summary.modes.length
+						? summary.modes.map( formatNumber ).join( ', ' )
+						: labels.noMode,
+				],
+				[ labels.range, formatNumber( summary.range ) ],
+			] );
 		};
 
 		return {
 			// The table is built once per configuration so typing never loses focus.
 			reset() {
 				values = ctx.config.items.map( ( item ) => item.value );
+				kind = ctx.config.kind;
+				inputs = [];
 				table.replaceChildren(
 					...ctx.config.items.map( ( item, index ) => {
 						const row = html( doc, 'tr' );
@@ -241,8 +358,9 @@ export function mountChart( container, raw, options = {} ) {
 								type: 'number',
 								min: 0,
 								step: 'any',
+								inputmode: 'decimal',
 								value: item.value,
-								'aria-label': `${ item.label } ${ ctx.labels.value }`,
+								'aria-label': `${ item.label } ${ labels.value }`,
 							} );
 							input.addEventListener( 'input', () => {
 								const next = Number( input.value );
@@ -250,26 +368,43 @@ export function mountChart( container, raw, options = {} ) {
 									input.value !== '' &&
 									Number.isFinite( next )
 								) {
-									values[ index ] = Math.min(
-										1e6,
-										Math.max( 0, next )
+									setValue(
+										index,
+										Math.min( 1e6, Math.max( 0, next ) )
 									);
-									render();
 								}
 							} );
+							input.addEventListener( 'change', () => {
+								input.value = values[ index ];
+							} );
+							inputs.push( input );
 							value.append( input );
 						} else {
 							value.textContent = formatNumber( item.value );
 						}
-						row.append(
-							html( doc, 'th', '', { scope: 'row' }, item.label ),
-							value
+						const name = html( doc, 'th', '', { scope: 'row' } );
+						const swatch = html(
+							doc,
+							'span',
+							'ohmylms-activity-swatch',
+							{ 'aria-hidden': 'true' }
 						);
+						swatch.style.setProperty(
+							'--ohmylms-activity-color',
+							colour( index )
+						);
+						name.append( swatch, item.label );
+						row.append( name, value );
 						return row;
 					} )
 				);
+				build();
 			},
 			render,
+			resize() {
+				build();
+				render();
+			},
 		};
 	} );
 }

@@ -1,26 +1,1001 @@
-.ohmylms-activity-layout {
-	display: grid;
-	grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-	gap: 16px;
-	align-items: start;
+/*
+ * Interactive Tools: one card for every tool, with its name, Start over and full screen at the top.
+ * Colors come from the design tokens (docs/DESIGN-TOKENS.md) with a fallback for pages without them.
+ * The graph and geometry boards stay white in every theme, like paper.
+ */
+
+.ohmylms-activity-kit {
+	--ohmylms-tool-surface: var(--oml-surface, #fff);
+	--ohmylms-tool-subtle: var(--oml-subtle, #f8fafc);
+	--ohmylms-tool-text: var(--oml-text, #1e293b);
+	--ohmylms-tool-muted: var(--oml-muted, #5b6472);
+	--ohmylms-tool-border: var(--oml-border, #d8dee7);
+	--ohmylms-tool-primary: var(--oml-primary, #1865f2);
+	--ohmylms-tool-hour: #1d4ed8;
+	--ohmylms-tool-minute: #dc2626;
+	--ohmylms-tool-fast: 150ms;
+
+	position: relative;
+	container-type: inline-size;
+	box-sizing: border-box;
+	overflow: hidden;
+	width: 100%;
+	border: 1px solid var(--ohmylms-tool-border);
+	border-radius: 16px;
+	background: var(--ohmylms-tool-surface);
+	box-shadow: var(--oml-shadow-md, 0 4px 14px rgba(15, 23, 42, 0.08));
+	color: var(--ohmylms-tool-text);
+	font-size: 16px;
+	line-height: 1.5;
+	text-align: start;
 }
 
+[data-theme="dark"] .ohmylms-activity-kit {
+	--ohmylms-tool-hour: #93b4ff;
+	--ohmylms-tool-minute: #ff9b8f;
+}
+
+@media (prefers-color-scheme: dark) {
+
+	[data-theme="system"] .ohmylms-activity-kit {
+		--ohmylms-tool-hour: #93b4ff;
+		--ohmylms-tool-minute: #ff9b8f;
+	}
+}
+
+.ohmylms-activity-kit *,
+.ohmylms-activity-kit *::before,
+.ohmylms-activity-kit *::after {
+	box-sizing: border-box;
+}
+
+/* A part that is hidden stays hidden, whatever layout its own rule sets. */
+.ohmylms-activity-kit [hidden] {
+	display: none !important;
+}
+
+/*
+ * extended-questions.css also styles .ohmylms-activity and centres its children, which would
+ * shrink an activity to fit its content and resize it as the learner moves things.
+ */
+.ohmylms-activity > .ohmylms-activity-host,
+.ohmylms-activity > .ohmylms-activity-kit {
+	width: 100%;
+}
+
+.ohmylms-activity-kit :is(button, input, select, [tabindex]):focus-visible {
+	outline: 3px solid var(--oml-focus, #1865f2);
+	outline-offset: 2px;
+}
+
+.ohmylms-tool-hidden {
+	position: absolute;
+	overflow: hidden;
+	width: 1px;
+	height: 1px;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Top bar. */
+.ohmylms-tool-head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 10px 8px 16px;
+	border-bottom: 1px solid var(--ohmylms-tool-border);
+	background: var(--ohmylms-tool-subtle);
+}
+
+.ohmylms-tool-name {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+	font-weight: 600;
+}
+
+.ohmylms-tool-icon {
+	flex: none;
+	width: 22px;
+	height: 22px;
+	fill: none;
+	stroke: currentcolor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.ohmylms-tool-name .ohmylms-tool-icon {
+	color: var(--ohmylms-tool-primary);
+}
+
+.ohmylms-activity-kit button {
+	font-family: inherit;
+	line-height: 1.3;
+	text-transform: none;
+	letter-spacing: normal;
+	cursor: pointer;
+	touch-action: manipulation;
+}
+
+.ohmylms-activity-kit .ohmylms-tool-key,
+.ohmylms-activity-kit .ohmylms-activity-remove {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-width: 44px;
+	min-height: 44px;
+	padding: 0;
+	border: 1px solid var(--ohmylms-tool-border);
+	border-radius: 12px;
+	background: var(--ohmylms-tool-surface);
+	color: var(--ohmylms-tool-text);
+	font-size: 15px;
+	transition: background-color var(--ohmylms-tool-fast), transform var(--ohmylms-tool-fast);
+}
+
+.ohmylms-activity-kit .ohmylms-tool-key.is-text {
+	padding: 0 14px 0 10px;
+}
+
+.ohmylms-activity-kit .ohmylms-tool-key:hover {
+	background: var(--oml-primary-soft, #e8f0fe);
+}
+
+.ohmylms-activity-kit .ohmylms-tool-key:active {
+	transform: scale(0.94);
+}
+
+@container (max-width: 480px) {
+
+	.ohmylms-tool-key.is-text > span {
+		position: absolute;
+		overflow: hidden;
+		width: 1px;
+		height: 1px;
+		clip-path: inset(50%);
+	}
+
+	.ohmylms-activity-kit .ohmylms-tool-key.is-text {
+		padding: 0;
+	}
+}
+
+.ohmylms-activity-kit .ohmylms-lang-prompt {
+	margin: 0;
+	padding: 14px 18px 0;
+	font-size: 18px;
+	font-weight: 600;
+}
+
+.ohmylms-tool-body {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: 16px 18px 18px;
+}
+
+/* Full screen. */
+.ohmylms-activity-kit.is-full {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	overflow: auto;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	border: 0;
+	border-radius: 0;
+	font-size: 18px;
+}
+
+.ohmylms-activity-kit.is-full .ohmylms-tool-body {
+	width: 100%;
+	max-width: 1200px;
+	margin: 0 auto;
+}
+
+/* Tasks in practice mode. */
+.ohmylms-tool-task {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 14px 16px;
+	border: 2px solid transparent;
+	border-radius: 14px;
+	background: var(--oml-primary-soft, #e8f0fe);
+}
+
+.ohmylms-tool-task.is-right,
+.ohmylms-lang-bank.is-right {
+	border-color: var(--oml-success, #16a34a);
+	background: var(--oml-success-soft, #e6f6e7);
+}
+
+.ohmylms-tool-task.is-wrong {
+	border-color: var(--oml-danger, #d92916);
+	background: var(--oml-danger-soft, #fceeec);
+	animation: ohmylms-tool-shake 320ms;
+}
+
+.ohmylms-activity-kit .ohmylms-tool-question {
+	margin: 0;
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.ohmylms-activity-kit .ohmylms-tool-status {
+	margin: 0;
+	font-weight: 600;
+}
+
+.ohmylms-tool-score {
+	margin-inline-start: auto;
+	color: var(--ohmylms-tool-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.ohmylms-tool-party {
+	position: absolute;
+	inset: 0;
+	z-index: 5;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.ohmylms-tool-party > span {
+	position: absolute;
+	top: 45%;
+	left: 50%;
+	width: 10px;
+	height: 14px;
+	border-radius: 3px;
+}
+
+/* Facts. */
+.ohmylms-activity-kit .ohmylms-activity-readout {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ohmylms-activity-readout > li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 8px;
+	margin: 0;
+	padding: 6px 12px;
+	border: 1px solid var(--ohmylms-tool-border);
+	border-radius: 10px;
+	background: var(--ohmylms-tool-subtle);
+	font-variant-numeric: tabular-nums;
+}
+
+.ohmylms-activity-readout > li.has-color {
+	border-inline-start: 5px solid var(--ohmylms-activity-color);
+}
+
+.ohmylms-activity-readout > li > span {
+	color: var(--ohmylms-tool-muted);
+	font-size: 0.88em;
+}
+
+.ohmylms-activity-kit .ohmylms-activity-facts {
+	min-height: 1.5em;
+	margin: 0;
+	color: var(--ohmylms-tool-muted);
+}
+
+.ohmylms-activity-kit .ohmylms-activity-facts.is-right {
+	color: var(--oml-success-text, #00740a);
+	font-weight: 600;
+}
+
+.ohmylms-activity-kit .ohmylms-activity-facts.is-partial {
+	color: var(--oml-danger-text, #c32514);
+	font-weight: 600;
+}
+
+/* Fields and sliders. */
+.ohmylms-activity-controls {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+	gap: 14px 24px;
+}
+
+.ohmylms-activity-control {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+
+.ohmylms-activity-control label {
+	margin: 0;
+	color: var(--ohmylms-tool-muted);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.ohmylms-activity-control.is-stepper {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	align-items: baseline;
+}
+
+.ohmylms-activity-param-value {
+	font-size: 18px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	text-align: end;
+}
+
+.ohmylms-tool-track {
+	display: flex;
+	grid-column: 1 / -1;
+	align-items: center;
+	gap: 10px;
+}
+
+.ohmylms-activity-kit input[type="range"] {
+	--ohmylms-tool-accent: var(--ohmylms-tool-primary);
+
+	flex: 1;
+	width: 100%;
+	min-width: 0;
+	height: 44px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	appearance: none;
+	cursor: pointer;
+	touch-action: pan-y;
+}
+
+.ohmylms-activity-kit .is-hour input[type="range"] {
+	--ohmylms-tool-accent: var(--ohmylms-tool-hour);
+}
+
+.ohmylms-activity-kit .is-minute input[type="range"] {
+	--ohmylms-tool-accent: var(--ohmylms-tool-minute);
+}
+
+.ohmylms-activity-kit input[type="range"]::-webkit-slider-runnable-track {
+	height: 8px;
+	border-radius: 999px;
+	background: linear-gradient(to right, var(--ohmylms-tool-accent) var(--ohmylms-tool-fill, 50%), var(--ohmylms-tool-border) var(--ohmylms-tool-fill, 50%));
+}
+
+.ohmylms-activity-kit input[type="range"]::-moz-range-track {
+	height: 8px;
+	border-radius: 999px;
+	background: linear-gradient(to right, var(--ohmylms-tool-accent) var(--ohmylms-tool-fill, 50%), var(--ohmylms-tool-border) var(--ohmylms-tool-fill, 50%));
+}
+
+.ohmylms-activity-kit input[type="range"]::-webkit-slider-thumb {
+	width: 26px;
+	height: 26px;
+	margin-top: -9px;
+	border: 4px solid #fff;
+	border-radius: 50%;
+	background: var(--ohmylms-tool-accent);
+	box-shadow: 0 1px 5px rgba(15, 23, 42, 0.45);
+	appearance: none;
+}
+
+.ohmylms-activity-kit input[type="range"]::-moz-range-thumb {
+	width: 18px;
+	height: 18px;
+	border: 4px solid #fff;
+	border-radius: 50%;
+	background: var(--ohmylms-tool-accent);
+	box-shadow: 0 1px 5px rgba(15, 23, 42, 0.45);
+}
+
+.ohmylms-activity-kit :is(select, input[type="number"]) {
+	width: 100%;
+	min-height: 46px;
+	margin: 0;
+	padding: 6px 12px;
+	border: 1px solid var(--ohmylms-tool-border);
+	border-radius: 10px;
+	background-color: var(--ohmylms-tool-surface);
+	color: var(--ohmylms-tool-text);
+	font: inherit;
+}
+
+/* Drawings. */
+.ohmylms-activity-svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 12px;
+	background: transparent;
+	user-select: none;
+}
+
+.ohmylms-activity-axis,
+.ohmylms-activity-tick {
+	stroke: var(--ohmylms-tool-muted);
+	stroke-width: 2.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.ohmylms-activity-tick {
+	stroke-width: 2;
+}
+
+.ohmylms-activity-tick-label {
+	fill: var(--ohmylms-tool-text);
+	font-size: 14px;
+	font-variant-numeric: tabular-nums;
+}
+
+.ohmylms-activity-tick.is-zero {
+	stroke: var(--ohmylms-tool-text);
+	stroke-width: 3.5;
+}
+
+.ohmylms-activity-tick-label.is-zero {
+	font-weight: 700;
+}
+
+.ohmylms-activity-svg.is-number-line {
+	background: var(--ohmylms-tool-subtle);
+	cursor: pointer;
+	touch-action: none;
+}
+
+.ohmylms-tool-span {
+	opacity: 0.45;
+	stroke: var(--ohmylms-tool-primary);
+	stroke-width: 9;
+	stroke-linecap: round;
+}
+
+.ohmylms-activity-handle {
+	cursor: grab;
+	transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ohmylms-activity-handle.is-dragging {
+	cursor: grabbing;
+	transition: none;
+}
+
+.ohmylms-activity-kit .ohmylms-activity-handle:focus-visible {
+	outline: none;
+}
+
+.ohmylms-tool-pin {
+	fill: var(--ohmylms-activity-color);
+	filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.35));
+	transform-box: fill-box;
+	transform-origin: 50% 100%;
+	transition: transform var(--ohmylms-tool-fast);
+}
+
+.ohmylms-activity-handle.is-dragging .ohmylms-tool-pin {
+	transform: scale(1.12);
+}
+
+.ohmylms-activity-handle:focus-visible .ohmylms-tool-pin {
+	stroke: var(--ohmylms-tool-text);
+	stroke-width: 3;
+}
+
+.ohmylms-tool-dot {
+	fill: var(--ohmylms-tool-surface);
+	stroke: var(--ohmylms-activity-color);
+	stroke-width: 4;
+}
+
+.ohmylms-tool-pin-label {
+	fill: #fff;
+	font-size: 15px;
+	font-weight: 700;
+	pointer-events: none;
+}
+
+/* Fractions. */
+.ohmylms-tool-stage {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 16px 32px;
+}
+
+.ohmylms-activity-svg.is-fractions {
+	flex: 0 1 300px;
+	min-width: 0;
+	touch-action: none;
+}
+
+.ohmylms-activity-svg.is-fractions.is-bar {
+	flex-basis: 100%;
+}
+
+.ohmylms-tool-side {
+	display: flex;
+	flex: 1 1 220px;
+	align-items: center;
+	gap: 20px;
+}
+
+.ohmylms-tool-fraction {
+	display: inline-grid;
+	flex: none;
+	min-width: 1.4em;
+	color: var(--ohmylms-tool-primary);
+	font-size: 44px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.15;
+	text-align: center;
+}
+
+.ohmylms-tool-fraction > span + span {
+	border-top: 4px solid currentcolor;
+}
+
+.ohmylms-activity-part {
+	cursor: pointer;
+	fill: var(--ohmylms-tool-subtle);
+	stroke: #1d4ed8;
+	stroke-width: 2;
+	stroke-linejoin: round;
+	transition: fill var(--ohmylms-tool-fast);
+}
+
+.ohmylms-activity-part.is-shaded {
+	fill: #3b82f6;
+}
+
+.ohmylms-activity-part:hover {
+	fill: #bfdbfe;
+}
+
+.ohmylms-activity-part.is-shaded:hover {
+	fill: #60a5fa;
+}
+
+.ohmylms-activity-kit .ohmylms-activity-part:focus-visible {
+	outline: none;
+	stroke: var(--ohmylms-tool-text);
+	stroke-width: 5;
+	paint-order: stroke;
+}
+
+/* Clock. */
+.ohmylms-activity-svg.is-clock {
+	align-self: center;
+	width: min(320px, 100%);
+	cursor: grab;
+	touch-action: none;
+}
+
+.ohmylms-activity-svg.is-clock.is-dragging {
+	cursor: grabbing;
+}
+
+.ohmylms-activity-clock-face {
+	fill: var(--ohmylms-tool-subtle);
+	stroke: var(--ohmylms-tool-primary);
+	stroke-width: 7;
+}
+
+.ohmylms-tool-minute-tick {
+	stroke: var(--ohmylms-tool-muted);
+	stroke-width: 1;
+}
+
+.ohmylms-tool-minute-tick.is-five {
+	stroke-width: 2.5;
+}
+
+.ohmylms-tool-minute-label {
+	fill: var(--ohmylms-tool-minute);
+	font-size: 10.5px;
+	font-weight: 600;
+}
+
+.ohmylms-tool-hour-label {
+	fill: var(--ohmylms-tool-hour);
+	font-size: 20px;
+	font-weight: 700;
+}
+
+.ohmylms-activity-hand line {
+	stroke-linecap: round;
+}
+
+.ohmylms-activity-hand.is-hour line {
+	stroke: var(--ohmylms-tool-hour);
+	stroke-width: 9;
+}
+
+.ohmylms-activity-hand.is-hour circle {
+	fill: var(--ohmylms-tool-hour);
+}
+
+.ohmylms-activity-hand.is-minute line {
+	stroke: var(--ohmylms-tool-minute);
+	stroke-width: 5;
+}
+
+.ohmylms-activity-hand.is-minute circle {
+	fill: var(--ohmylms-tool-minute);
+}
+
+.ohmylms-tool-hub {
+	fill: var(--ohmylms-tool-text);
+}
+
+.ohmylms-activity-kit .ohmylms-activity-digital {
+	display: flex;
+	align-items: center;
+	align-self: center;
+	gap: 12px;
+	margin: 0;
+	padding: 8px 20px;
+	border-radius: 12px;
+	background: #1e293b;
+	color: #fff;
+	font-size: 28px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 700;
+}
+
+.ohmylms-activity-digital .ohmylms-tool-icon {
+	width: 26px;
+	height: 26px;
+	color: #a5b4fc;
+}
+
+.ohmylms-activity-digital.is-day .ohmylms-tool-icon {
+	color: #facc15;
+}
+
+/* Unit converter. */
+.ohmylms-tool-convert {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+	align-items: center;
+	gap: 12px;
+}
+
+.ohmylms-tool-side-card {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 12px;
+	align-self: stretch;
+	padding: 14px;
+	border: 1px solid var(--ohmylms-tool-border);
+	border-radius: 14px;
+	background: var(--ohmylms-tool-subtle);
+}
+
+.ohmylms-tool-side-card.is-result {
+	border-color: transparent;
+	background: var(--oml-primary-soft, #e8f0fe);
+}
+
+.ohmylms-tool-result {
+	overflow-wrap: anywhere;
+	font-size: 26px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	line-height: 46px;
+}
+
+@container (max-width: 480px) {
+
+	.ohmylms-tool-convert {
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: center;
+	}
+
+	.ohmylms-tool-side-card {
+		width: 100%;
+	}
+
+	.ohmylms-tool-convert > .ohmylms-tool-key .ohmylms-tool-icon {
+		transform: rotate(90deg);
+	}
+}
+
+/* Chart. */
+.ohmylms-activity-kit .ohmylms-activity-title {
+	margin: 0;
+	font-size: 20px;
+	text-align: center;
+}
+
+.ohmylms-tool-choices {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	align-self: center;
+	padding: 4px;
+	border-radius: 14px;
+	background: var(--oml-primary-soft, #e8f0fe);
+}
+
+.ohmylms-activity-kit .ohmylms-tool-choice {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+	padding: 0 14px;
+	border: 0;
+	border-radius: 11px;
+	background: transparent;
+	color: var(--ohmylms-tool-text);
+	font-size: 15px;
+}
+
+.ohmylms-activity-kit .ohmylms-tool-choice[aria-pressed="true"] {
+	background: var(--ohmylms-tool-surface);
+	box-shadow: var(--oml-shadow-sm, 0 1px 3px rgba(15, 23, 42, 0.25));
+	font-weight: 600;
+}
+
+@container (max-width: 480px) {
+
+	.ohmylms-activity-kit .ohmylms-tool-choice {
+		flex: 1;
+		justify-content: center;
+		padding: 0 8px;
+		font-size: 13px;
+	}
+
+	.ohmylms-tool-choice .ohmylms-tool-icon {
+		display: none;
+	}
+
+	.ohmylms-tool-choices {
+		align-self: stretch;
+	}
+}
+
+.ohmylms-activity-svg.is-pie {
+	align-self: center;
+	width: min(300px, 100%);
+}
+
+.ohmylms-tool-grid {
+	stroke: var(--ohmylms-tool-border);
+	stroke-width: 1;
+}
+
+.ohmylms-tool-bar {
+	transition: y 220ms ease-out, height 220ms ease-out;
+}
+
+.ohmylms-tool-node {
+	stroke: var(--ohmylms-tool-surface);
+	stroke-width: 3;
+	transition: cy 220ms ease-out;
+}
+
+.ohmylms-tool-line {
+	stroke: var(--ohmylms-tool-muted);
+	stroke-width: 3;
+	stroke-linejoin: round;
+}
+
+.is-dragging :is(.ohmylms-tool-bar, .ohmylms-tool-node) {
+	transition: none;
+}
+
+.ohmylms-tool-hit {
+	touch-action: none;
+}
+
+.is-editable .ohmylms-tool-hit {
+	cursor: ns-resize;
+}
+
+.ohmylms-tool-hit:hover {
+	fill: rgba(100, 116, 139, 0.1);
+}
+
+.ohmylms-tool-amount {
+	fill: var(--ohmylms-tool-text);
+	font-size: 15px;
+	font-weight: 700;
+	pointer-events: none;
+}
+
+.ohmylms-tool-slice {
+	stroke: var(--ohmylms-tool-surface);
+	stroke-width: 3;
+	stroke-linejoin: round;
+}
+
+.ohmylms-tool-share {
+	fill: #fff;
+	font-size: 14px;
+	font-weight: 700;
+}
+
+.ohmylms-tool-empty {
+	fill: var(--ohmylms-tool-subtle);
+	stroke: var(--ohmylms-tool-border);
+	stroke-width: 2;
+}
+
+.ohmylms-activity-kit .ohmylms-activity-table,
+.ohmylms-activity-table tbody {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+	gap: 8px;
+	width: 100%;
+	margin: 0;
+	border: 0;
+}
+
+.ohmylms-activity-table tr {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 6px 6px 6px 12px;
+	border: 1px solid var(--ohmylms-tool-border);
+	border-radius: 12px;
+	background: var(--ohmylms-tool-subtle);
+}
+
+.ohmylms-activity-kit .ohmylms-activity-table :is(th, td) {
+	padding: 0;
+	border: 0;
+	background: none;
+	text-align: start;
+}
+
+.ohmylms-activity-kit .ohmylms-activity-table th {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+	overflow-wrap: anywhere;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.ohmylms-activity-kit .ohmylms-activity-table td {
+	min-height: 32px;
+	padding-inline-end: 8px;
+	font-weight: 700;
+	line-height: 32px;
+}
+
+.ohmylms-activity-kit .ohmylms-activity-table td:has(input) {
+	flex: 0 0 88px;
+	padding: 0;
+}
+
+/* Graph and geometry boards. */
 .ohmylms-activity-board {
 	width: 100%;
 	aspect-ratio: 4 / 3;
-	border: 1px solid #d0d5dd;
-	border-radius: 8px;
+	border: 1px solid var(--ohmylms-tool-border);
+	border-radius: 12px;
 	background: #fff;
+	color: #1e293b;
 	touch-action: pan-y;
+}
+
+.is-geometry .ohmylms-activity-board {
+	aspect-ratio: 14 / 11;
+	touch-action: none;
+}
+
+.ohmylms-activity-kit.is-full .ohmylms-activity-board {
+	max-height: calc(100vh - 220px);
+}
+
+.ohmylms-activity-kit .ohmylms-activity-board :focus-visible {
+	outline: none;
+	stroke: #1e293b;
+	stroke-width: 5px;
+}
+
+.ohmylms-tool-measure {
+	padding: 0 6px;
+	border-radius: 6px;
+	background: rgba(255, 255, 255, 0.9);
+	color: #1d4ed8;
+	font-family: inherit;
+	font-size: 14px;
+	font-weight: 700;
+	pointer-events: none;
+}
+
+.ohmylms-tool-corner {
+	color: #9a3412;
+	font-family: inherit;
+	font-size: 18px;
+	font-weight: 700;
+}
+
+.ohmylms-activity-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+	gap: 18px;
+	align-items: start;
+}
+
+@container (max-width: 700px) {
+
+	.ohmylms-activity-layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.ohmylms-tool-graph {
+	position: relative;
+}
+
+.ohmylms-tool-zoom {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.ohmylms-activity-kit .ohmylms-tool-zoom .ohmylms-tool-key {
+	border-color: #d8dee7;
+	background: rgba(255, 255, 255, 0.92);
+	color: #1e293b;
+}
+
+@container (max-width: 480px) {
+
+	.ohmylms-tool-zoom {
+		position: static;
+		flex-direction: row;
+		justify-content: flex-end;
+		margin-top: 8px;
+	}
+}
+
+.ohmylms-tool-trace {
+	position: absolute;
+	top: 8px;
+	left: 8px;
+	padding: 4px 12px;
+	border-radius: 8px;
+	background: var(--ohmylms-activity-color, #1e293b);
+	color: #fff;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	pointer-events: none;
 }
 
 .ohmylms-activity-panel {
 	display: flex;
 	flex-direction: column;
-	gap: 12px;
+	gap: 14px;
 }
 
-.ohmylms-activity-rows {
+.ohmylms-activity-kit .ohmylms-activity-rows {
 	display: flex;
 	flex-direction: column;
 	gap: 8px;
@@ -34,87 +1009,84 @@
 	grid-template-columns: auto minmax(0, 1fr) auto;
 	gap: 8px;
 	align-items: center;
+	margin: 0;
 }
 
 .ohmylms-activity-swatch {
-	width: 6px;
+	width: 8px;
 	align-self: stretch;
-	border-radius: 3px;
+	border-radius: 4px;
 	background: var(--ohmylms-activity-color, #2563eb);
+}
+
+.ohmylms-activity-table .ohmylms-activity-swatch {
+	flex: none;
+	width: 14px;
+	height: 14px;
+	border-radius: 4px;
 }
 
 .ohmylms-activity-field {
 	min-width: 0;
-	padding: 6px 8px;
-	border: 1px solid #d0d5dd;
-	border-radius: 6px;
+	padding: 6px 10px;
+	border: 1px solid var(--oml-border, #d8dee7);
+	border-radius: 10px;
 	background: #fff;
+	color: #1e293b;
 	font-size: 1.15em;
 }
 
+.ohmylms-activity-field::part(menu-toggle) {
+	display: none;
+}
+
 .ohmylms-activity-row.is-invalid .ohmylms-activity-field {
-	border-color: #b42318;
+	border-color: var(--oml-danger, #b42318);
 }
 
-.ohmylms-activity-remove {
-	min-width: 32px;
-	min-height: 32px;
-	border: 0;
-	border-radius: 6px;
-	background: transparent;
-	font-size: 1.4em;
-	line-height: 1;
-	cursor: pointer;
-}
-
-.ohmylms-activity-error {
+.ohmylms-activity-kit .ohmylms-activity-error {
 	grid-column: 2 / -1;
 	margin: 0;
-	color: #b42318;
+	color: var(--oml-danger-text, #b42318);
 	font-size: 0.85em;
 }
 
-.ohmylms-activity-add {
+.ohmylms-activity-kit .ohmylms-activity-add {
+	display: inline-flex;
+	align-items: center;
 	align-self: flex-start;
-	padding: 6px 12px;
-	border: 1px solid #d0d5dd;
-	border-radius: 6px;
-	background: #fff;
-	cursor: pointer;
+	gap: 6px;
+	min-height: 44px;
+	padding: 0 16px 0 10px;
+	border: 1px dashed var(--ohmylms-tool-primary);
+	border-radius: 12px;
+	background: transparent;
+	color: var(--ohmylms-tool-primary);
+	font-size: 15px;
+	font-weight: 600;
 }
 
 .ohmylms-activity-params {
 	display: flex;
 	flex-direction: column;
-	gap: 8px;
+	gap: 4px;
 }
 
 .ohmylms-activity-param {
 	display: grid;
-	grid-template-columns: 1.5em minmax(0, 1fr) 3.5em;
-	gap: 8px;
+	grid-template-columns: 1em minmax(0, 1fr) 3em 44px;
+	gap: 10px;
 	align-items: center;
 }
 
 .ohmylms-activity-param-name {
+	font-size: 18px;
 	font-style: italic;
 	font-weight: 600;
 }
 
-.ohmylms-activity-param-value {
-	font-variant-numeric: tabular-nums;
-	text-align: right;
-}
-
 .ohmylms-activity-param-editor {
 	margin-bottom: 16px;
-}
-
-@media (max-width: 700px) {
-
-	.ohmylms-activity-layout {
-		grid-template-columns: minmax(0, 1fr);
-	}
 }
 
 .ohmylms-activity-equation-editor {
@@ -127,169 +1099,9 @@ code.ohmylms-activity-field {
 	overflow-wrap: anywhere;
 }
 
-/* Activities other than the function graph. */
-.ohmylms-activity-kit {
-	display: flex;
-	flex-direction: column;
-	gap: 12px;
-	max-width: 640px;
-}
-
-/*
- * extended-questions.css also styles .ohmylms-activity and centres its children, which would
- * shrink an activity to fit its content and resize it as the learner moves things.
- */
-.ohmylms-activity > .ohmylms-activity-host,
-.ohmylms-activity > .ohmylms-activity-kit,
-.ohmylms-activity > .ohmylms-activity-layout {
-	width: 100%;
-}
-
-.ohmylms-activity-kit.is-geometry,
-.ohmylms-activity-kit.is-chart {
-	max-width: 720px;
-}
-
-.ohmylms-activity-svg {
-	display: block;
-	width: 100%;
-	height: auto;
-	border: 1px solid #d0d5dd;
-	border-radius: 8px;
-	background: #fff;
-	touch-action: none;
-}
-
-.ohmylms-activity-svg.is-fractions {
-	max-width: 360px;
-}
-
-.ohmylms-activity-svg.is-clock {
-	max-width: 280px;
-	align-self: center;
-}
-
-.ohmylms-activity-axis,
-.ohmylms-activity-tick {
-	stroke: #475467;
-	stroke-width: 2;
-}
-
-.ohmylms-activity-tick {
-	stroke-width: 1.5;
-}
-
-.ohmylms-activity-tick-label {
-	fill: #344054;
-	font-size: 13px;
-}
-
-.ohmylms-activity-handle {
-	cursor: grab;
-	stroke: #fff;
-	stroke-width: 3;
-}
-
-.ohmylms-activity-handle:focus-visible {
-	outline: 3px solid #101828;
-	outline-offset: 2px;
-}
-
-.ohmylms-activity-part {
-	cursor: pointer;
-	stroke: #1d4ed8;
-	stroke-width: 2;
-}
-
-.ohmylms-activity-part:focus-visible {
-	outline: 3px solid #101828;
-	outline-offset: 2px;
-}
-
-.ohmylms-activity-part.is-shaded {
-	fill-opacity: 0.75;
-}
-
-.ohmylms-activity-readout,
-.ohmylms-activity-facts {
-	margin: 0;
-	padding: 0;
-	list-style: none;
-	font-variant-numeric: tabular-nums;
-}
-
-.ohmylms-activity-readout {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 4px 20px;
-}
-
-.ohmylms-activity-controls {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 12px 20px;
-}
-
-.ohmylms-activity-control {
-	display: flex;
-	flex-direction: column;
-	gap: 4px;
-	min-width: 120px;
-}
-
-.ohmylms-activity-control input,
-.ohmylms-activity-control select,
-.ohmylms-activity-table input {
-	min-height: 36px;
-	padding: 4px 8px;
-	border: 1px solid #d0d5dd;
-	border-radius: 6px;
-	background: #fff;
-}
-
-.ohmylms-activity-digital {
-	margin: 0;
-	font-size: 1.6em;
-	font-variant-numeric: tabular-nums;
-	font-weight: 600;
-	text-align: center;
-}
-
-.ohmylms-activity-clock-face {
-	fill: #fff;
-	stroke: #475467;
-	stroke-width: 3;
-}
-
-.ohmylms-activity-hand {
-	stroke: #101828;
-	stroke-linecap: round;
-}
-
-.ohmylms-activity-hand.is-hour {
-	stroke-width: 7;
-}
-
-.ohmylms-activity-hand.is-minute {
-	stroke-width: 4;
-}
-
-.ohmylms-activity-title {
-	margin: 0;
-}
-
-.ohmylms-activity-table {
-	border-collapse: collapse;
-}
-
-.ohmylms-activity-table th,
-.ohmylms-activity-table td {
-	padding: 4px 12px 4px 0;
-	text-align: left;
-}
-
 /* Questions and text placed under an activity. */
-.ohmylms-activity-group > .ohmylms-activity-content {
+.ohmylms-activity-group > .ohmylms-activity-content,
+.ohmylms-activity > .ohmylms-activity-content {
 	margin-top: 1rem;
 }
 
@@ -298,128 +1110,265 @@ code.ohmylms-activity-field {
 }
 
 /* Language activities: word sort, sentence builder, match pairs. */
-.ohmylms-lang-prompt {
-	margin: 0;
-	font-weight: 600;
-}
-
-.ohmylms-lang-bank {
+.ohmylms-lang-bank,
+.ohmylms-lang-list {
 	display: flex;
 	flex-wrap: wrap;
 	align-content: flex-start;
-	gap: 8px;
-	min-height: 44px;
-	padding: 8px;
-	border: 1px dashed #cbd5e1;
-	border-radius: 8px;
+	gap: 10px;
+	min-height: 48px;
 }
 
-.ohmylms-lang-bank > h4 {
-	flex: 0 0 100%;
-	margin: 0;
-	font-size: 0.9em;
-}
-
-.ohmylms-lang-group > h4 {
-	margin: 0;
-	font-size: 0.9em;
+.ohmylms-lang-bank.is-source {
+	justify-content: center;
+	min-height: 76px;
+	padding: 14px;
+	border-radius: 14px;
+	background: var(--ohmylms-tool-subtle);
+	transition: background-color var(--ohmylms-tool-fast);
 }
 
 .ohmylms-lang-bank.is-sentence {
-	min-height: 52px;
-	border-style: solid;
+	align-items: center;
+	min-height: 76px;
+	padding: 14px;
+	border: 2px solid var(--ohmylms-tool-border);
+	border-radius: 14px;
 }
 
-.ohmylms-lang-bank.is-column {
-	flex-direction: column;
-	flex: 1 1 0;
+.ohmylms-tool-hint {
+	color: var(--ohmylms-tool-muted);
 }
 
 .ohmylms-lang-columns {
+	position: relative;
 	display: flex;
-	gap: 16px;
+	gap: clamp(48px, 18cqi, 140px);
+}
+
+.ohmylms-lang-bank.is-column {
+	position: relative;
+	flex: 1 1 0;
+	flex-direction: column;
+	flex-wrap: nowrap;
+	min-width: 0;
+}
+
+.ohmylms-tool-lines {
+	position: absolute;
+	inset: 0;
+	overflow: visible;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+
+.ohmylms-tool-lines path {
+	fill: none;
+	stroke-width: 4;
+	stroke-linecap: round;
 }
 
 .ohmylms-lang-groups {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
 	gap: 12px;
 }
 
 .ohmylms-lang-group {
 	display: flex;
 	flex-direction: column;
-	gap: 8px;
-	padding: 8px;
-	border: 1px solid #cbd5e1;
-	border-radius: 8px;
+	overflow: hidden;
+	border: 2px solid var(--ohmylms-activity-color);
+	border-radius: 14px;
+	background: var(--ohmylms-tool-surface);
+	transition: background-color var(--ohmylms-tool-fast), transform var(--ohmylms-tool-fast);
 }
 
-.ohmylms-lang-word {
-	display: inline-flex;
-	align-items: center;
-	gap: 4px;
-	padding: 6px 12px;
-	border: 1px solid #94a3b8;
-	border-radius: 999px;
-	background: #fff;
-	color: inherit;
-	font: inherit;
+.ohmylms-activity-kit .ohmylms-lang-group > h4 {
+	margin: 0;
+	padding: 8px 14px;
+	background: var(--ohmylms-activity-color);
+	color: #fff;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.ohmylms-lang-group > .ohmylms-lang-list {
+	flex: 1;
+	min-height: 88px;
+	padding: 12px;
+}
+
+.ohmylms-lang-group.is-ready {
 	cursor: pointer;
 }
 
-.ohmylms-lang-word[aria-pressed="true"] {
-	border-color: #2563eb;
-	box-shadow: 0 0 0 2px #bfdbfe;
+.ohmylms-activity-kit [data-drop].is-over:not(.ohmylms-lang-word),
+.ohmylms-lang-group.is-ready:hover {
+	background: var(--oml-primary-soft, #e8f0fe);
 }
 
-.ohmylms-lang-word.is-correct {
-	border-color: #15803d;
-	background: #f0fdf4;
+.ohmylms-lang-group.is-over {
+	transform: scale(1.02);
 }
 
-.ohmylms-lang-word.is-wrong {
-	border-color: #b91c1c;
-	background: #fef2f2;
+.ohmylms-activity-kit .ohmylms-lang-word {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	max-width: 100%;
+	min-height: 48px;
+	margin: 0;
+	padding: 8px 18px;
+	border: 2px solid var(--ohmylms-tool-border);
+	border-bottom-width: 4px;
+	border-radius: 14px;
+	background: var(--ohmylms-tool-surface);
+	color: var(--ohmylms-tool-text);
+	font-size: 17px;
+	font-weight: 600;
+	overflow-wrap: anywhere;
+	user-select: none;
+	touch-action: none;
+	transition: border-color var(--ohmylms-tool-fast), background-color var(--ohmylms-tool-fast);
+}
+
+.ohmylms-activity-kit .is-column > .ohmylms-lang-word {
+	justify-content: center;
+	min-height: 52px;
+}
+
+.ohmylms-activity-kit .ohmylms-lang-word:hover,
+.ohmylms-activity-kit .ohmylms-lang-word.is-over {
+	border-color: var(--ohmylms-tool-primary);
+}
+
+.ohmylms-activity-kit .ohmylms-lang-word[aria-pressed="true"] {
+	border-color: var(--ohmylms-tool-primary);
+	background: var(--oml-primary-soft, #e8f0fe);
+	box-shadow: 0 0 0 3px var(--oml-primary-soft, #bfdbfe);
+}
+
+.ohmylms-activity-kit .ohmylms-lang-word.is-joined {
+	border-color: var(--ohmylms-activity-color);
+}
+
+.ohmylms-activity-kit .ohmylms-lang-word.is-dragging {
+	position: relative;
+	z-index: 3;
+	box-shadow: 0 10px 24px rgba(15, 23, 42, 0.28);
+	pointer-events: none;
+	transition: none;
+}
+
+.ohmylms-activity-kit .ohmylms-lang-word.is-correct {
+	border-color: var(--oml-success, #16a34a);
+	background: var(--oml-success-soft, #e6f6e7);
+}
+
+.ohmylms-activity-kit .ohmylms-lang-word.is-wrong {
+	border-color: var(--oml-danger, #d92916);
+	background: var(--oml-danger-soft, #fceeec);
+	animation: ohmylms-tool-shake 320ms;
+}
+
+.ohmylms-lang-mark {
+	color: var(--oml-success-text, #00740a);
+	font-weight: 700;
+}
+
+.is-wrong > .ohmylms-lang-mark {
+	color: var(--oml-danger-text, #c32514);
 }
 
 .ohmylms-lang-badge {
 	display: inline-flex;
+	flex: none;
 	align-items: center;
 	justify-content: center;
-	min-width: 1.4em;
-	height: 1.4em;
+	width: 24px;
+	height: 24px;
 	border-radius: 50%;
-	background: #2563eb;
+	background: var(--ohmylms-activity-color, #2563eb);
 	color: #fff;
-	font-size: 0.8em;
+	font-size: 14px;
 }
 
 .ohmylms-lang-actions {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 8px;
+	align-items: center;
+	gap: 10px 14px;
 }
 
-.ohmylms-lang-button,
-.ohmylms-lang-put {
-	padding: 6px 14px;
-	border: 1px solid #2563eb;
-	border-radius: 6px;
-	background: #2563eb;
-	color: #fff;
-	font: inherit;
-	cursor: pointer;
+.ohmylms-activity-kit .ohmylms-lang-button {
+	min-height: 48px;
+	padding: 0 24px;
+	border: 1px solid var(--ohmylms-tool-primary);
+	border-radius: 12px;
+	background: var(--ohmylms-tool-primary);
+	color: var(--oml-on-primary, #fff);
+	font-size: 17px;
+	font-weight: 600;
+	transition: transform var(--ohmylms-tool-fast);
 }
 
-.ohmylms-lang-button.is-secondary,
-.ohmylms-lang-put {
-	background: #fff;
-	color: #1e3a8a;
+.ohmylms-activity-kit .ohmylms-lang-button:active:not(:disabled) {
+	transform: scale(0.96);
 }
 
-.ohmylms-lang-button:disabled,
-.ohmylms-lang-put:disabled {
-	opacity: 0.5;
+.ohmylms-activity-kit .ohmylms-lang-button.is-secondary {
+	border-color: var(--ohmylms-tool-border);
+	background: var(--ohmylms-tool-surface);
+	color: var(--ohmylms-tool-text);
+}
+
+.ohmylms-activity-kit .ohmylms-lang-put {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 56px;
+	min-height: 48px;
+	padding: 0;
+	border: 2px dashed var(--ohmylms-activity-color, currentcolor);
+	border-radius: 14px;
+	background: transparent;
+	color: inherit;
+}
+
+.ohmylms-activity-kit :is(.ohmylms-lang-button, .ohmylms-lang-put):disabled {
+	opacity: 0.4;
 	cursor: not-allowed;
+}
+
+@keyframes ohmylms-tool-shake {
+
+	20%,
+	60% {
+		transform: translateX(-5px);
+	}
+
+	40%,
+	80% {
+		transform: translateX(5px);
+	}
+}
+
+.ohmylms-activity-kit.is-full :is(.is-clock, .is-pie) {
+	width: min(56vh, 100%);
+}
+
+.ohmylms-activity-kit.is-full .is-fractions:not(.is-bar) {
+	flex-basis: min(60vh, 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.ohmylms-activity-kit *,
+	.ohmylms-activity-kit {
+		animation: none;
+		transition: none;
+	}
 }

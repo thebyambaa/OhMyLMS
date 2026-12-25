@@ -1,7 +1,9 @@
 /** @jsx createElement */
-import { createElement, useEffect, useState } from '@wordpress/element';
+import { createElement, useEffect, useRef, useState } from '@wordpress/element';
 import { InspectorControls } from '@wordpress/block-editor';
 import {
+	BaseControl,
+	Button,
 	Notice,
 	PanelBody,
 	SelectControl,
@@ -9,7 +11,7 @@ import {
 	TextareaControl,
 	ToggleControl,
 } from '@wordpress/components';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import {
 	CHART_KINDS,
 	CLOCK_SNAPS,
@@ -97,6 +99,169 @@ function CommitText( { label, help, value, onCommit, multiline } ) {
 	);
 }
 
+/**
+ * The instruction shown above any activity.
+ *
+ * @param {Object}                props          Field properties.
+ * @param {string}                props.value    Saved instruction.
+ * @param {function(string):void} props.onCommit Save the instruction.
+ * @return {Element} Control.
+ */
+export function InstructionField( { value, onCommit } ) {
+	return (
+		<CommitText
+			label={ __( 'Instruction', 'ohmylms' ) }
+			help={ __(
+				'Optional. Tells learners what to do; shown above the activity.',
+				'ohmylms'
+			) }
+			value={ value || '' }
+			onCommit={ onCommit }
+		/>
+	);
+}
+
+/**
+ * A list edited row by row. Rows that are not finished stay in the form until they can be saved.
+ *
+ * @param {Object}                       props          Properties.
+ * @param {string}                       props.label    Name of the list.
+ * @param {string}                       props.help     Help text.
+ * @param {Object[]}                     props.rows     Saved rows.
+ * @param {Object[]}                     props.fields   `{ key, label, type }` of each column.
+ * @param {Object}                       props.blank    A new, empty row.
+ * @param {number}                       props.max      Most rows.
+ * @param {string}                       props.addLabel Text of the add button.
+ * @param {string}                       props.warning  Shown while there are too few finished rows to save.
+ * @param {function(Object[]):?Object[]} props.onSave   Save the rows and return them as saved; null when there are too few.
+ * @return {Element} Control.
+ */
+function RowsControl( {
+	label,
+	help,
+	rows,
+	fields,
+	blank,
+	max,
+	addLabel,
+	warning,
+	onSave,
+} ) {
+	const [ draft, setDraft ] = useState( rows );
+	const [ short, setShort ] = useState( false );
+	// A change made elsewhere (undo, another tool) replaces the form; our own save does not.
+	const saved = useRef( JSON.stringify( rows ) );
+	const current = JSON.stringify( rows );
+	useEffect( () => {
+		if ( current !== saved.current ) {
+			saved.current = current;
+			setDraft( JSON.parse( current ) );
+			setShort( false );
+		}
+	}, [ current ] );
+	const change = ( next ) => {
+		setDraft( next );
+		const kept = onSave( next );
+		if ( kept ) {
+			saved.current = JSON.stringify( kept );
+		}
+		setShort( ! kept );
+	};
+	return (
+		<BaseControl help={ help } __nextHasNoMarginBottom>
+			<BaseControl.VisualLabel>{ label }</BaseControl.VisualLabel>
+			{ draft.map( ( row, index ) => (
+				<div
+					key={ index }
+					role="group"
+					aria-label={ `${ label } ${ index + 1 }` }
+					style={ {
+						display: 'flex',
+						flexWrap: 'wrap',
+						alignItems: 'end',
+						gap: 6,
+						marginBottom: 8,
+						paddingBottom: 8,
+						borderBottom: '1px solid #e0e0e0',
+					} }
+				>
+					{ fields.map( ( field ) => (
+						<div
+							key={ field.key }
+							style={ {
+								flex: field.wide ? '1 0 100%' : '1 1 0',
+								minWidth: 0,
+							} }
+						>
+							<TextControl
+								label={ field.label }
+								type={ field.type || 'text' }
+								min={ field.type ? 0 : undefined }
+								step={ field.type ? 'any' : undefined }
+								value={ String( row[ field.key ] ) }
+								onChange={ ( value ) =>
+									change(
+										draft.map( ( other, position ) =>
+											position === index
+												? {
+														...other,
+														[ field.key ]: value,
+													}
+												: other
+										)
+									)
+								}
+								__nextHasNoMarginBottom
+							/>
+						</div>
+					) ) }
+					<Button
+						icon="trash"
+						isDestructive
+						label={ sprintf(
+							/* translators: %d: row number. */
+							__( 'Remove row %d', 'ohmylms' ),
+							index + 1
+						) }
+						disabled={ draft.length <= 2 }
+						onClick={ () =>
+							change(
+								draft.filter(
+									( other, position ) => position !== index
+								)
+							)
+						}
+					/>
+				</div>
+			) ) }
+			{ draft.length < max && (
+				<Button
+					variant="secondary"
+					icon="plus-alt2"
+					onClick={ () => setDraft( [ ...draft, { ...blank } ] ) }
+				>
+					{ addLabel }
+				</Button>
+			) }
+			{ short && (
+				<Notice status="warning" isDismissible={ false }>
+					{ warning }
+				</Notice>
+			) }
+		</BaseControl>
+	);
+}
+
+/**
+ * @param {Object[]|undefined} groups Groups with lists of words.
+ * @return {Object[]|undefined} The same groups with their words as text, as the form edits them.
+ */
+const groupRows = ( groups ) =>
+	groups?.map( ( { name, words } ) => ( {
+		name,
+		words: words.join( ', ' ),
+	} ) );
+
 const options = ( values, labels = {} ) =>
 	values.map( ( value ) => ( {
 		value: String( value ),
@@ -136,6 +301,38 @@ function languageMode( config, set ) {
 }
 
 /**
+ * The explore or practice choice of the number line, the fractions and the clock.
+ *
+ * @param {Object}                config Normalized configuration.
+ * @param {function(Object):void} set    Save changes.
+ * @return {Element} Control.
+ */
+function taskMode( config, set ) {
+	return (
+		<SelectControl
+			label={ __( 'Mode', 'ohmylms' ) }
+			help={
+				config.mode === 'practice'
+					? __(
+							'Learners get one random task after another and check each answer. Nothing is graded; use a question block for marks.',
+							'ohmylms'
+						)
+					: __(
+							'Learners try things freely and see the values.',
+							'ohmylms'
+						)
+			}
+			value={ config.mode }
+			options={ options( LANGUAGE_MODES, {
+				explore: __( 'Explore', 'ohmylms' ),
+				practice: __( 'Practice with random tasks', 'ohmylms' ),
+			} ) }
+			onChange={ ( mode ) => set( { mode } ) }
+		/>
+	);
+}
+
+/**
  * The sidebar panels of every activity other than the function graph.
  *
  * @param {Object}                props          Properties.
@@ -154,6 +351,14 @@ export function ActivitySettings( { activity, config, save } ) {
 			onChange={ ( value ) => set( { [ key ]: value } ) }
 		/>
 	);
+	const setRows = ( changes ) => {
+		if ( tooShort( activity, { ...config, ...changes } ) ) {
+			return null;
+		}
+		const next = normalizeActivity( activity, { ...config, ...changes } );
+		save( next );
+		return next;
+	};
 	// A list too short to use would be replaced by the sample: keep what the author had.
 	const setList = ( changes, warning ) => {
 		if ( tooShort( activity, { ...config, ...changes } ) ) {
@@ -166,6 +371,7 @@ export function ActivitySettings( { activity, config, save } ) {
 		case 'number-line':
 			panel = (
 				<PanelBody title={ __( 'Number line', 'ohmylms' ) }>
+					{ taskMode( config, set ) }
 					<NumberField
 						label={ __( 'Smallest number', 'ohmylms' ) }
 						value={ config.min }
@@ -207,6 +413,7 @@ export function ActivitySettings( { activity, config, save } ) {
 		case 'fractions':
 			panel = (
 				<PanelBody title={ __( 'Fractions', 'ohmylms' ) }>
+					{ taskMode( config, set ) }
 					<SelectControl
 						label={ __( 'Shape', 'ohmylms' ) }
 						value={ config.shape }
@@ -243,6 +450,7 @@ export function ActivitySettings( { activity, config, save } ) {
 		case 'clock':
 			panel = (
 				<PanelBody title={ __( 'Clock', 'ohmylms' ) }>
+					{ taskMode( config, set ) }
 					<NumberField
 						label={ __( 'Start hour (0 to 23)', 'ohmylms' ) }
 						value={ config.hour }
@@ -347,52 +555,29 @@ export function ActivitySettings( { activity, config, save } ) {
 						value={ config.title }
 						onCommit={ ( title ) => set( { title } ) }
 					/>
-					<CommitText
-						multiline
+					<RowsControl
 						label={ __( 'Data', 'ohmylms' ) }
-						help={ __(
-							'One row per line: a label, a comma, then a number. Two rows at least.',
-							'ohmylms'
-						) }
-						value={ config.items
-							.map(
-								( item ) => `${ item.label }, ${ item.value }`
-							)
-							.join( '\n' ) }
-						onCommit={ ( data ) =>
-							setList(
-								{
-									items: data
-										.split( '\n' )
-										.filter( ( line ) => line.trim() )
-										.slice( 0, MAX_ITEMS )
-										.map( ( line ) => {
-											const cut = line.lastIndexOf( ',' );
-											return cut < 0
-												? {
-														label: line.trim(),
-														value: 0,
-													}
-												: {
-														label: line
-															.slice( 0, cut )
-															.trim(),
-														value: line
-															.slice( cut + 1 )
-															.trim(),
-													};
-										} ),
-								},
-								__(
-									'Not saved: the data needs at least two rows. Your previous rows are back.',
-									'ohmylms'
-								)
-							)
-						}
+						rows={ config.items }
+						fields={ [
+							{ key: 'label', label: __( 'Label', 'ohmylms' ) },
+							{
+								key: 'value',
+								label: __( 'Value', 'ohmylms' ),
+								type: 'number',
+							},
+						] }
+						blank={ { label: '', value: 1 } }
+						max={ MAX_ITEMS }
+						addLabel={ __( 'Add row', 'ohmylms' ) }
+						onSave={ ( items ) => setRows( { items } )?.items }
 					/>
 					{ toggle(
 						'allowEdit',
 						__( 'Learners can change the numbers', 'ohmylms' )
+					) }
+					{ toggle(
+						'allowKind',
+						__( 'Learners can switch the kind of chart', 'ohmylms' )
 					) }
 				</PanelBody>
 			);
@@ -425,52 +610,39 @@ export function ActivitySettings( { activity, config, save } ) {
 		case 'word-sort':
 			panel = (
 				<PanelBody title={ __( 'Word sort', 'ohmylms' ) }>
-					<CommitText
-						label={ __( 'Instruction', 'ohmylms' ) }
-						value={ config.prompt }
-						onCommit={ ( prompt ) => set( { prompt } ) }
-					/>
-					<CommitText
-						multiline
+					<RowsControl
 						label={ __( 'Groups and words', 'ohmylms' ) }
 						help={ __(
-							'One group per line: its name, a colon, then its words separated by commas. Two groups at least.',
+							'Two to four groups. Separate the words with commas, up to eight in a group.',
 							'ohmylms'
 						) }
-						value={ config.groups
-							.map(
-								( group ) =>
-									`${ group.name }: ${ group.words.join( ', ' ) }`
-							)
-							.join( '\n' ) }
-						onCommit={ ( data ) =>
-							setList(
-								{
-									groups: data
-										.split( '\n' )
-										.filter( ( line ) => line.trim() )
-										.slice( 0, MAX_GROUPS )
-										.map( ( line ) => {
-											const cut = line.indexOf( ':' );
-											return {
-												name:
-													cut < 0
-														? ''
-														: line.slice( 0, cut ),
-												words: line
-													.slice( cut + 1 )
-													.split( ',' )
-													.slice(
-														0,
-														MAX_GROUP_WORDS
-													),
-											};
-										} ),
-								},
-								__(
-									'Not saved: at least two groups with words are needed. Your previous groups are back.',
-									'ohmylms'
-								)
+						rows={ groupRows( config.groups ) }
+						fields={ [
+							{
+								key: 'name',
+								label: __( 'Group name', 'ohmylms' ),
+								wide: true,
+							},
+							{ key: 'words', label: __( 'Words', 'ohmylms' ) },
+						] }
+						blank={ { name: '', words: '' } }
+						max={ MAX_GROUPS }
+						addLabel={ __( 'Add group', 'ohmylms' ) }
+						warning={ __(
+							'Not saved yet: at least two groups need words.',
+							'ohmylms'
+						) }
+						onSave={ ( groups ) =>
+							groupRows(
+								setRows( {
+									groups: groups.map( ( group ) => ( {
+										name: group.name,
+										words: group.words
+											.split( ',' )
+											.filter( ( word ) => word.trim() )
+											.slice( 0, MAX_GROUP_WORDS ),
+									} ) ),
+								} )?.groups
 							)
 						}
 					/>
@@ -481,11 +653,6 @@ export function ActivitySettings( { activity, config, save } ) {
 		case 'sentence-builder':
 			panel = (
 				<PanelBody title={ __( 'Sentence builder', 'ohmylms' ) }>
-					<CommitText
-						label={ __( 'Instruction', 'ohmylms' ) }
-						value={ config.prompt }
-						onCommit={ ( prompt ) => set( { prompt } ) }
-					/>
 					<CommitText
 						label={ __( 'Correct sentence', 'ohmylms' ) }
 						help={ __(
@@ -522,50 +689,25 @@ export function ActivitySettings( { activity, config, save } ) {
 		case 'match-pairs':
 			panel = (
 				<PanelBody title={ __( 'Match pairs', 'ohmylms' ) }>
-					<CommitText
-						label={ __( 'Instruction', 'ohmylms' ) }
-						value={ config.prompt }
-						onCommit={ ( prompt ) => set( { prompt } ) }
-					/>
-					<CommitText
-						multiline
+					<RowsControl
 						label={ __( 'Pairs', 'ohmylms' ) }
 						help={ __(
-							'One pair per line: the left word, an equals sign, then its partner. Two pairs at least.',
+							'Two to eight pairs. Learners get the partners mixed up.',
 							'ohmylms'
 						) }
-						value={ config.pairs
-							.map(
-								( pair ) => `${ pair.left } = ${ pair.right }`
-							)
-							.join( '\n' ) }
-						onCommit={ ( data ) =>
-							setList(
-								{
-									pairs: data
-										.split( '\n' )
-										.filter( ( line ) => line.trim() )
-										.slice( 0, MAX_PAIRS )
-										.map( ( line ) => {
-											const cut = line.indexOf( '=' );
-											return {
-												left:
-													cut < 0
-														? line
-														: line.slice( 0, cut ),
-												right:
-													cut < 0
-														? ''
-														: line.slice( cut + 1 ),
-											};
-										} ),
-								},
-								__(
-									'Not saved: at least two complete pairs are needed. Your previous pairs are back.',
-									'ohmylms'
-								)
-							)
-						}
+						rows={ config.pairs }
+						fields={ [
+							{ key: 'left', label: __( 'Word', 'ohmylms' ) },
+							{ key: 'right', label: __( 'Partner', 'ohmylms' ) },
+						] }
+						blank={ { left: '', right: '' } }
+						max={ MAX_PAIRS }
+						addLabel={ __( 'Add pair', 'ohmylms' ) }
+						warning={ __(
+							'Not saved yet: at least two pairs need both words.',
+							'ohmylms'
+						) }
+						onSave={ ( pairs ) => setRows( { pairs } )?.pairs }
 					/>
 					{ languageMode( config, set ) }
 				</PanelBody>

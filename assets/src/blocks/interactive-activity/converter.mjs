@@ -1,5 +1,11 @@
-import { DEFAULT_UNITS, UNITS, convert, formatNumber } from './activities.mjs';
-import { createActivity, field, html } from './kit.mjs';
+import {
+	DEFAULT_UNITS,
+	UNITS,
+	convert,
+	formatAmount,
+	formatNumber,
+} from './activities.mjs';
+import { createActivity, field, html, iconButton, showFacts } from './kit.mjs';
 
 /**
  * Unit converter: type an amount, pick two units and read the result.
@@ -16,36 +22,40 @@ export function mountConverter( container, raw, options = {} ) {
 		raw,
 		options,
 		( root, ctx ) => {
-			const { doc } = ctx;
+			const { doc, labels } = ctx;
 			let state = { quantity: 'length', from: 'm', to: 'cm', value: 1 };
-			const quantity = field( doc, ctx.labels.quantity, {}, 'select' );
-			const amount = field( doc, ctx.labels.amount, {
+			let listed = '';
+			const quantity = field( doc, labels.quantity, {}, 'select' );
+			const amount = field( doc, labels.amount, {
 				type: 'number',
 				step: 'any',
+				inputmode: 'decimal',
 			} );
-			const from = field( doc, ctx.labels.from, {}, 'select' );
-			const to = field( doc, ctx.labels.to, {}, 'select' );
-			const result = html( doc, 'p', 'ohmylms-activity-digital', {
+			const from = field( doc, labels.from, {}, 'select' );
+			const to = field( doc, labels.to, {}, 'select' );
+			const result = html( doc, 'output', 'ohmylms-tool-result', {
 				'aria-live': 'polite',
 			} );
-			const controls = html( doc, 'div', 'ohmylms-activity-controls' );
-			controls.append(
-				quantity.field,
-				amount.field,
-				from.field,
-				to.field
+			const swap = iconButton( doc, 'swap', labels.swap, () => {
+				state = { ...state, from: state.to, to: state.from };
+				ctx.changed();
+			} );
+			const readout = html( doc, 'ul', 'ohmylms-activity-readout' );
+			const source = html( doc, 'div', 'ohmylms-tool-side-card' );
+			const target = html(
+				doc,
+				'div',
+				'ohmylms-tool-side-card is-result'
 			);
-			root.append( controls, result );
+			source.append( from.field, amount.field );
+			target.append( to.field, result );
+			const pair = html( doc, 'div', 'ohmylms-tool-convert' );
+			pair.append( source, swap, target );
+			root.append( quantity.field, pair, readout );
 
 			Object.keys( UNITS ).forEach( ( name ) =>
 				quantity.input.append(
-					html(
-						doc,
-						'option',
-						'',
-						{ value: name },
-						ctx.labels[ name ]
-					)
+					html( doc, 'option', '', { value: name }, labels[ name ] )
 				)
 			);
 
@@ -57,50 +67,69 @@ export function mountConverter( container, raw, options = {} ) {
 					from: DEFAULT_UNITS[ next ][ 0 ],
 					to: DEFAULT_UNITS[ next ][ 1 ],
 				};
-				render();
+				ctx.changed();
 			} );
 			amount.input.addEventListener( 'input', () => {
 				const value = Number( amount.input.value );
 				if ( amount.input.value !== '' && Number.isFinite( value ) ) {
 					state = { ...state, value };
-					render();
+					ctx.changed();
+				}
+			} );
+			// A field left empty shows the amount the result is for.
+			amount.input.addEventListener( 'change', () => {
+				if ( amount.input.value === '' ) {
+					amount.input.value = state.value;
 				}
 			} );
 			from.input.addEventListener( 'change', () => {
 				state = { ...state, from: from.input.value };
-				render();
+				ctx.changed();
 			} );
 			to.input.addEventListener( 'change', () => {
 				state = { ...state, to: to.input.value };
-				render();
+				ctx.changed();
 			} );
 
-			const fill = ( select, current ) => {
-				select.replaceChildren(
-					...Object.keys( UNITS[ state.quantity ] ).map( ( unit ) =>
-						html( doc, 'option', '', { value: unit }, unit )
-					)
-				);
-				select.value = current;
-			};
-
 			const render = () => {
+				if ( listed !== state.quantity ) {
+					listed = state.quantity;
+					[ from.input, to.input ].forEach( ( select ) =>
+						select.replaceChildren(
+							...Object.keys( UNITS[ listed ] ).map( ( unit ) =>
+								html( doc, 'option', '', { value: unit }, unit )
+							)
+						)
+					);
+				}
 				quantity.input.value = state.quantity;
 				quantity.field.hidden = ! ctx.config.allowQuantity;
-				fill( from.input, state.from );
-				fill( to.input, state.to );
+				from.input.value = state.from;
+				to.input.value = state.to;
 				if ( doc.activeElement !== amount.input ) {
 					amount.input.value = state.value;
 				}
-				const out = convert(
-					state.value,
-					state.quantity,
-					state.from,
-					state.to
-				);
-				result.textContent = `${ formatNumber( state.value ) } ${
-					state.from
-				} = ${ formatNumber( out ) } ${ state.to }`;
+				const shown = ( value, a, b ) =>
+					formatAmount( convert( value, state.quantity, a, b ) );
+				result.textContent = `${ shown( state.value, state.from, state.to ) } ${ state.to }`;
+				showFacts( readout, [
+					...( state.value === 1
+						? []
+						: [
+								[
+									`${ formatNumber( state.value ) } ${ state.from } =`,
+									result.textContent,
+								],
+							] ),
+					[
+						`1 ${ state.from } =`,
+						`${ shown( 1, state.from, state.to ) } ${ state.to }`,
+					],
+					[
+						`1 ${ state.to } =`,
+						`${ shown( 1, state.to, state.from ) } ${ state.from }`,
+					],
+				] );
 			};
 
 			return {

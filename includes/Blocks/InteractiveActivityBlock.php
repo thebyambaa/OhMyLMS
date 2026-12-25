@@ -14,6 +14,7 @@ final class InteractiveActivityBlock {
 	const VERSION         = 1;
 	const MAX_FUNCTIONS   = 12;
 	const MAX_PARAMS      = 6;
+	const MAX_PROMPT      = 120;
 	const COLORS          = array( '#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2' );
 	const ACTIVITIES      = array( 'function-graph', 'number-line', 'fractions', 'clock', 'converter', 'chart', 'geometry', 'word-sort', 'sentence-builder', 'match-pairs' );
 	const CLOCK_SNAPS     = array( 1, 5, 15 );
@@ -36,15 +37,15 @@ final class InteractiveActivityBlock {
 	);
 	const DEFAULT_CHART_ITEMS = array(
 		array(
-			'label' => 'Red',
+			'label' => 'Apples',
 			'value' => 4,
 		),
 		array(
-			'label' => 'Blue',
+			'label' => 'Bananas',
 			'value' => 7,
 		),
 		array(
-			'label' => 'Green',
+			'label' => 'Oranges',
 			'value' => 3,
 		),
 	);
@@ -183,6 +184,7 @@ final class InteractiveActivityBlock {
 			'functions' => $functions,
 			'allowAdd'  => false !== ( $input['allowAdd'] ?? true ),
 			'allowEdit' => false !== ( $input['allowEdit'] ?? true ),
+			'prompt'    => self::plain( $input['prompt'] ?? null, self::MAX_PROMPT ),
 		);
 	}
 
@@ -294,6 +296,8 @@ final class InteractiveActivityBlock {
 					'step'    => $step,
 					'points'  => $points ? $points : array( $min ),
 					'snap'    => false !== ( $input['snap'] ?? true ),
+					'prompt'  => self::plain( $input['prompt'] ?? null, self::MAX_PROMPT ),
+					'mode'    => self::choice( $input['mode'] ?? null, self::LANGUAGE_MODES, 'explore' ),
 				);
 			case 'fractions':
 				$parts = self::whole( $input['parts'] ?? null, 4, 1, 24 );
@@ -303,6 +307,8 @@ final class InteractiveActivityBlock {
 					'parts'      => $parts,
 					'shaded'     => self::whole( $input['shaded'] ?? null, 1, 0, $parts ),
 					'allowParts' => false !== ( $input['allowParts'] ?? true ),
+					'prompt'     => self::plain( $input['prompt'] ?? null, self::MAX_PROMPT ),
+					'mode'       => self::choice( $input['mode'] ?? null, self::LANGUAGE_MODES, 'explore' ),
 				);
 			case 'clock':
 				$snap = $input['snap'] ?? null;
@@ -313,6 +319,8 @@ final class InteractiveActivityBlock {
 					'snap'        => self::numeric( $snap ) && in_array( $snap + 0, self::CLOCK_SNAPS, true ) ? (int) $snap : 5,
 					'showDigital' => false !== ( $input['showDigital'] ?? true ),
 					'format24'    => true === ( $input['format24'] ?? false ),
+					'prompt'      => self::plain( $input['prompt'] ?? null, self::MAX_PROMPT ),
+					'mode'        => self::choice( $input['mode'] ?? null, self::LANGUAGE_MODES, 'explore' ),
 				);
 			case 'converter':
 				$quantity = self::choice( $input['quantity'] ?? null, array_keys( self::UNITS ), 'length' );
@@ -323,6 +331,7 @@ final class InteractiveActivityBlock {
 					'to'            => self::choice( $input['to'] ?? null, self::UNITS[ $quantity ], self::DEFAULT_UNITS[ $quantity ][1] ),
 					'value'         => self::number( $input['value'] ?? null, 1, -1e9, 1e9 ),
 					'allowQuantity' => false !== ( $input['allowQuantity'] ?? true ),
+					'prompt'        => self::plain( $input['prompt'] ?? null, self::MAX_PROMPT ),
 				);
 			case 'chart':
 				$items = array();
@@ -339,6 +348,9 @@ final class InteractiveActivityBlock {
 					'title'     => self::plain( $input['title'] ?? null, 80 ),
 					'items'     => count( $items ) >= 2 ? $items : self::DEFAULT_CHART_ITEMS,
 					'allowEdit' => false !== ( $input['allowEdit'] ?? true ),
+					// Blocks saved before this option existed keep their one kind of chart.
+					'allowKind' => true === ( $input['allowKind'] ?? false ),
+					'prompt'    => self::plain( $input['prompt'] ?? null, self::MAX_PROMPT ),
 				);
 			case 'geometry':
 				return array(
@@ -346,6 +358,7 @@ final class InteractiveActivityBlock {
 					'shape'        => self::choice( $input['shape'] ?? null, self::SHAPES, 'triangle' ),
 					'snap'         => false !== ( $input['snap'] ?? true ),
 					'showMeasures' => false !== ( $input['showMeasures'] ?? true ),
+					'prompt'       => self::plain( $input['prompt'] ?? null, self::MAX_PROMPT ),
 				);
 			case 'word-sort':
 				$groups = array();
@@ -371,7 +384,7 @@ final class InteractiveActivityBlock {
 				}
 				return array(
 					'version' => self::VERSION,
-					'prompt'  => self::plain( $input['prompt'] ?? null, 120 ),
+					'prompt'  => self::plain( $input['prompt'] ?? null, self::MAX_PROMPT ),
 					'groups'  => $groups,
 					'mode'    => self::choice( $input['mode'] ?? null, self::LANGUAGE_MODES, 'practice' ),
 				);
@@ -383,7 +396,7 @@ final class InteractiveActivityBlock {
 				$sentence = count( $words ) >= 2 ? implode( ' ', $words ) : self::DEFAULT_SENTENCE;
 				return array(
 					'version'      => self::VERSION,
-					'prompt'       => self::plain( $input['prompt'] ?? null, 120 ),
+					'prompt'       => self::plain( $input['prompt'] ?? null, self::MAX_PROMPT ),
 					'sentence'     => $sentence,
 					'alternatives' => self::other_orders( $input['alternatives'] ?? null, $sentence ),
 					'mode'         => self::choice( $input['mode'] ?? null, self::LANGUAGE_MODES, 'practice' ),
@@ -403,7 +416,7 @@ final class InteractiveActivityBlock {
 				}
 				return array(
 					'version' => self::VERSION,
-					'prompt'  => self::plain( $input['prompt'] ?? null, 120 ),
+					'prompt'  => self::plain( $input['prompt'] ?? null, self::MAX_PROMPT ),
 					'pairs'   => count( $pairs ) >= 2 ? $pairs : self::DEFAULT_PAIRS,
 					'mode'    => self::choice( $input['mode'] ?? null, self::LANGUAGE_MODES, 'practice' ),
 				);
@@ -419,67 +432,92 @@ final class InteractiveActivityBlock {
 	 */
 	private static function labels() {
 		return array(
-			'graph'         => __( 'Graph', 'ohmylms' ),
-			'equations'     => __( 'Equations', 'ohmylms' ),
-			'equation'      => __( 'Equation', 'ohmylms' ),
-			'addFunction'   => __( 'Add function', 'ohmylms' ),
-			'remove'        => __( 'Remove function', 'ohmylms' ),
-			'parameters'    => __( 'Parameters', 'ohmylms' ),
-			'invalid'       => __( 'Cannot graph this expression yet.', 'ohmylms' ),
-			'numberLine'    => __( 'Number line', 'ohmylms' ),
-			'point'         => __( 'Point', 'ohmylms' ),
-			'value'         => __( 'Value', 'ohmylms' ),
-			'fractions'     => __( 'Fraction', 'ohmylms' ),
-			'parts'         => __( 'Equal parts', 'ohmylms' ),
-			'shaded'        => __( 'Shaded', 'ohmylms' ),
-			'part'          => __( 'Part', 'ohmylms' ),
-			'simplified'    => __( 'Simplest form', 'ohmylms' ),
-			'decimal'       => __( 'Decimal', 'ohmylms' ),
-			'percent'       => __( 'Percent', 'ohmylms' ),
-			'clock'         => __( 'Clock', 'ohmylms' ),
-			'hours'         => __( 'Hours', 'ohmylms' ),
-			'minutes'       => __( 'Minutes', 'ohmylms' ),
-			'converter'     => __( 'Unit converter', 'ohmylms' ),
-			'quantity'      => __( 'Quantity', 'ohmylms' ),
-			'amount'        => __( 'Amount', 'ohmylms' ),
-			'from'          => __( 'From', 'ohmylms' ),
-			'to'            => __( 'To', 'ohmylms' ),
-			'length'        => __( 'Length', 'ohmylms' ),
-			'mass'          => __( 'Mass', 'ohmylms' ),
-			'time'          => __( 'Time', 'ohmylms' ),
-			'volume'        => __( 'Volume', 'ohmylms' ),
-			'chart'         => __( 'Chart', 'ohmylms' ),
-			'label'         => __( 'Label', 'ohmylms' ),
-			'total'         => __( 'Total', 'ohmylms' ),
-			'mean'          => __( 'Mean', 'ohmylms' ),
-			'median'        => __( 'Median', 'ohmylms' ),
-			'mode'          => __( 'Mode', 'ohmylms' ),
-			'noMode'        => __( 'none', 'ohmylms' ),
-			'range'         => __( 'Range', 'ohmylms' ),
-			'geometry'      => __( 'Geometry', 'ohmylms' ),
-			'side'          => __( 'Side', 'ohmylms' ),
-			'perimeter'     => __( 'Perimeter', 'ohmylms' ),
-			'area'          => __( 'Area', 'ohmylms' ),
-			'angle'         => __( 'Angle', 'ohmylms' ),
-			'radius'        => __( 'Radius', 'ohmylms' ),
-			'circumference' => __( 'Circumference', 'ohmylms' ),
-			'noArea'        => __( 'The sides cross, so there is no single area.', 'ohmylms' ),
-			'wordSort'      => __( 'Word sort', 'ohmylms' ),
-			'wordBank'      => __( 'Words', 'ohmylms' ),
-			'placeHere'     => __( 'Put the chosen word in {group}', 'ohmylms' ),
-			'backToBank'    => __( 'Put the chosen word back', 'ohmylms' ),
-			'sentence'      => __( 'Sentence builder', 'ohmylms' ),
-			'yourSentence'  => __( 'Your sentence', 'ohmylms' ),
-			'matchPairs'    => __( 'Match pairs', 'ohmylms' ),
-			'matchWith'     => __( 'Matches', 'ohmylms' ),
-			'check'         => __( 'Check', 'ohmylms' ),
-			'startOver'     => __( 'Start over', 'ohmylms' ),
-			'undo'          => __( 'Undo', 'ohmylms' ),
-			'correct'       => __( 'Correct', 'ohmylms' ),
-			'incorrect'     => __( 'Not yet', 'ohmylms' ),
-			'score'         => __( '{n} of {total} correct', 'ohmylms' ),
-			'allCorrect'    => __( 'All correct. Well done!', 'ohmylms' ),
-			'chosen'        => __( 'Chosen: {item}', 'ohmylms' ),
+			'graph'          => __( 'Graph', 'ohmylms' ),
+			'equations'      => __( 'Equations', 'ohmylms' ),
+			'equation'       => __( 'Equation', 'ohmylms' ),
+			'addFunction'    => __( 'Add function', 'ohmylms' ),
+			'remove'         => __( 'Remove function', 'ohmylms' ),
+			'parameters'     => __( 'Parameters', 'ohmylms' ),
+			'invalid'        => __( 'Cannot graph this expression yet.', 'ohmylms' ),
+			'numberLine'     => __( 'Number line', 'ohmylms' ),
+			'point'          => __( 'Point', 'ohmylms' ),
+			'value'          => __( 'Value', 'ohmylms' ),
+			'fractions'      => __( 'Fraction', 'ohmylms' ),
+			'parts'          => __( 'Equal parts', 'ohmylms' ),
+			'shaded'         => __( 'Shaded', 'ohmylms' ),
+			'part'           => __( 'Part', 'ohmylms' ),
+			'simplified'     => __( 'Simplest form', 'ohmylms' ),
+			'decimal'        => __( 'Decimal', 'ohmylms' ),
+			'percent'        => __( 'Percent', 'ohmylms' ),
+			'clock'          => __( 'Clock', 'ohmylms' ),
+			'hours'          => __( 'Hours', 'ohmylms' ),
+			'minutes'        => __( 'Minutes', 'ohmylms' ),
+			'converter'      => __( 'Unit converter', 'ohmylms' ),
+			'quantity'       => _x( 'Quantity', 'measurement', 'ohmylms' ),
+			'amount'         => _x( 'Amount', 'measurement', 'ohmylms' ),
+			'from'           => _x( 'From', 'measurement', 'ohmylms' ),
+			'to'             => _x( 'To', 'measurement', 'ohmylms' ),
+			'length'         => __( 'Length', 'ohmylms' ),
+			'mass'           => __( 'Mass', 'ohmylms' ),
+			'time'           => __( 'Time', 'ohmylms' ),
+			'volume'         => __( 'Volume', 'ohmylms' ),
+			'chart'          => __( 'Chart', 'ohmylms' ),
+			'label'          => __( 'Label', 'ohmylms' ),
+			'total'          => __( 'Total', 'ohmylms' ),
+			'mean'           => __( 'Mean', 'ohmylms' ),
+			'median'         => __( 'Median', 'ohmylms' ),
+			'mode'           => _x( 'Mode', 'statistics', 'ohmylms' ),
+			'noMode'         => __( 'none', 'ohmylms' ),
+			'range'          => __( 'Range', 'ohmylms' ),
+			'geometry'       => __( 'Geometry', 'ohmylms' ),
+			'side'           => __( 'Side', 'ohmylms' ),
+			'perimeter'      => __( 'Perimeter', 'ohmylms' ),
+			'area'           => _x( 'Area', 'measurement', 'ohmylms' ),
+			'angle'          => __( 'Angle', 'ohmylms' ),
+			'radius'         => __( 'Radius', 'ohmylms' ),
+			'circumference'  => __( 'Circumference', 'ohmylms' ),
+			'noArea'         => __( 'The sides cross, so there is no single area.', 'ohmylms' ),
+			'wordSort'       => __( 'Word sort', 'ohmylms' ),
+			'wordBank'       => __( 'Words', 'ohmylms' ),
+			'placeHere'      => __( 'Put the chosen word in {group}', 'ohmylms' ),
+			'backToBank'     => __( 'Put the chosen word back', 'ohmylms' ),
+			'sentence'       => __( 'Sentence builder', 'ohmylms' ),
+			'yourSentence'   => __( 'Your sentence', 'ohmylms' ),
+			'matchPairs'     => __( 'Match pairs', 'ohmylms' ),
+			'matchWith'      => __( 'Matches', 'ohmylms' ),
+			'check'          => __( 'Check', 'ohmylms' ),
+			'startOver'      => __( 'Start over', 'ohmylms' ),
+			'undo'           => __( 'Undo', 'ohmylms' ),
+			'correct'        => __( 'Correct', 'ohmylms' ),
+			'incorrect'      => __( 'Not yet', 'ohmylms' ),
+			'score'          => __( '{n} of {total} correct', 'ohmylms' ),
+			'allCorrect'     => __( 'All correct. Well done!', 'ohmylms' ),
+			'chosen'         => __( 'Chosen: {item}', 'ohmylms' ),
+			'functionGraph'  => __( 'Function graph', 'ohmylms' ),
+			'fullScreen'     => __( 'Full screen', 'ohmylms' ),
+			'exitFullScreen' => __( 'Exit full screen', 'ohmylms' ),
+			'decrease'       => __( 'Decrease {name}', 'ohmylms' ),
+			'increase'       => __( 'Increase {name}', 'ohmylms' ),
+			'next'           => __( 'Next', 'ohmylms' ),
+			'tryAgain'       => __( 'Try again', 'ohmylms' ),
+			'solved'         => __( 'Solved: {n}', 'ohmylms' ),
+			'taskClock'      => __( 'Set the clock to {time}', 'ohmylms' ),
+			'taskNumber'     => __( 'Move the point to {value}', 'ohmylms' ),
+			'taskFraction'   => __( 'Shade {fraction}', 'ohmylms' ),
+			'distance'       => __( 'Distance {name}', 'ohmylms' ),
+			'swap'           => __( 'Swap the units', 'ohmylms' ),
+			'chartKind'      => __( 'Kind of chart', 'ohmylms' ),
+			'barChart'       => __( 'Bar chart', 'ohmylms' ),
+			'lineChart'      => __( 'Line chart', 'ohmylms' ),
+			'pieChart'       => __( 'Pie chart', 'ohmylms' ),
+			'sortHint'       => __( 'Drag a word to its group, or tap the word and then the group.', 'ohmylms' ),
+			'sentenceHint'   => __( 'Tap the words in order, or drag them here.', 'ohmylms' ),
+			'matchHint'      => __( 'Tap a word and then its partner, or drag from one to the other.', 'ohmylms' ),
+			'zoomIn'         => __( 'Zoom in', 'ohmylms' ),
+			'zoomOut'        => __( 'Zoom out', 'ohmylms' ),
+			'resetView'      => __( 'Reset view', 'ohmylms' ),
+			'play'           => __( 'Play {name}', 'ohmylms' ),
+			'pause'          => __( 'Pause {name}', 'ohmylms' ),
 		);
 	}
 

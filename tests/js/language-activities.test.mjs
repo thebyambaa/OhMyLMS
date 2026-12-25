@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { JSDOM } from 'jsdom';
+import { mountFractions } from '../../assets/src/blocks/interactive-activity/fractions.mjs';
 import { mountMatchPairs } from '../../assets/src/blocks/interactive-activity/match-pairs.mjs';
 import { mountSentenceBuilder } from '../../assets/src/blocks/interactive-activity/sentence-builder.mjs';
 import { mountWordSort } from '../../assets/src/blocks/interactive-activity/word-sort.mjs';
@@ -192,4 +193,67 @@ test( 'a list too short to keep is reported, so the settings can leave the old o
 		assert.equal( tooShort( type, enough ), false, type );
 	}
 	assert.equal( tooShort( 'clock', {} ), false );
+} );
+
+test( 'the keyboard keeps its place when the words are drawn again', () => {
+	const { window, host: root } = host();
+	mountWordSort( root, defaultConfig( 'word-sort' ) );
+	const word = button( root, 'dog' );
+	word.focus();
+	word.click();
+	assert.equal( window.document.activeElement.textContent, 'dog' );
+	assert.notEqual( window.document.activeElement, word, 'it was redrawn' );
+	window.close();
+} );
+
+test( 'Try again gives back only the wrong words', () => {
+	const { window, host: root } = host();
+	mountWordSort( root, defaultConfig( 'word-sort' ) );
+	[ 'dog', 'table', 'river', 'run', 'jump', 'sing' ].forEach(
+		( word, index ) => {
+			click( root, word );
+			click(
+				root,
+				`Put the chosen word in ${ index < 4 ? 'Nouns' : 'Verbs' }`
+			);
+		}
+	);
+	click( root, 'Check' );
+	click( root, 'Try again' );
+	assert.equal(
+		root.querySelector( '.is-source' ).textContent.trim(),
+		'run'
+	);
+	assert.equal( button( root, 'Check' ).disabled, true );
+	window.close();
+} );
+
+test( 'practice with fractions: hidden values, equal fractions are right, then Next', () => {
+	const { window, host: root } = host();
+	mountFractions( root, {
+		...defaultConfig( 'fractions' ),
+		mode: 'practice',
+	} );
+	const question = () =>
+		root.querySelector( '.ohmylms-tool-question' ).textContent;
+	const [ , top, bottom ] = question().match( /(\d+)\/(\d+)/ );
+	assert.equal( root.querySelector( '.ohmylms-tool-side' ).hidden, true );
+	click( root, 'Check' );
+	assert.match( root.textContent, /Not yet/ );
+	// Twice as many parts, twice as many shaded.
+	const parts = root.querySelector( 'input[type=range]' );
+	parts.value = bottom * 2;
+	parts.dispatchEvent( new window.Event( 'input', { bubbles: true } ) );
+	for ( let i = 0; i < top * 2; i++ ) {
+		root.querySelectorAll( '[role=checkbox]' )[ i ].dispatchEvent(
+			new window.KeyboardEvent( 'keydown', { key: ' ', bubbles: true } )
+		);
+	}
+	click( root, 'Check' );
+	assert.match( root.textContent, /Solved: 1/ );
+	assert.equal( root.querySelector( '.ohmylms-tool-side' ).hidden, false );
+	const before = question();
+	click( root, 'Next' );
+	assert.notEqual( question(), before );
+	window.close();
 } );
